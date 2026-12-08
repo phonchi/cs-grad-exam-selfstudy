@@ -462,7 +462,7 @@ def main():
         toc = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in anchors)
         toc = f'<nav class="toc" aria-label="本頁導覽">{toc}</nav>' if toc else ""
         html = page_template.substitute(
-            title=escape(title), subtitle=escape(subtitle), page=page, nav=tabs, toc=toc,
+            title=escape(title), doc_title=escape(title if title == "資工所考古題衝刺站" else f"{title}｜資工所考古題衝刺站"), subtitle=escape(subtitle), page=page, nav=tabs, toc=toc,
             css=css, body=body, data=embedded(data), script=common + "\n" + script,
         )
         temporary = TMP / f"{page}.html"
