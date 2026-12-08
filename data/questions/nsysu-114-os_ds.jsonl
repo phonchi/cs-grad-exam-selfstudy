@@ -1,5 +1,5 @@
-{"paper_id": "nsysu-114-os_ds", "qno": "1(a)", "points": 6, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "以位移與平方做快速冪的迴圈輸出"}
-{"paper_id": "nsysu-114-os_ds", "qno": "1(b)", "points": 9, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "陣列反覆與位移後元素相加的三層迴圈輸出"}
+{"paper_id": "nsysu-114-os_ds", "qno": "1(a)", "points": 6, "format": "code", "topics": ["prog.basic.control", "prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "以位移與平方做快速冪的迴圈輸出"}
+{"paper_id": "nsysu-114-os_ds", "qno": "1(b)", "points": 9, "format": "code", "topics": ["prog.basic.control", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "陣列反覆與位移後元素相加的三層迴圈輸出"}
 {"paper_id": "nsysu-114-os_ds", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["ds.sort.linear"], "scope": "in", "difficulty": 1, "summary": "基數排序第一輪結束後的序列"}
 {"paper_id": "nsysu-114-os_ds", "qno": "2(b)", "points": 5, "format": "calc", "topics": ["ds.sort.linear"], "scope": "in", "difficulty": 1, "summary": "基數排序第二輪結束後的序列"}
 {"paper_id": "nsysu-114-os_ds", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "AVL 樹插入一個新元素後的樹形", "flags": ["ocr_figure"]}

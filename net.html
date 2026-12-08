@@ -1,0 +1,2134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>計算機網路｜資工所考古題衝刺站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(1.3rem, 4vw, 3rem) 0 1.25rem; }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow: visible;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td:nth-child(n+3) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: color-mix(in srgb, var(--accent2) 20%, var(--paper)); }
+.heat[data-level="2"] { background: color-mix(in srgb, var(--accent2) 40%, var(--paper)); }
+.heat[data-level="3"] { background: color-mix(in srgb, var(--accent2) 60%, var(--paper)); }
+.heat[data-level="4"] { background: color-mix(in srgb, var(--accent2) 80%, var(--paper)); color: var(--card); }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
+/* 只有內容真的比容器寬時（由 shared.js 量測後加上 .is-wide）才允許水平捲動 */
+.is-wide { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+mjx-container.is-wide:not([display="true"]) { display: inline-block; max-width: 100%; vertical-align: middle; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form :is(input, select, textarea) { width: 100%; min-width: 0; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
+
+
+.nav-strip { background: var(--card); border-bottom: 1px solid var(--card-border); }
+.site-nav { gap: .2rem .28rem; padding-block: .35rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.nav-group > span { padding-inline: .6rem .2rem; border-left: 1px solid var(--card-border); color: var(--muted); font-size: .75rem; }
+.nav-group a { white-space: nowrap; }
+.nav-group small { display: block; color: inherit; font-size: .7em; }
+.site-nav .no-exam { opacity: .55; }
+.school-picker { position: relative; flex: 0 0 auto; }
+.school-picker > summary { padding: .45rem 0 .45rem .3rem; }
+#school-count { margin-left: .25rem; color: var(--muted); font-size: .77rem; }
+.school-choices {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 8;
+  width: min(19rem, calc(100vw - 1.65rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .65rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .7rem;
+}
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; cursor: pointer; }
+.school-choices :is(p, button) { grid-column: 1 / -1; }
+.school-choices p { margin: 0; }
+
+.sprint-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; }
+.sprint-today, .week-card { padding: clamp(.85rem, 2.5vw, 1.35rem); border-radius: 10px; }
+.sprint-today { background: var(--accent2); color: var(--card); }
+.sprint-today :is(a, h2) { color: var(--card); }
+.sprint-today a:hover { text-decoration-thickness: 2px; }
+.sprint-today :focus-visible { outline-color: var(--card); }
+.sprint-grid h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .55rem; }
+.countdown { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+.countdown strong { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--mono); }
+.countdown span { font-size: .87rem; }
+.today-topics { display: grid; gap: .32rem; margin: .4rem 0 0; padding-left: 1.45rem; }
+.topic-subject { font-size: .78rem; margin-right: .42rem; }
+.sprint-actions { margin: .85rem 0 0; }
+.sprint-actions .btn { color: var(--accent2); background: var(--card); }
+.sprint-actions .btn + .btn { color: var(--card); background: transparent; border-color: var(--card); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.week-grid ul, .weekly-guide ul { list-style: none; margin: .45rem 0; padding: 0; }
+.week-grid li { display: flex; gap: .45rem; margin: .3rem 0; }
+.week-grid input { align-self: start; margin: .37rem 0 0; }
+.week-grid .dates { font: 400 .83rem/1.5 var(--mono); color: var(--muted); margin-bottom: .25rem; }
+.week-focus { font-weight: 700; margin-bottom: .25rem; }
+.weekly-guide { font-size: .88rem; }
+.weekly-guide li { margin-bottom: .3rem; }
+.top-table th:first-child { width: 58%; }
+.top-table thead th { white-space: normal; }
+
+.subject-unavailable { padding: .65rem 1rem; color: var(--accent2); font-weight: 700; }
+.unavailable { opacity: .77; }
+.subject-tools { padding-bottom: .75rem; margin-bottom: .75rem; }
+.subject-tools .controls-bar:last-child { margin-bottom: 0; }
+.subject-tools input { width: min(13rem, 52vw); }
+.topic-tier { margin-bottom: 1.45rem; padding-bottom: 1.1rem; }
+.topic-tier h2, .rare-tier > summary { font: 700 1.45rem/1.6 var(--serif); }
+.tier-count { font: 400 .92rem var(--mono); color: var(--muted); margin-left: .25rem; }
+.rare-tier > summary { margin-bottom: .7rem; }
+.rare-tier:not([open]) { margin-bottom: 1rem; }
+.topic > summary { position: relative; padding-left: 1.85rem; display: block; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: '›'; position: absolute; left: .76rem; top: .68rem; }
+.topic[open] > summary::before { transform: rotate(90deg); }
+.topic-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem .75rem; }
+.topic-name { line-height: 1.5; }
+.topic-score, .topic-stats { color: var(--muted); font-size: .81rem; font-weight: 400; }
+.topic-score strong { color: var(--ink); font-weight: 700; }
+.topic-stats { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .42rem; }
+.topic-schools { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+.school-cell { display: inline-flex; flex-direction: column; align-items: center; }
+.school-cell small { font-size: .7rem; }
+.school-cell .heat { padding: .14rem .16rem; min-width: 2.4rem; font-size: .67rem; }
+.topic-content { min-width: 0; }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .8rem; }
+.topic-tabs > .btn { padding: .35rem .6rem; font-size: .88rem; }
+.topic-tabs [aria-selected="true"] { background: var(--accent2); border-color: var(--accent2); color: var(--card); }
+.topic-panel > h4:first-child, .viz-panel > h3:first-child { margin-top: 0; }
+.topic-panel .exercise:first-child { padding-top: 0; }
+.history-index .history-results { list-style: none; padding: 0; }
+.history-results li { border-top: 1px solid var(--card-border); padding: .6rem 0; }
+.history-results li p, .history-results .provenance { margin: 0; }
+.history-results li p { font-weight: 600; margin-bottom: .2rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.controls-bar .review-actions { margin-top: 0; }
+.wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
+.wrong-group li { margin-bottom: .4rem; }
+.wrong-group li > span { margin: 0 .5rem; }
+.wrong-empty { display: inline-block; margin-right: .85rem; }
+.papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
+.pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
+.pipeline-table td { font-family: var(--mono); }
+.pipeline-table td:first-child { min-width: 9rem; }
+.sim-form > .full { grid-column: 1 / -1; }
+.subnet-table td { font-family: var(--mono); }
+
+@media (max-width: 599px) {
+  .masthead-inner { min-height: 2.75rem; gap: .3rem .5rem; }
+  .site-title { white-space: normal; font-size: .89rem; }
+  .school-picker summary { font-size: .8rem; }
+  .nav-strip { position: sticky; top: 0; z-index: 4; }
+  .site-nav { flex-wrap: nowrap; gap: .2rem; padding: .35rem .18rem; scrollbar-width: thin; white-space: nowrap; }
+  .site-nav.is-wide { scrollbar-width: none; }
+  .nav-group { flex-wrap: nowrap; }
+  .site-nav a { font-size: .79rem; padding: .48rem .38rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .page-head { padding: 1rem 0 .8rem; }
+  [id] { scroll-margin-top: 4.4rem; }
+  .sprint-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .sprint-today h2 { margin: 0; }
+  .sprint-actions { margin-top: .4rem; }
+  .top-table :is(th, td), .papers-table :is(th, td) { padding-inline: .3rem; font-size: .81rem; }
+  .topic-heading { grid-template-columns: minmax(0, 1fr); }
+  .topic:not([open]) .topic-stats { display: none; }
+  .topic-schools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  .school-cell .heat { min-width: 0; width: 100%; }
+  .topic-tabs > .btn { padding-inline: .45rem; }
+  .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
+}
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {ignoreHtmlClass: 'lazy-math'},
+      startup: {typeset: false}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-net">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">資工所考古題衝刺站</a>
+      <details class="school-picker" id="school-picker">
+        <summary>我的學校 <span id="school-count">全部</span></summary>
+        <div class="school-choices" role="group" aria-label="選擇目標學校">
+          <label><input type="checkbox" value="ccu">中正</label><label><input type="checkbox" value="nccu">政大</label><label><input type="checkbox" value="nchu">中興</label><label><input type="checkbox" value="ncu">中央</label><label><input type="checkbox" value="nsysu">中山</label><label><input type="checkbox" value="ntnu">臺師大</label><label><input type="checkbox" value="ntu">臺大</label><label><input type="checkbox" value="ntut">北科</label>
+          <p class="small muted">未勾選時顯示全部學校</p>
+          <button type="button" class="btn" id="schools-reset">清除選擇</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" aria-current="page" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+  </div>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>計算機網路</h1>
+<p>18 個考次 · 14 個考點</p>
+    </header>
+
+
+<p id="subject-unavailable" class="info-card subject-unavailable" hidden>你選的學校不考這科</p>
+<div id="subject-body">
+<details class="reading subject-guide"><summary>本科準備方向</summary><div class="markdown lazy-math"><p>只有北科每年考，出在「計算機概論」卷，占該校配分 8.4%。中央 106–112 學年每年都考，占 1.3%。共 18 考次。</p>
+<ul>
+<li><p><strong>必考</strong>：網際網路協定（Internet Protocol，IP）位址、子網路與封包格式，出現率 50.0%，北科 7/10、中央 2/7。要會由位址與遮罩算網路位址與可用主機數。</p></li>
+<li><p><strong>常考</strong>：應用層協定（北科 5/10）、延遲與吞吐量計算（北科 5/10）、傳輸層的連線與壅塞控制（北科 4/10）、乙太網路與交換器（中央 3/7、北科 2/10）。</p></li>
+<li><p><strong>北科還考</strong>：網路分層與封裝、路由與封包轉送、媒體存取與無線網路，各 4/10。</p></li>
+</ul></div></details>
+  <section class="subject-tools" aria-label="考點索引">
+    <div class="controls-bar">
+      <label>單元索引 <select id="unit-filter"><option value="">全部單元</option><option value="net.internet">網路層</option><option value="net.application">應用層</option><option value="net.basic">網路基礎</option><option value="net.transport">傳輸層</option><option value="net.link">資料鏈結層</option><option value="net.physical">實體層</option><option value="net.misc">其他</option></select></label>
+      <label>搜尋考點 <input type="search" id="topic-search" placeholder="輸入考點名稱"></label>
+    </div>
+    <div class="controls-bar"><strong>模擬器</strong><a class="btn" href="#subnet">子網切割</a></div>
+  </section>
+  <p class="small muted">出現率是所選學校有考該考點的考次比例。各校色格可對照各自的出現率。</p>
+  <p id="topics-empty" hidden>找不到符合條件的考點。</p>
+  <section class="topic-tier"><h2>必考 <span class="tier-count">1</span></h2><div class="tier-cards">
+<details class="topic reading" id="net.internet.addressing" data-topic-id="net.internet.addressing" data-unit="net.internet">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.5">50%</strong> · <span class="selected-hits">所選學校命中 9/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">網路層 · 配分占比 15%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="1" title="29%">29%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="4" title="70%">70%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.internet.addressing-quick-tab" role="tab" aria-selected="true" aria-controls="net.internet.addressing-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.internet.addressing-concept-tab" role="tab" aria-selected="false" aria-controls="net.internet.addressing-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.internet.addressing-history-tab" role="tab" aria-selected="false" aria-controls="net.internet.addressing-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.internet.addressing-practice-tab" role="tab" aria-selected="false" aria-controls="net.internet.addressing-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-quick" role="tabpanel" aria-labelledby="net.internet.addressing-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>切割 <code>/16</code> 或 <code>/24</code> 網段為 $K$ 個等大子網路（求遮罩、前綴、各子網位址與廣播位址）</strong>　依序四步：(1) 算借位元 $s = \lceil \log_2 K \rceil$ 與新前綴 $p_1 = p_0 + s$；(2) 算跨距 $2^{8 - b}$ 與遮罩值 $256 - 2^{8 - b}$；(3) 從原網路位址起每次加跨距列出各子網路的網路位址，再將「下一個子網位址減 $1$」即得當前子網廣播位址；(4) 用 $2^{32 - p_1} - 2$ 核對單一子網可用主機數，切記網路位址與廣播位址皆不可指派給主機。</p></li>
+<li><p><strong>判斷 IPv6 特性是非／複選題</strong>　迅速核對五項標準答案：位址 $128$ 位元（$4$ 倍）、固定標頭 $40$ 位元組（$2$ 倍）、無廣播位址、禁止路由器分段、無標頭校驗和且現行標準（RFC 8200／RFC 8504）不強制 IPsec。</p></li>
+<li><p><strong>由 IPv6 LLA 反推 $48$ 位元 MAC 位址</strong>　先確認介面識別碼確實以修改版 EUI-64 生成，再補全後 $64$ 位元的省略零，確認中間是否為 <code>ff:fe</code>，刪去 <code>ff:fe</code> 後將第一個位元組與 <code>0x02</code> 做 XOR 得原始 MAC 位址。</p></li>
+<li><p><strong>判斷何種網路設備會遞減 TTL 與基本位元長度題</strong>　牢記 IPv4 位址 $32$ 位元、IPv6 位址 $128$ 位元；第三層轉送才遞減 TTL。交換器執行第二層橋接時不會遞減 TTL。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「IPv6 位址為 IPv4 的 $4$ 倍」與「IPv6 標頭為 IPv4 的 $2$ 倍」的差別</strong>：$128 / 32 = 4$ 指的是位址長度；$40 / 20 = 2$ 指的才是基本標頭長度，考題常故意將兩者互換。</p></li>
+<li><p><strong>「子網路總位址數 $2^h$」與「可用主機位址數 $2^h - 2$」的差別</strong>：每個子網路都必須扣除網路位址與廣播位址各 $1$ 個，因此將 <code>/16</code>（$65{,}536$ 個位址）切成 $32$ 個 <code>/21</code> 子網路後，可用主機總數是 $32 \times 2{,}046 = 65{,}472$，而非 $65{,}536$。</p></li>
+<li><p><strong>「路由器（Layer 3）」與「交換器／集線器（Layer 2 / Layer 1）」對 TTL 的影響</strong>：封包經過交換器或集線器時 TTL 維持不變，IPv4 每次第三層轉送將 TTL 至少減 $1$。</p></li>
+<li><p><strong>「EUI-64 反推 MAC 時忘記反轉 U/L 位元」</strong>：直接把 <code>ff:fe</code> 拿掉還不夠，必須將首個位元組的第二低位元（<code>0x02</code>）再反轉一次，才會還原網卡原先用於生成修改版 EUI-64 的 MAC 位址。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-concept" role="tabpanel" aria-labelledby="net.internet.addressing-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>網際網路協定第四版（Internet Protocol version 4，IPv4）位址與無類別網域間路由（Classless Inter-Domain Routing，CIDR）</strong>：IPv4 位址長 <strong>$32$ 位元</strong>（$4$ 個八位元組，以點分十進位表示）。CIDR 以 <code>a.b.c.d/x</code> 表示，前 $x$ 位元為網路前綴（subnet prefix），後 $32 - x$ 位元為主機識別碼（host ID）；路由器轉送封包時依<strong>最長前綴匹配（longest prefix matching）</strong>選擇路由表項目。</p></li>
+<li><p><strong>子網路切割（subnetting）</strong>：欲從前綴長度為 $p_0$ 的區塊取得至少 $K$ 個等大的子網路，可向主機部分借用 $s = \lceil \log_2 K \rceil$ 個位元，產生 $2^s$ 個子網路。整個區塊恰好切為 $K$ 個等大區塊時，$K$ 須為 2 的冪。新前綴長度為 $p_1 = p_0 + s$，每個子網路剩餘 $h = 32 - p_1$ 個主機位元。一般多重存取子網路保留兩個特殊位址：主機位元全為 <code>0</code> 的<strong>網路位址（network address）</strong>，以及主機位元全為 <code>1</code> 的<strong>廣播位址（broadcast address）</strong>。</p></li>
+<li><p><strong>存活時間（Time-to-Live，TTL）與轉送設備</strong>：IPv4 標頭的 TTL 欄位（IPv6 中改稱 Hop Limit）用於防止路由迴圈。每次第三層轉送至少將 IPv4 TTL 減 $1$，IPv6 Hop Limit 每跳恰減 $1$。耗盡時丟棄封包，通常回報 ICMP Time Exceeded；第一層設備（集線器 hub、中繼器 repeater）與第二層設備（交換器 switch、橋接器 bridge）不解析網路層標頭，<strong>不會遞減 TTL</strong>。</p></li>
+<li><p><strong>網際網路協定第六版（Internet Protocol version 6，IPv6）設計重點（Kurose &amp; Ross 第 4 章）</strong>：</p>
+<ul>
+<li><p>IPv6 位址長 <strong>$128$ 位元</strong>（以 $8$ 組 $16$ 位元十六進位表示，支援前導零省略與最多一次 <code>::</code> 連續零壓縮）。</p></li>
+<li><p>IPv6 基本標頭固定為 <strong>$40$ 位元組</strong>（為 IPv4 最小基本標頭 $20$ 位元組的 <strong>兩倍</strong>），移除了標頭校驗和（header checksum）與可變選項欄位，加速路由器轉送。</p></li>
+<li><p>IPv6 <strong>不支援廣播（broadcast）</strong>位址（改用群播 multicast，另支援單播 unicast 與任播 anycast），且<strong>禁止中間路由器進行封包分段與重組</strong>（只有來源節點可分段，目的節點負責重組，路由器遇過大封包時直接丟棄並回傳 ICMPv6 Packet Too Big）。</p></li>
+<li><p>依現行網際網路工程任務組（Internet Engineering Task Force，IETF）標準（RFC 8200 與 RFC 8504），網際網路協定安全性（Internet Protocol Security，IPsec）的架構支援為建議（SHOULD），個別 IPv6 封包可不使用 IPsec。</p></li>
+</ul></li>
+<li><p><strong>IPv6 鏈路本地位址（Link-Local Address，LLA）與 EUI-64（Extended Unique Identifier-64）介面識別碼</strong>：LLA 位於 <code>FE80::/10</code>。若介面識別碼是由 $48$ 位元媒體存取控制（Media Access Control，MAC）位址以修改版 EUI-64 生成，轉換方式為——於 MAC 位址前 $24$ 位元與後 $24$ 位元之間插入 <code>FF:FE</code>，並將第一個位元組的次低位元（Universal/Local 位元，遮罩 <code>0x02</code>）反轉。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>IPv4 子網路切割核心公式（設原前綴長度 $p_0$、欲取得至少 $K$ 個等大子網路、借位元數 $s = \lceil \log_2 K \rceil$、新前綴長度 $p_1 = p_0 + s$、主機位元數 $h = 32 - p_1$）：</p>
+<ul>
+<li><p>新子網路個數：$2^s$</p></li>
+<li><p>每個子網路總位址數：$2^h$；<strong>可用主機位址數</strong>：$2^h - 2$（限 $h\ge2$ 的一般子網路。點對點連線可用 <code>/31</code> 的兩個位址，<code>/32</code> 則代表單一位址）</p></li>
+<li><p>全部 $2^s$ 個子網路加總的可用主機位址總數：$2^s (2^h - 2) = 2^{32 - p_0} - 2^{s + 1}$</p></li>
+<li><p>落在前綴邊界的八位元組（octet）之子網路遮罩值與跨距（block size，令該八位元組內有 $b$ 個網路位元，$1 \le b \le 8$）： $$\text{遮罩值} = 256 - 2^{8 - b}, \qquad \text{跨距} = 2^{8 - b}$$</p></li>
+</ul></li>
+<li><p>IPv4 與 IPv6 關鍵規格比較表：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">比較項目</th><th scope="col">IPv4</th><th scope="col">IPv6</th></tr></thead><tbody><tr><td>位址長度</td><td><strong>$32$ 位元</strong>（$4$ 位元組）</td><td><strong>$128$ 位元</strong>（$16$ 位元組，IPv4 的 $4$ 倍）</td></tr><tr><td>基本標頭長度</td><td>$20$ 位元組（含選項最長 $60$ 位元組）</td><td><strong>固定 $40$ 位元組</strong>（IPv4 最小標頭的 $2$ 倍）</td></tr><tr><td>廣播位址</td><td>支援</td><td><strong>不支援</strong>（改用群播）</td></tr><tr><td>中間路由器分段</td><td>支援</td><td><strong>禁止</strong>（僅來源節點可分段）</td></tr><tr><td>標頭校驗和</td><td>有（每跳修改 TTL 後須重算）</td><td><strong>移除</strong>（仰賴傳輸層與鏈路層校驗）</td></tr><tr><td>跳數限制欄位</td><td>Time-to-Live（TTL）</td><td>Hop Limit</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>由修改版 EUI-64 的 IPv6 LLA 反推 $48$ 位元 MAC 位址</strong>（例如 <code>FE80::0288:ccff:fe12:3456</code>）：</p>
+<ol start="1">
+<li><p>取出後 $64$ 位元介面識別碼：<code>0288:ccff:fe12:3456</code>。</p></li>
+<li><p>移除正中央的 <code>ff:fe</code>：<code>02:88:cc:12:34:56</code>。</p></li>
+<li><p>將第一個位元組與 <code>0x02</code> 做互斥或（XOR）反轉 U/L 位元：<code>0x02 ^ 0x02 = 0x00</code> $\implies$ MAC 位址為 <code>00:88:cc:12:34:56</code>。</p></li>
+</ol></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-history" role="tabpanel" aria-labelledby="net.internet.addressing-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-practice" role="tabpanel" aria-labelledby="net.internet.addressing-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.internet.addressing-1" data-solution-id="net.internet.addressing-1">
+  <h4>IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）</h4>
+  <p class="provenance">北科 115 學年 · 題號 9 · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/4382/115CI01.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>某機構獲配一個網際網路協定第四版（Internet Protocol version 4，IPv4）位址區塊 <code>10.10.0.0/16</code>。為了隔離不同部門的網路流量，網路管理員將此區塊均分為 $32$ 個大小相同的子網路（編號依序為 Subnet 0 至 Subnet 31）。請從下列八項敘述中選出四項正確的選項。</p>
+<ul>
+<li><p>(1) 切割後各子網路的新前綴長度（prefix length）為 <code>/22</code>。</p></li>
+<li><p>(2) 每個新子網路的子網路遮罩（subnet mask）為 <code>255.255.248.0</code>。</p></li>
+<li><p>(3) 每個子網路最多可支援 $2{,}046$ 個有效的主機網際網路協定位址（host IP address）。</p></li>
+<li><p>(4) 第二個子網路（Subnet 1）的網路位址（network address）為 <code>10.10.8.0</code>。</p></li>
+<li><p>(5) 位址 <code>10.10.15.255</code> 是第二個子網路（Subnet 1）中可指派給一般主機使用的有效位址。</p></li>
+<li><p>(6) 為了切出 $32$ 個子網路，必須向原本 <code>/16</code> 網段的主機識別碼（host ID）借用 $6$ 個位元。</p></li>
+<li><p>(7) 第一個子網路（Subnet 0）的廣播位址（broadcast address）為 <code>10.10.7.255</code>。</p></li>
+<li><p>(8) 所有 $32$ 個子網路加總後的可用主機位址總數為 $65{,}536$。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 計算子網路切割後的關鍵參數</h5>
+<p>依無類別網域間路由（Classless Inter-Domain Routing，CIDR）規則，原位址區塊為 <code>10.10.0.0/16</code>，網路前綴長度 $p_0 = 16$ 位元，主機部分為 $32 - 16 = 16$ 位元。</p>
+<ol start="1">
+<li><p><strong>向主機部分借用的位元數 $s$</strong>： 要均分為 $32$ 個子網路，需滿足 $2^s = 32$，解得： $$s = \log_2 32 = 5\ \text{位元}$$</p></li>
+<li><p><strong>新前綴長度 $p_1$</strong>： $$p_1 = 16 + 5 = 21 \implies \text{前綴為 } \texttt{/21}$$</p></li>
+<li><p><strong>新子網路遮罩</strong>： 前 $21$ 個位元為 <code>1</code>，後 $11$ 個位元為 <code>0</code>： $$\underbrace{11111111}_{255}.\underbrace{11111111}_{255}.\underbrace{11111000}_{248}.\underbrace{00000000}_{0} = \texttt{255.255.248.0}$$ 其中第三個八位元組（octet）為 $128 + 64 + 32 + 16 + 8 = 248$，子網路跨距（block size）為 $256 - 248 = 8$（即 $2^{24 - 21} = 2^3 = 8$）。</p></li>
+<li><p><strong>每個子網路的主機位元數與位址數量</strong>：</p>
+<ul>
+<li><p>每個子網路的主機位元數：$h = 32 - 21 = 11$ 位元。</p></li>
+<li><p>每個子網路的總位址數：$2^{11} = 2{,}048$ 個。</p></li>
+<li><p>扣除全 <code>0</code>（網路位址）與全 <code>1</code>（廣播位址）後，每個子網路的<strong>可用主機位址數</strong>： $$2^{11} - 2 = 2{,}048 - 2 = 2{,}046$$</p></li>
+<li><p>全部 $32$ 個子網路加總後的<strong>可用主機位址總數</strong>： $$32 \times 2{,}046 = 65{,}472$$</p></li>
+</ul></li>
+<li><p><strong>前兩個子網路的位址範圍</strong>（第三個八位元組每次遞增 $8$）：</p></li>
+</ol>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">子網路編號</th><th scope="col">網路位址</th><th scope="col">可指派主機位址範圍</th><th scope="col">廣播位址</th></tr></thead><tbody><tr><td>Subnet 0（第一個）</td><td><code>10.10.0.0/21</code></td><td><code>10.10.0.1</code> $\sim$ <code>10.10.7.254</code></td><td><code>10.10.7.255</code></td></tr><tr><td>Subnet 1（第二個）</td><td><code>10.10.8.0/21</code></td><td><code>10.10.8.1</code> $\sim$ <code>10.10.15.254</code></td><td><code>10.10.15.255</code></td></tr></tbody></table></div>
+<h5>2. 逐項檢驗敘述</h5>
+<ul>
+<li><p><strong>(1) 錯誤</strong>：新前綴長度應為 <code>/21</code>，而非 <code>/22</code>。</p></li>
+<li><p><strong>(2) 正確</strong>：<code>/21</code> 對應的子網路遮罩確為 <code>255.255.248.0</code>。</p></li>
+<li><p><strong>(3) 正確</strong>：每個 <code>/21</code> 子網路有 $2^{11} - 2 = 2{,}046$ 個有效主機位址。</p></li>
+<li><p><strong>(4) 正確</strong>：Subnet 1 的網路位址為 <code>10.10.8.0</code>。</p></li>
+<li><p><strong>(5) 錯誤</strong>：<code>10.10.15.255</code> 在 Subnet 1 中主機位元（後 $11$ 位元）全為 <code>1</code>，是 Subnet 1 的<strong>廣播位址</strong>，不可指派給一般主機。</p></li>
+<li><p><strong>(6) 錯誤</strong>：$32 = 2^5$，只需借用 $5$ 個位元，而非 $6$ 個位元（借 $6$ 位元會切出 $64$ 個子網路）。</p></li>
+<li><p><strong>(7) 正確</strong>：Subnet 0 涵蓋 <code>10.10.0.0</code> 至 <code>10.10.7.255</code>，故其廣播位址為 <code>10.10.7.255</code>。</p></li>
+<li><p><strong>(8) 錯誤</strong>：$65{,}536 = 2^{16}$ 是原本 <code>/16</code> 區塊的<strong>總位址數</strong>；每個子網路皆須保留 $2$ 個特殊位址（網路位址與廣播位址），實際可用主機總數為 $32 \times 2{,}046 = 65{,}472$（各子網路合計保留 $32 \times 2 = 64$ 個位址）。</p></li>
+</ul><h4>答案</h4><p><strong>(2)、(3)、(4)、(7)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤將 $32 = 2^5$ 算成借用 $6$ 位元</strong>：把 $2^5 = 32$ 錯記為 $2^6$，會連帶將前綴誤判為 <code>/22</code>（選項 (1) 與 (6) 皆為此陷阱）。</p></li>
+<li><p><strong>將子網路的廣播位址當成可指派主機位址</strong>：看見 <code>10.10.15.255</code> 落在 Subnet 1 的區間內就以為可分配給主機，忽略主機部全 <code>1</code>（最後一個位址）保留給子網路廣播使用。</p></li>
+<li><p><strong>混淆「總位址數」與「可用主機位址總數」</strong>：切割為 $32$ 個子網路後，每個子網路都必須各自扣除網路位址與廣播位址各 $1$ 個，因此可用主機總數為 $65{,}536 - 64 = 65{,}472$，不會維持 $65{,}536$。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.internet.addressing-1"></div>
+</article>
+<article class="exercise" id="q-net.internet.addressing-2" data-solution-id="net.internet.addressing-2">
+  <h4>IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）</h4>
+  <p class="provenance">中央 109 學年 · 題號 12 · 5 分 · <a href="https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_109_02.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>關於網際網路協定第六版（Internet Protocol version 6，IPv6）的設計規範，假設依據現行網際網路工程任務組（Internet Engineering Task Force，IETF）IPv6 標準（RFC 8200 與 RFC 8504）判斷，下列哪些敘述正確？（複選題，選出所有正確選項）</p>
+<ul>
+<li><p>(A) IPv6 封包基本標頭（header）的長度是網際網路協定第四版（Internet Protocol version 4，IPv4）基本標頭長度的四倍。</p></li>
+<li><p>(B) IPv6 不支援廣播（broadcast）位址型別。</p></li>
+<li><p>(C) IPv6 協定規範強制要求支援網際網路協定安全性（Internet Protocol Security，IPsec）。</p></li>
+<li><p>(D) IPv6 不允許中間路由器（router）對封包進行分段（fragmentation）。</p></li>
+<li><p>(E) 以上皆非。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Kurose &amp; Ross《Computer Networking: A Top-Down Approach》與現行 IETF 標準（RFC 8200、RFC 8504），逐一檢驗各選項：</p>
+<ul>
+<li><p><strong>選項 (A) 錯誤</strong>：</p>
+<ul>
+<li><p>IPv4 不含選項欄位（options）的基本標頭長度為 $20$ 位元組（bytes），而 IPv6 採用固定長度的基本標頭，長度為 $40$ 位元組。</p></li>
+<li><p>因此 IPv6 基本標頭長度是 IPv4 基本標頭長度的 <strong>兩倍</strong>（$40 / 20 = 2$），而非四倍。</p></li>
+<li><p>呈現四倍關係的是「IP 位址長度」（IPv6 位址為 $128$ 位元，IPv4 位址為 $32$ 位元，$128 / 32 = 4$），兩者不可混淆。</p></li>
+</ul></li>
+<li><p><strong>選項 (B) 正確</strong>：</p>
+<ul>
+<li><p>IPv6 定義了三種位址型別：單播（unicast）、群播（multicast）與任播（anycast），沒有廣播（broadcast）位址型別。原本在 IPv4 中依賴廣播的功能（例如位址解析），在 IPv6 中皆改由特定範圍的群播位址（如全節點群播位址 <code>FF02::1</code> 或請求節點群播位址（solicited-node multicast address））實現。</p></li>
+</ul></li>
+<li><p><strong>選項 (C) 錯誤</strong>：</p>
+<ul>
+<li><p>早期 IPv6 節點需求文件（RFC 4294，2006 年）曾要求節點必須實作 IPsec，然而後續修訂之標準（RFC 6434、RFC 8504）已將 IPsec 支援降級為「建議（SHOULD）」而非「強制（MUST）」；核心協定規範 RFC 8200 本身亦未強制要求 IPv6 封包必須啟用 IPsec（實務上許多資源受限裝置並不強制實作 IPsec）。</p></li>
+</ul></li>
+<li><p><strong>選項 (D) 正確</strong>：</p>
+<ul>
+<li><p>為簡化路由器處理流程並提升轉送效能，IPv6 明確<strong>禁止中間路由器執行封包分段與重組</strong>。分段只能由<strong>來源節點</strong>進行，重組由<strong>分段標頭所屬封包的目的節點</strong>進行；若路由器收到大於輸出鏈路最大傳輸單元（Maximum Transmission Unit，MTU）的 IPv6 封包，路由器會直接丟棄該封包，並回傳「Packet Too Big」的網際網路控制訊息協定第六版（Internet Control Message Protocol version 6，ICMPv6）錯誤訊息，通知來源端改送較小的封包（即路徑 MTU 探索，Path MTU Discovery）。</p></li>
+</ul></li>
+<li><p><strong>選項 (E) 錯誤</strong>：因 (B) 與 (D) 正確，故 (E) 錯誤。</p></li>
+</ul><h4>答案</h4><p><strong>(B)、(D)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>將「IPv6 位址長度為 IPv4 的四倍」誤記成「標頭長度為四倍」</strong>：位址確實是 $128\text{ bits} = 4 \times 32\text{ bits}$，但標頭因移除了校驗和（checksum）、分段欄位與可變選項，固定為 $40\text{ bytes} = 2 \times 20\text{ bytes}$。</p></li>
+<li><p><strong>沿用舊版教材誤以為 IPv6 強制要求 IPsec</strong>：早期 RFC 4294 曾將 IPsec 列為強制實作項目，但自 RFC 6434（2011 年）與現行 RFC 8200／RFC 8504 起皆已改為非強制，且 IPsec 本身在 IPv4 與 IPv6 上均可選擇性部署。</p></li>
+<li><p><strong>誤以為 IPv6 完全不能分段</strong>：IPv6 只是禁止<strong>中間路由器</strong>分段；<strong>來源主機</strong>仍可透過 IPv6 的分段擴充標頭（Fragment Extension Header）在發送前先行分段，由目的主機負責重組。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.internet.addressing-2"></div>
+</article></div></div>
+</details></div></section><section class="topic-tier"><h2>常考 <span class="tier-count">4</span></h2><div class="tier-cards">
+<details class="topic reading" id="net.application.protocols" data-topic-id="net.application.protocols" data-unit="net.application">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.3333">33%</strong> · <span class="selected-hits">所選學校命中 6/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">應用層 · 配分占比 10%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="1" title="14%">14%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="3" title="50%">50%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.application.protocols-quick-tab" role="tab" aria-selected="true" aria-controls="net.application.protocols-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.application.protocols-concept-tab" role="tab" aria-selected="false" aria-controls="net.application.protocols-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.application.protocols-history-tab" role="tab" aria-selected="false" aria-controls="net.application.protocols-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.application.protocols-practice-tab" role="tab" aria-selected="false" aria-controls="net.application.protocols-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-quick" role="tabpanel" aria-labelledby="net.application.protocols-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>對應四大應用服務（電郵、網頁、檔案傳輸、網路管理）的標準協定</strong>　直接對應：電郵寫 <strong>SMTP</strong>（並補上收信 <strong>POP3 / IMAP</strong>）、網頁寫 <strong>HTTP / HTTPS</strong>、檔案傳輸寫 <strong>FTP</strong>（可補充 TFTP / SFTP）、網路管理寫 <strong>SNMP</strong>。</p></li>
+<li><p><strong>簡答 DNS 與 ARP 各自功能</strong>　DNS 必寫「將網域名稱（hostname）對應至 IP 位址，為分散式階層資料庫」；ARP 必寫「將同一區域網路內已知之 IP 位址解析為對應的 MAC 硬體位址」。</p></li>
+<li><p><strong>複選判斷現代網路與標準組織敘述（Web 3.0、SDN、DNS、IETF）</strong>　逐一檢查四個關鍵字：Web 3.0 $\to$ 去中心化（正確）；SDN $\to$ 邏輯集中式（稱去中心化即錯誤）；DNS $\to$ 分散式階層資料庫（正確）；IETF $\to$ 制訂網際網路協定標準（正確）。</p></li>
+<li><p><strong>解釋 SNMP <code>GetNextRequest</code> 意義與適用情境</strong>　答題須涵蓋兩點：(1) 回傳指定 OID 之後依字典序排列的下一個 MIB 物件及其數值；(2) 適用於遍歷未知列數或動態索引的 MIB 表格（例如路由器轉發表、介面統計表），讓管理站連續發出 <code>GetNextRequest</code> 完成整個表格掃描。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「DNS（應用層）」與「位址解析協定（Address Resolution Protocol，ARP，鏈路層／網路層介面）」的功能差別</strong>：DNS 將<strong>主機網域名稱</strong>解析為 <strong>IP 位址</strong>（跨越全球網際網路）；ARP 則是將同一區域網路內的 <strong>IPv4 位址</strong>解析為<strong>媒體存取控制（MAC）位址</strong>（僅限單一廣播網域）。</p></li>
+<li><p><strong>「SMTP」與「SNMP」的差別</strong>：僅一字之差——<strong>SMTP</strong>（Simple <strong>Mail</strong> Transfer Protocol）負責電子郵件傳送；<strong>SNMP</strong>（Simple <strong>Network Management</strong> Protocol）負責網路設備管理與監控。</p></li>
+<li><p><strong>「SDN 控制平面」與「傳統路由／Web 3.0」的集中／去中心化差別</strong>：SDN 的核心是<strong>邏輯上集中式</strong>控制平面，<strong>不是</strong>去中心化；傳統逐路由器控制（如 OSPF、BGP）由各路由器各自交換資訊並計算路由。</p></li>
+<li><p><strong>「SNMP <code>GetRequest</code>」與「<code>GetNextRequest</code>」的差別</strong>：<code>GetRequest</code> 須明確知道目標物件的精確 OID 才能讀取該值；<code>GetNextRequest</code> 會回傳指定 OID 在字典序中的<strong>下一個</strong>可存取的物件實例，因此無須預先知道資料表鍵值或大小即可逐筆遍歷整個 MIB 表格。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-concept" role="tabpanel" aria-labelledby="net.application.protocols-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>應用層協定與架構（Kurose &amp; Ross 第 2 章）</strong>：應用層協定定義執行於不同端系統（end systems）上之應用程式行程交換訊息的格式、語意與規則；許多網際網路協定標準由<strong>網際網路工程任務組（Internet Engineering Task Force，IETF）</strong>制訂，以 RFC（Request for Comments）發布。RFC 也涵蓋資訊性、實驗性等類別。</p></li>
+<li><p><strong>網域名稱系統（Domain Name System，DNS）</strong>：DNS 是一個<strong>分散式且階層式（distributed, hierarchical）的資料庫</strong>（分為根伺服器 root、頂級網域伺服器 TLD、權威伺服器 authoritative，另搭配本地 DNS 伺服器與快取），核心功能是將人類易讀的主機名稱（hostname）解析對應為網際網路協定（Internet Protocol，IP）位址，同時亦支援主機別名（CNAME）、郵件伺服器對應（MX）與負載分配。傳統 DNS 使用 UDP 或 TCP 的連接埠 53。一般查詢常用 UDP，也可直接用 TCP；若收到截斷回覆，可改用 TCP 重試。完整區域傳送使用 TCP。</p></li>
+<li><p><strong>全球資訊網與電子郵件協定</strong>：</p>
+<ul>
+<li><p><strong>超文本傳輸協定（Hypertext Transfer Protocol，HTTP）</strong>為無狀態（stateless）的請求／回應協定，明文 HTTP 預設使用連接埠 80；經傳輸層安全協定（Transport Layer Security，TLS）保護的 HTTPS 預設使用 443。HTTP/1.1 與 HTTP/2 通常使用 TCP，HTTP/3 使用 QUIC（UDP）。</p></li>
+<li><p>電子郵件採分工架構：<strong>簡易郵件傳輸協定（Simple Mail Transfer Protocol，SMTP）</strong>為推送（push）協定，負責將郵件由寄件端傳送至郵件伺服器及於伺服器間轉寄（伺服器間轉寄 TCP 25，郵件提交 TCP 587）；<strong>郵局協定第三版（Post Office Protocol version 3，POP3，TCP 110）</strong>與<strong>網際網路訊息存取協定（Internet Message Access Protocol，IMAP，TCP 143）</strong>則為拉取（pull）存取協定，供收件者從伺服器讀取信件（IMAP 支援伺服器端資料夾同步）。</p></li>
+</ul></li>
+<li><p><strong>檔案傳輸與網路管理協定</strong>：</p>
+<ul>
+<li><p><strong>檔案傳輸協定（File Transfer Protocol，FTP）</strong>採用<strong>頻外控制（out-of-band control）</strong>，控制與資料分開使用 TCP 連線。控制連至伺服器埠 21。主動模式的資料連線通常由伺服器埠 20 發起，被動模式則由用戶端連至伺服器告知的資料埠，且 FTP 伺服器須維護用戶端狀態（stateful）。</p></li>
+<li><p><strong>簡易網路管理協定（Simple Network Management Protocol，SNMP）</strong>用於管理站（managing server）向受管裝置代理程式（agent）查詢與設定管理資訊庫（Management Information Base，MIB）物件（預設使用 UDP 161 查詢／設定、UDP 162 接收陷阱通知 trap）。其中 <strong><code>GetNextRequest</code></strong> 訊息用來取得在指定物件識別碼（Object Identifier，OID）之後，依字典序排序的下一個可存取物件實例及其值，特別適合在管理站事先不知道完整表格列數或索引時，循序走訪（walk）整個 MIB 表格。</p></li>
+</ul></li>
+<li><p><strong>現代網路架構觀念（SDN 與 Web 3.0）</strong>：<strong>軟體定義網路（Software-Defined Networking，SDN）</strong>將控制平面與資料平面分離，採<strong>邏輯上集中式（logically centralized）</strong>的遠端控制器統一計算轉發表並下發至各交換器（相對於傳統每路由器的去中心化控制）；<strong>Web 3.0（Web3）</strong>若指區塊鏈語境下的 Web3，目標是讓網站服務與資料控制更去中心化。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>網際網路常見應用層協定速查表（依 Kurose &amp; Ross）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">應用服務</th><th scope="col">標準協定</th><th scope="col">傳輸層協定</th><th scope="col">熟知連接埠</th><th scope="col">關鍵特性</th></tr></thead><tbody><tr><td>網頁服務</td><td>HTTP / HTTPS</td><td>TCP（HTTP/3 用 UDP/QUIC）</td><td>80 / 443</td><td>無狀態、拉取協定；HTTP 明文、HTTPS 經 TLS 加密</td></tr><tr><td>電子郵件（寄送）</td><td>SMTP</td><td>TCP</td><td>25（提交 587）</td><td>推送協定，伺服器間轉寄</td></tr><tr><td>電子郵件（收信）</td><td>POP3 / IMAP</td><td>TCP</td><td>110 / 143</td><td>拉取／存取協定；IMAP 支援多裝置雲端同步</td></tr><tr><td>檔案傳輸</td><td>FTP、TFTP</td><td>TCP（TFTP 用 UDP）</td><td>FTP 控制 21、主動資料來源預設 20；TFTP 初始請求 69</td><td>頻外雙連線、具狀態（stateful）</td></tr><tr><td>網域名稱解析</td><td>DNS</td><td>UDP 或 TCP</td><td>53</td><td>分散式階層資料庫、主機名稱與位址解析</td></tr><tr><td>網路管理</td><td>SNMP</td><td>UDP</td><td>161（查詢）、162（Trap）</td><td>讀寫 MIB；<code>GetNextRequest</code> 用於循序走訪表格</td></tr><tr><td>動態位址配置</td><td>DHCP（Dynamic Host Configuration Protocol）</td><td>UDP</td><td>67（伺服）、68（用戶）</td><td>自動配發 IP、子網遮罩、預設閘道與 DNS 伺服器位址</td></tr><tr><td>遠端安全登入</td><td>SSH（Secure Shell）</td><td>TCP</td><td>22</td><td>加密遠端連線（取代明文 Telnet TCP 23）</td></tr></tbody></table></div>
+<ul>
+<li><p>DNS 查詢模式比較：<strong>遞迴查詢（recursive query）</strong>由被詢問伺服器負責一路查到底再回傳最終答案（通常用於主機向本地 DNS 查詢）；<strong>迭代查詢（iterative query）</strong>由被詢問伺服器直接回覆下一層參考伺服器位址，由查詢端逐層詢問（通常用於本地 DNS 依序向 Root $\to$ TLD $\to$ Authoritative 查詢）。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-history" role="tabpanel" aria-labelledby="net.application.protocols-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-practice" role="tabpanel" aria-labelledby="net.application.protocols-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.application.protocols-1" data-solution-id="net.application.protocols-1">
+  <h4>應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）</h4>
+  <p class="provenance">中央 112 學年 · 題號 13 · 5 分 · <a href="https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_112_02.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>關於現代電腦網路架構與相關標準技術，此處 Web 3.0 指主張去中心化的 Web3。下列哪些敘述正確？（複選題，選出所有正確選項）</p>
+<ul>
+<li><p>(A) Web 3.0 的核心目標在於建立一個更加去中心化（decentralized）的網際網路。</p></li>
+<li><p>(B) 軟體定義網路（Software-Defined Networking，SDN）採用去中心化（decentralized）架構。</p></li>
+<li><p>(C) 網域名稱系統（Domain Name System，DNS）是一個分散式（distributed）且具階層式（hierarchical）結構的資料庫。</p></li>
+<li><p>(D) 網際網路標準是由網際網路工程任務組（Internet Engineering Task Force，IETF）負責制訂。</p></li>
+<li><p>(E) 以上皆非。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ul>
+<li><p><strong>選項 (A) 正確</strong>：</p>
+<ul>
+<li><p>Web 3.0（亦常稱 Web3）相對於由大型平台集中掌控資料與服務的 Web 2.0，強調透過區塊鏈（blockchain）、點對點網路（peer-to-peer）與密碼學驗證等機制，減少對單一中心化中介機構的依賴，打造更去中心化的網際網路生態。</p></li>
+</ul></li>
+<li><p><strong>選項 (B) 錯誤</strong>：</p>
+<ul>
+<li><p>傳統的每路由器控制（per-router control）架構才是由各台路由器獨立執行路由演算法、彼此交換訊息的去中心化控制平面；相對地，<strong>軟體定義網路（SDN）將控制平面與資料平面分離，並以「邏輯上集中式（logically centralized）」的遠端控制器（remote controller）統一計算轉發表，再下發至各台封包交換器／路由器執行轉送</strong>。因此稱 SDN 架構為去中心化並不正確。</p></li>
+</ul></li>
+<li><p><strong>選項 (C) 正確</strong>：</p>
+<ul>
+<li><p>網域名稱系統（DNS）為了避免單點故障、流量瓶頸與管理擴展性問題，設計為<strong>分散式且階層式的資料庫</strong>，由上而下分為根名稱伺服器（root DNS servers）、頂級網域名稱伺服器（top-level domain servers，TLD servers）與權威名稱伺服器（authoritative DNS servers），分別管理不同層級的網域名稱與網際網路協定（IP）位址對應。</p></li>
+</ul></li>
+<li><p><strong>選項 (D) 正確</strong>：</p>
+<ul>
+<li><p>網際網路協定標準（例如傳輸控制協定 TCP、網際網路協定 IP、超文本傳輸協定 HTTP、簡易郵件傳輸協定 SMTP 等）由<strong>網際網路工程任務組（IETF）</strong>負責制訂，其協定標準以 RFC（Request for Comments）發布。RFC 也包含資訊性、實驗性等類別。</p></li>
+</ul></li>
+<li><p><strong>選項 (E) 錯誤</strong>：因 (A)、(C)、(D) 皆正確，故 (E) 錯誤。</p></li>
+</ul><h4>答案</h4><p><strong>(A)、(C)、(D)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤將 SDN 的實體容錯部署與其架構特徵混淆</strong>：雖然 SDN 的遠端控制器在實體層面為了效能與容錯可由多台伺服器組成叢集，但從網路架構觀點（Kurose &amp; Ross 第 4、5 章），SDN 的核心特色是「<strong>邏輯上集中式控制平面（logically centralized control plane）</strong>」，與傳統路由器的去中心化（per-router）控制形成對比。</p></li>
+<li><p><strong>將 DNS 誤認為集中式資料庫</strong>：因為所有網域名稱都從根網域 <code>.</code> 往下展開成樹狀階層，容易誤以為 DNS 是集中存放在單一主機；實際上 DNS 資料高度分散於全球成千上萬台伺服器中，同時具備「分散式」與「階層式」兩大特徵。</p></li>
+<li><p><strong>混淆 IETF 與其他標準組織</strong>：網際網路核心協定（RFC）由 IETF 制訂；乙太網路（802.3）與無線區域網路（802.11）等底層區域網路標準則由電機電子工程師學會（Institute of Electrical and Electronics Engineers，IEEE）制訂；全球資訊網標準（如 HTML、CSS）則由全球資訊網協會（World Wide Web Consortium，W3C）制訂。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.application.protocols-1"></div>
+</article>
+<article class="exercise" id="q-net.application.protocols-2" data-solution-id="net.application.protocols-2">
+  <h4>應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）</h4>
+  <p class="provenance">北科 107 學年 · 題號 5(3) · 5 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3436/107aCI01.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>請分別寫出下列四種常見網際網路應用層服務所採用的標準協定名稱（可列出該服務使用的多種標準協定）：</p>
+<ul>
+<li><p>(a) 電子郵件服務（Email service）</p></li>
+<li><p>(b) 網頁服務（Web service）</p></li>
+<li><p>(c) 檔案傳輸（File transfer）</p></li>
+<li><p>(d) 網路管理（Network management）</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依據 Kurose &amp; Ross《Computer Networking: A Top-Down Approach》對網際網路應用層協定的分類，各項服務對應的標準協定如下：</p>
+<ul>
+<li><p><strong>(a) 電子郵件服務（Email service）</strong>：</p>
+<ul>
+<li><p><strong>簡易郵件傳輸協定（Simple Mail Transfer Protocol，SMTP）</strong>：核心郵件推送（push）協定，負責將郵件從寄件者端送至郵件伺服器，以及在郵件伺服器之間轉寄（伺服器間轉寄使用傳輸控制協定（Transmission Control Protocol，TCP）連接埠 25，寄信提交常用 587）。</p></li>
+<li><p><strong>郵局協定第三版（Post Office Protocol version 3，POP3）</strong> 與 <strong>網際網路訊息存取協定（Internet Message Access Protocol，IMAP）</strong>：郵件存取（pull）協定，供收件者從郵件伺服器讀取或下載信件（預設分別使用 TCP 連接埠 110 與 143；此外網頁信箱介面則透過 HTTP／HTTPS 存取）。</p></li>
+</ul></li>
+<li><p><strong>(b) 網頁服務（Web service）</strong>：</p>
+<ul>
+<li><p><strong>超文本傳輸協定（Hypertext Transfer Protocol，HTTP）</strong> 及其加密安全版本 <strong>HTTPS（HTTP over Transport Layer Security，簡稱 HTTP over TLS）</strong>：用於瀏覽器（用戶端）與網頁伺服器之間請求與回傳網頁資源（HTTP 與 HTTPS 的預設連接埠分別為 80 與 443。HTTP/1.1、HTTP/2 通常使用 TCP，HTTP/3 則使用建構在使用者資料報協定（User Datagram Protocol，UDP）上的 QUIC）。</p></li>
+</ul></li>
+<li><p><strong>(c) 檔案傳輸（File transfer）</strong>：</p>
+<ul>
+<li><p><strong>檔案傳輸協定（File Transfer Protocol，FTP）</strong>：標準檔案傳輸協定，以獨立的 TCP 連線傳送控制指令及檔案資料。伺服器的控制埠預設為 21。主動模式下，伺服器通常由 TCP 20 發起資料連線。被動模式下，則由用戶端連至伺服器告知的資料埠。</p></li>
+<li><p>其他檔案傳輸協定包括 <strong>TFTP</strong>（初始請求送往 UDP 69）、<strong>SFTP</strong>（透過安全殼層協定 SSH）與 <strong>FTPS</strong>（以 TLS 保護的 FTP）。</p></li>
+</ul></li>
+<li><p><strong>(d) 網路管理（Network management）</strong>：</p>
+<ul>
+<li><p><strong>簡易網路管理協定（Simple Network Management Protocol，SNMP）</strong>：用於管理站（managing server）監控、查詢與設定網路設備（如路由器、交換器）的狀態與管理資訊庫（Management Information Base，MIB），預設透過 UDP 連接埠 161（查詢／設定）與 162（陷阱通知，trap）傳輸。</p></li>
+<li><p>（註：現代軟體定義與自動化網路組態管理亦常採用 <strong>NETCONF（Network Configuration Protocol）</strong>。）</p></li>
+</ul></li>
+</ul><h4>答案</h4><ul>
+<li><p><strong>(a) 電子郵件服務</strong>：SMTP（寄送／伺服器間傳輸），以及 POP3、IMAP（收信／存取）</p></li>
+<li><p><strong>(b) 網頁服務</strong>：HTTP（與加密版本 HTTPS）</p></li>
+<li><p><strong>(c) 檔案傳輸</strong>：FTP（其他方式包括 TFTP、SFTP、FTPS）</p></li>
+<li><p><strong>(d) 網路管理</strong>：SNMP（現代網路組態管理另含 NETCONF）</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>電子郵件只寫 SMTP 卻忽略收信協定，或誤以為 SMTP 負責收信</strong>：SMTP 是推送（push）協定，只負責將信件送到收件者伺服器；收件者從伺服器取信必須仰賴 POP3 或 IMAP（或透過 Webmail 的 HTTP／HTTPS）。</p></li>
+<li><p><strong>混淆 SNMP 與 SMTP</strong>：兩者縮寫僅差一個字母，<strong>SMTP</strong>（Simple <strong>Mail</strong> Transfer Protocol）用於電子郵件，<strong>SNMP</strong>（Simple <strong>Network Management</strong> Protocol）才用於網路管理。</p></li>
+<li><p><strong>把底層協定誤寫為應用層協定</strong>：例如把網頁服務寫成 TCP/IP，或把網路管理寫成網際網路控制訊息協定（Internet Control Message Protocol，ICMP）；詢問的是應用層服務的標準協定，應填 HTTP／HTTPS 與 SNMP。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.application.protocols-2"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="net.basic.performance" data-topic-id="net.basic.performance" data-unit="net.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">傳輸與傳播延遲、頻寬與吞吐量</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2778">28%</strong> · <span class="selected-hits">所選學校命中 5/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">網路基礎 · 配分占比 11%</span> <span class="trend up" title="近五年較前五年增加 25 個百分點">↑ 25 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="3" title="50%">50%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.basic.performance-quick-tab" role="tab" aria-selected="true" aria-controls="net.basic.performance-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.basic.performance-concept-tab" role="tab" aria-selected="false" aria-controls="net.basic.performance-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.basic.performance-history-tab" role="tab" aria-selected="false" aria-controls="net.basic.performance-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.basic.performance-practice-tab" role="tab" aria-selected="false" aria-controls="net.basic.performance-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-quick" role="tabpanel" aria-labelledby="net.basic.performance-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>符號題：以 $d, p, L, R$ 表示傳播延遲、傳輸時間與端對端延遲</strong>　先對照題目給定的變數名稱（傳播速度可能是 $s$、$p$ 或 $v$），直接寫出 $d_{\text{prop}} = d/p$、$d_{\text{trans}} = L/R$，端對端總延遲（單跳、忽略排隊與處理）為 $L/R + d/p$，並用因次檢查確認單位皆為秒。</p></li>
+<li><p><strong>數值計算題：大檔案經高速鏈路傳輸（含複選判斷）</strong>　第一步將檔案大小化為 bits（注意大寫 B 乘 $8$）；第二步將速率化為 bps、將傳播延遲由毫秒（ms）化為秒（$1\ \text{ms} = 10^{-3}\ \text{s}$，切勿錯算成 $0.1\ \text{s}$）；第三步分別算 $d_{\text{trans}} = L/R$ 與 $d_{\text{total}} = d_{\text{trans}} + d_{\text{prop}}$；第四步檢驗「頻寬加倍」或「檔案減半」敘述時，記得 $d_{\text{prop}}$ 永遠不受 $L$ 與 $R$ 影響。</p></li>
+<li><p><strong>名詞解釋：offered load 與 throughput</strong>　分別寫清定義與單位，並補上「受限於瓶頸鏈路容量與網路壅塞，throughput 恆不大於網路最大容量，且在過載時可能低於 offered load」的關鍵關係。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「傳輸延遲（$L/R$）」與「傳播延遲（$d/s$）」的依賴變數</strong>：傳輸延遲只看封包大小 $L$ 與頻寬 $R$，<strong>與距離 $d$、纜線長度及位元錯誤率（Bit Error Rate，BER）無關</strong>；傳播延遲只看距離 $d$ 與訊號波速 $s$，<strong>與封包大小 $L$ 及頻寬 $R$ 無關</strong>。因此若檔案大小減半，傳輸延遲減半，但傳播延遲完全不變。</p></li>
+<li><p><strong>「頻寬加倍時總傳輸時間的變化」</strong>：若傳輸速率 $R$ 加倍，只有 $d_{\text{trans}} = L/R$ 減半，$d_{\text{prop}}$ <strong>保持不變</strong>！因此總時間不會精確減半（例如原為 $240\ \text{s} + 0.015\ \text{s} = 240.015\ \text{s}$，頻寬加倍後為 $120 + 0.015 = 120.015\ \text{s}$，而非 $120.0075\ \text{s}$）。</p></li>
+<li><p><strong>「位元（b / bit）」與「位元組（B / Byte）」的換算</strong>：<code>12 GB</code> 是大寫 B（位元組），<code>400 Mbps</code> 是小寫 b（位元／秒），兩者相除前一定要將 GB 乘以 $8$ 轉成 bits（$12 \times 8 \times 10^9 = 9.6 \times 10^{10}$ bits），漏乘 $8$ 會差八倍。</p></li>
+<li><p><strong>「提供負載（offered load）」與「吞吐量（throughput）」的差別</strong>：提供負載是「想送多少」，吞吐量是「真正成功送到多少」。輕載且無遺失時吞吐量可接近提供負載；但當提供負載超過網路容量引發嚴重碰撞或壅塞時，吞吐量會飽和甚至下降（壅塞崩潰）。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-concept" role="tabpanel" aria-labelledby="net.basic.performance-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>節點延遲的四個組成（Kurose &amp; Ross 第 1 章）</strong>：在封包交換網路中，一個封包在單一跳躍（hop）所經歷的總節點延遲（total nodal delay）由四個分量相加而成：</p>
+<ol start="1">
+<li><p><strong>處理延遲（processing delay，$d_{\text{proc}}$）</strong>：路由器檢查封包標頭、查轉發表決定輸出鏈路與檢查位元錯誤所需時間。</p></li>
+<li><p><strong>排隊延遲（queuing delay，$d_{\text{queue}}$）</strong>：封包在輸出緩衝區等待前面封包傳輸的時間，高度取決於流量強度（traffic intensity）與網路壅塞程度。</p></li>
+<li><p><strong>傳輸延遲（transmission delay，$d_{\text{trans}}$）</strong>：將整個封包的所有位元推上輸出鏈路所需的時間，僅由封包長度與鏈路傳輸速率決定。</p></li>
+<li><p><strong>傳播延遲（propagation delay，$d_{\text{prop}}$）</strong>：訊號電磁波或光脈衝在物理媒介上從鏈路一端行進至另一端所需的時間，僅由鏈路物理長度與媒介波速決定。</p></li>
+</ol></li>
+<li><p><strong>儲存並轉送（store-and-forward）</strong>：採儲存並轉送的交換設備必須完整接收整個封包的最後一個位元後，才能開始將封包的第一個位元傳送到下一條鏈路。</p></li>
+<li><p><strong>流量強度（traffic intensity）與排隊崩潰</strong>：設封包長度 $L$ 位元、平均到達速率 $a$ 封包／秒、鏈路頻寬 $R$ bps，則流量強度定義為 $La / R$；在常見隨機到達、無限佇列模型中，當負載逼近 $1$ 時，平均排隊延遲急升，部分模型中會趨近無限。有限緩衝區在流量過高或突發時可能滿載並丟棄封包。</p></li>
+<li><p><strong>提供負載（offered load）與吞吐量（throughput）</strong>：</p>
+<ul>
+<li><p><strong>提供負載（offered load）</strong>：來源端（使用者或應用程式）單位時間內試圖送入網路的總資料量（或正規化為鏈路容量的比例）。</p></li>
+<li><p><strong>吞吐量（throughput）</strong>：單位時間內接收端<strong>實際成功接收</strong>的資料速率（單位常為 bps）。在多跳路徑中，無干擾下的端對端吞吐量受限於整條路徑中速率最小的<strong>瓶頸鏈路（bottleneck link）</strong>。</p></li>
+</ul></li>
+<li><p><strong>位元組與位元、十進位與二進位前綴單位換算</strong>：在電腦網路計量（Kurose &amp; Ross 慣例）中，傳輸速率 $R$ 採十進位 SI 前綴（$1\ \text{Kbps} = 10^3\ \text{bps}$、$1\ \text{Mbps} = 10^6\ \text{bps}$、$1\ \text{Gbps} = 10^9\ \text{bps}$），檔案大小若以位元組（Bytes，B）給出，務必先乘以 $8$ 換算成位元（bits）（$1\ \text{Byte} = 8\ \text{bits}$；SI 制下 $1\ \text{GB} = 10^9\ \text{Bytes} = 8 \times 10^9\ \text{bits}$）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>單一鏈路延遲公式（設封包大小 $L$ bits、鏈路速率 $R$ bps、鏈路距離 $d$ m、訊號傳播速度 $s$（或 $p$）m/s）：</p>
+<ul>
+<li><p><strong>傳輸時間（transmission delay）</strong>： $$d_{\text{trans}} = \frac{L}{R}\ \text{（秒）}$$</p></li>
+<li><p><strong>傳播延遲（propagation delay）</strong>： $$d_{\text{prop}} = \frac{d}{s}\ \text{（秒）}$$</p></li>
+<li><p><strong>單一鏈路端對端總延遲</strong>（忽略處理與排隊延遲）： $$d_{\text{end-to-end}} = d_{\text{trans}} + d_{\text{prop}} = \frac{L}{R} + \frac{d}{s}$$</p></li>
+</ul></li>
+<li><p><strong>多跳儲存轉送端對端延遲</strong>：若從來源到目的經過 $N$ 條速率皆為 $R$ 的鏈路（中間有 $N - 1$ 台路由器），忽略處理與排隊延遲：</p>
+<ul>
+<li><p>傳送單一封包：$d_{\text{total}} = N \cdot \dfrac{L}{R} + \sum_{i=1}^{N} d_{\text{prop}, i}$</p></li>
+<li><p>以管線化（pipelining）連續傳送 $P$ 個大小皆為 $L$ 的封包：$d_{\text{total}} = (N + P - 1) \cdot \dfrac{L}{R} + \sum_{i=1}^{N} d_{\text{prop}, i}$</p></li>
+</ul></li>
+<li><p><strong>多跳端對端吞吐量</strong>（假設各鏈路速率為 $R_1, R_2, \dots, R_N$ 且來源持續供給、各鏈路可達標示速率，忽略協定開銷、遺失及其他競爭流量）： $$\text{Throughput} = \min(R_1, R_2, \dots, R_N)$$</p></li>
+<li><p><strong>頻寬延遲乘積（Bandwidth-Delay Product，BDP）</strong>：鏈路在任一瞬間最多能「在線路上飛行中（in flight）」的位元數為 $R \times d_{\text{prop}}$ 位元。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-history" role="tabpanel" aria-labelledby="net.basic.performance-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-practice" role="tabpanel" aria-labelledby="net.basic.performance-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.basic.performance-1" data-solution-id="net.basic.performance-1">
+  <h4>傳輸與傳播延遲、頻寬與吞吐量</h4>
+  <p class="provenance">北科 106 學年 · 題號 二-5 · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3437/106CI01.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>主機 A 與主機 B 之間以一條傳輸速率為 $R\ \text{bps}$（bits per second，每秒位元數）的單一通訊鏈路相連。已知兩部主機相距 $d$ 公尺（meters），訊號沿該鏈路的傳播速度（propagation speed）為 $p$ 公尺／秒（meters/sec）。今主機 A 欲傳送一個大小為 $L$ 位元（bits）的封包至主機 B，請以 $d$、$p$、$L$、$R$ 表示下列兩項時間（並註明單位）：</p>
+<ul>
+<li><p>(1) 此鏈路的傳播延遲（propagation delay）。</p></li>
+<li><p>(2) 此封包的傳輸時間（transmission time，亦稱傳輸延遲 transmission delay）。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依據 Kurose &amp; Ross《Computer Networking: A Top-Down Approach》第 1 章對封包交換延遲的定義，節點間傳遞一個封包的兩種基本物理時間分量分別推導如下：</p>
+<h5>(1) 傳播延遲（Propagation Delay，$d_{\text{prop}}$）</h5>
+<p>傳播延遲是指<strong>單一位元（訊號電磁波或光脈衝）進入物理傳輸媒介後，從鏈路起點（主機 A）傳播至鏈路終點（主機 B）所需的時間</strong>。它僅取決於兩端之間的物理距離 $d$（公尺）以及訊號在該媒介中的傳播速度 $p$（公尺／秒），與封包大小 $L$ 及鏈路傳輸速率 $R$ 無關：</p>
+<p>$$d_{\text{prop}} = \frac{d}{p}\ \text{（秒）}$$</p>
+<p>因次檢查：$\dfrac{\text{meters}}{\text{meters/sec}} = \text{sec}$。</p>
+<h5>(2) 傳輸時間（Transmission Time，$d_{\text{trans}}$）</h5>
+<p>傳輸時間（亦稱傳輸延遲）是指<strong>主機 A 將整個封包的全部 $L$ 個位元依序推上（發射至）傳輸鏈路所需的時間</strong>。它僅取決於封包長度 $L$（位元）以及鏈路的傳輸速率（頻寬）$R$（位元／秒），與兩主機之間的距離 $d$ 及傳播速度 $p$ 無關：</p>
+<p>$$d_{\text{trans}} = \frac{L}{R}\ \text{（秒）}$$</p>
+<p>因次檢查：$\dfrac{\text{bits}}{\text{bits/sec}} = \text{sec}$。</p>
+<p>（補充：若忽略處理延遲與排隊延遲，整個封包從主機 A 開始送出第一位元到主機 B 收到最後一位元的端對端總時間為 $d_{\text{total}} = d_{\text{trans}} + d_{\text{prop}} = \dfrac{L}{R} + \dfrac{d}{p}$。）</p><h4>答案</h4><ul>
+<li><p>(1) 傳播延遲：$d_{\text{prop}} = \dfrac{d}{p}$ 秒</p></li>
+<li><p>(2) 傳輸時間：$d_{\text{trans}} = \dfrac{L}{R}$ 秒</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>把「傳播延遲」與「傳輸延遲」兩者公式對調</strong>：記法是「傳播（propagation）看距離與波速（$d / p$），傳輸（transmission）看資料量與頻寬（$L / R$）」。</p></li>
+<li><p><strong>沿用教科書預設符號 $s$ 而未依題意改寫為 $p$</strong>：Kurose &amp; Ross 課本常以 $s$ 表示傳播速度（$d/s$），但此處明確指定傳播速度符號為 $p$，作答必須寫成 $d/p$。</p></li>
+<li><p><strong>忽略封包大小單位與速率單位的同步</strong>：實際代值計算時，若封包大小以位元組（Bytes，B）給出而速率以位元／秒（bps）給出，必須先乘以 $8$ 將位元組換算為位元（$1\ \text{Byte} = 8\ \text{bits}$）後再代入 $L / R$。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.basic.performance-1"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="net.transport.tcp_udp" data-topic-id="net.transport.tcp_udp" data-unit="net.transport">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2778">28%</strong> · <span class="selected-hits">所選學校命中 5/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">傳輸層 · 配分占比 9%</span> <span class="trend down" title="近五年較前五年減少 45 個百分點">↓ 45 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="1" title="14%">14%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.transport.tcp_udp-quick-tab" role="tab" aria-selected="true" aria-controls="net.transport.tcp_udp-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.transport.tcp_udp-concept-tab" role="tab" aria-selected="false" aria-controls="net.transport.tcp_udp-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.transport.tcp_udp-history-tab" role="tab" aria-selected="false" aria-controls="net.transport.tcp_udp-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.transport.tcp_udp-practice-tab" role="tab" aria-selected="false" aria-controls="net.transport.tcp_udp-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.transport.tcp_udp-quick" role="tabpanel" aria-labelledby="net.transport.tcp_udp-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>UDP vs TCP 特性比較表（V / X 或簡答列舉差異）</strong>　牢記口訣「可靠、連線、流控、壅塞控制：TCP 有、UDP 無；頻寬保證、延遲保證：兩者皆無」。列舉差異時可優先寫：連線導向（三向交握）、可靠傳輸（序號／確認／重傳）、流量與壅塞控制。</p></li>
+<li><p><strong>辨識熟知連接埠與合法用戶端來源連接埠</strong>　背熟 SSH(22)、FTP(21；主動資料來源預設 20)、Telnet(23)、SMTP(25)、DNS(53)、HTTP(80)、HTTPS(443)；若問「用戶端發起連線可分配之埠號」，先依題目或作業系統設定判定暫時埠候選範圍，再排除本機占用或保留的埠。</p></li>
+<li><p><strong>簡答為何 TCP 需要三向交握</strong>　答題務必寫齊三點：(1) 雙向確認彼此具備傳送與接收能力；(2) 協商並同步雙方的初始序號（ISN）；(3) 防止網路延遲的過期重複 <code>SYN</code> 造成誤建連線與資源浪費。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「TCP 提供可靠傳輸」與「TCP 提供頻寬／延遲保證」的差別</strong>：TCP 提供依序、去重的可靠位元組串流，無法繼續傳輸時可回報連線錯誤，但<strong>完全不保證</strong>最低頻寬或最大延遲；遭遇封包遺失重傳與壅塞降速時，延遲反而拉長、速率反而下降。</p></li>
+<li><p><strong>「用戶端來源連接埠」與「伺服器監聽連接埠」的差別</strong>：用戶端瀏覽網頁時，封包的<strong>目的連接埠</strong>是熟知埠 <code>80</code>（或 <code>443</code>），而本機自動選用的來源埠取決於系統設定及本機是否保留該埠。採用 <code>1024–65535</code> 規則且 <code>1625</code> 在本機可用時，才可分到該埠。</p></li>
+<li><p><strong>「流量控制（flow control）」與「壅塞控制（congestion control）」的差別</strong>：流量控制是端對端速度匹配，透過接收端通告的 <code>rwnd</code> 避免接收緩衝區溢位；壅塞控制則是避免整個網路路由器佇列過載，由傳送端依壅塞訊號調整 <code>cwnd</code>。</p></li>
+<li><p><strong>「兩向交握為何不足以建立 TCP 連線」</strong>：若只有兩向交握（<code>SYN</code> $\to$ <code>SYN-ACK</code>），當網路上延遲送達的舊 <code>SYN</code> 抵達伺服器時，伺服器可能將舊請求當成新連線；加上第三次 <code>ACK</code>（確認伺服器自己的 ISN），可確認用戶端已收到伺服器的序號，才算完成交握。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.transport.tcp_udp-concept" role="tabpanel" aria-labelledby="net.transport.tcp_udp-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>傳輸層的角色（Kurose &amp; Ross 第 3 章）</strong>：傳輸層在運行於不同端系統的<strong>應用程式行程（processes）之間</strong>提供邏輯通訊，並以連接埠號（port number）實現<strong>多工（multiplexing）與解多工（demultiplexing）</strong>。</p></li>
+<li><p><strong>使用者資料報協定（User Datagram Protocol，UDP）</strong>：極簡、無連線（connectionless）的傳輸層協定，提供多工／解多工，並支援以校驗和（checksum）偵測錯誤。UDP 標頭僅固定 $8$ 位元組，無連線建立延遲、無連線狀態、無流量與壅塞控制，適合對延遲敏感或可容忍少量遺失的應用（如 DNS、SNMP、即時影音）。未與遠端配對的 UDP 通訊端通常依<strong>二元組</strong> <code>(目的 IP, 目的連接埠)</code> 進行解多工。</p></li>
+<li><p><strong>傳輸控制協定（Transmission Control Protocol，TCP）</strong>：連線導向（connection-oriented）、全雙工（full-duplex）、點對點（point-to-point）的<strong>可靠位元組串流（reliable byte stream）</strong>協定。TCP 透過序號（sequence number）、累計確認（cumulative ACK）、逾時重傳、快速重傳（經典 Reno 以三個重複 ACK 為觸發條件）、接收視窗（<code>rwnd</code>）流量控制與壅塞視窗（<code>cwnd</code>）壅塞控制，提供可靠、依序且受控的資料傳輸。已建立的 TCP 連線以<strong>四元組</strong> <code>(來源 IP, 來源連接埠, 目的 IP, 目的連接埠)</code> 進行解多工。</p></li>
+<li><p><strong>TCP 與 UDP 皆「不」提供的服務</strong>：因為底層網際網路協定（IP）是盡力而為（best-effort）模型，無論 TCP 或 UDP <strong>皆無法提供頻寬（吞吐量）保證、延遲（時序）保證或內建加密安全性</strong>。</p></li>
+<li><p><strong>連接埠號（Port Number）與分配範圍</strong>：連接埠號為 $16$ 位元無號整數（$0 \sim 65{,}535$）。$0 \sim 1023$ 為<strong>熟知連接埠（Well-Known Ports）</strong>，保留給標準伺服器服務（如 FTP 21、SSH 22、Telnet 23、SMTP 25、DNS 53、HTTP 80、HTTPS 443）；依網際網路號碼分配局（IANA）分類，$1024 \sim 49{,}151$ 為使用者埠，$49{,}152 \sim 65{,}535$ 為動態／私有埠。暫時來源埠的實際候選範圍由作業系統設定。</p></li>
+<li><p><strong>TCP 三向交握（Three-Way Handshake）</strong>：</p>
+<ol start="1">
+<li><p>用戶端送出 <code>SYN=1, seq=x</code>；</p></li>
+<li><p>伺服器配置緩衝區並回傳 <code>SYN=1, ACK=1, seq=y, ack=x+1</code>；</p></li>
+<li><p>用戶端回傳 <code>ACK=1, seq=x+1, ack=y+1</code>（此段起可攜帶應用資料）。</p></li>
+</ol>
+<p>之所以需要「三向」而非兩向，是為了：(1) <strong>確認雙向通訊能力與同步雙方初始序號（Initial Sequence Number，ISN）</strong>；(2) <strong>避免把延遲抵達的舊 SYN 誤認成新連線</strong>（伺服器收到確認其初始序號的 ACK 才完成交握）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>TCP 與 UDP 核心服務特性比較表（依 Kurose &amp; Ross 第 2、3 章）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">服務項目／特性</th><th scope="col">UDP</th><th scope="col">TCP</th></tr></thead><tbody><tr><td>連線導向（connection-oriented）</td><td>否（無交握）</td><td><strong>是</strong>（三向交握建立；正常關閉會分別關閉兩個方向，FIN 與 ACK 可合併）</td></tr><tr><td>可靠資料傳輸（reliable data transfer）</td><td>否</td><td><strong>是</strong>（序號、ACK、重傳）</td></tr><tr><td>流量控制（flow control）</td><td>否</td><td><strong>是</strong>（接收視窗 <code>rwnd</code>）</td></tr><tr><td>壅塞控制（congestion control）</td><td>否</td><td><strong>是</strong>（壅塞視窗 <code>cwnd</code>）</td></tr><tr><td>頻寬保證（bandwidth guarantee）</td><td><strong>否</strong></td><td><strong>否</strong></td></tr><tr><td>延遲保證（delay guarantee）</td><td><strong>否</strong></td><td><strong>否</strong></td></tr><tr><td>解多工識別依據</td><td>未配對遠端的通訊端通常看目的 IP、目的埠</td><td>四元組（來源／目的 IP 與埠）</td></tr><tr><td>標頭基本大小</td><td>固定 $8$ 位元組</td><td>$20$ 位元組（不含選項）</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>TCP 流量控制與壅塞控制核心限制</strong>：</p>
+<ul>
+<li><p>簡化傳送模型中，新的資料傳送量受 $\min(\text{cwnd},\text{rwnd})$ 限制，須扣除已送出且尚未確認的資料量。若已達上限，須等到有可用視窗再送新資料。</p></li>
+<li><p>經典 TCP Reno 壅塞控制狀態轉換（設最大區段大小為 $\text{MSS}$、慢啟動門檻為 $\text{ssthresh}$）：</p>
+<ul>
+<li><p><strong>慢啟動（Slow Start）</strong>：每個確認新資料的 ACK 可增加至多 $1\ \text{MSS}$；每段均確認且有資料可送的理想情況下，每個 RTT 約加倍。<code>cwnd</code> 大於 <code>ssthresh</code> 時採壅塞避免，兩者相等時可採任一模式。</p></li>
+<li><p><strong>壅塞避免（Congestion Avoidance）</strong>：每輪 RTT 約增加 $1\ \text{MSS}$（AIMD 的加法遞增）。</p></li>
+<li><p><strong>逾時（Timeout）</strong>：以 <code>max(FlightSize / 2, 2 MSS)</code> 為新門檻的上限，<code>cwnd</code> 重置為 $1\ \text{MSS}$，重回慢啟動。</p></li>
+<li><p><strong>收到 $3$ 個重複 ACK（3 duplicate ACKs）</strong>：TCP Reno 以 <code>max(FlightSize / 2, 2 MSS)</code> 為新門檻的上限，<code>cwnd = ssthresh + 3 MSS</code> 並進入快速回復（Fast Recovery）；TCP Tahoe 則直接把 <code>cwnd</code> 歸 $1\ \text{MSS}$。</p></li>
+</ul></li>
+</ul></li>
+<li><p><strong>必背熟知連接埠號</strong>：FTP <code>21</code>（主動資料來源預設 <code>20</code>）、SSH <code>22</code>、Telnet <code>23</code>、SMTP <code>25</code>、DNS <code>53</code>、HTTP <code>80</code>、POP3 <code>110</code>、IMAP <code>143</code>、SNMP <code>161/162</code>、HTTPS <code>443</code>。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.transport.tcp_udp-history" role="tabpanel" aria-labelledby="net.transport.tcp_udp-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.transport.tcp_udp-practice" role="tabpanel" aria-labelledby="net.transport.tcp_udp-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.transport.tcp_udp-1" data-solution-id="net.transport.tcp_udp-1">
+  <h4>傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）</h4>
+  <p class="provenance">中央 110 學年 · 題號 16 · 5 分 · <a href="https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_110_02.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>用戶端行程透過通訊端（socket）主動建立連線，並由本機作業系統自動分配暫時的來源連接埠。假設本機可從 <code>1024–65535</code> 中選用尚未占用或保留的埠號，且下列位於該範圍內的埠號在本機可用。哪一項可以分配給這個用戶端？（單選）</p>
+<ul>
+<li><p>(a) <code>21</code></p></li>
+<li><p>(b) <code>23</code></p></li>
+<li><p>(c) <code>80</code></p></li>
+<li><p>(d) <code>1625</code></p></li>
+<li><p>(e) 以上皆非</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>網際網路號碼分配局（Internet Assigned Numbers Authority，IANA）將連接埠分為系統埠 <code>0–1023</code>、使用者埠 <code>1024–49151</code> 及動態／私有埠 <code>49152–65535</code>。本題採用 RFC 6056 §3.2 建議的暫時埠候選範圍 <code>1024–65535</code>，並排除本機占用或保留的埠號。選項中，<code>21</code>、<code>23</code> 和 <code>80</code> 均為系統埠，只有 <code>1625</code> 位在指定範圍。</p>
+<p>實際的自動分配範圍取決於作業系統與設定。有些系統只從更窄的範圍分配，因此不一定會自動分配 <code>1625</code>。</p><h4>答案</h4><p><strong>(d) <code>1625</code></strong></p><h4>常見錯誤</h4><ul>
+<li><p>把伺服器監聽的目的連接埠當成用戶端的來源連接埠。例如，連至網頁伺服器的 TCP <code>80</code> 時，來源埠由用戶端主機依自己的分配規則決定。</p></li>
+<li><p>把 IANA 的動態／私有埠分類直接當成每個作業系統的暫時埠範圍。兩者用途不同。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.transport.tcp_udp-1"></div>
+</article>
+<article class="exercise" id="q-net.transport.tcp_udp-2" data-solution-id="net.transport.tcp_udp-2">
+  <h4>傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）</h4>
+  <p class="provenance">北科 109 學年 · 題號 10(2) · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3434/109CI01.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>請比較使用者資料報協定（User Datagram Protocol，UDP）與傳輸控制協定（Transmission Control Protocol，TCP）兩種傳輸層協定在下列四項服務特性上的支援情形（請以 <strong>V</strong> 表示「支援／有提供」，以 <strong>X</strong> 表示「不支援／未提供」）：</p>
+<ul>
+<li><p>(a) 可靠資料傳輸（reliable data transfer）</p></li>
+<li><p>(b) 流量控制與壅塞控制（flow and congestion control）</p></li>
+<li><p>(c) 頻寬保證（bandwidth guarantee）</p></li>
+<li><p>(d) 延遲保證（delay guarantee）</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依據 Kurose &amp; Ross《Computer Networking: A Top-Down Approach》第 2 章與第 3 章對網際網路傳輸層服務模型的分析，網際網路底層的網際網路協定（Internet Protocol，IP）採用「盡力而為（best-effort）」交付模型，不對封包遺失、頻寬或延遲做任何承諾。建立在 IP 之上的 UDP 與 TCP 服務能力比較如下：</p>
+<ol start="1">
+<li><p><strong>(a) 可靠資料傳輸（reliable data transfer）</strong>：</p>
+<ul>
+<li><p><strong>UDP：X（不支援）</strong>。UDP 為極簡無連線協定，不建立連線、無序號、無確認機制（Acknowledgment，ACK）亦無重傳機制，封包可能遺失、重複或亂序送達。</p></li>
+<li><p><strong>TCP：V（支援）</strong>。TCP 透過位元組序號（sequence numbers）、累計確認（cumulative acknowledgments）、逾時重傳（timeout retransmission）與快速重傳（fast retransmit）等機制，在連線正常運作時向應用層提供依序、去重的可靠位元組串流。若連線失敗，TCP 仍可向應用程式回報錯誤。</p></li>
+</ul></li>
+<li><p><strong>(b) 流量控制與壅塞控制（flow and congestion control）</strong>：</p>
+<ul>
+<li><p><strong>UDP：X（不支援）</strong>。UDP 協定本身沒有依據接收端緩衝區調整傳送量的流量控制，也沒有壅塞控制。使用 UDP 的應用程式或上層協定可以自行提供這些機制。</p></li>
+<li><p><strong>TCP：V（支援）</strong>。TCP 透過接收視窗（receive window，<code>rwnd</code>）實施端對端流量控制（避免淹沒接收端緩衝區），並透過壅塞視窗（congestion window，<code>cwnd</code>）與慢啟動（slow start）、壅塞避免（congestion avoidance）及快速回復（fast recovery）等機制實施壅塞控制。</p></li>
+</ul></li>
+<li><p><strong>(c) 頻寬保證（bandwidth guarantee）</strong>：</p>
+<ul>
+<li><p><strong>UDP：X（不支援）</strong>。底層網路不為 UDP 保留頻寬，實際可達吞吐量隨網路競爭狀況變動。</p></li>
+<li><p><strong>TCP：X（不支援）</strong>。雖然 TCP 具備壅塞控制以追求公平分享頻寬，但 TCP <strong>無法向應用程式保證最低傳輸速率（吞吐量保證）</strong>；當網路高度壅塞時，TCP 甚至會大幅縮減傳送速率。</p></li>
+</ul></li>
+<li><p><strong>(d) 延遲保證（delay guarantee）</strong>：</p>
+<ul>
+<li><p><strong>UDP：X（不支援）</strong>。封包在路由器排隊與路由過程中仍可能承受任意長度的延遲或抖動（jitter）。</p></li>
+<li><p><strong>TCP：X（不支援）</strong>。TCP 無法保證封包在固定時限內送達；相反地，TCP 的重傳機制與依序交付（head-of-line blocking）在封包遺失時反而會增加端對端延遲。</p></li>
+</ul></li>
+</ol>
+<p>整理比較表如下：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">服務項目</th><th scope="col">UDP</th><th scope="col">TCP</th></tr></thead><tbody><tr><td>(a) 可靠資料傳輸（reliable data transfer）</td><td>X</td><td>V</td></tr><tr><td>(b) 流量控制與壅塞控制（flow and congestion control）</td><td>X</td><td>V</td></tr><tr><td>(c) 頻寬保證（bandwidth guarantee）</td><td>X</td><td>X</td></tr><tr><td>(d) 延遲保證（delay guarantee）</td><td>X</td><td>X</td></tr></tbody></table></div><h4>答案</h4><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">項目</th><th scope="col">(a) 可靠資料傳輸</th><th scope="col">(b) 流量控制與壅塞控制</th><th scope="col">(c) 頻寬保證</th><th scope="col">(d) 延遲保證</th></tr></thead><tbody><tr><td><strong>UDP</strong></td><td>X</td><td>X</td><td>X</td><td>X</td></tr><tr><td><strong>TCP</strong></td><td>V</td><td>V</td><td>X</td><td>X</td></tr></tbody></table></div><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以為 TCP 提供頻寬保證或延遲保證</strong>：因為 TCP 標榜「可靠傳輸」且具備流量／壅塞控制，考生常誤勾 TCP 在 (c) 或 (d) 為 V。事實上，Kurose &amp; Ross 特別強調網際網路的 TCP 與 UDP <strong>皆不提供</strong>吞吐量（頻寬）保證、時序（延遲）保證與安全性（安全性須仰賴上層傳輸層安全協定（Transport Layer Security，TLS）等機制）。</p></li>
+<li><p><strong>誤以為即時影音愛用 UDP 是因為 UDP 提供延遲保證</strong>：即時語音或串流應用常偏好 UDP，是因為 UDP 不會因壅塞控制降速或重傳卡住畫面，而非因為 UDP 能「保證」延遲上限。</p></li>
+<li><p><strong>混淆流量控制與壅塞控制</strong>：流量控制保護的是<strong>接收端緩衝區</strong>不溢位（由 <code>rwnd</code> 控制），壅塞控制根據<strong>網路壅塞的訊號</strong>調節傳送量（由 <code>cwnd</code> 控制），兩者皆為 TCP 提供、UDP 不提供。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.transport.tcp_udp-2"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="net.link.ethernet" data-topic-id="net.link.ethernet" data-unit="net.link">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">乙太網路、交換器與區域網路定址（MAC 位址、ARP）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2778">28%</strong> · <span class="selected-hits">所選學校命中 5/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">資料鏈結層 · 配分占比 7%</span> <span class="trend down" title="近五年較前五年減少 22 個百分點">↓ 22 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="2" title="43%">43%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="20%">20%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.link.ethernet-quick-tab" role="tab" aria-selected="true" aria-controls="net.link.ethernet-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.link.ethernet-concept-tab" role="tab" aria-selected="false" aria-controls="net.link.ethernet-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.link.ethernet-history-tab" role="tab" aria-selected="false" aria-controls="net.link.ethernet-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.link.ethernet-practice-tab" role="tab" aria-selected="false" aria-controls="net.link.ethernet-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.link.ethernet-quick" role="tabpanel" aria-labelledby="net.link.ethernet-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>簡答乙太網路 MAC 位址位元長度與 ARP 功能</strong>　MAC 位址長度固定為 <strong>$48$ 位元（$6$ 位元組）</strong>；ARP 功能為「在同一區域網路內，將已知的 IP 位址解析對應成目標介面的 MAC 位址」。</p></li>
+<li><p><strong>複選判斷混合網路協定敘述（BGP、HTTP/TLS、ARP、ARP 欺騙）</strong>　逐項快篩：BGP 是自治系統間路由協定，iBGP 在自治系統內散布 BGP 路由；明文 HTTP 本身未採用 TLS（HTTPS 才採 TLS）；ARP 首次解析通常廣播請求；ARP 欺騙即把合法 IP 對應至錯誤／攻擊者的 MAC 位址（正確）。</p></li>
+<li><p><strong>辨識跨子網路封包封裝變化與協定配對（ARP、DNS、IPsec、ICMP）</strong>　牢記口訣「<strong>一般 IP 轉送保留來源與目的 IP 位址，下一段乙太網路使用該鏈路的 MAC 位址</strong>」；配對協定用途時區分：DNS（網域 $\to$ IP）、ARP（IP $\to$ MAC）、ICMP（錯誤回報與診斷）、IPsec（網路層安全加密與鑑別）。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「ARP 請求」與「ARP 回覆」的傳輸方式</strong>：典型的首次解析以廣播訊框傳送請求，並以單播訊框回覆。已知候選 MAC 位址時，實作也可用單播請求驗證。</p></li>
+<li><p><strong>「跨子網路傳送時，目的 MAC 填入誰的位址」</strong>：跨子網路傳送時，訊框的<strong>目的 MAC 位址填的是路由表選出的下一跳路由器的 MAC 位址</strong>，而非遠端目的主機的 MAC 位址（主機根本無法透過 ARP 跨路由器查到遠端子網主機的 MAC）。</p></li>
+<li><p><strong>「交換器自學習看來源 MAC，轉送看目的 MAC」</strong>：交換器收到訊框時，是將<strong>來源 MAC</strong> 與進入埠號寫入交換表，再拿<strong>目的 MAC</strong> 去查表決定從哪個埠送出；切忌把來源與目的搞反。</p></li>
+<li><p><strong>「HTTP」與「HTTPS」的加密歸屬</strong>：明文超文本傳輸協定（HTTP）本身不加密；將 HTTP 運行於傳輸層安全協定（Transport Layer Security，TLS）之上進行加密的是 <strong>HTTPS</strong>。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.link.ethernet-concept" role="tabpanel" aria-labelledby="net.link.ethernet-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>媒體存取控制（Media Access Control，MAC）位址與乙太網路（Ethernet）</strong>：乙太網路介面使用 <strong>$48$ 位元（$6$ 位元組）</strong>實體 MAC 位址（例如 <code>1A:2F:BB:76:09:AD</code>），可為全球管理或本地管理，屬於平面（flat）結構、不隨主機搬遷至不同子網路而改變（相對於階層式且隨位置改變的 IP 位址）。乙太網路廣播位址為全 <code>1</code> 的 <code>FF:FF:FF:FF:FF:FF</code>。</p></li>
+<li><p><strong>位址解析協定（Address Resolution Protocol，ARP，Kurose &amp; Ross 第 6 章）</strong>：ARP 負責將<strong>同一子網路（廣播網域）內</strong>的 $32$ 位元 IPv4 位址解析為對應的 $48$ 位元 MAC 位址。</p>
+<ul>
+<li><p>使用 ARP 的主機與路由器通常維護一張暫存的 <strong>ARP 表（ARP table）</strong>，記錄 <code>&lt;IP 位址, MAC 位址, 存活時間 TTL&gt;</code>，快取期限依實作及設定而異。</p></li>
+<li><p>當找不到目的 IP 對應的 MAC 位址時，發送端送出一個<strong>ARP 請求（ARP query/request）</strong>，封裝在目的 MAC 為 <code>FF:FF:FF:FF:FF:FF</code> 的<strong>廣播訊框</strong>中；區域網路內所有節點皆會收到，通常由擁有目標位址的介面以<strong>單播（unicast）</strong>回傳 <strong>ARP 回覆（ARP reply）</strong>。</p></li>
+</ul></li>
+<li><p><strong>跨網路（跨子網路）封包傳送規則</strong>：當主機 A 要傳送封包給<strong>不同子網路</strong>的主機 B 時，假設沿途沒有網路位址轉換且使用乙太網路，封包內<strong>網路層的來源／目的 IP 位址全程維持不變（始終是 A 與 B 的 IP）</strong>，但<strong>資料鏈路層的來源／目的 MAC 位址每一跳都會替換</strong>：</p>
+<ol start="1">
+<li><p>主機 A 透過 ARP 取得<strong>路由表選出的下一跳介面的 MAC 位址</strong>，將訊框目的 MAC 設為路由器介面 MAC（而非遠端主機 B 的 MAC！）。</p></li>
+<li><p>路由器收到後拆開鏈路層訊框，查轉發表決定下一跳，並重新封裝新的鏈路層訊框（來源 MAC 改為路由器輸出介面 MAC、目的 MAC 改為下一跳路由器或最終主機 B 的 MAC）。</p></li>
+</ol></li>
+<li><p><strong>乙太網路交換器（Ethernet Switch）</strong>：運作於資料鏈路層（Layer 2），具<strong>自學習（self-learning）</strong>功能——依據進來訊框的<strong>來源 MAC 位址</strong>自動建立與更新交換表（switch table），並依據<strong>目的 MAC 位址</strong>選擇性轉送（若查無目的 MAC 則向同一 VLAN 中其他具轉送資格的埠泛洪（flooding））；交換器隔離碰撞網域（collision domain），每個 VLAN 對應一個廣播網域（broadcast domain）。</p></li>
+<li><p><strong>ARP 欺騙攻擊（ARP Spoofing / ARP Cache Poisoning）</strong>：由於 ARP 訊息缺乏身分鑑別，攻擊者可在區域網路內發送偽造的 ARP 回覆，將某個合法 IP 位址（例如預設閘道或受害主機）關聯到<strong>攻擊者的 MAC 位址</strong>，使原本送往該 IPv4 位址的流量被導向錯誤的介面，藉此發動中間人攻擊（Man-in-the-Middle，MitM）或阻斷服務。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>鏈路層與網路層定址對照表：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">比較項目</th><th scope="col">MAC 位址（鏈路層）</th><th scope="col">IPv4 位址（網路層）</th></tr></thead><tbody><tr><td>長度</td><td><strong>$48$ 位元（$6$ 位元組）</strong></td><td><strong>$32$ 位元（$4$ 位元組）</strong></td></tr><tr><td>結構</td><td>平面（flat），可攜式（隨網卡走）</td><td>階層式（hierarchical），隨所屬子網路改變</td></tr><tr><td>廣播位址</td><td><code>FF:FF:FF:FF:FF:FF</code></td><td>該子網路主機部全 <code>1</code>（或受限廣播 <code>255.255.255.255</code>）</td></tr><tr><td>跨路由器轉送時</td><td>路由器於下一段乙太網路重新封裝</td><td>來源與目的 IP <strong>維持不變</strong>（不計 NAT）</td></tr></tbody></table></div>
+<ul>
+<li><p>ARP 請求與回覆封包特徵對照：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">欄位／屬性</th><th scope="col">ARP 請求（Request / Query）</th><th scope="col">ARP 回覆（Reply）</th></tr></thead><tbody><tr><td>訊框傳輸模式</td><td>首次解析通常用廣播</td><td>通常用單播</td></tr><tr><td>訊框目的 MAC 位址</td><td><code>FF:FF:FF:FF:FF:FF</code></td><td>發起請求主機之 MAC 位址</td></tr><tr><td>是否能跨越路由器</td><td><strong>否</strong>（僅限單一區域網路／廣播網域）</td><td><strong>否</strong></td></tr></tbody></table></div>
+<ul>
+<li><p>相關易同時入題之核心協定辨識：</p>
+<ul>
+<li><p><strong>邊界閘道協定（Border Gateway Protocol，BGP）</strong>：<strong>自治系統間（inter-AS）</strong>路由協定。iBGP 也在自治系統內散布 BGP 路由，內部閘道協定另有 OSPF、RIP 等。</p></li>
+<li><p><strong>網際網路控制訊息協定（Internet Control Message Protocol，ICMP）</strong>：網路層錯誤回報與診斷協定（如 <code>ping</code>、<code>traceroute</code>）。</p></li>
+<li><p><strong>網際網路協定安全性（Internet Protocol Security，IPsec）</strong>：網路層加密與鑑別協定套件。</p></li>
+</ul></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.link.ethernet-history" role="tabpanel" aria-labelledby="net.link.ethernet-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.link.ethernet-practice" role="tabpanel" aria-labelledby="net.link.ethernet-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.link.ethernet-1" data-solution-id="net.link.ethernet-1">
+  <h4>乙太網路、交換器與區域網路定址（MAC 位址、ARP）</h4>
+  <p class="provenance">中央 111 學年 · 題號 18 · 5 分 · <a href="https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_111_02.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>關於各種網路協定的運作機制與安全性，下列哪些敘述正確？（複選題，選出所有正確選項）</p>
+<ul>
+<li><p>(a) 邊界閘道協定（Border Gateway Protocol，BGP）是一種自治系統（Autonomous System，AS）內（intra-AS）路由協定。</p></li>
+<li><p>(b) 超文本傳輸協定（Hypertext Transfer Protocol，HTTP）本身採用傳輸層安全協定（Transport Layer Security，TLS）來加密訊息。</p></li>
+<li><p>(c) 位址解析協定（Address Resolution Protocol，ARP）的查詢請求（request）是以乙太網路廣播（broadcast）訊框傳送。</p></li>
+<li><p>(d) 位址解析協定欺騙攻擊（ARP spoofing attack）是藉由將網際網路協定（Internet Protocol，IP）位址對應到錯誤的媒體存取控制（Media Access Control，MAC）位址來發動攻擊。</p></li>
+<li><p>(e) 以上皆非。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Kurose &amp; Ross《Computer Networking: A Top-Down Approach》第 5、6、8 章逐一檢驗各選項：</p>
+<ul>
+<li><p><strong>選項 (a) 錯誤</strong>：</p>
+<ul>
+<li><p><strong>邊界閘道協定（BGP）</strong>是網際網路上各個自治系統（Autonomous System，AS）之間交換可達性資訊的標準<strong>自治系統間（inter-AS）</strong>路由協定。自治系統內也可用內部 BGP（iBGP）散布 BGP 路由資訊，並以 OSPF 等內部閘道協定提供內部可達性。</p></li>
+<li><p>常見的自治系統內（intra-AS）路由協定則是開放最短路徑優先協定（Open Shortest Path First，OSPF）與路由資訊協定（Routing Information Protocol，RIP）。</p></li>
+</ul></li>
+<li><p><strong>選項 (b) 錯誤</strong>：</p>
+<ul>
+<li><p>標準的 <strong>HTTP</strong> 協定本身以明文（plaintext）傳輸訊息，<strong>不具備加密功能</strong>；若要以傳輸層安全協定（TLS）保護網頁通訊的機密性與完整性，須使用將 HTTP 運行於 TLS 之上的安全協定 <strong>HTTPS（HTTP over TLS）</strong>（預設連接埠 443，而非明文 HTTP 的連接埠 80）。</p></li>
+</ul></li>
+<li><p><strong>選項 (c) 正確</strong>：</p>
+<ul>
+<li><p>在乙太網路（Ethernet）區域網路中，當主機欲查詢同一子網路內某個目的 IP 位址所對應的 MAC 位址時，會發送一個 <strong>ARP 請求（ARP request）</strong>。由於發送端尚不知道目標主機的 MAC 位址，該 ARP 請求會封裝在目的 MAC 位址為全 <code>1</code>（<code>FF:FF:FF:FF:FF:FF</code>）的<strong>廣播訊框（broadcast frame）</strong>中送出，由同一廣播網域內所有介面卡接收；通常由擁有該 IPv4 位址的介面以單播（unicast）回覆。</p></li>
+</ul></li>
+<li><p><strong>選項 (d) 正確</strong>：</p>
+<ul>
+<li><p>ARP 訊息本身缺乏身分鑑別。若主機接受偽造的 ARP 訊息，ARP 快取表就可能記下錯誤的對應。</p></li>
+<li><p><strong>ARP 欺騙（ARP spoofing，亦稱 ARP 快取污染，ARP cache poisoning）</strong>正是攻擊者發送偽造的 ARP 訊息，使受害主機或閘道器將某個合法 IP 位址（通常是預設閘道或通訊對象）錯誤關聯到攻擊者的 MAC 位址，進而攔截、竄改流量（發動中間人攻擊）或造成阻斷服務。</p></li>
+</ul></li>
+<li><p><strong>選項 (e) 錯誤</strong>：因 (c) 與 (d) 正確，故 (e) 錯誤。</p></li>
+</ul><h4>答案</h4><p><strong>(c)、(d)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>把 BGP 與 OSPF／RIP 的適用範圍搞反</strong>：記法是 <strong>B</strong>order Gateway Protocol 負責自治系統的「邊界（間）」路由（inter-AS）；OSPF、RIP 則在自治系統「內部」運作（intra-AS）。</p></li>
+<li><p><strong>混淆 HTTP 與 HTTPS</strong>：雖然現代瀏覽器多數流量都走 HTTPS，但協定層次上明文 HTTP 本身不包含 TLS 加密，HTTPS 才是 HTTP 加上 TLS 的組合。</p></li>
+<li><p><strong>把 ARP 請求與 ARP 回覆的傳輸方式搞混</strong>：首次解析通常以<strong>廣播（broadcast）</strong>傳送 ARP 請求（<code>FF:FF:FF:FF:FF:FF</code>），讓全區域網路主機都能收到；<strong>ARP 回覆（reply）</strong>通常採<strong>單播（unicast）</strong>，直接回傳給提問主機的 MAC 位址。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.link.ethernet-1"></div>
+</article></div></div>
+</details></div></section><details class="topic-tier rare-tier"><summary>較少 <span class="tier-count">9</span></summary><div class="tier-cards">
+<details class="topic reading" id="net.basic.layers" data-topic-id="net.basic.layers" data-unit="net.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">網路分層、封裝與隧道（OSI、TCP/IP、VPN）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2222">22%</strong> · <span class="selected-hits">所選學校命中 4/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">網路基礎 · 配分占比 11%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.internet.routing" data-topic-id="net.internet.routing" data-unit="net.internet">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">路由與封包轉送（最長前綴比對、距離向量、BGP）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2222">22%</strong> · <span class="selected-hits">所選學校命中 4/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">網路層 · 配分占比 10%</span> <span class="trend up" title="近五年較前五年增加 34 個百分點">↑ 34 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.link.access" data-topic-id="net.link.access" data-unit="net.link">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">媒體存取與無線網路（CSMA、Wi-Fi、藍牙、Zigbee）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2222">22%</strong> · <span class="selected-hits">所選學校命中 4/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">資料鏈結層 · 配分占比 9%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.internet.config" data-topic-id="net.internet.config" data-unit="net.internet">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">主機位址配置與轉換（DHCP、NAT）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2222">22%</strong> · <span class="selected-hits">所選學校命中 4/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">網路層 · 配分占比 5%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="1" title="14%">14%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="30%">30%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.basic.switching" data-topic-id="net.basic.switching" data-unit="net.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">電路交換與封包交換</span>
+      <span class="topic-score">出現率 <strong data-rate="0.1111">11%</strong> · <span class="selected-hits">所選學校命中 2/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">網路基礎 · 配分占比 4%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="20%">20%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.physical.signal" data-topic-id="net.physical.signal" data-unit="net.physical">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.1111">11%</strong> · <span class="selected-hits">所選學校命中 2/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">實體層 · 配分占比 3%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="20%">20%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.misc.other" data-topic-id="net.misc.other" data-unit="net.misc">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">計算機網路其他</span>
+      <span class="topic-score">出現率 <strong data-rate="0.0556">6%</strong> · <span class="selected-hits">所選學校命中 1/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">其他 · 配分占比 2%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="5" title="100%">100%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="0" title="0%">0%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.transport.reliability" data-topic-id="net.transport.reliability" data-unit="net.transport">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">可靠傳輸與滑動視窗（確認、逾時與重送）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.0556">6%</strong> · <span class="selected-hits">所選學校命中 1/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">傳輸層 · 配分占比 2%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="10%">10%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="net.link.error_detection" data-topic-id="net.link.error_detection" data-unit="net.link">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">錯誤偵測與循環冗餘檢查（CRC）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.0556">6%</strong> · <span class="selected-hits">所選學校命中 1/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">資料鏈結層 · 配分占比 1%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="10%">10%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details></div></details>
+<section aria-label="模擬器"><div class="viz-panel" id="subnet">
+  <h3>子網切割</h3>
+  <p class="small muted">等長切割 IPv4 網段，依位址從低到高列出所需子網。/31 以點對點連線計算。</p>
+  <form class="sim-form">
+    <label>IPv4 位址與前綴 <input name="network" value="192.168.1.0/24" required></label>
+    <label>所需子網數 <input name="count" type="number" value="4" min="1" step="1" required></label>
+    <label>先猜新前綴長度 <input name="guess" type="number" min="0" max="32" step="1" required></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">驗算子網</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>
+</section>
+</div>
+  </main>
+  <footer class="container footer">
+    <span>資工所考古題衝刺站</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]},"subject":"net","topics":[{"id":"net.internet.addressing","name":"IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）","subject":"net","tier":"must","rate":0.5,"points":0.1533,"counts":{"nccu":[0,1],"ncu":[2,7],"ntut":[7,10]}},{"id":"net.application.protocols","name":"應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）","subject":"net","tier":"common","rate":0.3333,"points":0.1043,"counts":{"nccu":[0,1],"ncu":[1,7],"ntut":[5,10]}},{"id":"net.basic.performance","name":"傳輸與傳播延遲、頻寬與吞吐量","subject":"net","tier":"common","rate":0.2778,"points":0.1124,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[5,10]}},{"id":"net.transport.tcp_udp","name":"傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）","subject":"net","tier":"common","rate":0.2778,"points":0.0911,"counts":{"nccu":[0,1],"ncu":[1,7],"ntut":[4,10]}},{"id":"net.link.ethernet","name":"乙太網路、交換器與區域網路定址（MAC 位址、ARP）","subject":"net","tier":"common","rate":0.2778,"points":0.0672,"counts":{"nccu":[0,1],"ncu":[3,7],"ntut":[2,10]}},{"id":"net.basic.layers","name":"網路分層、封裝與隧道（OSI、TCP/IP、VPN）","subject":"net","tier":"rare","rate":0.2222,"points":0.1142,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[4,10]}},{"id":"net.internet.routing","name":"路由與封包轉送（最長前綴比對、距離向量、BGP）","subject":"net","tier":"rare","rate":0.2222,"points":0.1023,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[4,10]}},{"id":"net.link.access","name":"媒體存取與無線網路（CSMA、Wi-Fi、藍牙、Zigbee）","subject":"net","tier":"rare","rate":0.2222,"points":0.0852,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[4,10]}},{"id":"net.internet.config","name":"主機位址配置與轉換（DHCP、NAT）","subject":"net","tier":"rare","rate":0.2222,"points":0.0505,"counts":{"nccu":[0,1],"ncu":[1,7],"ntut":[3,10]}},{"id":"net.basic.switching","name":"電路交換與封包交換","subject":"net","tier":"rare","rate":0.1111,"points":0.0404,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[2,10]}},{"id":"net.physical.signal","name":"線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）","subject":"net","tier":"rare","rate":0.1111,"points":0.0264,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[2,10]}},{"id":"net.misc.other","name":"計算機網路其他","subject":"net","tier":"rare","rate":0.0556,"points":0.022,"counts":{"nccu":[1,1],"ncu":[0,7],"ntut":[0,10]}},{"id":"net.transport.reliability","name":"可靠傳輸與滑動視窗（確認、逾時與重送）","subject":"net","tier":"rare","rate":0.0556,"points":0.0176,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[1,10]}},{"id":"net.link.error_detection","name":"錯誤偵測與循環冗餘檢查（CRC）","subject":"net","tier":"rare","rate":0.0556,"points":0.0132,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[1,10]}}],"history":{"net.internet.addressing":[["ntut-115-ds_algo_os_co","9","多選","把 /16 網段切成等大子網，判斷遮罩與位址範圍的敘述",4],["ntut-114-ds_algo_os_co","9(1)","計算","把 /24 網段切成四個子網，求子網遮罩",3],["ntut-114-ds_algo_os_co","9(2)","計算","把 /24 網段切成四個子網，求各子網的位址範圍",3],["ntut-113-ds_algo_os_co","5(2)","多選","哪些網路設備不會遞減封包的 TTL",5],["ntut-111-ds_algo_os_co","1(1)","簡答","IPv4 位址的位元長度",1],["ntut-111-ds_algo_os_co","1(8)(a)","計算","把 /24 網段切成四個子網，寫出各子網位址",2],["ntut-111-ds_algo_os_co","1(8)(b)","計算","把 /24 網段切成四個子網，寫出子網遮罩",1],["ncu-109-os_co","12","多選","判斷 IPv6 標頭、廣播與封包分段的規則",5],["ntut-109-ds_algo_dm_os_co","10(1)","簡答","IPv4 位址的位元長度",1],["ntut-107-ds_algo_os_co","5(1)","計算","由 IPv6 鏈路本地位址反推網卡的 48 位元 MAC 位址",2],["ncu-106-os_co","20","單選","由 IPv4 子網路前綴計算可用主機位址數",5],["ntut-106-co_os","二-1","簡答","IPv4 位址的位元長度",2]],"net.application.protocols":[["ccu-113-co_os","1(15)","單選","網際網路的應用層協定",2],["ncu-112-os_co","13","多選","判斷 Web 3.0、軟體定義網路、DNS 與網際網路標準的敘述",5],["ntut-111-ds_algo_os_co","1(6)","簡答","說明 DNS 協定的主要功能",2],["ntut-110-ds_algo_dm_os_co","一(2)","簡答","將主機名稱對應至 IP 位址的協定名稱",2],["ntut-108-ds_algo_dm_os_co","5(3)","簡答","說明 SNMP 中 GetNext Request 服務的意義與適用情境",3],["ntut-107-ds_algo_os_co","5(3)","簡答","寫出電子郵件、網頁、檔案傳輸與網路管理各自的標準協定",5],["ntut-106-co_os","二-6","簡答","說明 DNS 協定與 ARP 協定各自提供的主要功能",4]],"net.basic.performance":[["ntut-115-ds_algo_os_co","10","多選","計算大檔案在鏈路上的傳輸延遲與傳播延遲並判斷敘述",4],["ntut-114-ds_algo_os_co","10","計算","由檔案大小、傳輸速率與傳播延遲求傳送所需時間",3],["ntut-111-ds_algo_os_co","1(4)","簡答","說明 offered load 與 throughput 的意義",4],["ntut-111-ds_algo_os_co","1(7)(a)","計算","以距離與傳播速度表示鏈路的傳播延遲",2],["ntut-111-ds_algo_os_co","1(7)(b)","計算","以封包長度與鏈路速率表示傳輸時間",2],["ntut-110-ds_algo_dm_os_co","一(6)","計算","以鏈路速率、距離、傳播速度與封包大小表示端對端延遲",3],["ntut-106-co_os","二-5","計算","以距離、傳播速度、封包大小與鏈路速率表示傳播延遲與傳輸時間",4]],"net.transport.tcp_udp":[["nccu-114-os","40","單選","SSH、FTP、Telnet、DNS 對應的連接埠號",2.5],["ncu-110-os_co","16","多選","辨認用戶端連線可被分配的來源連接埠",5],["ntut-110-ds_algo_dm_os_co","一(3)","簡答","列舉三項 TCP 可提供而 UDP 無法提供的傳輸服務",3],["ntut-109-ds_algo_dm_os_co","10(2)","簡答","比較 UDP 與 TCP 在可靠傳輸、流控壅塞控制、頻寬與延遲保證的差異",4],["ntut-107-ds_algo_os_co","5(2)","簡答","說明 TCP 建立連線為何需要三方交握",3],["ntut-106-co_os","二-3","簡答","指出 UDP 與 TCP 傳輸層協定的兩項主要差異",4]],"net.link.ethernet":[["ncu-111-os_co","18","多選","判斷 BGP、HTTP 與 TLS、ARP 及 ARP 欺騙的敘述",5],["ntut-110-ds_algo_dm_os_co","一(1)","簡答","乙太網路 MAC 位址的位元長度",1],["ncu-108-os_co","20","多選","辨認 ARP、DNS、IPsec 與 ICMP 的用途",5],["ncu-107-os_co","3","多選","判斷 IPv4 位址、socket 與跨網路封包的傳送規則",5],["ntut-106-co_os","二-2","簡答","乙太網路 MAC 位址的位元長度",2]],"net.basic.layers":[["ntut-113-ds_algo_os_co","5(1)","多選","判斷 TCP/IP 各層使用的位址名稱",5],["ntut-113-ds_algo_os_co","6(1)","填充","排出 OSI 模型由上層到下層的資料封裝順序",5],["ntut-112-ds_algo_os_co","8","簡答","列舉資料鏈結層提供的服務並對照 IP 與 TCP",5],["ntut-110-ds_algo_dm_os_co","一(4)","計算","計算應用層訊息經 TCP 與 IP 封裝後佔總資料報的比例",2],["nchu-108-ds_algo_co_os-A","A-8","簡答","指出傳送訊框、封包、訊息及遠端登入的最高協定層",3],["ntut-108-ds_algo_dm_os_co","6(3)","簡答","說明虛擬私人網路的意義並列舉三種常見實作方式",3],["nchu-106-ds_algo_co_os","1-a-4","單選","辨認資料鏈結層的基本傳輸單位",3]],"net.internet.routing":[["ntut-114-ds_algo_os_co","13","簡答","依路由表以最長前綴比對找出封包的下一站",3],["ntut-112-ds_algo_os_co","7","簡答","說明路由與轉送的差異",5],["nchu-111-ds_algo_co_os-A","3-II","計算","模擬鏈路成本改變及斷線後的距離向量路由更新",4],["ntut-111-ds_algo_os_co","1(2)","簡答","網際網路路由協定能否保證延遲並說明理由",2],["ntut-111-ds_algo_os_co","1(3)","簡答","網際網路路由協定能否保證頻寬並說明理由",2],["ntut-108-ds_algo_dm_os_co","5(2)","簡答","說明路由協定與被路由協定的差異並各舉兩個實例",4]],"net.link.access":[["ntut-112-ds_algo_os_co","9","計算","計算 802.11 使用 RTS/CTS 傳送一個訊框所需的時間",10],["ntut-110-ds_algo_dm_os_co","一(7)","簡答","說明區域網路中採用媒體存取控制機制的主要目的",3],["ntut-110-ds_algo_dm_os_co","一(8)","簡答","說明無線區域網路為何採用 CSMA/CA 而非 CSMA/CD",2],["ntut-109-ds_algo_dm_os_co","10(5)","簡答","說明廣播區域網路範圍擴大為何會降低 CSMA 機制的效率",2],["ntut-107-ds_algo_os_co","6(1)","簡答","指出 ZigBee 與藍牙無線傳輸技術各自依據的標準",2],["ntut-107-ds_algo_os_co","6(3)","簡答","指出無線區域網路採用的 MAC 方法並說明 NAV 機制運作方式",4]],"net.internet.config":[["ntut-111-ds_algo_os_co","1(5)","簡答","說明 DHCP 伺服器提供的主要服務",2],["ncu-110-os_co","15","多選","辨識 IPv6、DHCP、NAT 與 DNS 的功能",5],["ntut-110-ds_algo_dm_os_co","一(5)","簡答","列舉單一公有 IP 路由器讓多裝置同時上網所需的兩項協定或功能",4],["ntut-109-ds_algo_dm_os_co","10(6)","簡答","簡述 DHCP 協定的主要功能",2]],"net.basic.switching":[["ntut-109-ds_algo_dm_os_co","10(3)","簡答","比較電路交換與封包交換在連線建立、頻寬保留、動態路由與排隊延遲的差異",4],["ntut-106-co_os","二-4","簡答","就交換節點排隊延遲與頻寬保留兩方面比較電路交換與封包交換",4]],"net.physical.signal":[["ntut-109-ds_algo_dm_os_co","10(4)","簡答","說明並比較 FDMA、TDMA 與 CDMA 三種通道分割機制",3],["ntut-108-ds_algo_dm_os_co","5(1)","簡答","繪製給定位元序列的歸零（RZ）編碼波形",3]],"net.misc.other":[["nccu-110-os","4(2)","簡答","解釋暗網的定義",5]],"net.transport.reliability":[["ntut-109-ds_algo_dm_os_co","10(7)","簡答","比較 Go-Back-N 與 Selective-Repeat 錯誤控制的主要差異",4]],"net.link.error_detection":[["ntut-108-ds_algo_dm_os_co","6(2)","計算","依給定生成多項式與資料串計算 CRC 傳送碼字",3]]},"papers":{"ccu-113-co_os":["ccu",113,"https://cs.ccu.edu.tw/var/file/94/1094/img/345874530.zip"],"nccu-110-os":["nccu",110,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf"],"nccu-114-os":["nccu",114,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf"],"nchu-106-ds_algo_co_os":["nchu",106,""],"nchu-108-ds_algo_co_os-A":["nchu",108,""],"nchu-111-ds_algo_co_os-A":["nchu",111,""],"ncu-106-os_co":["ncu",106,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_106_02.pdf"],"ncu-107-os_co":["ncu",107,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_107_02.pdf"],"ncu-108-os_co":["ncu",108,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_108_02.pdf"],"ncu-109-os_co":["ncu",109,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_109_02.pdf"],"ncu-110-os_co":["ncu",110,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_110_02.pdf"],"ncu-111-os_co":["ncu",111,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_111_02.pdf"],"ncu-112-os_co":["ncu",112,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_112_02.pdf"],"ntut-106-co_os":["ntut",106,"https://library.ntut.edu.tw/var/file/24/1024/img/3437/106CI01.pdf"],"ntut-107-ds_algo_os_co":["ntut",107,"https://library.ntut.edu.tw/var/file/24/1024/img/3436/107aCI01.pdf"],"ntut-108-ds_algo_dm_os_co":["ntut",108,"https://library.ntut.edu.tw/var/file/24/1024/img/3435/108CI01.pdf"],"ntut-109-ds_algo_dm_os_co":["ntut",109,"https://library.ntut.edu.tw/var/file/24/1024/img/3434/109CI01.pdf"],"ntut-110-ds_algo_dm_os_co":["ntut",110,"https://library.ntut.edu.tw/var/file/24/1024/img/3433/110CI01.pdf"],"ntut-111-ds_algo_os_co":["ntut",111,"https://library.ntut.edu.tw/var/file/24/1024/img/3615/111CI01.pdf"],"ntut-112-ds_algo_os_co":["ntut",112,"https://library.ntut.edu.tw/var/file/24/1024/img/3870/112CI01.pdf"],"ntut-113-ds_algo_os_co":["ntut",113,"https://library.ntut.edu.tw/var/file/24/1024/img/4077/113CI01.pdf"],"ntut-114-ds_algo_os_co":["ntut",114,"https://library.ntut.edu.tw/var/file/24/1024/img/4232/114CI01.pdf"],"ntut-115-ds_algo_os_co":["ntut",115,"https://library.ntut.edu.tw/var/file/24/1024/img/4382/115CI01.pdf"]}}</script>
+  <script>'use strict';
+
+const byId = id => document.getElementById(id);
+const pageData = JSON.parse(byId('page-data').textContent);
+const HC = {
+  mathQueue: Promise.resolve(),
+  retype(root) {
+    const mathjax = window.MathJax;
+    if (!mathjax?.typesetPromise) {
+      HC.markWide(root);
+      return;
+    }
+    return HC.mathQueue = HC.mathQueue
+      .then(() => mathjax.startup.promise)
+      .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .then(() => HC.markWide(root))
+      .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  // 量測公式與表格：比容器寬才處理。區塊公式先縮字級（最小 70%）塞進容器，
+  // （手機 55%）仍放不下才加 .is-wide（才會出現捲軸）；其餘一律不捲動。
+  markWide(root = document) {
+    const blockOf = el => {
+      let node = el.parentElement;
+      while (node && getComputedStyle(node).display.startsWith('inline')) node = node.parentElement;
+      return node || document.body;
+    };
+    root.querySelectorAll('mjx-container, .table-scroll, .site-nav').forEach(el => {
+      if (!el.getClientRects().length) return;
+      el.classList.remove('is-wide');
+      const display = el.getAttribute('display') === 'true';
+      const minScale = innerWidth < 600 ? 0.55 : 0.7;
+      if (el.matches('mjx-container')) el.style.fontSize = '';
+      if (el.matches('mjx-container') && !display) {
+        const room = blockOf(el).clientWidth;
+        const width = el.getBoundingClientRect().width;
+        if (width > room + 2 && room / width >= minScale) el.style.fontSize = `${Math.floor(room / width * 98)}%`;
+        el.classList.toggle('is-wide', el.getBoundingClientRect().width > room + 2);
+        return;
+      }
+      if (display && el.scrollWidth > el.clientWidth + 2) {
+        const ratio = el.clientWidth / el.scrollWidth;
+        if (ratio >= minScale) el.style.fontSize = `${Math.floor(ratio * 98)}%`;
+      }
+      el.classList.toggle('is-wide', el.scrollWidth > el.clientWidth + 2);
+    });
+  },
+  saved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(value) ? value : []);
+    } catch {
+      return new Set();
+    }
+  },
+  save(key, values) {
+    try {
+      localStorage.setItem(key, JSON.stringify([...values]));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+
+let wideTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(wideTimer);
+  wideTimer = setTimeout(() => HC.markWide(), 150);
+});
+window.addEventListener('load', () => {
+  HC.markWide();
+  const nav = document.querySelector('.site-nav.is-wide');
+  const current = nav?.querySelector('[aria-current="page"]');
+  if (current) {
+    nav.scrollLeft = Math.max(0, current.getBoundingClientRect().right - nav.getBoundingClientRect().right + 12);
+  }
+});
+
+function revealMath(details) {
+  const content = details.querySelector(':scope > .lazy-math');
+  if (content) {
+    content.classList.remove('lazy-math');
+    HC.retype(content);
+  }
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.tagName === 'DETAILS' && event.target.open) {
+    revealMath(event.target);
+    HC.markWide(event.target);
+  }
+}, true);
+
+function revealHash() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = byId(id);
+  if (!target) return;
+  const ancestors = [];
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') ancestors.unshift(node);
+  }
+  if (ancestors.length) {
+    for (const details of ancestors) {
+      details.open = true;
+      revealMath(details);
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top
+        - parseInt(getComputedStyle(target).scrollMarginTop, 10));
+    });
+  }
+}
+
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', () => {
+  HC.retype(byId('main'));
+  revealHash();
+}, { once: true });
+
+const schoolKey = 'cs-grad-exam:schools';
+const allSchools = Object.keys(pageData.schools);
+const schoolInputs = [...byId('school-picker').querySelectorAll('input[type="checkbox"]')];
+let pickedSchools = new Set();
+
+HC.selectedSchools = () => pickedSchools.size ? [...pickedSchools] : allSchools;
+HC.schoolCounts = topic => HC.selectedSchools().reduce(([hits, total], school) => {
+  const [schoolHits, schoolTotal] = topic.counts[school] || [0, 0];
+  return [hits + schoolHits, total + schoolTotal];
+}, [0, 0]);
+HC.rankTopics = (topics, fallback = false) => topics.map(topic => {
+  const [hits, total] = HC.schoolCounts(topic);
+  return { ...topic, hits, total, selectedRate: total ? hits / total : fallback ? topic.rate : 0 };
+}).sort((a, b) => b.selectedRate - a.selectedRate || b.points - a.points || a.id.localeCompare(b.id));
+HC.percent = rate => `${Math.round(rate * 100)}%`;
+
+function updateSchools() {
+  const selected = HC.selectedSchools();
+  for (const input of schoolInputs) input.checked = pickedSchools.has(input.value);
+  byId('school-count').textContent = pickedSchools.size && selected.length !== allSchools.length
+    ? (selected.length === 1 ? pageData.schools[selected[0]] : `${selected.length} 校`) : '全部';
+  for (const link of document.querySelectorAll('[data-nav-subject]')) {
+    const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
+    link.classList.toggle('no-exam', !hasExam);
+    link.title = hasExam ? '' : '你選的學校不考這科';
+  }
+  document.dispatchEvent(new Event('schoolschange'));
+}
+
+function readSchools() {
+  pickedSchools = new Set([...HC.saved(schoolKey)].filter(school => allSchools.includes(school)));
+  updateSchools();
+}
+
+for (const input of schoolInputs) {
+  input.addEventListener('change', () => {
+    if (input.checked) pickedSchools.add(input.value);
+    else pickedSchools.delete(input.value);
+    HC.save(schoolKey, pickedSchools);
+    updateSchools();
+  });
+}
+byId('schools-reset').addEventListener('click', () => {
+  pickedSchools.clear();
+  HC.save(schoolKey, pickedSchools);
+  updateSchools();
+});
+const picker = byId('school-picker');
+document.addEventListener('click', event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  }
+});
+readSchools();
+
+const reviewKey = 'cs-grad-exam:review-v2';
+const legacyKey = 'cs-grad-exam:wrong-v1';
+const notesKey = 'cs-grad-exam:notes-v2';
+const lastKey = 'cs-grad-exam:last-study';
+const dayMs = 86400000;
+
+function readLocal(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function readReview(fallback = {}) {
+  const saved = readLocal(reviewKey, fallback);
+  const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
+  const legacy = HC.saved(legacyKey);
+  if (legacy.size) {
+    for (const id of legacy) {
+      if (!Object.hasOwn(review, id)) review[id] = { streak: 0, due: Date.now() };
+    }
+    if (writeLocal(reviewKey, review)) {
+      try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+    }
+  }
+  return review;
+}
+
+let review = readReview();
+let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
+let last = readLocal(lastKey, null);
+HC.review = id => review[id] || null;
+HC.wrongCount = () => Object.keys(review).length;
+HC.isDue = id => Boolean(review[id] && review[id].due <= Date.now());
+HC.note = id => notes[id] || '';
+HC.saveNote = (id, value) => {
+  notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
+  return writeLocal(notesKey, notes);
+};
+HC.lastStudy = () => last;
+HC.remember = (href, label) => {
+  last = { href, label };
+  writeLocal(lastKey, last);
+};
+HC.markAnswer = (id, correct) => {
+  review = readReview(review);
+  if (correct) {
+    if (review[id]) {
+      const streak = review[id].streak + 1;
+      const interval = [null, 3, 7][streak];
+      if (interval) review[id] = { streak, due: Date.now() + dayMs * interval };
+      else delete review[id];
+    }
+  } else {
+    review[id] = { streak: 0, due: Date.now() + dayMs };
+  }
+  const stored = writeLocal(reviewKey, review);
+  document.dispatchEvent(new Event('reviewchange'));
+  return stored;
+};
+
+const dueFormat = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+HC.reviewButtons = (root, id) => {
+  const wrong = el('button', '答錯', 'btn');
+  const correct = el('button', '已熟', 'btn');
+  const status = el('span', '', 'small muted');
+  status.setAttribute('role', 'status');
+  root.dataset.reviewId = id;
+  root.replaceChildren(wrong, correct, status);
+  for (const [button, success] of [[wrong, false], [correct, true]]) {
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const stored = HC.markAnswer(id, success);
+      if (!stored) status.textContent += ' · 此瀏覽器目前無法保存';
+      if (success && !review[id]) status.textContent = stored ? '已熟' : '已熟 · 此瀏覽器目前無法保存';
+      correct.disabled = success; // Each attempt can advance the schedule once.
+    });
+  }
+  updateReviewButtons(root);
+};
+
+function updateReviewButtons(root) {
+  const id = root.dataset.reviewId;
+  const entry = review[id];
+  root.querySelector('button').setAttribute('aria-pressed', String(Boolean(entry)));
+  root.querySelector('[role="status"]').textContent = entry
+    ? (HC.isDue(id) ? '錯題本 · 已到期' : `錯題本 · ${dueFormat.format(entry.due)} 到期`) : '';
+}
+document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
+document.addEventListener('reviewchange', () => {
+  document.querySelectorAll('[data-review-id]').forEach(updateReviewButtons);
+});
+window.addEventListener('storage', event => {
+  if (event.key === schoolKey || event.key === null) readSchools();
+  if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
+    review = readReview();
+    document.dispatchEvent(new Event('reviewchange'));
+  }
+  if (event.key === lastKey) {
+    last = readLocal(lastKey, null);
+    document.dispatchEvent(new Event('laststudychange'));
+  }
+});
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+(() => {
+  const { subject, topics, history, papers, schools } = pageData;
+  const cards = new Map(topics.map(topic => [topic.id, byId(topic.id)]));
+  const tiers = [...document.querySelectorAll('.topic-tier')];
+  const search = byId('topic-search');
+  const unit = byId('unit-filter');
+  const historyFilters = new Map();
+
+  function updateRanking() {
+    const unavailable = !pageData.offered[subject].some(school => HC.selectedSchools().includes(school));
+    byId('subject-unavailable').hidden = !unavailable;
+    byId('subject-body').classList.toggle('unavailable', unavailable);
+    const score = HC.rankTopics(topics, unavailable);
+    for (const tier of tiers) {
+      const group = tier.querySelector('.tier-cards');
+      const ordered = score.filter(topic => cards.get(topic.id).parentElement === group);
+      ordered.forEach((topic, index) => {
+        const card = cards.get(topic.id);
+        card.querySelector('[data-rate]').textContent = HC.percent(topic.selectedRate);
+        card.querySelector('.selected-hits').textContent = `所選學校命中 ${topic.hits}/${topic.total}`;
+        if (group.children[index] !== card) group.insertBefore(card, group.children[index]);
+      });
+    }
+  }
+
+  function filterTopics() {
+    const query = search.value.trim().toLocaleLowerCase();
+    let count = 0;
+    for (const topic of topics) {
+      const card = cards.get(topic.id);
+      card.hidden = Boolean((unit.value && unit.value !== card.dataset.unit)
+        || !topic.name.toLocaleLowerCase().includes(query));
+      if (!card.hidden) count++;
+    }
+    for (const tier of tiers) {
+      const visible = tier.querySelectorAll('.topic:not([hidden])').length;
+      tier.hidden = visible === 0;
+      tier.querySelector('.tier-count').textContent = visible;
+    }
+    const rare = document.querySelector('.rare-tier');
+    if ((query || unit.value) && rare && !rare.hidden) rare.open = true;
+    byId('topics-empty').hidden = count > 0;
+  }
+  search.addEventListener('input', filterTopics);
+  unit.addEventListener('change', filterTopics);
+
+  function filterSelect(label, choices) {
+    const field = el('label', label);
+    const select = el('select');
+    for (const [value, text] of choices) select.append(new Option(text, value));
+    field.append(select);
+    return [field, select];
+  }
+
+  function openHistory(card) {
+    if (historyFilters.has(card)) return;
+    const root = card.querySelector('.history-index');
+    const entries = history[card.id];
+    if (!entries.length) {
+      root.replaceChildren(el('p', '目前沒有此考點的歷年題目。', 'muted'));
+      return;
+    }
+
+    const controls = el('div', undefined, 'controls-bar');
+    const years = [...new Set(entries.map(([pid]) => papers[pid][1]))];
+    const [schoolLabel, school] = filterSelect('學校', [
+      ['targets', '我的學校'], ['', '全部學校'], ...Object.entries(schools),
+    ]);
+    const [yearLabel, year] = filterSelect('學年', [['', '全部學年'], ...years.map(year => [year, year])]);
+    controls.append(schoolLabel, yearLabel);
+    const status = el('p', undefined, 'small muted');
+    status.setAttribute('role', 'status');
+    const list = el('ol', undefined, 'history-results');
+    const more = el('button', '顯示全部', 'btn');
+    more.type = 'button';
+    let expanded = false;
+
+    function render() {
+      const selected = HC.selectedSchools();
+      const matching = entries.filter(([pid]) => {
+        const [code, examYear] = papers[pid];
+        return (school.value === 'targets' ? selected.includes(code) : !school.value || school.value === code)
+          && (!year.value || Number(year.value) === examYear);
+      });
+      const visible = expanded ? matching : matching.slice(0, 8);
+      list.replaceChildren(...visible.map(([pid, number, type, summary, points]) => {
+        const [code, year, url] = papers[pid];
+        const item = el('li');
+        const meta = el('div', undefined, 'provenance');
+        const score = points === null ? '配分未標示' : `${points} 分`;
+        meta.append(`${schools[code]} ${year} 學年 · 題號 ${number} · ${type} · ${score} · `);
+        if (url) {
+          const link = el('a', '原卷');
+          link.href = url;
+          meta.append(link);
+        } else meta.append('未提供公開連結');
+        item.append(el('p', summary), meta);
+        return item;
+      }));
+      status.textContent = matching.length ? `顯示 ${visible.length}／${matching.length} 題` : '沒有符合條件的歷年題目。';
+      more.hidden = matching.length <= 8;
+      more.textContent = expanded ? '收合至 8 題' : '顯示全部';
+      more.setAttribute('aria-expanded', String(expanded));
+      HC.markWide(root);
+    }
+    more.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+    });
+    controls.addEventListener('change', () => {
+      expanded = false;
+      render();
+    });
+    root.replaceChildren(controls, status, list, more);
+    historyFilters.set(card, () => {
+      if (school.value === 'targets') render();
+    });
+    render();
+  }
+
+  function activate(card, tab, focus = false) {
+    for (const button of card.querySelectorAll('[role="tab"]')) {
+      const panel = byId(button.getAttribute('aria-controls'));
+      const active = button === tab;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+      if (active) {
+        if (panel.querySelector('.history-index')) openHistory(card);
+        panel.classList.remove('lazy-math');
+        HC.retype(panel);
+        HC.markWide(panel);
+      }
+    }
+    if (focus) tab.focus();
+  }
+
+  for (const [id, card] of cards) {
+    const tabs = [...card.querySelectorAll('[role="tab"]')];
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(card, tab));
+      tab.addEventListener('keydown', event => {
+        const next = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        activate(card, tabs[next], true);
+      });
+    });
+    card.addEventListener('toggle', () => {
+      if (!card.open) return;
+      const hashTarget = location.hash.startsWith('#q-') && byId(location.hash.slice(1));
+      const linkedPanel = hashTarget && card.contains(hashTarget) && hashTarget.closest('[role="tabpanel"]');
+      const tab = linkedPanel ? byId(linkedPanel.getAttribute('aria-labelledby')) :
+        tabs.find(button => button.getAttribute('aria-selected') === 'true');
+      if (tab) activate(card, tab);
+      else openHistory(card);
+      HC.remember(`${subject}.html#${id}`, card.querySelector('.topic-name').textContent);
+    });
+  }
+
+  function followLink() {
+    const target = byId(location.hash.slice(1));
+    const card = target?.closest('.topic');
+    if (!card) return;
+    if (card.hidden) {
+      unit.value = search.value = '';
+      filterTopics();
+    }
+    revealHash();
+    const panel = target.closest('[role="tabpanel"]');
+    if (panel) activate(card, byId(panel.getAttribute('aria-labelledby')));
+  }
+  window.addEventListener('hashchange', followLink);
+  document.addEventListener('schoolschange', () => {
+    updateRanking();
+    for (const refresh of historyFilters.values()) refresh();
+  });
+  updateRanking();
+  followLink();
+})();
+
+(() => {
+  const tokens = text => text.trim().split(/[\s,，]+/).filter(Boolean);
+  const validInteger = (text, max) => /^\d+$/.test(text) && Number(text) <= max;
+  const format = new Intl.NumberFormat('zh-TW', { maximumFractionDigits: 2 });
+
+  function setup(id, run, onChange, guessFirst = false) {
+    const panel = byId(id);
+    if (!panel) return;
+    const form = panel.querySelector('form');
+    const errors = panel.querySelector('.sim-errors');
+    const output = panel.querySelector('.sim-results');
+    const fields = form.elements;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      output.replaceChildren();
+      errors.textContent = '';
+      run(fields, output, message => { errors.textContent = message; });
+      HC.markWide(output);
+    });
+    if (onChange) {
+      form.addEventListener('change', () => onChange(fields));
+      onChange(fields);
+    }
+    if (guessFirst) {
+      form.addEventListener('input', () => {
+        output.replaceChildren();
+        errors.textContent = '';
+      });
+    } else form.requestSubmit();
+  }
+
+  function metric(root, label, values) {
+    const line = el('p', undefined, 'status-banner');
+    line.setAttribute('role', 'status');
+    line.textContent = label;
+    for (const [key, value] of Object.entries(values)) line.dataset[key] = value;
+    root.append(line);
+  }
+
+  function renderTable(headings, rows, label, className = '') {
+    const wrapper = el('div', undefined, 'table-scroll');
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', label);
+    const table = el('table', undefined, `cmp-table ${className}`);
+    const head = table.createTHead().insertRow();
+    for (const heading of headings) {
+      const th = el('th', heading);
+      th.scope = 'col';
+      head.append(th);
+    }
+    const body = table.createTBody();
+    for (const row of rows) {
+      const tr = body.insertRow();
+      for (const value of row) {
+        const td = tr.insertCell();
+        if (value instanceof HTMLElement) td.append(value);
+        else td.textContent = value;
+      }
+    }
+    wrapper.append(table);
+    return wrapper;
+  }
+
+  function schedule(processes, algorithm, quantum, preemptive) {
+    const pending = processes.slice().sort((a, b) => a.arrival - b.arrival || a.order - b.order);
+    const ready = [];
+    const timeline = [];
+    let clock = 0;
+    let next = 0;
+    const canPreempt = algorithm === 'SRTF' || (algorithm === 'Priority' && preemptive);
+    const rank = process => {
+      if (algorithm === 'Priority') return process.priority;
+      if (algorithm === 'SJF' || algorithm === 'SRTF') return process.remaining;
+      return process.arrival;
+    };
+    const collect = () => {
+      while (pending[next]?.arrival <= clock) ready.push(pending[next++]);
+    };
+    const addSegment = (name, end) => {
+      const last = timeline.at(-1);
+      if (canPreempt && last?.name === name) last.end = end;
+      else timeline.push({ name, start: clock, end });
+      clock = end;
+    };
+    while (next < pending.length || ready.length) {
+      collect();
+      if (!ready.length) {
+        addSegment(null, pending[next].arrival);
+        collect();
+      }
+      if (algorithm !== 'RR') ready.sort((a, b) => rank(a) - rank(b) || a.arrival - b.arrival || a.order - b.order);
+      const active = ready.shift();
+      let duration = active.remaining;
+      if (canPreempt && pending[next]) duration = Math.min(duration, pending[next].arrival - clock);
+      if (algorithm === 'RR') duration = Math.min(duration, quantum);
+      addSegment(active.name, clock + duration);
+      active.remaining -= duration;
+      collect();
+      if (active.remaining) ready.push(active);
+      else active.finish = clock;
+    }
+    return timeline;
+  }
+
+  function runScheduler(fields, output, fail) {
+    const lines = fields.processes.value.trim().split(/\n/).map(tokens).filter(row => row.length);
+    const algorithm = fields.policy.value;
+    const quantum = Number(fields.quantum.value);
+    if (!lines.length || lines.length > 24) return fail('請輸入 1 到 24 個行程。');
+    const names = new Set();
+    const jobs = [];
+    for (const [index, [name, arrival, burst, priority = '0', ...extra]] of lines.entries()) {
+      if (!/^[\w-]{1,12}$/.test(name) || names.has(name) || !validInteger(arrival, 1000000)
+          || !validInteger(burst, 1000000) || Number(burst) === 0 || !validInteger(priority, 1000000)
+          || extra.length) {
+        return fail(`第 ${index + 1} 筆行程格式有誤。名稱須唯一，可用英數、底線或連字號。時間與優先權須為非負整數，執行時間須大於零。`);
+      }
+      names.add(name);
+      jobs.push({
+        name, arrival: Number(arrival), burst: Number(burst), priority: Number(priority),
+        remaining: Number(burst), order: index,
+      });
+    }
+    if (algorithm === 'RR') {
+      if (!Number.isInteger(quantum) || quantum < 1) return fail('RR 時間片須為正整數。');
+      if (jobs.reduce((sum, job) => sum + Math.ceil(job.burst / quantum), 0) > 1000) {
+        return fail('時間片總數超過 1000，請縮短行程或調大時間片。');
+      }
+    }
+    const timeline = schedule(jobs, algorithm, quantum, fields.priorityMode.value === 'preemptive');
+    const results = jobs.map(job => {
+      const turnaround = job.finish - job.arrival;
+      return { ...job, turnaround, waiting: turnaround - job.burst };
+    });
+    const average = key => results.reduce((sum, job) => sum + job[key], 0) / results.length;
+    const waiting = average('waiting');
+    const turnaround = average('turnaround');
+    metric(output, `平均等待時間 ${format.format(waiting)} · 平均回轉時間 ${format.format(turnaround)}`, { waiting, turnaround });
+
+    const chart = el('div', undefined, 'gantt');
+    chart.setAttribute('aria-hidden', 'true');
+    const intervals = el('ol', undefined, 'timeline-list');
+    intervals.setAttribute('aria-label', '甘特圖時間區間');
+    const total = timeline.at(-1).end;
+    for (const { name, start, end } of timeline) {
+      const description = `${start}–${end} ${name ?? '閒置'}`;
+      const segment = el('span', name ?? '閒置', `gantt-segment${name === null ? ' idle' : ''}`);
+      segment.style.flexBasis = `${(end - start) * 100 / total}%`;
+      segment.title = description;
+      chart.append(segment);
+      intervals.append(el('li', description));
+    }
+    output.append(el('h5', '甘特圖'), chart, intervals, renderTable(
+      ['行程', '到達', '執行', '完成', '等待', '回轉'],
+      results.map(job => [job.name, job.arrival, job.burst, job.finish, job.waiting, job.turnaround]),
+      '各行程的等待與回轉時間',
+    ));
+  }
+
+  function replacePages(references, capacity, algorithm) {
+    const frames = Array(capacity).fill(null);
+    const lastUsed = Array(capacity).fill(-1);
+    let faults = 0;
+    let first = 0;
+    return references.map((page, i) => {
+      let position = frames.indexOf(page);
+      const hit = position !== -1;
+      let evicted = null;
+      if (!hit) {
+        faults++;
+        position = frames.indexOf(null);
+        if (position === -1) {
+          if (algorithm === 'FIFO') position = first;
+          else if (algorithm === 'LRU') position = lastUsed.indexOf(Math.min(...lastUsed));
+          else {
+            const nextUse = frames.map(value => {
+              const next = references.indexOf(value, i + 1);
+              return next === -1 ? Infinity : next;
+            });
+            position = nextUse.indexOf(Math.max(...nextUse));
+          }
+          evicted = frames[position];
+        }
+        if (algorithm === 'FIFO') first = (first + 1) % capacity;
+        frames[position] = page;
+      }
+      lastUsed[position] = i;
+      return { page, frames: [...frames], position, hit, faults, evicted };
+    });
+  }
+
+  function runReplacement(fields, output, fail) {
+    const pages = tokens(fields.references.value);
+    const frames = Number(fields.frames.value);
+    if (!pages.length || pages.length > 256 || pages.some(value => !validInteger(value, 1000000000))) {
+      return fail('請輸入 1 到 256 個非負整數頁碼，每個頁碼須小於或等於十億。');
+    }
+    if (!Number.isInteger(frames) || frames < 1 || frames > 16) return fail('頁框數須介於 1 到 16。');
+    const trace = replacePages(pages.map(Number), frames, fields.policy.value);
+    const faults = trace.at(-1).faults;
+    metric(output, `總缺頁 ${faults} 次 · 命中 ${trace.length - faults} 次`, { faults });
+    const controls = el('div', undefined, 'controls-bar');
+    const previous = el('button', '上一步', 'btn');
+    const next = el('button', '下一步', 'btn btn-step');
+    const step = el('p');
+    step.setAttribute('role', 'status');
+    step.className = 'replacement-step';
+    const frameList = el('ol', undefined, 'frame-list');
+    frameList.setAttribute('aria-label', '目前頁框內容');
+    let index = 0;
+    function show() {
+      const state = trace[index];
+      step.textContent = `第 ${index + 1}／${trace.length} 步 · 存取 ${state.page} · ${state.hit ? '命中' : '缺頁'}`
+        + (state.evicted === null ? '' : ` · 淘汰 ${state.evicted}`) + ` · 累計缺頁 ${state.faults}`;
+      frameList.replaceChildren(...state.frames.map((value, position) => {
+        const item = el('li', value ?? '空', position === state.position ? 'current' : '');
+        item.setAttribute('aria-label', `頁框 ${position + 1}：${value ?? '空'}`);
+        return item;
+      }));
+      previous.disabled = index === 0;
+      next.disabled = index === trace.length - 1;
+    }
+    previous.addEventListener('click', () => { index--; show(); });
+    next.addEventListener('click', () => { index++; show(); });
+    controls.append(previous, next);
+    output.append(controls, step, frameList);
+    show();
+  }
+
+  function cacheAccess(addresses, bytes, block, ways) {
+    const count = bytes / (block * ways);
+    const sets = new Map();
+    return addresses.map(address => {
+      const blockId = address / BigInt(block);
+      const index = blockId % BigInt(count);
+      const tag = blockId / BigInt(count);
+      const offset = address % BigInt(block);
+      if (!sets.has(index)) sets.set(index, new Set());
+      const set = sets.get(index);
+      const hit = set.delete(tag);
+      let evicted = null;
+      if (set.size === ways) {
+        evicted = set.values().next().value;
+        set.delete(evicted);
+      }
+      set.add(tag);
+      return { address, tag, index, offset, hit, evicted };
+    });
+  }
+
+  function runCache(fields, output, fail) {
+    const addresses = tokens(fields.addresses.value);
+    const bits = Number(fields.bits.value);
+    const bytes = Number(fields.capacity.value);
+    const block = Number(fields.block.value);
+    const ways = fields.mode.value === 'direct' ? 1 : Number(fields.ways.value);
+    const powerOfTwo = number => Number.isInteger(number) && number >= 1 && Number.isInteger(Math.log2(number));
+    if (!Number.isInteger(bits) || bits < 1 || bits > 64 || !powerOfTwo(block) || !Number.isInteger(ways)
+        || ways < 1 || !powerOfTwo(bytes / (block * ways))) {
+      return fail('區塊大小與集合數須為 2 的整數次方。集合數＝快取容量 ÷ 區塊大小 ÷ 關聯度。');
+    }
+    const offsetBits = Math.log2(block);
+    const indexBits = Math.log2(bytes / (block * ways));
+    const tagBits = bits - offsetBits - indexBits;
+    if (tagBits < 0) return fail('位址寬度不足以容納 index 和 offset。');
+    if (!addresses.length || addresses.length > 256 || addresses.some(
+      value => !/^(?:\d{1,20}|0x[0-9a-f]{1,16})$/i.test(value) || BigInt(value) >= (1n << BigInt(bits)),
+    )) {
+      return fail('請輸入 1 到 256 個有效位址，且每個位址都須在設定的寬度之內。');
+    }
+    const trace = cacheAccess(addresses.map(value => BigInt(value)), bytes, block, ways);
+    const hits = trace.filter(step => step.hit).length;
+    const misses = trace.length - hits;
+    metric(output, `命中 ${hits} 次 · 失誤 ${misses} 次 · 命中率 ${format.format(hits * 100 / trace.length)}%`, { hits, misses });
+    const bitField = (number, width) => {
+      const cell = el('span', width ? number.toString(2).padStart(width, '0') : '—');
+      cell.title = `十進位 ${number}`;
+      return cell;
+    };
+    output.append(renderTable(
+      ['步驟', '位址', `Tag\n${tagBits} bit`, `Index\n${indexBits} bit`, `Offset\n${offsetBits} bit`, '結果'],
+      trace.map(({ address, tag, index, offset, hit, evicted }, i) => {
+        const outcome = el('span', hit ? '命中' : '失誤', hit ? 'hit' : 'miss');
+        if (evicted !== null) outcome.append(el('small', `淘汰 tag ${evicted.toString(2).padStart(tagBits, '0')}`));
+        return [i + 1, `0x${address.toString(16).toUpperCase()}`, bitField(tag, tagBits),
+          bitField(index, indexBits), bitField(offset, offsetBits), outcome];
+      }),
+      '快取存取與位址位元切分', 'cache-table',
+    ));
+  }
+
+  // Build the solution after a guess, then reveal one calculation at a time.
+  function steps(root, count, draw) {
+    const controls = el('div', undefined, 'controls-bar');
+    const previous = el('button', '上一步', 'btn');
+    const next = el('button', '下一步', 'btn btn-step');
+    const progress = el('span', undefined, 'small muted');
+    const stage = el('div');
+    progress.setAttribute('role', 'status');
+    previous.type = next.type = 'button';
+    controls.append(previous, next, progress);
+    root.append(controls, stage);
+    let index = 0;
+    function render() {
+      stage.replaceChildren();
+      draw(stage, index);
+      previous.disabled = index === 0;
+      next.disabled = index === count - 1;
+      progress.textContent = `第 ${index + 1}／${count} 步`;
+      HC.markWide(stage);
+    }
+    previous.addEventListener('click', () => { index--; render(); });
+    next.addEventListener('click', () => { index++; render(); });
+    render();
+  }
+
+  function guessResult(root, correct, answer) {
+    root.append(el('p', `${correct ? '猜對了' : '核對答案'} · ${answer}`, 'small muted'));
+  }
+
+  const registers = [
+    'zero', 'at', 'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 't4', 't5', 't6', 't7',
+    's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 't8', 't9', 'k0', 'k1', 'gp', 'sp', 'fp', 'ra',
+  ];
+  const instructionForms = [
+    [/^(?:add|addu|sub|subu|and|or|xor|nor|slt|sltu)$/, ['reg', 'reg', 'reg'], 0, [1, 2]],
+    [/^(?:addi|addiu|andi|ori|xori|slti|sltiu|sll|srl|sra)$/, ['reg', 'reg', 'imm'], 0, [1]],
+    [/^lui$/, ['reg', 'imm'], 0, []],
+    [/^lw$/, ['reg', 'mem'], 0, [1]],
+    [/^sw$/, ['reg', 'mem'], -1, [1, 0]],
+    [/^b(?:eq|ne)$/, ['reg', 'reg', 'target'], -1, [0, 1]],
+    [/^nop$/, [], -1, []],
+  ];
+  const registerNumber = raw => {
+    if (!/^\$(?:\d+|[a-z][a-z\d]*)$/i.test(raw)) return -1;
+    const text = raw.slice(1).toLowerCase();
+    if (/^\d+$/.test(text)) return Number(text) <= 31 ? Number(text) : -1;
+    return text === 's8' ? 30 : registers.indexOf(text);
+  };
+  const immediate = /^[+-]?(?:\d+|0x[\da-f]+)$/i;
+
+  function decodeInstruction(line) {
+    const [, rawOp, rawOperands = ''] = line.match(/^(\w+)(?:\s+(.*))?$/) || [];
+    const op = rawOp?.toLowerCase();
+    const form = instructionForms.find(([pattern]) => pattern.test(op));
+    if (!form) return null;
+    const [, types, writes, sources] = form;
+    const operands = rawOperands ? rawOperands.split(',').map(x => x.trim()) : [];
+    if (operands.length !== types.length) return null;
+    const values = operands.map((operand, i) => {
+      if (types[i] === 'reg') return registerNumber(operand);
+      if (types[i] === 'imm') return immediate.test(operand) ? 0 : -1;
+      if (types[i] === 'target') return immediate.test(operand) || /^[\w.]+$/.test(operand) ? 0 : -1;
+      const offset = operand.match(/^([^()]*)\(\s*([^() ]+)\s*\)$/);
+      return offset && (!offset[1].trim() || immediate.test(offset[1].trim())) ? registerNumber(offset[2]) : -1;
+    });
+    if (values.includes(-1)) return null;
+    return { line, op, destination: values[writes], sources: sources.map(i => values[i]),
+      branch: op === 'beq' || op === 'bne' };
+  }
+
+  function runPipeline(fields, output, fail) {
+    const lines = fields.instructions.value.split('\n').map(line => line.split('#')[0].trim()).filter(Boolean);
+    if (lines.length < 3 || lines.length > 6) return fail('請輸入 3 到 6 道指令。');
+    const instructions = lines.map(decodeInstruction);
+    const invalid = instructions.indexOf(null);
+    if (invalid !== -1) return fail(`第 ${invalid + 1} 道指令的格式有誤，或此操作未支援。`);
+    const forwarding = fields.forwarding.value === 'yes';
+    const guess = Number(fields.guess.value);
+    const producers = new Map();
+    const timeline = [];
+    let dataStalls = 0;
+    let branchStalls = 0;
+    for (const instruction of instructions) {
+      const previous = timeline.at(-1);
+      // A stalled ID holds IF. A branch allows the next fetch only after its ID resolves.
+      const firstIF = previous ? (previous.branch ? previous.id + 1 : previous.firstID) : 1;
+      const lastIF = previous && !previous.branch ? previous.id : firstIF;
+      const firstID = lastIF + 1;
+      let id = firstID;
+      if (previous?.branch) branchStalls++;
+      instruction.sources.forEach((register, i) => {
+        const producer = producers.get(register);
+        if (!producer) return;
+        const available = forwarding
+          ? producer.id + (producer.op === 'lw' ? 3 : 2) : producer.id + 3;
+        const needAfterID = !forwarding || instruction.branch ? 0
+          : instruction.op === 'sw' && i === 1 ? 2 : 1;
+        id = Math.max(id, available - needAfterID);
+      });
+      const step = { ...instruction, firstIF, firstID, id };
+      dataStalls += id - firstID;
+      timeline.push(step);
+      if (instruction.destination > 0) producers.set(instruction.destination, step);
+    }
+    const cycles = timeline.at(-1).id + 3;
+    const stalls = dataStalls + branchStalls;
+    const cycleLabels = Array.from({ length: cycles }, (_, i) => i + 1);
+    steps(output, timeline.length, (root, i) => {
+      const visibleCycles = cycleLabels.slice(0, timeline[i].id + 3);
+      const rows = timeline.slice(0, i + 1).map(step => {
+        const stages = visibleCycles.map(cycle => {
+          if (cycle >= step.firstIF && cycle < step.firstID) return cycle === step.firstIF ? 'IF' : 'IF*';
+          if (cycle >= step.firstID && cycle < step.id) return 'ID*';
+          return ['ID', 'EX', 'MEM', 'WB'][cycle - step.id] || '';
+        });
+        return [step.line, ...stages];
+      });
+      root.append(renderTable(['指令', ...visibleCycles], rows, '五級 MIPS 管線時序', 'pipeline-table'));
+      root.append(el('p', 'IF* 表示取指等待，ID* 表示解碼階段停等。', 'small muted'));
+      if (i === timeline.length - 1) {
+        metric(root, `Stall ${stalls} 拍（資料 ${dataStalls}，分支 ${branchStalls}） · 共 ${cycles} 週期`,
+          { stalls, cycles, dataStalls, branchStalls });
+        guessResult(root, guess === cycles, `總週期數 ${cycles}`);
+      }
+    });
+  }
+
+  function unsigned(text) {
+    const value = text.trim();
+    return /^(?:\d{1,24}|0x[\da-f]{1,20})$/i.test(value) ? BigInt(value) : null;
+  }
+
+  function runPaging(fields, output, fail) {
+    const size = unsigned(fields.size.value);
+    const address = unsigned(fields.address.value);
+    const guess = unsigned(fields.guess.value);
+    if (!size || (size & (size - 1n)) || address === null || guess === null) {
+      return fail('頁大小須為 2 的整數次方，位址須為非負十進位或十六進位整數。');
+    }
+    const pages = new Map();
+    for (const line of fields.pages.value.trim().split('\n').filter(line => line.trim())) {
+      const pair = tokens(line).map(unsigned);
+      if (pair.length !== 2 || pair.includes(null) || pages.has(pair[0])) {
+        return fail('每行須有頁號與頁框號，頁號不可重複。');
+      }
+      pages.set(...pair);
+    }
+    const page = address / size;
+    const offset = address % size;
+    const frame = pages.get(page);
+    if (frame === undefined) return fail(`分頁表找不到頁號 ${page}，請補上對應頁框後再驗算。`);
+    const physical = frame * size + offset;
+    const hitRate = Number(fields.hitRate.value) / 100;
+    const tlb = Number(fields.tlb.value);
+    const memory = Number(fields.memory.value);
+    const eat = tlb + (2 - hitRate) * memory;
+    if (!Number.isFinite(eat)) return fail('存取時間過大。');
+    steps(output, 3, (root, i) => {
+      metric(root, `頁號 ${page} · 位移 ${offset}（${address} ÷ ${size} 的商與餘數）`, { page, offset });
+      if (i >= 1) {
+        metric(root, `頁框 ${frame} · 實體位址 ${frame} × ${size} ＋ ${offset} ＝ ${physical}`, { frame, physical });
+        guessResult(root, guess === physical, `實體位址 ${physical}`);
+      }
+      if (i >= 2) {
+        root.append(el('p', `TLB 命中需 ${tlb + memory} ns，未命中需 ${tlb + 2 * memory} ns。`));
+        metric(root, `有效存取時間 ${format.format(eat)} ns（以命中率加權平均）`, { eat });
+      }
+    });
+  }
+
+  function runDijkstra(fields, output, fail) {
+    const start = fields.start.value.trim();
+    const target = fields.target.value.trim();
+    const guess = fields.guess.value.trim();
+    const vertex = /^[\p{L}\p{N}_-]{1,20}$/u;
+    const lines = fields.edges.value.trim().split('\n').filter(line => line.trim());
+    if (!vertex.test(start) || !vertex.test(target) || lines.length > 200
+        || !guess || (guess !== '∞' && (!Number.isFinite(Number(guess)) || Number(guess) < 0))) {
+      return fail('請輸入有效頂點與非負距離（或 ∞），邊數最多 200 條。');
+    }
+    const edges = new Map([[start, []], [target, []]]);
+    for (const line of lines) {
+      const [from, to, raw, extra] = tokens(line);
+      const cost = Number(raw);
+      if (extra !== undefined || !from || !to || !vertex.test(from) || !vertex.test(to)
+          || !Number.isFinite(cost) || cost < 0 || cost > 1e12) {
+        return fail('每行須為起點、終點、非負權重（最大 10^12）。');
+      }
+      if (!edges.has(from)) edges.set(from, []);
+      if (!edges.has(to)) edges.set(to, []);
+      edges.get(from).push([to, cost]);
+    }
+    const nodes = [...edges.keys()].sort((a, b) => a.localeCompare(b));
+    const distance = new Map(nodes.map(node => [node, node === start ? 0 : Infinity]));
+    const fixed = new Set();
+    const trace = [{ node: null, fixed: [], distance: new Map(distance) }];
+    for (let i = 0; i < nodes.length; i++) {
+      let next;
+      let best = Infinity;
+      for (const node of nodes) {
+        if (fixed.has(node) || distance.get(node) >= best) continue;
+        next = node;
+        best = distance.get(node);
+      }
+      if (next === undefined) break;
+      fixed.add(next);
+      for (const [to, cost] of edges.get(next)) {
+        distance.set(to, Math.min(distance.get(to), best + cost));
+      }
+      trace.push({ node: next, fixed: [...fixed], distance: new Map(distance) });
+    }
+    const display = number => Number.isFinite(number) ? String(Number(number.toPrecision(15))) : '∞';
+    steps(output, trace.length, (root, i) => {
+      const step = trace[i];
+      metric(root, `選中 ${step.node ?? '—'} · 已確定集合 {${step.fixed.join(', ')}}`, { vertex: step.node ?? '' });
+      const table = renderTable(['頂點', 'dist', '已確定'], nodes.map(node =>
+        [node, display(step.distance.get(node)), step.fixed.includes(node) ? '是' : '—']), '最短距離表');
+      root.append(table);
+      if (i === trace.length - 1) {
+        const result = display(distance.get(target));
+        metric(root, `從 ${start} 到 ${target} 的最短距離 ${result}`, { distance: result });
+        guessResult(root, guess === result || (result !== '∞' && Number(guess) === Number(result)),
+          `${target} 的最短距離 ${result}`);
+      }
+    });
+  }
+
+  function runSubnet(fields, output, fail) {
+    const match = fields.network.value.trim().match(/^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/);
+    const octets = match?.[1].split('.').map(Number);
+    const prefix = Number(match?.[2]);
+    const count = Number(fields.count.value);
+    const guess = Number(fields.guess.value);
+    if (!octets || octets.some(octet => octet > 255) || prefix > 32 || !Number.isSafeInteger(count)
+        || count < 1 || count > 2 ** (32 - prefix)) {
+      return fail('請輸入有效 IPv4 位址與前綴，子網數不可超過原網段的位址數。');
+    }
+    const size = 2 ** (32 - prefix);
+    const ip = octets.reduce((n, octet) => n * 256 + octet, 0);
+    const base = Math.floor(ip / size) * size;
+    const borrowed = Math.ceil(Math.log2(count));
+    const newPrefix = prefix + borrowed;
+    const block = 2 ** (32 - newPrefix);
+    const dotted = number => [24, 16, 8, 0].map(shift => (number >>> shift) & 255).join('.');
+    const mask = dotted(2 ** 32 - block);
+    const pageSize = 8;
+    steps(output, Math.ceil(count / pageSize) + 1, (root, step) => {
+      metric(root, `借 ${borrowed} 位元 · 新前綴 /${newPrefix} · 子網遮罩 ${mask} · 每段 ${block} 個位址`,
+        { prefix: newPrefix, mask, block });
+      guessResult(root, newPrefix === guess, `新前綴 /${newPrefix}`);
+      if (step === 0) return;
+      const from = (step - 1) * pageSize;
+      const rows = [];
+      for (let i = from; i < Math.min(count, from + pageSize); i++) {
+        const first = base + i * block;
+        const last = first + block - 1;
+        const network = `${dotted(first)}/${newPrefix}`;
+        const range = newPrefix === 32 ? dotted(first)
+          : newPrefix === 31 ? `${dotted(first)}–${dotted(last)}`
+          : `${dotted(first + 1)}–${dotted(last - 1)}`;
+        rows.push([i + 1, network, newPrefix >= 31 ? '—' : dotted(last), range]);
+      }
+      root.append(renderTable(['子網', '網路位址', '廣播位址', '可用範圍'], rows, '子網切割結果', 'subnet-table'));
+    });
+  }
+
+  setup('pipeline', runPipeline, undefined, true);
+  setup('paging', runPaging, undefined, true);
+  setup('dijkstra', runDijkstra, undefined, true);
+  setup('subnet', runSubnet, undefined, true);
+
+  setup('scheduler', runScheduler, fields => {
+    fields.quantum.disabled = fields.policy.value !== 'RR';
+    fields.priorityMode.disabled = fields.policy.value !== 'Priority';
+  });
+  setup('replacement', runReplacement);
+  setup('cache', runCache, fields => { fields.ways.disabled = fields.mode.value === 'direct'; });
+})();
+</script>
+</body>
+</html>

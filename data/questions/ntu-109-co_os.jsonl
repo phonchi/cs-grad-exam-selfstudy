@@ -1,4 +1,4 @@
-{"paper_id":"ntu-109-co_os","qno":"1(a)","points":5,"format":"code","topics":[],"scope":"programming","difficulty":2,"summary":"按給定公式以C實作離散序列卷積"}
+{"paper_id":"ntu-109-co_os","qno":"1(a)","points":5,"format":"code","topics":["prog.basic.control","prog.data.containers"],"scope":"in","difficulty":2,"summary":"按給定公式以C實作離散序列卷積"}
 {"paper_id":"ntu-109-co_os","qno":"1(b)","points":5,"format":"code","topics":["co.isa.asm"],"scope":"in","difficulty":2,"summary":"將離散序列卷積的C程式翻譯為組合語言"}
 {"paper_id":"ntu-109-co_os","qno":"1(c)","points":5,"format":"short","topics":["co.datapath.pipeline"],"scope":"in","difficulty":2,"summary":"分析無轉送管線執行卷積時的停頓原因","flags":["ocr_figure"]}
 {"paper_id":"ntu-109-co_os","qno":"1(d)","points":5,"format":"short","topics":["co.datapath.branch"],"scope":"in","difficulty":2,"summary":"說明分支預測如何減輕卷積迴圈的控制危障"}

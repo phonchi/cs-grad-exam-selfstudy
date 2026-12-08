@@ -12,12 +12,12 @@
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "4(1)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣鏈乘動態規劃填表順序的敘述"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "4(2)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣鏈乘中指定子問題最少純量乘法次數是否正確"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "4(3)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣鏈乘最佳分割點是否來自指定兩子問題"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(1)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "繪製給定位元序列的歸零（RZ）編碼波形"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(2)", "points": 4, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明路由協定與被路由協定的差異並各舉兩個實例"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(3)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 2, "summary": "說明 SNMP 中 GetNext Request 服務的意義與適用情境"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(1)", "points": 4, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "指出 HTTPS 所採用的安全協定並舉出至少三項功能"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(2)", "points": 3, "format": "calc", "topics": [], "scope": "network", "difficulty": 2, "summary": "依給定生成多項式與資料串計算 CRC 傳送碼字"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(3)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明虛擬私人網路的意義並列舉三種常見實作方式"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(1)", "points": 3, "format": "short", "topics": ["net.physical.signal"], "scope": "in", "difficulty": 1, "summary": "繪製給定位元序列的歸零（RZ）編碼波形"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(2)", "points": 4, "format": "short", "topics": ["net.internet.routing"], "scope": "in", "difficulty": 1, "summary": "說明路由協定與被路由協定的差異並各舉兩個實例"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(3)", "points": 3, "format": "short", "topics": ["net.application.protocols"], "scope": "in", "difficulty": 2, "summary": "說明 SNMP 中 GetNext Request 服務的意義與適用情境"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(1)", "points": 4, "format": "short", "topics": ["sec.crypto.trust"], "scope": "in", "difficulty": 1, "summary": "指出 HTTPS 所採用的安全協定並舉出至少三項功能"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(2)", "points": 3, "format": "calc", "topics": ["net.link.error_detection"], "scope": "in", "difficulty": 2, "summary": "依給定生成多項式與資料串計算 CRC 傳送碼字"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(3)", "points": 3, "format": "short", "topics": ["net.basic.layers"], "scope": "in", "difficulty": 1, "summary": "說明虛擬私人網路的意義並列舉三種常見實作方式"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "7(1)", "points": 2, "format": "tf", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "判斷多執行緒程式是否總能比單執行緒提供更佳效能並說明"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "7(2)", "points": 2, "format": "tf", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "判斷共享記憶體 IPC 通常比訊息傳遞快的敘述並說明"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "8(1)", "points": 2, "format": "tf", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷純分頁維護位址轉譯結構的記憶體開銷是否小於純分段並說明"}
@@ -25,10 +25,10 @@
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "8(3)", "points": 2, "format": "tf", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "判斷檔案系統連續配置是否會遭遇內部碎裂問題並說明"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "9(1)", "points": 3, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "說明中斷的概念與主要用途"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "9(2)", "points": 2, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "說明為何在多處理器系統中不適合以中斷實作同步原語"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(1)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷公開金鑰加密是否比對稱加密更安全並說明"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(2)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷公鑰加密的金鑰分發是否比對稱加密金鑰分發中心簡單並說明"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(3)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷公鑰加密金鑰分發難易度的重複子題並說明"}
-{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "11", "points": 4, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "說明資訊安全中不可否認性的概念及提供該服務的可能機制"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(1)", "points": 2, "format": "tf", "topics": ["sec.crypto.publickey", "sec.crypto.symmetric"], "scope": "in", "difficulty": 1, "summary": "判斷公開金鑰加密是否比對稱加密更安全並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(2)", "points": 2, "format": "tf", "topics": ["sec.crypto.trust", "sec.crypto.publickey"], "scope": "in", "difficulty": 2, "summary": "判斷公鑰加密的金鑰分發是否比對稱加密金鑰分發中心簡單並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(3)", "points": 2, "format": "tf", "topics": ["sec.crypto.trust", "sec.crypto.publickey"], "scope": "in", "difficulty": 2, "summary": "判斷公鑰加密金鑰分發難易度的重複子題並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "11", "points": 4, "format": "short", "topics": ["sec.basic.goals", "sec.crypto.integrity"], "scope": "in", "difficulty": 1, "summary": "說明資訊安全中不可否認性的概念及提供該服務的可能機制"}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "12(1)", "points": 2, "format": "code", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "指出給定 MIPS 函式呼叫程式碼違反哪些呼叫慣例", "flags": ["ocr_figure"]}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "12(2)", "points": 4, "format": "code", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "依 MIPS 呼叫慣例修正並重寫該組語函式程式碼", "flags": ["ocr_figure"]}
 {"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "12(3)", "points": 4, "format": "code", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "將修正後的 MIPS 組合語言函式反組譯為等價的 C 程式碼", "flags": ["ocr_figure"]}

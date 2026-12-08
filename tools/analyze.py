@@ -9,6 +9,9 @@
   題目有兩個考點時，主標分 70%、副標分 30%；只有一個考點則全拿。
   卷上沒寫配分的題，用該卷剩餘分數（以 100 計）平均分給沒寫配分的題。
 - 趨勢：近五年（111–115）與前五年（106–110）的出現率差。
+- v2 加考四科（prog、net、sec、prob）：這幾科常夾在別科的卷裡，所以考次依標註推導，
+  某份卷中該科的配分達 derive_min_points 分以上，就替該卷的學校與學年記一個這科的考次。
+  原六科仍只依 papers.json 的 subjects 判定。
 
 用法：python3 tools/analyze.py   （參數寫在 analysis/params.json，結果在 analysis/summary.json，log 在 analysis/run.log）
 """
@@ -26,8 +29,10 @@ PARAMS = {
     "tier_common": 0.25,   # 出現率 ≥ 25%：常考
     "rising_delta": 0.15,  # 近五年比前五年高 15 個百分點以上：上升
     "tiers": ["A", "B", "U"],
+    "derive_subjects": ["prog", "net", "sec", "prob"],
+    "derive_min_points": 5,
 }
-SUBJ = ["ds", "algo", "co", "os", "dm", "la"]
+SUBJ = [s["id"] for s in json.load(open(ROOT / "data/taxonomy.json", encoding="utf-8"))["subjects"]]
 
 
 def load():
@@ -60,9 +65,17 @@ def main():
                 unit_of[t["id"]] = u["id"]
     # 考次：只用已標註的卷
     slots = collections.defaultdict(set)  # subj -> {(school, year)}
+    paper_subj_pts = collections.defaultdict(float)  # (paper, subj) -> 該卷中這科的分數（主副標分攤）
+    for q in qs:
+        if q["scope"] == "in":
+            ws = [1.0] if len(q["topics"]) == 1 else [PARAMS["primary_weight"], PARAMS["secondary_weight"]]
+            for t, w in zip(q["topics"], ws):
+                paper_subj_pts[(q["paper_id"], topic_meta[t]["subject"])] += q["w"] * w
     for pid in tagged:
         p = papers[pid]
-        for s in p["subjects"]:
+        subs = set(p["subjects"]) | {s for s in PARAMS["derive_subjects"]
+                                     if paper_subj_pts[(pid, s)] >= PARAMS["derive_min_points"]}
+        for s in subs:
             slots[s].add((p["school"], p["year"]))
     # 每題配分分攤到考點
     hit = collections.defaultdict(set)            # topic -> {(school,year)}
@@ -150,7 +163,7 @@ def main():
         "taxonomy_version": tax["version"], "params": PARAMS,
         "papers_tagged": len(tagged), "questions": len(qs),
         "questions_in_scope": sum(q["scope"] == "in" for q in qs),
-        "slots": {s: len(slots.get(s, ())) for s in SUBJ},
+        "slots": {s: len(slots[s]) for s in SUBJ if slots.get(s)},  # 只列有考次的科目
         "topics": topics, "units": unit_list, "schools": schools,
     }
     body = json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=False)

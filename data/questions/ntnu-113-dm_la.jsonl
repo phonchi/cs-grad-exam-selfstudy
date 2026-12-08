@@ -10,8 +10,8 @@
 {"paper_id": "ntnu-113-dm_la", "qno": "4(b)", "points": 6, "format": "calc", "topics": ["la.sym.spectral", "la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "用譜分解寫出矩陣四次方"}
 {"paper_id": "ntnu-113-dm_la", "qno": "5(a)", "points": 5, "format": "proof", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "依鄰居數定義的兩種頂點子集性質，證明或否證前者蘊含後者"}
 {"paper_id": "ntnu-113-dm_la", "qno": "5(b)", "points": 10, "format": "proof", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 3, "summary": "依鄰居數定義的兩種頂點子集性質，證明或否證後者蘊含前者"}
-{"paper_id": "ntnu-113-dm_la", "qno": "6(a)", "points": 5, "format": "proof", "topics": [], "scope": "probability", "difficulty": 2, "summary": "隨機 0/1 矩陣中，判斷兩個位置的可行事件是否獨立"}
-{"paper_id": "ntnu-113-dm_la", "qno": "6(b)", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "求隨機 0/1 矩陣中可行位置個數的期望值"}
+{"paper_id": "ntnu-113-dm_la", "qno": "6(a)", "points": 5, "format": "proof", "topics": ["prob.event.basic"], "scope": "in", "difficulty": 2, "summary": "隨機 0/1 矩陣中，判斷兩個位置的可行事件是否獨立"}
+{"paper_id": "ntnu-113-dm_la", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["prob.random.moments"], "scope": "in", "difficulty": 2, "summary": "求隨機 0/1 矩陣中可行位置個數的期望值"}
 {"paper_id": "ntnu-113-dm_la", "qno": "6(c)", "points": 5, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "行數夠多時，用鴿籠原理證明必有四角同值的矩形"}
 {"paper_id": "ntnu-113-dm_la", "qno": "6(d)", "points": 10, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "行數界限縮小後，證明或否證仍必有四角同值的矩形"}
 {"paper_id": "ntnu-113-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用中國餘數定理求同餘方程組第二小的正整數解"}

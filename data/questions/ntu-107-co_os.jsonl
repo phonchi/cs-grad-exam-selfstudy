@@ -7,7 +7,7 @@
 {"paper_id": "ntu-107-co_os", "qno": "2(g)", "points": 3, "format": "calc", "topics": ["co.io.gpu", "co.io.io"], "scope": "in", "difficulty": 2, "summary": "依匯流排頻寬估計多GPU處理資料的時間"}
 {"paper_id": "ntu-107-co_os", "qno": "2(h)", "points": 3, "format": "calc", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "估計叢集平行歸約所需的節點間傳輸時間"}
 {"paper_id": "ntu-107-co_os", "qno": "2(i)", "points": 3, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "整合重疊的傳輸與計算以估計執行時間及瓶頸"}
-{"paper_id": "ntu-107-co_os", "qno": "3", "points": 5, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 2, "summary": "辨識不受Meltdown影響的處理器"}
+{"paper_id": "ntu-107-co_os", "qno": "3", "points": 5, "format": "mc_single", "topics": ["sec.threat.implementation", "co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "辨識不受Meltdown影響的處理器"}
 {"paper_id": "ntu-107-co_os", "qno": "4", "points": 5, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 1, "summary": "判定各項應用對GPU市場成長的相對影響", "flags": ["ocr_figure"]}
 {"paper_id": "ntu-107-co_os", "qno": "5", "points": 4, "format": "mc_single", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "判斷TPU運算與頻寬特性", "flags": []}
 {"paper_id": "ntu-107-co_os", "qno": "6", "points": 4, "format": "mc_single", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "判斷哪些處理器效能改善方式利用了平行性"}

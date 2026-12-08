@@ -19,5 +19,5 @@
 {"paper_id": "nccu-108-os", "qno": "3(3)", "points": 4, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "定義行程切換時的上下文切換", "flags": ["points_split", "ocr_garbled"]}
 {"paper_id": "nccu-108-os", "qno": "3(4)", "points": 4, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "定義可信賴運算基礎在系統保護中的角色", "flags": ["points_split", "ocr_garbled"]}
 {"paper_id": "nccu-108-os", "qno": "3(5)", "points": 4, "format": "short", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "定義管理虛擬機的監督程式", "flags": ["points_split", "ocr_garbled"]}
-{"paper_id": "nccu-108-os", "qno": "4", "points": 10, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "定義中間人攻擊並以圖說明其概念"}
+{"paper_id": "nccu-108-os", "qno": "4", "points": 10, "format": "short", "topics": ["sec.threat.attacks"], "scope": "in", "difficulty": 1, "summary": "定義中間人攻擊並以圖說明其概念"}
 {"paper_id": "nccu-108-os", "qno": "5", "points": 15, "format": "code", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 3, "summary": "找出並修正用二元號誌實作計數號誌的同步錯誤"}

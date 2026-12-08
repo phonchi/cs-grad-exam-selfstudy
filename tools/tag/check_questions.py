@@ -7,7 +7,8 @@ TAX = json.load(open(ROOT / "data/taxonomy.json", encoding="utf-8"))
 TOPICS = {t["id"] for s in TAX["subjects"] for u in s["units"] for t in u["topics"]}
 PAPERS = {p["paper_id"]: p for p in json.load(open(ROOT / "data/papers.json", encoding="utf-8"))}
 FORMATS = {"mc_single", "mc_multi", "tf", "fill", "calc", "proof", "short", "code", "design"}
-SCOPES = {"in", "network", "security", "programming", "probability", "calculus", "other"}
+# v2 停用 programming、network、security、probability。保留舊值供轉換期間檢查既有資料。
+SCOPES = {"in", "calculus", "other", "programming", "network", "security", "probability"}
 FLAGS = {"ocr_figure", "ocr_garbled", "points_split", "ambiguous_topic", "gap"}
 KEYS = {"paper_id", "qno", "points", "format", "topics", "scope", "difficulty", "summary"}
 

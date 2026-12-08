@@ -1,0 +1,12 @@
+<div class="viz-panel" id="subnet">
+  <h3>子網切割</h3>
+  <p class="small muted">等長切割 IPv4 網段，依位址從低到高列出所需子網。/31 以點對點連線計算。</p>
+  <form class="sim-form">
+    <label>IPv4 位址與前綴 <input name="network" value="192.168.1.0/24" required></label>
+    <label>所需子網數 <input name="count" type="number" value="4" min="1" step="1" required></label>
+    <label>先猜新前綴長度 <input name="guess" type="number" min="0" max="32" step="1" required></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">驗算子網</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>

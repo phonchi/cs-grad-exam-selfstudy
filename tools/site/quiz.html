@@ -3,7 +3,13 @@
     <button type="button" class="btn" id="mixed-mode" aria-pressed="true">跨科混題</button>
     <button type="button" class="btn" id="wrong-mode" aria-pressed="false">錯題本 <span id="wrong-count">0</span></button>
   </div>
+  <div id="quiz-filters" class="controls-bar">
+    <label>科目 <select id="quiz-subject"></select></label>
+    <label>學校 <select id="quiz-school"></select></label>
+    <label><input type="checkbox" id="quiz-must">只看必考考點</label>
+  </div>
   <p id="quiz-status" class="muted" aria-live="polite"></p>
+  <div id="wrong-overview" hidden></div>
   <div id="quiz-question"></div>
   <noscript><p>自測需要 JavaScript。可在各科頁面查看代表題與詳解。</p></noscript>
 </section>

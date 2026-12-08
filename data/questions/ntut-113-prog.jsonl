@@ -1,0 +1,37 @@
+{"paper_id": "ntut-113-prog", "qno": "1-1", "points": 2, "format": "fill", "topics": ["prog.data.records"], "scope": "in", "difficulty": 1, "summary": "結構內指向同型別的 next 指標成員"}
+{"paper_id": "ntut-113-prog", "qno": "1-2", "points": 2, "format": "fill", "topics": ["prog.memory.lifetime"], "scope": "in", "difficulty": 1, "summary": "檢查 malloc 是否配置失敗的條件"}
+{"paper_id": "ntut-113-prog", "qno": "1-3", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "新節點插到串列開頭的鏈結指定"}
+{"paper_id": "ntut-113-prog", "qno": "1-4", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist", "prog.memory.lifetime"], "scope": "in", "difficulty": 2, "summary": "逐一釋放串列節點時暫存目前節點"}
+{"paper_id": "ntut-113-prog", "qno": "1-5", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "宣告並初始化空串列的頭指標"}
+{"paper_id": "ntut-113-prog", "qno": "2-1", "points": 3, "format": "code", "topics": ["prog.basic.expression", "prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "強制轉型的浮點除法與整數取餘相加"}
+{"paper_id": "ntut-113-prog", "qno": "2-2", "points": 3, "format": "code", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "部分指定值的 enum 常數混合運算"}
+{"paper_id": "ntut-113-prog", "qno": "2-3", "points": 3, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "條件運算子取小值後左移"}
+{"paper_id": "ntut-113-prog", "qno": "2-4", "points": 3, "format": "code", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "以指標遞增走訪陣列並累加"}
+{"paper_id": "ntut-113-prog", "qno": "2-5", "points": 3, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 3, "summary": "單一索引換算列行做矩陣相乘後求全部元素和"}
+{"paper_id": "ntut-113-prog", "qno": "3-1", "points": 3, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "依序列印字典的鍵"}
+{"paper_id": "ntut-113-prog", "qno": "3-2", "points": 3, "format": "code", "topics": ["ds.basic.recursion", "prog.data.containers"], "scope": "in", "difficulty": 3, "summary": "遞迴逐字元分類並累計到字典後印出值"}
+{"paper_id": "ntut-113-prog", "qno": "3-3", "points": 3, "format": "code", "topics": ["prog.data.containers", "prog.functions.call"], "scope": "in", "difficulty": 3, "summary": "以字典生成式統計詞頻，再用 lambda 依次數排序"}
+{"paper_id": "ntut-113-prog", "qno": "3-4", "points": 3, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "遞迴每次減二判斷奇偶後對區間求和"}
+{"paper_id": "ntut-113-prog", "qno": "3-5", "points": 3, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "二維串列轉置後取指定元素"}
+{"paper_id": "ntut-113-prog", "qno": "3-6", "points": 3, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤以串列記憶化的費氏遞迴輸出"}
+{"paper_id": "ntut-113-prog", "qno": "3-7", "points": 3, "format": "fill", "topics": ["ds.basic.recursion", "prog.data.containers"], "scope": "in", "difficulty": 3, "summary": "改動記憶化串列的初始項使輸出符合指定值"}
+{"paper_id": "ntut-113-prog", "qno": "3-8", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "用 count 判斷串列是否沒有待補的零"}
+{"paper_id": "ntut-113-prog", "qno": "3-9", "points": 1, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "讓 range 涵蓋到串列長度的運算子"}
+{"paper_id": "ntut-113-prog", "qno": "3-10", "points": 1, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "回傳缺少的數字與零所在索引"}
+{"paper_id": "ntut-113-prog", "qno": "4-1", "points": 2, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "純虛擬函式宣告的結尾"}
+{"paper_id": "ntut-113-prog", "qno": "4-2", "points": 2, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 1, "summary": "加號運算子多載參數的參考符號"}
+{"paper_id": "ntut-113-prog", "qno": "4-3", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底指標呼叫非虛擬的同名函式"}
+{"paper_id": "ntut-113-prog", "qno": "4-4", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底指標呼叫被覆寫的虛擬函式"}
+{"paper_id": "ntut-113-prog", "qno": "4-5", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "衍生指標呼叫衍生類別的 getter"}
+{"paper_id": "ntut-113-prog", "qno": "4-6", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "衍生指標呼叫衍生類別的虛擬 getter"}
+{"paper_id": "ntut-113-prog", "qno": "4-7", "points": 3, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "多載加號合併兩物件後的顏色字串"}
+{"paper_id": "ntut-113-prog", "qno": "4-8", "points": 3, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 3, "summary": "多載成員函式接收指標參數時的字串串接"}
+{"paper_id": "ntut-113-prog", "qno": "4-9", "points": 3, "format": "code", "topics": ["prog.functions.generic", "prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "多載加號合併邊長後的體積"}
+{"paper_id": "ntut-113-prog", "qno": "5-1", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "由預期輸出反推充電費用的倍率"}
+{"paper_id": "ntut-113-prog", "qno": "5-2", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "租金計算中加上充電費成員函式"}
+{"paper_id": "ntut-113-prog", "qno": "5-3", "points": 3, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "存放基底指標的 vector 資料成員名稱"}
+{"paper_id": "ntut-113-prog", "qno": "5-4", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "由呼叫處推出加總函式的名稱與參數"}
+{"paper_id": "ntut-113-prog", "qno": "5-5", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "經基底指標呼叫各車種的租金函式"}
+{"paper_id": "ntut-113-prog", "qno": "5-6", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism", "prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "含複製出的物件時動態繫結加總租金"}
+{"paper_id": "ntut-113-prog", "qno": "5-7", "points": 3, "format": "code", "topics": ["prog.basic.exception"], "scope": "in", "difficulty": 2, "summary": "建構子丟出字串例外後 catch 的輸出", "flags": []}
+{"paper_id": "ntut-113-prog", "qno": "5(3)", "points": 4, "format": "short", "topics": ["prog.oop.polymorphism", "prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "說明抽象類別實體化與存取受限成員等編譯錯誤"}

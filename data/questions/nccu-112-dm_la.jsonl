@@ -18,8 +18,8 @@
 {"paper_id": "nccu-112-dm_la", "qno": "18", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求解形式中的二次項係數", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-112-dm_la", "qno": "19", "points": 4, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用擴展歐幾里得法求模反元素，取其百位以上部分", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-112-dm_la", "qno": "20", "points": 4, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用擴展歐幾里得法求模反元素，取其末兩位部分", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-112-dm_la", "qno": "21", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子"}
-{"paper_id": "nccu-112-dm_la", "qno": "22", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母"}
+{"paper_id": "nccu-112-dm_la", "qno": "21", "points": 4, "format": "mc_single", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子"}
+{"paper_id": "nccu-112-dm_la", "qno": "22", "points": 4, "format": "mc_single", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母"}
 {"paper_id": "nccu-112-dm_la", "qno": "23", "points": 4, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 2, "summary": "找出 NFA、DFA 與正規語言封閉性的錯誤敘述"}
 {"paper_id": "nccu-112-dm_la", "qno": "24", "points": 4, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 2, "summary": "NFA 轉成最小 DFA 後狀態數的上界"}
 {"paper_id": "nccu-112-dm_la", "qno": "25", "points": 4, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 2, "summary": "判斷哪個語言不是上下文無關語言"}

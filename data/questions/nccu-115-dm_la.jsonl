@@ -11,8 +11,8 @@
 {"paper_id": "nccu-115-dm_la", "qno": "11", "points": 4, "format": "mc_single", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "判斷給定關係具有對稱、反對稱、自反、遞移中的哪些性質", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-115-dm_la", "qno": "12", "points": 4, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用 Fermat 小定理求大指數的同餘值", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-115-dm_la", "qno": "13", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷含空集合與巢狀集合的屬於、包含及冪集合敘述", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-115-dm_la", "qno": "14", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-115-dm_la", "qno": "15", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "14", "points": 4, "format": "mc_single", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "15", "points": 4, "format": "mc_single", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-115-dm_la", "qno": "16", "points": 4, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "計算兩有限集合之間映成函數的個數"}
 {"paper_id": "nccu-115-dm_la", "qno": "17", "points": 4, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "計算值域恰含指定個數元素的函數個數"}
 {"paper_id": "nccu-115-dm_la", "qno": "18", "points": 4, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "計算滿足指定子集像集合與禁用值條件的函數個數"}

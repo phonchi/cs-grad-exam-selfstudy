@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>資訊安全｜資工所考古題衝刺站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(1.3rem, 4vw, 3rem) 0 1.25rem; }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow: visible;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td:nth-child(n+3) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: color-mix(in srgb, var(--accent2) 20%, var(--paper)); }
+.heat[data-level="2"] { background: color-mix(in srgb, var(--accent2) 40%, var(--paper)); }
+.heat[data-level="3"] { background: color-mix(in srgb, var(--accent2) 60%, var(--paper)); }
+.heat[data-level="4"] { background: color-mix(in srgb, var(--accent2) 80%, var(--paper)); color: var(--card); }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
+/* 只有內容真的比容器寬時（由 shared.js 量測後加上 .is-wide）才允許水平捲動 */
+.is-wide { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+mjx-container.is-wide:not([display="true"]) { display: inline-block; max-width: 100%; vertical-align: middle; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form :is(input, select, textarea) { width: 100%; min-width: 0; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
+
+
+.nav-strip { background: var(--card); border-bottom: 1px solid var(--card-border); }
+.site-nav { gap: .2rem .28rem; padding-block: .35rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.nav-group > span { padding-inline: .6rem .2rem; border-left: 1px solid var(--card-border); color: var(--muted); font-size: .75rem; }
+.nav-group a { white-space: nowrap; }
+.nav-group small { display: block; color: inherit; font-size: .7em; }
+.site-nav .no-exam { opacity: .55; }
+.school-picker { position: relative; flex: 0 0 auto; }
+.school-picker > summary { padding: .45rem 0 .45rem .3rem; }
+#school-count { margin-left: .25rem; color: var(--muted); font-size: .77rem; }
+.school-choices {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 8;
+  width: min(19rem, calc(100vw - 1.65rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .65rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .7rem;
+}
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; cursor: pointer; }
+.school-choices :is(p, button) { grid-column: 1 / -1; }
+.school-choices p { margin: 0; }
+
+.sprint-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; }
+.sprint-today, .week-card { padding: clamp(.85rem, 2.5vw, 1.35rem); border-radius: 10px; }
+.sprint-today { background: var(--accent2); color: var(--card); }
+.sprint-today :is(a, h2) { color: var(--card); }
+.sprint-today a:hover { text-decoration-thickness: 2px; }
+.sprint-today :focus-visible { outline-color: var(--card); }
+.sprint-grid h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .55rem; }
+.countdown { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+.countdown strong { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--mono); }
+.countdown span { font-size: .87rem; }
+.today-topics { display: grid; gap: .32rem; margin: .4rem 0 0; padding-left: 1.45rem; }
+.topic-subject { font-size: .78rem; margin-right: .42rem; }
+.sprint-actions { margin: .85rem 0 0; }
+.sprint-actions .btn { color: var(--accent2); background: var(--card); }
+.sprint-actions .btn + .btn { color: var(--card); background: transparent; border-color: var(--card); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.week-grid ul, .weekly-guide ul { list-style: none; margin: .45rem 0; padding: 0; }
+.week-grid li { display: flex; gap: .45rem; margin: .3rem 0; }
+.week-grid input { align-self: start; margin: .37rem 0 0; }
+.week-grid .dates { font: 400 .83rem/1.5 var(--mono); color: var(--muted); margin-bottom: .25rem; }
+.week-focus { font-weight: 700; margin-bottom: .25rem; }
+.weekly-guide { font-size: .88rem; }
+.weekly-guide li { margin-bottom: .3rem; }
+.top-table th:first-child { width: 58%; }
+.top-table thead th { white-space: normal; }
+
+.subject-unavailable { padding: .65rem 1rem; color: var(--accent2); font-weight: 700; }
+.unavailable { opacity: .77; }
+.subject-tools { padding-bottom: .75rem; margin-bottom: .75rem; }
+.subject-tools .controls-bar:last-child { margin-bottom: 0; }
+.subject-tools input { width: min(13rem, 52vw); }
+.topic-tier { margin-bottom: 1.45rem; padding-bottom: 1.1rem; }
+.topic-tier h2, .rare-tier > summary { font: 700 1.45rem/1.6 var(--serif); }
+.tier-count { font: 400 .92rem var(--mono); color: var(--muted); margin-left: .25rem; }
+.rare-tier > summary { margin-bottom: .7rem; }
+.rare-tier:not([open]) { margin-bottom: 1rem; }
+.topic > summary { position: relative; padding-left: 1.85rem; display: block; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: '›'; position: absolute; left: .76rem; top: .68rem; }
+.topic[open] > summary::before { transform: rotate(90deg); }
+.topic-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem .75rem; }
+.topic-name { line-height: 1.5; }
+.topic-score, .topic-stats { color: var(--muted); font-size: .81rem; font-weight: 400; }
+.topic-score strong { color: var(--ink); font-weight: 700; }
+.topic-stats { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .42rem; }
+.topic-schools { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+.school-cell { display: inline-flex; flex-direction: column; align-items: center; }
+.school-cell small { font-size: .7rem; }
+.school-cell .heat { padding: .14rem .16rem; min-width: 2.4rem; font-size: .67rem; }
+.topic-content { min-width: 0; }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .8rem; }
+.topic-tabs > .btn { padding: .35rem .6rem; font-size: .88rem; }
+.topic-tabs [aria-selected="true"] { background: var(--accent2); border-color: var(--accent2); color: var(--card); }
+.topic-panel > h4:first-child, .viz-panel > h3:first-child { margin-top: 0; }
+.topic-panel .exercise:first-child { padding-top: 0; }
+.history-index .history-results { list-style: none; padding: 0; }
+.history-results li { border-top: 1px solid var(--card-border); padding: .6rem 0; }
+.history-results li p, .history-results .provenance { margin: 0; }
+.history-results li p { font-weight: 600; margin-bottom: .2rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.controls-bar .review-actions { margin-top: 0; }
+.wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
+.wrong-group li { margin-bottom: .4rem; }
+.wrong-group li > span { margin: 0 .5rem; }
+.wrong-empty { display: inline-block; margin-right: .85rem; }
+.papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
+.pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
+.pipeline-table td { font-family: var(--mono); }
+.pipeline-table td:first-child { min-width: 9rem; }
+.sim-form > .full { grid-column: 1 / -1; }
+.subnet-table td { font-family: var(--mono); }
+
+@media (max-width: 599px) {
+  .masthead-inner { min-height: 2.75rem; gap: .3rem .5rem; }
+  .site-title { white-space: normal; font-size: .89rem; }
+  .school-picker summary { font-size: .8rem; }
+  .nav-strip { position: sticky; top: 0; z-index: 4; }
+  .site-nav { flex-wrap: nowrap; gap: .2rem; padding: .35rem .18rem; scrollbar-width: thin; white-space: nowrap; }
+  .site-nav.is-wide { scrollbar-width: none; }
+  .nav-group { flex-wrap: nowrap; }
+  .site-nav a { font-size: .79rem; padding: .48rem .38rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .page-head { padding: 1rem 0 .8rem; }
+  [id] { scroll-margin-top: 4.4rem; }
+  .sprint-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .sprint-today h2 { margin: 0; }
+  .sprint-actions { margin-top: .4rem; }
+  .top-table :is(th, td), .papers-table :is(th, td) { padding-inline: .3rem; font-size: .81rem; }
+  .topic-heading { grid-template-columns: minmax(0, 1fr); }
+  .topic:not([open]) .topic-stats { display: none; }
+  .topic-schools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  .school-cell .heat { min-width: 0; width: 100%; }
+  .topic-tabs > .btn { padding-inline: .45rem; }
+  .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
+}
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {ignoreHtmlClass: 'lazy-math'},
+      startup: {typeset: false}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-sec">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">資工所考古題衝刺站</a>
+      <details class="school-picker" id="school-picker">
+        <summary>我的學校 <span id="school-count">全部</span></summary>
+        <div class="school-choices" role="group" aria-label="選擇目標學校">
+          <label><input type="checkbox" value="ccu">中正</label><label><input type="checkbox" value="nccu">政大</label><label><input type="checkbox" value="nchu">中興</label><label><input type="checkbox" value="ncu">中央</label><label><input type="checkbox" value="nsysu">中山</label><label><input type="checkbox" value="ntnu">臺師大</label><label><input type="checkbox" value="ntu">臺大</label><label><input type="checkbox" value="ntut">北科</label>
+          <p class="small muted">未勾選時顯示全部學校</p>
+          <button type="button" class="btn" id="schools-reset">清除選擇</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" aria-current="page" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+  </div>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>資訊安全</h1>
+<p>18 個考次 · 9 個考點</p>
+    </header>
+
+
+<p id="subject-unavailable" class="info-card subject-unavailable" hidden>你選的學校不考這科</p>
+<div id="subject-body">
+<details class="reading subject-guide"><summary>本科準備方向</summary><div class="markdown lazy-math"><p>北科出在「計算機概論」卷，8 考次，占該校配分 4.1%。政大出在作業系統卷與數學卷，3 考次，占 1.7%。中央 3 考次、臺大 2 考次，都不到 1%。共 18 考次，沒有必考。</p>
+<ul>
+<li><p><strong>常考</strong>：公開金鑰加密（44.4%，北科 6/8），要會手算 Rivest-Shamir-Adleman（RSA）的金鑰生成與加解密；常見攻擊與防護（27.8%）；對稱式加密（27.8%，北科 3/8）；機密性、完整性、可用性等安全目標（27.8%，北科 4/8）。</p></li>
+<li><p><strong>北科還考</strong>：金鑰交換與憑證、密碼雜湊與數位簽章，各 3/8。</p></li>
+</ul></div></details>
+  <section class="subject-tools" aria-label="考點索引">
+    <div class="controls-bar">
+      <label>單元索引 <select id="unit-filter"><option value="">全部單元</option><option value="sec.crypto">密碼學</option><option value="sec.threat">攻擊與防護</option><option value="sec.basic">安全目標與身分</option><option value="sec.misc">其他</option></select></label>
+      <label>搜尋考點 <input type="search" id="topic-search" placeholder="輸入考點名稱"></label>
+    </div>
+    
+  </section>
+  <p class="small muted">出現率是所選學校有考該考點的考次比例。各校色格可對照各自的出現率。</p>
+  <p id="topics-empty" hidden>找不到符合條件的考點。</p>
+  <section class="topic-tier"><h2>常考 <span class="tier-count">4</span></h2><div class="tier-cards">
+<details class="topic reading" id="sec.crypto.publickey" data-topic-id="sec.crypto.publickey" data-unit="sec.crypto">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">公開金鑰加密（RSA、金鑰生成、加解密）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.4444">44%</strong> · <span class="selected-hits">所選學校命中 8/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">密碼學 · 配分占比 19%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="4" title="75%">75%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="sec.crypto.publickey-quick-tab" role="tab" aria-selected="true" aria-controls="sec.crypto.publickey-quick" tabindex="0">速查</button><button type="button" class="btn" id="sec.crypto.publickey-concept-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.publickey-concept" tabindex="-1">概念</button><button type="button" class="btn" id="sec.crypto.publickey-history-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.publickey-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="sec.crypto.publickey-practice-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.publickey-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="sec.crypto.publickey-quick" role="tabpanel" aria-labelledby="sec.crypto.publickey-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>RSA 手算金鑰與由公鑰 $(e, n)$ 與密文 $C$ 反推明文 $M$</strong>　依序五步：(1) 將小模數 $n$ 質因數分解為 $p \times q$；(2) 算 $\phi(n) = (p - 1)(q - 1)$；(3) 用擴展歐幾里得法解 $ed \equiv 1 \pmod{\phi(n)}$ 求出 $d$；(4) 用快速冪（平方乘方法）計算 $M = C^d \bmod n$；(5) 反算 $M^e \bmod n$ 確認等於 $C$ 作為驗算。</p></li>
+<li><p><strong>證明 RSA 解密還原明文 $M^{ed} \equiv M \pmod n$</strong>　先寫出 $ed = k(p-1)(q-1) + 1$；標準嚴謹證明應直接對模 $p$ 與模 $q$ 分別運用費馬小定理（討論 $p \mid M$ 與 $p \nmid M$ 兩種情況），再以中國餘數定理合併得模 $pq$ 同餘（此法涵蓋所有 $0 \le M &lt; n$，不漏掉 $\gcd(M, n) &gt; 1$ 的情形）。</p></li>
+<li><p><strong>是非／複選辨析：非對稱加密 vs 對稱加密、數位簽章與機密性</strong>　牢記四條判別法則：(1) 保密用接收者公鑰加密、接收者私鑰解密；(2) 簽章用傳送者私密金鑰產生、傳送者公開金鑰驗證，提供鑑別性、完整性與不可否認性；(3) 非對稱加密遠慢於對稱加密，不適合直接加密大檔案；(4) 非對稱不必然比對稱更安全，且持有私鑰者解密是容易的。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「用對方公鑰加密」與「用自己私鑰簽章」的差別</strong>：用可信的接收者公鑰與安全的加密方案可提供<strong>機密性</strong>，不保證來源鑑別與完整性（因任何人皆有接收者公鑰）；以傳送者私鑰產生簽章，驗章成功可驗證<strong>來源與完整性</strong>，並可作為不可否認性的證據，但<strong>不提供機密性</strong>（因任何人皆可用傳送者公鑰驗章）。若兩者皆須兼顧，依所用通訊協定組合簽章與加密。</p></li>
+<li><p><strong>「在公開金鑰密碼學中，解密對誰是計算上不可行的？」</strong>：常有是非題寫成「加密容易，而解密在計算上不可行（computationally infeasible）」——此敘述為<strong>錯誤</strong>！正確表述應為「在<strong>不知私密金鑰</strong>的前提下，由密文與公鑰反推明文在計算上不可行」；若連持有私密金鑰的合法接收者都無法解密，該密碼系統就完全失去作用。</p></li>
+<li><p><strong>「公開金鑰加密是否較安全而能淘汰對稱加密」</strong>：<strong>錯誤</strong>！非對稱加密並不必然比對稱加密更安全，且其加解密速度遠慢於對稱加密；兩者定位互補，實務上搭配構成混合式加密。</p></li>
+<li><p><strong>「RSA 計算私鑰 $d$ 的模數是 $\phi(n)$，加解密的模數是 $n$」</strong>：上列教材推導以 $\phi(n)=(p-1)(q-1)$ 為模數。RFC 8017 定義亦允許以 $\lambda(n)=\operatorname{lcm}(p-1,q-1)$ 求反元素，絕不可誤用模 $n$；而實際計算 $M^e$ 與 $C^d$ 則是在<strong>模 $n = pq$</strong> 下取餘。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="sec.crypto.publickey-concept" role="tabpanel" aria-labelledby="sec.crypto.publickey-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>公開金鑰密碼學（Public-Key Cryptography / 非對稱式加密，Stallings 第 9 章）</strong>：每個使用者擁有一對數學上相關的金鑰——對外公開的<strong>公開金鑰（public key，$PU$）</strong>與嚴格保密的<strong>私密金鑰（private key，$PR$）</strong>。公開金鑰加密的設計目標是讓任何人都能以公開金鑰加密，而只有持有對應私密金鑰的人能有效率地解密。RSA 是常見的陷門運算例子。</p></li>
+<li><p><strong>公開金鑰的兩大基本應用方向</strong>：</p>
+<ol start="1">
+<li><p><strong>確保機密性（Confidentiality）</strong>：傳送者以<strong>接收者的公開金鑰（$PU_B$）</strong>加密明文，僅持有對應<strong>私密金鑰（$PR_B$）</strong>的接收者能解密。</p></li>
+<li><p><strong>確保鑑別性、完整性與不可否認性（數位簽章，Digital Signature）</strong>：傳送者用自己的私密金鑰依簽章方案產生簽章。接收者用經驗證的傳送者公開金鑰、訊息與簽章執行驗證。私密金鑰若受到妥善保護，簽章可支援來源不可否認性。</p></li>
+</ol></li>
+<li><p><strong>RSA（Rivest–Shamir–Adleman）演算法與正確性基礎</strong>：RSA 是最具代表性的公開金鑰演算法，分解 RSA 模數足以推得私密金鑰。目前未證明一般 RSA 反演與分解模數等價。解密還原的正確性可用<strong>歐拉定理（Euler&#x27;s Theorem）</strong>（當 $\gcd(M, n) = 1$ 時 $M^{\phi(n)} \equiv 1 \pmod n$）與中國餘數定理（Chinese Remainder Theorem，CRT，處理 $\gcd(M, n) &gt; 1$ 之邊界情形）。</p></li>
+<li><p><strong>非對稱加密 vs 對稱加密的安全性與效能</strong>：</p>
+<ul>
+<li><p><strong>非對稱加密並非本質上比對稱加密更安全</strong>：密碼系統的強度取決於金鑰長度與抵抗密碼分析的能力（例如 128 位元進階加密標準 AES 的安全性約相當於 3072 位元 RSA）。</p></li>
+<li><p><strong>運算速度懸殊</strong>：常見非對稱方案的公開金鑰運算（如大整數模冪或橢圓曲線純量乘法）通常比大量資料的對稱式加密耗費更多運算，因此實務上<strong>不會</strong>以非對稱加密取代對稱加密，而是採<strong>混合式密碼系統（hybrid cryptosystem）</strong>——以對稱式金鑰加密大量資料本體，以非對稱式加密保護並交換對稱工作階段金鑰（session key）與執行數位簽章。</p></li>
+</ul></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p><strong>RSA 金鑰產生與加解密完整公式（Stallings 第 9 章）</strong>：</p>
+<ol start="1">
+<li><p>選取兩個相異大質數 $p, q$，計算模數與歐拉函數： $$n = p \cdot q, \qquad \phi(n) = (p - 1)(q - 1)$$</p></li>
+<li><p>選取公開指數 $e$，滿足 $1 &lt; e &lt; \phi(n)$ 且 $\gcd\big(e, \phi(n)\big) = 1$。</p></li>
+<li><p>以擴展歐幾里得演算法求私密指數 $d$（$e$ 在模 $\phi(n)$ 下的乘法反元素）： $$e \cdot d \equiv 1 \pmod{\phi(n)}$$</p></li>
+<li><p><strong>公開金鑰</strong> $PU = \{e, n\}$，<strong>私密金鑰</strong> $PR = \{d, n\}$（$p,q,\phi(n)$ 須保密，實作可將 $p,q$ 保存在私密金鑰中以加速運算）。</p></li>
+<li><p><strong>原始 RSA 運算</strong>（對整數代表值 $0\le M&lt;n$。實際加密應使用 RSA-OAEP 等完整方案）：</p>
+<ul>
+<li><p>加密：$C = M^e \bmod n$</p></li>
+<li><p>解密：$M = C^d \bmod n$</p></li>
+</ul></li>
+</ol></li>
+<li><p><strong>RSA 正確性證明核心步驟</strong>：</p>
+<ul>
+<li><p>因 $ed \equiv 1 \pmod{\phi(n)}$，存在整數 $k \ge 1$ 使 $ed = k\phi(n) + 1$。</p></li>
+<li><p>若 $\gcd(M, n) = 1$：由歐拉定理 $M^{\phi(n)} \equiv 1 \pmod n$，得 $$C^d \equiv (M^e)^d = M^{ed} = M^{k\phi(n) + 1} = \big(M^{\phi(n)}\big)^k \cdot M \equiv 1^k \cdot M = M \pmod n$$</p></li>
+<li><p>若 $\gcd(M, n) &gt; 1$（例如 $p \mid M$ 且 $q \nmid M$）：分別在模 $p$（$M^{ed} \equiv 0 \equiv M \pmod p$）與模 $q$（由費馬小定理 $M^{q-1} \equiv 1 \pmod q$ 得 $M^{k(p-1)(q-1)+1} \equiv M \pmod q$）皆同餘，由中國餘數定理結合 $p \ne q$ 即得 $M^{ed} \equiv M \pmod{pq}$。</p></li>
+</ul></li>
+<li><p>常見非對稱與對稱演算法快速辨識：</p>
+<ul>
+<li><p><strong>非對稱（公開金鑰）</strong>：RSA、Diffie-Hellman（金鑰交換）、ElGamal、DSA（數位簽章演算法）、ECC（橢圓曲線密碼學，Elliptic Curve Cryptography）。</p></li>
+<li><p><strong>對稱（私密金鑰）</strong>：AES、DES、3DES、RC4、Blowfish、ChaCha20。</p></li>
+</ul></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="sec.crypto.publickey-history" role="tabpanel" aria-labelledby="sec.crypto.publickey-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="sec.crypto.publickey-practice" role="tabpanel" aria-labelledby="sec.crypto.publickey-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-sec.crypto.publickey-1" data-solution-id="sec.crypto.publickey-1">
+  <h4>公開金鑰加密（RSA、金鑰生成、加解密）</h4>
+  <p class="provenance">北科 115 學年 · 題號 11 · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/4382/115CI01.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>Alice 欲傳送一份機密文件給 Bob，同時要求確保<strong>機密性（confidentiality）</strong>（避免其他未授權者閱讀文件內容）與<strong>真實性／鑑別性（authenticity）</strong>（讓 Bob 確認文件確實來自 Alice）。雙方決定搭配使用非對稱式加密（asymmetric encryption）與數位簽章（digital signature）。假設雙方已驗證彼此的公開金鑰。請從下列八項敘述中選出四項正確的選項。</p>
+<ul>
+<li><p>(1) 為確保機密性，Alice 應使用 Bob 的公開金鑰（public key）加密該文件。</p></li>
+<li><p>(2) 為證明自己的身分，Alice 應使用 Bob 的公開金鑰對文件雜湊值（hash）加密來產生簽章。</p></li>
+<li><p>(3) Bob 將使用自己的私密金鑰（private key）來解密 Alice 為他加密的文件。</p></li>
+<li><p>(4) 機密性是資訊安全鐵三角（Confidentiality, Integrity, Availability，CIA Triad）中，負責確保資料在傳輸過程中不被竄改的核心目標。</p></li>
+<li><p>(5) 數位簽章由傳送者使用自己的私密金鑰產生，藉此提供不可否認性（non-repudiation）。</p></li>
+<li><p>(6) 只要 Bob 成功使用自己的私密金鑰解開一份訊息，即代表他已驗證了傳送者的「完整性（Integrity）」。</p></li>
+<li><p>(7) 機密性旨在確保敏感資訊不會揭露給未經授權的個人或實體。</p></li>
+<li><p>(8) 非對稱式加密的運算速度顯著快於對稱式加密（symmetric encryption），因此特別適合直接用來加密 10 GB 的大型檔案。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Stallings《Cryptography and Network Security》對公開金鑰密碼系統、數位簽章與 CIA 安全目標的規範，公開金鑰密碼學的兩項用途：</p>
+<ul>
+<li><p><strong>提供機密性</strong>：傳送者以<strong>接收者的公開金鑰</strong>（$PU_{\text{Bob}}$）加密，僅有持有對應<strong>私密金鑰</strong>（$PR_{\text{Bob}}$）的接收者能解密。</p></li>
+<li><p><strong>提供鑑別性、完整性與不可否認性（數位簽章）</strong>：傳送者以<strong>自己的私密金鑰</strong>（$PR_{\text{Alice}}$）依簽章演算法產生簽章，接收者以<strong>傳送者的公開金鑰</strong>（$PU_{\text{Alice}}$）驗證。</p></li>
+</ul>
+<p>逐一檢驗各敘述：</p>
+<ul>
+<li><p><strong>(1) 正確</strong>：Alice 以 Bob 的公開金鑰加密文件，因為僅 Bob 擁有對應的私密金鑰，故能確保機密性。</p></li>
+<li><p><strong>(2) 錯誤</strong>：Alice 必須使用<strong>自己的私密金鑰</strong>依簽章演算法簽署；若使用 Bob 的公開金鑰，由於任何人皆可取得 Bob 的公開金鑰，根本無法證明文件出自 Alice。</p></li>
+<li><p><strong>(3) 正確</strong>：與 (1) 對應，以 Bob 的公開金鑰加密之密文，必須由 Bob 使用自己的私密金鑰解密還原明文。</p></li>
+<li><p><strong>(4) 錯誤</strong>：確保資料在傳輸或儲存期間不被未授權竄改的是<strong>完整性（Integrity）</strong>，而非機密性（Confidentiality）。</p></li>
+<li><p><strong>(5) 正確</strong>：數位簽章使用傳送者的私密金鑰產生，在私密金鑰受到妥善保護且公開金鑰與身分的綁定可信時，驗證過的簽章可作為向第三方證明來源及文件完整性的證據，支援來源不可否認性。</p></li>
+<li><p><strong>(6) 錯誤</strong>：任何人都能取得 Bob 的公開金鑰並加密偽造訊息傳給 Bob，因此 Bob 用自己的私密金鑰成功解密無法驗證傳送者身分，也無法證明文件就是 Alice 原先送出的版本。</p></li>
+<li><p><strong>(7) 正確</strong>：符合 Stallings 對機密性的標準定義——保護敏感資訊不被揭露予未授權的個人、實體或行程。</p></li>
+<li><p><strong>(8) 錯誤</strong>：非對稱式加密（如 Rivest–Shamir–Adleman（RSA）與橢圓曲線密碼學）涉及大數模冪運算或群運算，通常不適合像進階加密標準（Advanced Encryption Standard，AES）一樣直接處理大量資料；加密 10 GB 大型檔案應採用混合式加密（hybrid encryption），以對稱式金鑰加密檔案本體，再以非對稱式加密保護該對稱工作階段金鑰（session key）。</p></li>
+</ul><h4>答案</h4><p><strong>(1)、(3)、(5)、(7)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>將「加密機密性」與「數位簽章」所用的金鑰對調</strong>：口訣為「<strong>保密用對方公鑰鎖、對方私鑰開；簽章用自己私鑰簽、自己公鑰驗</strong>」。若忘記口訣極易誤選 (2) 或 (6)。</p></li>
+<li><p><strong>誤以為非對稱加密比對稱加密快</strong>：非對稱加密的優勢在於解決金鑰配送問題與支援數位簽章，但計算開銷遠大於對稱加密，絕不會直接用來加密數 GB 的大型資料。</p></li>
+<li><p><strong>混淆機密性（Confidentiality）與完整性（Integrity）</strong>：防止偷看是機密性，防止偷改是完整性，兩者對應不同的安全目標與防護機制。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="sec.crypto.publickey-1"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="sec.threat.attacks" data-topic-id="sec.threat.attacks" data-unit="sec.threat">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2778">28%</strong> · <span class="selected-hits">所選學校命中 5/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">攻擊與防護 · 配分占比 19%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="3" title="50%">50%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="25%">25%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="sec.threat.attacks-quick-tab" role="tab" aria-selected="true" aria-controls="sec.threat.attacks-quick" tabindex="0">速查</button><button type="button" class="btn" id="sec.threat.attacks-concept-tab" role="tab" aria-selected="false" aria-controls="sec.threat.attacks-concept" tabindex="-1">概念</button><button type="button" class="btn" id="sec.threat.attacks-history-tab" role="tab" aria-selected="false" aria-controls="sec.threat.attacks-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="sec.threat.attacks-practice-tab" role="tab" aria-selected="false" aria-controls="sec.threat.attacks-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="sec.threat.attacks-quick" role="tabpanel" aria-labelledby="sec.threat.attacks-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>簡答定義中間人攻擊（MitM）並繪製示意圖</strong>　畫出 <code>Alice &lt;===(K1)===&gt; 攻擊者 &lt;===(K2)===&gt; Bob</code> 雙通道結構圖（不可只畫旁路偷聽），寫明攻擊者同時向兩端冒充對方、攔截解密再重加密轉發，並補上未鑑別 Diffie-Hellman 的風險與 PKI 憑證／TLS 防護。</p></li>
+<li><p><strong>情境題：高並發線上購物交易的安全威脅與防護</strong>　依層次條列五大威脅與一一對應之防禦：(1) DDoS 與搶購機器人（CDN、SYN cookies、WAF、速率限制、排隊與驗證）；(2) 重送攻擊（改變交易狀態的請求停用 TLS 0-RTT，另以應用層冪等鍵防止重複執行）；(3) MitM 與金額竄改（驗證 HTTPS 憑證、啟用 HSTS，伺服器端重算價格並驗證交易授權）；(4) 高並發競爭條件超賣（原子更新與鎖定）；(5) 注入與身分劫持（參數化查詢、輸出編碼、CSRF token）。</p></li>
+<li><p><strong>惡意程式名詞辨識（Stealth Virus、Logic Bomb、WannaCry）</strong>　看到「修改系統偵測機制躲避偵測」填 <strong>stealth virus</strong>；看到「條件觸發潛伏惡意碼」填 <strong>logic bomb</strong>；看到 <strong>WannaCry</strong> 立即聯想 <strong>ransomware（勒索軟體）</strong> 結合 <strong>worm（蠕蟲）</strong>。</p></li>
+<li><p><strong>複選判斷防重送技術、釣魚／社交工程、MFA 與 DDoS／DDNS</strong>　防重送可用經驗證的一次性 nonce 或序號，或結合有效視窗與去重的時間戳記；釣魚屬利用人性心理的社交工程；MFA 結合至少兩種不同因子（所知、所有、生物特徵）；DDoS 與 DDNS 務必分清「攻擊」與「動態域名更新服務」。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「病毒（Virus）」、「蠕蟲（Worm）」與「特洛伊木馬（Trojan Horse）」的差別</strong>：病毒依附在宿主程式、文件巨集或開機區等載體，在受感染的程式碼執行時複製；蠕蟲是<strong>獨立程式</strong>，能利用網路漏洞自動自我複製擴散（無須依附宿主檔案）；木馬則偽裝成合法實用程式誘騙使用者安裝，本身<strong>不會自我複製</strong>。</p></li>
+<li><p><strong>「隱形病毒（Stealth Virus）」與「多型病毒（Polymorphic Virus）」的差別</strong>：隱形病毒靠<strong>篡改系統呼叫／偵測機制</strong>向掃描器回報假資訊來藏匿行蹤；多型病毒則是每次感染都透過<strong>變更加密金鑰與解密常式</strong>改變自身特徵碼，以逃避靜態病毒碼比對。</p></li>
+<li><p><strong>「社交工程（Social Engineering）」的心理誘因</strong>：社交工程<strong>正是</strong>利用人類的信任、好奇心、權威服從與急迫感（urgency）來突破防線；若是非題出現「社交工程不利用人類信任與急迫感（preys not on...）」必為<strong>錯誤</strong>敘述。</p></li>
+<li><p><strong>重送與加密</strong>　加密可保護內容。防重送還須驗證請求的新鮮性，並記錄已用的 nonce、序號或交易識別碼；只有時間戳記時，同一筆請求仍可能在有效視窗內重複收到。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="sec.threat.attacks-concept" role="tabpanel" aria-labelledby="sec.threat.attacks-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>被動式攻擊與主動式攻擊（Stallings 第 1 章）</strong>：</p>
+<ul>
+<li><p><strong>被動式攻擊（Passive Attack）</strong>：僅竊聽或監測傳輸但不改動系統資源或資料，分為<strong>訊息內容洩漏（release of message contents）</strong>與<strong>流量分析（traffic analysis）</strong>；難以偵測，防護重點在於<strong>預防</strong>（如加密與流量填充）。</p></li>
+<li><p><strong>主動式攻擊（Active Attack）</strong>：篡改資料流或偽造訊息，包含四大類——<strong>偽冒（masquerade）</strong>、<strong>重送（replay）</strong>、<strong>訊息修改（modification of messages）</strong>與<strong>阻斷服務（Denial-of-Service，DoS）</strong>；難以完全杜絕，防護重點在於<strong>偵測與快速復原</strong>並輔以鑑別機制。</p></li>
+</ul></li>
+<li><p><strong>中間人攻擊（Man-in-the-Middle，MitM）</strong>：攻擊者主動介入兩個合法通訊端之間，分別向兩端偽裝成對方，建立兩條獨立加密或明文通道（<code>Alice &lt;-&gt; Attacker &lt;-&gt; Bob</code>），在雙方毫無察覺下竊聽、竄改或注入訊息。未經身分驗證的金鑰交換（如純 Diffie-Hellman）極易遭受 MitM；根本防護是透過<strong>公開金鑰基礎設施（Public Key Infrastructure，PKI）與數位憑證</strong>驗證公開金鑰所綁定的身分。使用傳輸層安全協定（Transport Layer Security，TLS）時，須驗證伺服器身分；需要用戶端憑證時再採雙向驗證。</p></li>
+<li><p><strong>重送攻擊（Replay Attack）與防護</strong>：攻擊者攔截先前合法的認證或交易封包，稍後重新送出以冒充合法操作（例如重複扣款）。標準防護技術（Stallings）包含三種機制：<strong>序號（sequence numbers）</strong>、<strong>時間戳記（timestamps，需可接受的時鐘誤差、有效視窗及視窗內的去重）</strong>與<strong>挑戰－回應式一次性隨機數（challenge-response nonce）</strong>；應用層交易則另搭配交易<strong>冪等鍵（idempotency key）</strong>。</p></li>
+<li><p><strong>分散式阻斷服務攻擊（Distributed Denial-of-Service，DDoS）</strong>：攻擊流量來自多個來源，例如殭屍網路（botnet）或反射流量（如 TCP SYN flood、UDP flood、HTTP flood）耗盡頻寬或伺服器資源，破壞<strong>可用性（Availability）</strong>。防護包含內容傳遞網路（CDN）流量清洗、SYN cookies、速率限制（rate limiting）與網頁應用程式防火牆（Web Application Firewall，WAF）。</p></li>
+<li><p><strong>社交工程（Social Engineering）與惡意程式（Malware）分類</strong>：</p>
+<ul>
+<li><p><strong>網路釣魚（Phishing）</strong>：屬於社交工程，利用人性心理（信任、好奇心、急迫感、恐懼）誘騙受害者交出憑證或開啟惡意附件，而非單純依賴技術漏洞；<strong>多因子驗證（Multi-Factor Authentication，MFA）</strong>可大幅降低密碼外洩後的帳號淪陷風險。</p></li>
+<li><p><strong>惡意程式常見類型</strong>：</p>
+<ul>
+<li><p><strong>隱形病毒（Stealth Virus）</strong>：刻意設計來隱藏自身存在，藉由攔截或修改作業系統的偵測與檔案讀取機制（例如偽報原始檔案大小或回傳未感染內容）來躲避防毒軟體掃描。</p></li>
+<li><p><strong>邏輯炸彈（Logic Bomb）</strong>：潛伏於合法程式中的惡意程式碼，在滿足特定預設條件（例如特定日期時間、特定使用者帳號或某檔案存在與否）時才觸發執行破壞行為。</p></li>
+<li><p><strong>勒索軟體（Ransomware）與蠕蟲（Worm）</strong>：勒索軟體藉由鎖定系統、加密檔案或威脅公開資料等方式勒索；蠕蟲可透過網路漏洞自我複製並自動擴散而無須宿主檔案或使用者點擊（例如 2017 年的 <strong>WannaCry</strong> 即結合了利用 EternalBlue 漏洞自動擴散的<strong>蠕蟲</strong>機制與加密檔案的<strong>勒索軟體</strong>，稱為勒索蠕蟲 ransomware worm）。</p></li>
+</ul></li>
+</ul></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>常見攻擊類型、受損安全目標與標準防禦對照表：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">攻擊類型</th><th scope="col">屬性</th><th scope="col">主要破壞之安全目標</th><th scope="col">核心防護措施</th></tr></thead><tbody><tr><td>中間人攻擊（MitM）</td><td>主動</td><td>機密性、完整性</td><td>PKI 數位憑證、TLS、HSTS、雙向鑑別、動態 ARP 檢測（區域網路防護）</td></tr><tr><td>重送攻擊（Replay）</td><td>主動</td><td>鑑別性、完整性</td><td>一次性隨機數（nonce）、時間戳記、序號、交易冪等鍵</td></tr><tr><td>DoS / DDoS</td><td>主動</td><td><strong>可用性</strong></td><td>CDN 清洗、SYN cookies、WAF、速率限制、備援擴容</td></tr><tr><td>利用競爭條件（Race Condition / TOCTOU）</td><td>主動</td><td>完整性（超賣／重複核銷）</td><td>資料庫原子更新、悲觀／樂觀鎖、交易隔離</td></tr><tr><td>網路釣魚（Phishing）</td><td>社交工程</td><td>機密性、鑑別性</td><td>安全意識教育、多因子驗證（MFA）、郵件驗證（SPF/DKIM/DMARC）</td></tr><tr><td>隱形病毒（Stealth Virus）</td><td>惡意程式</td><td>系統完整性</td><td>離線掃描、行為偵測、安全開機（Secure Boot）</td></tr><tr><td>邏輯炸彈（Logic Bomb）</td><td>惡意程式</td><td>完整性、可用性</td><td>程式碼審查、最小權限原則、變更管理與稽核</td></tr><tr><td>勒索軟體／蠕蟲（如 WannaCry）</td><td>惡意程式</td><td>可用性、機密性</td><td>離線異地備份、及時修補軟體漏洞、網路分段</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>動態網域名稱系統（Dynamic DNS，DDNS）與 DDoS 辨識</strong>：兩者名稱縮寫近似但完全無關——<strong>DDoS</strong> 是分散式阻斷服務攻擊；<strong>DDNS</strong> 則是當主機的網際網路協定（IP）位址動態變動時，能自動即時更新網域名稱系統（DNS）紀錄以維持固定網域名稱指向最新 IP 的網路服務機制。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="sec.threat.attacks-history" role="tabpanel" aria-labelledby="sec.threat.attacks-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="sec.threat.attacks-practice" role="tabpanel" aria-labelledby="sec.threat.attacks-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-sec.threat.attacks-1" data-solution-id="sec.threat.attacks-1">
+  <h4>常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）</h4>
+  <p class="provenance">政大 108 學年 · 題號 4 · 10 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>請定義什麼是中間人攻擊（Man-in-the-Middle attack，MitM），並繪製示意圖說明其概念。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 中間人攻擊（Man-in-the-Middle Attack，MitM）定義</h5>
+<p>依 Stallings《Cryptography and Network Security》分類，中間人攻擊是一種<strong>主動式攻擊（active attack）</strong>。攻擊者（常稱為 Mallory 或 Darth）秘密介入兩個通訊端（Alice 與 Bob）之間的傳輸路徑，攔截雙方的通訊並分別向兩端偽裝成對方，藉此在雙方毫無察覺（雙方皆以為正與彼此直接通訊）的情況下，<strong>竊聽、記錄、竄改、偽造或阻斷</strong>傳輸中的訊息。</p>
+<h5>2. 運作示意圖</h5>
+<p>以下分別對照「正常通訊」與「遭受中間人攻擊（以未經身分驗證的金鑰交換為例）」的通訊路徑：</p>
+<pre><code>【正常直接通訊】
+  +-------+          直接加密通道（共享金鑰 K）          +-------+
+  | Alice | &lt;=========================================&gt; |  Bob  |
+  +-------+                                             +-------+
+
+【中間人攻擊（MitM）】
+  +-------+     通道 1（K1）     +----------+     通道 2（K2）     +-------+
+  | Alice | &lt;==================&gt; | 攻擊者 M | &lt;==================&gt; |  Bob  |
+  +-------+   M 偽裝成 Bob       +----------+    M 偽裝成 Alice    +-------+
+                                      |
+                         1. 攔截 Alice 送給 Bob 的訊息（以 K1 解密）
+                         2. 竊聽或竄改明文內容
+                         3. 以 K2 重新加密後轉送給 Bob（反之亦然）</code></pre>
+<h5>3. 為何加密通道仍可能受攻擊</h5>
+<p>若金鑰交換沒有驗證對方身分，Alice 和 Bob 可能各自與攻擊者建立加密通道。圖中的 <code>K1</code> 由 Alice 與攻擊者共享，<code>K2</code> 由攻擊者與 Bob 共享，因此攻擊者能在兩條通道之間讀取或修改中繼的訊息。</p>
+<h5>4. 主要防護方式</h5>
+<ul>
+<li><p><strong>數位憑證與公開金鑰基礎設施（Public Key Infrastructure，PKI）</strong>：透過受信任的憑證授權中心（Certificate Authority，CA）簽發數位憑證，將公鑰與通訊對象身分綁定，防止攻擊者冒名替換公開金鑰。</p></li>
+<li><p><strong>使用具備身分鑑別的安全傳輸協定</strong>：例如強制使用傳輸層安全協定（Transport Layer Security，TLS）搭配嚴格憑證驗證與 HTTP 嚴格傳輸安全（HTTP Strict Transport Security，HSTS），以及在需要高安全性時採用雙向鑑別（mutual authentication，mTLS）。</p></li>
+<li><p><strong>底層網路防護</strong>：在區域網路交換器啟用動態位址解析協定檢測（Dynamic ARP Inspection，DAI），可降低本地 ARP 偽造的風險。DNSSEC 則驗證已簽署的 DNS 資料，兩者各自保護不同環節。</p></li>
+</ul><h4>答案</h4><p><strong>中間人攻擊（MitM）</strong>是指攻擊者秘密介入兩個合法通訊端之間，分別向兩端冒充對方身分以攔截並中繼雙方流量，使雙方誤以為正在直接通訊，攻擊者則可藉此竊聽或竄改訊息的主動式攻擊。其核心結構為 <code>Alice &lt;===(K1)===&gt; 攻擊者 M &lt;===(K2)===&gt; Bob</code>，防護重點在於驗證通訊對象並將其身分與金鑰綁定。例如，瀏覽器會檢查 TLS 伺服器憑證的信任鏈與主機名稱；若伺服器也需透過憑證驗證用戶端，可使用雙向 TLS。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤將中間人攻擊歸類為被動式攻擊（passive attack）</strong>：雖然 MitM 常被用於竊聽，但攻擊者必須主動攔截、替換公鑰或中繼修改封包，因此依 Stallings 分類屬於<strong>主動式攻擊</strong>（而非單純只聽不改的被動竊聽）。</p></li>
+<li><p><strong>誤以為「只要有加密（如 Diffie-Hellman）」就能防範 MitM</strong>：沒有搭配身分鑑別（authentication）的加密或金鑰交換仍會遭 MitM 拆成兩段獨立加密通道；防範 MitM 的關鍵是<strong>驗證對方公鑰的真實身分</strong>（如透過 CA 憑證與數位簽章）。</p></li>
+<li><p><strong>畫圖時未標出兩段獨立通道／金鑰</strong>：示意圖若只畫攻擊者在線路旁「偷聽」，會變成被動竊聽（eavesdropping）而非中間人攻擊；必須明確畫出攻擊者切斷直接連線並分別與 Alice、Bob 建立獨立連線。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="sec.threat.attacks-1"></div>
+</article>
+<article class="exercise" id="q-sec.threat.attacks-2" data-solution-id="sec.threat.attacks-2">
+  <h4>常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）</h4>
+  <p class="provenance">臺大 108 學年 · 題號 8(e) · 5 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>雙十一期間，電子商務平台須在極短時間內處理數百萬筆線上購物交易。商品庫存有限，每筆確認提交的交易都須有足夠庫存，並應盡快完成處理。面對這種高並發、高流量的交易場景，系統必須防範哪些主要的資訊安全攻擊？請針對各類威脅分別說明具體的防護措施。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Stallings《Cryptography and Network Security》對主動／被動攻擊的分類，並結合高流量線上交易與限量搶購系統的特性，須重點防範以下五類威脅與對應防護機制：</p>
+<h5>1. 阻斷服務攻擊（Denial-of-Service，DoS）、分散式阻斷服務攻擊（Distributed Denial-of-Service，DDoS）與惡意搶購機器人（Bots）</h5>
+<ul>
+<li><p><strong>威脅內容</strong>：</p>
+<ul>
+<li><p>攻擊者操縱大量殭屍網路（botnet）發動分散式阻斷服務攻擊（DDoS），例如傳輸控制協定同步洪水（Transmission Control Protocol SYN flood，TCP SYN flood）或超文本傳輸協定請求洪水（Hypertext Transfer Protocol flood，HTTP flood），耗盡伺服器網路頻寬、連線佇列或中央處理器（Central Processing Unit，CPU）資源，破壞系統<strong>可用性（Availability）</strong>。</p></li>
+<li><p>惡意搶購腳本（scalping bots）以毫秒級高頻請求搶光限量商品，排擠正常消費者。</p></li>
+</ul></li>
+<li><p><strong>防護方式</strong>：</p>
+<ul>
+<li><p>網路層與傳輸層：部署內容傳遞網路（Content Delivery Network，CDN）與流量清洗中心吸收大流量攻擊，於伺服器端啟用 SYN cookies 抵禦 SYN flood。</p></li>
+<li><p>應用層：設置網頁應用程式防火牆（Web Application Firewall，WAF）、依網際網路協定（IP）位址／帳號實施速率限制（rate limiting）、導入虛擬排隊室（waiting room）削峰填谷，並於結帳前加入人機驗證（CAPTCHA）或異常行為偵測阻擋搶購機器人。</p></li>
+</ul></li>
+</ul>
+<h5>2. 重送攻擊（Replay Attack）與重複扣款／下單</h5>
+<ul>
+<li><p><strong>威脅內容</strong>：</p>
+<ul>
+<li><p>攻擊者攔截合法使用者已簽章或已認證的交易封包（例如結帳或使用折價券請求），並在短時間內多次重新傳送，造成重複扣款、重複出貨或濫用限量優惠。</p></li>
+</ul></li>
+<li><p><strong>防護方式</strong>：</p>
+<ul>
+<li><p>於傳輸層全面採用傳輸層安全協定（Transport Layer Security，TLS，正常的 TLS 1.3 紀錄有序號參與的驗證。可改變交易狀態的請求不接受 0-RTT 早期資料，並在應用層防止跨連線或合法重試造成重複執行）。</p></li>
+<li><p>於應用層交易協定中加入<strong>一次性隨機數（nonce）</strong>、<strong>嚴格時間戳記（timestamp）有效視窗</strong>，以及每筆交易唯一的<strong>冪等鍵（idempotency key / transaction ID）</strong>，在伺服器端將冪等鍵綁定帳號與請求內容，原子地保存交易狀態，讓同一筆請求的重試取得既有結果而不再扣款。</p></li>
+</ul></li>
+</ul>
+<h5>3. 中間人攻擊（Man-in-the-Middle，MitM）、竊聽與參數竄改</h5>
+<ul>
+<li><p><strong>威脅內容</strong>：</p>
+<ul>
+<li><p>攻擊者攔截網路傳輸以竊取使用者憑證與信用卡資料（破壞<strong>機密性</strong>），或竄改前端請求中的商品單價、數量與折扣金額（破壞<strong>完整性</strong>）。</p></li>
+</ul></li>
+<li><p><strong>防護方式</strong>：</p>
+<ul>
+<li><p>全程強制使用 HTTPS（HTTP over TLS）與受信任憑證授權中心（Certificate Authority，CA）簽發之數位憑證，並啟用 HTTP 嚴格傳輸安全（HTTP Strict Transport Security，HSTS）防止降級攻擊。</p></li>
+<li><p>落實「零信任用戶端輸入」原則：伺服器依可信商品與折扣資料計算價格，並驗證帳號與交易授權。若需驗證支付服務商的通知，則依約定驗證其訊息鑑別碼（Message Authentication Code，MAC）或數位簽章，並比對訂單與金額。</p></li>
+</ul></li>
+</ul>
+<h5>4. 高並發競爭條件攻擊（Race Condition / TOCTOU）</h5>
+<ul>
+<li><p><strong>威脅內容</strong>：</p>
+<ul>
+<li><p>重疊的結帳或折價券核銷請求若遇到「檢查庫存／餘額」與「扣減庫存／餘額」之間的時間差（Time-of-Check to Time-of-Use，TOCTOU），可能導致<strong>超賣（overselling）</strong>或一券多用。合法流量也可能觸發同一問題。</p></li>
+</ul></li>
+<li><p><strong>防護方式</strong>：</p>
+<ul>
+<li><p>在資料庫交易內執行附有庫存條件的原子扣減，只有更新成功才建立訂單。一次性優惠另設唯一性約束，避免重複核銷。</p></li>
+</ul></li>
+</ul>
+<h5>5. 網頁注入與身分劫持攻擊（SQL Injection、XSS、CSRF）</h5>
+<ul>
+<li><p><strong>威脅內容</strong>：</p>
+<ul>
+<li><p>利用高壓活動頁面的程式漏洞發動結構化查詢語言注入（SQL Injection）竄改訂單資料庫、跨站指令碼（Cross-Site Scripting，XSS）竊取登入工作階段（session cookie），或跨站請求偽造（Cross-Site Request Forgery，CSRF）冒名送出未經授權的訂單。</p></li>
+</ul></li>
+<li><p><strong>防護方式</strong>：</p>
+<ul>
+<li><p>資料庫存取全面改用參數化查詢（prepared statements）；依輸出位置進行編碼以防 XSS；於 Cookie 設定 <code>HttpOnly</code>、<code>Secure</code>、<code>SameSite</code> 屬性並於交易表單加入 CSRF token 驗證。</p></li>
+</ul></li>
+</ul><h4>答案</h4><p>高流量限量線上交易須重點防範五大類攻擊與對應防護：</p>
+<ol start="1">
+<li><p><strong>DDoS 與惡意搶購機器人</strong> $\to$ CDN 流量清洗、SYN cookies、WAF、速率限制、排隊緩衝與人機／行為驗證。</p></li>
+<li><p><strong>重送攻擊（Replay Attack）</strong> $\to$ 使用 TLS，對會改變狀態的請求停用 0-RTT，並用應用層交易冪等鍵防止重複執行。</p></li>
+<li><p><strong>中間人攻擊（MitM）、竊聽與金額竄改</strong> $\to$ 全站 HTTPS 並驗證伺服器憑證，搭配 HSTS 避免瀏覽器降級至 HTTP。伺服器重算價格並驗證支付通知。</p></li>
+<li><p><strong>高並發競爭條件攻擊（Race Condition / TOCTOU）</strong> $\to$ 交易內原子扣減庫存，並以唯一性約束防止重複核銷。</p></li>
+<li><p><strong>注入與身分劫持攻擊（SQL Injection、XSS、CSRF）</strong> $\to$ 參數化查詢、輸出編碼、<code>HttpOnly</code>/<code>Secure</code>/<code>SameSite</code> Cookie 與 CSRF token。</p></li>
+</ol><h4>常見錯誤</h4><ul>
+<li><p><strong>只答「加裝防火牆或加密」而缺乏針對高並發交易情境的具體威脅</strong>：高流量搶購最核心的特殊威脅是 <strong>DDoS／機器人搶購</strong>、<strong>重送攻擊</strong>與<strong>並發競爭條件（超賣／重複扣款）</strong>，單靠靜態加密無法解決重送與競爭條件問題。</p></li>
+<li><p><strong>忽略「攻擊」與「防護」必須一一對應</strong>：作答時若只列攻擊名詞卻未說明具體防禦技術（或兩者對不上，例如用加密來防 DDoS），容易失分；每個威脅都應精準對應其技術防護手段。</p></li>
+<li><p><strong>誤以為前端驗證（JavaScript）即可防範竄改與重複下單</strong>：攻擊者可直接繞過瀏覽器透過工具重送或偽造 HTTP 請求，價格計算、冪等檢查與庫存鎖定皆必須在<strong>伺服器端</strong>強制執行。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="sec.threat.attacks-2"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="sec.crypto.symmetric" data-topic-id="sec.crypto.symmetric" data-unit="sec.crypto">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">對稱式加密（古典密碼、AES）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2778">28%</strong> · <span class="selected-hits">所選學校命中 5/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">密碼學 · 配分占比 13%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="5" title="100%">100%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="5" title="100%">100%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="38%">38%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="sec.crypto.symmetric-quick-tab" role="tab" aria-selected="true" aria-controls="sec.crypto.symmetric-quick" tabindex="0">速查</button><button type="button" class="btn" id="sec.crypto.symmetric-concept-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.symmetric-concept" tabindex="-1">概念</button><button type="button" class="btn" id="sec.crypto.symmetric-history-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.symmetric-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="sec.crypto.symmetric-practice-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.symmetric-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="sec.crypto.symmetric-quick" role="tabpanel" aria-labelledby="sec.crypto.symmetric-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>凱撒密碼手算加解密</strong>　先寫出字母與數字對照表（<code>A=0, B=1, ..., Z=25</code>），加密做 $(P + k) \bmod 26$，解密做 $(C - k) \bmod 26$（結果取 $0$ 至 $25$ 的餘數），最後檢查還原結果是否為有意義英文單字。</p></li>
+<li><p><strong>分塊移位密碼加密（如給定區塊大小 $5$ 與 $\sigma$）</strong>　第一步先去除明文空白並數總字母數；第二步切分長度為 $m$ 的區塊，末塊不足處補題目指定字元（如 <code>X</code>）；第三步依置換 $\sigma$ 逐塊重排並列出區塊對照表；第四步用 $\sigma^{-1}$ 反向還原驗算。</p></li>
+<li><p><strong>快速記憶題：AES 金鑰長度、對稱演算法辨認與計算成本比較</strong>　AES 金鑰長度固定背 <strong>$128$、$192$、$256$ 位元</strong>（區塊固定 $128$ 位元）；辨認「何者不是對稱演算法」時直接找 RSA、Diffie-Hellman、ElGamal、DSA、ECC（或雜湊函式 SHA-256／MD5，雜湊根本不是加密！）。</p></li>
+<li><p><strong>是非辨析：演算法細節應否保密</strong>　直接答 <strong>False</strong>，並援引<strong>柯克霍夫原則（Kerckhoffs&#x27;s Principle）</strong>說明「安全應來自金鑰保密而非演算法隱匿，公開演算法有助於廣泛同儕審查與標準化」。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「隱藏演算法細節才安全」是非題陷阱</strong>：依柯克霍夫原則（Kerckhoffs&#x27;s Principle），演算法應該<strong>公開</strong>接受檢驗，安全性只依賴<strong>金鑰保密</strong>；因此凡主張「必須隱藏加解密演算法細節才能維持安全」的敘述一律為<strong>錯誤（False）</strong>。</p></li>
+<li><p><strong>大量資料加密的運算成本</strong>通常以對稱式加密較低；實際效能取決於演算法、工作模式、硬體及實作。金鑰長度需按安全強度與演算法一起比較。</p></li>
+<li><p><strong>「置換密碼 $c_i = p_{\sigma(i)}$」與「$c_{\sigma(i)} = p_i$」的差別</strong>：前者表示「密文第 $i$ 格取明文第 $\sigma(i)$ 格」；後者表示「明文第 $i$ 格搬到密文第 $\sigma(i)$ 格」（兩者互為反置換）。手算前務必先確認方向並用反置換驗算回明文。</p></li>
+<li><p><strong>「IPsec 使用哪一類加密」</strong>：IPsec 的封裝安全酬載（Encapsulating Security Payload，ESP）對實際封包資料進行加密時採用<strong>對稱式加密</strong>（如 AES-CBC、AES-GCM）以維持高速轉送，金鑰管理可另外使用 IKE（Internet Key Exchange），例如以 Diffie-Hellman 協議金鑰。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="sec.crypto.symmetric-concept" role="tabpanel" aria-labelledby="sec.crypto.symmetric-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>對稱式加密（Symmetric / Secret-Key Cryptography，Stallings 第 2–6 章）</strong>：加密與解密使用<strong>同一把共享秘密金鑰 $K$</strong>（$C = E(K, P),\ P = D(K, C)$）。其最大優勢為<strong>運算速度極快、計算成本低</strong>，適合加密大量資料（例如網際網路協定安全性 IPsec 的 ESP 酬載加密、TLS 紀錄層加密與磁碟加密）；主要挑戰在於事前的<strong>安全金鑰配送（key distribution）</strong>與大規模使用者下的金鑰數量管理（若 $N$ 人之間每一對各預先共用一把獨立金鑰，共需 $\binom{N}{2} = \frac{N(N-1)}{2}$ 把）。</p></li>
+<li><p><strong>柯克霍夫原則（Kerckhoffs&#x27;s Principle）</strong>：一個現代密碼系統的安全性<strong>在演算法公開時仍應維持安全，讓金鑰保密性成為主要依據</strong>（反對「隱匿即安全 security through obscurity」）。公開演算法能讓全球密碼學界長期檢視弱點（如 AES 經公開徵選與審查），反而更加安全可靠。</p></li>
+<li><p><strong>古典密碼兩大基本技術</strong>：</p>
+<ol start="1">
+<li><p><strong>替換密碼（Substitution Cipher）</strong>：保留字元位置不變，將明文字元替換為其他字元（例如<strong>凱撒密碼 Caesar Cipher</strong>、單表替換、Playfair、Vigenère）。現代密碼常結合非線性替換與多輪混合以達成混淆（confusion）。</p></li>
+<li><p><strong>移位／置換密碼（Transposition / Permutation Cipher）</strong>：保留字元本身不變，僅將明文字元的位置重新排列（例如柵欄密碼 Rail Fence、欄狀移位、固定區塊置換 $\sigma$）。單獨重排字元會保留字元出現次數。</p></li>
+</ol></li>
+<li><p><strong>現代對稱區塊密碼（Block Cipher）與串流密碼（Stream Cipher）</strong>：</p>
+<ul>
+<li><p><strong>資料加密標準（Data Encryption Standard，DES）</strong>：區塊 $64$ 位元、有效金鑰僅 <strong>$56$ 位元</strong>（已不安全，易被暴力破解）；<strong>3DES（Triple DES）</strong>以三階段套用 DES 延長壽命。</p></li>
+<li><p><strong>進階加密標準（Advanced Encryption Standard，AES）</strong>：區塊大小固定為 <strong>$128$ 位元</strong>，支援三種標準金鑰長度——<strong>$128$ 位元（10 回合）、$192$ 位元（12 回合）、$256$ 位元（14 回合）</strong>，為現行主流對稱加密標準（採替換－置換網路 SPN 結構，而非 Feistel 結構）。</p></li>
+<li><p><strong>區塊密碼工作模式（Modes of Operation）</strong>：ECB（電子密碼本，同一金鑰下，相同明文塊產生相同密文塊，不隱藏模式）、CBC（密碼塊鏈結，需初始向量 IV，加密無法平行）、CTR（計數器模式，轉為串流加密、加解密可平行，同一金鑰下計數器區塊不可重複）、GCM（Galois/Counter Mode，是具關聯資料的驗證加密，AEAD；同一金鑰下須遵守 nonce 不重複的要求）。</p></li>
+</ul></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p><strong>凱撒密碼（Caesar Cipher）加解密公式</strong>（將英文字母 <code>A</code>–<code>Z</code> 對應至整數 $0 \sim 25$，位移金鑰為 $k \in \{0, \dots, 25\}$）：</p>
+<ul>
+<li><p>加密：$C = E(k, P) = (P + k) \bmod 26$</p></li>
+<li><p>解密：$P = D(k, C) = (C - k) \bmod 26$</p></li>
+</ul></li>
+<li><p><strong>分塊移位／置換密碼（Transposition Cipher）加密公式</strong>（區塊大小 $m$、集合 $\{1, \dots, m\}$ 上的置換 $\sigma$；明文移除空白後不足補填充字元如 <code>X</code>）：</p>
+<ul>
+<li><p>一種定義（Rosen 第八版 §4.6 的公式）：每個區塊 $p_1 p_2 \dots p_m$ 加密為 $$c_1 c_2 \dots c_m = p_{\sigma(1)} p_{\sigma(2)} \dots p_{\sigma(m)}$$ 解密則套用反置換 $\sigma^{-1}$：$p_i = c_{\sigma^{-1}(i)}$。</p></li>
+<li><p>（註：也有教材範例採用「原位置 $i$ 移至新位置 $\sigma(i)$」，即 $c_{\sigma(i)} = p_i$。須先約定使用的方向。）</p></li>
+</ul></li>
+<li><p>對稱演算法規格：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">演算法</th><th scope="col">類別</th><th scope="col">區塊長度</th><th scope="col">標準金鑰長度</th><th scope="col">備註</th></tr></thead><tbody><tr><td><strong>AES</strong></td><td>對稱（區塊，SPN）</td><td>$128$ 位元</td><td><strong>$128 / 192 / 256$ 位元</strong></td><td>現行標準，加解密極快（硬體常具 AES-NI 指令加速）</td></tr><tr><td><strong>DES</strong></td><td>對稱（區塊，Feistel）</td><td>$64$ 位元</td><td>$56$ 位元（含 8 奇偶位元共 64）</td><td>已遭淘汰</td></tr><tr><td><strong>3DES</strong></td><td>對稱（區塊，Feistel）</td><td>$64$ 位元</td><td>$112$ 或 $168$ 位元</td><td>歷史演算法，112／168 為名目金鑰位元數</td></tr><tr><td><strong>ChaCha20</strong></td><td>對稱（串流）</td><td>—</td><td>$256$ 位元</td><td>RFC 8439 的版本使用 96 位元 nonce，金鑰流每區塊為 64 位元組</td></tr></tbody></table></div></div><div class="markdown topic-panel lazy-math" id="sec.crypto.symmetric-history" role="tabpanel" aria-labelledby="sec.crypto.symmetric-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="sec.crypto.symmetric-practice" role="tabpanel" aria-labelledby="sec.crypto.symmetric-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-sec.crypto.symmetric-1" data-solution-id="sec.crypto.symmetric-1">
+  <h4>對稱式加密（古典密碼、AES）</h4>
+  <p class="provenance">臺師大 110 學年 · 題號 9(2) · 5 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=13A97590-CD6B-0812-97B9-6EEFE26A51D2&amp;handle=7EA4FBC8-60BD-BD65-39B6-89BD53A5EA87">原卷</a></p>
+  <div class="markdown exercise-question"><p>考慮使用分塊移位密碼（transposition cipher，亦稱置換密碼）對明文訊息 <code>RUNNING REINDEERS</code> 進行加密，每個區塊（block）固定包含 $5$ 個英文字母。若最後一個區塊不足 $5$ 個字母，則在尾端補上足夠數量的字母 <code>X</code> 使長度成為 $5$ 的倍數。</p>
+<p>假設加密前先移除明文中的空白字元再分組，並採用集合 $\{1, 2, 3, 4, 5\}$ 上的置換（permutation）$\sigma$： $$\sigma(1) = 3,\quad \sigma(2) = 5,\quad \sigma(3) = 1,\quad \sigma(4) = 2,\quad \sigma(5) = 4$$ 假設採用以下加密規則：將每個明文區塊 $p_1 p_2 p_3 p_4 p_5$ 加密為密文區塊 $$c_1 c_2 c_3 c_4 c_5 = p_{\sigma(1)} p_{\sigma(2)} p_{\sigma(3)} p_{\sigma(4)} p_{\sigma(5)}$$ 請問加密後的密文為何？</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 前處理：移除空白、分塊與補齊（Padding）</h5>
+<p>將明文 <code>RUNNING REINDEERS</code> 移除空白字元後，得到長度為 $16$ 的字母序列：</p>
+<pre><code>R U N N I N G R E I N D E E R S</code></pre>
+<p>因為每個區塊長度為 $5$，而 $16 = 3 \times 5 + 1$，最後一個區塊僅有 $1$ 個字母 <code>S</code>，需於尾端補上 $4$ 個 <code>X</code>，使總長度成為 $20$（共 $4$ 個區塊）：</p>
+<ul>
+<li><p>區塊 1：<code>R U N N I</code></p></li>
+<li><p>區塊 2：<code>N G R E I</code></p></li>
+<li><p>區塊 3：<code>N D E E R</code></p></li>
+<li><p>區塊 4：<code>S X X X X</code></p></li>
+</ul>
+<h5>2. 套用置換規則加密各區塊</h5>
+<p>由題給置換 $\sigma(1) = 3,\ \sigma(2) = 5,\ \sigma(3) = 1,\ \sigma(4) = 2,\ \sigma(5) = 4$，每個區塊的密文位置取法為：</p>
+<p>$$c_1 c_2 c_3 c_4 c_5 = p_3\, p_5\, p_1\, p_2\, p_4$$</p>
+<p>逐區塊計算如下：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">區塊編號</th><th scope="col">明文 $(p_1, p_2, p_3, p_4, p_5)$</th><th scope="col">$c_1 = p_3$</th><th scope="col">$c_2 = p_5$</th><th scope="col">$c_3 = p_1$</th><th scope="col">$c_4 = p_2$</th><th scope="col">$c_5 = p_4$</th><th scope="col">密文區塊</th></tr></thead><tbody><tr><td>1</td><td><code>R U N N I</code></td><td><code>N</code></td><td><code>I</code></td><td><code>R</code></td><td><code>U</code></td><td><code>N</code></td><td><code>NIRUN</code></td></tr><tr><td>2</td><td><code>N G R E I</code></td><td><code>R</code></td><td><code>I</code></td><td><code>N</code></td><td><code>G</code></td><td><code>E</code></td><td><code>RINGE</code></td></tr><tr><td>3</td><td><code>N D E E R</code></td><td><code>E</code></td><td><code>R</code></td><td><code>N</code></td><td><code>D</code></td><td><code>E</code></td><td><code>ERNDE</code></td></tr><tr><td>4</td><td><code>S X X X X</code></td><td><code>X</code></td><td><code>X</code></td><td><code>S</code></td><td><code>X</code></td><td><code>X</code></td><td><code>XXSXX</code></td></tr></tbody></table></div>
+<h5>3. 反推解密驗算</h5>
+<p>反置換 $\sigma^{-1}$ 滿足 $\sigma^{-1}(3)=1,\ \sigma^{-1}(5)=2,\ \sigma^{-1}(1)=3,\ \sigma^{-1}(2)=4,\ \sigma^{-1}(4)=5$，即明文 $p_1 p_2 p_3 p_4 p_5 = c_3 c_4 c_1 c_5 c_2$：</p>
+<ul>
+<li><p><code>NIRUN</code> $\to$ <code>R U N N I</code></p></li>
+<li><p><code>RINGE</code> $\to$ <code>N G R E I</code></p></li>
+<li><p><code>ERNDE</code> $\to$ <code>N D E E R</code></p></li>
+<li><p><code>XXSXX</code> $\to$ <code>S X X X X</code></p></li>
+</ul>
+<p>還原結果與補齊後的明文完全一致。將四個密文區塊依序串接，即得最終密文 <code>NIRUN RINGE ERNDE XXSXX</code>。</p><h4>答案</h4><p><code>NIRUN RINGE ERNDE XXSXX</code>（連寫為 <code>NIRUNRINGEERNDEXXSXX</code>）。若將置換定義為將明文第 $i$ 格移至密文第 $\sigma(i)$ 格，則使用的是反方向，所得密文為 <code>NNRIU RENIG EENRD XXSXX</code>。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>忘記先移除空白字元就分塊</strong>：本題規定只對字母分組，若將 <code>RUNNING</code> 與 <code>REINDEERS</code> 中間的空白也計入區塊，會使後續所有區塊錯位。</p></li>
+<li><p><strong>混淆 $c_i = p_{\sigma(i)}$ 與 $c_{\sigma(i)} = p_i$ 兩種置換方向</strong>：前者將原第 $\sigma(i)$ 格的字元放到密文第 $i$ 格（<code>RUNNI</code> $\to$ <code>NIRUN</code>）；後者則是將原第 $i$ 格的字元搬到密文第 $\sigma(i)$ 格（以本題的取值方向來看，等同套用 $\sigma^{-1}$，第一塊會是 <code>NNRIU</code>）。做題前務必確認置換定義方向。</p></li>
+<li><p><strong>算錯字串長度或漏補 <code>X</code></strong>：<code>RUNNING</code> 有 $7$ 個字母、<code>REINDEERS</code> 有 $9$ 個字母，合計 $16$ 個字母，除以 $5$ 餘 $1$，因此最後一塊是 <code>SXXXX</code>（須補 $4$ 個 <code>X</code>），不可少補或遺漏 <code>S</code>。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="sec.crypto.symmetric-1"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="sec.basic.goals" data-topic-id="sec.basic.goals" data-unit="sec.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">安全目標（機密性、完整性、可用性、不可否認性）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2778">28%</strong> · <span class="selected-hits">所選學校命中 5/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">安全目標與身分 · 配分占比 10%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="3" title="50%">50%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="sec.basic.goals-quick-tab" role="tab" aria-selected="true" aria-controls="sec.basic.goals-quick" tabindex="0">速查</button><button type="button" class="btn" id="sec.basic.goals-concept-tab" role="tab" aria-selected="false" aria-controls="sec.basic.goals-concept" tabindex="-1">概念</button><button type="button" class="btn" id="sec.basic.goals-history-tab" role="tab" aria-selected="false" aria-controls="sec.basic.goals-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="sec.basic.goals-practice-tab" role="tab" aria-selected="false" aria-controls="sec.basic.goals-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="sec.basic.goals-quick" role="tabpanel" aria-labelledby="sec.basic.goals-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>簡答說明 CIA 三大安全目標（Confidentiality、Integrity、Availability）</strong>　三者各自寫齊「英文與中文名稱 $\to$ 核心定義（可補 Stallings 細分面向）$\to$ 典型威脅 $\to$ 代表防護技術」，結構清晰不易失分。</p></li>
+<li><p><strong>簡答說明「資料完整性」或「不可否認性」並舉例實作演算法與步驟</strong>　答<strong>資料完整性</strong>時寫明確保資料未經授權竄改，並列舉 <strong>HMAC-SHA-256</strong> 或 <strong>RSA 數位簽章</strong>的驗證流程；答<strong>不可否認性</strong>時務必寫出<strong>數位簽章（私鑰簽雜湊、公鑰驗章）＋ CA 憑證</strong>四步驟，並點明「為何對稱 MAC 無法達成不可否認性」。</p></li>
+<li><p><strong>複選判斷資安核心概念是非題（機密／完整、私鑰加密、TLS 防流量分析、旁通道攻擊）</strong>　四項快篩：(1) 破壞機密性未必影響完整性（正確）；(2) 以自己的私密金鑰產生簽章，可驗證來源但不提供保密；(3) 傳輸層加密無法防止流量分析（稱可防止即錯誤）；(4) 旁通道攻擊利用硬體／實作物理洩漏，而非演算法數學漏洞（稱利用數學弱點即錯誤）。</p></li>
+<li><p><strong>填空辨識安全破壞名詞</strong>　看到「unauthorized reading of data（未經授權讀取資料）」直接填 <strong>confidentiality（機密性）</strong>；看到「unauthorized modification（未經授權修改）」填 <strong>integrity（完整性）</strong>；看到「denial of access（拒絕授權存取）」填 <strong>availability（可用性）</strong>。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「用 MAC（對稱金鑰）」與「用數位簽章（非對稱金鑰）」在不可否認性上的差別</strong>：對稱式的訊息鑑別碼（Message Authentication Code，MAC，如 HMAC）雖可提供<strong>資料完整性</strong>與<strong>雙邊來源鑑別</strong>，但因為傳送者與接收者<strong>共用同一把秘密金鑰 $K$</strong>，接收者自己也能偽造出合法的 MAC，因此 <strong>MAC 無法提供不可否認性</strong>；<strong>數位簽章</strong>在簽署金鑰受到妥善保護時，可提供第三方能驗證的來源證據。</p></li>
+<li><p><strong>「機密性（Confidentiality）」與「完整性（Integrity）」的差別</strong>：防止偷看是機密性，防止偷改是完整性。單靠無認證的加密（如純串流加密）雖可保密，卻無法保證密文位元未被攻擊者翻轉竄改。完整性可用受保護的基準摘要、MAC 或數位簽章驗證。若訊息與未受保護的摘要一起傳送，兩者可能同時被替換。</p></li>
+<li><p><strong>「傳輸層加密（如 TLS）防竊聽」與「防流量分析（Traffic Analysis）」的差別</strong>：TLS 加密應用層資料內容，可防止被動竊聽；但 IP／TCP 標頭、封包大小、傳送時序與通訊頻率仍外露，因此<strong>無法防止流量分析</strong>。</p></li>
+<li><p><strong>公開金鑰密碼學中的簽章與加密</strong>用不同的演算法與驗證規則。簽章以傳送者的私密金鑰產生，以經確認的傳送者公開金鑰驗證。若要保護機密性，可用接收者的公開金鑰加密，再由接收者以私密金鑰解密。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="sec.basic.goals-concept" role="tabpanel" aria-labelledby="sec.basic.goals-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>資訊安全鐵三角（CIA Triad，Stallings 第 1 章）</strong>：</p>
+<ol start="1">
+<li><p><strong>機密性（Confidentiality）</strong>：保護敏感資料不致洩漏給未授權的個人、實體或行程（包含<strong>資料機密性</strong>與<strong>隱私性</strong>）。未經授權讀取資料（unauthorized reading of data）即屬於破壞機密性（breach of confidentiality）。</p></li>
+<li><p><strong>完整性（Integrity）</strong>：確保資料與系統僅能依授權方式被修改，在儲存與傳輸過程中未遭未授權的竄改、插入、刪除或破壞（包含<strong>資料完整性</strong>與<strong>系統完整性</strong>）。</p></li>
+<li><p><strong>可用性（Availability）</strong>：確保系統與資料能及時、穩定地運作，授權使用者在需要時不會遭拒絕存取（對抗 DoS／DDoS、勒索軟體與硬體故障）。</p></li>
+</ol></li>
+<li><p><strong>延伸核心安全服務（Stallings / X.800 架構）</strong>：</p>
+<ul>
+<li><p><strong>鑑別（Authentication）</strong>是用來確認真實性（Authenticity）的程序，例如確認通訊實體的真實身分（實體鑑別）以及資料確實來自聲稱的來源（資料來源鑑別）。</p></li>
+<li><p><strong>不可否認性（Non-repudiation）</strong>：防止通訊任一方事後否認曾發送（來源不可否認性）或曾接收（目的不可否認性）特定訊息，並能向公正第三方提出可驗證之證據。</p></li>
+<li><p><strong>歸責性（Accountability）</strong>：確保系統中實體的操作皆可唯一追蹤並記錄於稽核日誌，以便事後究責。</p></li>
+</ul></li>
+<li><p><strong>各安全目標之間的獨立性</strong>：某項攻擊破壞其中一個目標時，未必影響其他目標。例如<strong>被動竊聽</strong>只讀取而不更動封包，破壞了<strong>機密性</strong>，但未破壞<strong>完整性</strong>；反之，對公開公告網頁篡改文字破壞了<strong>完整性</strong>，但不涉及<strong>機密性</strong>。</p></li>
+<li><p><strong>旁通道攻擊（Side-Channel Attack）</strong>利用密碼實作洩漏的資訊，例如耗電、執行時間、快取行為與電磁輻射。這些資訊可能透露金鑰，分析時也可結合演算法的數學模型。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>五大資訊安全目標與對應實作機制總表（依 Stallings）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">安全目標</th><th scope="col">核心定義</th><th scope="col">破壞舉例</th><th scope="col">代表性防護演算法與機制</th></tr></thead><tbody><tr><td><strong>機密性（Confidentiality）</strong></td><td>防止未授權<strong>讀取／揭露</strong></td><td>被動竊聽、封包嗅探、資料外洩</td><td>對稱加密（AES）、非對稱加密（RSA 公鑰加密）、TLS、存取控制</td></tr><tr><td><strong>完整性（Integrity）</strong></td><td>防止未授權<strong>竄改／破壞</strong></td><td>主動改包、中間人竄改、植入木馬</td><td>與可信雜湊摘要比對、訊息鑑別碼（HMAC）、數位簽章</td></tr><tr><td><strong>可用性（Availability）</strong></td><td>確保授權者<strong>及時可用</strong></td><td>DoS / DDoS、勒索軟體癱瘓、硬體損毀</td><td>備援容錯、負載平衡、異地備份復原、DDoS 清洗</td></tr><tr><td><strong>鑑別性（Authenticity）</strong></td><td>驗證實體或訊息來源真實身分</td><td>偽冒（Masquerade）、釣魚</td><td>數位簽章、MAC、數位憑證（PKI/CA）、多因子驗證（MFA）</td></tr><tr><td><strong>不可否認性（Non-repudiation）</strong></td><td>提供曾發送或接收的可驗證證據</td><td>簽約／下單後賴帳否認</td><td><strong>數位簽章（以傳送者的私密金鑰簽署）</strong>搭配受信任之 CA 數位憑證與可信時間戳記</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>以數位簽章提供來源證據（以下以先雜湊的簽章方案為例）</strong>（Alice 傳送訊息 $M$ 給 Bob）：</p>
+<ol start="1">
+<li><p>Alice 使用公開的抗碰撞雜湊函式 $H$ 計算訊息摘要 $h = H(M)$。</p></li>
+<li><p>Alice 使用<strong>僅自己持有的私密金鑰 $PR_A$</strong> 對摘要簽署，產生簽章 $S = \text{Sign}(PR_A, h)$，將 $(M, S)$ 連同經 CA 簽發的公鑰憑證傳送給 Bob。</p></li>
+<li><p>Bob 先驗證憑證的信任鏈與身分以確認 $PU_A$ 確實屬於 Alice，再以 $PU_A$ 驗證簽章 $S$ 是否與重新計算的 $H(M)$ 一致。</p></li>
+<li><p>若日後 Alice 否認曾發送 $M$，Bob 可將 $(M, S, \text{Cert}_A)$ 呈交公正第三方仲裁；在私密金鑰受控、公開金鑰身分可信且簽章驗證通過的情況下，第三方可用這些資料驗證訊息來源；若還需證明接收或時間，須有額外證據。</p></li>
+</ol></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="sec.basic.goals-history" role="tabpanel" aria-labelledby="sec.basic.goals-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="sec.basic.goals-practice" role="tabpanel" aria-labelledby="sec.basic.goals-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-sec.basic.goals-1" data-solution-id="sec.basic.goals-1">
+  <h4>安全目標（機密性、完整性、可用性、不可否認性）</h4>
+  <p class="provenance">中央 115 學年 · 題號 17 · 5 分 · <a href="https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_115_02.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>關於資訊安全核心目標、公開金鑰密碼學與網路安全攻擊，下列哪些敘述正確？（複選）在 (B) 中，「用私密金鑰加密」指用私密金鑰產生可由對應公開金鑰驗證的簽章。</p>
+<ul>
+<li><p>(A) 破壞資料機密性（confidentiality）的攻擊，未必會影響資料的完整性（integrity）。</p></li>
+<li><p>(B) 在非對稱式密碼系統中，若 Alice 使用自己的私密金鑰（private key）加密一份文件，此操作主要提供的是鑑別性（authentication），而非機密性（confidentiality）。</p></li>
+<li><p>(C) 傳輸層加密（transport-layer encryption）不僅可保護資料免受竊聽（eavesdropping），亦能防止流量分析（traffic analysis）。</p></li>
+<li><p>(D) 旁通道攻擊（side-channel attacks）在本質上是設計來利用密碼演算法設計本身的數學弱點或邏輯漏洞。</p></li>
+<li><p>(E) 以上皆非。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Stallings《Cryptography and Network Security》對安全目標、被動攻擊、公開金鑰用途與攻擊分類的標準定義，逐一檢驗各選項：</p>
+<ul>
+<li><p><strong>選項 (A) 正確</strong>：</p>
+<ul>
+<li><p>機密性防止未授權揭露，完整性防止未授權竄改。</p></li>
+<li><p>例如<strong>被動竊聽（passive eavesdropping / release of message contents）</strong>僅複製並讀取傳輸中的明文資料，完全不改動原始資料內容；此攻擊嚴重破壞機密性，但資料本身未遭修改，其完整性並未受損。</p></li>
+</ul></li>
+<li><p><strong>選項 (B) 正確（依題設的簽章用語）</strong></p>
+<ul>
+<li><p>簽章者用自己的私密金鑰簽署文件。接收者用已確認屬於 Alice 的公開金鑰驗證簽章，以確認來源及檢查文件完整性。簽章本身不提供機密性。</p></li>
+<li><p>RSA 簽章方案須使用規定的編碼與驗證程序。單純對原始文件執行私密指數運算，或用公開金鑰還原出看似有意義的內容，都不足以驗證來源（參見 RFC 8017 §8）。</p></li>
+</ul></li>
+<li><p><strong>選項 (C) 錯誤</strong>：</p>
+<ul>
+<li><p>傳輸層加密（如傳輸層安全協定 Transport Layer Security，TLS）會加密應用層酬載（payload），可有效防止攻擊者竊聽資料內容；但網路層的網際網路協定（Internet Protocol，IP）標頭與傳輸層的傳輸控制協定（Transmission Control Protocol，TCP）標頭仍以明文傳送，且封包大小、傳送時間間隔、連線頻率與雙向流量模式皆會暴露於網路上。</p></li>
+<li><p>因此傳輸層加密<strong>無法防止流量分析（traffic analysis）</strong>（Stallings 第 1 章即明確指出，即使訊息已加密，攻擊者仍可透過觀察封包長度、頻率與通訊對象推敲敏感資訊）。</p></li>
+</ul></li>
+<li><p><strong>選項 (D) 錯誤</strong>：</p>
+<ul>
+<li><p>分析密碼演算法的數學弱點是一種密碼分析方法。</p></li>
+<li><p><strong>旁通道攻擊（side-channel attacks）</strong>並不試圖從數學上攻破演算法，而是利用密碼演算法在實體軟硬體<strong>實作與執行過程中</strong>所洩漏的物理或系統副作用資訊——例如執行時間差異（timing attack）、耗電量變化（power analysis）、電磁輻射（electromagnetic leakage）、快取命中延遲（cache-timing attack）或聲音訊號——來反推私密金鑰。</p></li>
+</ul></li>
+<li><p><strong>選項 (E) 錯誤</strong>：因 (A) 與 (B) 正確，故 (E) 錯誤。</p></li>
+</ul><h4>答案</h4><p><strong>(A)、(B)</strong>。選項 (B) 指經正確驗證的數位簽章。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以為只要加上 TLS 加密就能杜絕所有被動攻擊</strong>：Stallings 將被動攻擊分為「訊息內容洩漏（release of message contents）」與「流量分析（traffic analysis）」兩種；一般傳輸層加密能防前者，卻防不了後者。流量填充等方法可依威脅模型降低部分中繼資料洩漏。</p></li>
+<li><p><strong>混淆「旁通道攻擊（side-channel attack）」與「密碼分析（cryptanalysis）」</strong>：旁通道攻擊利用實作洩漏出的時間、電力或快取等資訊；針對演算法數學結構的分析使用的是另一類資訊來源。</p></li>
+<li><p><strong>將非對稱加密中的「用自己私鑰加密」誤認為提供機密性</strong>：產生數位簽章時使用自己的私密金鑰，接收者使用經驗證的公開金鑰驗章。若要用公開金鑰加密保護機密性，應使用<strong>接收者的公開金鑰</strong>。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="sec.basic.goals-1"></div>
+</article>
+<article class="exercise" id="q-sec.basic.goals-2" data-solution-id="sec.basic.goals-2">
+  <h4>安全目標（機密性、完整性、可用性、不可否認性）</h4>
+  <p class="provenance">北科 111 學年 · 題號 9 · 5 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3615/111CI01.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>電腦安全（computer security）有三大核心目標——機密性（Confidentiality）、完整性（Integrity）與可用性（Availability），合稱為資訊安全鐵三角（CIA Triad）。請分別詳細說明這三項目標的意義。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依據 Stallings《Cryptography and Network Security》第 1 章對資訊安全三大基本目標（CIA Triad）的定義，分別說明如下：</p>
+<h5>1. 機密性（Confidentiality）</h5>
+<ul>
+<li><p><strong>定義</strong>：確保敏感或機密資訊僅能被經過授權的個人、實體或行程存取，不得洩漏給任何未經授權的對象。</p></li>
+<li><p><strong>兩個核心面向（Stallings 細分）</strong>：</p>
+<ol start="1">
+<li><p><strong>資料機密性（Data Confidentiality）</strong>：保證私密或機密資訊在儲存（at rest）與傳輸（in transit）過程中，不會被未授權者讀取或揭露。</p></li>
+<li><p><strong>隱私性（Privacy）</strong>：確保個人能控制與自己相關的資訊如何被蒐集、儲存，以及由誰在何種目的下取得與揭露。</p></li>
+</ol></li>
+<li><p><strong>典型威脅</strong>：被動竊聽（eavesdropping）、網路封包嗅探（packet sniffing）、資料外洩、未授權存取檔案。</p></li>
+<li><p><strong>常見防護機制</strong>：對稱式加密（如進階加密標準 Advanced Encryption Standard，AES）、非對稱式加密（如 Rivest–Shamir–Adleman，RSA）、傳輸層安全協定（Transport Layer Security，TLS）與嚴格的存取控制（access control）。</p></li>
+</ul>
+<h5>2. 完整性（Integrity）</h5>
+<ul>
+<li><p><strong>定義</strong>：確保資料與系統僅能依授權方式被建立、修改或刪除，避免在儲存、處理或傳輸過程中遭到未授權的竄改、偽造或損毀。</p></li>
+<li><p><strong>兩個核心面向（Stallings 細分）</strong>：</p>
+<ol start="1">
+<li><p><strong>資料完整性（Data Integrity）</strong>：保證資訊與程式只能經由明確且獲授權的方式變更，且能偵測任何未授權的修改、插入、刪除或重排。</p></li>
+<li><p><strong>系統完整性（System Integrity）</strong>：保證資訊系統能以未受干擾的方式正確執行其預期功能，免受蓄意或無意的未授權操控（例如惡意程式植入或核心篡改）。</p></li>
+</ol></li>
+<li><p><strong>典型威脅</strong>：主動竄改封包、中間人攻擊（Man-in-the-Middle，MitM）、資料損毀、惡意程式碼篡改系統檔案。</p></li>
+<li><p><strong>常見防護機制</strong>：以可信摘要作基準的密碼雜湊檢查（例如 SHA-256）、訊息鑑別碼（Message Authentication Code，MAC，如雜湊訊息鑑別碼 Hash-based Message Authentication Code，HMAC）、數位簽章（digital signature）與檔案完整性監控。</p></li>
+</ul>
+<h5>3. 可用性（Availability）</h5>
+<ul>
+<li><p><strong>定義</strong>：確保資訊系統與服務能及時且可靠地運作，當經授權的使用者需要存取資料或服務時，不會遭到不當的拒絕、中斷或過度延遲。</p></li>
+<li><p><strong>涵蓋面向</strong>：不僅防禦惡意癱瘓攻擊，也涵蓋硬體故障、軟體錯誤、網路中斷與自然災害下的服務持續性（business continuity）與災難復原能力。</p></li>
+<li><p><strong>典型威脅</strong>：阻斷服務攻擊（Denial-of-Service，DoS）與分散式阻斷服務攻擊（Distributed Denial-of-Service，DDoS）、勒索軟體（ransomware）加密系統檔案導致停擺、單點故障（single point of failure）。</p></li>
+<li><p><strong>常見防護機制</strong>：硬體與網路備援（redundancy／failover）、負載平衡（load balancing）、異地備份與復原（backup and recovery）、DDoS 流量清洗與速率限制（rate limiting）。</p></li>
+</ul>
+<p>三者統整比較如下：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">安全目標</th><th scope="col">核心意義</th><th scope="col">破壞方式舉例</th><th scope="col">主要防護技術</th></tr></thead><tbody><tr><td><strong>機密性（Confidentiality）</strong></td><td>防止未授權<strong>揭露／讀取</strong></td><td>竊聽、封包嗅探、資料外洩</td><td>加密（AES、RSA、TLS）、存取控制</td></tr><tr><td><strong>完整性（Integrity）</strong></td><td>防止未授權<strong>竄改／破壞</strong></td><td>封包竄改、MitM 改包、植入木馬</td><td>可信摘要比對、MAC／HMAC、數位簽章</td></tr><tr><td><strong>可用性（Availability）</strong></td><td>防止授權者<strong>無法及時存取</strong></td><td>DoS／DDoS、勒索軟體癱瘓、斷電</td><td>備援容錯、備份復原、負載平衡、DDoS 防護</td></tr></tbody></table></div><h4>答案</h4><ul>
+<li><p><strong>機密性（Confidentiality）</strong>：保護敏感資料與隱私不被未經授權的個人或實體取得與揭露（包含資料機密性與隱私性），常以加密與存取控制防護。</p></li>
+<li><p><strong>完整性（Integrity）</strong>：確保資料與系統僅能經授權方式修改並正確運作，不被未授權竄改或破壞（包含資料完整性與系統完整性），常用訊息鑑別碼（MAC）或數位簽章驗證。若採雜湊值比對，必須能信任作為比對基準的摘要。</p></li>
+<li><p><strong>可用性（Availability）</strong>：確保系統與資料能及時且穩定地提供給經授權的使用者存取而不中斷，常以備援容錯、備份復原、負載平衡與防 DDoS 機制防護。</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>把「防止資料被修改」誤歸為機密性</strong>：防止偷看是機密性，防止偷改才是完整性；單純使用未帶驗證機制的加密（例如未經認證的串流密碼）雖能保護機密性，卻無法保證密文不被竄改。</p></li>
+<li><p><strong>將「可用性（Availability）」誤解為「系統操作介面好用（Usability）」</strong>：資訊安全的 Availability 指的是服務持續在線、對授權者可及時存取（對抗 DoS 與當機），而非使用者體驗的易用性。</p></li>
+<li><p><strong>忽略 Stallings 的延伸概念而混淆鑑別性與完整性</strong>：實務上常在 CIA 之外補充真實性（Authenticity）、歸責性（Accountability）與不可否認性（Non-repudiation），作答三大目標時應緊扣 Confidentiality、Integrity、Availability 三者核心定義並清楚區分其涵義。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="sec.basic.goals-2"></div>
+</article></div></div>
+</details></div></section><details class="topic-tier rare-tier"><summary>較少 <span class="tier-count">5</span></summary><div class="tier-cards">
+<details class="topic reading" id="sec.crypto.trust" data-topic-id="sec.crypto.trust" data-unit="sec.crypto">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">金鑰交換、憑證與安全通訊（PKI、TLS、IPsec）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2222">22%</strong> · <span class="selected-hits">所選學校命中 4/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">密碼學 · 配分占比 13%</span> <span class="trend down" title="近五年較前五年減少 28 個百分點">↓ 28 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="38%">38%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="sec.crypto.integrity" data-topic-id="sec.crypto.integrity" data-unit="sec.crypto">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">密碼雜湊、訊息鑑別碼（MAC）與數位簽章</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2222">22%</strong> · <span class="selected-hits">所選學校命中 4/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">密碼學 · 配分占比 9%</span> <span class="trend up" title="近五年較前五年增加 18 個百分點">↑ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="3" title="50%">50%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="38%">38%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="sec.threat.implementation" data-topic-id="sec.threat.implementation" data-unit="sec.threat">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">實作弱點與防護（緩衝區溢位、旁通道、位址空間配置隨機化）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.1667">17%</strong> · <span class="selected-hits">所選學校命中 3/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">攻擊與防護 · 配分占比 11%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="25%">25%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="sec.basic.identity" data-topic-id="sec.basic.identity" data-unit="sec.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">身分驗證與存取決策（多因子驗證、密碼鹽值、零信任）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.1111">11%</strong> · <span class="selected-hits">所選學校命中 2/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">安全目標與身分 · 配分占比 6%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="2" title="33%">33%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="12%">12%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="sec.misc.other" data-topic-id="sec.misc.other" data-unit="sec.misc">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">資訊安全其他</span>
+      <span class="topic-score">出現率 <strong data-rate="0.0">0%</strong> · <span class="selected-hits">所選學校命中 0/18</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">其他 · 配分占比 0%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="0" title="0%">0%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details></div></details>
+
+</div>
+  </main>
+  <footer class="container footer">
+    <span>資工所考古題衝刺站</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]},"subject":"sec","topics":[{"id":"sec.crypto.publickey","name":"公開金鑰加密（RSA、金鑰生成、加解密）","subject":"sec","tier":"common","rate":0.4444,"points":0.1934,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[1,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[6,8]}},{"id":"sec.threat.attacks","name":"常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）","subject":"sec","tier":"common","rate":0.2778,"points":0.194,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[1,3],"ntnu":[0,1],"ntu":[1,2],"ntut":[2,8]}},{"id":"sec.crypto.symmetric","name":"對稱式加密（古典密碼、AES）","subject":"sec","tier":"common","rate":0.2778,"points":0.1251,"counts":{"nccu":[0,3],"nchu":[1,1],"ncu":[0,3],"ntnu":[1,1],"ntu":[0,2],"ntut":[3,8]}},{"id":"sec.basic.goals","name":"安全目標（機密性、完整性、可用性、不可否認性）","subject":"sec","tier":"common","rate":0.2778,"points":0.0996,"counts":{"nccu":[0,3],"nchu":[0,1],"ncu":[1,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[4,8]}},{"id":"sec.crypto.trust","name":"金鑰交換、憑證與安全通訊（PKI、TLS、IPsec）","subject":"sec","tier":"rare","rate":0.2222,"points":0.1277,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[3,8]}},{"id":"sec.crypto.integrity","name":"密碼雜湊、訊息鑑別碼（MAC）與數位簽章","subject":"sec","tier":"rare","rate":0.2222,"points":0.0896,"counts":{"nccu":[0,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[1,2],"ntut":[3,8]}},{"id":"sec.threat.implementation","name":"實作弱點與防護（緩衝區溢位、旁通道、位址空間配置隨機化）","subject":"sec","tier":"rare","rate":0.1667,"points":0.106,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[2,8]}},{"id":"sec.basic.identity","name":"身分驗證與存取決策（多因子驗證、密碼鹽值、零信任）","subject":"sec","tier":"rare","rate":0.1111,"points":0.0647,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[1,8]}},{"id":"sec.misc.other","name":"資訊安全其他","subject":"sec","tier":"rare","rate":0.0,"points":0.0,"counts":{"nccu":[0,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[0,8]}}],"history":{"sec.crypto.publickey":[["ntut-115-ds_algo_os_co","11","多選","判斷非對稱加密、數位簽章與機密性的敘述",4],["ntut-113-ds_algo_os_co","6(2)","填充","選出屬於非對稱式加密的演算法",5],["ncu-111-dm_la","3","多選","判斷 RSA 公鑰系統的正確性基礎、金鑰產生與數位簽章流程",5],["ntut-111-ds_algo_os_co","8(3)","是非","判斷公開金鑰密碼中加密容易而解密不可行的敘述",2],["ntut-110-ds_algo_dm_os_co","九(3)","是非","判斷非對稱加密是否必然比對稱加密更安全並說明",2],["ntut-109-ds_algo_dm_os_co","8(1)","是非","判斷密碼系統加密容易而解密在計算上不可行的敘述並說明",2],["ntut-109-ds_algo_dm_os_co","8(2)","是非","判斷因公鑰加密較安全而不再使用對稱加密的敘述並說明",2],["nccu-108-dm_la","7(a)","證明","用模數性質證明 RSA 解密能還原原明文",7],["nccu-108-dm_la","7(b)","計算","由給定 RSA 公鑰與密文求原明文",7],["ntut-108-ds_algo_dm_os_co","10(1)","是非","判斷公開金鑰加密是否比對稱加密更安全並說明",2]],"sec.threat.attacks":[["ntut-115-ds_algo_os_co","12","多選","判斷釣魚、社交工程、多因子驗證與勒索軟體的敘述",4],["ncu-113-os_co","20","多選","判斷資安標準、阻斷服務攻擊、TLS 與 DNS 查詢工具的敘述",5],["nsysu-113-os_ds","8(j)","填充","填空：修改系統偵測機制以躲避偵測的病毒類型",2],["nsysu-112-os_ds","9(c)","簡答","名詞解釋：logic bomb",2],["ntut-112-ds_algo_os_co","5(3)","單選","選出防範重送攻擊的技術",2],["ntut-112-ds_algo_os_co","5(4)","單選","選出無助於提升網路安全的項目",2],["nccu-110-os","1(4)","單選","根據 WannaCry 的行為辨認惡意程式類型",3],["nccu-108-os","4","簡答","定義中間人攻擊並以圖說明其概念",10],["ntu-108-co_os","8(e)","簡答","辨識高流量網購交易的安全威脅及防護方式",5],["ntut-107-ds_algo_os_co","6(2)","簡答","解釋分散式阻斷服務攻擊與動態網域名稱系統的意義",4]],"sec.crypto.symmetric":[["nccu-115-os","40","單選","IPSec 使用的加密類型",2.5],["nccu-114-os","39","單選","辨認哪個不是對稱式金鑰加密演算法",2.5],["nchu-113-dm_la-A","9(a)","計算","依凱撒位移規則將明文轉成密文",2],["nchu-113-dm_la-A","9(b)","計算","依凱撒位移規則由密文還原明文",3],["nsysu-113-os_ds","8(i)","填充","填空：AES 可用的金鑰長度",2],["ntut-112-ds_algo_os_co","5(2)","單選","相同金鑰長度下哪種密碼演算法計算成本最低",2],["ntut-111-ds_algo_os_co","8(1)","是非","判斷密碼系統是否應隱藏演算法細節才安全",2],["ntnu-110-dm_la","9(2)","計算","以給定置換規則對字串進行分塊移位密碼加密",5],["ntut-110-ds_algo_dm_os_co","九(1)","是非","判斷密碼系統是否應隱藏演算法細節以維持安全並說明",2]],"sec.basic.goals":[["ncu-115-os_co","17","多選","判斷機密性與完整性、非對稱加密、旁通道攻擊等資安敘述",5],["nsysu-115-os_ds","1(j)","填充","填空：未經授權讀取資料屬於哪一種安全破壞",2],["ntut-111-ds_algo_os_co","9","簡答","說明機密性、完整性、可用性三大安全目標",5],["ntut-110-ds_algo_dm_os_co","八","簡答","說明資訊安全中不可否認性的概念並舉例描述實作步驟",4],["ntut-109-ds_algo_dm_os_co","9","簡答","說明資訊安全中資料完整性的概念並舉例說明提供此服務的演算法",3],["ntut-108-ds_algo_dm_os_co","11","簡答","說明資訊安全中不可否認性的概念及提供該服務的可能機制",4]],"sec.crypto.trust":[["ntut-112-ds_algo_os_co","5(5)","單選","公開金鑰系統需要什麼機制讓使用者互信",2],["ntut-110-ds_algo_dm_os_co","九(2)","是非","判斷公鑰可直接安全發布而不需驗證機制的敘述並說明",2],["ntut-108-ds_algo_dm_os_co","6(1)","簡答","指出 HTTPS 所採用的安全協定並舉出至少三項功能",4],["ntut-108-ds_algo_dm_os_co","10(2)","是非","判斷公鑰加密的金鑰分發是否比對稱加密金鑰分發中心簡單並說明",2],["ntut-108-ds_algo_dm_os_co","10(3)","是非","判斷公鑰加密金鑰分發難易度的重複子題並說明",2],["nccu-106-os","5(b)","簡答","說明透過各自共享金鑰的可信第三方建立新金鑰的方式",5],["nccu-106-os","5(c)","簡答","說明如何借助可信第三方的公開金鑰建立共享金鑰",5],["nchu-106-ds_algo_co_os","1-a-3","單選","辨認採用通訊前金鑰交換的安全機制",3]],"sec.crypto.integrity":[["ntu-112-co_os","Q13","多選","fork 炸彈、訊息鑑別碼的保證範圍與緩衝區溢位攻擊",5],["ntut-112-ds_algo_os_co","5(1)","單選","選出用來驗證訊息完整性的技術",2],["ccu-111-co_os","1(10)","單選","訊息簽章能達成的安全性質",2],["ntut-111-ds_algo_os_co","8(2)","是非","判斷數位簽章能否同時驗證來源與資料完整性",2],["ntut-109-ds_algo_dm_os_co","8(3)","是非","判斷因 SHA-1 不安全而應停用同結構 SHA-512 的敘述並說明",2]],"sec.threat.implementation":[["ntut-115-ds_algo_os_co","13","填充","補完修補緩衝區溢位的 C 程式並指出 ASLR 防禦機制",4],["ntut-114-ds_algo_os_co","14(A)","簡答","指出 C 程式中緩衝區溢位弱點的位置與利用方式",2],["ntut-114-ds_algo_os_co","14(B)","簡答","針對程式中的緩衝區溢位弱點提出修補方式",2],["ntnu-113-ds_algo","5","簡答","說明 gets 函式為何不安全而不應使用",5],["nccu-107-os","5(1)","簡答","解釋安全程式設計及硬體如何防護緩衝區溢位攻擊",5],["ntu-107-co_os","3","單選","辨識不受Meltdown影響的處理器",5]],"sec.basic.identity":[["ntut-114-ds_algo_os_co","11","多選","判斷關於零信任的敘述何者正確",2],["ntut-114-ds_algo_os_co","12","多選","選出零信任架構的核心原則",2],["ccu-113-co_os","1(11)","單選","使用者身分驗證可依據的要素",2],["nccu-107-os","5(2)","簡答","說明密碼鹽值的用途、存放位置及驗證時的用法",5]],"sec.misc.other":[]},"papers":{"ccu-111-co_os":["ccu",111,"https://cs.ccu.edu.tw/var/file/94/1094/img/176/218137965.zip"],"ccu-113-co_os":["ccu",113,"https://cs.ccu.edu.tw/var/file/94/1094/img/345874530.zip"],"nccu-106-os":["nccu",106,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf"],"nccu-107-os":["nccu",107,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf"],"nccu-108-dm_la":["nccu",108,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf"],"nccu-108-os":["nccu",108,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf"],"nccu-110-os":["nccu",110,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf"],"nccu-114-os":["nccu",114,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf"],"nccu-115-os":["nccu",115,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf"],"nchu-106-ds_algo_co_os":["nchu",106,""],"nchu-113-dm_la-A":["nchu",113,""],"ncu-111-dm_la":["ncu",111,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_111_03.pdf"],"ncu-113-os_co":["ncu",113,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_113_02.pdf"],"ncu-115-os_co":["ncu",115,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_115_02.pdf"],"nsysu-112-os_ds":["nsysu",112,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf"],"nsysu-113-os_ds":["nsysu",113,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf"],"nsysu-115-os_ds":["nsysu",115,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf"],"ntnu-110-dm_la":["ntnu",110,"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=13A97590-CD6B-0812-97B9-6EEFE26A51D2&handle=7EA4FBC8-60BD-BD65-39B6-89BD53A5EA87"],"ntnu-113-ds_algo":["ntnu",113,"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90"],"ntu-107-co_os":["ntu",107,"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_417.pdf"],"ntu-108-co_os":["ntu",108,"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf"],"ntu-112-co_os":["ntu",112,"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf"],"ntut-107-ds_algo_os_co":["ntut",107,"https://library.ntut.edu.tw/var/file/24/1024/img/3436/107aCI01.pdf"],"ntut-108-ds_algo_dm_os_co":["ntut",108,"https://library.ntut.edu.tw/var/file/24/1024/img/3435/108CI01.pdf"],"ntut-109-ds_algo_dm_os_co":["ntut",109,"https://library.ntut.edu.tw/var/file/24/1024/img/3434/109CI01.pdf"],"ntut-110-ds_algo_dm_os_co":["ntut",110,"https://library.ntut.edu.tw/var/file/24/1024/img/3433/110CI01.pdf"],"ntut-111-ds_algo_os_co":["ntut",111,"https://library.ntut.edu.tw/var/file/24/1024/img/3615/111CI01.pdf"],"ntut-112-ds_algo_os_co":["ntut",112,"https://library.ntut.edu.tw/var/file/24/1024/img/3870/112CI01.pdf"],"ntut-113-ds_algo_os_co":["ntut",113,"https://library.ntut.edu.tw/var/file/24/1024/img/4077/113CI01.pdf"],"ntut-114-ds_algo_os_co":["ntut",114,"https://library.ntut.edu.tw/var/file/24/1024/img/4232/114CI01.pdf"],"ntut-115-ds_algo_os_co":["ntut",115,"https://library.ntut.edu.tw/var/file/24/1024/img/4382/115CI01.pdf"]}}</script>
+  <script>'use strict';
+
+const byId = id => document.getElementById(id);
+const pageData = JSON.parse(byId('page-data').textContent);
+const HC = {
+  mathQueue: Promise.resolve(),
+  retype(root) {
+    const mathjax = window.MathJax;
+    if (!mathjax?.typesetPromise) {
+      HC.markWide(root);
+      return;
+    }
+    return HC.mathQueue = HC.mathQueue
+      .then(() => mathjax.startup.promise)
+      .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .then(() => HC.markWide(root))
+      .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  // 量測公式與表格：比容器寬才處理。區塊公式先縮字級（最小 70%）塞進容器，
+  // （手機 55%）仍放不下才加 .is-wide（才會出現捲軸）；其餘一律不捲動。
+  markWide(root = document) {
+    const blockOf = el => {
+      let node = el.parentElement;
+      while (node && getComputedStyle(node).display.startsWith('inline')) node = node.parentElement;
+      return node || document.body;
+    };
+    root.querySelectorAll('mjx-container, .table-scroll, .site-nav').forEach(el => {
+      if (!el.getClientRects().length) return;
+      el.classList.remove('is-wide');
+      const display = el.getAttribute('display') === 'true';
+      const minScale = innerWidth < 600 ? 0.55 : 0.7;
+      if (el.matches('mjx-container')) el.style.fontSize = '';
+      if (el.matches('mjx-container') && !display) {
+        const room = blockOf(el).clientWidth;
+        const width = el.getBoundingClientRect().width;
+        if (width > room + 2 && room / width >= minScale) el.style.fontSize = `${Math.floor(room / width * 98)}%`;
+        el.classList.toggle('is-wide', el.getBoundingClientRect().width > room + 2);
+        return;
+      }
+      if (display && el.scrollWidth > el.clientWidth + 2) {
+        const ratio = el.clientWidth / el.scrollWidth;
+        if (ratio >= minScale) el.style.fontSize = `${Math.floor(ratio * 98)}%`;
+      }
+      el.classList.toggle('is-wide', el.scrollWidth > el.clientWidth + 2);
+    });
+  },
+  saved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(value) ? value : []);
+    } catch {
+      return new Set();
+    }
+  },
+  save(key, values) {
+    try {
+      localStorage.setItem(key, JSON.stringify([...values]));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+
+let wideTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(wideTimer);
+  wideTimer = setTimeout(() => HC.markWide(), 150);
+});
+window.addEventListener('load', () => {
+  HC.markWide();
+  const nav = document.querySelector('.site-nav.is-wide');
+  const current = nav?.querySelector('[aria-current="page"]');
+  if (current) {
+    nav.scrollLeft = Math.max(0, current.getBoundingClientRect().right - nav.getBoundingClientRect().right + 12);
+  }
+});
+
+function revealMath(details) {
+  const content = details.querySelector(':scope > .lazy-math');
+  if (content) {
+    content.classList.remove('lazy-math');
+    HC.retype(content);
+  }
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.tagName === 'DETAILS' && event.target.open) {
+    revealMath(event.target);
+    HC.markWide(event.target);
+  }
+}, true);
+
+function revealHash() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = byId(id);
+  if (!target) return;
+  const ancestors = [];
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') ancestors.unshift(node);
+  }
+  if (ancestors.length) {
+    for (const details of ancestors) {
+      details.open = true;
+      revealMath(details);
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top
+        - parseInt(getComputedStyle(target).scrollMarginTop, 10));
+    });
+  }
+}
+
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', () => {
+  HC.retype(byId('main'));
+  revealHash();
+}, { once: true });
+
+const schoolKey = 'cs-grad-exam:schools';
+const allSchools = Object.keys(pageData.schools);
+const schoolInputs = [...byId('school-picker').querySelectorAll('input[type="checkbox"]')];
+let pickedSchools = new Set();
+
+HC.selectedSchools = () => pickedSchools.size ? [...pickedSchools] : allSchools;
+HC.schoolCounts = topic => HC.selectedSchools().reduce(([hits, total], school) => {
+  const [schoolHits, schoolTotal] = topic.counts[school] || [0, 0];
+  return [hits + schoolHits, total + schoolTotal];
+}, [0, 0]);
+HC.rankTopics = (topics, fallback = false) => topics.map(topic => {
+  const [hits, total] = HC.schoolCounts(topic);
+  return { ...topic, hits, total, selectedRate: total ? hits / total : fallback ? topic.rate : 0 };
+}).sort((a, b) => b.selectedRate - a.selectedRate || b.points - a.points || a.id.localeCompare(b.id));
+HC.percent = rate => `${Math.round(rate * 100)}%`;
+
+function updateSchools() {
+  const selected = HC.selectedSchools();
+  for (const input of schoolInputs) input.checked = pickedSchools.has(input.value);
+  byId('school-count').textContent = pickedSchools.size && selected.length !== allSchools.length
+    ? (selected.length === 1 ? pageData.schools[selected[0]] : `${selected.length} 校`) : '全部';
+  for (const link of document.querySelectorAll('[data-nav-subject]')) {
+    const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
+    link.classList.toggle('no-exam', !hasExam);
+    link.title = hasExam ? '' : '你選的學校不考這科';
+  }
+  document.dispatchEvent(new Event('schoolschange'));
+}
+
+function readSchools() {
+  pickedSchools = new Set([...HC.saved(schoolKey)].filter(school => allSchools.includes(school)));
+  updateSchools();
+}
+
+for (const input of schoolInputs) {
+  input.addEventListener('change', () => {
+    if (input.checked) pickedSchools.add(input.value);
+    else pickedSchools.delete(input.value);
+    HC.save(schoolKey, pickedSchools);
+    updateSchools();
+  });
+}
+byId('schools-reset').addEventListener('click', () => {
+  pickedSchools.clear();
+  HC.save(schoolKey, pickedSchools);
+  updateSchools();
+});
+const picker = byId('school-picker');
+document.addEventListener('click', event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  }
+});
+readSchools();
+
+const reviewKey = 'cs-grad-exam:review-v2';
+const legacyKey = 'cs-grad-exam:wrong-v1';
+const notesKey = 'cs-grad-exam:notes-v2';
+const lastKey = 'cs-grad-exam:last-study';
+const dayMs = 86400000;
+
+function readLocal(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function readReview(fallback = {}) {
+  const saved = readLocal(reviewKey, fallback);
+  const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
+  const legacy = HC.saved(legacyKey);
+  if (legacy.size) {
+    for (const id of legacy) {
+      if (!Object.hasOwn(review, id)) review[id] = { streak: 0, due: Date.now() };
+    }
+    if (writeLocal(reviewKey, review)) {
+      try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+    }
+  }
+  return review;
+}
+
+let review = readReview();
+let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
+let last = readLocal(lastKey, null);
+HC.review = id => review[id] || null;
+HC.wrongCount = () => Object.keys(review).length;
+HC.isDue = id => Boolean(review[id] && review[id].due <= Date.now());
+HC.note = id => notes[id] || '';
+HC.saveNote = (id, value) => {
+  notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
+  return writeLocal(notesKey, notes);
+};
+HC.lastStudy = () => last;
+HC.remember = (href, label) => {
+  last = { href, label };
+  writeLocal(lastKey, last);
+};
+HC.markAnswer = (id, correct) => {
+  review = readReview(review);
+  if (correct) {
+    if (review[id]) {
+      const streak = review[id].streak + 1;
+      const interval = [null, 3, 7][streak];
+      if (interval) review[id] = { streak, due: Date.now() + dayMs * interval };
+      else delete review[id];
+    }
+  } else {
+    review[id] = { streak: 0, due: Date.now() + dayMs };
+  }
+  const stored = writeLocal(reviewKey, review);
+  document.dispatchEvent(new Event('reviewchange'));
+  return stored;
+};
+
+const dueFormat = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+HC.reviewButtons = (root, id) => {
+  const wrong = el('button', '答錯', 'btn');
+  const correct = el('button', '已熟', 'btn');
+  const status = el('span', '', 'small muted');
+  status.setAttribute('role', 'status');
+  root.dataset.reviewId = id;
+  root.replaceChildren(wrong, correct, status);
+  for (const [button, success] of [[wrong, false], [correct, true]]) {
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const stored = HC.markAnswer(id, success);
+      if (!stored) status.textContent += ' · 此瀏覽器目前無法保存';
+      if (success && !review[id]) status.textContent = stored ? '已熟' : '已熟 · 此瀏覽器目前無法保存';
+      correct.disabled = success; // Each attempt can advance the schedule once.
+    });
+  }
+  updateReviewButtons(root);
+};
+
+function updateReviewButtons(root) {
+  const id = root.dataset.reviewId;
+  const entry = review[id];
+  root.querySelector('button').setAttribute('aria-pressed', String(Boolean(entry)));
+  root.querySelector('[role="status"]').textContent = entry
+    ? (HC.isDue(id) ? '錯題本 · 已到期' : `錯題本 · ${dueFormat.format(entry.due)} 到期`) : '';
+}
+document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
+document.addEventListener('reviewchange', () => {
+  document.querySelectorAll('[data-review-id]').forEach(updateReviewButtons);
+});
+window.addEventListener('storage', event => {
+  if (event.key === schoolKey || event.key === null) readSchools();
+  if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
+    review = readReview();
+    document.dispatchEvent(new Event('reviewchange'));
+  }
+  if (event.key === lastKey) {
+    last = readLocal(lastKey, null);
+    document.dispatchEvent(new Event('laststudychange'));
+  }
+});
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+(() => {
+  const { subject, topics, history, papers, schools } = pageData;
+  const cards = new Map(topics.map(topic => [topic.id, byId(topic.id)]));
+  const tiers = [...document.querySelectorAll('.topic-tier')];
+  const search = byId('topic-search');
+  const unit = byId('unit-filter');
+  const historyFilters = new Map();
+
+  function updateRanking() {
+    const unavailable = !pageData.offered[subject].some(school => HC.selectedSchools().includes(school));
+    byId('subject-unavailable').hidden = !unavailable;
+    byId('subject-body').classList.toggle('unavailable', unavailable);
+    const score = HC.rankTopics(topics, unavailable);
+    for (const tier of tiers) {
+      const group = tier.querySelector('.tier-cards');
+      const ordered = score.filter(topic => cards.get(topic.id).parentElement === group);
+      ordered.forEach((topic, index) => {
+        const card = cards.get(topic.id);
+        card.querySelector('[data-rate]').textContent = HC.percent(topic.selectedRate);
+        card.querySelector('.selected-hits').textContent = `所選學校命中 ${topic.hits}/${topic.total}`;
+        if (group.children[index] !== card) group.insertBefore(card, group.children[index]);
+      });
+    }
+  }
+
+  function filterTopics() {
+    const query = search.value.trim().toLocaleLowerCase();
+    let count = 0;
+    for (const topic of topics) {
+      const card = cards.get(topic.id);
+      card.hidden = Boolean((unit.value && unit.value !== card.dataset.unit)
+        || !topic.name.toLocaleLowerCase().includes(query));
+      if (!card.hidden) count++;
+    }
+    for (const tier of tiers) {
+      const visible = tier.querySelectorAll('.topic:not([hidden])').length;
+      tier.hidden = visible === 0;
+      tier.querySelector('.tier-count').textContent = visible;
+    }
+    const rare = document.querySelector('.rare-tier');
+    if ((query || unit.value) && rare && !rare.hidden) rare.open = true;
+    byId('topics-empty').hidden = count > 0;
+  }
+  search.addEventListener('input', filterTopics);
+  unit.addEventListener('change', filterTopics);
+
+  function filterSelect(label, choices) {
+    const field = el('label', label);
+    const select = el('select');
+    for (const [value, text] of choices) select.append(new Option(text, value));
+    field.append(select);
+    return [field, select];
+  }
+
+  function openHistory(card) {
+    if (historyFilters.has(card)) return;
+    const root = card.querySelector('.history-index');
+    const entries = history[card.id];
+    if (!entries.length) {
+      root.replaceChildren(el('p', '目前沒有此考點的歷年題目。', 'muted'));
+      return;
+    }
+
+    const controls = el('div', undefined, 'controls-bar');
+    const years = [...new Set(entries.map(([pid]) => papers[pid][1]))];
+    const [schoolLabel, school] = filterSelect('學校', [
+      ['targets', '我的學校'], ['', '全部學校'], ...Object.entries(schools),
+    ]);
+    const [yearLabel, year] = filterSelect('學年', [['', '全部學年'], ...years.map(year => [year, year])]);
+    controls.append(schoolLabel, yearLabel);
+    const status = el('p', undefined, 'small muted');
+    status.setAttribute('role', 'status');
+    const list = el('ol', undefined, 'history-results');
+    const more = el('button', '顯示全部', 'btn');
+    more.type = 'button';
+    let expanded = false;
+
+    function render() {
+      const selected = HC.selectedSchools();
+      const matching = entries.filter(([pid]) => {
+        const [code, examYear] = papers[pid];
+        return (school.value === 'targets' ? selected.includes(code) : !school.value || school.value === code)
+          && (!year.value || Number(year.value) === examYear);
+      });
+      const visible = expanded ? matching : matching.slice(0, 8);
+      list.replaceChildren(...visible.map(([pid, number, type, summary, points]) => {
+        const [code, year, url] = papers[pid];
+        const item = el('li');
+        const meta = el('div', undefined, 'provenance');
+        const score = points === null ? '配分未標示' : `${points} 分`;
+        meta.append(`${schools[code]} ${year} 學年 · 題號 ${number} · ${type} · ${score} · `);
+        if (url) {
+          const link = el('a', '原卷');
+          link.href = url;
+          meta.append(link);
+        } else meta.append('未提供公開連結');
+        item.append(el('p', summary), meta);
+        return item;
+      }));
+      status.textContent = matching.length ? `顯示 ${visible.length}／${matching.length} 題` : '沒有符合條件的歷年題目。';
+      more.hidden = matching.length <= 8;
+      more.textContent = expanded ? '收合至 8 題' : '顯示全部';
+      more.setAttribute('aria-expanded', String(expanded));
+      HC.markWide(root);
+    }
+    more.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+    });
+    controls.addEventListener('change', () => {
+      expanded = false;
+      render();
+    });
+    root.replaceChildren(controls, status, list, more);
+    historyFilters.set(card, () => {
+      if (school.value === 'targets') render();
+    });
+    render();
+  }
+
+  function activate(card, tab, focus = false) {
+    for (const button of card.querySelectorAll('[role="tab"]')) {
+      const panel = byId(button.getAttribute('aria-controls'));
+      const active = button === tab;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+      if (active) {
+        if (panel.querySelector('.history-index')) openHistory(card);
+        panel.classList.remove('lazy-math');
+        HC.retype(panel);
+        HC.markWide(panel);
+      }
+    }
+    if (focus) tab.focus();
+  }
+
+  for (const [id, card] of cards) {
+    const tabs = [...card.querySelectorAll('[role="tab"]')];
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(card, tab));
+      tab.addEventListener('keydown', event => {
+        const next = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        activate(card, tabs[next], true);
+      });
+    });
+    card.addEventListener('toggle', () => {
+      if (!card.open) return;
+      const hashTarget = location.hash.startsWith('#q-') && byId(location.hash.slice(1));
+      const linkedPanel = hashTarget && card.contains(hashTarget) && hashTarget.closest('[role="tabpanel"]');
+      const tab = linkedPanel ? byId(linkedPanel.getAttribute('aria-labelledby')) :
+        tabs.find(button => button.getAttribute('aria-selected') === 'true');
+      if (tab) activate(card, tab);
+      else openHistory(card);
+      HC.remember(`${subject}.html#${id}`, card.querySelector('.topic-name').textContent);
+    });
+  }
+
+  function followLink() {
+    const target = byId(location.hash.slice(1));
+    const card = target?.closest('.topic');
+    if (!card) return;
+    if (card.hidden) {
+      unit.value = search.value = '';
+      filterTopics();
+    }
+    revealHash();
+    const panel = target.closest('[role="tabpanel"]');
+    if (panel) activate(card, byId(panel.getAttribute('aria-labelledby')));
+  }
+  window.addEventListener('hashchange', followLink);
+  document.addEventListener('schoolschange', () => {
+    updateRanking();
+    for (const refresh of historyFilters.values()) refresh();
+  });
+  updateRanking();
+  followLink();
+})();
+</script>
+</body>
+</html>

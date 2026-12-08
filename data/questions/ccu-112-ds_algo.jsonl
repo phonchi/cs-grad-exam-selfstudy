@@ -1,15 +1,15 @@
-{"paper_id": "ccu-112-ds_algo", "qno": "1(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "寫一行 C 敘述以帶前導 0 的八進位格式輸出整數"}
-{"paper_id": "ccu-112-ds_algo", "qno": "1(b)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "寫一行 C 敘述讀入字元直到遇到非數字為止"}
-{"paper_id": "ccu-112-ds_algo", "qno": "2", "points": 10, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "字元指標前置與後置遞增搭配取值的輸出"}
-{"paper_id": "ccu-112-ds_algo", "qno": "3", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "巢狀迴圈中條件累加後的輸出"}
-{"paper_id": "ccu-112-ds_algo", "qno": "4", "points": 4, "format": "short", "topics": [], "scope": "programming", "difficulty": 2, "summary": "整數陣列用零值當結尾標記的問題"}
-{"paper_id": "ccu-112-ds_algo", "qno": "5", "points": 3, "format": "mc_multi", "topics": [], "scope": "programming", "difficulty": 1, "summary": "哪些是宣告而不是定義", "flags": ["ocr_garbled"]}
-{"paper_id": "ccu-112-ds_algo", "qno": "6(甲)", "points": 3, "format": "mc_multi", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ this 指標的性質判斷", "flags": ["ocr_garbled"]}
-{"paper_id": "ccu-112-ds_algo", "qno": "6(乙)", "points": 3, "format": "mc_multi", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 類別中隱含 this 的型別", "flags": ["ocr_garbled"]}
-{"paper_id": "ccu-112-ds_algo", "qno": "6(丙)", "points": 3, "format": "mc_multi", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ const 變數的性質判斷", "flags": ["ocr_garbled"]}
-{"paper_id": "ccu-112-ds_algo", "qno": "6(丁)", "points": 3, "format": "mc_multi", "topics": [], "scope": "programming", "difficulty": 2, "summary": "哪些宣告會造成 string 被複製", "flags": ["ocr_garbled"]}
-{"paper_id": "ccu-112-ds_algo", "qno": "7(甲)", "points": 3, "format": "mc_multi", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 建構子的性質判斷", "flags": ["ocr_garbled"]}
-{"paper_id": "ccu-112-ds_algo", "qno": "7(乙)", "points": 3, "format": "mc_multi", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 建構子的回傳型別", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-ds_algo", "qno": "1(a)", "points": 5, "format": "code", "topics": ["prog.basic.io"], "scope": "in", "difficulty": 1, "summary": "寫一行 C 敘述以帶前導 0 的八進位格式輸出整數"}
+{"paper_id": "ccu-112-ds_algo", "qno": "1(b)", "points": 5, "format": "code", "topics": ["prog.basic.io"], "scope": "in", "difficulty": 2, "summary": "寫一行 C 敘述讀入字元直到遇到非數字為止"}
+{"paper_id": "ccu-112-ds_algo", "qno": "2", "points": 10, "format": "code", "topics": ["prog.memory.pointers", "prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "字元指標前置與後置遞增搭配取值的輸出"}
+{"paper_id": "ccu-112-ds_algo", "qno": "3", "points": 5, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "巢狀迴圈中條件累加後的輸出"}
+{"paper_id": "ccu-112-ds_algo", "qno": "4", "points": 4, "format": "short", "topics": ["prog.data.containers", "prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "整數陣列用零值當結尾標記的問題"}
+{"paper_id": "ccu-112-ds_algo", "qno": "5", "points": 3, "format": "mc_multi", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 1, "summary": "哪些是宣告而不是定義", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-ds_algo", "qno": "6(甲)", "points": 3, "format": "mc_multi", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "C++ this 指標的性質判斷", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-ds_algo", "qno": "6(乙)", "points": 3, "format": "mc_multi", "topics": ["prog.oop.class", "prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "C++ 類別中隱含 this 的型別", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-ds_algo", "qno": "6(丙)", "points": 3, "format": "mc_multi", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 1, "summary": "C++ const 變數的性質判斷", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-ds_algo", "qno": "6(丁)", "points": 3, "format": "mc_multi", "topics": ["prog.oop.class", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "哪些宣告會造成 string 被複製", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-ds_algo", "qno": "7(甲)", "points": 3, "format": "mc_multi", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "C++ 建構子的性質判斷", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-ds_algo", "qno": "7(乙)", "points": 3, "format": "mc_multi", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "C++ 建構子的回傳型別", "flags": ["ocr_garbled"]}
 {"paper_id": "ccu-112-ds_algo", "qno": "8(1)", "points": 2, "format": "tf", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "給定層數的二元樹最大節點數"}
 {"paper_id": "ccu-112-ds_algo", "qno": "8(2)", "points": 2, "format": "tf", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "兩函數同為某函數的 Big-O 是否代表相等"}
 {"paper_id": "ccu-112-ds_algo", "qno": "8(3)", "points": 2, "format": "tf", "topics": ["algo.analysis.lowerbound"], "scope": "in", "difficulty": 1, "summary": "比較式排序最壞情況的下界"}

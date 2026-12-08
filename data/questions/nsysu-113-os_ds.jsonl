@@ -1,4 +1,4 @@
-{"paper_id": "nsysu-113-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "整數與其負數加一做位元 AND 的運算式輸出"}
+{"paper_id": "nsysu-113-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "整數與其負數加一做位元 AND 的運算式輸出"}
 {"paper_id": "nsysu-113-os_ds", "qno": "1(b)", "points": 10, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤分治式遞迴求區間最大值時各層的輸出"}
 {"paper_id": "nsysu-113-os_ds", "qno": "2", "points": 10, "format": "short", "topics": ["ds.basic.array"], "scope": "in", "difficulty": 3, "summary": "觀察二維陣列的蛇行填數規律，寫出元素值的公式", "flags": ["ocr_garbled"]}
 {"paper_id": "nsysu-113-os_ds", "qno": "3", "points": 10, "format": "short", "topics": ["ds.sort.compare", "ds.sort.linear"], "scope": "in", "difficulty": 1, "summary": "判斷五種排序演算法是否為穩定排序"}
@@ -17,5 +17,5 @@
 {"paper_id": "nsysu-113-os_ds", "qno": "8(f)", "points": 2, "format": "fill", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "填空：含有檔案系統的實體通稱"}
 {"paper_id": "nsysu-113-os_ds", "qno": "8(g)", "points": 2, "format": "fill", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "填空：RAID 6 採用的冗餘方式"}
 {"paper_id": "nsysu-113-os_ds", "qno": "8(h)", "points": 2, "format": "fill", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "填空：角色式存取控制中執行系統呼叫的權利名稱"}
-{"paper_id": "nsysu-113-os_ds", "qno": "8(i)", "points": 2, "format": "fill", "topics": [], "scope": "security", "difficulty": 1, "summary": "填空：AES 可用的金鑰長度"}
-{"paper_id": "nsysu-113-os_ds", "qno": "8(j)", "points": 2, "format": "fill", "topics": [], "scope": "security", "difficulty": 1, "summary": "填空：修改系統偵測機制以躲避偵測的病毒類型"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(i)", "points": 2, "format": "fill", "topics": ["sec.crypto.symmetric"], "scope": "in", "difficulty": 1, "summary": "填空：AES 可用的金鑰長度"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(j)", "points": 2, "format": "fill", "topics": ["sec.threat.attacks"], "scope": "in", "difficulty": 1, "summary": "填空：修改系統偵測機制以躲避偵測的病毒類型"}

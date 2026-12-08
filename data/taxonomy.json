@@ -1,5 +1,5 @@
 {
- "version": "v1.1",
+ "version": "v2",
  "subjects": [
   {
    "id": "ds",
@@ -840,6 +840,340 @@
       {
        "id": "la.misc.other",
        "name": "線性代數其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prog",
+   "name": "程式設計",
+   "units": [
+    {
+     "id": "prog.basic",
+     "name": "語言基礎",
+     "topics": [
+      {
+       "id": "prog.basic.types",
+       "name": "型別、宣告、轉型與變數有效範圍"
+      },
+      {
+       "id": "prog.basic.expression",
+       "name": "運算式與求值（優先序、遞增、短路、位元運算）"
+      },
+      {
+       "id": "prog.basic.control",
+       "name": "分支、迴圈與基本程式撰寫"
+      },
+      {
+       "id": "prog.basic.io",
+       "name": "標準與檔案輸入輸出、格式化與讀取錯誤"
+      },
+      {
+       "id": "prog.basic.exception",
+       "name": "例外與錯誤處理（try/catch/except、例外傳遞、finally）"
+      }
+     ]
+    },
+    {
+     "id": "prog.data",
+     "name": "陣列與資料型別",
+     "topics": [
+      {
+       "id": "prog.data.containers",
+       "name": "陣列與內建容器操作（索引、切片、串列、字典、集合）"
+      },
+      {
+       "id": "prog.data.strings",
+       "name": "字元與字串操作（字元陣列、空字元、字串函式）"
+      },
+      {
+       "id": "prog.data.records",
+       "name": "結構型別、成員存取與資料對齊"
+      }
+     ]
+    },
+    {
+     "id": "prog.functions",
+     "name": "函式",
+     "topics": [
+      {
+       "id": "prog.functions.call",
+       "name": "函式宣告、參數傳遞、預設引數與函式指標"
+      },
+      {
+       "id": "prog.functions.generic",
+       "name": "多載與樣板（函式、運算子、類別樣板）"
+      }
+     ]
+    },
+    {
+     "id": "prog.memory",
+     "name": "指標與記憶體",
+     "topics": [
+      {
+       "id": "prog.memory.pointers",
+       "name": "指標與參考（位移、解參考、別名、const 限定）"
+      },
+      {
+       "id": "prog.memory.lifetime",
+       "name": "動態記憶體配置與釋放、物件有效期與無效存取"
+      }
+     ]
+    },
+    {
+     "id": "prog.oop",
+     "name": "物件導向",
+     "topics": [
+      {
+       "id": "prog.oop.class",
+       "name": "類別成員、存取權限、建構、解構與複製"
+      },
+      {
+       "id": "prog.oop.polymorphism",
+       "name": "繼承與多型（多重繼承、虛擬函式、覆寫、動態繫結）"
+      },
+      {
+       "id": "prog.oop.uml",
+       "name": "UML 類別圖與物件導向設計（關聯、聚合、組合、繼承關係）"
+      }
+     ]
+    },
+    {
+     "id": "prog.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "prog.misc.other",
+       "name": "程式設計其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "net",
+   "name": "計算機網路",
+   "units": [
+    {
+     "id": "net.basic",
+     "name": "網路基礎",
+     "topics": [
+      {
+       "id": "net.basic.layers",
+       "name": "網路分層、封裝與隧道（OSI、TCP/IP、VPN）"
+      },
+      {
+       "id": "net.basic.switching",
+       "name": "電路交換與封包交換"
+      },
+      {
+       "id": "net.basic.performance",
+       "name": "傳輸與傳播延遲、頻寬與吞吐量"
+      }
+     ]
+    },
+    {
+     "id": "net.physical",
+     "name": "實體層",
+     "topics": [
+      {
+       "id": "net.physical.signal",
+       "name": "線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）"
+      }
+     ]
+    },
+    {
+     "id": "net.link",
+     "name": "資料鏈結層",
+     "topics": [
+      {
+       "id": "net.link.ethernet",
+       "name": "乙太網路、交換器與區域網路定址（MAC 位址、ARP）"
+      },
+      {
+       "id": "net.link.access",
+       "name": "媒體存取與無線網路（CSMA、Wi-Fi、藍牙、Zigbee）"
+      },
+      {
+       "id": "net.link.error_detection",
+       "name": "錯誤偵測與循環冗餘檢查（CRC）"
+      }
+     ]
+    },
+    {
+     "id": "net.internet",
+     "name": "網路層",
+     "topics": [
+      {
+       "id": "net.internet.addressing",
+       "name": "IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）"
+      },
+      {
+       "id": "net.internet.routing",
+       "name": "路由與封包轉送（最長前綴比對、距離向量、BGP）"
+      },
+      {
+       "id": "net.internet.config",
+       "name": "主機位址配置與轉換（DHCP、NAT）"
+      }
+     ]
+    },
+    {
+     "id": "net.transport",
+     "name": "傳輸層",
+     "topics": [
+      {
+       "id": "net.transport.tcp_udp",
+       "name": "傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）"
+      },
+      {
+       "id": "net.transport.reliability",
+       "name": "可靠傳輸與滑動視窗（確認、逾時與重送）"
+      }
+     ]
+    },
+    {
+     "id": "net.application",
+     "name": "應用層",
+     "topics": [
+      {
+       "id": "net.application.protocols",
+       "name": "應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）"
+      }
+     ]
+    },
+    {
+     "id": "net.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "net.misc.other",
+       "name": "計算機網路其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sec",
+   "name": "資訊安全",
+   "units": [
+    {
+     "id": "sec.basic",
+     "name": "安全目標與身分",
+     "topics": [
+      {
+       "id": "sec.basic.goals",
+       "name": "安全目標（機密性、完整性、可用性、不可否認性）"
+      },
+      {
+       "id": "sec.basic.identity",
+       "name": "身分驗證與存取決策（多因子驗證、密碼鹽值、零信任）"
+      }
+     ]
+    },
+    {
+     "id": "sec.crypto",
+     "name": "密碼學",
+     "topics": [
+      {
+       "id": "sec.crypto.symmetric",
+       "name": "對稱式加密（古典密碼、AES）"
+      },
+      {
+       "id": "sec.crypto.publickey",
+       "name": "公開金鑰加密（RSA、金鑰生成、加解密）"
+      },
+      {
+       "id": "sec.crypto.integrity",
+       "name": "密碼雜湊、訊息鑑別碼（MAC）與數位簽章"
+      },
+      {
+       "id": "sec.crypto.trust",
+       "name": "金鑰交換、憑證與安全通訊（PKI、TLS、IPsec）"
+      }
+     ]
+    },
+    {
+     "id": "sec.threat",
+     "name": "攻擊與防護",
+     "topics": [
+      {
+       "id": "sec.threat.attacks",
+       "name": "常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）"
+      },
+      {
+       "id": "sec.threat.implementation",
+       "name": "實作弱點與防護（緩衝區溢位、旁通道、位址空間配置隨機化）"
+      }
+     ]
+    },
+    {
+     "id": "sec.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "sec.misc.other",
+       "name": "資訊安全其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prob",
+   "name": "機率",
+   "units": [
+    {
+     "id": "prob.event",
+     "name": "事件機率",
+     "topics": [
+      {
+       "id": "prob.event.basic",
+       "name": "樣本空間、事件機率、互斥與獨立"
+      },
+      {
+       "id": "prob.event.conditional",
+       "name": "條件機率、全機率公式與貝氏定理"
+      }
+     ]
+    },
+    {
+     "id": "prob.random",
+     "name": "隨機變數",
+     "topics": [
+      {
+       "id": "prob.random.distribution",
+       "name": "隨機變數與機率分布（離散、連續、幾何分布）"
+      },
+      {
+       "id": "prob.random.moments",
+       "name": "期望值與變異數（指示變數、隨機變數之和）"
+      },
+      {
+       "id": "prob.random.bounds",
+       "name": "機率上界（馬可夫、柴比雪夫不等式）"
+      }
+     ]
+    },
+    {
+     "id": "prob.process",
+     "name": "隨機過程",
+     "topics": [
+      {
+       "id": "prob.process.markov",
+       "name": "狀態轉移與首次到達（隨機漫步、賭徒破產）"
+      }
+     ]
+    },
+    {
+     "id": "prob.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "prob.misc.other",
+       "name": "機率其他"
       }
      ]
     }

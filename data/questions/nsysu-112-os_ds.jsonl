@@ -1,4 +1,4 @@
-{"paper_id": "nsysu-112-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "以 AND、NOT、OR 組成互斥或的運算式輸出"}
+{"paper_id": "nsysu-112-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "以 AND、NOT、OR 組成互斥或的運算式輸出"}
 {"paper_id": "nsysu-112-os_ds", "qno": "1(b)", "points": 10, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤依奇偶分支並修改陣列的遞迴函式輸出"}
 {"paper_id": "nsysu-112-os_ds", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "給定輸入下插入排序執行交換的次數"}
 {"paper_id": "nsysu-112-os_ds", "qno": "2(b)", "points": 5, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "使插入排序交換次數最少的排列及其次數"}
@@ -16,6 +16,6 @@
 {"paper_id": "nsysu-112-os_ds", "qno": "8(c)", "points": 3, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "分散式檔案系統不使用快取的三個理由"}
 {"paper_id": "nsysu-112-os_ds", "qno": "9(a)", "points": 2, "format": "short", "topics": ["os.storage.io"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：vectored I/O", "flags": ["points_split"]}
 {"paper_id": "nsysu-112-os_ds", "qno": "9(b)", "points": 2, "format": "short", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：safety-critical system", "flags": ["points_split"]}
-{"paper_id": "nsysu-112-os_ds", "qno": "9(c)", "points": 2, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "名詞解釋：logic bomb", "flags": ["points_split"]}
+{"paper_id": "nsysu-112-os_ds", "qno": "9(c)", "points": 2, "format": "short", "topics": ["sec.threat.attacks"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：logic bomb", "flags": ["points_split"]}
 {"paper_id": "nsysu-112-os_ds", "qno": "9(d)", "points": 2, "format": "short", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：turnaround time", "flags": ["points_split"]}
 {"paper_id": "nsysu-112-os_ds", "qno": "9(e)", "points": 2, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：race condition", "flags": ["points_split"]}

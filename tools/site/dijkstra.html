@@ -1,0 +1,19 @@
+<div class="viz-panel" id="dijkstra">
+  <h3>Dijkstra 逐步</h3>
+  <p class="small muted">每行輸入「起點 終點 權重」，箭頭方向由起點指向終點。權重須非負。</p>
+  <form class="sim-form">
+    <label class="full">有向邊清單
+      <textarea name="edges" rows="5" required>A B 4
+A C 1
+C B 2
+B D 1
+C D 5</textarea>
+    </label>
+    <label>起點 <input name="start" value="A" required></label>
+    <label>要猜的頂點 <input name="target" value="D" required></label>
+    <label>先猜最短距離（不可達填 ∞）<input name="guess" required></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">開始逐步驗算</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>

@@ -1,0 +1,20 @@
+<div class="viz-panel" id="paging">
+  <h3>分頁位址轉換與有效存取時間</h3>
+  <p class="small muted">假設單層分頁表、沒有缺頁。TLB 查詢與記憶體存取依序進行，時間單位為 ns。</p>
+  <form class="sim-form">
+    <label>頁大小（bytes）<input name="size" value="1024" required></label>
+    <label>邏輯位址<input name="address" value="2500" required></label>
+    <label>TLB 命中率（%）<input name="hitRate" type="number" value="80" min="0" max="100" step="any" required></label>
+    <label class="full">分頁表（每行「頁號 頁框號」）
+      <textarea name="pages" rows="3" required>0 5
+1 3
+2 7</textarea>
+    </label>
+    <label>TLB 查詢時間（ns）<input name="tlb" type="number" value="10" min="0" step="any" required></label>
+    <label>記憶體存取時間（ns）<input name="memory" type="number" value="100" min="0" step="any" required></label>
+    <label>先猜實體位址<input name="guess" required></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">驗算位址與時間</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>

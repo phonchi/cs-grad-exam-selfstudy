@@ -1,11 +1,11 @@
 {"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-1","points":3,"format":"mc_single","topics":["ds.basic.array"],"scope":"in","difficulty":1,"summary":"辨認取得指定序號陣列元素位址的表示式"}
 {"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-2","points":3,"format":"mc_single","topics":["ds.basic.array"],"scope":"in","difficulty":2,"summary":"依列優先規則計算二維陣列指定元素位址"}
-{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-3","points":3,"format":"mc_single","topics":[],"scope":"programming","difficulty":1,"summary":"判斷C字串指標位移後交給格式化輸出的字串"}
-{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-4","points":3,"format":"mc_single","topics":[],"scope":"programming","difficulty":1,"summary":"比較C語言sizeof作用於整個陣列及單一元素的值"}
-{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-5","points":3,"format":"mc_single","topics":[],"scope":"programming","difficulty":2,"summary":"追蹤C前置遞增與邏輯短路對變數的影響"}
+{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-3","points":3,"format":"mc_single","topics":["prog.data.strings","prog.memory.pointers"],"scope":"in","difficulty":1,"summary":"判斷C字串指標位移後交給格式化輸出的字串"}
+{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-4","points":3,"format":"mc_single","topics":["prog.data.containers"],"scope":"in","difficulty":1,"summary":"比較C語言sizeof作用於整個陣列及單一元素的值"}
+{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-5","points":3,"format":"mc_single","topics":["prog.basic.expression"],"scope":"in","difficulty":2,"summary":"追蹤C前置遞增與邏輯短路對變數的影響"}
 {"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-6","points":3,"format":"mc_single","topics":["ds.tree.binary"],"scope":"in","difficulty":1,"summary":"依左右子樹的先後順序辨識二元樹走訪法"}
 {"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-7","points":3,"format":"mc_single","topics":["os.deadlock.deadlock"],"scope":"in","difficulty":1,"summary":"辨識限制作業系統資源請求可預防的問題"}
-{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-8","points":3,"format":"short","topics":[],"scope":"network","difficulty":1,"summary":"指出傳送訊框、封包、訊息及遠端登入的最高協定層"}
+{"paper_id":"nchu-108-ds_algo_co_os-A","qno":"A-8","points":3,"format":"short","topics":["net.basic.layers"],"scope":"in","difficulty":1,"summary":"指出傳送訊框、封包、訊息及遠端登入的最高協定層"}
 {"paper_id":"nchu-108-ds_algo_co_os-A","qno":"B-1(a)","points":2,"format":"calc","topics":["os.memory.alloc"],"scope":"in","difficulty":2,"summary":"依分頁後各程式占用的頁框數求剩餘頁框"}
 {"paper_id":"nchu-108-ds_algo_co_os-A","qno":"B-1(b)","points":2,"format":"calc","topics":["os.memory.alloc"],"scope":"in","difficulty":2,"summary":"計算分頁配置造成的記憶體浪費比例"}
 {"paper_id":"nchu-108-ds_algo_co_os-A","qno":"B-2","points":6,"format":"calc","topics":["co.arith.float"],"scope":"in","difficulty":2,"summary":"由偏移指數格式的浮點位元串解碼十進位值"}

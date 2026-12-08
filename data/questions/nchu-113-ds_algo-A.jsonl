@@ -18,8 +18,8 @@
 {"paper_id": "nchu-113-ds_algo-A", "qno": "18", "points": 5, "format": "mc_single", "topics": ["algo.dp.classic"], "scope": "in", "difficulty": 1, "summary": "以 DP 求網格中只能向右或向下的路徑數"}
 {"paper_id": "nchu-113-ds_algo-A", "qno": "19", "points": 5, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "隨機順序整數排序時時間複雜度最佳的排序法"}
 {"paper_id": "nchu-113-ds_algo-A", "qno": "20", "points": 5, "format": "mc_single", "topics": ["algo.dp.classic"], "scope": "in", "difficulty": 2, "summary": "補完最大連續子陣列和（Kadane）的程式空格"}
-{"paper_id": "nchu-113-ds_algo-A", "qno": "B1-1", "points": 4, "format": "fill", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C 指標間接修改變數後的運算式輸出"}
-{"paper_id": "nchu-113-ds_algo-A", "qno": "B1-2", "points": 4, "format": "fill", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C 多重指標與前置遞增混合運算式的輸出"}
+{"paper_id": "nchu-113-ds_algo-A", "qno": "B1-1", "points": 4, "format": "fill", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "C 指標間接修改變數後的運算式輸出"}
+{"paper_id": "nchu-113-ds_algo-A", "qno": "B1-2", "points": 4, "format": "fill", "topics": ["prog.memory.pointers", "prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "C 多重指標與前置遞增混合運算式的輸出"}
 {"paper_id": "nchu-113-ds_algo-A", "qno": "B1-3", "points": 4, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "以堆疊計算後序運算式的結果"}
 {"paper_id": "nchu-113-ds_algo-A", "qno": "B1-4", "points": 4, "format": "fill", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 1, "summary": "由流量網路各邊流量求可行流的流量值", "flags": ["ocr_figure"]}
 {"paper_id": "nchu-113-ds_algo-A", "qno": "B1-5", "points": 4, "format": "fill", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "解模數不互質的聯立線性同餘式"}

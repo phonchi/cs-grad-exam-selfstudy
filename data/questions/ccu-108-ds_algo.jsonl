@@ -1,14 +1,14 @@
-{"paper_id": "ccu-108-ds_algo", "qno": "1.1", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "辨識 C++ 中 cout 的語言實體類型"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.2", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "辨識 C++ 布林型別變數的正確宣告語法"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.3", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 類別中 private 成員的存取權限範圍"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.4", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "判斷傳參考、傳指標與 const 參考函式能否遞增引數"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.5", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "辨識釋放動態配置陣列記憶體的正確 C++ delete[] 語法"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.6", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "判斷 C++ 函式預設參數宣告的合法性"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.7", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "辨識 C++ 複製建構子會被呼叫的時機"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.8", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "辨識 C++ 純虛擬函式的正確宣告語法"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.9", "points": 3, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 2, "summary": "追蹤 C++ cin 依序讀取整數、浮點數、字元與字串的結果"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.10", "points": 3, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C++ 傳參考別名呼叫後的變數輸出結果"}
-{"paper_id": "ccu-108-ds_algo", "qno": "1.11", "points": 3, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 2, "summary": "辨識 C++ 檔案串流讀取整數失敗的正確錯誤偵測寫法"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.1", "points": 2, "format": "mc_single", "topics": ["prog.basic.io", "prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "辨識 C++ 中 cout 的語言實體類型"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.2", "points": 2, "format": "mc_single", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 1, "summary": "辨識 C++ 布林型別變數的正確宣告語法"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.3", "points": 2, "format": "mc_single", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "C++ 類別中 private 成員的存取權限範圍"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.4", "points": 2, "format": "mc_single", "topics": ["prog.functions.call", "prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "判斷傳參考、傳指標與 const 參考函式能否遞增引數"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.5", "points": 2, "format": "mc_single", "topics": ["prog.memory.lifetime"], "scope": "in", "difficulty": 1, "summary": "辨識釋放動態配置陣列記憶體的正確 C++ delete[] 語法"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.6", "points": 2, "format": "mc_single", "topics": ["prog.functions.call"], "scope": "in", "difficulty": 1, "summary": "判斷 C++ 函式預設參數宣告的合法性"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.7", "points": 2, "format": "mc_single", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "辨識 C++ 複製建構子會被呼叫的時機"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.8", "points": 2, "format": "mc_single", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "辨識 C++ 純虛擬函式的正確宣告語法"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.9", "points": 3, "format": "mc_single", "topics": ["prog.basic.io"], "scope": "in", "difficulty": 2, "summary": "追蹤 C++ cin 依序讀取整數、浮點數、字元與字串的結果"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.10", "points": 3, "format": "mc_single", "topics": ["prog.memory.pointers", "prog.functions.call"], "scope": "in", "difficulty": 1, "summary": "追蹤 C++ 傳參考別名呼叫後的變數輸出結果"}
+{"paper_id": "ccu-108-ds_algo", "qno": "1.11", "points": 3, "format": "mc_single", "topics": ["prog.basic.io"], "scope": "in", "difficulty": 2, "summary": "辨識 C++ 檔案串流讀取整數失敗的正確錯誤偵測寫法"}
 {"paper_id": "ccu-108-ds_algo", "qno": "2(a)", "points": 3, "format": "calc", "topics": ["ds.tree.augmented", "ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "依序插入鍵值建構含 leftSize 欄位的增廣二元搜尋樹"}
 {"paper_id": "ccu-108-ds_algo", "qno": "2(b)", "points": 5, "format": "design", "topics": ["ds.tree.augmented"], "scope": "in", "difficulty": 2, "summary": "利用 leftSize 欄位設計對數時間尋找第 k 小元素的演算法"}
 {"paper_id": "ccu-108-ds_algo", "qno": "3(a)", "points": 3, "format": "calc", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "依序插入鍵值後寫出最大堆積的狀態"}
@@ -25,8 +25,8 @@
 {"paper_id": "ccu-108-ds_algo", "qno": "9", "points": 8, "format": "short", "topics": ["ds.sort.compare", "algo.analysis.lowerbound"], "scope": "in", "difficulty": 1, "summary": "判斷泡沫、快速、合併與堆積排序是否為漸近最佳排序演算法"}
 {"paper_id": "ccu-108-ds_algo", "qno": "10", "points": 1, "format": "short", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 1, "summary": "辨識給定有向加權圖之矩陣表示法名稱"}
 {"paper_id": "ccu-108-ds_algo", "qno": "11", "points": 5, "format": "calc", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "對含負權邊有向圖執行 Johnson 演算法並寫出過程與結果"}
-{"paper_id": "ccu-108-ds_algo", "qno": "12a", "points": 3, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C 語言懸空 else 條件分支程式的輸出"}
-{"paper_id": "ccu-108-ds_algo", "qno": "12b", "points": 7, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "追蹤 C 結構對齊 sizeof 與字元指標操作後的輸出"}
-{"paper_id": "ccu-108-ds_algo", "qno": "13", "points": 7, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "修正 C 字串複製與陣列名稱遞增等指標錯誤以輸出指定字串"}
-{"paper_id": "ccu-108-ds_algo", "qno": "14a", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "指出 C 陣列初始化語法中使用小括號的錯誤"}
-{"paper_id": "ccu-108-ds_algo", "qno": "14b", "points": 6, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "追蹤指標算術修改整數陣列元素後的最終陣列內容"}
+{"paper_id": "ccu-108-ds_algo", "qno": "12a", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "追蹤 C 語言懸空 else 條件分支程式的輸出"}
+{"paper_id": "ccu-108-ds_algo", "qno": "12b", "points": 7, "format": "code", "topics": ["prog.data.records", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "追蹤 C 結構對齊 sizeof 與字元指標操作後的輸出"}
+{"paper_id": "ccu-108-ds_algo", "qno": "13", "points": 7, "format": "code", "topics": ["prog.data.strings", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "修正 C 字串複製與陣列名稱遞增等指標錯誤以輸出指定字串"}
+{"paper_id": "ccu-108-ds_algo", "qno": "14a", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "指出 C 陣列初始化語法中使用小括號的錯誤"}
+{"paper_id": "ccu-108-ds_algo", "qno": "14b", "points": 6, "format": "code", "topics": ["prog.memory.pointers", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "追蹤指標算術修改整數陣列元素後的最終陣列內容"}

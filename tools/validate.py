@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate generated pages against the published inputs."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -10,9 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SUBJECTS = ("ds", "algo", "co", "os", "dm", "la")
-PAGES = ("index", *SUBJECTS, "schools", "quiz", "sources")
-FORBIDDEN = ("本題考", "根據統計", "本報告")
+FORBIDDEN = ("本題考", "根據統計", "本報告", "κ", "一致性", "標註", "資料限制", "統計方法", "主標", "副標")
 
 
 class Page(HTMLParser):
@@ -25,6 +23,7 @@ class Page(HTMLParser):
         self.violations = []
         self.rates = {}
         self.dataset = {}
+        self.history_cards = Counter()
         self.reading_data = False
         self.feed(source)
 
@@ -55,8 +54,10 @@ class Page(HTMLParser):
                 self.violations.append(f"未允許的外部依賴 {reference}")
         if tag == "script" and attrs.get("id") == "page-data":
             self.reading_data = True
-        if tag == "li" and "data-topic-id" in attrs:
+        if "data-topic-id" in attrs:
             self.current_topic = attrs["data-topic-id"]
+        if "history-index" in attrs.get("class", "").split():
+            self.history_cards[self.current_topic] += 1
         if "data-rate" in attrs:
             self.rates[self.current_topic] = [float(attrs["data-rate"]), ""]
             self.reading_rate = True
@@ -85,8 +86,11 @@ def main():
         if not condition:
             errors.append(message)
 
+    summary = read_json("analysis/summary.json")
+    taxonomy = read_json("data/taxonomy.json")
+    subjects = tuple(s["id"] for s in taxonomy["subjects"] if summary["slots"].get(s["id"]))
     pages = {}
-    for page in PAGES:
+    for page in ("index", *subjects, "schools", "quiz", "sources"):
         filename = ROOT / f"{page}.html"
         if not filename.is_file():
             check(False, f"未產生 {filename.name}")
@@ -111,25 +115,38 @@ def main():
 
     selected = read_json("data/solutions/selection.json")
     expected_ids = Counter(item["id"] for item in selected)
-    check(len(selected) == 132 and all(n == 1 for n in expected_ids.values()), "代表題索引須有 132 個唯一 ID")
+    check(len(selected) == len(expected_ids) and all(n == 1 for n in expected_ids.values()), "代表題索引的 ID 須唯一")
     found = Counter()
-    for subject in SUBJECTS:
+    for subject in subjects:
         if subject in pages:
             expected_subject = Counter(item["id"] for item in selected if item["subject"] == subject)
             check(pages[subject].solutions == expected_subject, f"{subject}.html 的代表題 ID 與索引不符")
             found.update(pages[subject].solutions)
-    check(found == expected_ids, "科目頁未完整渲染 132 題")
+    check(found == expected_ids, f"科目頁未完整渲染 {len(expected_ids)} 題代表題")
     if "quiz" in pages:
         quiz_questions = pages["quiz"].dataset["questions"]
         check(Counter(q["id"] for q in quiz_questions) == expected_ids, "自測題庫與選題索引不符")
         check(all(q["question"].strip() and q["solution"].strip() for q in quiz_questions), "自測有空白題目或詳解")
 
-    topics = read_json("analysis/summary.json")["topics"]
+    topics = summary["topics"]
+    expected_history = defaultdict(Counter)
+    for filename in (ROOT / "data/questions").glob("*.jsonl"):
+        for line in filename.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                item = json.loads(line)
+                if item["scope"] == "in":
+                    expected_history[item["topics"][0]][(item["paper_id"], item["qno"], item["points"])] += 1
+    indexed = 0
     checked = 0
-    for subject in SUBJECTS:
+    for subject in subjects:
         if subject not in pages:
             continue
         subject_topics = [t for t in topics if t["subject"] == subject]
+        page = pages[subject]
+        history = page.dataset.get("history", {})
+        topic_ids = {t["id"] for t in subject_topics}
+        check(set(history) == topic_ids and page.history_cards == Counter(topic_ids),
+              f"{subject}.html 的歷年題目索引與考點不符")
         check(set(pages[subject].rates) == {t["id"] for t in subject_topics}, f"{subject}.html 的考點 ID 不符")
         for topic in subject_topics:
             topic_id = topic["id"]
@@ -138,6 +155,16 @@ def main():
             check(rate == expected and displayed.endswith("%") and
                   float(displayed[:-1]) == round(expected * 100),
                   f"{subject}.html {topic_id} 出現率錯誤")
+            entries = history.get(topic_id, [])
+            check(Counter((pid, qno, points) for pid, qno, _format, _summary, points in entries)
+                  == expected_history[topic_id], f"{subject}.html {topic_id} 歷年題目不完整")
+            paper_data = page.dataset.get("papers", {})
+            check(all(pid in paper_data and fmt and description.strip()
+                      for pid, _, fmt, description, _ in entries),
+                  f"{subject}.html {topic_id} 缺題目摘要、題型或出處")
+            ordered = [paper_data[pid][1] for pid, *_ in entries if pid in paper_data]
+            check(ordered == sorted(ordered, reverse=True), f"{subject}.html {topic_id} 學年順序錯誤")
+            indexed += len(entries)
             checked += 1
     if "sources" in pages:
         papers = read_json("data/papers.json")
@@ -146,10 +173,12 @@ def main():
     # 題目不得逐字照抄原卷：去掉數學式、程式碼與表格（數據本來就要保留）後，
     # 不得有 30 字以上的敘述與 MinerU 原卷文字相同。原卷轉檔不在 repo 內時略過。
     copied = []
+    checked_originals = 0
     for item in selected:
         source = ROOT / item["md_path"]
         if not source.is_file():
             continue
+        checked_originals += 1
         text = (ROOT / "data/solutions" / item["subject"] / f'{item["id"]}.md').read_text(encoding="utf-8")
         question = re.search(r"## 題目\s*(.*?)\n## ", text, re.S)
         prose = question.group(1) if question else ""
@@ -165,7 +194,8 @@ def main():
         for message in dict.fromkeys(errors):
             print(f"錯誤：{message}")
         raise SystemExit(1)
-    print(f"驗證通過：{len(pages)} 頁、{checked} 個考點出現率、{len(found)} 題代表題")
+    print(f"驗證通過：{len(pages)} 頁、{checked} 個考點出現率與索引、{indexed} 筆歷年題、{len(found)} 題代表題")
+    print(f"逐字抄錄檢查：已比對 {checked_originals} 題，缺原卷轉檔 {len(selected) - checked_originals} 題")
 
 
 if __name__ == "__main__":

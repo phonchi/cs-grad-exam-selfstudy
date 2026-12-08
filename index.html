@@ -46,15 +46,15 @@ small, .small { font-size: .85rem; }
 .skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
 .skip-link:not(:focus) { transform: translateY(-130%); }
 .masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
-.masthead-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.masthead-inner { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
 .site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
 .site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
 .site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
 .site-nav a { color: var(--ink); font-size: .88rem; }
 .site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
 .site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
-.page-head { padding: clamp(2rem, 6vw, 4.5rem) 0 1.35rem; }
-.page-head h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head { padding: clamp(1.3rem, 4vw, 3rem) 0 1.25rem; }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 900; letter-spacing: -.035em; }
 .page-head p { margin: .45rem 0 0; color: var(--muted); }
 .toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
 .toc a { font-size: .92rem; font-weight: 600; }
@@ -62,13 +62,12 @@ section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px soli
 section:last-child { border-bottom: 0; }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
 .section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
-.section-note { max-width: 49rem; margin-bottom: 1.8rem; color: var(--muted); }
 .footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
 [id] { scroll-margin-top: 1rem; }
 
 .table-scroll {
   max-width: 100%;
-  overflow-x: auto;
+  overflow: visible;
   border: 1px solid var(--card-border);
   border-radius: 8px;
   margin: .75rem 0 1rem;
@@ -84,14 +83,13 @@ section:last-child { border-bottom: 0; }
 .cmp-table td:first-of-type small { display: block; }
 .cmp-table td small { display: block; color: var(--muted); }
 .cmp-table td { font-variant-numeric: tabular-nums; }
-#top-topics td, .papers-table td:nth-child(n+4) { white-space: nowrap; }
+#top-topics td:nth-child(n+3) { white-space: nowrap; }
 .heat-table { min-width: 35rem; }
 .heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
 .heat-table tbody th:first-child { background: var(--card); }
 .heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
 .heat-table td { padding: .36rem .3rem; text-align: center; }
 .heat-table thead th:not(:first-child) { text-align: center; }
-.subject-heat th:first-child { min-width: 8.25rem; width: 25%; }
 .heat {
   display: block;
   border-radius: 4px;
@@ -102,42 +100,15 @@ section:last-child { border-bottom: 0; }
   color: var(--ink);
   font: 600 .81rem/1.4 var(--mono);
 }
-.heat[data-level="1"] { background: #d0cfdb; }
-.heat[data-level="2"] { background: #a6abc4; }
-.heat[data-level="3"] { background: #7885ae; }
-.heat[data-level="4"] { background: #526396; color: #fff; }
+.heat[data-level="1"] { background: color-mix(in srgb, var(--accent2) 20%, var(--paper)); }
+.heat[data-level="2"] { background: color-mix(in srgb, var(--accent2) 40%, var(--paper)); }
+.heat[data-level="3"] { background: color-mix(in srgb, var(--accent2) 60%, var(--paper)); }
+.heat[data-level="4"] { background: color-mix(in srgb, var(--accent2) 80%, var(--paper)); color: var(--card); }
 .heat[data-level="5"] { background: var(--accent2); color: #fff; }
 .heat.empty { background: transparent; color: var(--muted); }
 
-.ranking { margin: 0; padding: 0; list-style: none; }
-.rank-row {
-  display: grid;
-  grid-template-columns: minmax(16rem, 4fr) minmax(6rem, 1.3fr) repeat(5, minmax(3rem, 1fr));
-  align-items: center;
-  gap: .75rem;
-  padding: .65rem .85rem;
-  border: 1px solid var(--card-border);
-  border-top: 0;
-  background: var(--card);
-  font-size: .88rem;
-}
-.rank-head { background: var(--accent2); color: #fff; border: 0; border-radius: 8px 8px 0 0; font-size: .85rem; }
-.rank-row:last-child { border-radius: 0 0 8px 8px; }
-.rank-name a { font-weight: 600; }
-.rank-name small { display: block; color: var(--muted); font-size: .76rem; }
-.rank-rate strong, .rank-number { font-family: var(--mono); }
-.mobile-label { display: none; }
-.bar { display: block; height: .31rem; border-radius: 1rem; background: var(--card-border); margin-top: .2rem; }
-.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent2); }
 .trend.up { color: var(--accent3); }
 .trend.down { color: var(--accent); }
-.school-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.7rem; }
-.school-grid > div { min-width: 0; }
-.school-note { color: var(--accent2); font-weight: 600; }
-.method-list { margin: 1.2rem 0; }
-.method-list dt { font-weight: 700; color: var(--accent2); }
-.method-list dd { margin: 0 0 .65rem; max-width: 48rem; }
-.limitations { padding-left: 1.35rem; }
 
 .reading, .info-card, .quiz-box, .viz-panel {
   background: var(--card);
@@ -159,19 +130,15 @@ summary:focus-visible { outline-offset: 2px; }
 .markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
 .markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
 .markdown blockquote > :last-child { margin-bottom: 0; }
-code, pre { font-family: var(--mono); }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
-pre { overflow-x: auto; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
 pre code { color: inherit; background: none; padding: 0; }
-mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .14em; }
-.markdown mjx-container[jax="CHTML"]:not([display="true"]) {
-  display: inline-block;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  vertical-align: middle;
-}
-.practice { margin-top: 1rem; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
+/* 只有內容真的比容器寬時（由 shared.js 量測後加上 .is-wide）才允許水平捲動 */
+.is-wide { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+mjx-container.is-wide:not([display="true"]) { display: inline-block; max-width: 100%; vertical-align: middle; }
 .exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
 .exercise:last-child { border-bottom: 0; }
 .exercise h4 { color: var(--ink); }
@@ -204,19 +171,11 @@ input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--acce
 .controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
 .status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
 .status-banner:empty { display: none; }
-.week-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-.week-grid .info-card { padding: .85rem 1rem; }
-.week-grid ul { list-style: none; margin: .55rem 0 0; padding: 0; }
-.week-grid li { display: flex; align-items: baseline; gap: .45rem; margin: .35rem 0; }
-.week-grid input { align-self: start; margin: .35rem 0 0; }
-.week-grid label { cursor: pointer; }
-.week-grid a { margin-left: .34rem; font-size: .78rem; white-space: nowrap; }
-.week-grid .dates { font: 400 .82rem var(--mono); color: var(--muted); margin-top: .25rem; }
-
 .viz-panel { margin: .95rem 0 0; }
 .viz-panel .small { margin-top: .3rem; }
 .sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
-.sim-form label { display: grid; align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form :is(input, select, textarea) { width: 100%; min-width: 0; }
 .sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
 .sim-form textarea { font-family: var(--mono); }
 .sim-form .controls-bar { margin: .05rem 0; }
@@ -245,37 +204,11 @@ input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--acce
 .cache-table .hit { color: var(--accent3); }
 .cache-table .miss { color: var(--accent); }
 
-@media (max-width: 960px) {
-  .masthead-inner { flex-wrap: wrap; justify-content: flex-start; gap: .2rem 1rem; padding-block: .55rem; }
-}
 @media (max-width: 740px) {
   .container { width: calc(100% - 1.65rem); }
-  .rank-head { display: none; }
-  .rank-row, .rank-row:last-child {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .42rem .6rem;
-    margin-bottom: .5rem;
-    border: 1px solid var(--card-border);
-    border-radius: 7px;
-  }
-  .rank-name { grid-column: 1 / -1; }
-  .rank-rate { grid-column: span 2; }
-  .rank-rate strong::before { content: "出現率 "; font: 500 .77rem var(--sans); color: var(--muted); }
-  .mobile-label { display: block; font: 500 .73rem var(--sans); color: var(--muted); }
-  .school-grid, .week-grid { grid-template-columns: 1fr; }
   .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
   .heat-table td { padding: .3rem .22rem; }
-  .papers-table { min-width: 34rem; }
-}
-@media (max-width: 450px) {
-  .site-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; gap: .2rem; }
-  .site-nav a { font-size: .76rem; padding: .42rem .04rem; }
-  .toc { margin-bottom: 1.55rem; }
-  .toc a { font-size: .83rem; padding: .33rem .38rem; }
-  .section-head label { margin-bottom: .4rem; }
-  .section-head select { font-size: .87rem; }
-  #top-topics th, #top-topics td { font-size: .74rem; padding-inline: .29rem; }
 }
 @media (max-width: 540px) {
   #overview-heatmap .heat-table { min-width: 0; }
@@ -283,6 +216,132 @@ input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--acce
   #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
 }
 .empty-quiz { padding: .8rem 1rem; }
+main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
+
+
+.nav-strip { background: var(--card); border-bottom: 1px solid var(--card-border); }
+.site-nav { gap: .2rem .28rem; padding-block: .35rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.nav-group > span { padding-inline: .6rem .2rem; border-left: 1px solid var(--card-border); color: var(--muted); font-size: .75rem; }
+.nav-group a { white-space: nowrap; }
+.nav-group small { display: block; color: inherit; font-size: .7em; }
+.site-nav .no-exam { opacity: .55; }
+.school-picker { position: relative; flex: 0 0 auto; }
+.school-picker > summary { padding: .45rem 0 .45rem .3rem; }
+#school-count { margin-left: .25rem; color: var(--muted); font-size: .77rem; }
+.school-choices {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 8;
+  width: min(19rem, calc(100vw - 1.65rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .65rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .7rem;
+}
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; cursor: pointer; }
+.school-choices :is(p, button) { grid-column: 1 / -1; }
+.school-choices p { margin: 0; }
+
+.sprint-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; }
+.sprint-today, .week-card { padding: clamp(.85rem, 2.5vw, 1.35rem); border-radius: 10px; }
+.sprint-today { background: var(--accent2); color: var(--card); }
+.sprint-today :is(a, h2) { color: var(--card); }
+.sprint-today a:hover { text-decoration-thickness: 2px; }
+.sprint-today :focus-visible { outline-color: var(--card); }
+.sprint-grid h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .55rem; }
+.countdown { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+.countdown strong { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--mono); }
+.countdown span { font-size: .87rem; }
+.today-topics { display: grid; gap: .32rem; margin: .4rem 0 0; padding-left: 1.45rem; }
+.topic-subject { font-size: .78rem; margin-right: .42rem; }
+.sprint-actions { margin: .85rem 0 0; }
+.sprint-actions .btn { color: var(--accent2); background: var(--card); }
+.sprint-actions .btn + .btn { color: var(--card); background: transparent; border-color: var(--card); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.week-grid ul, .weekly-guide ul { list-style: none; margin: .45rem 0; padding: 0; }
+.week-grid li { display: flex; gap: .45rem; margin: .3rem 0; }
+.week-grid input { align-self: start; margin: .37rem 0 0; }
+.week-grid .dates { font: 400 .83rem/1.5 var(--mono); color: var(--muted); margin-bottom: .25rem; }
+.week-focus { font-weight: 700; margin-bottom: .25rem; }
+.weekly-guide { font-size: .88rem; }
+.weekly-guide li { margin-bottom: .3rem; }
+.top-table th:first-child { width: 58%; }
+.top-table thead th { white-space: normal; }
+
+.subject-unavailable { padding: .65rem 1rem; color: var(--accent2); font-weight: 700; }
+.unavailable { opacity: .77; }
+.subject-tools { padding-bottom: .75rem; margin-bottom: .75rem; }
+.subject-tools .controls-bar:last-child { margin-bottom: 0; }
+.subject-tools input { width: min(13rem, 52vw); }
+.topic-tier { margin-bottom: 1.45rem; padding-bottom: 1.1rem; }
+.topic-tier h2, .rare-tier > summary { font: 700 1.45rem/1.6 var(--serif); }
+.tier-count { font: 400 .92rem var(--mono); color: var(--muted); margin-left: .25rem; }
+.rare-tier > summary { margin-bottom: .7rem; }
+.rare-tier:not([open]) { margin-bottom: 1rem; }
+.topic > summary { position: relative; padding-left: 1.85rem; display: block; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: '›'; position: absolute; left: .76rem; top: .68rem; }
+.topic[open] > summary::before { transform: rotate(90deg); }
+.topic-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem .75rem; }
+.topic-name { line-height: 1.5; }
+.topic-score, .topic-stats { color: var(--muted); font-size: .81rem; font-weight: 400; }
+.topic-score strong { color: var(--ink); font-weight: 700; }
+.topic-stats { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .42rem; }
+.topic-schools { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+.school-cell { display: inline-flex; flex-direction: column; align-items: center; }
+.school-cell small { font-size: .7rem; }
+.school-cell .heat { padding: .14rem .16rem; min-width: 2.4rem; font-size: .67rem; }
+.topic-content { min-width: 0; }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .8rem; }
+.topic-tabs > .btn { padding: .35rem .6rem; font-size: .88rem; }
+.topic-tabs [aria-selected="true"] { background: var(--accent2); border-color: var(--accent2); color: var(--card); }
+.topic-panel > h4:first-child, .viz-panel > h3:first-child { margin-top: 0; }
+.topic-panel .exercise:first-child { padding-top: 0; }
+.history-index .history-results { list-style: none; padding: 0; }
+.history-results li { border-top: 1px solid var(--card-border); padding: .6rem 0; }
+.history-results li p, .history-results .provenance { margin: 0; }
+.history-results li p { font-weight: 600; margin-bottom: .2rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.controls-bar .review-actions { margin-top: 0; }
+.wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
+.wrong-group li { margin-bottom: .4rem; }
+.wrong-group li > span { margin: 0 .5rem; }
+.wrong-empty { display: inline-block; margin-right: .85rem; }
+.papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
+.pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
+.pipeline-table td { font-family: var(--mono); }
+.pipeline-table td:first-child { min-width: 9rem; }
+.sim-form > .full { grid-column: 1 / -1; }
+.subnet-table td { font-family: var(--mono); }
+
+@media (max-width: 599px) {
+  .masthead-inner { min-height: 2.75rem; gap: .3rem .5rem; }
+  .site-title { white-space: normal; font-size: .89rem; }
+  .school-picker summary { font-size: .8rem; }
+  .nav-strip { position: sticky; top: 0; z-index: 4; }
+  .site-nav { flex-wrap: nowrap; gap: .2rem; padding: .35rem .18rem; scrollbar-width: thin; white-space: nowrap; }
+  .site-nav.is-wide { scrollbar-width: none; }
+  .nav-group { flex-wrap: nowrap; }
+  .site-nav a { font-size: .79rem; padding: .48rem .38rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .page-head { padding: 1rem 0 .8rem; }
+  [id] { scroll-margin-top: 4.4rem; }
+  .sprint-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .sprint-today h2 { margin: 0; }
+  .sprint-actions { margin-top: .4rem; }
+  .top-table :is(th, td), .papers-table :is(th, td) { padding-inline: .3rem; font-size: .81rem; }
+  .topic-heading { grid-template-columns: minmax(0, 1fr); }
+  .topic:not([open]) .topic-stats { display: none; }
+  .topic-schools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  .school-cell .heat { min-width: 0; width: 100%; }
+  .topic-tabs > .btn { padding-inline: .45rem; }
+  .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -298,175 +357,79 @@ input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--acce
   <header class="masthead" id="top">
     <div class="container masthead-inner">
       <a href="index.html" class="site-title">資工所考古題衝刺站</a>
-      <nav class="site-nav" aria-label="網站導覽"><a href="index.html" aria-current="page">總覽</a><a href="ds.html">資結</a><a href="algo.html">演算法</a><a href="co.html">計組</a><a href="os.html">作業系統</a><a href="dm.html">離散</a><a href="la.html">線代</a><a href="schools.html">各校</a><a href="quiz.html">混題自測</a><a href="sources.html">來源</a></nav>
+      <details class="school-picker" id="school-picker">
+        <summary>我的學校 <span id="school-count">全部</span></summary>
+        <div class="school-choices" role="group" aria-label="選擇目標學校">
+          <label><input type="checkbox" value="ccu">中正</label><label><input type="checkbox" value="nccu">政大</label><label><input type="checkbox" value="nchu">中興</label><label><input type="checkbox" value="ncu">中央</label><label><input type="checkbox" value="nsysu">中山</label><label><input type="checkbox" value="ntnu">臺師大</label><label><input type="checkbox" value="ntu">臺大</label><label><input type="checkbox" value="ntut">北科</label>
+          <p class="small muted">未勾選時顯示全部學校</p>
+          <button type="button" class="btn" id="schools-reset">清除選擇</button>
+        </div>
+      </details>
     </div>
   </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html" aria-current="page">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+  </div>
   <main class="container" id="main">
     <header class="page-head">
       <h1>資工所考古題衝刺站</h1>
-      <p>106–115 學年 · 8 校 · 211 份試卷</p>
+
     </header>
-    <nav class="toc" aria-label="本頁導覽"><a href="#coverage">各校考次</a><a href="#top-topics">前 20 大考點</a><a href="#direction">準備方向</a><a href="#sprint">衝刺勾選表</a></nav>
-    
-<section id="coverage">
-  <div class="section-head"><div><h2>各校歷屆考次</h2>
-    <p class="muted">每格顯示該校該科的有效考次，同校同年只算一次。</p></div>
-    <label for="year-filter">學年區間
-      <select id="year-filter">
-        <option value="all">全部（106–115）</option>
-        <option value="recent">近五年（111–115）</option>
-        <option value="early">前五年（106–110）</option>
-      </select>
-    </label>
+
+
+<section id="sprint" aria-label="衝刺面板">
+  <div class="sprint-grid">
+    <div class="sprint-today">
+      <div class="countdown"><strong id="days-left">—</strong><span>天<br>距 2027 年 2 月 1 日</span></div>
+      <h2>今天先做的 3 個考點</h2>
+      <ol id="today-topics" class="today-topics"></ol>
+      <div class="controls-bar sprint-actions">
+        <a class="btn btn-step" id="redo-wrong" href="quiz.html?mode=wrong">重做錯題（0）</a>
+        <a class="btn" id="resume-study" href="quiz.html">繼續上次</a>
+      </div>
+    </div>
+    <div class="week-card info-card">
+      <h2>本週任務</h2>
+      <div id="sprint-weeks" class="week-grid"></div>
+      <p id="sprint-status" class="small muted" aria-live="polite"></p>
+      <details id="weekly-guide" class="weekly-guide"><summary>每週固定要做的事</summary><ul id="weekly-fixed"></ul></details>
+    </div>
   </div>
-  <div id="overview-heatmap"><div class="table-scroll" tabindex="0" role="region" aria-label="各校歷屆考次"><table class="cmp-table heat-table"><thead><tr><th scope="col">科目</th><th scope="col"><a href="schools.html#ccu">中正</a></th><th scope="col"><a href="schools.html#nccu">政大</a></th><th scope="col"><a href="schools.html#nchu">中興</a></th><th scope="col"><a href="schools.html#ncu">中央</a></th><th scope="col"><a href="schools.html#nsysu">中山</a></th><th scope="col"><a href="schools.html#ntnu">臺師大</a></th><th scope="col"><a href="schools.html#ntu">臺大</a></th><th scope="col"><a href="schools.html#ntut">北科</a></th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資結</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td></tr><tr><th scope="row"><a href="co.html">計組</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="dm.html">離散</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="2" title="30%">3</span></td></tr><tr><th scope="row"><a href="la.html">線代</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td></tr></tbody></table></div></div>
-  <p class="muted small" id="heat-status" aria-live="polite">目前顯示 106–115 學年</p>
 </section>
 <section id="top-topics">
   <h2>前 20 大必考考點</h2>
-  <p class="muted">出現率達 50% 列入必考，依出現率排序，同率時先列配分占比較高者。</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="必考考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">科目</th><th scope="col">出現率</th><th scope="col">配分占比</th></tr></thead><tbody><tr data-topic-id="co.datapath.pipeline"><th scope="row"><a href="co.html#co.datapath.pipeline">管線化與危障（資料、控制、結構）、forwarding、stall</a></th><td>計組</td><td>81%</td><td>16%</td></tr><tr data-topic-id="co.memory.cache"><th scope="row"><a href="co.html#co.memory.cache">快取基本（映射方式、位址切分、命中率、AMAT、寫入策略、替換）</a></th><td>計組</td><td>75%</td><td>20%</td></tr><tr data-topic-id="dm.count.basic"><th scope="row"><a href="dm.html#dm.count.basic">基本計數、排列組合、鴿籠原理</a></th><td>離散</td><td>69%</td><td>19%</td></tr><tr data-topic-id="os.memory.alloc"><th scope="row"><a href="os.html#os.memory.alloc">連續配置、分段、分頁、分頁表結構</a></th><td>作業系統</td><td>68%</td><td>12%</td></tr><tr data-topic-id="os.sched.sched"><th scope="row"><a href="os.html#os.sched.sched">排程演算法（FCFS、SJF、SRTF、RR、優先權、多層佇列）與計算</a></th><td>作業系統</td><td>68%</td><td>11%</td></tr><tr data-topic-id="ds.sort.compare"><th scope="row"><a href="ds.html#ds.sort.compare">比較式排序（插入、選擇、泡沫、合併、快速、堆積、Shell）與穩定性</a></th><td>資結</td><td>68%</td><td>15%</td></tr><tr data-topic-id="dm.count.recurrence"><th scope="row"><a href="dm.html#dm.count.recurrence">遞迴關係求解</a></th><td>離散</td><td>65%</td><td>14%</td></tr><tr data-topic-id="os.process.process"><th scope="row"><a href="os.html#os.process.process">行程狀態、PCB、行程建立（fork）與 IPC</a></th><td>作業系統</td><td>65%</td><td>11%</td></tr><tr data-topic-id="co.perf.metrics"><th scope="row"><a href="co.html#co.perf.metrics">效能指標（CPI、MIPS、執行時間）與 Amdahl 定律</a></th><td>計組</td><td>64%</td><td>13%</td></tr><tr data-topic-id="la.space.rank"><th scope="row"><a href="la.html#la.space.rank">秩、零空間、四大基本子空間</a></th><td>線代</td><td>61%</td><td>9%</td></tr><tr data-topic-id="dm.number.number"><th scope="row"><a href="dm.html#dm.number.number">整除、同餘、GCD、模反元素、中國餘數定理</a></th><td>離散</td><td>60%</td><td>11%</td></tr><tr data-topic-id="la.ortho.ls"><th scope="row"><a href="la.html#la.ortho.ls">投影與最小平方法</a></th><td>線代</td><td>59%</td><td>11%</td></tr><tr data-topic-id="ds.tree.heap"><th scope="row"><a href="ds.html#ds.tree.heap">堆積與優先佇列（含 min-max、d-heap、leftist、binomial、Fibonacci heap）</a></th><td>資結</td><td>59%</td><td>12%</td></tr><tr data-topic-id="dm.logic.prop"><th scope="row"><a href="dm.html#dm.logic.prop">命題邏輯與述詞邏輯</a></th><td>離散</td><td>57%</td><td>8%</td></tr><tr data-topic-id="os.memory.demand_paging"><th scope="row"><a href="os.html#os.memory.demand_paging">需求分頁、缺頁處理、有效存取時間、工作集與 thrashing</a></th><td>作業系統</td><td>54%</td><td>7%</td></tr><tr data-topic-id="algo.graph.sssp"><th scope="row"><a href="algo.html#algo.graph.sssp">單源最短路徑（Dijkstra、Bellman-Ford、DAG）</a></th><td>演算法</td><td>54%</td><td>9%</td></tr><tr data-topic-id="os.process.thread"><th scope="row"><a href="os.html#os.process.thread">執行緒與多執行緒模型</a></th><td>作業系統</td><td>53%</td><td>6%</td></tr><tr data-topic-id="dm.set.relation"><th scope="row"><a href="dm.html#dm.set.relation">關係、等價關係、偏序、Hasse 圖、格</a></th><td>離散</td><td>53%</td><td>6%</td></tr><tr data-topic-id="la.space.transform"><th scope="row"><a href="la.html#la.space.transform">線性變換與矩陣表示、基底變換</a></th><td>線代</td><td>53%</td><td>10%</td></tr><tr data-topic-id="algo.analysis.recurrence"><th scope="row"><a href="algo.html#algo.analysis.recurrence">遞迴式求解（主定理、代換法、遞迴樹）</a></th><td>演算法</td><td>51%</td><td>10%</td></tr></tbody></table></div>
+  <p class="muted">出現率是所選學校有考該考點的考次比例。達 50% 列入必考。</p>
+  <p id="top-empty" hidden>所選學校目前沒有達到必考門檻的考點。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="前 20 大必考考點"><table class="cmp-table top-table"><thead><tr><th scope="col">考點</th><th scope="col">科目</th><th scope="col">出現率</th><th scope="col">配分占比</th></tr></thead><tbody></tbody></table></div>
 </section>
-<section id="direction">
-  <h2>準備方向</h2>
-  <details class="reading">
-    <summary>六科複習重點、各校特色與備考節奏</summary>
-    <div class="markdown lazy-math"><p>統計範圍是臺大、臺師大、中央、政大、中興、中正、中山、北科 8 校資訊工程研究所（資工所）主組 106–115 學年的 211 份試卷，共 4,424 題，其中六科範圍內 4,119 題。</p>
-<ul>
-<li><p><strong>考次</strong>：某校某學年考某科，算 1 考次。</p></li>
-<li><p><strong>出現率</strong>：該科所有考次中，這個考點以主標出現的比例。</p></li>
-<li><p><strong>配分占比</strong>：這個考點占該科總配分的比例。</p></li>
-<li><p><strong>必考</strong>是出現率 ≥ 50%，<strong>常考</strong>是 25–50%。六科合計必考 22 項、常考 35 項。</p></li>
-</ul>
-<h2>一、六科必考與常考清單</h2>
-<h3>資料結構</h3>
-<p>78 考次。必考 2 項占配分 27.3%，常考 6 項占 41.5%。</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率</th><th scope="col">配分占比</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>比較式排序與穩定性</td><td>67.9%</td><td>15.3%</td><td>背熟各法的複雜度與穩定性；手算快速排序的分割過程</td></tr><tr><td>必考</td><td>堆積與優先佇列</td><td>59.0%</td><td>12.0%</td><td>手算陣列建堆、插入、刪除；記進階堆積各操作的複雜度</td></tr><tr><td>常考</td><td>堆疊與運算式轉換</td><td>48.7%</td><td>7.7%</td><td>中序、前序、後序互轉；判斷合法的出堆疊序列</td></tr><tr><td>常考</td><td>二元樹性質、走訪與重建</td><td>43.6%</td><td>8.3%</td><td>由兩種走訪序列重建；節點數與高度的關係</td></tr><tr><td>常考</td><td>二元搜尋樹</td><td>38.5%</td><td>7.7%</td><td>連續插入、刪除後畫出樹形</td></tr><tr><td>常考</td><td>開放定址雜湊</td><td>33.3%</td><td>5.0%</td><td>三種探查法填表；算探查次數</td></tr><tr><td>常考</td><td>鏈結串列操作</td><td>32.1%</td><td>7.2%</td><td>以指標寫插入、刪除、反轉、合併</td></tr><tr><td>常考</td><td>圖的走訪與連通元件</td><td>29.5%</td><td>5.6%</td><td>寫出廣度優先、深度優先的走訪序列</td></tr></tbody></table></div>
-<h3>演算法</h3>
-<p>68 考次（中山沒有獨立考科，不計入）。必考 3 項占配分 27.7%，常考 5 項占 34.8%。</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率</th><th scope="col">配分占比</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>單源最短路徑（Dijkstra、Bellman-Ford）</td><td>54.4%</td><td>9.1%</td><td>逐步追蹤鬆弛順序；分清負權邊與負環的影響</td></tr><tr><td>必考</td><td>遞迴式求解（主定理、代換法、遞迴樹）</td><td>51.5%</td><td>9.5%</td><td>由分治程式列式並求緊確界</td></tr><tr><td>必考</td><td>P、NP（非確定性多項式時間）、NP 完全、歸約</td><td>50.0%</td><td>9.0%</td><td>歸約方向不能寫反；分清 NP 完全與 NP 困難</td></tr><tr><td>常考</td><td>走訪應用（拓樸排序、強連通元件、關節點）</td><td>48.5%</td><td>7.5%</td><td>用完成時間求拓樸排序與強連通元件；找關節點</td></tr><tr><td>常考</td><td>最小生成樹（Kruskal、Prim）</td><td>47.1%</td><td>9.4%</td><td>逐步列出加邊順序；用切割性質說明安全邊</td></tr><tr><td>常考</td><td>漸近符號與複雜度分析</td><td>42.6%</td><td>5.2%</td><td>比較函數成長率；分析迴圈的複雜度</td></tr><tr><td>常考</td><td>貪婪法與正確性證明</td><td>39.7%</td><td>6.1%</td><td>建霍夫曼樹、解排程題；會寫交換論證</td></tr><tr><td>常考</td><td>全點對最短路徑（Floyd-Warshall、Johnson）</td><td>26.5%</td><td>6.6%</td><td>逐輪更新距離矩陣</td></tr></tbody></table></div>
-<h3>計算機組織</h3>
-<p>69 考次（政大不考，不計入）。必考 3 項占配分 49.1%，常考 5 項占 22.5%。</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率</th><th scope="col">配分占比</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>管線化與危障</td><td>81.2%</td><td>15.8%</td><td>五級管線逐週期追蹤；算停頓數，會用前推</td></tr><tr><td>必考</td><td>快取基本</td><td>75.4%</td><td>20.0%</td><td>切出標籤、索引、偏移；逐筆判斷命中</td></tr><tr><td>必考</td><td>效能指標與 Amdahl 定律</td><td>63.8%</td><td>13.3%</td><td>算每指令週期數、執行時間與加速比</td></tr><tr><td>常考</td><td>硬體位址轉譯</td><td>40.6%</td><td>7.6%</td><td>算轉譯後備緩衝區（Translation Lookaside Buffer，TLB）命中與失誤下的存取時間</td></tr><tr><td>常考</td><td>指令集架構、定址模式、指令格式</td><td>34.8%</td><td>4.0%</td><td>拆解指令的位元欄位；算跳躍範圍</td></tr><tr><td>常考</td><td>整數表示與運算</td><td>30.4%</td><td>3.6%</td><td>二補數轉換與溢位判斷；乘除法硬體的流程</td></tr><tr><td>常考</td><td>分支預測</td><td>27.5%</td><td>3.5%</td><td>追蹤 2 位元預測器的誤判次數</td></tr><tr><td>常考</td><td>組合語言程式與程序呼叫</td><td>26.1%</td><td>3.9%</td><td>讀懂含迴圈與遞迴的組合語言；維護堆疊</td></tr></tbody></table></div>
-<h3>作業系統</h3>
-<p>79 考次。必考 5 項占配分 47.1%，常考 7 項占 39.2%。</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率</th><th scope="col">配分占比</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>連續配置、分段、分頁與分頁表</td><td>68.4%</td><td>12.3%</td><td>邏輯位址轉實體位址；算多級分頁表的大小</td></tr><tr><td>必考</td><td>排程演算法與計算</td><td>68.4%</td><td>10.8%</td><td>畫甘特圖算平均等待時間與周轉時間</td></tr><tr><td>必考</td><td>行程狀態、行程建立（fork）與行程間通訊</td><td>64.6%</td><td>11.0%</td><td>追蹤多層 fork 的行程數與輸出</td></tr><tr><td>必考</td><td>需求分頁、缺頁處理與振盪</td><td>54.4%</td><td>7.1%</td><td>算有效存取時間；敘述缺頁處理流程</td></tr><tr><td>必考</td><td>執行緒與多執行緒模型</td><td>53.2%</td><td>5.8%</td><td>分清共享與獨有的資源；比較使用者級與核心級</td></tr><tr><td>常考</td><td>作業系統結構、系統呼叫、雙模式、中斷</td><td>49.4%</td><td>6.4%</td><td>分清兩種模式與特權指令</td></tr><tr><td>常考</td><td>檔案系統實作</td><td>49.4%</td><td>6.2%</td><td>算索引節點支援的最大檔案大小；比較三種配置方式</td></tr><tr><td>常考</td><td>死結</td><td>44.3%</td><td>5.2%</td><td>四個必要條件；手算銀行家演算法</td></tr><tr><td>常考</td><td>磁碟排程與磁碟陣列（Redundant Array of Independent Disks，RAID）</td><td>40.5%</td><td>5.9%</td><td>算磁頭移動量；比較各 RAID 等級</td></tr><tr><td>常考</td><td>臨界區問題與軟硬體解法（Peterson、test-and-set）</td><td>40.5%</td><td>5.0%</td><td>用互斥、進展、有限等待檢驗程式碼</td></tr><tr><td>常考</td><td>頁面置換演算法與 Belady 異常</td><td>39.2%</td><td>5.5%</td><td>依參考串算各演算法的缺頁次數</td></tr><tr><td>常考</td><td>號誌、互斥鎖、監視器與經典同步問題</td><td>36.7%</td><td>5.0%</td><td>用號誌寫生產者消費者、讀者寫者問題</td></tr></tbody></table></div>
-<h3>離散數學</h3>
-<p>72 考次（北科只有 3 考次）。必考 5 項占配分 58.9%，常考 3 項占 18.1%。</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率</th><th scope="col">配分占比</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>基本計數、排列組合、鴿籠原理</td><td>69.4%</td><td>19.1%</td><td>有上下界的整數解、不相鄰排列、函數計數</td></tr><tr><td>必考</td><td>遞迴關係求解</td><td>65.3%</td><td>13.7%</td><td>自行列式；解齊次與非齊次線性遞迴</td></tr><tr><td>必考</td><td>整除、同餘、最大公因數、模反元素、中國餘數定理</td><td>59.7%</td><td>11.4%</td><td>求模反元素；用費馬小定理化簡高次模運算</td></tr><tr><td>必考</td><td>命題邏輯與述詞邏輯</td><td>56.9%</td><td>8.2%</td><td>文字與量詞式互譯、取否定</td></tr><tr><td>必考</td><td>關係、等價關係、偏序、Hasse 圖、格</td><td>52.8%</td><td>6.4%</td><td>判斷四種性質；求等價類；畫 Hasse 圖</td></tr><tr><td>常考</td><td>集合與函數</td><td>44.4%</td><td>6.6%</td><td>檢驗一對一與映成；證明可數與不可數</td></tr><tr><td>常考</td><td>生成函數</td><td>40.3%</td><td>7.1%</td><td>建立計數模型；以部分分式求係數</td></tr><tr><td>常考</td><td>圖的基本性質、度數與握手定理</td><td>34.7%</td><td>4.4%</td><td>用握手定理推頂點數與邊數</td></tr></tbody></table></div>
-<h3>線性代數</h3>
-<p>59 考次（中山、北科不考）。必考 4 項占配分 38.0%，常考 9 項占 55.5%。</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率</th><th scope="col">配分占比</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>秩、零空間、四大基本子空間</td><td>61.0%</td><td>8.9%</td><td>由列梯形式求四個子空間的基底與維度</td></tr><tr><td>必考</td><td>投影與最小平方法</td><td>59.3%</td><td>11.4%</td><td>求正交投影矩陣；列正規方程解最佳擬合</td></tr><tr><td>必考</td><td>線性變換、矩陣表示、基底變換</td><td>52.5%</td><td>10.0%</td><td>求不同基底下的表示矩陣；求核與值域</td></tr><tr><td>必考</td><td>特徵值與特徵向量</td><td>50.8%</td><td>7.7%</td><td>求特徵空間；用跡與行列式的性質推論</td></tr><tr><td>常考</td><td>對稱矩陣、譜定理、正交對角化</td><td>49.2%</td><td>7.5%</td><td>對實對稱矩陣做正交對角化</td></tr><tr><td>常考</td><td>矩陣運算、反矩陣、LU 分解</td><td>47.5%</td><td>6.2%</td><td>用列運算求反矩陣與 LU 分解（下三角乘上三角）</td></tr><tr><td>常考</td><td>對角化、Jordan 形式、Cayley-Hamilton 定理</td><td>45.8%</td><td>6.6%</td><td>判斷可否對角化；寫低階矩陣的 Jordan 形式</td></tr><tr><td>常考</td><td>向量空間、子空間、基底與維度</td><td>44.1%</td><td>7.2%</td><td>檢驗子空間；求基底</td></tr><tr><td>常考</td><td>行列式性質與計算</td><td>44.1%</td><td>5.9%</td><td>用列運算與餘因子展開計算</td></tr><tr><td>常考</td><td>內積、正交性與正交算子</td><td>42.4%</td><td>7.1%</td><td>驗證內積公理</td></tr><tr><td>常考</td><td>高斯消去、列梯形式、解的存在與唯一</td><td>42.4%</td><td>6.1%</td><td>化成最簡列梯形式；判斷解的個數</td></tr><tr><td>常考</td><td>Gram-Schmidt 與 QR 分解</td><td>33.9%</td><td>5.1%</td><td>手算單範正交基底與 QR 分解（正交矩陣乘上三角）</td></tr><tr><td>常考</td><td>矩陣函數與冪次（$A^n$、$e^A$）</td><td>27.1%</td><td>3.8%</td><td>用對角化算高次冪與矩陣指數</td></tr></tbody></table></div>
-<h3>動態規劃要當成必考準備</h3>
-<p>演算法的動態規劃拆成 5 個考點（設計與遞迴關係推導 23.5%、序列型 16.2%、區間型 16.2%、背包型 13.2%、其他經典題 11.8%），每一項都不到 25%。合起來看，動態規劃單元的出現率是 63.2%，配分占演算法 17.1%。要能自己定義狀態、寫出轉移式，並手填最長共同子序列、矩陣鏈乘、0/1 背包的表格。</p>
-<h2>二、近五年趨勢</h2>
-<p>111–115 學年與 106–110 學年的出現率相差 15 個百分點以上的考點有 15 個：9 個上升，6 個下降。</p>
+<section id="direction" aria-label="準備方向">
+  <details class="reading"><summary>近五年趨勢</summary>
+    <div class="markdown lazy-math"><p>近五年是 111–115 學年，前五年是 106–110 學年。六個主要科目中，出現率相差 15 個百分點以上的考點有 16 個：10 個上升，6 個下降。</p>
 <h3>上升</h3>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">科目</th><th scope="col">考點</th><th scope="col">111–115 學年</th><th scope="col">106–110 學年</th><th scope="col">差距</th><th scope="col">十年出現率</th></tr></thead><tbody><tr><td>線性代數</td><td>矩陣函數與冪次</td><td>41.4%</td><td>13.3%</td><td>+28.0</td><td>27.1%</td></tr><tr><td>演算法</td><td>貪婪法與正確性證明</td><td>52.9%</td><td>26.5%</td><td>+26.5</td><td>39.7%</td></tr><tr><td>演算法</td><td>最小生成樹</td><td>58.8%</td><td>35.3%</td><td>+23.5</td><td>47.1%</td></tr><tr><td>離散數學</td><td>排容原理與錯排</td><td>26.5%</td><td>5.3%</td><td>+21.2</td><td>15.3%</td></tr><tr><td>離散數學</td><td>Euler 與 Hamilton 路徑</td><td>32.4%</td><td>13.2%</td><td>+19.2</td><td>22.2%</td></tr><tr><td>作業系統</td><td>檔案系統實作</td><td>59.0%</td><td>40.0%</td><td>+19.0</td><td>49.4%</td></tr><tr><td>作業系統</td><td>號誌、互斥鎖、監視器</td><td>46.2%</td><td>27.5%</td><td>+18.7</td><td>36.7%</td></tr><tr><td>作業系統</td><td>臨界區問題與軟硬體解法</td><td>48.7%</td><td>32.5%</td><td>+16.2</td><td>40.5%</td></tr><tr><td>資料結構</td><td>AVL 樹（Adelson-Velsky 與 Landis 樹）</td><td>30.8%</td><td>15.4%</td><td>+15.4</td><td>23.1%</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">科目</th><th scope="col">考點</th><th scope="col">近五年 %</th><th scope="col">前五年 %</th></tr></thead><tbody><tr><td>線性代數</td><td>矩陣函數與冪次</td><td>41.4</td><td>13.3</td></tr><tr><td>演算法</td><td>貪婪法與正確性證明</td><td>52.9</td><td>26.5</td></tr><tr><td>演算法</td><td>最小生成樹</td><td>58.8</td><td>35.3</td></tr><tr><td>離散數學</td><td>排容原理與錯排</td><td>26.5</td><td>5.3</td></tr><tr><td>離散數學</td><td>Euler 與 Hamilton 路徑</td><td>32.4</td><td>13.2</td></tr><tr><td>作業系統</td><td>檔案系統實作</td><td>59.0</td><td>40.0</td></tr><tr><td>作業系統</td><td>號誌、互斥鎖、監視器</td><td>46.2</td><td>27.5</td></tr><tr><td>作業系統</td><td>臨界區問題與軟硬體解法</td><td>48.7</td><td>32.5</td></tr><tr><td>資料結構</td><td>AVL 樹（Adelson-Velsky 與 Landis 樹）</td><td>30.8</td><td>15.4</td></tr><tr><td>資料結構</td><td>比較式排序與穩定性</td><td>76.9</td><td>61.5</td></tr></tbody></table></div>
 <h3>下降</h3>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">科目</th><th scope="col">考點</th><th scope="col">111–115 學年</th><th scope="col">106–110 學年</th><th scope="col">差距</th><th scope="col">十年出現率</th></tr></thead><tbody><tr><td>計算機組織</td><td>指令層級平行（超純量、動態排程）</td><td>11.8%</td><td>37.1%</td><td>−25.4</td><td>24.6%</td></tr><tr><td>計算機組織</td><td>單週期與多週期資料路徑</td><td>14.7%</td><td>34.3%</td><td>−19.6</td><td>24.6%</td></tr><tr><td>線性代數</td><td>矩陣運算、反矩陣、LU 分解</td><td>37.9%</td><td>56.7%</td><td>−18.7</td><td>47.5%</td></tr><tr><td>離散數學</td><td>集合與函數</td><td>35.3%</td><td>52.6%</td><td>−17.3</td><td>44.4%</td></tr><tr><td>計算機組織</td><td>邏輯閘與組合、循序電路</td><td>0.0%</td><td>17.1%</td><td>−17.1</td><td>8.7%</td></tr><tr><td>作業系統</td><td>作業系統結構、系統呼叫、雙模式、中斷</td><td>41.0%</td><td>57.5%</td><td>−16.5</td><td>49.4%</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">科目</th><th scope="col">考點</th><th scope="col">近五年 %</th><th scope="col">前五年 %</th></tr></thead><tbody><tr><td>計算機組織</td><td>指令層級平行</td><td>11.8</td><td>37.1</td></tr><tr><td>計算機組織</td><td>單週期與多週期資料路徑</td><td>14.7</td><td>34.3</td></tr><tr><td>線性代數</td><td>矩陣運算、反矩陣、LU 分解</td><td>37.9</td><td>56.7</td></tr><tr><td>離散數學</td><td>集合與函數</td><td>35.3</td><td>52.6</td></tr><tr><td>計算機組織</td><td>邏輯閘與組合、循序電路</td><td>0.0</td><td>17.1</td></tr><tr><td>作業系統</td><td>作業系統結構、系統呼叫與中斷</td><td>41.0</td><td>57.5</td></tr></tbody></table></div>
 <h3>對準備的影響</h3>
 <ul>
-<li><p><strong>作業系統</strong>：同步的兩個考點都上升，同步單元十年出現率 57.0%、配分 10.0%。檔案系統實作近五年 59.0%，高過作業系統結構的 41.0%。兩者要排在導論章節前面。</p></li>
-<li><p><strong>計算機組織</strong>：邏輯閘與組合、循序電路近五年沒有以主標出現；資料路徑與指令層級平行都降到 15% 以下。這三項排在最後。例外是中央（資料路徑 6/10）與中興（指令層級平行 5/9）。</p></li>
-<li><p><strong>演算法</strong>：最小生成樹與貪婪法近五年都超過 50%，準備時比照必考。</p></li>
-<li><p><strong>線性代數</strong>：矩陣函數與冪次從 13.3% 升到 41.4%，臺大 5/10、中央 4/10。對角化之後要接著練 $A^n$ 與 $e^A$ 的計算。</p></li>
-<li><p><strong>離散數學</strong>：排容原理與錯排、Euler 與 Hamilton 路徑近五年分別是 26.5% 與 32.4%，不能跳過。</p></li>
-</ul>
-<h2>三、各校輪廓</h2>
-<p>題型比例按題數計算。「9/10」表示該校 10 考次中考了 9 次；括號內是 8 校合計的出現率。</p>
-<h3>臺大</h3>
-<ul>
-<li><p><strong>考科</strong>：三卷六科，「計算機結構與作業系統」「數學」「資料結構與演算法」。</p></li>
-<li><p><strong>配分</strong>：演算法 19.1%、離散數學 17.8%、線性代數 16.6%、作業系統 16.0%、計算機組織 16.0%、資料結構 13.7%。範圍外 0.9%。</p></li>
-<li><p><strong>題型</strong>：單選 28.8%、多選 20.0%、填充 13.9%。</p></li>
-<li><p><strong>偏好</strong>：遞迴關係求解 10/10、基本計數 10/10、即時排程 5/10（15.2%）、核心輸入輸出子系統 5/10（17.7%）、多核心與平行效能 5/10（20.3%）。112、113、115 學年的效能題考了屋頂線模型（Roofline）或大型語言模型硬體的瓶頸。</p></li>
-<li><p><strong>少考</strong>：集合與函數 0/10、整數表示與運算 0/10、數論 2/10。</p></li>
-</ul>
-<h3>臺師大</h3>
-<ul>
-<li><p><strong>考科</strong>：三卷六科，「計算機系統」「數學基礎」「軟體基礎」。</p></li>
-<li><p><strong>配分</strong>：計算機組織 18.2%、演算法 18.0%、線性代數 17.2%、離散數學 16.3%、作業系統 15.1%、資料結構 13.3%。範圍外 1.8%。</p></li>
-<li><p><strong>題型</strong>：計算 50.2%、簡答 28.6%，選擇與是非合計 8.7%。</p></li>
-<li><p><strong>偏好</strong>：整數表示與運算 9/10（30.4%）、效能指標 10/10、快取基本 10/10、數論 9/10、走訪應用 8/10（48.5%）。</p></li>
-<li><p><strong>少考</strong>：需求分頁 0/10、執行緒 1/10、死結 1/10。</p></li>
-</ul>
-<h3>中央</h3>
-<ul>
-<li><p><strong>考科</strong>：三卷六科，「離散數學與線性代數」「資料結構與演算法」「作業系統與計算機組織」。</p></li>
-<li><p><strong>配分</strong>：演算法 20.8%、計算機組織 16.7%、線性代數 16.6%、作業系統 14.8%、資料結構 14.6%、離散數學 14.6%。範圍外 2.0%。</p></li>
-<li><p><strong>題型</strong>：多選 66.0%、單選 16.5%、是非 10.5%，合計 93.0%。</p></li>
-<li><p><strong>偏好</strong>：開放定址雜湊 8/10（33.3%）、回溯與分支界限 5/10（8.8%）、遞迴式求解 9/10（51.5%）、關係與偏序 9/10（52.8%）、單週期與多週期資料路徑 6/10（24.6%）。</p></li>
-<li><p><strong>少考</strong>：檔案系統實作 0/10、整數表示與運算 0/10、磁碟排程 1/10。</p></li>
-</ul>
-<h3>政大</h3>
-<ul>
-<li><p><strong>考科</strong>：三卷五科，「計算機數學」「資料結構及演算法」「作業系統」。8 校中只有政大不考計算機組織。</p></li>
-<li><p><strong>配分</strong>：作業系統 28.9%、演算法 19.2%、資料結構 16.2%、離散數學 15.2%、線性代數 12.7%。計算機組織的內容跨科出現在作業系統卷，占 2.6%，主要是位址轉譯與輸入輸出。範圍外 5.2%，其中機率 2.2%、資訊安全 1.7%。</p></li>
-<li><p><strong>題型</strong>：單選 60.9%、計算 14.5%、簡答 12.6%。</p></li>
-<li><p><strong>偏好</strong>：分頁與分頁表 10/10、需求分頁 9/10、號誌與同步問題 8/10（36.7%）、虛擬化與容器 7/10（22.8%）、固態硬碟 5/10（8.9%）。</p></li>
-<li><p><strong>少考</strong>：向量空間與基底 1/10、開放定址雜湊 1/10、堆疊與運算式轉換 2/10。</p></li>
-</ul>
-<h3>中興</h3>
-<ul>
-<li><p><strong>考科</strong>：106–111 學年考兩卷：數學卷與四科合卷的「資訊概論」。112 學年起改成三卷六科。</p></li>
-<li><p><strong>配分</strong>：線性代數 21.1%、離散數學 18.7%、計算機組織 18.1%、作業系統 13.8%、資料結構 13.6%、演算法 10.3%。範圍外 4.4%。</p></li>
-<li><p><strong>題型</strong>：單選 37.9%、計算 21.9%、是非 17.6%、多選 9.9%。</p></li>
-<li><p><strong>偏好</strong>：對角化與 Cayley-Hamilton 定理 8/9（45.8%）、矩陣運算與 LU 分解 8/9（47.5%）、陣列與稀疏矩陣 5/9（12.8%）、指令層級平行 5/9（24.6%）。</p></li>
-<li><p><strong>少考</strong>：檔案系統實作 1/9、生成函數 1/9、遞迴式求解 2/9。</p></li>
-</ul>
-<h3>中正</h3>
-<ul>
-<li><p><strong>考科</strong>：三卷六科，「計算機系統」「數學」「軟體設計」。</p></li>
-<li><p><strong>配分</strong>：計算機組織 17.4%、離散數學 16.7%、線性代數 16.7%、作業系統 15.7%、資料結構 9.2%、演算法 9.1%。範圍外 15.2%，其中程式設計占 15.0%。</p></li>
-<li><p><strong>題型</strong>：計算 34.7%、單選 26.7%、簡答 14.3%。</p></li>
-<li><p><strong>偏好</strong>：圖同構與補圖 6/10（13.9%）、檔案系統實作 9/10（49.4%）、向量空間與基底 8/10（44.1%）、圖的基本性質 7/10（34.7%）、AVL 樹 5/10（23.1%）。</p></li>
-<li><p><strong>少考</strong>：關係與偏序 0/10、生成函數 0/10、漸近符號 1/10。</p></li>
-</ul>
-<h3>中山</h3>
-<ul>
-<li><p><strong>考科</strong>：三卷四科，「計算機結構」「離散數學」「作業系統與資料結構」。不考線性代數；演算法只跨科出現，占 2.2%。</p></li>
-<li><p><strong>配分</strong>：離散數學 34.1%、計算機組織 33.5%、作業系統 17.7%、資料結構 10.1%。範圍外 2.3%。</p></li>
-<li><p><strong>題型</strong>：計算 51.9%、簡答 29.6%，選擇與是非合計 3.8%。</p></li>
-<li><p><strong>偏好</strong>：生成函數 10/10（40.3%）、檔案系統實作 9/10、磁碟排程與磁碟陣列 8/10（40.5%）、遞迴程式追蹤 6/10（24.4%）、排容原理 5/10（15.3%）。</p></li>
-<li><p><strong>少考</strong>：圖的基本性質 0/10、鏈結串列 0/10、作業系統結構 1/10。</p></li>
-</ul>
-<h3>北科</h3>
-<ul>
-<li><p><strong>考科</strong>：只考一份合卷「計算機概論」。106 學年只考計算機組織與作業系統；不考線性代數。離散數學只在 108–110 學年列為考科，其他學年只有零星幾題。</p></li>
-<li><p><strong>配分</strong>：計算機組織 24.6%、作業系統 17.9%、演算法 16.6%、資料結構 11.5%、離散數學 4.4%。範圍外 25.0%：電腦網路 17.1%、資訊安全 7.9%，要另外準備。</p></li>
-<li><p><strong>題型</strong>：是非 33.2%、計算 23.9%、簡答 21.6%。</p></li>
-<li><p><strong>偏好</strong>：組合語言與程序呼叫 8/10（26.1%）、遞迴式求解 9/9、分頁與分頁表 9/10、檔案系統實作 8/10、執行緒 8/10。</p></li>
-<li><p><strong>少考</strong>：快取基本 0/10、行程與 fork 2/10、比較式排序 3/9。</p></li>
-</ul>
-<h2>衝刺排程</h2>
-<p>排程已整理成下方的「衝刺勾選表」，會依今天到考試日剩下的週數自動調整。</p>
-<h2>五、常被忽略但近年有考的考點</h2>
-<p>以下 9 項不在必考與常考清單內，但近五年出現率都在 23.5% 以上。</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">科目</th><th scope="col">考點</th><th scope="col">十年出現率</th><th scope="col">近五年</th><th scope="col">配分占比</th><th scope="col">哪些學校考</th></tr></thead><tbody><tr><td>離散數學</td><td>Euler 與 Hamilton 路徑</td><td>22.2%</td><td>32.4%</td><td>2.2%</td><td>6 校考過，臺大、中央各 4/10，中興 4/9</td></tr><tr><td>資料結構</td><td>AVL 樹</td><td>23.1%</td><td>30.8%</td><td>3.7%</td><td>8 校都考過，中正 5/10</td></tr><tr><td>資料結構</td><td>紅黑樹</td><td>24.4%</td><td>28.2%</td><td>3.3%</td><td>7 校考過，臺大 4/10、北科 4/9</td></tr><tr><td>資料結構</td><td>遞迴與遞迴程式追蹤</td><td>24.4%</td><td>28.2%</td><td>4.7%</td><td>6 校考過，中山 6/10、中興 5/9</td></tr><tr><td>演算法</td><td>網路流與最小割</td><td>19.1%</td><td>26.5%</td><td>3.4%</td><td>5 校考過，中正 4/10</td></tr><tr><td>計算機組織</td><td>輸入輸出、匯流排、中斷、儲存裝置</td><td>24.6%</td><td>26.5%</td><td>2.7%</td><td>5 校考過，中正、中山各 4/10，中興 4/9</td></tr><tr><td>離散數學</td><td>排容原理與錯排</td><td>15.3%</td><td>26.5%</td><td>2.3%</td><td>4 校考過，中山 5/10、政大 3/10</td></tr><tr><td>線性代數</td><td>奇異值分解與擬反矩陣</td><td>22.0%</td><td>24.1%</td><td>4.1%</td><td>5 校考過，中正、政大各 4/10</td></tr><tr><td>演算法</td><td>字串比對（Knuth-Morris-Pratt、Rabin-Karp）</td><td>16.2%</td><td>23.5%</td><td>2.0%</td><td>4 校考過，臺大、中正各 4/10；115 學年臺大、中正、臺師大都出題</td></tr></tbody></table></div>
-<h2>六、資料限制</h2>
-<ul>
-<li><p>中興缺 3 份卷：115 學年「資料結構與演算法」、114 學年「計算機組織與作業系統」與「離散數學與線性代數」，所以每科只有 9 考次。</p></li>
-<li><p>北科的離散數學只有 3 考次，出現率的參考價值低。</p></li>
-<li><p>自旋鎖有時標在臨界區、有時標在號誌；中斷有時標在計算機組織的輸入輸出、有時標在作業系統結構；資訊安全題的範圍內外界線也有混用。這幾類考點要合起來看。</p></li>
-<li><p>考點由三個模型交叉盲標，主標一致率約 96%，明細在 analysis/agreement.json。</p></li>
-<li><p>網站不顯示題目難度。</p></li>
+<li><p><strong>作業系統</strong>：同步的兩個考點都上升。檔案系統實作近五年 59.0%，高過作業系統結構的 41.0%。兩者排在導論章節前面。</p></li>
+<li><p><strong>計算機組織</strong>：邏輯閘與組合、循序電路近五年沒有出題；資料路徑與指令層級平行都降到 15% 以下。這三項排最後。例外是中央（資料路徑 6/10）與中興（指令層級平行 5/9）。</p></li>
+<li><p><strong>演算法</strong>：最小生成樹與貪婪法近五年都超過 50%，比照必考。</p></li>
+<li><p><strong>線性代數</strong>：矩陣函數與冪次臺大 5/10、中央 4/10。對角化之後接著練 $A^n$ 與 $e^A$。</p></li>
+<li><p><strong>程式設計</strong>：多載與樣板從 16.7% 升到 42.1%；繼承與多型從 55.6% 降到 26.3%。</p></li>
 </ul></div>
   </details>
-</section>
-<section id="sprint">
-  <h2>衝刺勾選表</h2>
-  <p class="muted">以 <time datetime="2027-02-01">2027 年 2 月 1 日</time> 為衝刺終點。剩下的週數少於排程時，前段的讀書週會合併，最後兩週固定留給模擬與錯題重做。勾選會保存在此瀏覽器。</p>
-  <div class="info-card"><h3 style="margin:0">每週固定要做的事</h3><ul><li>每週至少限時寫一份目標校的考古題，當天訂正並記下錯題。必考清單讀完之前寫 106–110 學年的卷，之後改寫 111–115 學年的卷。</li><li>報考北科：從第 1 週起每週固定讀電腦網路與資訊安全。</li><li>報考中正：從第 1 週起每週固定練 C/C++ 程式設計題。</li></ul></div>
-  <p id="sprint-status" class="status-banner" aria-live="polite"></p>
-  <div id="sprint-weeks" class="week-grid"></div>
+  <details class="reading"><summary>常被忽略但近年有考的考點</summary>
+    <div class="markdown lazy-math"><p>以下 8 項不在必考與常考清單內，但近五年出現率都在 23.5% 以上。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">科目</th><th scope="col">考點</th><th scope="col">十年 %</th><th scope="col">近五年 %</th><th scope="col">考最多的學校</th></tr></thead><tbody><tr><td>離散數學</td><td>Euler 與 Hamilton 路徑</td><td>22.2</td><td>32.4</td><td>臺大 4/10、中央 4/10、中興 4/9</td></tr><tr><td>資料結構</td><td>AVL 樹</td><td>23.1</td><td>30.8</td><td>中正 5/10</td></tr><tr><td>資料結構</td><td>紅黑樹</td><td>24.4</td><td>28.2</td><td>臺大 4/10、北科 4/9</td></tr><tr><td>演算法</td><td>網路流與最小割</td><td>19.1</td><td>26.5</td><td>中正 4/10</td></tr><tr><td>計算機組織</td><td>輸入輸出、匯流排與儲存裝置</td><td>24.6</td><td>26.5</td><td>中興 4/9、中正 4/10、中山 4/10</td></tr><tr><td>離散數學</td><td>排容原理與錯排</td><td>15.3</td><td>26.5</td><td>中山 5/10</td></tr><tr><td>線性代數</td><td>奇異值分解與擬反矩陣</td><td>22.0</td><td>24.1</td><td>政大 4/10、中正 4/10</td></tr><tr><td>演算法</td><td>字串比對</td><td>16.2</td><td>23.5</td><td>臺大 4/10、中正 4/10</td></tr></tbody></table></div>
+<p>報考北科者另外留意近五年變多的路由與封包轉送（4/10）、密碼雜湊與數位簽章（3/8）、結構型別與成員存取（4/10）。</p></div>
+  </details>
 </section>
   </main>
   <footer class="container footer">
     <span>資工所考古題衝刺站</span>
     <a href="#top">回頁首 ↑</a>
   </footer>
-  <script id="page-data" type="application/json">{"periods":{"all":[106,115],"recent":[111,115],"early":[106,110]},"heatmap":{"all":[[10,10,9,10,10,10,10,9],[10,10,9,10,0,10,10,9],[10,0,9,10,10,10,10,10],[10,10,9,10,10,10,10,10],[10,10,9,10,10,10,10,3],[10,10,9,10,0,10,10,0]],"recent":[[5,5,4,5,5,5,5,5],[5,5,4,5,0,5,5,5],[5,0,4,5,5,5,5,5],[5,5,4,5,5,5,5,5],[5,5,4,5,5,5,5,0],[5,5,4,5,0,5,5,0]],"early":[[5,5,5,5,5,5,5,4],[5,5,5,5,0,5,5,4],[5,0,5,5,5,5,5,5],[5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,3],[5,5,5,5,0,5,5,0]]},"deadline":"2027-02-01","schedule":[{"title":"第 1 週：配分最重的 6 項必考","items":["計算機組織：快取基本、管線化與危障、效能指標與 Amdahl 定律。","離散數學：基本計數、遞迴關係求解。","資料結構：比較式排序。"]},{"title":"第 2 週：作業系統必考，加上堆積與數論","items":["作業系統：分頁與分頁表、排程演算法、行程與 fork、需求分頁、執行緒。","資料結構：堆積與優先佇列。","離散數學：整除、同餘、模反元素、中國餘數定理。"]},{"title":"第 3 週：其餘 9 項必考","items":["線性代數：投影與最小平方法、秩與四大基本子空間、線性變換、特徵值與特徵向量。","演算法：單源最短路徑、遞迴式求解、NP 完全與歸約。","離散數學：命題邏輯與述詞邏輯、關係與偏序。"]},{"title":"第 4 週：演算法與資料結構的常考","items":["演算法：5 項常考（先讀最小生成樹、走訪應用、貪婪法），加上整個動態規劃單元。","資料結構：6 項常考（先讀堆疊、二元樹、二元搜尋樹）。"]},{"title":"第 5 週：作業系統與計算機組織的常考","items":["作業系統：7 項常考（先讀近五年上升的檔案系統實作、臨界區問題、號誌與同步問題）。","計算機組織：5 項常考（先讀硬體位址轉譯）。"]},{"title":"第 6 週：線性代數與離散數學的常考","items":["線性代數：9 項常考（先讀對稱矩陣與正交對角化、向量空間與基底、內積與正交性）。","離散數學：3 項常考。"]},{"title":"第 7 週：上升考點與容易漏掉的考點","items":["Euler 與 Hamilton 路徑、AVL 樹、紅黑樹、遞迴程式追蹤、網路流、輸入輸出與匯流排、排容原理、奇異值分解、字串比對。","目標校的偏好考點中，還沒讀到的部分。"]},{"title":"第 8 週：目標校模擬","items":["用 111–115 學年的卷，按正式考試時間每天寫一份。","中央練逐選項判斷，中山與臺師大練手寫算式與簡答。"]},{"title":"第 9 週之後：錯題與必考重做","items":["不再開新單元。重做錯題，把 22 項必考再驗收一次。"]}],"priority":[["co.memory.cache","快取基本（映射方式、位址切分、命中率、AMAT、寫入策略、替換）","co"],["dm.count.basic","基本計數、排列組合、鴿籠原理","dm"],["co.datapath.pipeline","管線化與危障（資料、控制、結構）、forwarding、stall","co"],["ds.sort.compare","比較式排序（插入、選擇、泡沫、合併、快速、堆積、Shell）與穩定性","ds"],["dm.count.recurrence","遞迴關係求解","dm"],["co.perf.metrics","效能指標（CPI、MIPS、執行時間）與 Amdahl 定律","co"],["os.memory.alloc","連續配置、分段、分頁、分頁表結構","os"],["os.sched.sched","排程演算法（FCFS、SJF、SRTF、RR、優先權、多層佇列）與計算","os"],["os.process.process","行程狀態、PCB、行程建立（fork）與 IPC","os"],["ds.tree.heap","堆積與優先佇列（含 min-max、d-heap、leftist、binomial、Fibonacci heap）","ds"],["dm.number.number","整除、同餘、GCD、模反元素、中國餘數定理","dm"],["la.ortho.ls","投影與最小平方法","la"],["la.space.rank","秩、零空間、四大基本子空間","la"],["la.space.transform","線性變換與矩陣表示、基底變換","la"],["algo.graph.sssp","單源最短路徑（Dijkstra、Bellman-Ford、DAG）","algo"],["algo.analysis.recurrence","遞迴式求解（主定理、代換法、遞迴樹）","algo"],["dm.logic.prop","命題邏輯與述詞邏輯","dm"],["algo.np.npc","P、NP、NP 完全、歸約","algo"],["la.eigen.eigen","特徵值與特徵向量","la"],["os.memory.demand_paging","需求分頁、缺頁處理、有效存取時間、工作集與 thrashing","os"],["dm.set.relation","關係、等價關係、偏序、Hasse 圖、格","dm"],["os.process.thread","執行緒與多執行緒模型","os"]]}</script>
+  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]},"topics":[{"id":"co.datapath.pipeline","name":"管線化與危障（資料、控制、結構）、forwarding、stall","subject":"co","tier":"must","rate":0.8116,"points":0.1584,"counts":{"ccu":[6,10],"nchu":[6,9],"ncu":[10,10],"nsysu":[9,10],"ntnu":[9,10],"ntu":[9,10],"ntut":[7,10]}},{"id":"co.memory.cache","name":"快取基本（映射方式、位址切分、命中率、AMAT、寫入策略、替換）","subject":"co","tier":"must","rate":0.7536,"points":0.1998,"counts":{"ccu":[10,10],"nchu":[7,9],"ncu":[8,10],"nsysu":[9,10],"ntnu":[10,10],"ntu":[8,10],"ntut":[0,10]}},{"id":"prob.event.conditional","name":"條件機率、全機率公式與貝氏定理","subject":"prob","tier":"must","rate":0.7,"points":0.4515,"counts":{"nccu":[6,6],"nchu":[1,1],"nsysu":[0,1],"ntnu":[0,2]}},{"id":"dm.count.basic","name":"基本計數、排列組合、鴿籠原理","subject":"dm","tier":"must","rate":0.6944,"points":0.191,"counts":{"ccu":[5,10],"nccu":[6,10],"nchu":[7,9],"ncu":[4,10],"nsysu":[9,10],"ntnu":[7,10],"ntu":[10,10],"ntut":[2,3]}},{"id":"ds.sort.compare","name":"比較式排序（插入、選擇、泡沫、合併、快速、堆積、Shell）與穩定性","subject":"ds","tier":"must","rate":0.6923,"points":0.1491,"counts":{"ccu":[8,10],"nccu":[5,10],"nchu":[6,9],"ncu":[9,10],"nsysu":[7,10],"ntnu":[8,10],"ntu":[7,10],"ntut":[4,9]}},{"id":"os.memory.alloc","name":"連續配置、分段、分頁、分頁表結構","subject":"os","tier":"must","rate":0.6835,"points":0.1233,"counts":{"ccu":[6,10],"nccu":[10,10],"nchu":[6,9],"ncu":[5,10],"nsysu":[8,10],"ntnu":[6,10],"ntu":[4,10],"ntut":[9,10]}},{"id":"os.sched.sched","name":"排程演算法（FCFS、SJF、SRTF、RR、優先權、多層佇列）與計算","subject":"os","tier":"must","rate":0.6835,"points":0.1081,"counts":{"ccu":[8,10],"nccu":[5,10],"nchu":[6,9],"ncu":[7,10],"nsysu":[5,10],"ntnu":[8,10],"ntu":[8,10],"ntut":[7,10]}},{"id":"dm.count.recurrence","name":"遞迴關係求解","subject":"dm","tier":"must","rate":0.6528,"points":0.1372,"counts":{"ccu":[7,10],"nccu":[8,10],"nchu":[4,9],"ncu":[6,10],"nsysu":[7,10],"ntnu":[4,10],"ntu":[10,10],"ntut":[1,3]}},{"id":"os.process.process","name":"行程狀態、PCB、行程建立（fork）與 IPC","subject":"os","tier":"must","rate":0.6456,"points":0.1101,"counts":{"ccu":[6,10],"nccu":[9,10],"nchu":[5,9],"ncu":[7,10],"nsysu":[8,10],"ntnu":[7,10],"ntu":[7,10],"ntut":[2,10]}},{"id":"co.perf.metrics","name":"效能指標（CPI、MIPS、執行時間）與 Amdahl 定律","subject":"co","tier":"must","rate":0.6377,"points":0.133,"counts":{"ccu":[5,10],"nchu":[5,9],"ncu":[5,10],"nsysu":[8,10],"ntnu":[10,10],"ntu":[8,10],"ntut":[3,10]}},{"id":"la.space.rank","name":"秩、零空間、四大基本子空間","subject":"la","tier":"must","rate":0.6102,"points":0.0892,"counts":{"ccu":[5,10],"nccu":[8,10],"nchu":[6,9],"ncu":[6,10],"ntnu":[7,10],"ntu":[4,10]}},{"id":"dm.number.number","name":"整除、同餘、GCD、模反元素、中國餘數定理","subject":"dm","tier":"must","rate":0.5972,"points":0.1146,"counts":{"ccu":[4,10],"nccu":[9,10],"nchu":[8,9],"ncu":[4,10],"nsysu":[7,10],"ntnu":[9,10],"ntu":[2,10],"ntut":[0,3]}},{"id":"la.ortho.ls","name":"投影與最小平方法","subject":"la","tier":"must","rate":0.5932,"points":0.1139,"counts":{"ccu":[6,10],"nccu":[4,10],"nchu":[5,9],"ncu":[8,10],"ntnu":[8,10],"ntu":[4,10]}},{"id":"ds.tree.heap","name":"堆積與優先佇列（含 min-max、d-heap、leftist、binomial、Fibonacci heap）","subject":"ds","tier":"must","rate":0.5897,"points":0.1168,"counts":{"ccu":[4,10],"nccu":[7,10],"nchu":[4,9],"ncu":[9,10],"nsysu":[3,10],"ntnu":[8,10],"ntu":[7,10],"ntut":[4,9]}},{"id":"dm.logic.prop","name":"命題邏輯與述詞邏輯","subject":"dm","tier":"must","rate":0.5694,"points":0.0822,"counts":{"ccu":[7,10],"nccu":[5,10],"nchu":[8,9],"ncu":[8,10],"nsysu":[2,10],"ntnu":[6,10],"ntu":[4,10],"ntut":[1,3]}},{"id":"prog.memory.pointers","name":"指標與參考（位移、解參考、別名、const 限定）","subject":"prog","tier":"must","rate":0.5676,"points":0.1024,"counts":{"ccu":[9,10],"nccu":[0,1],"nchu":[1,5],"ncu":[1,1],"nsysu":[2,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[8,10]}},{"id":"os.memory.demand_paging","name":"需求分頁、缺頁處理、有效存取時間、工作集與 thrashing","subject":"os","tier":"must","rate":0.5443,"points":0.0713,"counts":{"ccu":[7,10],"nccu":[9,10],"nchu":[6,9],"ncu":[3,10],"nsysu":[7,10],"ntnu":[0,10],"ntu":[6,10],"ntut":[5,10]}},{"id":"algo.graph.sssp","name":"單源最短路徑（Dijkstra、Bellman-Ford、DAG）","subject":"algo","tier":"must","rate":0.5441,"points":0.0915,"counts":{"ccu":[8,10],"nccu":[4,10],"nchu":[4,9],"ncu":[8,10],"ntnu":[5,10],"ntu":[6,10],"ntut":[2,9]}},{"id":"prog.basic.expression","name":"運算式與求值（優先序、遞增、短路、位元運算）","subject":"prog","tier":"must","rate":0.5405,"points":0.0927,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[3,5],"ncu":[0,1],"nsysu":[4,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[10,10]}},{"id":"os.process.thread","name":"執行緒與多執行緒模型","subject":"os","tier":"must","rate":0.5316,"points":0.0578,"counts":{"ccu":[4,10],"nccu":[7,10],"nchu":[4,9],"ncu":[8,10],"nsysu":[4,10],"ntnu":[1,10],"ntu":[6,10],"ntut":[8,10]}},{"id":"dm.set.relation","name":"關係、等價關係、偏序、Hasse 圖、格","subject":"dm","tier":"must","rate":0.5278,"points":0.0637,"counts":{"ccu":[0,10],"nccu":[8,10],"nchu":[5,9],"ncu":[9,10],"nsysu":[2,10],"ntnu":[8,10],"ntu":[4,10],"ntut":[2,3]}},{"id":"la.space.transform","name":"線性變換與矩陣表示、基底變換","subject":"la","tier":"must","rate":0.5254,"points":0.1003,"counts":{"ccu":[5,10],"nccu":[4,10],"nchu":[4,9],"ncu":[8,10],"ntnu":[7,10],"ntu":[3,10]}},{"id":"algo.analysis.recurrence","name":"遞迴式求解（主定理、代換法、遞迴樹）","subject":"algo","tier":"must","rate":0.5147,"points":0.0961,"counts":{"ccu":[5,10],"nccu":[6,10],"nchu":[2,9],"ncu":[9,10],"ntnu":[2,10],"ntu":[2,10],"ntut":[9,9]}},{"id":"la.eigen.eigen","name":"特徵值與特徵向量","subject":"la","tier":"must","rate":0.5085,"points":0.077,"counts":{"ccu":[5,10],"nccu":[8,10],"nchu":[6,9],"ncu":[6,10],"ntnu":[2,10],"ntu":[3,10]}},{"id":"net.internet.addressing","name":"IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）","subject":"net","tier":"must","rate":0.5,"points":0.1533,"counts":{"nccu":[0,1],"ncu":[2,7],"ntut":[7,10]}},{"id":"algo.np.npc","name":"P、NP、NP 完全、歸約","subject":"algo","tier":"must","rate":0.5,"points":0.0906,"counts":{"ccu":[4,10],"nccu":[7,10],"nchu":[5,9],"ncu":[8,10],"ntnu":[2,10],"ntu":[5,10],"ntut":[3,9]}},{"id":"ds.linear.stack","name":"堆疊與運算式轉換（中序／前序／後序）","subject":"ds","tier":"must","rate":0.5,"points":0.0825,"counts":{"ccu":[4,10],"nccu":[2,10],"nchu":[3,9],"ncu":[7,10],"nsysu":[4,10],"ntnu":[6,10],"ntu":[6,10],"ntut":[7,9]}},{"id":"os.intro.structure","name":"OS 結構、系統呼叫、雙模式、中斷","subject":"os","tier":"common","rate":0.4937,"points":0.0642,"counts":{"ccu":[8,10],"nccu":[9,10],"nchu":[2,9],"ncu":[7,10],"nsysu":[1,10],"ntnu":[5,10],"ntu":[4,10],"ntut":[3,10]}},{"id":"os.storage.fs","name":"檔案系統實作（配置方式、目錄、空閒空間管理）","subject":"os","tier":"common","rate":0.4937,"points":0.0616,"counts":{"ccu":[9,10],"nccu":[3,10],"nchu":[1,9],"ncu":[0,10],"nsysu":[9,10],"ntnu":[2,10],"ntu":[7,10],"ntut":[8,10]}},{"id":"la.sym.spectral","name":"對稱矩陣、譜定理、正交對角化","subject":"la","tier":"common","rate":0.4915,"points":0.0746,"counts":{"ccu":[4,10],"nccu":[4,10],"nchu":[4,9],"ncu":[8,10],"ntnu":[6,10],"ntu":[3,10]}},{"id":"prog.basic.control","name":"分支、迴圈與基本程式撰寫","subject":"prog","tier":"common","rate":0.4865,"points":0.1075,"counts":{"ccu":[5,10],"nccu":[1,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[1,7],"ntnu":[1,2],"ntu":[1,1],"ntut":[9,10]}},{"id":"algo.graph.traversal","name":"BFS／DFS 應用（拓樸排序、強連通元件、雙連通、關節點）","subject":"algo","tier":"common","rate":0.4853,"points":0.0761,"counts":{"ccu":[8,10],"nccu":[4,10],"nchu":[3,9],"ncu":[5,10],"ntnu":[8,10],"ntu":[2,10],"ntut":[3,9]}},{"id":"la.system.matrix","name":"矩陣運算、反矩陣、LU 分解","subject":"la","tier":"common","rate":0.4746,"points":0.062,"counts":{"ccu":[2,10],"nccu":[5,10],"nchu":[8,9],"ncu":[5,10],"ntnu":[3,10],"ntu":[5,10]}},{"id":"algo.graph.mst","name":"最小生成樹（Kruskal、Prim、Borůvka）","subject":"algo","tier":"common","rate":0.4706,"points":0.0943,"counts":{"ccu":[2,10],"nccu":[7,10],"nchu":[4,9],"ncu":[6,10],"ntnu":[3,10],"ntu":[6,10],"ntut":[4,9]}},{"id":"la.eigen.diag","name":"對角化、Jordan 形式、Cayley-Hamilton","subject":"la","tier":"common","rate":0.4576,"points":0.066,"counts":{"ccu":[2,10],"nccu":[3,10],"nchu":[8,9],"ncu":[6,10],"ntnu":[5,10],"ntu":[3,10]}},{"id":"ds.tree.binary","name":"二元樹性質、走訪、由走訪序列重建","subject":"ds","tier":"common","rate":0.4487,"points":0.0809,"counts":{"ccu":[7,10],"nccu":[3,10],"nchu":[4,9],"ncu":[4,10],"nsysu":[3,10],"ntnu":[6,10],"ntu":[3,10],"ntut":[5,9]}},{"id":"sec.crypto.publickey","name":"公開金鑰加密（RSA、金鑰生成、加解密）","subject":"sec","tier":"common","rate":0.4444,"points":0.1934,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[1,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[6,8]}},{"id":"dm.set.set","name":"集合與函數（單射、滿射、可數性）","subject":"dm","tier":"common","rate":0.4444,"points":0.0659,"counts":{"ccu":[4,10],"nccu":[7,10],"nchu":[7,9],"ncu":[6,10],"nsysu":[1,10],"ntnu":[6,10],"ntu":[0,10],"ntut":[1,3]}},{"id":"os.deadlock.deadlock","name":"死結條件、預防、避免（銀行家演算法）、偵測與復原","subject":"os","tier":"common","rate":0.443,"points":0.0522,"counts":{"ccu":[6,10],"nccu":[7,10],"nchu":[6,9],"ncu":[5,10],"nsysu":[5,10],"ntnu":[1,10],"ntu":[3,10],"ntut":[2,10]}},{"id":"la.space.space","name":"向量空間、子空間、基底與維度","subject":"la","tier":"common","rate":0.4407,"points":0.0725,"counts":{"ccu":[8,10],"nccu":[1,10],"nchu":[6,9],"ncu":[5,10],"ntnu":[1,10],"ntu":[5,10]}},{"id":"la.det.det","name":"行列式性質與計算","subject":"la","tier":"common","rate":0.4407,"points":0.0594,"counts":{"ccu":[2,10],"nccu":[4,10],"nchu":[6,9],"ncu":[8,10],"ntnu":[3,10],"ntu":[3,10]}},{"id":"prog.oop.class","name":"類別成員、存取權限、建構、解構與複製","subject":"prog","tier":"common","rate":0.4324,"points":0.1412,"counts":{"ccu":[6,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[10,10]}},{"id":"algo.analysis.asymp","name":"漸近符號、函數成長比較、一般複雜度分析","subject":"algo","tier":"common","rate":0.4265,"points":0.0524,"counts":{"ccu":[1,10],"nccu":[4,10],"nchu":[5,9],"ncu":[6,10],"ntnu":[4,10],"ntu":[3,10],"ntut":[6,9]}},{"id":"la.ortho.inner","name":"內積、正交性與正交算子","subject":"la","tier":"common","rate":0.4237,"points":0.0713,"counts":{"ccu":[6,10],"nccu":[3,10],"nchu":[6,9],"ncu":[3,10],"ntnu":[4,10],"ntu":[3,10]}},{"id":"la.system.elim","name":"高斯消去、列梯形式、解的存在與唯一","subject":"la","tier":"common","rate":0.4237,"points":0.0606,"counts":{"ccu":[2,10],"nccu":[2,10],"nchu":[6,9],"ncu":[6,10],"ntnu":[6,10],"ntu":[3,10]}},{"id":"co.memory.translation","name":"硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）","subject":"co","tier":"common","rate":0.4058,"points":0.0763,"counts":{"ccu":[3,10],"nchu":[4,9],"ncu":[6,10],"nsysu":[7,10],"ntnu":[2,10],"ntu":[5,10],"ntut":[1,10]}},{"id":"prog.oop.polymorphism","name":"繼承與多型（多重繼承、虛擬函式、覆寫、動態繫結）","subject":"prog","tier":"common","rate":0.4054,"points":0.1438,"counts":{"ccu":[6,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[9,10]}},{"id":"prog.data.strings","name":"字元與字串操作（字元陣列、空字元、字串函式）","subject":"prog","tier":"common","rate":0.4054,"points":0.0533,"counts":{"ccu":[6,10],"nccu":[0,1],"nchu":[1,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[1,2],"ntu":[0,1],"ntut":[7,10]}},{"id":"os.storage.disk","name":"磁碟排程、RAID 與大量儲存","subject":"os","tier":"common","rate":0.4051,"points":0.0586,"counts":{"ccu":[7,10],"nccu":[6,10],"nchu":[2,9],"ncu":[1,10],"nsysu":[8,10],"ntnu":[3,10],"ntu":[3,10],"ntut":[2,10]}},{"id":"os.sync.cs","name":"臨界區問題與軟硬體解法（Peterson、test-and-set）","subject":"os","tier":"common","rate":0.4051,"points":0.05,"counts":{"ccu":[6,10],"nccu":[4,10],"nchu":[3,9],"ncu":[2,10],"nsysu":[6,10],"ntnu":[2,10],"ntu":[4,10],"ntut":[5,10]}},{"id":"dm.count.genfunc","name":"生成函數","subject":"dm","tier":"common","rate":0.4028,"points":0.0706,"counts":{"ccu":[0,10],"nccu":[2,10],"nchu":[1,9],"ncu":[7,10],"nsysu":[10,10],"ntnu":[3,10],"ntu":[6,10],"ntut":[0,3]}},{"id":"ds.tree.bst","name":"二元搜尋樹","subject":"ds","tier":"common","rate":0.3974,"points":0.0763,"counts":{"ccu":[3,10],"nccu":[6,10],"nchu":[4,9],"ncu":[3,10],"nsysu":[2,10],"ntnu":[5,10],"ntu":[5,10],"ntut":[3,9]}},{"id":"algo.greedy.greedy","name":"貪婪法與正確性證明（活動選擇、霍夫曼編碼、分數背包）","subject":"algo","tier":"common","rate":0.3971,"points":0.0607,"counts":{"ccu":[3,10],"nccu":[3,10],"nchu":[4,9],"ncu":[3,10],"ntnu":[4,10],"ntu":[5,10],"ntut":[5,9]}},{"id":"os.memory.replacement","name":"頁面置換演算法（FIFO、LRU、OPT、Clock）與 Belady 異常","subject":"os","tier":"common","rate":0.3924,"points":0.0552,"counts":{"ccu":[1,10],"nccu":[6,10],"nchu":[5,9],"ncu":[6,10],"nsysu":[4,10],"ntnu":[5,10],"ntu":[3,10],"ntut":[1,10]}},{"id":"ds.linear.linkedlist","name":"鏈結串列（單向、雙向、環狀）操作","subject":"ds","tier":"common","rate":0.3718,"points":0.0782,"counts":{"ccu":[2,10],"nccu":[6,10],"nchu":[4,9],"ncu":[4,10],"nsysu":[0,10],"ntnu":[6,10],"ntu":[2,10],"ntut":[5,9]}},{"id":"os.sync.semaphore","name":"號誌、互斥鎖、監視器與經典同步問題","subject":"os","tier":"common","rate":0.3671,"points":0.05,"counts":{"ccu":[3,10],"nccu":[8,10],"nchu":[3,9],"ncu":[5,10],"nsysu":[3,10],"ntnu":[3,10],"ntu":[1,10],"ntut":[3,10]}},{"id":"ds.basic.recursion","name":"遞迴與遞迴程式追蹤","subject":"ds","tier":"common","rate":0.359,"points":0.061,"counts":{"ccu":[2,10],"nccu":[1,10],"nchu":[5,9],"ncu":[4,10],"nsysu":[6,10],"ntnu":[1,10],"ntu":[0,10],"ntut":[9,9]}},{"id":"prog.data.containers","name":"陣列與內建容器操作（索引、切片、串列、字典、集合）","subject":"prog","tier":"common","rate":0.3514,"points":0.0913,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[1,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[9,10]}},{"id":"prog.functions.call","name":"函式宣告、參數傳遞、預設引數與函式指標","subject":"prog","tier":"common","rate":0.3514,"points":0.0527,"counts":{"ccu":[4,10],"nccu":[0,1],"nchu":[2,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[1,2],"ntu":[0,1],"ntut":[6,10]}},{"id":"prog.basic.types","name":"型別、宣告、轉型與變數有效範圍","subject":"prog","tier":"common","rate":0.3514,"points":0.0525,"counts":{"ccu":[4,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[9,10]}},{"id":"co.isa.isa","name":"指令集架構、定址模式、指令格式（MIPS／RISC-V）","subject":"co","tier":"common","rate":0.3478,"points":0.0395,"counts":{"ccu":[3,10],"nchu":[4,9],"ncu":[6,10],"nsysu":[2,10],"ntnu":[2,10],"ntu":[5,10],"ntut":[2,10]}},{"id":"dm.graph.basic","name":"圖的基本性質、度數與握手定理","subject":"dm","tier":"common","rate":0.3472,"points":0.044,"counts":{"ccu":[7,10],"nccu":[1,10],"nchu":[5,9],"ncu":[5,10],"nsysu":[0,10],"ntnu":[5,10],"ntu":[2,10],"ntut":[0,3]}},{"id":"la.ortho.gs","name":"Gram-Schmidt 與 QR 分解","subject":"la","tier":"common","rate":0.339,"points":0.0511,"counts":{"ccu":[5,10],"nccu":[3,10],"nchu":[2,9],"ncu":[7,10],"ntnu":[2,10],"ntu":[1,10]}},{"id":"net.application.protocols","name":"應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）","subject":"net","tier":"common","rate":0.3333,"points":0.1043,"counts":{"nccu":[0,1],"ncu":[1,7],"ntut":[5,10]}},{"id":"ds.hash.open_addressing","name":"開放定址（線性／平方探查、雙重雜湊、刪除）","subject":"ds","tier":"common","rate":0.3333,"points":0.0478,"counts":{"ccu":[3,10],"nccu":[1,10],"nchu":[3,9],"ncu":[8,10],"nsysu":[2,10],"ntnu":[2,10],"ntu":[5,10],"ntut":[2,9]}},{"id":"co.arith.int","name":"整數表示與運算（補數、溢位、加法器、乘除法）","subject":"co","tier":"common","rate":0.3043,"points":0.0357,"counts":{"ccu":[2,10],"nchu":[6,9],"ncu":[0,10],"nsysu":[3,10],"ntnu":[9,10],"ntu":[0,10],"ntut":[1,10]}},{"id":"prob.random.moments","name":"期望值與變異數（指示變數、隨機變數之和）","subject":"prob","tier":"common","rate":0.3,"points":0.2427,"counts":{"nccu":[1,6],"nchu":[0,1],"nsysu":[0,1],"ntnu":[2,2]}},{"id":"prog.functions.generic","name":"多載與樣板（函式、運算子、類別樣板）","subject":"prog","tier":"common","rate":0.2973,"points":0.0496,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[8,10]}},{"id":"ds.graph.traversal","name":"BFS、DFS、連通元件","subject":"ds","tier":"common","rate":0.2949,"points":0.0536,"counts":{"ccu":[5,10],"nccu":[3,10],"nchu":[2,9],"ncu":[3,10],"nsysu":[1,10],"ntnu":[6,10],"ntu":[1,10],"ntut":[2,9]}},{"id":"sec.threat.attacks","name":"常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）","subject":"sec","tier":"common","rate":0.2778,"points":0.194,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[1,3],"ntnu":[0,1],"ntu":[1,2],"ntut":[2,8]}},{"id":"sec.crypto.symmetric","name":"對稱式加密（古典密碼、AES）","subject":"sec","tier":"common","rate":0.2778,"points":0.1251,"counts":{"nccu":[0,3],"nchu":[1,1],"ncu":[0,3],"ntnu":[1,1],"ntu":[0,2],"ntut":[3,8]}},{"id":"net.basic.performance","name":"傳輸與傳播延遲、頻寬與吞吐量","subject":"net","tier":"common","rate":0.2778,"points":0.1124,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[5,10]}},{"id":"sec.basic.goals","name":"安全目標（機密性、完整性、可用性、不可否認性）","subject":"sec","tier":"common","rate":0.2778,"points":0.0996,"counts":{"nccu":[0,3],"nchu":[0,1],"ncu":[1,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[4,8]}},{"id":"net.transport.tcp_udp","name":"傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）","subject":"net","tier":"common","rate":0.2778,"points":0.0911,"counts":{"nccu":[0,1],"ncu":[1,7],"ntut":[4,10]}},{"id":"net.link.ethernet","name":"乙太網路、交換器與區域網路定址（MAC 位址、ARP）","subject":"net","tier":"common","rate":0.2778,"points":0.0672,"counts":{"nccu":[0,1],"ncu":[3,7],"ntut":[2,10]}},{"id":"co.datapath.branch","name":"分支預測","subject":"co","tier":"common","rate":0.2754,"points":0.0352,"counts":{"ccu":[2,10],"nchu":[2,9],"ncu":[5,10],"nsysu":[6,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[1,10]}},{"id":"la.eigen.power","name":"矩陣函數與冪次（A^n、e^A）","subject":"la","tier":"common","rate":0.2712,"points":0.0376,"counts":{"ccu":[2,10],"nccu":[2,10],"nchu":[3,9],"ncu":[4,10],"ntnu":[0,10],"ntu":[5,10]}},{"id":"algo.graph.apsp","name":"全點對最短路徑（Floyd-Warshall、Johnson）","subject":"algo","tier":"common","rate":0.2647,"points":0.0652,"counts":{"ccu":[4,10],"nccu":[2,10],"nchu":[2,9],"ncu":[3,10],"ntnu":[5,10],"ntu":[2,10],"ntut":[0,9]}},{"id":"co.isa.asm","name":"組合語言程式與程序呼叫","subject":"co","tier":"common","rate":0.2609,"points":0.0387,"counts":{"ccu":[1,10],"nchu":[2,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[3,10],"ntu":[3,10],"ntut":[8,10]}},{"id":"co.datapath.single","name":"單週期與多週期資料路徑、控制","subject":"co","tier":"rare","rate":0.2464,"points":0.0451,"counts":{"ccu":[0,10],"nchu":[2,9],"ncu":[6,10],"nsysu":[1,10],"ntnu":[4,10],"ntu":[1,10],"ntut":[3,10]}},{"id":"co.datapath.ilp","name":"指令層級平行（超純量、動態排程、VLIW）","subject":"co","tier":"rare","rate":0.2464,"points":0.0438,"counts":{"ccu":[3,10],"nchu":[5,9],"ncu":[2,10],"nsysu":[4,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[0,10]}},{"id":"co.arith.float","name":"浮點數（IEEE 754）","subject":"co","tier":"rare","rate":0.2464,"points":0.0372,"counts":{"ccu":[5,10],"nchu":[3,9],"ncu":[4,10],"nsysu":[2,10],"ntnu":[1,10],"ntu":[1,10],"ntut":[1,10]}},{"id":"co.io.io","name":"I/O、匯流排、中斷、DMA、儲存裝置","subject":"co","tier":"rare","rate":0.2464,"points":0.027,"counts":{"ccu":[4,10],"nchu":[4,9],"ncu":[2,10],"nsysu":[4,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[0,10]}},{"id":"ds.tree.redblack","name":"紅黑樹","subject":"ds","tier":"rare","rate":0.2436,"points":0.0314,"counts":{"ccu":[2,10],"nccu":[3,10],"nchu":[2,9],"ncu":[2,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[4,10],"ntut":[4,9]}},{"id":"prog.memory.lifetime","name":"動態記憶體配置與釋放、物件有效期與無效存取","subject":"prog","tier":"rare","rate":0.2432,"points":0.0365,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[6,10]}},{"id":"algo.dp.design","name":"DP 設計與遞迴關係推導","subject":"algo","tier":"rare","rate":0.2353,"points":0.0428,"counts":{"ccu":[3,10],"nccu":[2,10],"nchu":[1,9],"ncu":[3,10],"ntnu":[1,10],"ntu":[5,10],"ntut":[1,9]}},{"id":"ds.tree.avl","name":"AVL 樹","subject":"ds","tier":"rare","rate":0.2308,"points":0.0352,"counts":{"ccu":[5,10],"nccu":[1,10],"nchu":[1,9],"ncu":[2,10],"nsysu":[2,10],"ntnu":[3,10],"ntu":[2,10],"ntut":[2,9]}},{"id":"os.security.virtualization","name":"虛擬化、容器與隔離機制","subject":"os","tier":"rare","rate":0.2278,"points":0.0306,"counts":{"ccu":[2,10],"nccu":[7,10],"nchu":[2,9],"ncu":[5,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[0,10]}},{"id":"sec.crypto.trust","name":"金鑰交換、憑證與安全通訊（PKI、TLS、IPsec）","subject":"sec","tier":"rare","rate":0.2222,"points":0.1277,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[3,8]}},{"id":"net.basic.layers","name":"網路分層、封裝與隧道（OSI、TCP/IP、VPN）","subject":"net","tier":"rare","rate":0.2222,"points":0.1142,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[4,10]}},{"id":"net.internet.routing","name":"路由與封包轉送（最長前綴比對、距離向量、BGP）","subject":"net","tier":"rare","rate":0.2222,"points":0.1023,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[4,10]}},{"id":"sec.crypto.integrity","name":"密碼雜湊、訊息鑑別碼（MAC）與數位簽章","subject":"sec","tier":"rare","rate":0.2222,"points":0.0896,"counts":{"nccu":[0,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[1,2],"ntut":[3,8]}},{"id":"net.link.access","name":"媒體存取與無線網路（CSMA、Wi-Fi、藍牙、Zigbee）","subject":"net","tier":"rare","rate":0.2222,"points":0.0852,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[4,10]}},{"id":"net.internet.config","name":"主機位址配置與轉換（DHCP、NAT）","subject":"net","tier":"rare","rate":0.2222,"points":0.0505,"counts":{"nccu":[0,1],"ncu":[1,7],"ntut":[3,10]}},{"id":"dm.logic.proof","name":"證明方法與數學歸納法","subject":"dm","tier":"rare","rate":0.2222,"points":0.0338,"counts":{"ccu":[5,10],"nccu":[2,10],"nchu":[2,9],"ncu":[1,10],"nsysu":[3,10],"ntnu":[3,10],"ntu":[0,10],"ntut":[0,3]}},{"id":"dm.graph.path","name":"Euler 與 Hamilton 路徑","subject":"dm","tier":"rare","rate":0.2222,"points":0.0221,"counts":{"ccu":[1,10],"nccu":[1,10],"nchu":[4,9],"ncu":[4,10],"nsysu":[0,10],"ntnu":[2,10],"ntu":[4,10],"ntut":[0,3]}},{"id":"la.sym.svd","name":"奇異值分解與擬反矩陣","subject":"la","tier":"rare","rate":0.2203,"points":0.0411,"counts":{"ccu":[4,10],"nccu":[4,10],"nchu":[1,9],"ncu":[1,10],"ntnu":[0,10],"ntu":[3,10]}},{"id":"prog.basic.io","name":"標準與檔案輸入輸出、格式化與讀取錯誤","subject":"prog","tier":"rare","rate":0.2162,"points":0.0362,"counts":{"ccu":[7,10],"nccu":[0,1],"nchu":[1,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[0,10]}},{"id":"ds.graph.repr","name":"圖的表示（相鄰矩陣、相鄰串列）與基本性質","subject":"ds","tier":"rare","rate":0.2051,"points":0.0212,"counts":{"ccu":[1,10],"nccu":[3,10],"nchu":[4,9],"ncu":[2,10],"nsysu":[0,10],"ntnu":[4,10],"ntu":[1,10],"ntut":[1,9]}},{"id":"co.io.multicore","name":"多核心與多處理器架構、平行效能","subject":"co","tier":"rare","rate":0.2029,"points":0.0314,"counts":{"ccu":[0,10],"nchu":[1,9],"ncu":[0,10],"nsysu":[6,10],"ntnu":[1,10],"ntu":[5,10],"ntut":[1,10]}},{"id":"os.security.protect","name":"保護、存取控制與安全","subject":"os","tier":"rare","rate":0.2025,"points":0.0285,"counts":{"ccu":[1,10],"nccu":[5,10],"nchu":[0,9],"ncu":[2,10],"nsysu":[4,10],"ntnu":[0,10],"ntu":[4,10],"ntut":[0,10]}},{"id":"prob.event.basic","name":"樣本空間、事件機率、互斥與獨立","subject":"prob","tier":"rare","rate":0.2,"points":0.1117,"counts":{"nccu":[1,6],"nchu":[0,1],"nsysu":[0,1],"ntnu":[1,2]}},{"id":"ds.hash.hashing","name":"雜湊共通原理（雜湊函數、負載因子、擴容、通用雜湊）","subject":"ds","tier":"rare","rate":0.1923,"points":0.0254,"counts":{"ccu":[0,10],"nccu":[4,10],"nchu":[2,9],"ncu":[3,10],"nsysu":[1,10],"ntnu":[1,10],"ntu":[4,10],"ntut":[0,9]}},{"id":"algo.dc.divide","name":"分治法（合併排序、快速排序分析、最近點對、Strassen 等）","subject":"algo","tier":"rare","rate":0.1912,"points":0.0418,"counts":{"ccu":[0,10],"nccu":[2,10],"nchu":[0,9],"ncu":[2,10],"ntnu":[4,10],"ntu":[4,10],"ntut":[1,9]}},{"id":"algo.graph.flow","name":"網路流與最小割","subject":"algo","tier":"rare","rate":0.1912,"points":0.0335,"counts":{"ccu":[4,10],"nccu":[0,10],"nchu":[3,9],"ncu":[1,10],"ntnu":[2,10],"ntu":[3,10],"ntut":[0,9]}},{"id":"prog.data.records","name":"結構型別、成員存取與資料對齊","subject":"prog","tier":"rare","rate":0.1892,"points":0.0202,"counts":{"ccu":[2,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[1,2],"ntu":[0,1],"ntut":[4,10]}},{"id":"os.storage.io","name":"核心 I/O 子系統（阻塞／非阻塞 I/O、緩衝、spooling、驅動）","subject":"os","tier":"rare","rate":0.1772,"points":0.0205,"counts":{"ccu":[1,10],"nccu":[2,10],"nchu":[1,9],"ncu":[2,10],"nsysu":[3,10],"ntnu":[0,10],"ntu":[5,10],"ntut":[0,10]}},{"id":"la.sym.definite","name":"正定矩陣、二次型、Cholesky","subject":"la","tier":"rare","rate":0.1695,"points":0.0175,"counts":{"ccu":[0,10],"nccu":[1,10],"nchu":[5,9],"ncu":[3,10],"ntnu":[0,10],"ntu":[1,10]}},{"id":"sec.threat.implementation","name":"實作弱點與防護（緩衝區溢位、旁通道、位址空間配置隨機化）","subject":"sec","tier":"rare","rate":0.1667,"points":0.106,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[2,8]}},{"id":"dm.graph.planar","name":"平面圖與著色","subject":"dm","tier":"rare","rate":0.1667,"points":0.0145,"counts":{"ccu":[1,10],"nccu":[2,10],"nchu":[3,9],"ncu":[4,10],"nsysu":[0,10],"ntnu":[1,10],"ntu":[1,10],"ntut":[0,3]}},{"id":"algo.dp.sequence","name":"序列 DP（LCS、編輯距離、LIS）","subject":"algo","tier":"rare","rate":0.1618,"points":0.0374,"counts":{"ccu":[0,10],"nccu":[1,10],"nchu":[0,9],"ncu":[3,10],"ntnu":[2,10],"ntu":[4,10],"ntut":[1,9]}},{"id":"algo.dp.interval","name":"區間 DP（矩陣鏈乘、最佳 BST、括號化）","subject":"algo","tier":"rare","rate":0.1618,"points":0.0279,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[2,9],"ncu":[2,10],"ntnu":[1,10],"ntu":[3,10],"ntut":[3,9]}},{"id":"algo.other_tech.string","name":"字串比對（KMP、Rabin-Karp）","subject":"algo","tier":"rare","rate":0.1618,"points":0.02,"counts":{"ccu":[4,10],"nccu":[0,10],"nchu":[2,9],"ncu":[0,10],"ntnu":[1,10],"ntu":[4,10],"ntut":[0,9]}},{"id":"dm.graph.bipartite","name":"二分圖判定與匹配性質","subject":"dm","tier":"rare","rate":0.1528,"points":0.0233,"counts":{"ccu":[0,10],"nccu":[2,10],"nchu":[2,9],"ncu":[1,10],"nsysu":[2,10],"ntnu":[2,10],"ntu":[2,10],"ntut":[0,3]}},{"id":"dm.count.ie","name":"排容原理與錯排","subject":"dm","tier":"rare","rate":0.1528,"points":0.0226,"counts":{"ccu":[1,10],"nccu":[3,10],"nchu":[2,9],"ncu":[0,10],"nsysu":[5,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,3]}},{"id":"dm.graph.tree","name":"樹的性質與計數","subject":"dm","tier":"rare","rate":0.1528,"points":0.0209,"counts":{"ccu":[2,10],"nccu":[2,10],"nchu":[3,9],"ncu":[2,10],"nsysu":[1,10],"ntnu":[0,10],"ntu":[1,10],"ntut":[0,3]}},{"id":"os.sched.rt","name":"即時排程（RM、EDF）","subject":"os","tier":"rare","rate":0.1519,"points":0.0178,"counts":{"ccu":[2,10],"nccu":[2,10],"nchu":[0,9],"ncu":[1,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[5,10],"ntut":[0,10]}},{"id":"dm.graph.isomorphism","name":"圖同構、補圖、自補圖","subject":"dm","tier":"rare","rate":0.1389,"points":0.0208,"counts":{"ccu":[6,10],"nccu":[1,10],"nchu":[0,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[2,10],"ntu":[0,10],"ntut":[0,3]}},{"id":"prog.oop.uml","name":"UML 類別圖與物件導向設計（關聯、聚合、組合、繼承關係）","subject":"prog","tier":"rare","rate":0.1351,"points":0.0175,"counts":{"ccu":[0,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[5,10]}},{"id":"algo.dp.knapsack","name":"容量 DP（0/1 背包、找零、子集和）","subject":"algo","tier":"rare","rate":0.1324,"points":0.0304,"counts":{"ccu":[0,10],"nccu":[2,10],"nchu":[2,9],"ncu":[3,10],"ntnu":[1,10],"ntu":[1,10],"ntut":[0,9]}},{"id":"co.io.gpu","name":"GPU、SIMD/SIMT 與 GPU 記憶體","subject":"co","tier":"rare","rate":0.1304,"points":0.0201,"counts":{"ccu":[0,10],"nchu":[1,9],"ncu":[2,10],"nsysu":[3,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[0,10]}},{"id":"ds.basic.array","name":"陣列、多維陣列定址、稀疏矩陣","subject":"ds","tier":"rare","rate":0.1282,"points":0.0256,"counts":{"ccu":[0,10],"nccu":[1,10],"nchu":[5,9],"ncu":[1,10],"nsysu":[1,10],"ntnu":[2,10],"ntu":[0,10],"ntut":[0,9]}},{"id":"ds.sort.linear","name":"非比較式排序（計數、基數、桶）","subject":"ds","tier":"rare","rate":0.1282,"points":0.0214,"counts":{"ccu":[2,10],"nccu":[1,10],"nchu":[1,9],"ncu":[2,10],"nsysu":[1,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[0,9]}},{"id":"ds.sort.search","name":"搜尋（二分搜尋、內插搜尋）","subject":"ds","tier":"rare","rate":0.1282,"points":0.0165,"counts":{"ccu":[1,10],"nccu":[2,10],"nchu":[1,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[4,10],"ntu":[1,10],"ntut":[1,9]}},{"id":"dm.lang.automata","name":"有限自動機、正規語言、形式文法與可計算性","subject":"dm","tier":"rare","rate":0.125,"points":0.0175,"counts":{"ccu":[0,10],"nccu":[3,10],"nchu":[3,9],"ncu":[1,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,3]}},{"id":"algo.dp.classic","name":"其他經典 DP（最短路徑型 DP、裝配線、棒切割等）","subject":"algo","tier":"rare","rate":0.1176,"points":0.0321,"counts":{"ccu":[1,10],"nccu":[2,10],"nchu":[1,9],"ncu":[2,10],"ntnu":[1,10],"ntu":[1,10],"ntut":[0,9]}},{"id":"algo.analysis.amortized","name":"攤銷分析","subject":"algo","tier":"rare","rate":0.1176,"points":0.0203,"counts":{"ccu":[1,10],"nccu":[2,10],"nchu":[0,9],"ncu":[1,10],"ntnu":[0,10],"ntu":[4,10],"ntut":[0,9]}},{"id":"algo.dc.select","name":"選擇演算法（中位數的中位數、隨機選擇）","subject":"algo","tier":"rare","rate":0.1176,"points":0.0143,"counts":{"ccu":[1,10],"nccu":[0,10],"nchu":[2,9],"ncu":[1,10],"ntnu":[1,10],"ntu":[2,10],"ntut":[1,9]}},{"id":"co.memory.dram","name":"主記憶體技術（DRAM/SRAM/ROM、刷新、bank 與交錯、ECC、記憶體牆）","subject":"co","tier":"rare","rate":0.1159,"points":0.0218,"counts":{"ccu":[0,10],"nchu":[1,9],"ncu":[2,10],"nsysu":[4,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[1,10]}},{"id":"ds.tree.btree","name":"B 樹、B+ 樹","subject":"ds","tier":"rare","rate":0.1154,"points":0.0178,"counts":{"ccu":[1,10],"nccu":[1,10],"nchu":[1,9],"ncu":[0,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[2,9]}},{"id":"sec.basic.identity","name":"身分驗證與存取決策（多因子驗證、密碼鹽值、零信任）","subject":"sec","tier":"rare","rate":0.1111,"points":0.0647,"counts":{"nccu":[1,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[1,8]}},{"id":"net.basic.switching","name":"電路交換與封包交換","subject":"net","tier":"rare","rate":0.1111,"points":0.0404,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[2,10]}},{"id":"net.physical.signal","name":"線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）","subject":"net","tier":"rare","rate":0.1111,"points":0.0264,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[2,10]}},{"id":"os.dist.distributed","name":"分散式系統、交易並行控制與分散式檔案系統","subject":"os","tier":"rare","rate":0.1013,"points":0.0147,"counts":{"ccu":[0,10],"nccu":[4,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[1,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[0,10]}},{"id":"prob.random.bounds","name":"機率上界（馬可夫、柴比雪夫不等式）","subject":"prob","tier":"rare","rate":0.1,"points":0.0971,"counts":{"nccu":[1,6],"nchu":[0,1],"nsysu":[0,1],"ntnu":[0,2]}},{"id":"prob.process.markov","name":"狀態轉移與首次到達（隨機漫步、賭徒破產）","subject":"prob","tier":"rare","rate":0.1,"points":0.068,"counts":{"nccu":[0,6],"nchu":[0,1],"nsysu":[1,1],"ntnu":[0,2]}},{"id":"dm.algebra.algebra","name":"群、環、布林代數","subject":"dm","tier":"rare","rate":0.0972,"points":0.0222,"counts":{"ccu":[0,10],"nccu":[1,10],"nchu":[1,9],"ncu":[2,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[1,10],"ntut":[0,3]}},{"id":"dm.graph.connectivity","name":"連通性、割點、割邊","subject":"dm","tier":"rare","rate":0.0972,"points":0.008,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[3,9],"ncu":[3,10],"nsysu":[0,10],"ntnu":[1,10],"ntu":[0,10],"ntut":[0,3]}},{"id":"ds.linear.queue","name":"佇列、環狀佇列、雙端佇列","subject":"ds","tier":"rare","rate":0.0897,"points":0.0237,"counts":{"ccu":[0,10],"nccu":[1,10],"nchu":[2,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[2,10],"ntu":[2,10],"ntut":[0,9]}},{"id":"os.storage.ssd","name":"SSD（FTL、TRIM、寫入放大、磨耗平均）","subject":"os","tier":"rare","rate":0.0886,"points":0.0099,"counts":{"ccu":[1,10],"nccu":[5,10],"nchu":[0,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,10]}},{"id":"os.sched.multicore","name":"多處理器排程（affinity、負載平衡、NUMA）","subject":"os","tier":"rare","rate":0.0886,"points":0.0089,"counts":{"ccu":[1,10],"nccu":[3,10],"nchu":[0,9],"ncu":[2,10],"nsysu":[1,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,10]}},{"id":"os.intro.boot","name":"開機流程（韌體、bootloader、核心初始化）","subject":"os","tier":"rare","rate":0.0886,"points":0.0067,"counts":{"ccu":[0,10],"nccu":[4,10],"nchu":[0,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[0,10]}},{"id":"algo.other_tech.backtrack","name":"回溯與分支界限","subject":"algo","tier":"rare","rate":0.0882,"points":0.0138,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[5,10],"ntnu":[0,10],"ntu":[1,10],"ntut":[0,9]}},{"id":"algo.analysis.lowerbound","name":"下界（比較排序下界、決策樹、對手論證）","subject":"algo","tier":"rare","rate":0.0882,"points":0.0111,"counts":{"ccu":[3,10],"nccu":[0,10],"nchu":[0,9],"ncu":[1,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[2,9]}},{"id":"co.logic.logic","name":"邏輯閘與組合／循序電路基礎","subject":"co","tier":"rare","rate":0.087,"points":0.0214,"counts":{"ccu":[3,10],"nchu":[1,9],"ncu":[2,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,10]}},{"id":"co.io.coherence","name":"快取同調協定與記憶體存取順序（memory consistency）","subject":"co","tier":"rare","rate":0.087,"points":0.0121,"counts":{"ccu":[0,10],"nchu":[1,9],"ncu":[0,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[0,10]}},{"id":"co.memory.cache_hierarchy","name":"多級快取策略（包容性、跨級策略、NUCA）","subject":"co","tier":"rare","rate":0.087,"points":0.0106,"counts":{"ccu":[0,10],"nchu":[1,9],"ncu":[3,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,10]}},{"id":"dm.count.special","name":"特殊數（Catalan、Stirling、整數分割）","subject":"dm","tier":"rare","rate":0.0833,"points":0.018,"counts":{"ccu":[1,10],"nccu":[1,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[2,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[0,3]}},{"id":"algo.other_tech.lp","name":"線性規劃與整數規劃","subject":"algo","tier":"rare","rate":0.0735,"points":0.0121,"counts":{"ccu":[0,10],"nccu":[2,10],"nchu":[1,9],"ncu":[0,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[0,9]}},{"id":"co.datapath.exception","name":"例外與中斷的處理器語義（精確例外、EPC、flush）","subject":"co","tier":"rare","rate":0.0725,"points":0.0064,"counts":{"ccu":[0,10],"nchu":[1,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[1,10]}},{"id":"net.misc.other","name":"計算機網路其他","subject":"net","tier":"rare","rate":0.0556,"points":0.022,"counts":{"nccu":[1,1],"ncu":[0,7],"ntut":[0,10]}},{"id":"net.transport.reliability","name":"可靠傳輸與滑動視窗（確認、逾時與重送）","subject":"net","tier":"rare","rate":0.0556,"points":0.0176,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[1,10]}},{"id":"net.link.error_detection","name":"錯誤偵測與循環冗餘檢查（CRC）","subject":"net","tier":"rare","rate":0.0556,"points":0.0132,"counts":{"nccu":[0,1],"ncu":[0,7],"ntut":[1,10]}},{"id":"prog.basic.exception","name":"例外與錯誤處理（try/catch/except、例外傳遞、finally）","subject":"prog","tier":"rare","rate":0.0541,"points":0.0028,"counts":{"ccu":[0,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[2,10]}},{"id":"ds.tree.threaded","name":"引線二元樹、森林與一般樹轉換","subject":"ds","tier":"rare","rate":0.0513,"points":0.0067,"counts":{"ccu":[1,10],"nccu":[1,10],"nchu":[0,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[1,10],"ntu":[0,10],"ntut":[0,9]}},{"id":"algo.np.approx","name":"近似演算法","subject":"algo","tier":"rare","rate":0.0441,"points":0.0154,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"ntnu":[1,10],"ntu":[2,10],"ntut":[0,9]}},{"id":"algo.graph.matching","name":"二分匹配與一般匹配","subject":"algo","tier":"rare","rate":0.0441,"points":0.0087,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"ntnu":[1,10],"ntu":[2,10],"ntut":[0,9]}},{"id":"algo.misc.other","name":"演算法其他","subject":"algo","tier":"rare","rate":0.0441,"points":0.0082,"counts":{"ccu":[0,10],"nccu":[1,10],"nchu":[0,9],"ncu":[1,10],"ntnu":[0,10],"ntu":[1,10],"ntut":[0,9]}},{"id":"algo.other_tech.random","name":"隨機化演算法與機率分析","subject":"algo","tier":"rare","rate":0.0441,"points":0.0034,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"ntnu":[0,10],"ntu":[3,10],"ntut":[0,9]}},{"id":"co.perf.power","name":"功耗、能源效率與可靠度（DVFS、漏電、MTTF/MTTR）","subject":"co","tier":"rare","rate":0.0435,"points":0.0039,"counts":{"ccu":[0,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[1,10],"ntu":[2,10],"ntut":[0,10]}},{"id":"dm.misc.other","name":"離散數學其他","subject":"dm","tier":"rare","rate":0.0417,"points":0.007,"counts":{"ccu":[0,10],"nccu":[1,10],"nchu":[1,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,3]}},{"id":"ds.tree.unionfind","name":"不相交集合（union-find）","subject":"ds","tier":"rare","rate":0.0385,"points":0.0111,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[1,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[0,9]}},{"id":"ds.tree.augmented","name":"增廣樹（子樹大小、動態 rank/select、區間樹）","subject":"ds","tier":"rare","rate":0.0385,"points":0.0109,"counts":{"ccu":[1,10],"nccu":[1,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[1,10],"ntut":[0,9]}},{"id":"ds.hash.chaining","name":"鏈結法（chaining）","subject":"ds","tier":"rare","rate":0.0385,"points":0.0046,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[1,10],"ntnu":[0,10],"ntu":[2,10],"ntut":[0,9]}},{"id":"la.space.geometry","name":"R³ 向量幾何（外積、三重積）","subject":"la","tier":"rare","rate":0.0339,"points":0.0042,"counts":{"ccu":[1,10],"nccu":[0,10],"nchu":[1,9],"ncu":[0,10],"ntnu":[0,10],"ntu":[0,10]}},{"id":"la.misc.other","name":"線性代數其他","subject":"la","tier":"rare","rate":0.0169,"points":0.0018,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[1,10],"ntnu":[0,10],"ntu":[0,10]}},{"id":"co.misc.other","name":"計算機組織其他","subject":"co","tier":"rare","rate":0.0145,"points":0.0027,"counts":{"ccu":[1,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,10]}},{"id":"ds.tree.multiway","name":"2-3 樹、2-3-4 樹","subject":"ds","tier":"rare","rate":0.0128,"points":0.0019,"counts":{"ccu":[1,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,9]}},{"id":"ds.tree.balanced_other","name":"其他平衡／自調整樹（splay、treap、skip list）與跨家族比較","subject":"ds","tier":"rare","rate":0.0128,"points":0.0007,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[1,9]}},{"id":"prob.random.distribution","name":"隨機變數與機率分布（離散、連續、幾何分布）","subject":"prob","tier":"rare","rate":0.0,"points":0.0291,"counts":{"nccu":[0,6],"nchu":[0,1],"nsysu":[0,1],"ntnu":[0,2]}},{"id":"ds.misc.other","name":"資料結構其他","subject":"ds","tier":"rare","rate":0.0,"points":0.0,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,9]}},{"id":"ds.tree.trie","name":"字典樹與前綴操作","subject":"ds","tier":"rare","rate":0.0,"points":0.0,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,9]}},{"id":"os.misc.other","name":"作業系統其他","subject":"os","tier":"rare","rate":0.0,"points":0.0,"counts":{"ccu":[0,10],"nccu":[0,10],"nchu":[0,9],"ncu":[0,10],"nsysu":[0,10],"ntnu":[0,10],"ntu":[0,10],"ntut":[0,10]}},{"id":"prob.misc.other","name":"機率其他","subject":"prob","tier":"rare","rate":0.0,"points":0.0,"counts":{"nccu":[0,6],"nchu":[0,1],"nsysu":[0,1],"ntnu":[0,2]}},{"id":"prog.misc.other","name":"程式設計其他","subject":"prog","tier":"rare","rate":0.0,"points":0.0,"counts":{"ccu":[0,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[0,10]}},{"id":"sec.misc.other","name":"資訊安全其他","subject":"sec","tier":"rare","rate":0.0,"points":0.0,"counts":{"nccu":[0,3],"nchu":[0,1],"ncu":[0,3],"ntnu":[0,1],"ntu":[0,2],"ntut":[0,8]}}],"mustRate":0.5,"deadline":"2027-02-01","schedule":[{"title":"第 1 週：配分最重的 6 項必考","items":[{"parts":[["計算機組織：",""],["快取","co.html#co.memory.cache"],["、",""],["管線化與危障","co.html#co.datapath.pipeline"],["、",""],["效能指標","co.html#co.perf.metrics"],["。",""]],"subject":"co"},{"parts":[["離散數學：",""],["基本計數","dm.html#dm.count.basic"],["、",""],["遞迴關係求解","dm.html#dm.count.recurrence"],["。",""]],"subject":"dm"},{"parts":[["資料結構：",""],["比較式排序","ds.html#ds.sort.compare"],["。",""]],"subject":"ds"}]},{"title":"第 2 週：作業系統必考，加上堆積與數論","items":[{"parts":[["作業系統：",""],["分頁與分頁表","os.html#os.memory.alloc"],["、",""],["排程演算法","os.html#os.sched.sched"],["、",""],["行程與 fork","os.html#os.process.process"],["、",""],["需求分頁","os.html#os.memory.demand_paging"],["、",""],["執行緒","os.html#os.process.thread"],["。",""]],"subject":"os"},{"parts":[["資料結構：",""],["堆積","ds.html#ds.tree.heap"],["。",""]],"subject":"ds"},{"parts":[["離散數學：",""],["數論","dm.html#dm.number.number"],["。",""]],"subject":"dm"}]},{"title":"第 3 週：其餘 10 項必考","items":[{"parts":[["線性代數：",""],["投影與最小平方法","la.html#la.ortho.ls"],["、",""],["四大基本子空間","la.html#la.space.rank"],["、",""],["線性變換","la.html#la.space.transform"],["、",""],["特徵值","la.html#la.eigen.eigen"],["。",""]],"subject":"la"},{"parts":[["演算法：",""],["單源最短路徑","algo.html#algo.graph.sssp"],["、",""],["遞迴式求解","algo.html#algo.analysis.recurrence"],["、",""],["NP 完全與歸約","algo.html#algo.np.npc"],["。",""]],"subject":"algo"},{"parts":[["離散數學：",""],["命題與述詞邏輯","dm.html#dm.logic.prop"],["、",""],["關係與偏序","dm.html#dm.set.relation"],["。",""]],"subject":"dm"},{"parts":[["資料結構：",""],["堆疊","ds.html#ds.linear.stack"],["。",""]],"subject":"ds"}]},{"title":"第 4 週：演算法與資料結構的常考","items":[{"parts":[["演算法：5 項常考，先讀",""],["最小生成樹","algo.html#algo.graph.mst"],["、",""],["走訪應用","algo.html#algo.graph.traversal"],["、",""],["貪婪法","algo.html#algo.greedy.greedy"],["，再讀整個",""],["動態規劃","algo.html#algo.dp.design"],["單元。",""]],"subject":"algo"},{"parts":[["資料結構：6 項常考，先讀",""],["二元樹","ds.html#ds.tree.binary"],["、",""],["二元搜尋樹","ds.html#ds.tree.bst"],["、",""],["鏈結串列","ds.html#ds.linear.linkedlist"],["。",""]],"subject":"ds"}]},{"title":"第 5 週：作業系統與計算機組織的常考","items":[{"parts":[["作業系統：7 項常考，先讀近五年上升的",""],["檔案系統實作","os.html#os.storage.fs"],["、",""],["臨界區問題","os.html#os.sync.cs"],["、",""],["號誌","os.html#os.sync.semaphore"],["。",""]],"subject":"os"},{"parts":[["計算機組織：5 項常考，先讀",""],["硬體位址轉譯","co.html#co.memory.translation"],["。",""]],"subject":"co"}]},{"title":"第 6 週：線性代數與離散數學的常考","items":[{"parts":[["線性代數：9 項常考，先讀",""],["正交對角化","la.html#la.sym.spectral"],["、",""],["向量空間與基底","la.html#la.space.space"],["、",""],["內積與正交性","la.html#la.ortho.inner"],["。",""]],"subject":"la"},{"parts":[["離散數學：",""],["集合與函數","dm.html#dm.set.set"],["、",""],["生成函數","dm.html#dm.count.genfunc"],["、",""],["圖的基本性質","dm.html#dm.graph.basic"],["。",""]],"subject":"dm"}]},{"title":"第 7 週：上升考點與容易漏掉的考點","items":[{"parts":[["Euler 與 Hamilton 路徑","dm.html#dm.graph.path"],["、",""],["AVL 樹","ds.html#ds.tree.avl"],["、",""],["紅黑樹","ds.html#ds.tree.redblack"],["、",""],["網路流","algo.html#algo.graph.flow"],["、",""],["輸入輸出與匯流排","co.html#co.io.io"],["、",""],["排容原理","dm.html#dm.count.ie"],["、",""],["奇異值分解","la.html#la.sym.svd"],["、",""],["字串比對","algo.html#algo.other_tech.string"],["。",""]],"subject":null},{"parts":[["目標校的偏好考點中，還沒讀到的部分。","quiz.html?mode=wrong"]],"subject":null}]},{"title":"第 8 週：目標校模擬","items":[{"parts":[["用 111–115 學年的卷，按正式考試時間每天寫一份。","sources.html"]],"subject":null},{"parts":[["中央練逐選項判斷，中山與臺師大練手寫算式與簡答，北科練限時程式追蹤。","quiz.html?mode=wrong"]],"subject":null}]},{"title":"第 9 週之後：錯題與必考重做","items":[{"parts":[["不再開新單元。重做錯題，把 23 項必考再驗收一次。","quiz.html?mode=wrong"]],"subject":null}]}],"fixed":[{"parts":[["每週至少限時寫一份目標校的考古題，當天訂正並記下錯題。必考清單讀完之前寫 106–110 學年的卷，之後改寫 111–115 學年的卷。","sources.html"]],"subject":null},{"parts":[["報考北科：每週練程式追蹤，依序是",""],["運算式求值","prog.html#prog.basic.expression"],["、",""],["類別","prog.html#prog.oop.class"],["、",""],["指標","prog.html#prog.memory.pointers"],["；另外讀",""],["IP 位址與子網路","net.html#net.internet.addressing"],["與",""],["公開金鑰加密","sec.html#sec.crypto.publickey"],["。",""]],"subject":null},{"parts":[["報考中正：每週練 C、C++ 程式題，依序是",""],["指標","prog.html#prog.memory.pointers"],["、",""],["檔案輸入輸出","prog.html#prog.basic.io"],["、",""],["類別","prog.html#prog.oop.class"],["。",""]],"subject":null},{"parts":[["報考政大、臺師大：",""],["條件機率與貝氏定理","prob.html#prob.event.conditional"],["、",""],["期望值與變異數","prob.html#prob.random.moments"],["各練一輪。",""]],"subject":null}],"subjectShare":{"ccu":{"ds":0.0917,"algo":0.091,"co":0.1745,"os":0.1568,"dm":0.167,"la":0.1667,"prog":0.1503,"net":0.0007,"sec":0.0013,"prob":0.0},"nccu":{"ds":0.1618,"algo":0.1918,"co":0.0263,"os":0.2892,"dm":0.1527,"la":0.1267,"prog":0.0033,"net":0.0025,"sec":0.0166,"prob":0.0223},"nchu":{"ds":0.1359,"algo":0.1033,"co":0.1808,"os":0.1379,"dm":0.1869,"la":0.211,"prog":0.0195,"net":0.0048,"sec":0.0038,"prob":0.0043},"ncu":{"ds":0.146,"algo":0.2077,"co":0.1667,"os":0.1483,"dm":0.1457,"la":0.1655,"prog":0.0017,"net":0.0133,"sec":0.005,"prob":0.0},"nsysu":{"ds":0.1014,"algo":0.0216,"co":0.3349,"os":0.1774,"dm":0.3413,"la":0.0,"prog":0.0183,"net":0.0,"sec":0.0027,"prob":0.0023},"ntnu":{"ds":0.133,"algo":0.18,"co":0.1825,"os":0.1508,"dm":0.1631,"la":0.1723,"prog":0.0088,"net":0.0,"sec":0.0028,"prob":0.0067},"ntu":{"ds":0.1368,"algo":0.1905,"co":0.1607,"os":0.1603,"dm":0.1776,"la":0.1657,"prog":0.0017,"net":0.0,"sec":0.0045,"prob":0.0},"ntut":{"ds":0.1303,"algo":0.0929,"co":0.123,"os":0.0895,"dm":0.0221,"la":0.0,"prog":0.4172,"net":0.0841,"sec":0.0409,"prob":0.0}}}</script>
   <script>'use strict';
 
 const byId = id => document.getElementById(id);
@@ -475,11 +438,43 @@ const HC = {
   mathQueue: Promise.resolve(),
   retype(root) {
     const mathjax = window.MathJax;
-    if (!mathjax?.typesetPromise) return;
-    HC.mathQueue = HC.mathQueue
+    if (!mathjax?.typesetPromise) {
+      HC.markWide(root);
+      return;
+    }
+    return HC.mathQueue = HC.mathQueue
       .then(() => mathjax.startup.promise)
       .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .then(() => HC.markWide(root))
       .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  // 量測公式與表格：比容器寬才處理。區塊公式先縮字級（最小 70%）塞進容器，
+  // （手機 55%）仍放不下才加 .is-wide（才會出現捲軸）；其餘一律不捲動。
+  markWide(root = document) {
+    const blockOf = el => {
+      let node = el.parentElement;
+      while (node && getComputedStyle(node).display.startsWith('inline')) node = node.parentElement;
+      return node || document.body;
+    };
+    root.querySelectorAll('mjx-container, .table-scroll, .site-nav').forEach(el => {
+      if (!el.getClientRects().length) return;
+      el.classList.remove('is-wide');
+      const display = el.getAttribute('display') === 'true';
+      const minScale = innerWidth < 600 ? 0.55 : 0.7;
+      if (el.matches('mjx-container')) el.style.fontSize = '';
+      if (el.matches('mjx-container') && !display) {
+        const room = blockOf(el).clientWidth;
+        const width = el.getBoundingClientRect().width;
+        if (width > room + 2 && room / width >= minScale) el.style.fontSize = `${Math.floor(room / width * 98)}%`;
+        el.classList.toggle('is-wide', el.getBoundingClientRect().width > room + 2);
+        return;
+      }
+      if (display && el.scrollWidth > el.clientWidth + 2) {
+        const ratio = el.clientWidth / el.scrollWidth;
+        if (ratio >= minScale) el.style.fontSize = `${Math.floor(ratio * 98)}%`;
+      }
+      el.classList.toggle('is-wide', el.scrollWidth > el.clientWidth + 2);
+    });
   },
   saved(key) {
     try {
@@ -499,6 +494,20 @@ const HC = {
   },
 };
 
+let wideTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(wideTimer);
+  wideTimer = setTimeout(() => HC.markWide(), 150);
+});
+window.addEventListener('load', () => {
+  HC.markWide();
+  const nav = document.querySelector('.site-nav.is-wide');
+  const current = nav?.querySelector('[aria-current="page"]');
+  if (current) {
+    nav.scrollLeft = Math.max(0, current.getBoundingClientRect().right - nav.getBoundingClientRect().right + 12);
+  }
+});
+
 function revealMath(details) {
   const content = details.querySelector(':scope > .lazy-math');
   if (content) {
@@ -508,7 +517,10 @@ function revealMath(details) {
 }
 
 document.addEventListener('toggle', event => {
-  if (event.target.tagName === 'DETAILS' && event.target.open) revealMath(event.target);
+  if (event.target.tagName === 'DETAILS' && event.target.open) {
+    revealMath(event.target);
+    HC.markWide(event.target);
+  }
 }, true);
 
 function revealHash() {
@@ -530,14 +542,192 @@ function revealHash() {
       revealMath(details);
     }
     requestAnimationFrame(() => {
-      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top - 16);
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top
+        - parseInt(getComputedStyle(target).scrollMarginTop, 10));
     });
   }
 }
 
 window.addEventListener('hashchange', revealHash);
-window.addEventListener('load', () => HC.retype(byId('main')), { once: true });
-revealHash();
+window.addEventListener('load', () => {
+  HC.retype(byId('main'));
+  revealHash();
+}, { once: true });
+
+const schoolKey = 'cs-grad-exam:schools';
+const allSchools = Object.keys(pageData.schools);
+const schoolInputs = [...byId('school-picker').querySelectorAll('input[type="checkbox"]')];
+let pickedSchools = new Set();
+
+HC.selectedSchools = () => pickedSchools.size ? [...pickedSchools] : allSchools;
+HC.schoolCounts = topic => HC.selectedSchools().reduce(([hits, total], school) => {
+  const [schoolHits, schoolTotal] = topic.counts[school] || [0, 0];
+  return [hits + schoolHits, total + schoolTotal];
+}, [0, 0]);
+HC.rankTopics = (topics, fallback = false) => topics.map(topic => {
+  const [hits, total] = HC.schoolCounts(topic);
+  return { ...topic, hits, total, selectedRate: total ? hits / total : fallback ? topic.rate : 0 };
+}).sort((a, b) => b.selectedRate - a.selectedRate || b.points - a.points || a.id.localeCompare(b.id));
+HC.percent = rate => `${Math.round(rate * 100)}%`;
+
+function updateSchools() {
+  const selected = HC.selectedSchools();
+  for (const input of schoolInputs) input.checked = pickedSchools.has(input.value);
+  byId('school-count').textContent = pickedSchools.size && selected.length !== allSchools.length
+    ? (selected.length === 1 ? pageData.schools[selected[0]] : `${selected.length} 校`) : '全部';
+  for (const link of document.querySelectorAll('[data-nav-subject]')) {
+    const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
+    link.classList.toggle('no-exam', !hasExam);
+    link.title = hasExam ? '' : '你選的學校不考這科';
+  }
+  document.dispatchEvent(new Event('schoolschange'));
+}
+
+function readSchools() {
+  pickedSchools = new Set([...HC.saved(schoolKey)].filter(school => allSchools.includes(school)));
+  updateSchools();
+}
+
+for (const input of schoolInputs) {
+  input.addEventListener('change', () => {
+    if (input.checked) pickedSchools.add(input.value);
+    else pickedSchools.delete(input.value);
+    HC.save(schoolKey, pickedSchools);
+    updateSchools();
+  });
+}
+byId('schools-reset').addEventListener('click', () => {
+  pickedSchools.clear();
+  HC.save(schoolKey, pickedSchools);
+  updateSchools();
+});
+const picker = byId('school-picker');
+document.addEventListener('click', event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  }
+});
+readSchools();
+
+const reviewKey = 'cs-grad-exam:review-v2';
+const legacyKey = 'cs-grad-exam:wrong-v1';
+const notesKey = 'cs-grad-exam:notes-v2';
+const lastKey = 'cs-grad-exam:last-study';
+const dayMs = 86400000;
+
+function readLocal(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function readReview(fallback = {}) {
+  const saved = readLocal(reviewKey, fallback);
+  const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
+  const legacy = HC.saved(legacyKey);
+  if (legacy.size) {
+    for (const id of legacy) {
+      if (!Object.hasOwn(review, id)) review[id] = { streak: 0, due: Date.now() };
+    }
+    if (writeLocal(reviewKey, review)) {
+      try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+    }
+  }
+  return review;
+}
+
+let review = readReview();
+let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
+let last = readLocal(lastKey, null);
+HC.review = id => review[id] || null;
+HC.wrongCount = () => Object.keys(review).length;
+HC.isDue = id => Boolean(review[id] && review[id].due <= Date.now());
+HC.note = id => notes[id] || '';
+HC.saveNote = (id, value) => {
+  notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
+  return writeLocal(notesKey, notes);
+};
+HC.lastStudy = () => last;
+HC.remember = (href, label) => {
+  last = { href, label };
+  writeLocal(lastKey, last);
+};
+HC.markAnswer = (id, correct) => {
+  review = readReview(review);
+  if (correct) {
+    if (review[id]) {
+      const streak = review[id].streak + 1;
+      const interval = [null, 3, 7][streak];
+      if (interval) review[id] = { streak, due: Date.now() + dayMs * interval };
+      else delete review[id];
+    }
+  } else {
+    review[id] = { streak: 0, due: Date.now() + dayMs };
+  }
+  const stored = writeLocal(reviewKey, review);
+  document.dispatchEvent(new Event('reviewchange'));
+  return stored;
+};
+
+const dueFormat = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+HC.reviewButtons = (root, id) => {
+  const wrong = el('button', '答錯', 'btn');
+  const correct = el('button', '已熟', 'btn');
+  const status = el('span', '', 'small muted');
+  status.setAttribute('role', 'status');
+  root.dataset.reviewId = id;
+  root.replaceChildren(wrong, correct, status);
+  for (const [button, success] of [[wrong, false], [correct, true]]) {
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const stored = HC.markAnswer(id, success);
+      if (!stored) status.textContent += ' · 此瀏覽器目前無法保存';
+      if (success && !review[id]) status.textContent = stored ? '已熟' : '已熟 · 此瀏覽器目前無法保存';
+      correct.disabled = success; // Each attempt can advance the schedule once.
+    });
+  }
+  updateReviewButtons(root);
+};
+
+function updateReviewButtons(root) {
+  const id = root.dataset.reviewId;
+  const entry = review[id];
+  root.querySelector('button').setAttribute('aria-pressed', String(Boolean(entry)));
+  root.querySelector('[role="status"]').textContent = entry
+    ? (HC.isDue(id) ? '錯題本 · 已到期' : `錯題本 · ${dueFormat.format(entry.due)} 到期`) : '';
+}
+document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
+document.addEventListener('reviewchange', () => {
+  document.querySelectorAll('[data-review-id]').forEach(updateReviewButtons);
+});
+window.addEventListener('storage', event => {
+  if (event.key === schoolKey || event.key === null) readSchools();
+  if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
+    review = readReview();
+    document.dispatchEvent(new Event('reviewchange'));
+  }
+  if (event.key === lastKey) {
+    last = readLocal(lastKey, null);
+    document.dispatchEvent(new Event('laststudychange'));
+  }
+});
 
 function el(tag, value, className) {
   const node = document.createElement(tag);
@@ -547,104 +737,151 @@ function el(tag, value, className) {
 }
 
 (() => {
-  const yearFilter = byId('year-filter');
-  const heatCells = [...byId('overview-heatmap').querySelectorAll('tbody .heat')];
-  yearFilter.addEventListener('change', () => {
-    const period = yearFilter.value;
-    const [start, end] = pageData.periods[period];
-    pageData.heatmap[period].flat().forEach((count, i) => {
-      const ratio = count / (end - start + 1);
-      heatCells[i].textContent = count;
-      heatCells[i].dataset.level = Math.round(ratio * 5);
-      heatCells[i].title = `${(ratio * 100).toFixed(0)}%`;
-    });
-    byId('heat-status').textContent = `目前顯示 ${start}–${end} 學年`;
-  });
-  yearFilter.dispatchEvent(new Event('change'));
+  const topicLink = (topic, text = topic.name) => {
+    const link = el('a', text);
+    link.href = `${topic.subject}.html#${topic.id}`;
+    return link;
+  };
+
+  function renderTopics() {
+    const ranked = HC.rankTopics(pageData.topics).filter(topic => topic.total && topic.hits);
+    const must = ranked.filter(topic => topic.selectedRate >= pageData.mustRate).slice(0, 20);
+    const body = document.querySelector('#top-topics tbody');
+    body.replaceChildren(...must.map(topic => {
+      const row = el('tr');
+      row.dataset.topicId = topic.id;
+      const name = el('th');
+      name.scope = 'row';
+      name.append(topicLink(topic));
+      row.append(name, el('td', pageData.short[topic.subject]), el('td', HC.percent(topic.selectedRate)),
+        el('td', HC.percent(topic.points)));
+      return row;
+    }));
+    body.closest('.table-scroll').hidden = !must.length;
+    byId('top-empty').hidden = Boolean(must.length);
+    // 期望得分：出現率 × 科內配分占比 × 這科在所選學校的平均總配分占比，避免考點少的加考科目排到最前面
+    const selected = HC.selectedSchools();
+    const weight = subject => selected.reduce((sum, school) => sum + (pageData.subjectShare[school]?.[subject] || 0), 0);
+    const value = topic => topic.selectedRate * topic.points * weight(topic.subject);
+    const today = [...ranked].sort((a, b) => value(b) - value(a)).slice(0, 3);
+    byId('today-topics').replaceChildren(...today.map(topic => {
+      const item = el('li');
+      item.append(el('span', pageData.short[topic.subject], 'topic-subject'), topicLink(topic));
+      return item;
+    }));
+    HC.markWide();
+  }
+
+  function renderShortcuts() {
+    const last = HC.lastStudy();
+    const resume = byId('resume-study');
+    resume.href = last?.href || 'quiz.html';
+    resume.textContent = last ? '繼續上次' : '開始自測';
+    resume.title = last?.label || '';
+    byId('redo-wrong').textContent = `重做錯題（${HC.wrongCount()}）`;
+  }
 
   const key = 'cs-grad-exam:sprint-v2';
   const done = HC.saved(key);
-  const day = 86400000;
   const deadline = Date.parse(pageData.deadline);
   const parts = new Intl.DateTimeFormat('en', {
     timeZone: 'Asia/Taipei', year: 'numeric', month: 'numeric', day: 'numeric',
   }).formatToParts(new Date());
   const local = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
   const today = Date.UTC(local.year, local.month - 1, local.day);
-  const remaining = Math.max(0, Math.round((deadline - today) / day));
-  const weeks = Math.ceil(remaining / 7);
-  const weeksRoot = byId('sprint-weeks');
-  const status = byId('sprint-status');
-  if (weeks === 0) {
-    status.textContent = '已到衝刺終點。可到混題自測複習錯題。';
-    return;
-  }
-
-  // 準備方向的排程區塊（第 1 週…第 9 週之後）對應到實際剩下的週數。
-  // 週數不夠時：最後兩個區塊（模擬、錯題重做）各保留一週，前面的讀書區塊依序合併到其餘週。
+  const remaining = Math.max(0, Math.round((deadline - today) / dayMs));
+  byId('days-left').textContent = remaining;
   const blocks = pageData.schedule;
-  const plan = Array.from({ length: weeks }, () => ({ titles: [], tasks: [] }));
-  const tail = Math.min(2, blocks.length, Math.max(0, weeks - 1));
+  // Keep the v1 eight-week plan on fixed dates so the current week advances with the calendar.
+  const weeks = Math.max(1, blocks.length - 1);
+  const weeksLeft = Math.min(weeks, Math.ceil(remaining / 7));
+  const current = weeks - weeksLeft;
+  const tail = Math.min(2, Math.max(0, weeks - 1));
   const head = blocks.length - tail;
-  const headWeeks = weeks - tail;
-  blocks.forEach((block, b) => {
-    let w;
-    if (weeks >= blocks.length) w = b;
-    else if (b < head) w = Math.floor(b * headWeeks / head);
-    else w = weeks - tail + (b - head);
-    plan[w].titles.push(block.title.replace(/^第\s*[0-9]+\s*週(之後)?[：:]\s*/, ''));
-    block.items.forEach((text, i) => plan[w].tasks.push({ id: `b${b}-${i}`, text, href: null }));
-  });
-  // 週數多於排程時，多出的週沿用最後一個區塊（錯題與必考重做）。
-  for (let w = blocks.length; w < weeks; w++) {
-    plan[w].titles.push('錯題與必考重做');
-    plan[w].tasks.push({ id: `extra-${weeks - w}`, text: '重做錯題，並把必考考點再驗收一次', href: 'quiz.html' });
+  const format = new Intl.DateTimeFormat('zh-TW', { timeZone: 'UTC', month: 'numeric', day: 'numeric' });
+
+  function taskText(task, prefix) {
+    const text = el('span');
+    task.parts.forEach(([label, href]) => {
+      if (!href) {
+        text.append(label);
+        return;
+      }
+      const link = el('a', label);
+      link.href = href;
+      text.append(link);
+    });
+    if (prefix) text.id = prefix;
+    return text;
   }
 
-  const format = new Intl.DateTimeFormat('zh-TW', { timeZone: 'UTC', month: 'numeric', day: 'numeric' });
-  const total = plan.flatMap(p => p.tasks).length;
-  function showProgress(stored = true) {
-    const completed = plan.flatMap(p => p.tasks).filter(task => done.has(task.id)).length;
-    status.textContent = `還有 ${remaining} 天（${weeks} 週）・已完成 ${completed}／${total} 項`
-      + (stored ? '' : '・此瀏覽器目前無法保存進度');
-  }
-  for (const [index, { titles, tasks }] of plan.entries()) {
-    const finish = deadline - (weeks - 1 - index) * 7 * day;
-    const start = Math.max(today, finish - 7 * day);
-    const card = el('article', undefined, 'info-card');
-    const heading = el('h3', `第 ${index + 1} 週`);
-    heading.style.margin = '0';
-    card.append(heading, el('p', `${format.format(start)}–${format.format(finish - day)}`, 'dates'));
-    if (titles.length) card.append(el('p', titles.join('；'), 'muted'));
+  function renderWeek() {
+    const root = byId('sprint-weeks');
+    const status = byId('sprint-status');
+    root.replaceChildren();
+    const selected = HC.selectedSchools();
+    if (!weeksLeft) {
+      status.textContent = '已到衝刺終點。可重做錯題，複習必考考點。';
+      return;
+    }
+    const tasks = [];
+    const titles = [];
+    blocks.forEach((block, index) => {
+      const week = index < head ? Math.floor(index * (weeks - tail) / head) : weeks - tail + index - head;
+      if (week !== current) return;
+      titles.push(block.title.replace(/^第\s*\d+\s*週(之後)?[：:]\s*/, ''));
+      block.items.forEach((task, i) => {
+        if (!task.subject || pageData.offered[task.subject]?.some(school => selected.includes(school))) {
+          tasks.push({ ...task, id: `b${index}-${i}` });
+        }
+      });
+    });
+
+    const end = deadline - (weeksLeft - 1) * 7 * dayMs;
+    const card = el('article');
+    card.append(el('p', `第 ${current + 1} 週 · ${format.format(end - 7 * dayMs)}–${format.format(end - dayMs)}`, 'dates'),
+      el('p', titles.join('、'), 'week-focus'));
     const list = el('ul');
+    const progress = (stored = true) => {
+      const completed = tasks.filter(task => done.has(task.id)).length;
+      status.textContent = `已完成 ${completed}／${tasks.length} 項` + (stored ? '' : ' · 此瀏覽器目前無法保存');
+    };
     for (const task of tasks) {
-      const item = el('li');
+      const row = el('li');
       const input = el('input');
+      const label = taskText(task, `task-${task.id}`);
       input.type = 'checkbox';
-      input.id = `task-${task.id}`;
+      input.setAttribute('aria-labelledby', label.id);
       input.checked = done.has(task.id);
       input.addEventListener('change', () => {
         if (input.checked) done.add(task.id);
         else done.delete(task.id);
-        showProgress(HC.save(key, done));
+        progress(HC.save(key, done));
       });
-      const label = el('label', task.text);
-      label.htmlFor = input.id;
-      const text = el('span');
-      text.append(label);
-      if (task.href) {
-        const link = el('a', '前往 ↗');
-        link.href = task.href;
-        link.setAttribute('aria-label', `前往 ${task.text}`);
-        text.append(link);
-      }
-      item.append(input, text);
-      list.append(item);
+      row.append(input, label);
+      list.append(row);
     }
-    card.append(list);
-    weeksRoot.append(card);
+    if (tasks.length) card.append(list);
+    else card.append(el('p', '本週可練習目標學校的考古題。', 'muted'));
+    root.append(card);
+    progress();
   }
-  showProgress();
+
+  byId('weekly-guide').hidden = !pageData.fixed.length;
+  for (const task of pageData.fixed) {
+    const item = el('li');
+    item.append(taskText(task));
+    byId('weekly-fixed').append(item);
+  }
+  document.addEventListener('schoolschange', () => {
+    renderTopics();
+    renderWeek();
+  });
+  document.addEventListener('reviewchange', renderShortcuts);
+  document.addEventListener('laststudychange', renderShortcuts);
+  renderTopics();
+  renderShortcuts();
+  renderWeek();
 })();
 </script>
 </body>

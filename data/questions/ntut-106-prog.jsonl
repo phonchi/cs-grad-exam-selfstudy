@@ -1,0 +1,34 @@
+{"paper_id": "ntut-106-prog", "qno": "1(1)", "points": 2, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "求折半且帶對數項的遞迴式上界"}
+{"paper_id": "ntut-106-prog", "qno": "1(2)", "points": 2, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "求每步加上倒數項的遞迴式上界"}
+{"paper_id": "ntut-106-prog", "qno": "1(3)", "points": 2, "format": "short", "topics": ["algo.dc.select"], "scope": "in", "difficulty": 1, "summary": "未排序集合找中位數的最佳漸近時間"}
+{"paper_id": "ntut-106-prog", "qno": "1(4)", "points": 2, "format": "short", "topics": ["ds.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "寫出廣度優先搜尋的漸近執行時間"}
+{"paper_id": "ntut-106-prog", "qno": "2(1)", "points": 2, "format": "tf", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 1, "summary": "判斷 NP-complete 是否代表問題無解"}
+{"paper_id": "ntut-106-prog", "qno": "2(2)", "points": 2, "format": "tf", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "判斷 Prim 是否可能比 Kruskal 快"}
+{"paper_id": "ntut-106-prog", "qno": "2(3)", "points": 2, "format": "tf", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷歸約方向與 NP-hard 的推論是否成立"}
+{"paper_id": "ntut-106-prog", "qno": "2(4)", "points": 2, "format": "tf", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "判斷正權有向圖單對最短路徑的時間界"}
+{"paper_id": "ntut-106-prog", "qno": "3(1)", "points": 4, "format": "design", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "寫出最大堆積向下與向上調整的演算法"}
+{"paper_id": "ntut-106-prog", "qno": "3(2)", "points": 4, "format": "design", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "寫出堆積式優先佇列的插入與刪除最大值"}
+{"paper_id": "ntut-106-prog", "qno": "4", "points": 6, "format": "design", "topics": ["algo.graph.traversal", "ds.tree.binary"], "scope": "in", "difficulty": 3, "summary": "設計線性時間前處理，使祖先查詢為常數時間"}
+{"paper_id": "ntut-106-prog", "qno": "5-1", "points": 3, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 1, "summary": "追蹤遞迴階乘函式的回傳值"}
+{"paper_id": "ntut-106-prog", "qno": "5-2", "points": 3, "format": "code", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "enum 常數值與遞增後參與整數運算的結果"}
+{"paper_id": "ntut-106-prog", "qno": "5-3", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "追蹤 do-while 逐位取餘數並提早 break"}
+{"paper_id": "ntut-106-prog", "qno": "5-4", "points": 3, "format": "code", "topics": ["prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "strcpy、巢狀 strcat 後 strcmp 的回傳值"}
+{"paper_id": "ntut-106-prog", "qno": "5-5", "points": 3, "format": "code", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "陣列指標加減位移後兩指標相減的結果"}
+{"paper_id": "ntut-106-prog", "qno": "5-6", "points": 3, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "連續位元複合指定運算後的值"}
+{"paper_id": "ntut-106-prog", "qno": "5-7", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "沒有 break 的 switch 一路落下後的結果"}
+{"paper_id": "ntut-106-prog", "qno": "5-8", "points": 3, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "回傳後置遞增運算式的值"}
+{"paper_id": "ntut-106-prog", "qno": "5-9", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "while 迴圈倍增到不小於參數的值"}
+{"paper_id": "ntut-106-prog", "qno": "5-10", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "追蹤試除法質數判斷函式的回傳值"}
+{"paper_id": "ntut-106-prog", "qno": "6-1", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "建構含指標成員的物件後取兩成員之和"}
+{"paper_id": "ntut-106-prog", "qno": "6-2", "points": 3, "format": "code", "topics": ["prog.memory.pointers", "prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "指標成員改指向自身資料成員後的加總"}
+{"paper_id": "ntut-106-prog", "qno": "6-3", "points": 3, "format": "code", "topics": ["prog.memory.lifetime", "prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "重新配置指標成員後資料成員是否受影響"}
+{"paper_id": "ntut-106-prog", "qno": "6-4", "points": 3, "format": "code", "topics": ["prog.memory.lifetime", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "動態陣列經迴圈填值後取指定索引"}
+{"paper_id": "ntut-106-prog", "qno": "6-5", "points": 3, "format": "code", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "指標成員位移後解參考與資料成員相加"}
+{"paper_id": "ntut-106-prog", "qno": "6-6", "points": 3, "format": "code", "topics": ["prog.oop.class", "prog.functions.generic"], "scope": "in", "difficulty": 3, "summary": "多載函式傳值觸發自訂複製建構子後的結果"}
+{"paper_id": "ntut-106-prog", "qno": "7-1", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "由呼叫處推出成員函式的名稱與宣告"}
+{"paper_id": "ntut-106-prog", "qno": "7-2", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "補上介面類別的純虛擬函式宣告"}
+{"paper_id": "ntut-106-prog", "qno": "7-3", "points": 3, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "依預期輸出推出分支應回傳的代碼"}
+{"paper_id": "ntut-106-prog", "qno": "7-4", "points": 3, "format": "fill", "topics": ["prog.oop.class", "prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "補上指向介面類別的指標成員宣告"}
+{"paper_id": "ntut-106-prog", "qno": "7-5", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "補上透過指標呼叫的成員函式與引數"}
+{"paper_id": "ntut-106-prog", "qno": "7-6", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "補上 setter 內指定給指標成員的參數"}
+{"paper_id": "ntut-106-prog", "qno": "8", "points": 4, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 2, "summary": "依程式補完類別圖的屬性、操作與關係", "flags": ["ocr_figure"]}

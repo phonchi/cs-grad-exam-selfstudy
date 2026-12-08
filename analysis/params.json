@@ -16,5 +16,12 @@
   "A",
   "B",
   "U"
- ]
+ ],
+ "derive_subjects": [
+  "prog",
+  "net",
+  "sec",
+  "prob"
+ ],
+ "derive_min_points": 5
 }

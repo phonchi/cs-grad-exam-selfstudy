@@ -6,8 +6,8 @@
 {"paper_id": "nccu-107-os", "qno": "2(4)", "points": 4, "format": "short", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "說明最早期限優先排程如何決定優先順序", "flags": ["points_split"]}
 {"paper_id": "nccu-107-os", "qno": "3", "points": 8, "format": "code", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "用二元與計數號誌補完有界緩衝區的生產者消費者程式"}
 {"paper_id": "nccu-107-os", "qno": "4", "points": 10, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "畫圖比較 Android 與 iOS 的核心、服務、函式庫與介面層"}
-{"paper_id": "nccu-107-os", "qno": "5(1)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 2, "summary": "解釋安全程式設計及硬體如何防護緩衝區溢位攻擊", "flags": ["points_split"]}
-{"paper_id": "nccu-107-os", "qno": "5(2)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "說明密碼鹽值的用途、存放位置及驗證時的用法", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "5(1)", "points": 5, "format": "short", "topics": ["sec.threat.implementation"], "scope": "in", "difficulty": 2, "summary": "解釋安全程式設計及硬體如何防護緩衝區溢位攻擊", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "5(2)", "points": 5, "format": "short", "topics": ["sec.basic.identity"], "scope": "in", "difficulty": 1, "summary": "說明密碼鹽值的用途、存放位置及驗證時的用法", "flags": ["points_split"]}
 {"paper_id": "nccu-107-os", "qno": "6(1)", "points": 5, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由頁面大小與虛實位址容量算出頁數、位元數和頁框數", "flags": ["points_split"]}
 {"paper_id": "nccu-107-os", "qno": "6(2)", "points": 5, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "用有效存取時間的上限推算最低 TLB 命中率", "flags": ["points_split"]}
 {"paper_id": "nccu-107-os", "qno": "6(3)", "points": 5, "format": "calc", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "由需求分頁的缺頁機率與服務成本求有效存取時間", "flags": ["points_split"]}

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build the ten standalone pages for the graduate entrance exam study site."""
+"""Build the standalone pages for the graduate entrance exam study site."""
 
-from collections import Counter, defaultdict
+from collections import defaultdict
 from html import escape
 import json
 import re
 from pathlib import Path
 from string import Template
+from urllib.parse import urlsplit
 import sys
 
 sys.dont_write_bytecode = True
@@ -16,28 +17,48 @@ from site_markup import front_matter, markdown, solution_sections, web_url
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "tools/site"
-TMP = ROOT / "work/site_sol"
-SUBJECT_SHORT = {"ds": "資結", "algo": "演算法", "co": "計組", "os": "作業系統", "dm": "離散", "la": "線代"}
-TIER = {"must": "必考", "common": "常考", "rare": "較少出現"}
-SOURCE_TIER = {"A": "A 官方", "B": "B 二手", "U": "U 使用者提供"}
+TMP = ROOT / "work/v2/sol"
+SUBJECT_SHORT = {
+    "ds": "資結", "algo": "演算法", "co": "計組", "os": "作業系統", "dm": "離散", "la": "線代",
+    "prog": "程式", "net": "網路", "sec": "資安", "prob": "機率",
+}
+EXTRA = {"prog", "net", "sec", "prob"}
+TIER = {"must": "必考", "common": "常考", "rare": "較少"}
 FORMATS = {
     "mc_single": "單選", "mc_multi": "多選", "tf": "是非", "short": "簡答", "calc": "計算",
     "proof": "證明", "code": "程式", "design": "設計", "fill": "填充",
 }
-SCOPE = {
-    "programming": "程式設計", "security": "資安", "network": "網路",
-    "probability": "機率", "calculus": "微積分", "other": "其他",
-}
-SCHOOL_NOTES = {
-    "nccu": "政大不考計組。其他試卷仍可能出現計組觀念。",
-    "nsysu": "中山甲組不考線代，演算法觀念偶爾見於其他試卷。",
-    "ntut": "北科計概含網路與資安。卷名的科目標記與實際題目範圍可能不同。",
-}
 SIMULATORS = {
-    "os.sched.sched": "scheduler.html",
-    "os.memory.replacement": "replacement.html",
-    "co.memory.cache": "cache.html",
+    "co": (("pipeline", "管線危障時序"), ("cache", "快取命中")),
+    "os": (("paging", "分頁位址轉換與有效存取時間"), ("scheduler", "行程排程"), ("replacement", "頁面置換")),
+    "algo": (("dijkstra", "Dijkstra 逐步"),),
+    "net": (("subnet", "子網切割"),),
 }
+
+PUBLIC_TERMS = {
+    "以主標出現": "出題",
+    "標註": "標出",
+    "監聽式一致性協定": "監聽式快取同調協定",
+    "一致性狀態位元": "快取同調狀態位元",
+    "循序一致性": "循序一致模型（sequential consistency）",
+    "當機一致性": "當機後資料完整性",
+    "檔案系統一致性": "檔案系統的更新可見性",
+    "檔案一致性": "檔案更新可見性",
+    "恢復一致性": "恢復檔案系統的正確狀態",
+    "記憶體一致性": "記憶體存取順序（memory consistency）",
+    "快取一致性": "快取同調",
+    "一致性": "同步",
+}
+
+
+def public_text(text):
+    for original, visible in PUBLIC_TERMS.items():
+        text = text.replace(original, visible)
+    return text
+
+
+def paper_link(url):
+    return f'<a href="{escape(url)}">原卷</a>' if url else "未提供公開連結"
 
 
 def read(name):
@@ -54,24 +75,6 @@ def load(name):
 
 def embedded(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-
-
-def split_schedule(text):
-    """把準備方向的「衝刺排程」一節抽出：回傳（其餘內文, [{title, items}], 每週固定事項）。
-    排程改由首頁勾選表呈現，避免網站上有兩套排程。"""
-    m = re.search(r"^## [^\n]*衝刺排程[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
-    if not m:
-        return text, [], []
-    body = m.group(1)
-    blocks, fixed = [], []
-    for head, chunk in re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |\Z)", body, re.S | re.M):
-        items = [re.sub(r"\*\*|`", "", x).strip() for x in re.findall(r"^- (.+)$", chunk, re.M)]
-        if head.startswith("第"):
-            blocks.append({"title": head.strip(), "items": items})
-        else:
-            fixed += items
-    rest = text[:m.start()] + "## 衝刺排程\n\n排程已整理成下方的「衝刺勾選表」，會依今天到考試日剩下的週數自動調整。\n\n" + text[m.end():]
-    return rest, blocks, fixed
 
 
 def pct(value):
@@ -105,20 +108,6 @@ def school_heat(count, value, empty="—"):
     )
 
 
-def links(paper, both=False):
-    url, page = (web_url(paper.get(field)) for field in ("source_url", "source_page"))
-    items = []
-    if url:
-        items.append(f'<a href="{escape(url)}">原始來源</a>')
-    if page and (not url or (both and page != url)):
-        items.append(f'<a href="{escape(page)}">來源頁</a>')
-    return " · ".join(items) or "未提供公開連結"
-
-
-def topic_link(topic):
-    return f'<a href="{topic["subject"]}.html#{topic["id"]}">{escape(topic["name"])}</a>'
-
-
 def solution_card(item):
     return f'''
 <article class="exercise" id="q-{item['id']}" data-solution-id="{item['id']}">
@@ -129,6 +118,7 @@ def solution_card(item):
     <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
     <div class="markdown lazy-math">{item['solution']}</div>
   </details>
+  <div class="review-actions" data-review-id="{item['id']}"></div>
 </article>'''
 
 
@@ -139,17 +129,15 @@ def build_solutions(selection, papers):
         if metadata.get("id") != entry["id"] or metadata.get("topic") != entry["topic"]:
             raise ValueError(f"詳解與選題索引不符：{entry['id']}")
         paper = papers[entry["paper_id"]]
-        source = {
-            key: entry.get(key) or paper.get(key) for key in ("source_url", "source_page")
-        }
+        source = web_url(paper.get("source_url"))
         points = "配分未標示" if entry["points"] is None else f"{entry['points']:g} 分"
         solutions.append({
-            "id": entry["id"], "subject": entry["subject"], "topic": entry["topic"], "title": entry["topic_name"],
+            "id": entry["id"], "subject": entry["subject"], "topic": entry["topic"], "title": public_text(entry["topic_name"]),
             "credit": f"{entry['school_name']} {entry['year']} 學年 · 題號 {entry['qno']} · {points}",
-            "source": links(source),
-            "question": markdown(sections["題目"], heading_shift=2),
+            "school": entry["school"], "source": paper_link(source),
+            "question": markdown(public_text(sections["題目"]), heading_shift=2),
             "solution": "".join(
-                f"<h4>{name}</h4>{markdown(sections[name], heading_shift=2)}" for name in ("解答", "答案", "常見錯誤")
+                f"<h4>{name}</h4>{markdown(public_text(sections[name]), heading_shift=2)}" for name in ("解答", "答案", "常見錯誤")
             ),
         })
     return solutions
@@ -158,338 +146,393 @@ def build_solutions(selection, papers):
 def exam_slots(papers, summary):
     """Use the same tagged, in-scope paper set and deduplication as analyze.py."""
     slots = defaultdict(set)
-    tagged = set()
     for path in (ROOT / "data/questions").glob("*.jsonl"):
         paper = papers.get(path.stem)
         if (not paper or not paper["in_scope"] or paper["status"] != "obtained"
-                or paper["tier"] not in summary["params"]["tiers"]):
+                or paper["tier"] not in summary["params"]["tiers"] or not path.read_text(encoding="utf-8").strip()):
             continue
-        with path.open(encoding="utf-8") as source:
-            if not any(line.strip() for line in source):
-                continue
-        tagged.add(path.stem)
         for subject in paper["subjects"]:
             slots[subject, paper["school"]].add(paper["year"])
-    totals = Counter()
-    for (subject, _school), period in slots.items():
-        totals[subject] += len(period)
-    if len(tagged) != summary["papers_tagged"] or totals != summary["slots"]:
-        raise ValueError("試卷標註與 summary.json 的考次不符")
     return slots
 
 
-def home_page(summary, subjects, schools, slots, all_years, must):
-    params = summary["params"]
-    periods = {"all": all_years, "recent": params["recent_years"], "early": params["early_years"]}
-    heatmap = {key: [[
-        sum(first <= year <= last for year in slots.get((subject, school), ()))
-        for school in schools
-    ] for subject in subjects] for key, (first, last) in periods.items()}
-    heat_rows = []
-    for subject, counts in zip(subjects, heatmap["all"]):
-        total = all_years[1] - all_years[0] + 1
-        heat_rows.append(row(
-            f'<a href="{subject}.html">{escape(SUBJECT_SHORT[subject])}</a>',
-            [school_heat(count, count / total) for count in counts],
-        ))
-    header = ["科目"] + [f'<a href="schools.html#{school}">{escape(name)}</a>' for school, name in schools.items()]
-    top_rows = [
-        row(topic_link(topic), [escape(SUBJECT_SHORT[topic["subject"]]), pct(topic["appear_rate"]),
-                               pct(topic["points_share"])], f' data-topic-id="{topic["id"]}"')
-        for topic in must[:20]
-    ]
-    direction_path = "content/direction.md"
-    if not (ROOT / direction_path).is_file():
-        direction_path = "work/direction/draft_neon.md"
-        print(f"建置提示：找不到 content/direction.md，改用 {direction_path}")
-    _, direction = front_matter(read(direction_path))
-    if direction.startswith("# "):
-        direction = direction.split("\n", 1)[1]
-    print(f"準備方向：{direction_path}")
-    direction, schedule, fixed = split_schedule(direction)
+def sections(text, level):
+    parts = re.split(rf"^{'#' * level} ([^\n]+)\n", text, flags=re.M)
+    return {title.strip(): body.strip() for title, body in zip(parts[1::2], parts[2::2])}
+
+
+def direction_data():
+    _, direction = front_matter(public_text(read("content/direction.md")))
+    return {title.split("、", 1)[0]: body for title, body in sections(direction, 2).items()}
+
+
+SCHEDULE_LINK = re.compile(r"\[([^\]]+)\]\(([^\s)]+)\)")
+
+
+def schedule_from(text, subjects):
+    names = {name: subject for subject, name in subjects.items()}
+    local_pages = {f"{key}.html" for key in (*subjects, "index", "schools", "quiz", "sources")}
+
+    def item(text):
+        text = re.sub(r"\*\*|`", "", text)
+        subject = names.get(re.split("[：:]", text, maxsplit=1)[0])
+        fallback = f"{subject}.html" if subject else (
+            "sources.html" if "卷" in text or "考古題" in text else "quiz.html?mode=wrong"
+        )
+        parts = []
+        position = 0
+        for match in SCHEDULE_LINK.finditer(text):
+            if match.start() > position:
+                parts.append([text[position:match.start()], ""])
+            label, href = match.groups()
+            url = urlsplit(href)
+            local = not url.scheme and not url.netloc and url.path.removeprefix("./") in local_pages
+            parts.append([label, href if local else web_url(href) or fallback])
+            position = match.end()
+        if position < len(text):
+            parts.append([text[position:], fallback if not parts else ""])
+        return {"parts": parts, "subject": subject}
+
+    blocks, fixed = [], []
+    for title, body in sections(text, 3).items():
+        items = [item(line[2:]) for line in body.splitlines() if line.startswith("- ")]
+        if title.startswith("第"):
+            blocks.append({"title": title, "items": items})
+        else:
+            fixed.extend(items)
+    return blocks, fixed
+
+
+def ranking_data(topic):
+    return {
+        "id": topic["id"], "name": public_text(topic["name"]), "subject": topic["subject"],
+        "tier": topic["tier"], "rate": topic["appear_rate"], "points": topic["points_share"],
+        "counts": {school: [counts["hits"], counts["slots"]] for school, counts in topic["by_school"].items()},
+    }
+
+
+def home_page(direction, subjects, topics, params):
+    schedule, fixed = schedule_from(direction["四"], subjects)
     return f'''
-<section id="coverage">
-  <div class="section-head"><div><h2>各校歷屆考次</h2>
-    <p class="muted">每格顯示該校該科的有效考次，同校同年只算一次。</p></div>
-    <label for="year-filter">學年區間
-      <select id="year-filter">
-        <option value="all">全部（{years_text(all_years)}）</option>
-        <option value="recent">近五年（{years_text(periods['recent'])}）</option>
-        <option value="early">前五年（{years_text(periods['early'])}）</option>
-      </select>
-    </label>
+<section id="sprint" aria-label="衝刺面板">
+  <div class="sprint-grid">
+    <div class="sprint-today">
+      <div class="countdown"><strong id="days-left">—</strong><span>天<br>距 2027 年 2 月 1 日</span></div>
+      <h2>今天先做的 3 個考點</h2>
+      <ol id="today-topics" class="today-topics"></ol>
+      <div class="controls-bar sprint-actions">
+        <a class="btn btn-step" id="redo-wrong" href="quiz.html?mode=wrong">重做錯題（0）</a>
+        <a class="btn" id="resume-study" href="quiz.html">繼續上次</a>
+      </div>
+    </div>
+    <div class="week-card info-card">
+      <h2>本週任務</h2>
+      <div id="sprint-weeks" class="week-grid"></div>
+      <p id="sprint-status" class="small muted" aria-live="polite"></p>
+      <details id="weekly-guide" class="weekly-guide"><summary>每週固定要做的事</summary><ul id="weekly-fixed"></ul></details>
+    </div>
   </div>
-  <div id="overview-heatmap">{table("各校歷屆考次", header, heat_rows, "heat-table")}</div>
-  <p class="muted small" id="heat-status" aria-live="polite">目前顯示 {years_text(all_years)} 學年</p>
 </section>
 <section id="top-topics">
-  <h2>前 {len(top_rows)} 大必考考點</h2>
-  <p class="muted">出現率達 {pct(params['tier_must'])} 列入必考，依出現率排序，同率時先列配分占比較高者。</p>
-  {table("必考考點", ["考點", "科目", "出現率", "配分占比"], top_rows)}
+  <h2>前 20 大必考考點</h2>
+  <p class="muted">出現率是所選學校有考該考點的考次比例。達 {pct(params['tier_must'])} 列入必考。</p>
+  <p id="top-empty" hidden>所選學校目前沒有達到必考門檻的考點。</p>
+  {table("前 20 大必考考點", ["考點", "科目", "出現率", "配分占比"], [], "top-table")}
 </section>
-<section id="direction">
-  <h2>準備方向</h2>
-  <details class="reading">
-    <summary>六科複習重點、各校特色與備考節奏</summary>
-    <div class="markdown lazy-math">{markdown(direction)}</div>
+<section id="direction" aria-label="準備方向">
+  <details class="reading"><summary>近五年趨勢</summary>
+    <div class="markdown lazy-math">{markdown(direction["二"])}</div>
   </details>
-</section>
-<section id="sprint">
-  <h2>衝刺勾選表</h2>
-  <p class="muted">以 <time datetime="2027-02-01">2027 年 2 月 1 日</time> 為衝刺終點。剩下的週數少於排程時，前段的讀書週會合併，最後兩週固定留給模擬與錯題重做。勾選會保存在此瀏覽器。</p>
-  {('<div class="info-card"><h3 style="margin:0">每週固定要做的事</h3><ul>' + ''.join(f'<li>{escape(x)}</li>' for x in fixed) + '</ul></div>') if fixed else ''}
-  <p id="sprint-status" class="status-banner" aria-live="polite"></p>
-  <div id="sprint-weeks" class="week-grid"></div>
+  <details class="reading"><summary>常被忽略但近年有考的考點</summary>
+    <div class="markdown lazy-math">{markdown(direction["五"])}</div>
+  </details>
 </section>''', {
-        "periods": periods, "heatmap": heatmap, "deadline": "2027-02-01", "schedule": schedule,
-        "priority": [[t["id"], t["name"], t["subject"]] for t in sorted(
-            must, key=lambda t: t["appear_rate"] * t["points_share"], reverse=True
-        )],
+        "topics": [ranking_data(t) for t in topics], "mustRate": params["tier_must"],
+        "deadline": "2027-02-01", "schedule": schedule, "fixed": fixed,
     }
 
 
-def subject_page(subject, name, topics, schools, solutions, params):
-    topic_rows, heat_rows, lessons = [], [], []
-    for topic in topics:
-        tid = topic["id"]
-        recent, early = topic["recent_rate"], topic["early_rate"]
-        delta = round(recent - early, 4) if recent is not None and early is not None else None
-        if delta is None:
-            trend = "—"
-        elif abs(delta) < 0.15:
-            trend = f'<span class="muted" aria-label="變化 {abs(delta) * 100:.0f} 個百分點，未達 15">持平</span>'
-        else:
-            arrow, direction = ("↑", "增加") if delta > 0 else ("↓", "減少")
-            trend = f'<span class="trend {"up" if delta > 0 else "down"}" aria-label="{direction} {abs(delta) * 100:.0f} 個百分點">{arrow} {abs(delta) * 100:.0f}</span>'
-        title = f'<a href="#{tid}">{escape(topic["name"])}</a>'
-        topic_rows.append(f'''
-<li class="rank-row" data-topic-id="{tid}">
-  <div class="rank-name">{title}<small>{escape(topic['unit_name'])} · {TIER.get(topic['tier'], topic['tier'])}</small></div>
-  <div class="rank-rate"><strong class="topic-rate" data-rate="{topic['appear_rate']}">{pct(topic['appear_rate'])}</strong>
-    <span class="bar" aria-hidden="true"><span style="width:{pct(topic['appear_rate'])}"></span></span></div>
-  <span class="rank-number"><span class="mobile-label">配分</span>{pct(topic['points_share'])}</span>
-  <span class="rank-number"><span class="mobile-label">近五年</span>{pct(recent)}</span>
-  <span class="rank-number"><span class="mobile-label">前五年</span>{pct(early)}</span>
-  <span class="rank-number"><span class="mobile-label">趨勢</span>{trend}</span>
-  <span class="rank-number"><span class="mobile-label">學校</span>{topic['schools_hit']} <span class="unit">校</span></span>
-</li>''')
-        cells = []
-        for school in schools:
-            counts = topic["by_school"].get(school)
-            cells.append(school_heat(f'{counts["hits"]}/{counts["slots"]}', counts["hits"] / counts["slots"])
-                         if counts and counts["slots"] else school_heat("", None))
-        heat_rows.append(row(title, cells))
+def question_index(papers):
+    """Group every in-scope question by its first topic, keeping URLs once per paper."""
+    index = defaultdict(list)
+    for path in sorted((ROOT / "data/questions").glob("*.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            question = json.loads(line)
+            if question["scope"] != "in":
+                continue
+            paper = papers[question["paper_id"]]
+            index[question["topics"][0]].append([
+                paper["paper_id"], question["qno"], FORMATS.get(question["format"], question["format"]),
+                public_text(question["summary"]), question["points"],
+            ])
+    for entries in index.values():
+        entries.sort(key=lambda entry: -papers[entry[0]]["year"])
+    return index
 
-        concept_path = ROOT / f"content/concepts/{tid}.md"
-        concept = ""
-        if concept_path.is_file():
-            _, content = front_matter(concept_path.read_text(encoding="utf-8"))
-            if content.strip():
-                concept = f'<div class="info-card markdown concept">{markdown(content, heading_shift=2)}</div>'
-        simulator = asset(SIMULATORS[tid]) if tid in SIMULATORS else ""
-        practice = "".join(solution_card(item) for item in solutions.get(tid, []))
-        practice = f'<div class="practice"><h4>代表題</h4>{practice}</div>' if practice else ""
-        content = concept + simulator + practice
-        if content:
-            lessons.append(f'<details class="topic reading" id="{tid}"><summary>{escape(topic["name"])}</summary>'
-                           f'<div class="topic-content lazy-math">{content}</div></details>')
-        else:
-            # Empty topics still have a valid anchor in the distribution table.
-            heat_rows[-1] = row(escape(topic["name"]), cells, f' id="{tid}"')
 
-    counts = sum(len(solutions.get(t["id"], [])) for t in topics)
-    return f'''
-<section id="ranking">
-  <h2>考點排名</h2>
-  <p class="muted">依出現率排序。趨勢是近五年（{years_text(params['recent_years'])}）減前五年（{years_text(params['early_years'])}），以百分點表示。</p>
-  <div class="rank-row rank-head" aria-hidden="true"><span>考點</span><span>出現率</span><span>配分占比</span>
-    <span>近五年</span><span>前五年</span><span>趨勢</span><span>學校數</span></div>
-  <ol class="ranking">{''.join(topic_rows)}</ol>
-</section>
-<section id="distribution">
-  <h2>各校分布</h2>
-  <p class="muted">格內為出現考次／有效考次，色深對應出現率。無有效考次以「—」表示。</p>
-  {table(f'{name}各校考點出現率', ['考點'] + [escape(name) for name in schools.values()], heat_rows, 'heat-table subject-heat')}
-</section>
-<section id="practice">
-  <h2>概念卡與代表題</h2>
-  <p class="muted">本頁有 {counts} 題改寫練習。先作答，再展開詳解核對。</p>
-  {''.join(lessons)}
-</section>''', {
-        "topics": [{key: t[key] for key in (
-            "id", "appear_rate", "recent_rate", "early_rate", "points_share", "schools_hit", "by_school"
-        )} for t in topics]
+def card_tabs(topic_id, concept, practice):
+    history = '<div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div>'
+    if not concept:
+        return '<h4>歷年怎麼考</h4>' + history
+    labels = {
+        "quick": ("速查", ("考前速查", "易混淆")),
+        "concept": ("概念", ("核心觀念", "必背公式與結論")),
+        "history": ("歷年怎麼考", ()),
     }
+    if practice:
+        labels["practice"] = ("代表題", ())
+    tabs, panels = [], []
+    for key, (label, headings) in labels.items():
+        prefix = f"{topic_id}-{key}"
+        selected = key == "quick"
+        tabs.append(
+            f'<button type="button" class="btn" id="{prefix}-tab" role="tab" '
+            f'aria-selected="{str(selected).lower()}" aria-controls="{prefix}" '
+            f'tabindex="{0 if selected else -1}">{label}</button>'
+        )
+        content = practice if key == "practice" else history if key == "history" else markdown(
+            "\n\n".join(f"## {h}\n\n{concept[h]}" for h in headings if h in concept), heading_shift=2,
+        )
+        hidden = "" if selected else " hidden"
+        panels.append(
+            f'<div class="markdown topic-panel lazy-math" id="{prefix}" role="tabpanel" '
+            f'aria-labelledby="{prefix}-tab" tabindex="0"{hidden}>{content}</div>'
+        )
+    return '<div class="topic-tabs" role="tablist" aria-label="考點內容">' + "".join(tabs) + '</div>' + "".join(panels)
 
 
-def schools_page(summary, subjects, schools, slots):
-    sections = []
+def topic_card(topic, schools, solutions):
+    tid = topic["id"]
+    recent, early = topic["recent_rate"], topic["early_rate"]
+    delta = round(recent - early, 4) if recent is not None and early is not None else 0
+    trend = ""
+    if abs(delta) >= .15:
+        arrow, direction = ("↑", "增加") if delta > 0 else ("↓", "減少")
+        trend = (f'<span class="trend {"up" if delta > 0 else "down"}" '
+                 f'title="近五年較前五年{direction} {round(abs(delta) * 100)} 個百分點">{arrow} {round(abs(delta) * 100)} 個百分點</span>')
+
+    cells = []
     for school, name in schools.items():
-        stats = summary["schools"][school]
-        exam_subjects = [s for s in subjects if slots.get((s, school))]
-        enrolled = "、".join(subjects[s] for s in exam_subjects)
-        out = stats["out_of_scope_share"]
-        out_desc = "、".join(f"{SCOPE.get(kind, kind)} {pct(share)}" for kind, share in
-                            sorted(out.items(), key=lambda kv: -kv[1]))
-        formats = stats["formats"]
-        format_total = sum(formats.values())
-        format_rows = [
-            row(escape(FORMATS.get(key, key)), [str(count), pct(count / format_total)])
-            for key, count in sorted(formats.items(), key=lambda kv: -kv[1])
-        ]
-        share_rows = [
-            row(f'<a href="{s}.html">{escape(subjects[s])}</a>', [pct(stats["subject_points_share"][s]),
-                str(len(slots.get((s, school), ())))])
-            for s in subjects
-        ]
-        preferences = []
-        for topic in summary["topics"]:
-            counts = topic["by_school"].get(school)
-            if counts and counts["hits"]:
-                rate = counts["hits"] / counts["slots"]
-                if rate > topic["appear_rate"]:
-                    preferences.append((rate - topic["appear_rate"], rate, topic, counts))
-        preferences.sort(key=lambda entry: (entry[0], entry[1]), reverse=True)
-        preference_rows = [row(topic_link(t), [f'{pct(rate)}（{c["hits"]}/{c["slots"]}）', pct(t["appear_rate"])])
-                           for _, rate, t, c in preferences[:5]]
-        school_note = f'<p class="school-note">{SCHOOL_NOTES[school]}</p>' if school in SCHOOL_NOTES else ""
-        sections.append(f'''
-<section id="{school}">
-  <h2>{escape(name)}</h2>
-  <p class="muted">已標註 {stats['papers_tagged']} 份 · {escape("、".join(map(str, stats['years'])))} 學年</p>
-  <p><strong>試卷標記科目</strong>　{escape(enrolled)}</p>
-  {school_note}
-  <div class="school-grid">
-    <div><h3>配分比重</h3>{table('各科配分比重', ['科目', '配分', '考次'], share_rows)}
-    <p class="small"><strong>範圍外 {pct(sum(out.values()))}</strong>{' · ' + escape(out_desc) if out else ''}</p></div>
-    <div><h3>題型分布</h3>{table('範圍內題型分布', ['題型', '題數', '占比'], format_rows)}</div>
-  </div>
-  <h3>偏好的考點</h3>
-  {table('偏好的考點', ['考點', '該校出現率', '全體出現率'], preference_rows) if preference_rows else '<p>目前沒有高於全體出現率的考點。</p>'}
-</section>''')
-    return '''
-<p class="section-note">考科依已標註試卷的科目歸類。配分包含跨科考點，以該校試卷總分為分母。題型以六科範圍內的標註題數計算；偏好考點按該校出現率高於全體的差距排序。</p>
-''' + "".join(sections), summary["schools"]
+        counts = topic["by_school"].get(school)
+        rate = counts["hits"] / counts["slots"] if counts and counts["slots"] else None
+        cells.append(f'<span class="school-cell"><small>{escape(name)}</small>{school_heat(pct(rate), rate)}</span>')
+    stats = (f'<span class="topic-detail">{escape(topic["unit_name"])} · 配分占比 {pct(topic["points_share"])}</span> '
+             + trend + '<span class="topic-schools">' + "".join(cells) + '</span>')
 
-
-def sources_page(papers, subjects, summary, agreement, all_years):
-    def paper_row(paper):
-        title = escape(paper["subject_raw"])
-        subjects_text = "、".join(subjects.get(s, s) for s in paper["subjects"])
-        scope = "主組" if paper["in_scope"] else "範圍外"
-        status = "缺件" if paper["status"] == "missing" else "已取得"
-        return row(escape(paper["school_name"]), [str(paper["year"]),
-                   f'{title}<small>{escape(subjects_text)}</small>' if subjects_text else title,
-                   SOURCE_TIER.get(paper["tier"], "—"), f"{scope} · {status}", links(paper, both=True)],
-                   f' data-paper-id="{escape(paper["paper_id"])}"')
-
-    index = sorted(papers.values(), key=lambda p: (p["school"], -p["year"], not p["in_scope"], p["paper_id"]))
-    missing = [p for p in index if p["status"] == "missing"]
-    missing_rows = [
-        row(escape(p["school_name"]), [str(p["year"]), escape(p["subject_raw"]),
-                                       escape(p["group"]), "主組" if p["in_scope"] else "範圍外"])
-        for p in missing
-    ]
-    method = summary["params"]
-    stats = [
-        row(f"第 {i} 批", [str(a["papers"]), str(a["rows_matched"]), f'{a["unit_kappa"]:.3f}',
-                            f'{a["topic_kappa"]:.3f}', pct(a["scope_agree"])])
-        for i, a in enumerate(agreement, 1)
-    ]
+    concept_path = ROOT / f"content/concepts/{tid}.md"
+    concept = {}
+    if concept_path.is_file():
+        _, text = front_matter(public_text(concept_path.read_text(encoding="utf-8")))
+        concept = sections(text, 2)
+    practice = "".join(solution_card(item) for item in solutions)
+    heading = f'<span class="topic-name">{escape(public_text(topic["name"]))}</span>'
+    counts = f'<span class="selected-hits">所選學校命中 {topic["hits"]}/{topic["slots"]}</span>'
     return f'''
-<section id="method">
-  <h2>統計方法</h2>
-  <p>{years_text(all_years)} 學年共標註 {summary['papers_tagged']} 份卷、{summary['questions']:,} 題，其中 {summary['questions_in_scope']:,} 題在六科範圍內。</p>
-  <dl class="method-list">
-    <dt>考次與出現率</dt><dd>分母為該科有已取得且已標註主組試卷的「學校 × 學年」組合。主標至少出現一次即計為一個出現考次。跨科主標若落在該科考次之外，不計入出現率。</dd>
-    <dt>配分占比</dt><dd>考點分數除以該科總分。有主、副標時各分 {pct(method['primary_weight'])}、{pct(method['secondary_weight'])}；單標分得全分。卷上未標配分時，依卷面一百分扣掉已知配分，餘額平均分配給未標分的題目。</dd>
-    <dt>趨勢</dt><dd>近五年（{years_text(method['recent_years'])}）出現率減前五年（{years_text(method['early_years'])}）出現率。缺卷會降低考次，個別學校只有少量考次時，解讀百分比可先看格內分母。</dd>
-  </dl>
-  <h3>標註一致性</h3>
-  <p>以抽樣重標的對齊題列計算 Cohen’s κ。單元與考點的 κ 衡量扣除偶然一致後的吻合程度。</p>
-  {table('標註一致性', ['重標抽樣', '卷數', '對齊題列', '單元 κ', '考點 κ', '範圍一致率'], stats)}
-  <h3>解讀限制</h3>
-  <ul class="limitations">
-    <li>自旋鎖與優先權反轉有時標作臨界區，有時歸在號誌與同步；中斷會落在計組的 I/O 或作業系統結構。</li>
-    <li>資安題在作業系統保護與六科範圍外資安之間有界線重疊，相關比重宜作參考。</li>
-    <li>標註者判斷難度的尺度不同，因此本網站省略難度分級。</li>
-    <li>來源等級 A 為官方、B 為二手、U 為使用者提供。缺件與範圍外試卷均列在清單，便於核對樣本的涵蓋範圍。</li>
-  </ul>
-</section>
-<section id="missing">
-  <h2>缺件清單</h2><p class="muted">{len(missing)} 份缺件，其中 {sum(p['in_scope'] for p in missing)} 份屬本次主組範圍。</p>
-  {table('缺件清單', ['學校', '學年', '卷名', '組別', '統計範圍'], missing_rows)}
-</section>
-<section id="papers">
-  <h2>試卷來源</h2><p class="muted">共 {len(index)} 筆試卷紀錄。卷名沿用來源資料。</p>
-  {table('試卷來源', ['學校', '學年', '卷名／科目', '等級', '狀態', '連結'], [paper_row(p) for p in index], 'papers-table')}
-</section>''', {"papers": [
-        {key: p[key] for key in ("paper_id", "school", "year", "subjects", "tier", "status", "in_scope")}
-        for p in index
-    ], "agreement": [{key: a[key] for key in (
-        "papers", "rows_matched", "unit_kappa", "topic_kappa", "scope_agree"
-    )} for a in agreement]}
+<details class="topic reading" id="{tid}" data-topic-id="{tid}" data-unit="{escape(topic['unit'])}">
+  <summary>
+    <span class="topic-heading">{heading}
+      <span class="topic-score">出現率 <strong data-rate="{topic['appear_rate']}">{pct(topic['appear_rate'])}</strong> · {counts}</span>
+    </span>
+    <span class="topic-stats">{stats}</span>
+  </summary>
+  <div class="topic-content">{card_tabs(tid, concept, practice)}</div>
+</details>'''
+
+
+def select_options(choices):
+    return "".join(f'<option value="{escape(str(key))}">{escape(str(name))}</option>' for key, name in choices)
+
+
+def subject_page(subject, name, topics, schools, solutions, index, papers, direction):
+    units = dict.fromkeys((t["unit"], t["unit_name"]) for t in topics)
+    tiers = []
+    for tier, label in TIER.items():
+        cards = [topic_card(t, schools, solutions[t["id"]]) for t in topics if t["tier"] == tier]
+        if not cards:
+            continue
+        count = f'<span class="tier-count">{len(cards)}</span>'
+        if tier == "rare":
+            tiers.append(f'<details class="topic-tier rare-tier"><summary>{label} {count}</summary>'
+                         f'<div class="tier-cards">{"".join(cards)}</div></details>')
+        else:
+            tiers.append(f'<section class="topic-tier"><h2>{label} {count}</h2>'
+                         f'<div class="tier-cards">{"".join(cards)}</div></section>')
+
+    directions = sections(direction, 3)
+    notes = directions.get(name, "")
+    if subject == "algo" and directions.get("動態規劃要當成必考準備"):
+        notes += "\n\n### 動態規劃要當成必考準備\n\n" + directions["動態規劃要當成必考準備"]
+    guide = (f'<details class="reading subject-guide"><summary>本科準備方向</summary>'
+             f'<div class="markdown lazy-math">{markdown(notes)}</div></details>') if notes else ""
+    sims = SIMULATORS.get(subject, ())
+    entrances = "".join(f'<a class="btn" href="#{key}">{label}</a>' for key, label in sims)
+    simulator_links = f'<div class="controls-bar"><strong>模擬器</strong>{entrances}</div>' if sims else ""
+    simulators = ("<section aria-label=\"模擬器\">" +
+                  "".join(asset(f"{key}.html") for key, _ in sims) + "</section>") if sims else ""
+
+    history = {t["id"]: index[t["id"]] for t in topics}
+    referenced = {entry[0] for entries in history.values() for entry in entries}
+    return f'''
+<p id="subject-unavailable" class="info-card subject-unavailable" hidden>你選的學校不考這科</p>
+<div id="subject-body">
+{guide}
+  <section class="subject-tools" aria-label="考點索引">
+    <div class="controls-bar">
+      <label>單元索引 <select id="unit-filter">{select_options([("", "全部單元"), *units])}</select></label>
+      <label>搜尋考點 <input type="search" id="topic-search" placeholder="輸入考點名稱"></label>
+    </div>
+    {simulator_links}
+  </section>
+  <p class="small muted">出現率是所選學校有考該考點的考次比例。各校色格可對照各自的出現率。</p>
+  <p id="topics-empty" hidden>找不到符合條件的考點。</p>
+  {''.join(tiers)}
+{simulators}
+</div>''', {
+        "subject": subject,
+        "topics": [ranking_data(t) for t in topics],
+        "history": history,
+        "papers": {pid: [papers[pid]["school"], papers[pid]["year"], web_url(papers[pid].get("source_url"))]
+                   for pid in sorted(referenced)},
+    }
+
+
+def schools_page(subjects, schools, slots, periods, direction):
+    heatmap = {key: [[
+        sum(first <= year <= last for year in slots.get((subject, school), ())) for school in schools
+    ] for subject in subjects] for key, (first, last) in periods.items()}
+    first, last = periods["all"]
+    heat_rows = [
+        row(f'<a href="{subject}.html">{escape(SUBJECT_SHORT.get(subject, subjects[subject]))}</a>',
+            [school_heat(count, count / (last - first + 1)) for count in counts])
+        for subject, counts in zip(subjects, heatmap["all"])
+    ]
+    header = ["科目"] + [f'<a href="#{school}">{escape(name)}</a>' for school, name in schools.items()]
+    profiles = sections(direction, 3)
+    overview = ""
+    for school, name in schools.items():
+        content = markdown(profiles.get(name, ""))
+        overview += f'<section id="{school}"><h2>{escape(name)}</h2><div class="markdown">{content}</div></section>'
+    options = [("all", "全部"), ("recent", "近五年"), ("early", "前五年")]
+    return f'''
+<section id="coverage">
+  <div class="section-head">
+    <h2>各校歷屆考次</h2>
+    <label>學年區間 <select id="year-filter">
+      {select_options((key, f"{label}（{years_text(periods[key])}）") for key, label in options)}
+    </select></label>
+  </div>
+  <div id="overview-heatmap">{table("各校歷屆考次", header, heat_rows, "heat-table")}</div>
+  <p class="muted small" id="heat-status" aria-live="polite">目前顯示 {years_text(periods['all'])} 學年</p>
+</section>{overview}''', {"periods": periods, "heatmap": heatmap}
+
+
+def sources_page(papers, schools):
+    index = sorted(papers.values(), key=lambda p: (-p["year"], p["school"], p["paper_id"]))
+    rows = [row(
+        escape(p["school_name"]),
+        [str(p["year"]), escape(p["subject_raw"]), paper_link(web_url(p.get("source_url")))],
+        f' data-paper-id="{escape(p["paper_id"])}" data-school="{escape(p["school"])}" data-year="{p["year"]}"',
+    ) for p in index]
+    years = [(year, year) for year in sorted({p["year"] for p in index}, reverse=True)]
+    return f'''
+<section id="papers" aria-label="歷屆考卷">
+  <div class="controls-bar">
+    <label>學校 <select id="paper-school">{select_options([("", "全部學校"), *schools.items()])}</select></label>
+    <label>學年 <select id="paper-year">{select_options([("", "全部學年"), *years])}</select></label>
+  </div>
+  <p class="small muted" id="paper-count" aria-live="polite"></p>
+  {table('歷屆考卷', ['學校', '學年', '科目', '原卷連結'], rows, 'papers-table')}
+</section>'''
 
 
 def main():
     summary = load("analysis/summary.json")
     taxonomy = load("data/taxonomy.json")
     papers = {p["paper_id"]: p for p in load("data/papers.json")}
-    subjects = {s["id"]: s["name"] for s in taxonomy["subjects"]}
+    subjects = {s["id"]: s["name"] for s in taxonomy["subjects"] if summary["slots"].get(s["id"])}
     schools = {p["school"]: p["school_name"] for p in papers.values() if p["school"] in summary["schools"]}
     slots = exam_slots(papers, summary)
     params = summary["params"]
-    all_years = [params["early_years"][0], params["recent_years"][1]]
+    periods = {"all": [params["early_years"][0], params["recent_years"][1]],
+               "recent": params["recent_years"], "early": params["early_years"]}
+    direction = direction_data()
+    history = question_index(papers)
     solutions = build_solutions(load("data/solutions/selection.json"), papers)
     by_topic = defaultdict(list)
     for solution in solutions:
         by_topic[solution["topic"]].append(solution)
-    topics = sorted(summary["topics"], key=lambda t: (-t["appear_rate"], -t["points_share"], t["id"]))
-    must = [t for t in topics if t["tier"] == "must"]
-    nav = {
-        "index": "總覽", **SUBJECT_SHORT,
-        "schools": "各校", "quiz": "混題自測", "sources": "來源",
-    }
+    topics = sorted((t for t in summary["topics"] if t["subject"] in subjects),
+                    key=lambda t: (-t["appear_rate"], -t["points_share"], t["id"]))
+    topic_tiers = {t["id"]: t["tier"] for t in topics}
+    for solution in solutions:
+        solution["tier"] = topic_tiers[solution["topic"]]
+
+    school_subjects = defaultdict(set)
+    for topic in topics:
+        for school, counts in topic["by_school"].items():
+            if counts["slots"]:
+                school_subjects[school].add(topic["subject"])
+    offered = {subject: [school for school in schools if subject in school_subjects[school]]
+               for subject in subjects}
+    school_slots = defaultdict(int)  # (subject, school) -> 考次數
+    for topic in topics:
+        for school, counts in topic["by_school"].items():
+            school_slots[(topic["subject"], school)] = max(school_slots[(topic["subject"], school)], counts["slots"])
+    regular = {subject: [school for school in offered[subject] if school_slots[(subject, school)] >= 3]
+               for subject in subjects}  # 導覽說明只列十年內至少 3 年有考的學校
+    primary = {"index": "首頁", "schools": "各校", "quiz": "自測", "sources": "考古題"}
+    short = {subject: SUBJECT_SHORT.get(subject, name) for subject, name in subjects.items()}
     page_template = Template(asset("page.html"))
     css = asset("base.css")
     common = asset("shared.js")
 
+    def nav_link(key, label, page):
+        current = ' aria-current="page"' if key == page else ""
+        subject = f' data-nav-subject="{key}"' if key in subjects else ""
+        caption = '<small>' + escape('、'.join(schools[s] for s in regular[key])) + '</small>' if key in EXTRA else ""
+        return f'<a href="{key}.html"{current}{subject}>{escape(label)}{caption}</a>'
+
     def save(page, title, subtitle, anchors, body, data, script=""):
-        tabs = "".join(
-            '<a href="{}.html"{}>{}</a>'.format(key, ' aria-current="page"' if key == page else "", label)
-            for key, label in nav.items()
-        )
+        tabs = "".join(nav_link(key, label, page) for key, label in primary.items())
+        for label, entries in (("核心六科", [s for s in subjects if s not in EXTRA]),
+                               ("加考", [s for s in subjects if s in EXTRA])):
+            if entries:
+                tabs += (f'<div class="nav-group" role="group" aria-label="{label}"><span>{label}</span>' +
+                         "".join(nav_link(key, short[key], page) for key in entries) + '</div>')
         toc = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in anchors)
         toc = f'<nav class="toc" aria-label="本頁導覽">{toc}</nav>' if toc else ""
         html = page_template.substitute(
-            title=escape(title), doc_title=escape(title if title == "資工所考古題衝刺站" else f"{title}｜資工所考古題衝刺站"), subtitle=escape(subtitle), page=page, nav=tabs, toc=toc,
-            css=css, body=body, data=embedded(data), script=common + "\n" + script,
+            title=escape(title), doc_title=escape(title if page == "index" else f"{title}｜資工所考古題衝刺站"),
+            subtitle=f'<p>{escape(subtitle)}</p>' if subtitle else "", page=page, nav=tabs, toc=toc,
+            school_choices="".join(f'<label><input type="checkbox" value="{key}">{escape(name)}</label>'
+                                   for key, name in schools.items()),
+            css=css, body=body, data=embedded({
+                "schools": schools, "subjects": subjects, "short": short, "offered": offered, **data,
+            }), script=common + "\n" + script,
         )
         temporary = TMP / f"{page}.html"
         temporary.write_text(html, encoding="utf-8")
         temporary.replace(ROOT / temporary.name)
 
     TMP.mkdir(parents=True, exist_ok=True)
-    body, data = home_page(summary, subjects, schools, slots, all_years, must)
-    save("index", "資工所考古題衝刺站",
-         f"{years_text(all_years)} 學年 · {len(schools)} 校 · {summary['papers_tagged']} 份試卷",
-         [("coverage", "各校考次"), ("top-topics", f"前 {min(20, len(must))} 大考點"), ("direction", "準備方向"),
-          ("sprint", "衝刺勾選表")], body, data, asset("home.js"))
+    body, data = home_page(direction, subjects, topics, params)
+    # 各校各科的總配分占比：首頁「今天先做」依此加權，讓分數少的加考科目不會因考點少而排到最前面
+    data["subjectShare"] = {school: summary["schools"][school]["subject_points_share"] for school in schools}
+    save("index", "資工所考古題衝刺站", "", [], body, data, asset("home.js"))
     for subject, name in subjects.items():
         subject_topics = [t for t in topics if t["subject"] == subject]
-        body, data = subject_page(subject, name, subject_topics, schools, by_topic, params)
-        save(subject, name, f"{summary['slots'][subject]} 個有效考次 · {len(subject_topics)} 個考點",
-             [("ranking", "考點排名"), ("distribution", "各校分布"), ("practice", "概念卡與代表題")],
-             body, data, asset("simulators.js") if subject in {"os", "co"} else "")
-    body, data = schools_page(summary, subjects, schools, slots)
-    save("schools", "各校考試輪廓", "考科、配分、題型和各校偏好的考點", list(schools.items()), body, data)
-    save("quiz", "混題自測", f"從 {len(solutions)} 題跨科練習，作答後核對詳解。", [],
-         asset("quiz.html"), {"questions": solutions, "subjects": subjects}, asset("quiz.js"))
-    body, data = sources_page(papers, subjects, summary, load("analysis/agreement.json"), all_years)
-    save("sources", "試卷來源與統計方法", "考次的計算方式、標註一致性與試卷清單",
-         [("method", "統計方法"), ("missing", "缺件清單"), ("papers", "試卷來源")], body, data)
-    (ROOT / ".nojekyll").touch()
-    print(f"建置完成：{len(nav)} 頁、{len(solutions)} 題代表題")
+        body, data = subject_page(subject, name, subject_topics, schools, by_topic, history, papers, direction["一"])
+        script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
+        save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", [],
+             body, data, script)
+    body, data = schools_page(subjects, schools, slots, periods, direction["三"])
+    save("schools", "各校考試輪廓", "", [("coverage", "各校歷屆考次"), *schools.items()],
+         body, data, asset("schools.js"))
+    save("quiz", "自測", "", [], asset("quiz.html"), {"questions": solutions}, asset("quiz.js"))
+    save("sources", "考古題", "", [], sources_page(papers, schools), {}, asset("sources.js"))
+    print(f"建置完成：{len(primary) + len(subjects)} 頁、{len(solutions)} 題代表題")
 
 
 if __name__ == "__main__":

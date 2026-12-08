@@ -17,4 +17,4 @@
 {"paper_id": "ncu-106-os_co", "qno": "17", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由指令數、CPI 與時脈找出較慢電腦並計算 MIPS", "flags": ["ocr_garbled"]}
 {"paper_id": "ncu-106-os_co", "qno": "18", "points": 5, "format": "mc_single", "topics": ["co.memory.cache_hierarchy", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "算出新增第二級快取後含未命中成本的 CPI"}
 {"paper_id": "ncu-106-os_co", "qno": "19", "points": 5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "追蹤迴圈內反覆 fork 所建立的新行程數"}
-{"paper_id": "ncu-106-os_co", "qno": "20", "points": 5, "format": "mc_single", "topics": [], "scope": "network", "difficulty": 2, "summary": "由 IPv4 子網路前綴計算可用主機位址數", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-106-os_co", "qno": "20", "points": 5, "format": "mc_single", "topics": ["net.internet.addressing"], "scope": "in", "difficulty": 2, "summary": "由 IPv4 子網路前綴計算可用主機位址數", "flags": ["ocr_garbled"]}

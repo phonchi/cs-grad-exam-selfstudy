@@ -1,0 +1,49 @@
+{"paper_id": "ntut-112-prog", "qno": "1-1", "points": 2, "format": "fill", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "新建樹節點時左右子指標的初值"}
+{"paper_id": "ntut-112-prog", "qno": "1-2", "points": 2, "format": "fill", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "二元搜尋樹插入時掛到父節點左側"}
+{"paper_id": "ntut-112-prog", "qno": "1-3", "points": 2, "format": "fill", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "二元搜尋樹插入時掛到父節點右側"}
+{"paper_id": "ntut-112-prog", "qno": "1-4", "points": 2, "format": "fill", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "插入時由樹根開始往下找"}
+{"paper_id": "ntut-112-prog", "qno": "1-5", "points": 2, "format": "fill", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "中序走訪先遞迴的子樹"}
+{"paper_id": "ntut-112-prog", "qno": "1-6", "points": 2, "format": "fill", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "中序走訪後遞迴的子樹"}
+{"paper_id": "ntut-112-prog", "qno": "2-1", "points": 2, "format": "code", "topics": ["prog.data.strings", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "以指標走到字串尾再逐字接上另一字串"}
+{"paper_id": "ntut-112-prog", "qno": "2-2", "points": 2, "format": "code", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "enum 常數運算搭配條件運算子"}
+{"paper_id": "ntut-112-prog", "qno": "2-3", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "二維陣列矩陣相乘後的指定元素"}
+{"paper_id": "ntut-112-prog", "qno": "2-4", "points": 2, "format": "code", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "兩個指標指向同一變數後解參考並前置遞增"}
+{"paper_id": "ntut-112-prog", "qno": "2-5", "points": 2, "format": "code", "topics": ["prog.basic.expression", "prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "後置遞減、整數除法與取餘後轉 double 輸出"}
+{"paper_id": "ntut-112-prog", "qno": "2-6", "points": 3, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 3, "summary": "位移清掉低位元後逐位元測試填入陣列"}
+{"paper_id": "ntut-112-prog", "qno": "3-1", "points": 3, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "含條件的串列生成式後取指定索引"}
+{"paper_id": "ntut-112-prog", "qno": "3-2", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "以字典統計字元出現次數"}
+{"paper_id": "ntut-112-prog", "qno": "3-3", "points": 2, "format": "code", "topics": ["prog.data.containers", "prog.functions.call"], "scope": "in", "difficulty": 2, "summary": "字典生成式以 lambda 計算值後取鍵"}
+{"paper_id": "ntut-112-prog", "qno": "3-4", "points": 2, "format": "code", "topics": ["prog.functions.call", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "filter 搭配 lambda 篩選巢狀串列"}
+{"paper_id": "ntut-112-prog", "qno": "3-5", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "兩字串各取相同切片後串接"}
+{"paper_id": "ntut-112-prog", "qno": "3-6", "points": 2, "format": "code", "topics": ["prog.functions.call", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "map 搭配雙參數 lambda 逐項求冪"}
+{"paper_id": "ntut-112-prog", "qno": "3-7", "points": 2, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "追蹤遞迴產生固定長度組合並排序後取值"}
+{"paper_id": "ntut-112-prog", "qno": "3-8", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "累加二維串列區塊內的元素"}
+{"paper_id": "ntut-112-prog", "qno": "3-9", "points": 2, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "區塊平均所用的整數除數"}
+{"paper_id": "ntut-112-prog", "qno": "3-10", "points": 2, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "由範圍與區塊邊長求輸出矩陣大小"}
+{"paper_id": "ntut-112-prog", "qno": "3-11", "points": 2, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "由一維計數值求列索引的運算子"}
+{"paper_id": "ntut-112-prog", "qno": "3-12", "points": 2, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "由一維計數值求行索引的運算子"}
+{"paper_id": "ntut-112-prog", "qno": "4-1", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "純虛擬函式宣告的結尾"}
+{"paper_id": "ntut-112-prog", "qno": "4-2", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "初始化串列中以參數設定資料成員"}
+{"paper_id": "ntut-112-prog", "qno": "4-3", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "複製建構子參數需加的參考符號"}
+{"paper_id": "ntut-112-prog", "qno": "4-4", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "複製建構子中被指定的資料成員"}
+{"paper_id": "ntut-112-prog", "qno": "4-5", "points": 3, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "加號運算子多載的函式名稱"}
+{"paper_id": "ntut-112-prog", "qno": "4-6", "points": 2, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "以多載加號串接兩物件顏色後的輸出"}
+{"paper_id": "ntut-112-prog", "qno": "4-7", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底指標呼叫非虛擬函式"}
+{"paper_id": "ntut-112-prog", "qno": "4-8", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底指標呼叫虛擬函式"}
+{"paper_id": "ntut-112-prog", "qno": "4-9", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "衍生指標呼叫遮蔽基底的非虛擬函式"}
+{"paper_id": "ntut-112-prog", "qno": "4-10", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "衍生指標呼叫虛擬函式"}
+{"paper_id": "ntut-112-prog", "qno": "5-1", "points": 1, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底類別解構子與被覆寫函式共用的關鍵字"}
+{"paper_id": "ntut-112-prog", "qno": "5-2", "points": 2, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底函式宣告的結尾，使其可被覆寫"}
+{"paper_id": "ntut-112-prog", "qno": "5-3", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "讓外部工廠函式能用私有建構子的宣告"}
+{"paper_id": "ntut-112-prog", "qno": "5-4", "points": 3, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "指定與加號運算子多載的參數宣告"}
+{"paper_id": "ntut-112-prog", "qno": "5-5", "points": 3, "format": "fill", "topics": ["prog.data.containers", "prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "存放基底指標的 vector 元素型別"}
+{"paper_id": "ntut-112-prog", "qno": "5-6", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "走訪 vector 的迴圈上界"}
+{"paper_id": "ntut-112-prog", "qno": "5-7", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "在類別外呼叫靜態成員函式的範圍限定"}
+{"paper_id": "ntut-112-prog", "qno": "5-8", "points": 2, "format": "fill", "topics": ["prog.functions.call"], "scope": "in", "difficulty": 3, "summary": "排序用 lambda 比較器的參數列"}
+{"paper_id": "ntut-112-prog", "qno": "5-9", "points": 2, "format": "fill", "topics": ["prog.oop.class", "prog.functions.generic"], "scope": "in", "difficulty": 3, "summary": "呼叫友元工廠函式建立物件後相加"}
+{"paper_id": "ntut-112-prog", "qno": "5-10", "points": 1, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "以 lambda 依價格排序後首個元素的價格"}
+{"paper_id": "ntut-112-prog", "qno": "5-11", "points": 1, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "以 lambda 依價格排序後次個元素的價格"}
+{"paper_id": "ntut-112-prog", "qno": "5-12", "points": 1, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "累加 vector 內各物件的價格"}
+{"paper_id": "ntut-112-prog", "qno": "5-13", "points": 1, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "多載加號產生的物件名稱"}
+{"paper_id": "ntut-112-prog", "qno": "5-14", "points": 1, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "多載加號產生的物件價格"}
+{"paper_id": "ntut-112-prog", "qno": "5-15", "points": 1, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "多載加號產生的物件濃度平均"}

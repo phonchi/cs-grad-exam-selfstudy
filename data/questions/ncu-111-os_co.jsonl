@@ -15,6 +15,6 @@
 {"paper_id": "ncu-111-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache", "co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "綜合判斷快取關聯度與大小、MIPS 分支位移及管線暫存器", "flags": ["ambiguous_topic"]}
 {"paper_id": "ncu-111-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "判斷執行緒排程的行程競爭範圍與系統競爭範圍"}
 {"paper_id": "ncu-111-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.sched.multicore"], "scope": "in", "difficulty": 2, "summary": "判斷處理器親和性的軟硬之分及與負載平衡的關係"}
-{"paper_id": "ncu-111-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 2, "summary": "判斷 BGP、HTTP 與 TLS、ARP 及 ARP 欺騙的敘述"}
+{"paper_id": "ncu-111-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["net.link.ethernet", "net.internet.routing"], "scope": "in", "difficulty": 2, "summary": "判斷 BGP、HTTP 與 TLS、ARP 及 ARP 欺騙的敘述"}
 {"paper_id": "ncu-111-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.process.thread", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷同行程執行緒共享的資源與 thrashing 的定義及解法"}
 {"paper_id": "ncu-111-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "判斷行程遷移與行程合作的理由", "flags": ["ocr_garbled"]}

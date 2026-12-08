@@ -1,0 +1,53 @@
+{"paper_id": "ntut-114-prog", "qno": "1-1", "points": 3, "format": "code", "topics": ["prog.functions.call", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "把回傳 tuple 的 lambda 當引數後取兩項相加"}
+{"paper_id": "ntut-114-prog", "qno": "1-2", "points": 3, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "追蹤依整除與否改變步長的遞迴加總"}
+{"paper_id": "ntut-114-prog", "qno": "1-3", "points": 3, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "以位移遮罩計算整數中為一的位元數"}
+{"paper_id": "ntut-114-prog", "qno": "1-4", "points": 2, "format": "code", "topics": ["prog.basic.expression", "prog.data.containers"], "scope": "in", "difficulty": 3, "summary": "以位元遮罩列舉字串子集並串接特定長度者", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-114-prog", "qno": "1-5", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "串列配對存入字典後篩選及格者的鍵", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-114-prog", "qno": "1-6", "points": 2, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "測試超出範圍的位元是否為一"}
+{"paper_id": "ntut-114-prog", "qno": "1-7", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "長度不符時由輸出反推要指定的值"}
+{"paper_id": "ntut-114-prog", "qno": "1-8", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "位置與符號皆相符時的累加量"}
+{"paper_id": "ntut-114-prog", "qno": "1-9", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "以 in 判斷字元是否出現在另一字串"}
+{"paper_id": "ntut-114-prog", "qno": "1-10", "points": 2, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "進位轉換中取餘數的運算子"}
+{"paper_id": "ntut-114-prog", "qno": "1-11", "points": 2, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "進位轉換中整數除法的運算子"}
+{"paper_id": "ntut-114-prog", "qno": "1-12", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "符合條件時計數器的增量"}
+{"paper_id": "ntut-114-prog", "qno": "1-13", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "長度不符時的布林回傳值"}
+{"paper_id": "ntut-114-prog", "qno": "1-14", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "無重複字元時的布林回傳值"}
+{"paper_id": "ntut-114-prog", "qno": "2-1", "points": 2, "format": "fill", "topics": ["prog.data.strings"], "scope": "in", "difficulty": 1, "summary": "判斷字元為大寫字母的上界條件"}
+{"paper_id": "ntut-114-prog", "qno": "2-2", "points": 2, "format": "fill", "topics": ["prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "大寫轉小寫的字元位移運算"}
+{"paper_id": "ntut-114-prog", "qno": "2-3", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "字元相符時計數累加的寫法"}
+{"paper_id": "ntut-114-prog", "qno": "2-4", "points": 2, "format": "fill", "topics": ["prog.data.strings"], "scope": "in", "difficulty": 1, "summary": "以字元加索引得到第幾個字母"}
+{"paper_id": "ntut-114-prog", "qno": "2-5", "points": 2, "format": "fill", "topics": ["prog.data.strings"], "scope": "in", "difficulty": 1, "summary": "字元減去基準字母得到表格索引"}
+{"paper_id": "ntut-114-prog", "qno": "2-6", "points": 2, "format": "code", "topics": ["prog.data.strings"], "scope": "in", "difficulty": 3, "summary": "以固定長度而非字串結尾掃描字元陣列的計數結果"}
+{"paper_id": "ntut-114-prog", "qno": "2-7", "points": 2, "format": "code", "topics": ["ds.basic.recursion", "prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "追蹤遞迴字串比較：長度不同與完全相同"}
+{"paper_id": "ntut-114-prog", "qno": "2-8", "points": 1, "format": "code", "topics": ["ds.basic.recursion", "prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "追蹤遞迴字串比較：中途字元不同與空字串"}
+{"paper_id": "ntut-114-prog", "qno": "3-1", "points": 3, "format": "fill", "topics": ["prog.data.records"], "scope": "in", "difficulty": 1, "summary": "typedef 定義結構時缺少的關鍵字"}
+{"paper_id": "ntut-114-prog", "qno": "3-2", "points": 3, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "取個位數累加以求數字和"}
+{"paper_id": "ntut-114-prog", "qno": "3-3", "points": 2, "format": "fill", "topics": ["prog.memory.lifetime"], "scope": "in", "difficulty": 1, "summary": "malloc 配置節點的大小引數"}
+{"paper_id": "ntut-114-prog", "qno": "3-4", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "把新節點接到串列尾端"}
+{"paper_id": "ntut-114-prog", "qno": "3-5", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "多項式相加時同次項的係數合併"}
+{"paper_id": "ntut-114-prog", "qno": "3-6", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "較高次項被取用後前進到下一節點"}
+{"paper_id": "ntut-114-prog", "qno": "3-7", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "另一多項式次數較高時複製其係數"}
+{"paper_id": "ntut-114-prog", "qno": "3-8", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "把新項附加到結果串列時傳入的頭指標"}
+{"paper_id": "ntut-114-prog", "qno": "3-9", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "略過零係數項的比較運算子"}
+{"paper_id": "ntut-114-prog", "qno": "4-1", "points": 2, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "補上純虛擬函式的完整宣告"}
+{"paper_id": "ntut-114-prog", "qno": "4-2", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "由範例輸出推出要加上的資料成員"}
+{"paper_id": "ntut-114-prog", "qno": "4-3", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "追蹤基底與衍生建構子的累加後反推乘數"}
+{"paper_id": "ntut-114-prog", "qno": "4-4", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "由範例輸出反推稅額的加項常數"}
+{"paper_id": "ntut-114-prog", "qno": "4-5", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "由範例輸出反推取餘後的減項常數"}
+{"paper_id": "ntut-114-prog", "qno": "4-6", "points": 2, "format": "fill", "topics": ["prog.data.containers", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "以參考傳入基底指標 vector 的參數名"}
+{"paper_id": "ntut-114-prog", "qno": "4-7", "points": 1, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "range-for 中經基底指標呼叫虛擬函式"}
+{"paper_id": "ntut-114-prog", "qno": "4-8", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "另一食品物件的稅額輸出"}
+{"paper_id": "ntut-114-prog", "qno": "4-9", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "另一房屋物件的稅額輸出"}
+{"paper_id": "ntut-114-prog", "qno": "4-10", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "另一汽車物件的稅額輸出"}
+{"paper_id": "ntut-114-prog", "qno": "4-11", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底函式內呼叫虛擬函式再加上成員的結果"}
+{"paper_id": "ntut-114-prog", "qno": "5-1", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "類別樣板內靜態計數成員的宣告"}
+{"paper_id": "ntut-114-prog", "qno": "5-2", "points": 2, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "類別樣板建構子的參數型別"}
+{"paper_id": "ntut-114-prog", "qno": "5-3", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "抽象類別中受保護的資料成員宣告"}
+{"paper_id": "ntut-114-prog", "qno": "5-4", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "預設建構物件呼叫覆寫函式的輸出"}
+{"paper_id": "ntut-114-prog", "qno": "5-5", "points": 2, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "預設建構物件的面積輸出"}
+{"paper_id": "ntut-114-prog", "qno": "5-6", "points": 2, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "從樣板容器取回內容物件後求面積"}
+{"paper_id": "ntut-114-prog", "qno": "5-7", "points": 1, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "另一樣板實體取回內容物件後求面積"}
+{"paper_id": "ntut-114-prog", "qno": "5-8", "points": 1, "format": "code", "topics": ["prog.functions.generic", "prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "同一樣板實體的靜態計數器數值"}
+{"paper_id": "ntut-114-prog", "qno": "5-9", "points": 1, "format": "code", "topics": ["prog.functions.generic", "prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "不同樣板實體各自擁有的靜態計數器數值"}
+{"paper_id": "ntut-114-prog", "qno": "5-10", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "走訪基底指標 vector 呼叫虛擬函式"}
+{"paper_id": "ntut-114-prog", "qno": "5-11", "points": 1, "format": "code", "topics": ["prog.basic.exception"], "scope": "in", "difficulty": 2, "summary": "vector 越界存取丟出例外後 catch 的輸出", "flags": []}

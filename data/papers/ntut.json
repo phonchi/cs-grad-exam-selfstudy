@@ -239,5 +239,215 @@
     "text_layer": false,
     "points_shown": true,
     "notes": "科目原名「計算機概論」（brief 列為不收的科目名），因實際內容涵蓋六科中的數科（各年不同，見 subjects 與下方配分），依內容暫收，待主代理裁決。卷上未分組；第一節考科；雙頁並排（橫式）掃描檔，無文字層；題目英文、注意事項中文；逐題標配分。配分：計算機組織約 50（一.1 IEEE 754、一.2 carry/overflow、三 MIPS、四 pipeline forwarding）、作業系統約 25–30（一.3 磁碟存取時間、一.4 process/thread、一.5 critical section、五 semaphore）、計算機網路 20（二）。本年沒有資料結構／演算法題。"
+  },
+  {
+    "paper_id": "ntut-115-prog",
+    "school": "ntut",
+    "year": 115,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/4382/115CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/115/chengshi_sheji.pdf",
+    "sha256": "75146a8ca01466f7927816821aa28047756ae7e3c320014fb599978794938037",
+    "pages": 5,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：Python、C、C++。配分：Python 33（Problem 1：1-1～1-6 判斷 AI 生成程式會發生哪種 runtime 錯誤的單選、1-7～1-14 追蹤輸出，含遞迴排列、lambda、dict、費氏數列記憶化）、C 34（Problem 2 以 linked list 實作 map 的 put/get 程式填空 16；Problem 3 XOR swap、選擇排序變形、陣列反轉程式填空 18）、C++ 33（Problem 4 建構／解構順序、繼承、運算子多載、前置與後置 ++，選項式填空與輸出 17；Problem 5 shallow copy 與 deep copy 的輸出單選 16）。題型：全為程式追蹤（寫輸出）、程式填空與選項式單選，無申論或從零寫程式。卷首標「共 4 頁」，PDF 第 5 頁只有「試題結束」。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 115 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-114-prog",
+    "school": "ntut",
+    "year": 114,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/4232/114CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/114/chengshi_sheji.pdf",
+    "sha256": "0410b3a1adb9c4d24652693ef6933912338294c8141438743cc81987f41c1bf8",
+    "pages": 4,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：Python、C、C++。配分：Python 31（Problem 1：遞迴、位元運算取子集、lambda、dict 的輸出追蹤；猜數字 matchAB、進位轉換的程式填空）、C 35（Problem 2 字串與字母頻率統計、遞迴字串比較，填空＋輸出 15；Problem 3 以 linked list 做多項式相加的程式填空 20）、C++ 34（Problem 4 純虛擬函式、繼承與多型、vector<Product*> 17；Problem 5 class template、static 成員、抽象類別、例外處理 17）。題型：程式追蹤（寫輸出）與程式填空，無申論或從零寫程式。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 114 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-113-prog",
+    "school": "ntut",
+    "year": 113,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/4077/113CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/113/chengshi_sheji.pdf",
+    "sha256": "cd7c0b39a927136c4255832bb5ee3c92efc6e1b3ea9d6f642b31ae8319713b23",
+    "pages": 4,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：C、Python、C++。配分：C 25（Problem 1 linked list 新增／釋放的程式填空 10；Problem 2 enum、位移、指標、矩陣相乘的輸出追蹤 15）、Python 25（Problem 3 遞迴、dict、sorted＋lambda、list comprehension 的輸出追蹤與程式填空）、C++ 50（Problem 4 抽象類別、虛擬函式、函式與運算子多載 25；Problem 5 繼承、final／override、vector<Vehicle*>、例外，含一小題 4 分說明編譯錯誤原因 25）。題型：程式追蹤（寫輸出）與程式填空為主，僅 5-(3) 需文字說明。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 113 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-112-prog",
+    "school": "ntut",
+    "year": 112,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/3870/112CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/112/chengshi_sheji.pdf",
+    "sha256": "d46d6c35989219692371c2a7814b76114a85a93aec49b376c8a2ece505d1632a",
+    "pages": 6,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：C、Python、C++。配分：C 25（Problem 1 二元搜尋樹插入與中序走訪的程式填空 12；Problem 2 字串、enum、矩陣相乘、指標、位元運算的輸出追蹤 13）、Python 25（Problem 3 list comprehension、dict、lambda、filter／map、遞迴的輸出追蹤，及矩陣區塊平均的程式填空）、C++ 50（Problem 4 抽象類別、虛擬函式、copy constructor、運算子多載 25；Problem 5 繼承、static 工廠函式、運算子多載、vector 與 std::sort＋lambda 25）。題型：程式追蹤（寫輸出）與程式填空，每題附答案表格要求抄到答案卷。pdftotext／pdffonts 會對此檔輸出大量 Syntax Error（內容串流引用不存在的字型），但影像層完整，逐頁轉圖閱讀無缺漏。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 112 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-111-prog",
+    "school": "ntut",
+    "year": 111,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/3615/111CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/111/chengshi_sheji.pdf",
+    "sha256": "afbe641b0319909b199af8082995a3283363d77ef191785bbf21530e7d057353",
+    "pages": 6,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：Python、C、C++，另有 UML。配分：Python 25（Problem 1 高階函式、lambda、遞迴排列的輸出追蹤，質數篩選與字串旋轉的程式填空）、C 25（Problem 2 位元／邏輯運算、enum、二維陣列、switch、指標傳遞的輸出追蹤 12；Problem 3 struct 陣列與氣泡排序的程式填空 13）、C++ 44（Problem 4 純虛擬／虛擬函式、copy constructor、解構子 25；Problem 5 function template、繼承、vector 與 sort 19）、UML class diagram 填空 6（Problem 6，依 Problem 5 程式）。卷首標「共 6 題」。題型：程式追蹤（寫輸出）與程式填空，每題附答案表格。pdftotext／pdffonts 會對此檔輸出大量 Syntax Error，但影像層完整，逐頁轉圖閱讀無缺漏。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 111 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-110-prog",
+    "school": "ntut",
+    "year": 110,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/3433/110CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/110/chengshi_sheji.pdf",
+    "sha256": "1a8897a54473216c9fbf39d8266301a3d6e1ef7d9fa2a3c84c318009d574fb13",
+    "pages": 6,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：Python、C、C++。配分：Python 25（Problem 1 遞迴二元搜尋的追蹤、執行行號順序、指出錯誤類型並修正 13；Problem 2 費氏數列遞迴呼叫次數、迴圈版填空、記憶化版與時間空間比較 12）、C 25（Problem 3 邏輯／位元運算、enum、switch、字串函式的輸出追蹤 14；Problem 4 以 linked list 實作 stack 的程式填空與輸出 11）、C++ 50（Problem 5 多重繼承、虛擬函式、解構順序的輸出追蹤 25；Problem 6 copy constructor、operator=、解構子、抽象類別的程式填空 25）。卷首標「共六題」。題型：程式追蹤（寫輸出）與程式填空，少數小題需簡短文字說明（1-3 錯誤類型、2-3-ii 比較）。本年首次出現 Python（109 以前只有 C／C++）。檔案 13 MB（高解析掃描）。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 110 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-109-prog",
+    "school": "ntut",
+    "year": 109,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/3434/109CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/109/chengshi_sheji.pdf",
+    "sha256": "3196150ab6b525988b32d6626d9bfdfb7ce04211616c2bf5affa26b9982a5f0b",
+    "pages": 6,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：C、C++（沒有 Python），另有 UML。配分：C 35（Problem 1 位元運算、enum、遞迴 gcd、switch fall-through 的輸出追蹤 14；Problem 2 struct、傳值與傳址 swap、malloc 的程式填空與輸出 21）、C++ 59（Problem 3 繼承、虛擬與非虛擬函式、解構順序的輸出追蹤 30；Problem 4 virtual 與指標的程式填空 5；Problem 5 進位轉換類別階層的程式填空與輸出 24）、UML class diagram 填空 6（Problem 6，依 Problem 5 程式）。卷首標「共六題」。題型：程式追蹤（寫輸出）與程式填空，每題附答案表格。卷首標「共 5 頁」，PDF 第 6 頁為空白頁。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 109 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-108-prog",
+    "school": "ntut",
+    "year": 108,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/3435/108CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/108/chengshi_sheji.pdf",
+    "sha256": "c84dd9c0ada8a9fd8a099549f41766aaabce54877bedcec137af6a2015754b27",
+    "pages": 4,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：C、C++（沒有 Python），另有 UML。配分：C 35（Problem 1 邏輯／位元運算、enum、字串、switch、指標、遞迴的輸出追蹤 20；Problem 2 自我參照 struct、矩陣相乘、linked list 插入的程式填空 15）、C++ 56（Problem 3 繼承與指標成員的輸出追蹤 20；Problem 4 虛擬解構子、delete[] 的程式填空與輸出 15；Problem 5 撲克牌遊戲類別、vector／map／stringstream 的程式填空 21）、Problem 6 共 9（說明 memory leak 原因與修正 4、UML class diagram 填空 5）。卷首標「共六題」。題型：程式追蹤（寫輸出）與程式填空為主，Problem 6 需簡答。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 108 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-107-prog",
+    "school": "ntut",
+    "year": 107,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/3436/107aCI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/107/chengshi_sheji.pdf",
+    "sha256": "6a3e2d6edea3ac4f637eb4a14bdc5bf991dc2af1fcecb2c4a0392c9de926526a",
+    "pages": 4,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：C、C++（沒有 Python），另有 UML。配分：C 72（Problem 1 測試涵蓋率：statement／branch coverage 的單選 12；Problem 2 十個函式的輸出追蹤，含 enum、struct、指標運算、位元運算、二維陣列 30；Problem 3 以 stack 做 infix 轉 postfix 的程式填空 30）、C++ 24（Problem 4 純虛擬函式、class template、聚合的程式填空與輸出）、UML class diagram 填空 4（Problem 5，依 Problem 4 程式）。卷首標「共五題」。題型：單選、程式追蹤（寫輸出）、程式填空。卷首標「共三頁」，PDF 第 4 頁為空白頁。來源檔名為 107aCI02.pdf。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 107 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
+  },
+  {
+    "paper_id": "ntut-106-prog",
+    "school": "ntut",
+    "year": 106,
+    "dept": "資訊工程系",
+    "group": "系所組別：2300 資訊工程系碩士班",
+    "subject_raw": "程式設計",
+    "subjects": [
+      "prog"
+    ],
+    "status": "obtained",
+    "tier": "A",
+    "source_url": "https://library.ntut.edu.tw/var/file/24/1024/img/3437/106CI02.pdf",
+    "source_page": "https://library.ntut.edu.tw/p/405-1024-108738,c15236.php?Lang=zh-tw",
+    "local_path": "raw/ntut/106/chengshi_sheji.pdf",
+    "sha256": "d4d13c79d4379d68154630109fe976f3f0872169b1d6c51e9dd4050da7797540",
+    "pages": 4,
+    "text_layer": false,
+    "points_shown": true,
+    "notes": "第二節考科。程式語言：C、C++（沒有 Python），另有 UML；本年前四題是演算法／資料結構的紙筆題，不是程式題。配分：演算法與資料結構 30（Problem 1 遞迴式與演算法的漸近時間 8；Problem 2 NP-complete、Prim／Kruskal、歸約、最短路徑的是非題 8；Problem 3 heap-based priority queue 的 heapify、insert、remove-max 演算法 8；Problem 4 設計線性時間前處理使 ancestor(u,v) 為 O(1) 的演算法 6）、C 30（Problem 5 十個函式的輸出追蹤，含遞迴、enum、字串、指標運算、位元運算、switch）、C++ 36（Problem 6 copy constructor、指標成員、多載的輸出追蹤 18；Problem 7 介面類別與聚合的程式填空 18）、UML class diagram 填空 4（Problem 8，依 Problem 7 程式）。卷首標「共八題」。題型：簡答、是非、演算法敘述、程式追蹤、程式填空。subjects 依任務指定只標 prog；Problem 1–4 的 30 分實際屬 algo／ds，是否另外計入由主代理決定。卷首標「共三頁」，PDF 第 4 頁為空白頁（僅透印）。卷首抬頭經逐頁閱圖確認：「國立臺北科技大學 106 學年度碩士班招生考試／系所組別：2300 資訊工程系碩士班／第二節 程式設計 試題」；卷上未分組。A3 橫式雙頁並排掃描檔，無文字層；題目英文、注意事項中文；逐題標配分，滿分 100。"
   }
 ]

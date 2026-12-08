@@ -1,0 +1,33 @@
+{"paper_id": "ntut-107-prog", "qno": "1-1", "points": 3, "format": "mc_single", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "選出能讓巢狀 if 每行敘述都執行到的輸入組"}
+{"paper_id": "ntut-107-prog", "qno": "1-2", "points": 3, "format": "mc_single", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "選出能涵蓋每個 if 真假分支的輸入組"}
+{"paper_id": "ntut-107-prog", "qno": "1-3", "points": 3, "format": "mc_single", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "判斷給定輸入組不會執行到哪些行"}
+{"paper_id": "ntut-107-prog", "qno": "1-4", "points": 3, "format": "mc_single", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "else 分支改成遞迴呼叫後求回傳值"}
+{"paper_id": "ntut-107-prog", "qno": "2-1", "points": 3, "format": "code", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "整數相除後以 float 回傳並格式化輸出"}
+{"paper_id": "ntut-107-prog", "qno": "2-2", "points": 3, "format": "code", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "含指定值的 enum 常數相加結果"}
+{"paper_id": "ntut-107-prog", "qno": "2-3", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "無窮 for 迴圈以 break 跳出時的變數值"}
+{"paper_id": "ntut-107-prog", "qno": "2-4", "points": 3, "format": "code", "topics": ["prog.data.strings", "prog.data.records"], "scope": "in", "difficulty": 2, "summary": "結構內兩字串巢狀 strcat 後 strcmp 的結果"}
+{"paper_id": "ntut-107-prog", "qno": "2-5", "points": 3, "format": "code", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "以 sizeof 取尾元素位址後兩指標相減"}
+{"paper_id": "ntut-107-prog", "qno": "2-6", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "do-while 計算整數位數"}
+{"paper_id": "ntut-107-prog", "qno": "2-7", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "switch 無 break 落到 default 的結果"}
+{"paper_id": "ntut-107-prog", "qno": "2-8", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "while 搭配 continue 的累加結果"}
+{"paper_id": "ntut-107-prog", "qno": "2-9", "points": 3, "format": "code", "topics": ["prog.basic.expression", "prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "unsigned char 陣列位元運算後加總"}
+{"paper_id": "ntut-107-prog", "qno": "2-10", "points": 3, "format": "code", "topics": ["prog.data.containers", "prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "二維陣列元素取址再解參考的值"}
+{"paper_id": "ntut-107-prog", "qno": "3-1", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "陣列堆疊判斷為空的條件變數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-2", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "push 時堆疊頂端指標的遞增寫法", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-3", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "pop 時堆疊頂端指標的遞減寫法", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-4", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "清空堆疊迴圈所呼叫的判空函式", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-5", "points": 3, "format": "fill", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "以指標參數當後序字串的寫入索引", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-6", "points": 3, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "判斷字元落在小寫字母區間的邏輯運算子", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-7", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "中序轉後序時比較運算子優先權的關係", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-8", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "輸出因優先權較高而被彈出的運算子", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-9", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "多彈出的運算子要推回堆疊的條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "3-10", "points": 3, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "運算元直接寫入後序輸出字串", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-107-prog", "qno": "4-1", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "補上抽象類別的純虛擬比較函式宣告"}
+{"paper_id": "ntut-107-prog", "qno": "4-2", "points": 3, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "補上回傳平均值的運算式"}
+{"paper_id": "ntut-107-prog", "qno": "4-3", "points": 3, "format": "fill", "topics": ["prog.memory.pointers", "prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "補上動態陣列用的指標資料成員宣告"}
+{"paper_id": "ntut-107-prog", "qno": "4-4", "points": 3, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "補上類別樣板建構子的型別參數陣列"}
+{"paper_id": "ntut-107-prog", "qno": "4-5", "points": 3, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "以樣板型別宣告並初始化累加變數"}
+{"paper_id": "ntut-107-prog", "qno": "4-6", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "建構子填入等差分數後求整數平均"}
+{"paper_id": "ntut-107-prog", "qno": "4-7", "points": 3, "format": "code", "topics": ["prog.functions.generic", "prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "樣板物件與一般物件各自平均值的輸出"}
+{"paper_id": "ntut-107-prog", "qno": "4-8", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "比較兩組平均後布林值的輸出"}
+{"paper_id": "ntut-107-prog", "qno": "5", "points": 4, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 2, "summary": "依程式補完類別圖的屬性、操作與關係", "flags": ["ocr_figure"]}

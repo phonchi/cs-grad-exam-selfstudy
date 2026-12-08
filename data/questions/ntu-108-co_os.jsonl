@@ -25,4 +25,4 @@
 {"paper_id": "ntu-108-co_os", "qno": "8(b)", "points": 5, "format": "design", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 3, "summary": "設計無全域時鐘的交易排序", "flags": []}
 {"paper_id": "ntu-108-co_os", "qno": "8(c)", "points": 5, "format": "design", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 3, "summary": "設計並行交易的庫存同步", "flags": []}
 {"paper_id": "ntu-108-co_os", "qno": "8(d)", "points": 5, "format": "design", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 3, "summary": "設計能可靠處理取消交易的檔案系統儲存方式"}
-{"paper_id": "ntu-108-co_os", "qno": "8(e)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 3, "summary": "辨識高流量網購交易的安全威脅及防護方式"}
+{"paper_id": "ntu-108-co_os", "qno": "8(e)", "points": 5, "format": "short", "topics": ["sec.threat.attacks"], "scope": "in", "difficulty": 3, "summary": "辨識高流量網購交易的安全威脅及防護方式"}

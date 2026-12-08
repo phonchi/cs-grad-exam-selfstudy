@@ -1,0 +1,54 @@
+{"paper_id": "ntut-111-prog", "qno": "1-1-I", "points": 3, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "追蹤以字串切片遞迴產生全排列的輸出"}
+{"paper_id": "ntut-111-prog", "qno": "1-1-II", "points": 2, "format": "code", "topics": ["prog.functions.call"], "scope": "in", "difficulty": 2, "summary": "函式當引數傳遞後的列印順序"}
+{"paper_id": "ntut-111-prog", "qno": "1-1-III", "points": 2, "format": "code", "topics": ["prog.functions.call", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "含條件運算式的 lambda 套用到串列"}
+{"paper_id": "ntut-111-prog", "qno": "1-2-I", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "質數判斷的整除條件"}
+{"paper_id": "ntut-111-prog", "qno": "1-2-II", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "質數判斷迴圈結束後的回傳值"}
+{"paper_id": "ntut-111-prog", "qno": "1-2-III", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "串列生成式的產出運算式"}
+{"paper_id": "ntut-111-prog", "qno": "1-2-IV", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "串列生成式的篩選條件呼叫"}
+{"paper_id": "ntut-111-prog", "qno": "1-2-V", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "回傳生成的串列"}
+{"paper_id": "ntut-111-prog", "qno": "1-3-I", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "以索引取出要移到最前面的字元"}
+{"paper_id": "ntut-111-prog", "qno": "1-3-II", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "切片取出該字元之前的子字串"}
+{"paper_id": "ntut-111-prog", "qno": "1-3-III", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "切片取出該字元之後的子字串"}
+{"paper_id": "ntut-111-prog", "qno": "1-3-IV", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "把重組的字串包成串列後串接"}
+{"paper_id": "ntut-111-prog", "qno": "2-1", "points": 2, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "邏輯、位移與位元 OR 混合求值"}
+{"paper_id": "ntut-111-prog", "qno": "2-2", "points": 2, "format": "code", "topics": ["prog.basic.expression", "prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "整數除法、取餘優先序與浮點除法混合"}
+{"paper_id": "ntut-111-prog", "qno": "2-3", "points": 2, "format": "code", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "enum 變數經條件運算子重新指定"}
+{"paper_id": "ntut-111-prog", "qno": "2-4", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "二維陣列參數把對角元素累加到首列"}
+{"paper_id": "ntut-111-prog", "qno": "2-5", "points": 2, "format": "code", "topics": ["prog.basic.control", "prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "switch 依餘數串接字元且有 case 落下"}
+{"paper_id": "ntut-111-prog", "qno": "2-6", "points": 2, "format": "code", "topics": ["prog.functions.call", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "傳值、傳指標與改指標本身對呼叫端的影響"}
+{"paper_id": "ntut-111-prog", "qno": "3-1", "points": 2, "format": "fill", "topics": ["prog.data.records"], "scope": "in", "difficulty": 1, "summary": "以結構型別宣告傳值參數"}
+{"paper_id": "ntut-111-prog", "qno": "3-2", "points": 2, "format": "fill", "topics": ["prog.data.records"], "scope": "in", "difficulty": 1, "summary": "存取結構內陣列成員的元素"}
+{"paper_id": "ntut-111-prog", "qno": "3-3", "points": 2, "format": "fill", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "氣泡排序內層迴圈的上界"}
+{"paper_id": "ntut-111-prog", "qno": "3-4", "points": 2, "format": "fill", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "氣泡排序比較相鄰元素的成績欄位"}
+{"paper_id": "ntut-111-prog", "qno": "3-5", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "以 sizeof 求結構陣列的元素個數"}
+{"paper_id": "ntut-111-prog", "qno": "3-6", "points": 2, "format": "fill", "topics": ["prog.functions.call", "prog.data.records"], "scope": "in", "difficulty": 1, "summary": "把陣列中的一個結構當引數傳入"}
+{"paper_id": "ntut-111-prog", "qno": "3-7", "points": 1, "format": "fill", "topics": ["prog.data.records"], "scope": "in", "difficulty": 1, "summary": "雙層索引印出結構陣列內的小考成績"}
+{"paper_id": "ntut-111-prog", "qno": "4-1", "points": 1, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "純虛擬函式宣告開頭的關鍵字"}
+{"paper_id": "ntut-111-prog", "qno": "4-2", "points": 1, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "純虛擬函式宣告結尾的寫法"}
+{"paper_id": "ntut-111-prog", "qno": "4-3", "points": 1, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "把成員函式宣告為虛擬的關鍵字"}
+{"paper_id": "ntut-111-prog", "qno": "4-4", "points": 1, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "複製建構子參數需加的參考符號"}
+{"paper_id": "ntut-111-prog", "qno": "4-5", "points": 1, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "複製建構子中呼叫來源物件的 getter"}
+{"paper_id": "ntut-111-prog", "qno": "4-6", "points": 1, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "複製建構子中取來源物件的私有成員"}
+{"paper_id": "ntut-111-prog", "qno": "4-7", "points": 1, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "解構子名稱前的符號"}
+{"paper_id": "ntut-111-prog", "qno": "4-8", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底指標指向預設建構的衍生物件呼叫非虛擬函式"}
+{"paper_id": "ntut-111-prog", "qno": "4-9", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism", "prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "基底指標指向複製建構的物件呼叫非虛擬函式"}
+{"paper_id": "ntut-111-prog", "qno": "4-10", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "衍生指標修改成員後呼叫自身的非虛擬函式"}
+{"paper_id": "ntut-111-prog", "qno": "4-11", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "基底指標指向預設建構的衍生物件呼叫虛擬函式"}
+{"paper_id": "ntut-111-prog", "qno": "4-12", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism", "prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "基底指標指向複製建構的物件呼叫虛擬函式"}
+{"paper_id": "ntut-111-prog", "qno": "4-13", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "衍生指標修改成員後呼叫虛擬函式"}
+{"paper_id": "ntut-111-prog", "qno": "5-1", "points": 3, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 1, "summary": "函式樣板的宣告開頭"}
+{"paper_id": "ntut-111-prog", "qno": "5-2", "points": 1, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "讓衍生類別可存取資料成員的存取標籤"}
+{"paper_id": "ntut-111-prog", "qno": "5-3", "points": 2, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "抽象基底類別的虛擬解構子"}
+{"paper_id": "ntut-111-prog", "qno": "5-4", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "當排序比較器用的靜態成員函式宣告"}
+{"paper_id": "ntut-111-prog", "qno": "5-5", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "衍生類別初始化串列呼叫基底建構子"}
+{"paper_id": "ntut-111-prog", "qno": "5-6", "points": 2, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "以 vector 大小決定排序範圍的終點"}
+{"paper_id": "ntut-111-prog", "qno": "5-7", "points": 2, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "覆寫虛擬函式時加上的標示"}
+{"paper_id": "ntut-111-prog", "qno": "5-8", "points": 1, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "建構子本體中設定資料成員"}
+{"paper_id": "ntut-111-prog", "qno": "5-9", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 3, "summary": "每次插入後以自訂比較器排序，取首個元素"}
+{"paper_id": "ntut-111-prog", "qno": "5-10", "points": 1, "format": "code", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "指標改指向另一物件後以函式樣板取名稱"}
+{"paper_id": "ntut-111-prog", "qno": "6-1", "points": 1, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 1, "summary": "類別圖中資料成員的可見性符號", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-111-prog", "qno": "6-2", "points": 1, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 1, "summary": "類別圖中另一資料成員的可見性符號", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-111-prog", "qno": "6-3", "points": 1, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 2, "summary": "類別圖中基底類別缺少的操作", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-111-prog", "qno": "6-4", "points": 1, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 2, "summary": "類別圖中的繼承關係畫法", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-111-prog", "qno": "6-5", "points": 1, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 2, "summary": "類別圖中衍生類別缺少的操作", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-111-prog", "qno": "6-6", "points": 1, "format": "fill", "topics": ["prog.oop.uml"], "scope": "in", "difficulty": 2, "summary": "類別圖中另一衍生類別缺少的操作", "flags": ["ocr_figure"]}

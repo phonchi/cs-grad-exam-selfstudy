@@ -6,8 +6,8 @@
 {"paper_id": "nccu-108-dm_la", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 3, "summary": "在指定頂點必為葉節點的限制下求最小生成樹", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-108-dm_la", "qno": "6(a)", "points": 5, "format": "calc", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 3, "summary": "求葉節點有標號的有根與無根二元樹計數關係", "flags": ["ocr_figure", "ocr_garbled"]}
 {"paper_id": "nccu-108-dm_la", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["dm.graph.tree", "dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "推導有標號葉節點的有根二元樹個數公式", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-108-dm_la", "qno": "7(a)", "points": 7, "format": "proof", "topics": [], "scope": "security", "difficulty": 3, "summary": "用模數性質證明 RSA 解密能還原原明文", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-108-dm_la", "qno": "7(b)", "points": 7, "format": "calc", "topics": [], "scope": "security", "difficulty": 2, "summary": "由給定 RSA 公鑰與密文求原明文", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "7(a)", "points": 7, "format": "proof", "topics": ["sec.crypto.publickey", "dm.number.number"], "scope": "in", "difficulty": 3, "summary": "用模數性質證明 RSA 解密能還原原明文", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "7(b)", "points": 7, "format": "calc", "topics": ["sec.crypto.publickey"], "scope": "in", "difficulty": 2, "summary": "由給定 RSA 公鑰與密文求原明文", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-108-dm_la", "qno": "8(a)", "points": 2, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "計算給定矩陣的行列式", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-108-dm_la", "qno": "8(b)", "points": 3, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用行列式乘法性質求矩陣乘積的行列式", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-108-dm_la", "qno": "8(c)", "points": 5, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用伴隨矩陣恆等式求其行列式", "flags": ["ocr_garbled"]}

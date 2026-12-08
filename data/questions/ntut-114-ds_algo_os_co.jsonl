@@ -24,14 +24,14 @@
 {"paper_id": "ntut-114-ds_algo_os_co", "qno": "8(1)", "points": 1, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "說明鏈結配置與索引配置的概念"}
 {"paper_id": "ntut-114-ds_algo_os_co", "qno": "8(2)", "points": 2, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "比較鏈結配置與索引配置的差異並舉實際檔案系統為例"}
 {"paper_id": "ntut-114-ds_algo_os_co", "qno": "8(3)", "points": 3, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "比較鏈結配置與索引配置的優缺點"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "9(1)", "points": 3, "format": "calc", "topics": [], "scope": "network", "difficulty": 1, "summary": "把 /24 網段切成四個子網，求子網遮罩"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "9(2)", "points": 3, "format": "calc", "topics": [], "scope": "network", "difficulty": 2, "summary": "把 /24 網段切成四個子網，求各子網的位址範圍"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "10", "points": 3, "format": "calc", "topics": [], "scope": "network", "difficulty": 2, "summary": "由檔案大小、傳輸速率與傳播延遲求傳送所需時間"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "11", "points": 2, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷關於零信任的敘述何者正確"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "12", "points": 2, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 1, "summary": "選出零信任架構的核心原則"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "13", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "依路由表以最長前綴比對找出封包的下一站"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "14(A)", "points": 2, "format": "short", "topics": [], "scope": "security", "difficulty": 2, "summary": "指出 C 程式中緩衝區溢位弱點的位置與利用方式"}
-{"paper_id": "ntut-114-ds_algo_os_co", "qno": "14(B)", "points": 2, "format": "short", "topics": [], "scope": "security", "difficulty": 2, "summary": "針對程式中的緩衝區溢位弱點提出修補方式"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "9(1)", "points": 3, "format": "calc", "topics": ["net.internet.addressing"], "scope": "in", "difficulty": 1, "summary": "把 /24 網段切成四個子網，求子網遮罩"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "9(2)", "points": 3, "format": "calc", "topics": ["net.internet.addressing"], "scope": "in", "difficulty": 2, "summary": "把 /24 網段切成四個子網，求各子網的位址範圍"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "10", "points": 3, "format": "calc", "topics": ["net.basic.performance"], "scope": "in", "difficulty": 2, "summary": "由檔案大小、傳輸速率與傳播延遲求傳送所需時間"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "11", "points": 2, "format": "mc_multi", "topics": ["sec.basic.identity"], "scope": "in", "difficulty": 1, "summary": "判斷關於零信任的敘述何者正確"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "12", "points": 2, "format": "mc_multi", "topics": ["sec.basic.identity"], "scope": "in", "difficulty": 1, "summary": "選出零信任架構的核心原則"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "13", "points": 3, "format": "short", "topics": ["net.internet.routing"], "scope": "in", "difficulty": 1, "summary": "依路由表以最長前綴比對找出封包的下一站"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "14(A)", "points": 2, "format": "short", "topics": ["sec.threat.implementation"], "scope": "in", "difficulty": 2, "summary": "指出 C 程式中緩衝區溢位弱點的位置與利用方式"}
+{"paper_id": "ntut-114-ds_algo_os_co", "qno": "14(B)", "points": 2, "format": "short", "topics": ["sec.threat.implementation"], "scope": "in", "difficulty": 2, "summary": "針對程式中的緩衝區溢位弱點提出修補方式"}
 {"paper_id": "ntut-114-ds_algo_os_co", "qno": "15(1)", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由各類指令數與 CPI 求程式的平均 CPI"}
 {"paper_id": "ntut-114-ds_algo_os_co", "qno": "15(2)", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "要達到指定加速比，求 Load 指令的 CPI 需改善多少"}
 {"paper_id": "ntut-114-ds_algo_os_co", "qno": "16(1)", "points": 3, "format": "mc_multi", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把含陣列存取的 C 迴圈譯成 MIPS，判斷位址計算處的填空"}

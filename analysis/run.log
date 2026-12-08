@@ -4,3 +4,6 @@
 2026-12-07T23:06:31 papers=211 questions=4424 in_scope=4119 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59} content_sha=02b162aa203d7f7f
 2026-12-07T23:07:27 papers=211 questions=4424 in_scope=4119 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59} content_sha=b5acf3f771c1196d
 2026-12-07T23:16:25 papers=211 questions=4424 in_scope=4119 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59} content_sha=b5acf3f771c1196d
+2026-12-08T09:26:40 papers=211 questions=4424 in_scope=4119 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59, 'prog': 0, 'net': 0, 'sec': 0, 'prob': 0} content_sha=8fdac681aeb167ae
+2026-12-08T09:26:49 papers=211 questions=4424 in_scope=4119 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59} content_sha=8f30bd3740704937
+2026-12-08T09:38:50 papers=221 questions=4858 in_scope=4846 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59, 'prog': 37, 'net': 18, 'sec': 18, 'prob': 10} content_sha=eb48d7bd412c65b0

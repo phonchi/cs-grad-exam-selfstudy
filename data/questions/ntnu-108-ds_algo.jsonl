@@ -11,7 +11,7 @@
 {"paper_id": "ntnu-108-ds_algo", "qno": "1.11", "points": 3, "format": "mc_multi", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "由快速排序第一次分割後的陣列判斷可能的樞紐值"}
 {"paper_id": "ntnu-108-ds_algo", "qno": "1.12", "points": 3, "format": "mc_multi", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "完全二元樹以陣列表示時節點左右子節點的索引公式"}
 {"paper_id": "ntnu-108-ds_algo", "qno": "2(a)", "points": 5, "format": "code", "topics": ["ds.linear.linkedlist", "ds.basic.recursion"], "scope": "in", "difficulty": 1, "summary": "補齊遞迴反向列印單向鏈結串列的程式碼空格"}
-{"paper_id": "ntnu-108-ds_algo", "qno": "2(b)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "補齊三重迴圈執行矩陣乘法的程式碼空格"}
+{"paper_id": "ntnu-108-ds_algo", "qno": "2(b)", "points": 5, "format": "code", "topics": ["prog.basic.control", "prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "補齊三重迴圈執行矩陣乘法的程式碼空格"}
 {"paper_id": "ntnu-108-ds_algo", "qno": "2(c)", "points": 5, "format": "code", "topics": ["ds.sort.search"], "scope": "in", "difficulty": 1, "summary": "補齊疊代版二分搜尋程式碼中的上下界更新空格"}
 {"paper_id": "ntnu-108-ds_algo", "qno": "3(a)", "points": 3, "format": "calc", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "由無向圖的相鄰矩陣找出所有關節點"}
 {"paper_id": "ntnu-108-ds_algo", "qno": "3(b)", "points": 4, "format": "calc", "topics": ["ds.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "由相鄰矩陣寫出從指定頂點出發的 DFS 與 BFS 走訪序列"}

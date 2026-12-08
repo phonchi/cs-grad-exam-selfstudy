@@ -1,7 +1,7 @@
 {"paper_id": "nccu-110-os", "qno": "1(1)", "points": 3, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "辨認容器相關的資源控制、隔離及儲存技術", "flags": ["points_split"]}
 {"paper_id": "nccu-110-os", "qno": "1(2)", "points": 3, "format": "mc_single", "topics": ["os.process.process", "os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "判斷行程被換出 CPU 後會進入哪一種佇列", "flags": ["points_split"]}
 {"paper_id": "nccu-110-os", "qno": "1(3)", "points": 3, "format": "mc_single", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 1, "summary": "辨認分散式作業系統的遷移功能", "flags": ["points_split"]}
-{"paper_id": "nccu-110-os", "qno": "1(4)", "points": 3, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "根據 WannaCry 的行為辨認惡意程式類型", "flags": ["points_split"]}
+{"paper_id": "nccu-110-os", "qno": "1(4)", "points": 3, "format": "mc_single", "topics": ["sec.threat.attacks"], "scope": "in", "difficulty": 1, "summary": "根據 WannaCry 的行為辨認惡意程式類型", "flags": ["points_split"]}
 {"paper_id": "nccu-110-os", "qno": "1(5)", "points": 3, "format": "mc_single", "topics": ["os.storage.ssd", "os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "比較非揮發性儲存與磁碟的排程及讀寫效能", "flags": ["points_split"]}
 {"paper_id": "nccu-110-os", "qno": "1(6)", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "辨認行程位址空間中堆疊、堆積與未初始化資料區", "flags": ["points_split"]}
 {"paper_id": "nccu-110-os", "qno": "1(7)", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "由檔案描述元關閉及寫入方式辨識管道通訊", "flags": ["points_split"]}
@@ -26,5 +26,5 @@
 {"paper_id": "nccu-110-os", "qno": "2", "points": 5, "format": "short", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "解釋監視器使用條件變數使執行緒等待與喚醒的目的", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-110-os", "qno": "3", "points": 5, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "由多層頁表、TLB 命中率及存取延遲計算有效存取時間", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-110-os", "qno": "4(1)", "points": 5, "format": "short", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "說明頁面置換的堆疊性質及其好處", "flags": ["points_split", "ocr_garbled"]}
-{"paper_id": "nccu-110-os", "qno": "4(2)", "points": 5, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "解釋暗網的定義", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-110-os", "qno": "4(2)", "points": 5, "format": "short", "topics": ["net.misc.other"], "scope": "in", "difficulty": 1, "summary": "解釋暗網的定義", "flags": ["points_split", "ocr_garbled"]}
 {"paper_id": "nccu-110-os", "qno": "4(3)", "points": 5, "format": "short", "topics": [], "scope": "other", "difficulty": 1, "summary": "解釋基礎設施即程式碼與其維運效益", "flags": ["points_split", "ocr_garbled"]}

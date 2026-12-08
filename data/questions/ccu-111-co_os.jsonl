@@ -7,7 +7,7 @@
 {"paper_id": "ccu-111-co_os", "qno": "1(7)", "points": 2, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "虛擬記憶體下頁表 valid bit 意義的改變"}
 {"paper_id": "ccu-111-co_os", "qno": "1(8)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "單層分頁系統中頁表的數量"}
 {"paper_id": "ccu-111-co_os", "qno": "1(9)", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "日誌式檔案系統的功能"}
-{"paper_id": "ccu-111-co_os", "qno": "1(10)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "訊息簽章能達成的安全性質"}
+{"paper_id": "ccu-111-co_os", "qno": "1(10)", "points": 2, "format": "mc_single", "topics": ["sec.crypto.integrity", "sec.basic.goals"], "scope": "in", "difficulty": 1, "summary": "訊息簽章能達成的安全性質"}
 {"paper_id": "ccu-111-co_os", "qno": "1(11)", "points": 2, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "同一機器同時執行多個作業系統的技術"}
 {"paper_id": "ccu-111-co_os", "qno": "1(12)", "points": 2, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "哪個機制不是為了提升磁碟系統效能"}
 {"paper_id": "ccu-111-co_os", "qno": "1(13)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "開機後常駐記憶體的作業系統部分名稱"}

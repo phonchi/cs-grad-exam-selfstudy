@@ -12,7 +12,7 @@
 {"paper_id": "nchu-111-dm_la-A", "qno": "I-C2", "points": 5, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "寫出河內塔移動次數的遞迴關係"}
 {"paper_id": "nchu-111-dm_la-A", "qno": "I-C3", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "以鴿籠原理求保證抽到指定花色張數所需的牌數"}
 {"paper_id": "nchu-111-dm_la-A", "qno": "I-C4", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "從三種面額鈔票取固定張數可得的不同金額數"}
-{"paper_id": "nchu-111-dm_la-A", "qno": "I-C5", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "以貝氏定理求檢驗陽性者實際未感染的機率"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-C5", "points": 5, "format": "calc", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 2, "summary": "以貝氏定理求檢驗陽性者實際未感染的機率"}
 {"paper_id": "nchu-111-dm_la-A", "qno": "I-C6", "points": 5, "format": "calc", "topics": ["dm.set.relation", "dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "四元素集合上自反關係的個數"}
 {"paper_id": "nchu-111-dm_la-A", "qno": "II-TF1", "points": 2, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "以列運算判斷行列式是否為零"}
 {"paper_id": "nchu-111-dm_la-A", "qno": "II-TF2", "points": 2, "format": "tf", "topics": ["la.space.geometry"], "scope": "in", "difficulty": 1, "summary": "計算三維向量的外積", "flags": []}

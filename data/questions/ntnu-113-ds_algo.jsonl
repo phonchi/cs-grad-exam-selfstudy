@@ -1,9 +1,9 @@
 {"paper_id": "ntnu-113-ds_algo", "qno": "1", "points": 5, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 1, "summary": "追蹤遞迴函式的輸出（把整數印成二進位）"}
-{"paper_id": "ntnu-113-ds_algo", "qno": "2", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "追蹤以函式指標陣列實作的狀態機，求最終狀態"}
-{"paper_id": "ntnu-113-ds_algo", "qno": "3", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "說明把字串中大寫字母轉成小寫的 C 函式用途"}
-{"paper_id": "ntnu-113-ds_algo", "qno": "4", "points": 5, "format": "short", "topics": [], "scope": "programming", "difficulty": 2, "summary": "說明修改字串常值為何造成記憶體區段錯誤"}
-{"paper_id": "ntnu-113-ds_algo", "qno": "5", "points": 5, "format": "short", "topics": [], "scope": "programming", "difficulty": 1, "summary": "說明 gets 函式為何不安全而不應使用"}
-{"paper_id": "ntnu-113-ds_algo", "qno": "6", "points": 5, "format": "short", "topics": [], "scope": "programming", "difficulty": 3, "summary": "說明由成員指標反推結構起始位址的巨集用途"}
+{"paper_id": "ntnu-113-ds_algo", "qno": "2", "points": 5, "format": "code", "topics": ["prog.functions.call", "prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "追蹤以函式指標陣列實作的狀態機，求最終狀態"}
+{"paper_id": "ntnu-113-ds_algo", "qno": "3", "points": 5, "format": "code", "topics": ["prog.data.strings", "prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "說明把字串中大寫字母轉成小寫的 C 函式用途"}
+{"paper_id": "ntnu-113-ds_algo", "qno": "4", "points": 5, "format": "short", "topics": ["prog.data.strings", "prog.memory.lifetime"], "scope": "in", "difficulty": 2, "summary": "說明修改字串常值為何造成記憶體區段錯誤"}
+{"paper_id": "ntnu-113-ds_algo", "qno": "5", "points": 5, "format": "short", "topics": ["sec.threat.implementation", "prog.basic.io"], "scope": "in", "difficulty": 1, "summary": "說明 gets 函式為何不安全而不應使用"}
+{"paper_id": "ntnu-113-ds_algo", "qno": "6", "points": 5, "format": "short", "topics": ["prog.data.records", "prog.memory.pointers"], "scope": "in", "difficulty": 3, "summary": "說明由成員指標反推結構起始位址的巨集用途"}
 {"paper_id": "ntnu-113-ds_algo", "qno": "7", "points": 10, "format": "code", "topics": ["ds.graph.traversal"], "scope": "in", "difficulty": 3, "summary": "寫函式計算圍棋棋串的氣數（棋盤上的連通搜尋）"}
 {"paper_id": "ntnu-113-ds_algo", "qno": "8(a)", "points": 2, "format": "short", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "求二元樹高度的最壞時間複雜度"}
 {"paper_id": "ntnu-113-ds_algo", "qno": "8(b)", "points": 2, "format": "short", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "n 個節點的二元樹最多有幾個葉節點"}

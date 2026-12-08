@@ -12,9 +12,13 @@ PER_TOPIC = 2
 BAD = {("ntu-110-dm_la", "6(a)"), ("nchu-109-dm_la-A", "6"), ("nchu-111-ds_algo_co_os-A", "9-I")}
 FMT_RANK = {"calc": 0, "design": 0, "proof": 0, "short": 1, "code": 1, "fill": 1, "mc_single": 1, "mc_multi": 1, "tf": 5}
 SUBJ = ["ds", "algo", "co", "os", "dm", "la"]
+# v2 加考四科：考點少、只有部分學校考，各取較少考點。用 --only 只重選指定科目，其他科的既有選題保留不動。
+N_BY_SUBJ = {"prog": 6, "net": 5, "sec": 4, "prob": 3}
+BAD |= {("ntut-113-prog", "*"), ("ntut-114-prog", "2-6"), ("ntut-112-prog", "5-2")}
 
 
-def main():
+def main(only=None):
+    subjects = only or SUBJ
     summ = json.load(open(ROOT / "analysis/summary.json", encoding="utf-8"))
     papers = {p["paper_id"]: p for p in json.load(open(ROOT / "data/papers.json", encoding="utf-8"))}
     qs = []
@@ -22,15 +26,15 @@ def main():
         qs += [json.loads(l) for l in open(f, encoding="utf-8") if l.strip()]
     sel = []
     used = collections.Counter()   # 各校已選題數，用來平衡學校分布
-    for s in SUBJ:
+    for s in subjects:
         topics = [t for t in summ["topics"] if t["subject"] == s and ".misc." not in t["id"]]
         topics.sort(key=lambda t: -(t["appear_rate"] * (1 + t["points_share"])))
-        for rank, t in enumerate(topics[:N_TOPICS], 1):
+        for rank, t in enumerate(topics[:N_BY_SUBJ.get(s, N_TOPICS)], 1):
             cands = []
             for q in qs:
                 if q["scope"] != "in" or q["topics"][0] != t["id"]:
                     continue
-                if (q["paper_id"], q["qno"]) in BAD or {"ocr_figure", "ocr_garbled"} & set(q.get("flags", [])):
+                if (q["paper_id"], q["qno"]) in BAD or (q["paper_id"], "*") in BAD or {"ocr_figure", "ocr_garbled"} & set(q.get("flags", [])):
                     continue
                 if q["points"] is not None and q["points"] < 4:
                     continue
@@ -57,9 +61,14 @@ def main():
             if len(picked) < PER_TOPIC:
                 print(f"WARN {t['id']}: 只找到 {len(picked)} 題合格")
     out = ROOT / "data/solutions/selection.json"
+    if only:
+        keep = [x for x in json.load(open(out, encoding="utf-8")) if x["subject"] not in only]
+        sel = keep + sel
     out.write_text(json.dumps(sel, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("selected", len(sel), {s: sum(x["subject"] == s for x in sel) for s in SUBJ})
+    print("selected", len(sel), dict(collections.Counter(x["subject"] for x in sel)))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    args = sys.argv[1:]
+    main(args[args.index("--only") + 1:] if "--only" in args else None)

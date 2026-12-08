@@ -1,10 +1,10 @@
 {"paper_id": "nccu-111-dm_la", "qno": "1", "points": 4, "format": "mc_multi", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "用廣義鴿籠原理判斷哪些教室數與人數組合必然成立"}
 {"paper_id": "nccu-111-dm_la", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "判斷多項式乘對數函數的各種漸近符號是否正確", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-111-dm_la", "qno": "3", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 1, "summary": "已知兩互斥事件的機率，求條件機率", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-111-dm_la", "qno": "3", "points": 5, "format": "calc", "topics": ["prob.event.conditional", "prob.event.basic"], "scope": "in", "difficulty": 1, "summary": "已知兩互斥事件的機率，求條件機率", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-111-dm_la", "qno": "4", "points": 6, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "用遞迴樹求分治遞迴式的漸近上界", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-111-dm_la", "qno": "5", "points": 4, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "用數學歸納法證明連續三整數乘積可被三整除", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-111-dm_la", "qno": "6(a)", "points": 5, "format": "proof", "topics": [], "scope": "probability", "difficulty": 2, "summary": "由定義證明獨立連續隨機變數和的期望值等於期望值之和", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-111-dm_la", "qno": "6(b)", "points": 5, "format": "proof", "topics": [], "scope": "probability", "difficulty": 2, "summary": "由定義證明獨立連續隨機變數和的變異數等於變異數之和", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-111-dm_la", "qno": "6(a)", "points": 5, "format": "proof", "topics": ["prob.random.moments"], "scope": "in", "difficulty": 2, "summary": "由定義證明獨立連續隨機變數和的期望值等於期望值之和", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-111-dm_la", "qno": "6(b)", "points": 5, "format": "proof", "topics": ["prob.random.moments"], "scope": "in", "difficulty": 2, "summary": "由定義證明獨立連續隨機變數和的變異數等於變異數之和", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-111-dm_la", "qno": "7", "points": 6, "format": "proof", "topics": ["dm.number.number", "dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "證明存在兩個二的冪次之差可被指定整數整除", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-111-dm_la", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解二階常係數齊次線性遞迴關係", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-111-dm_la", "qno": "9", "points": 10, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求兩個線性同餘式聯立的所有解", "flags": ["ocr_garbled"]}

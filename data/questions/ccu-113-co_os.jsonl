@@ -8,11 +8,11 @@
 {"paper_id": "ccu-113-co_os", "qno": "1(8)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "發展多層分頁表的原因"}
 {"paper_id": "ccu-113-co_os", "qno": "1(9)", "points": 2, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "找空閒頁框時值得花 CPU 時間以避免磁碟存取的做法"}
 {"paper_id": "ccu-113-co_os", "qno": "1(10)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "buddy system 的定義"}
-{"paper_id": "ccu-113-co_os", "qno": "1(11)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "使用者身分驗證可依據的要素"}
+{"paper_id": "ccu-113-co_os", "qno": "1(11)", "points": 2, "format": "mc_single", "topics": ["sec.basic.identity"], "scope": "in", "difficulty": 1, "summary": "使用者身分驗證可依據的要素"}
 {"paper_id": "ccu-113-co_os", "qno": "1(12)", "points": 2, "format": "mc_single", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "沙箱模型的意義"}
 {"paper_id": "ccu-113-co_os", "qno": "1(13)", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "檔案系統內部碎裂的定義"}
 {"paper_id": "ccu-113-co_os", "qno": "1(14)", "points": 2, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "為何採用尋道時間較長的磁碟排程演算法（公平性）"}
-{"paper_id": "ccu-113-co_os", "qno": "1(15)", "points": 2, "format": "mc_single", "topics": [], "scope": "network", "difficulty": 1, "summary": "網際網路的應用層協定"}
+{"paper_id": "ccu-113-co_os", "qno": "1(15)", "points": 2, "format": "mc_single", "topics": ["net.application.protocols"], "scope": "in", "difficulty": 1, "summary": "網際網路的應用層協定"}
 {"paper_id": "ccu-113-co_os", "qno": "2", "points": 10, "format": "calc", "topics": ["os.process.process", "os.process.thread"], "scope": "in", "difficulty": 2, "summary": "含 fork 與建立執行緒的程式片段共產生多少行程與執行緒"}
 {"paper_id": "ccu-113-co_os", "qno": "3", "points": 10, "format": "calc", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "依髒頁比例與缺頁服務時間求可接受的最大缺頁率"}
 {"paper_id": "ccu-113-co_os", "qno": "4", "points": 20, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "直接映射快取下將每次存取分類為命中或三種失誤"}

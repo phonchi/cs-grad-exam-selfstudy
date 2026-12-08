@@ -36,5 +36,5 @@
 {"paper_id": "nccu-114-os", "qno": "36", "points": 2.5, "format": "mc_single", "topics": ["co.io.io"], "scope": "in", "difficulty": 2, "summary": "判斷 DMA 式 I/O 中 cycle stealing 與中斷的敘述"}
 {"paper_id": "nccu-114-os", "qno": "37", "points": 2.5, "format": "mc_single", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "解讀 chmod 八進位權限設定後各類使用者的權限", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-114-os", "qno": "38", "points": 2.5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "掛載檔案系統的意義"}
-{"paper_id": "nccu-114-os", "qno": "39", "points": 2.5, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "辨認哪個不是對稱式金鑰加密演算法"}
-{"paper_id": "nccu-114-os", "qno": "40", "points": 2.5, "format": "mc_single", "topics": [], "scope": "network", "difficulty": 1, "summary": "SSH、FTP、Telnet、DNS 對應的連接埠號"}
+{"paper_id": "nccu-114-os", "qno": "39", "points": 2.5, "format": "mc_single", "topics": ["sec.crypto.symmetric"], "scope": "in", "difficulty": 1, "summary": "辨認哪個不是對稱式金鑰加密演算法"}
+{"paper_id": "nccu-114-os", "qno": "40", "points": 2.5, "format": "mc_single", "topics": ["net.transport.tcp_udp", "net.application.protocols"], "scope": "in", "difficulty": 1, "summary": "SSH、FTP、Telnet、DNS 對應的連接埠號"}

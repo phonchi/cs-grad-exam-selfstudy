@@ -9,8 +9,8 @@
 {"paper_id": "nsysu-110-os_ds", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "計算含直接與四級間接指標之 UNIX i-node 檔案系統的最大檔案大小"}
 {"paper_id": "nsysu-110-os_ds", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "計算以行優先走訪列主序二維陣列於 LRU 替換下產生的缺頁次數"}
 {"paper_id": "nsysu-110-os_ds", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "計算以列優先走訪列主序二維陣列於 LRU 替換下產生的缺頁次數"}
-{"paper_id": "nsysu-110-os_ds", "qno": "6(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C 語言二補數負號位元及運算與右移後的輸出結果"}
-{"paper_id": "nsysu-110-os_ds", "qno": "6(b)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C 語言連續互斥或（XOR）運算的輸出結果"}
+{"paper_id": "nsysu-110-os_ds", "qno": "6(a)", "points": 5, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "追蹤 C 語言二補數負號位元及運算與右移後的輸出結果"}
+{"paper_id": "nsysu-110-os_ds", "qno": "6(b)", "points": 5, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "追蹤 C 語言連續互斥或（XOR）運算的輸出結果"}
 {"paper_id": "nsysu-110-os_ds", "qno": "7", "points": 10, "format": "calc", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由二元樹的前序與中序走訪序列重建樹並求後序走訪序列"}
 {"paper_id": "nsysu-110-os_ds", "qno": "8", "points": 15, "format": "calc", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 2, "summary": "以線性步長重雜湊函數依序插入鍵值並寫出最終雜湊表內容"}
 {"paper_id": "nsysu-110-os_ds", "qno": "9(a)", "points": 5, "format": "short", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 1, "summary": "寫出 AVL 二元搜尋樹的定義"}

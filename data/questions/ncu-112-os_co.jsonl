@@ -10,7 +10,7 @@
 {"paper_id": "ncu-112-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "用 Amdahl 定律比較兩種局部加速方案的整體加速比"}
 {"paper_id": "ncu-112-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["os.deadlock.deadlock", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "綜合判斷死結偵測、頁表修改權限、SRTF 與 fork 的敘述", "flags": ["ambiguous_topic"]}
 {"paper_id": "ncu-112-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "判斷一般管道與具名管道的方向性與資料型態"}
-{"paper_id": "ncu-112-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "判斷 Web 3.0、軟體定義網路、DNS 與網際網路標準的敘述"}
+{"paper_id": "ncu-112-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["net.application.protocols", "net.internet.routing"], "scope": "in", "difficulty": 1, "summary": "判斷 Web 3.0、軟體定義網路、DNS 與網際網路標準的敘述"}
 {"paper_id": "ncu-112-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["os.memory.replacement", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "綜合判斷行程狀態轉換、參考位元、模式位元與有效位元", "flags": ["ambiguous_topic"]}
 {"paper_id": "ncu-112-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["os.process.process", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "綜合判斷寫入時複製、具名管道、IPSec 與競爭條件的敘述", "flags": ["ambiguous_topic"]}
 {"paper_id": "ncu-112-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "辨認哪些應用環境需要硬即時排程"}

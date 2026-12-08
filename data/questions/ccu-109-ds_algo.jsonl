@@ -1,10 +1,10 @@
-{"paper_id": "ccu-109-ds_algo", "qno": "1", "points": 1, "format": "tf", "topics": [], "scope": "programming", "difficulty": 1, "summary": "判斷 C++ 類別是否可擁有多個衍生類別"}
-{"paper_id": "ccu-109-ds_algo", "qno": "2", "points": 2, "format": "tf", "topics": [], "scope": "programming", "difficulty": 1, "summary": "判斷 C++ 類別是否可擁有多個解構子"}
-{"paper_id": "ccu-109-ds_algo", "qno": "3", "points": 2, "format": "tf", "topics": [], "scope": "programming", "difficulty": 1, "summary": "判斷未定義建構子時 C++ 編譯器是否自動提供預設建構子"}
+{"paper_id": "ccu-109-ds_algo", "qno": "1", "points": 1, "format": "tf", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "判斷 C++ 類別是否可擁有多個衍生類別"}
+{"paper_id": "ccu-109-ds_algo", "qno": "2", "points": 2, "format": "tf", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "判斷 C++ 類別是否可擁有多個解構子"}
+{"paper_id": "ccu-109-ds_algo", "qno": "3", "points": 2, "format": "tf", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "判斷未定義建構子時 C++ 編譯器是否自動提供預設建構子"}
 {"paper_id": "ccu-109-ds_algo", "qno": "4", "points": 20, "format": "code", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "除錯含語法與排序邏輯錯誤的 C++ 泡沫排序程式"}
 {"paper_id": "ccu-109-ds_algo", "qno": "5", "points": 10, "format": "code", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "宣告鏈結串列節點結構並撰寫於串列開頭插入節點的函式"}
-{"paper_id": "ccu-109-ds_algo", "qno": "6", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "以指標參數補完 C 語言兩整數交換函式"}
-{"paper_id": "ccu-109-ds_algo", "qno": "7", "points": 10, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "使用 fgets 讀取標準輸入並輸出最長一行的 C 程式"}
+{"paper_id": "ccu-109-ds_algo", "qno": "6", "points": 5, "format": "code", "topics": ["prog.functions.call", "prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "以指標參數補完 C 語言兩整數交換函式"}
+{"paper_id": "ccu-109-ds_algo", "qno": "7", "points": 10, "format": "code", "topics": ["prog.basic.io", "prog.data.strings"], "scope": "in", "difficulty": 1, "summary": "使用 fgets 讀取標準輸入並輸出最長一行的 C 程式"}
 {"paper_id": "ccu-109-ds_algo", "qno": "8(a)", "points": 2, "format": "calc", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "將含括號的四則中序運算式轉換為後序表示法"}
 {"paper_id": "ccu-109-ds_algo", "qno": "8(b)", "points": 2, "format": "calc", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "將另一組四則中序運算式轉換為後序表示法"}
 {"paper_id": "ccu-109-ds_algo", "qno": "9", "points": 4, "format": "calc", "topics": ["ds.tree.binary", "dm.count.special"], "scope": "in", "difficulty": 2, "summary": "以 Catalan 數計算指定節點數的不同二元樹總數"}

@@ -18,8 +18,8 @@
 {"paper_id": "nccu-113-dm_la", "qno": "18", "points": 4, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "兩有限集合之間一對一函數的個數", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-113-dm_la", "qno": "19", "points": 4, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "計算值域恰含指定個數元素的函數個數"}
 {"paper_id": "nccu-113-dm_la", "qno": "20", "points": 4, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "計算滿足指定子集像集合與禁用值條件的函數個數"}
-{"paper_id": "nccu-113-dm_la", "qno": "21", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子"}
-{"paper_id": "nccu-113-dm_la", "qno": "22", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母"}
+{"paper_id": "nccu-113-dm_la", "qno": "21", "points": 4, "format": "mc_single", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子"}
+{"paper_id": "nccu-113-dm_la", "qno": "22", "points": 4, "format": "mc_single", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母"}
 {"paper_id": "nccu-113-dm_la", "qno": "23", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "由集合間的屬於與包含關係判斷可推得的結論", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-113-dm_la", "qno": "24", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷數個函數是否為一對一、映成或雙射"}
 {"paper_id": "nccu-113-dm_la", "qno": "25", "points": 4, "format": "mc_single", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 2, "summary": "判斷哪個整數加法群上的函數是同態", "flags": ["ocr_garbled"]}

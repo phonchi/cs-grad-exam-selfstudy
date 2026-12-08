@@ -3,13 +3,16 @@
 // Run with NODE_PATH=<含 playwright 的 node_modules 路徑> node tools/browser_check.js
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
-const { existsSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
-const pages = ['index', 'ds', 'algo', 'co', 'os', 'dm', 'la', 'schools', 'quiz', 'sources'];
+const readJSON = name => JSON.parse(readFileSync(path.join(root, name), 'utf8'));
+const { slots } = readJSON('analysis/summary.json');
+const subjects = readJSON('data/taxonomy.json').subjects.filter(({ id }) => slots[id]).map(({ id }) => id);
+const pages = ['index', ...subjects, 'schools', 'quiz', 'sources'];
 const widths = [1280, 390];
 const mathPrefix = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
 const restrictedNetwork = process.env.CODEX_SANDBOX_NETWORK_DISABLED === '1';
@@ -23,6 +26,12 @@ async function routePages(context, base) {
   await context.route(`${base}/**`, async route => {
     const pathname = new URL(route.request().url()).pathname;
     if (pathname === '/favicon.ico') return route.fulfill({ status: 204 });
+    if (pathname === '/subnet-test.html') {
+      const subject = await fs.readFile(path.join(root, 'algo.html'), 'utf8');
+      const panel = await fs.readFile(path.join(root, 'tools/site/subnet.html'), 'utf8');
+      return route.fulfill({ body: subject.replace('</main>', `${panel}</main>`),
+        contentType: 'text/html; charset=utf-8' });
+    }
     const page = pathname === '/' ? 'index' : pathname.slice(1).replace(/\.html$/, '');
     if (!pages.includes(page)) return route.fulfill({ status: 404 });
     return route.fulfill({
@@ -51,23 +60,25 @@ async function setCDN(context, fallback = false) {
 }
 
 async function checkLayout(page, label) {
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    html: document.documentElement.scrollWidth,
-    body: document.body.scrollWidth,
-  }));
-  if (dimensions.html > dimensions.viewport || dimensions.body > dimensions.viewport) {
-    console.error(await page.evaluate(() => [...document.querySelectorAll('body *')].filter(node => {
-      const rect = node.getBoundingClientRect();
-      if (rect.right <= document.documentElement.clientWidth + 1) return false;
-      for (let ancestor = node.parentElement; ancestor; ancestor = ancestor.parentElement) {
-        if (getComputedStyle(ancestor).overflowX !== 'visible') return false;
-      }
-      return true;
-    }).slice(0, 20).map(node => [node.tagName, String(node.className), node.getBoundingClientRect().right])));
-  }
+  await page.waitForLoadState('load');
+  const dimensions = await page.evaluate(async () => {
+    await window.MathJax?.startup?.promise;
+    await HC.mathQueue;
+    await document.fonts.ready;
+    HC.markWide();
+    const viewport = document.documentElement.clientWidth;
+    const overflow = [...document.querySelectorAll('body *')].filter(node =>
+      node.clientWidth && node.scrollWidth > node.clientWidth + 2 &&
+      node.checkVisibility({ contentVisibilityAuto: true }) &&
+      !node.closest('details:not([open]) > :not(summary)') &&
+      !node.classList.contains('is-wide') && !node.closest('mjx-container mjx-math, mjx-assistive-mml')
+      && !node.matches('input, select, textarea'),
+    ).map(node => [node.tagName, node.id, String(node.className), node.scrollWidth, node.clientWidth]).slice(0, 20);
+    return { viewport, html: document.documentElement.scrollWidth, body: document.body.scrollWidth, overflow };
+  });
   assert.ok(dimensions.html <= dimensions.viewport && dimensions.body <= dimensions.viewport,
     `${label} 水平溢出：${JSON.stringify(dimensions)}`);
+  assert.deepEqual(dimensions.overflow, [], `${label} 含未受控的水平溢出`);
 }
 
 async function checkMath(container) {
@@ -80,22 +91,18 @@ async function checkMath(container) {
 
 async function capture(page, name, width) {
   if (!screenshots) return;
-  const directory = path.join(root, 'work/site_sol/screenshots');
+  const directory = path.join(root, 'work/v2/sol/screenshots');
   await fs.mkdir(directory, { recursive: true });
   await page.screenshot({ path: path.join(directory, `${name}-${width}.png`), timeout: 10000 });
 }
 
-async function checkIndex(page) {
-  const firstCell = page.locator('#overview-heatmap tbody .heat').first();
-  const data = await page.locator('#page-data').evaluate(node => JSON.parse(node.textContent));
-  for (const period of ['recent', 'early', 'all']) {
-    await page.locator('#year-filter').selectOption(period);
-    assert.equal(await firstCell.textContent(), String(data.heatmap[period][0][0]));
-    assert.match(await page.locator('#heat-status').textContent(), new RegExp(data.periods[period].join('–')));
-  }
-  assert.equal(await page.locator('#sprint-weeks article').count(), 8);
-  assert.match(await page.locator('#sprint-status').textContent(), /還有 55 天/);
-  const checkbox = page.locator('#sprint-weeks input[type="checkbox"]').first();
+const fixedTime = new Date('2026-12-08T04:00:00Z');
+const day = 86400000;
+
+async function checkIndex(page, base, width) {
+  assert.equal(await page.locator('#days-left').textContent(), '55');
+  assert.equal(await page.locator('#today-topics li').count(), 3);
+  const checkbox = page.locator('#sprint-weeks input').first();
   await checkbox.focus();
   assert.notEqual(await checkbox.evaluate(node => getComputedStyle(node).outlineStyle), 'none');
   await page.keyboard.press('Space');
@@ -103,52 +110,150 @@ async function checkIndex(page) {
   assert.match(await page.locator('#sprint-status').textContent(), /已完成 1／/);
   await page.reload();
   assert.equal(await checkbox.isChecked(), true, '重載後衝刺勾選遺失');
+  assert.ok(await page.locator('#sprint-weeks a[href^="co.html"]').count());
+  await page.clock.setFixedTime(new Date('2026-12-15T04:00:00Z'));
+  await page.reload();
+  assert.match(await page.locator('#sprint-weeks .dates').textContent(), /第 2 週/);
   await page.clock.setFixedTime(new Date('2027-01-31T16:00:00Z'));
   await page.reload();
-  assert.equal(await page.locator('#sprint-weeks article').count(), 0);
+  assert.equal(await page.locator('#days-left').textContent(), '0');
   assert.match(await page.locator('#sprint-status').textContent(), /已到衝刺終點/);
-  await page.clock.setFixedTime(new Date('2026-12-08T04:00:00Z'));
-  await page.reload();
+  await page.clock.setFixedTime(fixedTime);
+  await page.goto(`${base}/schools.html`);
+  const firstCell = page.locator('#overview-heatmap tbody .heat').first();
+  const data = await page.locator('#page-data').evaluate(node => JSON.parse(node.textContent));
+  for (const period of ['recent', 'early', 'all']) {
+    await page.locator('#year-filter').selectOption(period);
+    assert.equal(await firstCell.textContent(), String(data.heatmap[period][0][0]));
+    assert.match(await page.locator('#heat-status').textContent(), new RegExp(data.periods[period].join('–')));
+  }
+  await page.goto(`${base}/sources.html`);
+  await page.locator('#paper-school').selectOption('nccu');
+  await page.locator('#paper-year').selectOption('115');
+  const rows = page.locator('[data-paper-id]:visible');
+  assert.ok(await rows.count());
+  assert.equal(await rows.count(), await rows.and(page.locator('[data-school=nccu][data-year="115"]')).count());
+  await checkLayout(page, `考古題篩選 ${width}`);
 }
 
-async function checkSolution(page, base) {
-  const url = `${base}/ds.html#q-ds.sort.compare-1`;
-  await page.goto(url);
-  const article = page.locator('#q-ds\\.sort\\.compare-1');
+async function checkSchoolsAndTopics(page, base, width) {
+  await page.goto(`${base}/index.html`);
+  const ranked = page.locator('#top-topics [data-topic-id]');
+  const order = () => ranked.evaluateAll(nodes => nodes.map(node => node.dataset.topicId));
+  const all = await order();
+  await page.locator('#school-picker summary').click();
+  await page.locator('#school-picker').getByLabel('政大').check();
+  assert.notDeepEqual(await order(), all, '首頁前 20 必考應重算');
+  assert.equal(await page.locator('[data-nav-subject=co]').evaluate(node => node.classList.contains('no-exam')), true);
+  await page.goto(`${base}/ds.html`);
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('cs-grad-exam:schools'))), ['nccu']);
+  const cards = page.locator('.topic');
+  assert.equal(await cards.first().getAttribute('id'), 'ds.tree.heap');
+  const card = page.locator('[id="ds.sort.compare"]');
+  assert.equal(await card.locator('.selected-hits').textContent(), '所選學校命中 5/10');
+  await card.locator(':scope > summary').click();
+  const tabs = card.getByRole('tab');
+  await tabs.first().focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await card.getByRole('tab', { name: '概念' }).getAttribute('aria-selected'), 'true');
+  await checkMath(card.locator('[id="ds.sort.compare-concept"]'));
+  await page.keyboard.press('ArrowRight');
+  const history = card.getByRole('tabpanel', { name: '歷年怎麼考' });
+  const rows = history.locator('.history-results li');
+  assert.ok(await rows.count());
+  assert.ok((await rows.locator('.provenance').allTextContents()).every(text => text.startsWith('政大')));
+  await history.getByLabel('學校').selectOption('');
+  assert.equal(await rows.count(), 8);
+  await history.getByRole('button', { name: '顯示全部' }).click();
+  assert.ok(await rows.count() > 8);
+  await history.getByLabel('學年').selectOption('115');
+  assert.ok((await rows.locator('.provenance').allTextContents()).every(text => text.includes('115 學年')));
+  await history.getByLabel('學校').selectOption('ntu');
+  assert.ok(await rows.count());
+  assert.ok((await rows.locator('.provenance').allTextContents()).every(text => text.startsWith('臺大')));
+  await tabs.nth(2).focus();
+  await page.keyboard.press('End');
+  assert.equal(await card.getByRole('tab', { name: '代表題' }).getAttribute('aria-selected'), 'true');
+  await page.keyboard.press('Home');
+  assert.equal(await tabs.first().getAttribute('aria-selected'), 'true');
+  await page.locator('#topic-search').fill('比較式排序');
+  const visible = page.locator('.topic:visible .topic-name');
+  assert.ok(await visible.count());
+  assert.ok((await visible.allTextContents()).every(name => name.includes('比較式排序')));
+  await checkLayout(page, `搜尋與展開考點 ${width}`);
+  await capture(page, 'topic', width);
+  await page.goto(`${base}/co.html`);
+  assert.equal(await page.locator('#subject-unavailable').isVisible(), true);
+  await page.locator('#school-picker summary').click();
+  await page.locator('#schools-reset').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#subject-unavailable').isVisible(), false);
+  await page.goto(`${base}/index.html`);
+  assert.equal(await page.locator('#resume-study').getAttribute('href'), 'ds.html#ds.sort.compare');
+}
+
+
+async function checkReview(page, base, width) {
+  const id = 'ds.sort.compare-1';
+  const migrated = 'ds.sort.compare-2';
+  await page.evaluate(id => localStorage.setItem('cs-grad-exam:wrong-v1', JSON.stringify([id])), migrated);
+  await page.goto(`${base}/ds.html#q-${id}`);
+  const article = page.locator(`[id="q-${id}"]`);
   const details = article.locator('details.solution');
   assert.equal(await details.evaluate(node => node.open), false);
   await checkMath(article.locator('.exercise-question'));
-  const summary = details.locator('summary');
-  await summary.focus();
+  await details.locator('summary').focus();
   await page.keyboard.press('Enter');
   assert.equal(await details.evaluate(node => node.open), true);
   assert.match(await details.locator('h4').last().textContent(), /常見錯誤/);
   await checkMath(details);
-  assert.equal(await page.locator('mjx-merror').count(), 0);
-}
+  await checkLayout(page, `展開詳解 ${width}`);
+  await capture(page, 'solution', width);
 
-async function checkQuiz(page) {
-  const card = page.locator('.quiz-box');
-  const id = await card.getAttribute('data-quiz-id');
-  assert.equal(await page.locator('#quiz-explanation').isVisible(), false);
+  const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('cs-grad-exam:review-v2')));
+  assert.equal((await state())[migrated].due, +fixedTime);
+  await article.getByRole('button', { name: '答錯' }).click();
+  assert.deepEqual((await state())[id], { streak: 0, due: +fixedTime + day });
+
+  const quiz = `${base}/quiz.html?mode=wrong`;
+  await page.goto(quiz);
+  assert.match(await page.locator('#quiz-status').textContent(), /2 題 · 1 題到期/);
+  assert.equal(await page.locator('.quiz-box').getAttribute('data-quiz-id'), migrated);
+  assert.equal(await page.locator('#wrong-overview a').first().getAttribute('href'), 'ds.html#ds.sort.compare');
+
+  await page.clock.setFixedTime(new Date(+fixedTime + day));
+  await page.goto(`${quiz}&q=${id}`);
+  assert.match(await page.locator('#quiz-status').textContent(), /2 題 · 2 題到期/);
   await page.getByLabel('作答筆記').fill('先寫出推導');
-  await page.getByRole('button', { name: '查看詳解' }).click();
-  assert.equal(await page.locator('#quiz-explanation').isVisible(), true);
-  await page.getByRole('checkbox', { name: '答錯' }).check();
-  assert.equal(await page.locator('#wrong-count').textContent(), '1');
-  await page.getByRole('button', { name: '下一題' }).click();
-  assert.notEqual(await card.getAttribute('data-quiz-id'), id);
-  assert.equal(await page.locator('#quiz-explanation').isVisible(), false);
+  const reveal = page.getByRole('button', { name: '查看詳解' });
+  await reveal.click();
+  await page.getByRole('button', { name: '已熟' }).click();
+  assert.deepEqual((await state())[id], { streak: 1, due: +fixedTime + 4 * day });
   await page.reload();
-  await page.locator('#wrong-mode').click();
-  assert.equal(await card.getAttribute('data-quiz-id'), id, '錯題本未復原已標記題目');
-  assert.match(await page.locator('#quiz-status').textContent(), /錯題本 · 1 題/);
-  await page.getByRole('button', { name: '查看詳解' }).click();
-  await page.getByRole('checkbox', { name: '答錯' }).uncheck();
-  await page.getByRole('button', { name: '下一題' }).click();
-  assert.match(await page.locator('#quiz-question').textContent(), /錯題本目前是空的/);
+  assert.equal(await page.getByLabel('作答筆記').inputValue(), '先寫出推導');
+
+  await page.clock.setFixedTime(new Date(+fixedTime + 4 * day));
+  await page.goto(`${base}/ds.html#q-${id}`);
+  await article.getByRole('button', { name: '已熟' }).click();
+  assert.deepEqual((await state())[id], { streak: 2, due: +fixedTime + 11 * day });
+  await page.clock.setFixedTime(new Date(+fixedTime + 11 * day));
+  await page.goto(`${quiz}&q=${id}`);
+  await reveal.click();
+  await page.getByRole('button', { name: '已熟' }).click();
+  assert.equal((await state())[id], undefined);
+  assert.equal(await page.locator('#wrong-count').textContent(), '1');
+  const filter = page.locator('#quiz-filters');
   await page.getByRole('button', { name: '跨科混題' }).click();
-  await card.waitFor();
+  await filter.getByLabel('科目').selectOption('ds');
+  await filter.getByLabel('學校').selectOption('nchu');
+  await filter.getByLabel('只看必考考點').check();
+  const filteredId = await page.locator('.quiz-box').getAttribute('data-quiz-id');
+  const filtered = await page.locator('#page-data').evaluate((node, id) =>
+    JSON.parse(node.textContent).questions.find(question => question.id === id), filteredId);
+  assert.deepEqual([filtered.subject, filtered.school, filtered.tier], ['ds', 'nchu', 'must']);
+  await checkLayout(page, `自測錯題與篩選 ${width}`);
+  await capture(page, 'quiz-review', width);
+  await page.clock.setFixedTime(fixedTime);
 }
 
 async function checkScheduler(page, base, width) {
@@ -234,6 +339,63 @@ async function checkCache(page, base, width) {
   assert.match(await panel.getByRole('alert').textContent(), /集合數須為/);
 }
 
+async function checkNewSimulators(page, base, width) {
+  async function open(url, id, label, guess) {
+    await page.goto(`${base}/${url}`);
+    const panel = page.locator(`#${id}`);
+    assert.equal(await panel.locator('.sim-results > *').count(), 0);
+    await panel.getByLabel(label).fill(guess);
+    await panel.locator('button[type=submit]').click();
+    return panel;
+  }
+
+  const pipeline = await open('co.html#pipeline', 'pipeline', '先猜總週期數', '11');
+  const pipelineNext = pipeline.getByRole('button', { name: '下一步' });
+  for (let i = 0; i < 3; i++) await pipelineNext.click();
+  const pipelineMetric = pipeline.locator('[data-stalls]');
+  assert.equal(await pipelineMetric.getAttribute('data-cycles'), '11');
+  assert.equal(await pipelineMetric.getAttribute('data-data-stalls'), '2');
+  assert.equal(await pipelineMetric.getAttribute('data-branch-stalls'), '1');
+  assert.deepEqual((await pipeline.locator('tbody tr').nth(1).locator('td').allTextContents()).filter(Boolean).slice(1),
+    ['IF', 'ID*', 'ID', 'EX', 'MEM', 'WB']);
+  await checkLayout(page, `管線時序 ${width}`);
+  await capture(page, 'pipeline', width);
+  await pipeline.getByLabel('Forwarding').selectOption('no');
+  await pipeline.getByLabel('先猜總週期數').fill('13');
+  await pipeline.locator('button[type=submit]').click();
+  for (let i = 0; i < 3; i++) await pipelineNext.click();
+  assert.equal(await pipelineMetric.getAttribute('data-cycles'), '13');
+  assert.equal(await pipelineMetric.getAttribute('data-stalls'), '5');
+
+  const paging = await open('os.html#paging', 'paging', '先猜實體位址', '7620');
+  assert.equal(await paging.locator('[data-page]').getAttribute('data-page'), '2');
+  assert.equal(await paging.locator('[data-offset]').getAttribute('data-offset'), '452');
+  const pagingNext = paging.getByRole('button', { name: '下一步' });
+  await pagingNext.click();
+  assert.equal(await paging.locator('[data-physical]').getAttribute('data-physical'), '7620');
+  await pagingNext.click();
+  assert.equal(await paging.locator('[data-eat]').getAttribute('data-eat'), '130');
+  await checkLayout(page, `分頁與 EAT ${width}`);
+
+  const graph = await open('algo.html#dijkstra', 'dijkstra', '先猜最短距離', '4');
+  const graphNext = graph.getByRole('button', { name: '下一步' });
+  for (const vertex of ['A', 'C', 'B', 'D']) {
+    await graphNext.click();
+    assert.equal(await graph.locator('[data-vertex]').getAttribute('data-vertex'), vertex);
+  }
+  assert.equal(await graph.locator('[data-distance]').getAttribute('data-distance'), '4');
+  assert.deepEqual(await graph.locator('tbody tr').nth(3).locator('td').allTextContents(), ['D', '4', '是']);
+  await checkLayout(page, `Dijkstra ${width}`);
+
+  const subnetURL = pages.includes('net') ? 'net.html#subnet' : 'subnet-test.html#subnet';
+  const subnet = await open(subnetURL, 'subnet', '先猜新前綴長度', '26');
+  assert.equal(await subnet.locator('[data-mask]').getAttribute('data-mask'), '255.255.255.192');
+  await subnet.getByRole('button', { name: '下一步' }).click();
+  assert.deepEqual(await subnet.locator('tbody tr').nth(1).locator('td').allTextContents(),
+    ['2', '192.168.1.64/26', '192.168.1.127', '192.168.1.65–192.168.1.126']);
+  await checkLayout(page, `子網切割 ${width}`);
+}
+
 function listenForErrors(page, errors) {
   page.on('pageerror', error => errors.push(`${page.url()} · ${error.message}`));
   page.on('console', message => {
@@ -262,18 +424,15 @@ async function checkViewport(browser, base, width) {
       console.log(`  ${name}.html ${width}px：載入、console、寬度通過`);
     }
     await page.goto(base);
-    await checkIndex(page);
-    await checkSolution(page, base);
-    await checkLayout(page, `展開詳解 ${width}`);
-    await capture(page, 'solution', width);
-    await page.goto(`${base}/quiz.html`);
-    await checkQuiz(page);
-    await checkLayout(page, `自測 ${width}`);
+    await checkIndex(page, base, width);
+    await checkSchoolsAndTopics(page, base, width);
+    await checkReview(page, base, width);
     await checkScheduler(page, base, width);
     await checkReplacement(page, base, width);
     await checkCache(page, base, width);
+    await checkNewSimulators(page, base, width);
     assert.deepEqual(errors, [], `${width}px 操作時出現 console errors`);
-    console.log(`  ${width}px 互動通過：學年篩選、衝刺表、詳解與 MathJax、混題與錯題本、三個模擬器`);
+    console.log(`  ${width}px 互動通過：衝刺、個人化、歷年索引、鍵盤分頁、錯題間隔、MathJax、七個模擬器`);
   } finally {
     await context.close();
   }
@@ -296,7 +455,7 @@ async function main() {
       const errors = [];
       listenForErrors(page, errors);
       await page.goto(`${base}/ds.html#q-ds.sort.compare-1`);
-      const prompt = page.locator('.exercise-question').first();
+      const prompt = page.locator('[id="q-ds.sort.compare-1"] .exercise-question');
       assert.match(await prompt.textContent(), /給定整數陣列.*\$/);
       await prompt.waitFor({ state: 'visible' });
       assert.equal(await page.locator('mjx-container').count(), 0);
@@ -306,7 +465,7 @@ async function main() {
     } finally {
       await offline.close();
     }
-    console.log('瀏覽器驗收通過：10 頁 × 2 寬度。');
+    console.log(`瀏覽器驗收通過：${pages.length} 頁 × 2 寬度。`);
   } finally {
     await browser.close();
   }

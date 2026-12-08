@@ -1,0 +1,1792 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>程式設計｜資工所考古題衝刺站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(1.3rem, 4vw, 3rem) 0 1.25rem; }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow: visible;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td:nth-child(n+3) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: color-mix(in srgb, var(--accent2) 20%, var(--paper)); }
+.heat[data-level="2"] { background: color-mix(in srgb, var(--accent2) 40%, var(--paper)); }
+.heat[data-level="3"] { background: color-mix(in srgb, var(--accent2) 60%, var(--paper)); }
+.heat[data-level="4"] { background: color-mix(in srgb, var(--accent2) 80%, var(--paper)); color: var(--card); }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
+/* 只有內容真的比容器寬時（由 shared.js 量測後加上 .is-wide）才允許水平捲動 */
+.is-wide { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+mjx-container.is-wide:not([display="true"]) { display: inline-block; max-width: 100%; vertical-align: middle; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form :is(input, select, textarea) { width: 100%; min-width: 0; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
+
+
+.nav-strip { background: var(--card); border-bottom: 1px solid var(--card-border); }
+.site-nav { gap: .2rem .28rem; padding-block: .35rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.nav-group > span { padding-inline: .6rem .2rem; border-left: 1px solid var(--card-border); color: var(--muted); font-size: .75rem; }
+.nav-group a { white-space: nowrap; }
+.nav-group small { display: block; color: inherit; font-size: .7em; }
+.site-nav .no-exam { opacity: .55; }
+.school-picker { position: relative; flex: 0 0 auto; }
+.school-picker > summary { padding: .45rem 0 .45rem .3rem; }
+#school-count { margin-left: .25rem; color: var(--muted); font-size: .77rem; }
+.school-choices {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 8;
+  width: min(19rem, calc(100vw - 1.65rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .65rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .7rem;
+}
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; cursor: pointer; }
+.school-choices :is(p, button) { grid-column: 1 / -1; }
+.school-choices p { margin: 0; }
+
+.sprint-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; }
+.sprint-today, .week-card { padding: clamp(.85rem, 2.5vw, 1.35rem); border-radius: 10px; }
+.sprint-today { background: var(--accent2); color: var(--card); }
+.sprint-today :is(a, h2) { color: var(--card); }
+.sprint-today a:hover { text-decoration-thickness: 2px; }
+.sprint-today :focus-visible { outline-color: var(--card); }
+.sprint-grid h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .55rem; }
+.countdown { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+.countdown strong { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--mono); }
+.countdown span { font-size: .87rem; }
+.today-topics { display: grid; gap: .32rem; margin: .4rem 0 0; padding-left: 1.45rem; }
+.topic-subject { font-size: .78rem; margin-right: .42rem; }
+.sprint-actions { margin: .85rem 0 0; }
+.sprint-actions .btn { color: var(--accent2); background: var(--card); }
+.sprint-actions .btn + .btn { color: var(--card); background: transparent; border-color: var(--card); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.week-grid ul, .weekly-guide ul { list-style: none; margin: .45rem 0; padding: 0; }
+.week-grid li { display: flex; gap: .45rem; margin: .3rem 0; }
+.week-grid input { align-self: start; margin: .37rem 0 0; }
+.week-grid .dates { font: 400 .83rem/1.5 var(--mono); color: var(--muted); margin-bottom: .25rem; }
+.week-focus { font-weight: 700; margin-bottom: .25rem; }
+.weekly-guide { font-size: .88rem; }
+.weekly-guide li { margin-bottom: .3rem; }
+.top-table th:first-child { width: 58%; }
+.top-table thead th { white-space: normal; }
+
+.subject-unavailable { padding: .65rem 1rem; color: var(--accent2); font-weight: 700; }
+.unavailable { opacity: .77; }
+.subject-tools { padding-bottom: .75rem; margin-bottom: .75rem; }
+.subject-tools .controls-bar:last-child { margin-bottom: 0; }
+.subject-tools input { width: min(13rem, 52vw); }
+.topic-tier { margin-bottom: 1.45rem; padding-bottom: 1.1rem; }
+.topic-tier h2, .rare-tier > summary { font: 700 1.45rem/1.6 var(--serif); }
+.tier-count { font: 400 .92rem var(--mono); color: var(--muted); margin-left: .25rem; }
+.rare-tier > summary { margin-bottom: .7rem; }
+.rare-tier:not([open]) { margin-bottom: 1rem; }
+.topic > summary { position: relative; padding-left: 1.85rem; display: block; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: '›'; position: absolute; left: .76rem; top: .68rem; }
+.topic[open] > summary::before { transform: rotate(90deg); }
+.topic-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem .75rem; }
+.topic-name { line-height: 1.5; }
+.topic-score, .topic-stats { color: var(--muted); font-size: .81rem; font-weight: 400; }
+.topic-score strong { color: var(--ink); font-weight: 700; }
+.topic-stats { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .42rem; }
+.topic-schools { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+.school-cell { display: inline-flex; flex-direction: column; align-items: center; }
+.school-cell small { font-size: .7rem; }
+.school-cell .heat { padding: .14rem .16rem; min-width: 2.4rem; font-size: .67rem; }
+.topic-content { min-width: 0; }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .8rem; }
+.topic-tabs > .btn { padding: .35rem .6rem; font-size: .88rem; }
+.topic-tabs [aria-selected="true"] { background: var(--accent2); border-color: var(--accent2); color: var(--card); }
+.topic-panel > h4:first-child, .viz-panel > h3:first-child { margin-top: 0; }
+.topic-panel .exercise:first-child { padding-top: 0; }
+.history-index .history-results { list-style: none; padding: 0; }
+.history-results li { border-top: 1px solid var(--card-border); padding: .6rem 0; }
+.history-results li p, .history-results .provenance { margin: 0; }
+.history-results li p { font-weight: 600; margin-bottom: .2rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.controls-bar .review-actions { margin-top: 0; }
+.wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
+.wrong-group li { margin-bottom: .4rem; }
+.wrong-group li > span { margin: 0 .5rem; }
+.wrong-empty { display: inline-block; margin-right: .85rem; }
+.papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
+.pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
+.pipeline-table td { font-family: var(--mono); }
+.pipeline-table td:first-child { min-width: 9rem; }
+.sim-form > .full { grid-column: 1 / -1; }
+.subnet-table td { font-family: var(--mono); }
+
+@media (max-width: 599px) {
+  .masthead-inner { min-height: 2.75rem; gap: .3rem .5rem; }
+  .site-title { white-space: normal; font-size: .89rem; }
+  .school-picker summary { font-size: .8rem; }
+  .nav-strip { position: sticky; top: 0; z-index: 4; }
+  .site-nav { flex-wrap: nowrap; gap: .2rem; padding: .35rem .18rem; scrollbar-width: thin; white-space: nowrap; }
+  .site-nav.is-wide { scrollbar-width: none; }
+  .nav-group { flex-wrap: nowrap; }
+  .site-nav a { font-size: .79rem; padding: .48rem .38rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .page-head { padding: 1rem 0 .8rem; }
+  [id] { scroll-margin-top: 4.4rem; }
+  .sprint-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .sprint-today h2 { margin: 0; }
+  .sprint-actions { margin-top: .4rem; }
+  .top-table :is(th, td), .papers-table :is(th, td) { padding-inline: .3rem; font-size: .81rem; }
+  .topic-heading { grid-template-columns: minmax(0, 1fr); }
+  .topic:not([open]) .topic-stats { display: none; }
+  .topic-schools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  .school-cell .heat { min-width: 0; width: 100%; }
+  .topic-tabs > .btn { padding-inline: .45rem; }
+  .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
+}
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {ignoreHtmlClass: 'lazy-math'},
+      startup: {typeset: false}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-prog">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">資工所考古題衝刺站</a>
+      <details class="school-picker" id="school-picker">
+        <summary>我的學校 <span id="school-count">全部</span></summary>
+        <div class="school-choices" role="group" aria-label="選擇目標學校">
+          <label><input type="checkbox" value="ccu">中正</label><label><input type="checkbox" value="nccu">政大</label><label><input type="checkbox" value="nchu">中興</label><label><input type="checkbox" value="ncu">中央</label><label><input type="checkbox" value="nsysu">中山</label><label><input type="checkbox" value="ntnu">臺師大</label><label><input type="checkbox" value="ntu">臺大</label><label><input type="checkbox" value="ntut">北科</label>
+          <p class="small muted">未勾選時顯示全部學校</p>
+          <button type="button" class="btn" id="schools-reset">清除選擇</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" aria-current="page" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+  </div>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>程式設計</h1>
+<p>37 個考次 · 16 個考點</p>
+    </header>
+
+
+<p id="subject-unavailable" class="info-card subject-unavailable" hidden>你選的學校不考這科</p>
+<div id="subject-body">
+<details class="reading subject-guide"><summary>本科準備方向</summary><div class="markdown lazy-math"><p>北科第二節整卷考程式設計，占該校配分 41.7%；中正考在「軟體設計」卷內，占 15.0%。中興（2.0%）、中山（1.8%）只有零星題目，其他學校不到 1%。共 37 考次，北科、中正各 10 考次。必考 2 項占配分 19.5%，常考 8 項占 69.2%。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率 %</th><th scope="col">北科</th><th scope="col">中正</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>指標與參考</td><td>56.8</td><td>8/10</td><td>9/10</td><td>追蹤指標位移與解參考</td></tr><tr><td>必考</td><td>運算式與求值</td><td>54.1</td><td>10/10</td><td>3/10</td><td>依優先序算結果；注意遞增與短路</td></tr><tr><td>常考</td><td>分支與迴圈</td><td>48.6</td><td>9/10</td><td>5/10</td><td>追蹤巢狀迴圈的輸出</td></tr><tr><td>常考</td><td>類別、建構與解構</td><td>43.2</td><td>10/10</td><td>6/10</td><td>寫出建構與解構的呼叫順序</td></tr><tr><td>常考</td><td>繼承與多型</td><td>40.5</td><td>9/10</td><td>6/10</td><td>判斷虛擬函式實際呼叫的版本</td></tr><tr><td>常考</td><td>字元與字串操作</td><td>40.5</td><td>7/10</td><td>6/10</td><td>追蹤字串函式的結果</td></tr><tr><td>常考</td><td>陣列與內建容器</td><td>35.1</td><td>9/10</td><td>3/10</td><td>追蹤切片、串列與字典的操作</td></tr><tr><td>常考</td><td>函式與參數傳遞</td><td>35.1</td><td>6/10</td><td>4/10</td><td>追蹤預設引數與函式指標的呼叫</td></tr><tr><td>常考</td><td>型別與轉型</td><td>35.1</td><td>9/10</td><td>4/10</td><td>判斷隱含轉型的結果</td></tr><tr><td>常考</td><td>多載與樣板</td><td>29.7</td><td>8/10</td><td>3/10</td><td>判斷呼叫到哪個多載版本</td></tr></tbody></table></div>
+<p>北科考 C、C++ 與 Python，中正以 C、C++ 為主。統一塑模語言（Unified Modeling Language，UML）類別圖只有北科考（5/10），111 學年後沒再出。</p></div></details>
+  <section class="subject-tools" aria-label="考點索引">
+    <div class="controls-bar">
+      <label>單元索引 <select id="unit-filter"><option value="">全部單元</option><option value="prog.memory">指標與記憶體</option><option value="prog.basic">語言基礎</option><option value="prog.oop">物件導向</option><option value="prog.data">陣列與資料型別</option><option value="prog.functions">函式</option><option value="prog.misc">其他</option></select></label>
+      <label>搜尋考點 <input type="search" id="topic-search" placeholder="輸入考點名稱"></label>
+    </div>
+    
+  </section>
+  <p class="small muted">出現率是所選學校有考該考點的考次比例。各校色格可對照各自的出現率。</p>
+  <p id="topics-empty" hidden>找不到符合條件的考點。</p>
+  <section class="topic-tier"><h2>必考 <span class="tier-count">2</span></h2><div class="tier-cards">
+<details class="topic reading" id="prog.memory.pointers" data-topic-id="prog.memory.pointers" data-unit="prog.memory">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">指標與參考（位移、解參考、別名、const 限定）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.5676">57%</strong> · <span class="selected-hits">所選學校命中 21/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">指標與記憶體 · 配分占比 10%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="5" title="90%">90%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="1" title="20%">20%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="5" title="100%">100%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="1" title="29%">29%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="4" title="80%">80%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="prog.memory.pointers-quick-tab" role="tab" aria-selected="true" aria-controls="prog.memory.pointers-quick" tabindex="0">速查</button><button type="button" class="btn" id="prog.memory.pointers-concept-tab" role="tab" aria-selected="false" aria-controls="prog.memory.pointers-concept" tabindex="-1">概念</button><button type="button" class="btn" id="prog.memory.pointers-history-tab" role="tab" aria-selected="false" aria-controls="prog.memory.pointers-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="prog.memory.pointers-practice-tab" role="tab" aria-selected="false" aria-controls="prog.memory.pointers-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="prog.memory.pointers-quick" role="tabpanel" aria-labelledby="prog.memory.pointers-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>追蹤 <code>*p++</code>、<code>*++p</code>、<code>(*p)++</code> 與別名遞增輸出</strong>　先依結合性加滿括號，再畫出變數與記憶體格子的狀態表。特別檢查同一運算式內是否透過別名同時修改與讀取同一變數（如 <code>*ptr * ++a</code>）；依 C11，這裡的讀取與修改沒有定序關係，屬於未定義行為（Undefined Behavior，UB）。</p></li>
+<li><p><strong>二維陣列與陣列指標宣告／等價運算式判斷</strong>　先寫出每個變數的完整型別（如 <code>int [2][3]</code> 衰變為 <code>int (*)[3]</code>）。確認步長是否等於列寬 <code>C</code>，並驗證 <code>a[i][j] == *(a[i] + j) == *(*(a + i) + j) == (*(a + i))[j]</code>；遇到 <code>int *p[C]</code> 當迴圈游標時直接判編譯錯誤。</p></li>
+<li><p><strong>判斷 C++ <code>const</code> 多重指標與參考宣告是否編譯成功</strong>　第一時間抓出非法語法 <code>T &amp;*</code>（指向參考的指標）；再將每個指標宣告由右往左念出型別，檢查指派右側的底層 <code>const</code> 是否在左側被意外丟棄，以及 <code>int **</code> 轉 <code>const int **</code> 時中間層是否補上 <code>const</code>。</p></li>
+<li><p><strong>指標算術、位移指標（如 <code>int *p = a - 1</code>）與 <code>sizeof</code> 尾位址相減</strong>　逐行畫出陣列索引與指標箭頭的位置，確認 <code>p[k]</code> 永遠等價於 <code>*(p + k)</code>；遇到 <code>(&amp;a + 1)</code> 立刻標記為陣列尾後一位址，且先確認相減的指標皆指向同一陣列內或其尾後位置。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「陣列指標 <code>int (*p)[N]</code>」與「指標陣列 <code>int *p[N]</code>」的差別</strong>：<code>[]</code> 的優先順序高於 <code>*</code>，加上括號的 <code>(*p)[N]</code> 表示 <code>p</code> 先結合 <code>*</code> 為指標，再指向大小為 <code>N</code> 的陣列；不加括號的 <code>*p[N]</code> 表示 <code>p</code> 先結合 <code>[N]</code> 為陣列，每個元素是 <code>int*</code>。</p></li>
+<li><p><strong>「<code>const int *p</code>」與「<code>int * const p</code>」的差別</strong>：<code>const</code> 若在 <code>*</code> 左側，鎖定的是「所指之值不可修改」（底層 const）；<code>const</code> 若在 <code>*</code> 右側，鎖定的是「指標本身儲存的位址不可改指向別處」（頂層 const）。</p></li>
+<li><p><strong>「<code>a</code>（陣列衰變指標）」與「<code>&amp;a</code>（指向整個陣列的指標）」的差別</strong>：兩者起始位址數值相同，但型別不同。對 <code>int a[5]</code> 而言，<code>a + 1</code> 前進 $1 \times \text{sizeof}(\text{int})$，而 <code>(&amp;a) + 1</code> 前進 $5 \times \text{sizeof}(\text{int})$（整個陣列尾後位置）。要取得最後一個元素的位址，可直接寫 <code>a + 4</code> 或從尾後位置 <code>a + 5</code> 退一格。</p></li>
+<li><p><strong>「指標相減的單位」與「位元組差值」的差別</strong>：<code>&amp;a[4] - &amp;a[1]</code> 的結果是元素差 <code>3</code>，不是 <code>3 * sizeof(int)</code>；將元素差乘上單一元素的 <code>sizeof(int)</code> 可得此例的位元組差。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.memory.pointers-concept" role="tabpanel" aria-labelledby="prog.memory.pointers-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>指標（pointer）</strong>儲存的是記憶體位址；對型別為 <code>T*</code> 的指標 <code>p</code> 執行解參考（dereference）<code>*p</code> 可存取所指物件。<strong>別名（aliasing）</strong>是指兩個以上名稱或指標／參考同時指向同一塊記憶體（例如 <code>int *p = &amp;a; int *q = &amp;a;</code>），透過任一別名寫入皆會立刻反映到其他別名。</p></li>
+<li><p><strong>指標算術（pointer arithmetic）</strong>以所指物件的型別大小為單位：<code>p + k</code> 的實際位址偏移為 $k \times \text{sizeof}(T)$ 位元組；指向同一個陣列（含尾後一位址 one-past-the-end）的兩個同型別指標相減 <code>q - p</code>，若差值可由 <code>ptrdiff_t</code> 表示，結果型別為 <code>ptrdiff_t</code>，代表兩者相差的<strong>元素個數</strong>（而非位元組數）。兩個指標不可相加，亦不可直接把非零整數常值指派給指標。</p></li>
+<li><p><strong>陣列衰變（array decay）與二維陣列指標</strong>：在多數運算式中（<code>sizeof</code> 與取址 <code>&amp;</code> 除外），<code>T a[N]</code> 會衰變為 <code>T*</code>，而二維陣列 <code>T m[R][C]</code> 會衰變為指向一列的<strong>陣列指標</strong> <code>T (*p)[C]</code>，此時 <code>p + 1</code> 會跨過一整列（$C \times \text{sizeof}(T)$ 位元組），且 <code>m[i][j]</code> 完全等價於 <code>*(*(m + i) + j)</code>、<code>*(m[i] + j)</code> 與 <code>(*(m + i))[j]</code>。</p></li>
+<li><p><strong>雙重指標（pointer to pointer，<code>T**</code>）與指標參考（<code>T*&amp;</code>）</strong>：在 C99 中，若函式必須修改呼叫端指標本身的值（例如鏈結串列的 <code>push</code>／<code>pop</code> 改動頭指標），須傳入指標的位址（<code>Node **head</code>）；在 C++ 亦可改用指標的參考（<code>Node *&amp;head</code>）。C++ 規定<strong>不存在指向參考的指標（<code>int &amp;*</code> 無法編譯）</strong>，因為參考不是物件且不保證佔有獨立位址。</p></li>
+<li><p><strong><code>const</code> 限定詞（由右向左讀法）</strong>與空指標：在 C++11 起，建議以關鍵字 <code>nullptr</code>（型別 <code>std::nullptr_t</code>）取代整數 <code>0</code> 或 <code>NULL</code> 表示空指標。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>常見指標與 <code>const</code> 宣告辨識表（以 <code>int</code> 為例）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">宣告語法</th><th scope="col">型別意義</th><th scope="col">能否改寫所指內容（<code>*p = ...</code>）</th><th scope="col">能否改寫指標位址（<code>p = ...</code>）</th></tr></thead><tbody><tr><td><code>const int *p</code> / <code>int const *p</code></td><td>指向常數整數的指標（pointer to const）</td><td>否</td><td><strong>是</strong></td></tr><tr><td><code>int * const p</code></td><td>常數指標（const pointer）</td><td><strong>是</strong></td><td>否</td></tr><tr><td><code>const int * const p</code></td><td>指向常數的常數指標</td><td>否</td><td>否</td></tr><tr><td><code>int (*p)[3]</code></td><td><strong>陣列指標</strong>：指向含 $3$ 個 <code>int</code> 的陣列</td><td>—</td><td><strong>是</strong>（<code>p++</code> 跨 $3$ 個 <code>int</code>）</td></tr><tr><td><code>int *p[3]</code></td><td><strong>指標陣列</strong>：內含 $3$ 個 <code>int*</code> 元素的陣列</td><td>—</td><td>否（陣列名稱不可指派）</td></tr><tr><td><code>int *&amp;r</code>（C++）</td><td>合法：指向 <code>int</code> 之指標的參考</td><td>—</td><td>透過 <code>r</code> 可改原指標</td></tr><tr><td><code>int &amp;*p</code>（C++）</td><td><strong>非法</strong>：不可宣告指向參考的指標</td><td>編譯錯誤</td><td>編譯錯誤</td></tr></tbody></table></div>
+<ul>
+<li><p>單指標解參考與遞增組合優先順序（後置 <code>++</code> 高於前置 <code>++</code> 與 <code>*</code>，前置 <code>++</code> 與 <code>*</code> 同級且由右至左結合）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">運算式</th><th scope="col">等價括號</th><th scope="col">讀取之值</th><th scope="col">副作用</th></tr></thead><tbody><tr><td><code>*p++</code></td><td><code>*(p++)</code></td><td>原位址 <code>*p</code></td><td><code>p</code> 移往下一元素</td></tr><tr><td><code>*++p</code></td><td><code>*(++p)</code></td><td>新位址 <code>*(p+1)</code></td><td><code>p</code> 先移往下一元素</td></tr><tr><td><code>(*p)++</code></td><td><code>(*p)++</code></td><td>原值 <code>*p</code></td><td><code>*p</code> 所存數值加 $1$，<code>p</code> 不動</td></tr><tr><td><code>++*p</code></td><td><code>++(*p)</code></td><td>加 $1$ 後之新值</td><td><code>*p</code> 所存數值加 $1$，<code>p</code> 不動</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>雙重指標的 <code>const</code> 轉換規則（C++）</strong>：設 <code>const int *cip;</code>。<code>const int **b1 = &amp;cip;</code> 合法；<code>int * const *b2 = &amp;cip;</code> 違反 <code>const</code> 資格（指向的 <code>const int</code> 喪失 <code>const</code>）；<code>int ** const b3 = &amp;cip;</code> 亦違反 <code>const</code>；同理，非 <code>const</code> 的 <code>int **</code> 不能直接轉成 <code>const int **</code>（否則會破壞型別安全），必須轉成 <code>const int * const *</code>。</p></li>
+<li><p>結構指標存取成員：<code>p-&gt;field</code> 等價於 <code>(*p).field</code>；陣列元素存取 <code>(p + i)-&gt;field</code> 等價於 <code>p[i].field</code>。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.memory.pointers-history" role="tabpanel" aria-labelledby="prog.memory.pointers-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prog.memory.pointers-practice" role="tabpanel" aria-labelledby="prog.memory.pointers-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-prog.memory.pointers-1" data-solution-id="prog.memory.pointers-1">
+  <h4>指標與參考（位移、解參考、別名、const 限定）</h4>
+  <p class="provenance">中正 115 學年 · 題號 4 · 5 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/329407343.zip">原卷</a></p>
+  <div class="markdown exercise-question"><p>考慮下列 C 語言程式（複選題，選出所有正確選項），目標是在迴圈結束後讓二維陣列 <code>num</code> 的元素內容變為 <code>{6, 5, 0, 3, 2, 0}</code>（亦即 <code>num[0][2]</code> 與 <code>num[1][2]</code> 皆設為 <code>0</code>，其餘元素不變）：</p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int num[2][3] = {6, 5, 4, 3, 2, 1};
+    int __(1)__, *pt;
+    for (p = num; __(2)__; p++) {
+        __(3)__;
+    }
+    return 0;
+}</code></pre>
+<p>請問空格 <code>(1)</code>、<code>(2)</code>、<code>(3)</code> 填入下列哪些組合能達成目標？</p>
+<ul>
+<li><p>(a) <code>(1): (*p)[3]</code>，<code>(2): p &lt;= num + 1</code>，<code>(3): (*p)[2] = 0</code></p></li>
+<li><p>(b) <code>(1): (*p)[2]</code>，<code>(2): p &lt;= num + 2</code>，<code>(3): (*p)[3] = 0</code></p></li>
+<li><p>(c) <code>(1): *p[3]</code>，<code>(2): p &lt;= num + 1</code>，<code>(3): *p[2] = 0</code></p></li>
+<li><p>(d) <code>(1): *p[2]</code>，<code>(2): p &lt;= num + 2</code>，<code>(3): *p[3] = 0</code></p></li>
+<li><p>(e) 以上皆非</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 分析 <code>num</code> 的型別與陣列指標宣告</h5>
+<p>在 C99 標準下，<code>int num[2][3] = {6, 5, 4, 3, 2, 1};</code> 依列優先順序（row-major order）初始化：</p>
+<ul>
+<li><p><code>num[0]</code> 為 <code>{6, 5, 4}</code>（列索引 $0$）</p></li>
+<li><p><code>num[1]</code> 為 <code>{3, 2, 1}</code>（列索引 $1$）</p></li>
+</ul>
+<p>當陣列名稱 <code>num</code> 出現在運算式 <code>p = num</code> 時，會衰變（decay）為指向第一個元素 <code>num[0]</code> 的指標。因為 <code>num[0]</code> 的型別是「含 $3$ 個 <code>int</code> 的陣列（<code>int[3]</code>）」，所以 <code>p</code> 必須宣告為「指向含 $3$ 個 <code>int</code> 之陣列的指標」，寫法為：</p>
+<pre><code>int (*p)[3];</code></pre>
+<p>由於下標運算子 <code>[]</code> 的優先順序高於解參考運算子 <code>*</code>，因此必須以小括號將 <code>*p</code> 括起：</p>
+<ul>
+<li><p><code>int (*p)[3]</code>：<code>p</code> 是一個<strong>指標</strong>，指向 <code>int[3]</code>。</p></li>
+<li><p><code>int *p[3]</code>：<code>p</code> 是一個<strong>陣列</strong>，內含 $3$ 個 <code>int *</code> 指標。</p></li>
+</ul>
+<h5>2. 逐項檢驗選項</h5>
+<ul>
+<li><p><strong>選項 (a)</strong>：</p>
+<ul>
+<li><p><code>(1)</code>: <code>int (*p)[3], *pt;</code> 正確宣告 <code>p</code> 的型別為 <code>int (*)[3]</code>（<code>pt</code> 為未使用的 <code>int *</code> 指標）。</p></li>
+<li><p><code>(2)</code>: <code>p &lt;= num + 1</code>。<code>p</code> 每次遞增 <code>p++</code> 會前進一個 <code>int[3]</code> 的大小（即一整列）。</p></li>
+<li><p><code>(3)</code>: <code>(*p)[2] = 0</code>。<code>*p</code> 取得目前所指的整列（型別為 <code>int[3]</code>），再取索引 <code>2</code> 的元素設為 <code>0</code>。</p></li>
+<li><p><strong>逐行追蹤執行過程</strong>：</p></li>
+</ul></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">步驟</th><th scope="col">執行敘述</th><th scope="col"><code>p</code> 指向位置</th><th scope="col"><code>num[0]</code></th><th scope="col"><code>num[1]</code></th></tr></thead><tbody><tr><td>初始</td><td><code>int num[2][3] = {6, 5, 4, 3, 2, 1};</code></td><td>未初始化</td><td><code>{6, 5, 4}</code></td><td><code>{3, 2, 1}</code></td></tr><tr><td>第 1 輪進入</td><td><code>p = num;</code>，檢查 <code>p &lt;= num + 1</code>（成立）</td><td><code>&amp;num[0]</code></td><td><code>{6, 5, 4}</code></td><td><code>{3, 2, 1}</code></td></tr><tr><td>第 1 輪主體</td><td><code>(*p)[2] = 0;</code>（即 <code>num[0][2] = 0</code>）</td><td><code>&amp;num[0]</code></td><td><code>{6, 5, 0}</code></td><td><code>{3, 2, 1}</code></td></tr><tr><td>第 1 輪遞增</td><td><code>p++</code></td><td><code>&amp;num[1]</code></td><td><code>{6, 5, 0}</code></td><td><code>{3, 2, 1}</code></td></tr><tr><td>第 2 輪進入</td><td>檢查 <code>p &lt;= num + 1</code>（成立）</td><td><code>&amp;num[1]</code></td><td><code>{6, 5, 0}</code></td><td><code>{3, 2, 1}</code></td></tr><tr><td>第 2 輪主體</td><td><code>(*p)[2] = 0;</code>（即 <code>num[1][2] = 0</code>）</td><td><code>&amp;num[1]</code></td><td><code>{6, 5, 0}</code></td><td><code>{3, 2, 0}</code></td></tr><tr><td>第 2 輪遞增</td><td><code>p++</code>（指向尾後位置 <code>num + 2</code>，合法）</td><td><code>num + 2</code></td><td><code>{6, 5, 0}</code></td><td><code>{3, 2, 0}</code></td></tr><tr><td>結束條件</td><td>檢查 <code>p &lt;= num + 1</code>（不成立，跳出迴圈）</td><td><code>num + 2</code></td><td><code>{6, 5, 0}</code></td><td><code>{3, 2, 0}</code></td></tr></tbody></table></div>
+<p>結果 <code>num</code> 為 <code>{6, 5, 0, 3, 2, 0}</code>，完全正確。</p>
+<ul>
+<li><p><strong>選項 (b)</strong>：</p>
+<ul>
+<li><p><code>p</code> 與 <code>num</code> 衰變後分別為 <code>int (*)[2]</code> 和 <code>int (*)[3]</code>。指派 <code>p = num</code> 與比較 <code>p &lt;= num + 2</code> 均違反 C 的型別限制，須給出診斷。<code>num + 2</code> 本身是合法的尾後指標。<code>(*p)[3]</code> 的索引也超出兩元素陣列的範圍。</p></li>
+</ul></li>
+<li><p><strong>選項 (c)</strong> 與 <strong>選項 (d)</strong>：</p>
+<ul>
+<li><p><code>int *p[3]</code> 與 <code>int *p[2]</code> 皆宣告「指標陣列」而非「陣列指標」，陣列名稱 <code>p</code> 不是可修改的左值（modifiable lvalue），執行 <code>p = num</code> 與 <code>p++</code> 會直接導致編譯錯誤。錯誤。</p></li>
+</ul></li>
+<li><p><strong>選項 (e)</strong>：因選項 (a) 正確，故 (e) 錯誤。</p></li>
+</ul><h4>答案</h4><p><strong>(a)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>混淆陣列指標 <code>int (*p)[3]</code> 與指標陣列 <code>int *p[3]</code></strong>：C 語言中 <code>[]</code> 優先順序高於 <code>*</code>，漏掉括號會把 <code>p</code> 宣告成「存放指標的陣列」，無法進行 <code>p = num</code> 或 <code>p++</code>。</p></li>
+<li><p><strong>誤將行數與列數寫反</strong>：<code>int num[2][3]</code> 是 $2$ 列、每列 $3$ 個元素，陣列指標的維度必須填<strong>每一列的元素個數</strong> <code>[3]</code>，而非列數 <code>[2]</code>；終止條件則應對應列數索引 $0 \sim 1$（<code>p &lt;= num + 1</code> 或 <code>p &lt; num + 2</code>）。</p></li>
+<li><p><strong>誤以為 <code>p++</code> 變成 <code>num + 2</code> 屬於未定義行為</strong>：C99 允許指標指向陣列最後一個元素的下一個位置（one-past-the-end pointer）並進行比較，只要不對 <code>num + 2</code> 解參考即完全合法。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.memory.pointers-1"></div>
+</article>
+<article class="exercise" id="q-prog.memory.pointers-2" data-solution-id="prog.memory.pointers-2">
+  <h4>指標與參考（位移、解參考、別名、const 限定）</h4>
+  <p class="provenance">中興 113 學年 · 題號 B1-1 · 4 分 · <a href="https://histud.nchu.edu.tw:8082/ShowPdf/資料結構與演算法-甲組">原卷</a></p>
+  <div class="markdown exercise-question"><p>假設編譯器接受下列 C 程式，請問它在標準輸出會印出什麼？請依 C11 判斷是否有可保證的輸出。</p>
+<pre><code>#include &lt;stdio.h&gt;
+int main()
+{
+    int *ptr, a = 15;
+    ptr = &amp;a;
+    *ptr += 2;
+    printf(&quot;%d&quot;, *ptr*++a);
+    return;
+}</code></pre></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p><code>ptr = &amp;a</code> 使 <code>*ptr</code> 和 <code>a</code> 指涉同一個物件。<code>*ptr += 2</code> 執行後，<code>a</code> 為 $17$。</p>
+<p>乘法運算式 <code>(*ptr) * (++a)</code> 的左運算元讀取 <code>a</code>，右運算元修改 <code>a</code>。C11 §6.5 第 2 段規定，若對同一個純量物件的修改和讀值之間沒有定序關係（unsequenced），行為未定義。乘法的兩個運算元沒有這種定序關係，透過指標間接讀取也一樣。</p>
+<p>原程式末尾的 <code>return;</code> 位在回傳型別為 <code>int</code> 的函式中，違反 C11 §6.8.6.4 的限制，編譯器必須給出診斷。即使接受這段程式，或將它改為 <code>return 0;</code>，乘法仍有未定義行為。</p><h4>答案</h4><p><strong>未定義行為，C11 不保證任何輸出。</strong></p>
+<p>考卷若要求填一個數字，以由左至右求值作答：先讀 <code>*ptr</code> 得 $17$，再 <code>++a</code> 得 $18$，印出 $17 \times 18 = 306$。GCC 實際執行也印出 $306$。作答時同時註明這是未定義行為，只寫數字不完整。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>把運算子的結合性當成求值順序。</strong> 括號可以說明運算式如何分組。若要先讀出 $17$ 再遞增，須將讀取與遞增拆成不同的完整運算式。</p></li>
+<li><p><strong>把一次編譯執行的輸出當成標準答案。</strong> 未定義行為沒有可列舉的固定結果。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.memory.pointers-2"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="prog.basic.expression" data-topic-id="prog.basic.expression" data-unit="prog.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">運算式與求值（優先序、遞增、短路、位元運算）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.5405">54%</strong> · <span class="selected-hits">所選學校命中 20/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">語言基礎 · 配分占比 9%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="2" title="30%">30%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="3" title="60%">60%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="3" title="57%">57%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="5" title="100%">100%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="prog.basic.expression-quick-tab" role="tab" aria-selected="true" aria-controls="prog.basic.expression-quick" tabindex="0">速查</button><button type="button" class="btn" id="prog.basic.expression-concept-tab" role="tab" aria-selected="false" aria-controls="prog.basic.expression-concept" tabindex="-1">概念</button><button type="button" class="btn" id="prog.basic.expression-history-tab" role="tab" aria-selected="false" aria-controls="prog.basic.expression-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="prog.basic.expression-practice-tab" role="tab" aria-selected="false" aria-controls="prog.basic.expression-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="prog.basic.expression-quick" role="tabpanel" aria-labelledby="prog.basic.expression-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>混合位元與位移運算式求值（如 <code>x ^ y &amp; ~x | y &lt;&lt; 2</code>）</strong>　第一步依 <code>~</code> &gt; <code>&lt;&lt;, &gt;&gt;</code> &gt; <code>&amp;</code> &gt; <code>^</code> &gt; <code>|</code> 畫出完整括號；第二步將十進位或十六進位（注意 <code>0x</code> 前綴！）轉為二進位並對齊位元（反轉時須涵蓋所有相關位元）；第三步逐層算出結果並驗算。</p></li>
+<li><p><strong>追蹤含短路求值與遞增遞減的混合運算式</strong>　依 <code>&amp;&amp;</code> 高於 <code>||</code> 分組，嚴格由左至右求值；只要 <code>&amp;&amp;</code> 左側為 <code>0</code> 或 <code>||</code> 左側為非 <code>0</code>，立即跳過右側並<strong>保留右側變數原值不動</strong>；遇到 <code>a++</code> 的運算式值是舊值，<code>++a</code> 的運算式值是新值；兩者皆有修改副作用。</p></li>
+<li><p><strong>整數除法、取餘、強制轉型與二維索引換算</strong>　檢查每個 <code>/</code> 左右兩側型別是否皆為整數（若皆為整數則立即捨去小數），確認轉型 <code>(double)</code> 作用範圍，並檢查進位轉換（<code>n % base</code> 取最低位、<code>n / base</code> 縮減規模）。</p></li>
+<li><p><strong>位元遮罩（bitmask）與 XOR 性質追蹤</strong>　善用 XOR 的結合律、交換律與消去律（$a \oplus a = 0$、$a \oplus 0 = a$）化簡連續 XOR；追蹤 <code>x &amp; (x - 1)</code> 迴圈時直接數 <code>x</code> 的二進位中有幾個 <code>1</code> 即可得出執行次數。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「位元運算子 <code>&amp;</code>、<code>^</code>、<code>|</code>」與「關係／相等運算子 <code>==</code>、<code>!=</code>」的優先順序</strong>：<code>==</code> 與 <code>!=</code> 的優先順序<strong>高於</strong> <code>&amp;</code>、<code>^</code>、<code>|</code>！因此 <code>x &amp; 1 == 0</code> 會被解析為 <code>x &amp; (1 == 0)</code>（恆為 <code>0</code>），判斷偶數務必加括號寫成 <code>(x &amp; 1) == 0</code>。</p></li>
+<li><p><strong>「位元運算子 <code>&amp;</code>、<code>|</code>」與「邏輯運算子 <code>&amp;&amp;</code>、<code>||</code>」的差別</strong>：<code>&amp;</code> 與 <code>|</code> 逐位元計算且<strong>不會短路</strong>（兩邊一定都求值）；<code>&amp;&amp;</code> 與 <code>||</code> 只回傳布林結果 <code>0</code> 或 <code>1</code> 且<strong>具備短路求值</strong>，常造成後項的 <code>++x</code> 不執行。</p></li>
+<li><p><strong>「條件式中的指派 <code>=</code>」與「相等比較 <code>==</code>」的差別</strong>：在 C99 中 <code>if (a = 0)</code> 是合法語法，它會把 <code>0</code> 指派給 <code>a</code> 並以指派後的結果 <code>0</code>（假）作為條件；同理 <code>if (a = 3)</code> 恆為真且會改動 <code>a</code> 的值。</p></li>
+<li><p><strong>「<code>(double)(a / b)</code>」與「<code>(double)a / b</code>」的差別</strong>：前者先做整數除法截斷小數後再轉成浮點數（例如 <code>(double)(5 / 2)</code> 得 <code>2.0</code>）；後者因轉型運算子優先於 <code>/</code> 先將 <code>a</code> 轉成 <code>double</code>，觸發浮點除法（<code>(double)5 / 2</code> 得 <code>2.5</code>）。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.basic.expression-concept" role="tabpanel" aria-labelledby="prog.basic.expression-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>運算子優先順序（precedence）與結合性（associativity）</strong>決定運算式如何加上括號（語法樹結構），但<strong>不決定</strong>同一運算子左右兩側運算元的求值順序（evaluation order）。在 C11 中，<code>&amp;&amp;</code>、<code>||</code>、逗號運算子先求左側，再依規則求右側。<code>?:</code> 先求條件，再且只求選中的分支。函式引數之間的逗號是分隔符號。</p></li>
+<li><p><strong>短路求值（short-circuit evaluation）</strong>：計算 <code>A &amp;&amp; B</code> 時，若 <code>A</code> 為假（<code>0</code>），<code>B</code> 根本不會被求值（其中包含的 <code>++x</code> 或函式呼叫副作用皆不會發生）；計算 <code>A || B</code> 時，若 <code>A</code> 為真（非 <code>0</code>），<code>B</code> 亦不會被求值。</p></li>
+<li><p><strong>整數除法與取餘數（C99 與 Python 3 差異）</strong>：在 C99 中，兩整數相除 <code>/</code> 採<strong>向零截斷（truncation toward zero）</strong>，且非零餘數 <code>%</code> 與被除數同號（滿足 <code>(a / b) * b + a % b == a</code>，例如 <code>-7 / 2 == -3</code>、<code>-7 % 2 == -1</code>）；<code>%</code> 僅能用於整數型別，不可用於 <code>float</code> 或 <code>double</code>，且除數為 <code>0</code> 或整數商無法表示時，<code>/</code> 與 <code>%</code> 皆為未定義行為。在 Python 3 中，<code>//</code> 採<strong>向下取整（floor division）</strong>，非零整數餘數 <code>%</code> 與除數同號（<code>-7 // 2 == -4</code>、<code>-7 % 2 == 1</code>），且 兩個內建整數使用 <code>/</code> 相除會得到浮點數。</p></li>
+<li><p><strong>位元運算（bitwise operations）</strong>：先做整數提升，以提升後左運算元的型別判斷。無號左移等同乘以 $2^k$ 後按型別範圍取模，無號右移等同除以 $2^k$ 後取整數商。C11 中，負的有號數右移為實作定義；負數左移、非負有號數左移後超出型別範圍，以及位移量為負或不小於位寬，皆為未定義行為。二補數有號數的 <code>~x</code> 在數學上等於 $-1-x$。</p></li>
+<li><p><strong>隱含型別轉換與整數提升（integer promotion）</strong>：低於 <code>int</code> 的整數型別（如 <code>char</code>、<code>unsigned char</code>、<code>short</code>）參與算術或位元運算前會先提升為 <code>int</code>（若 <code>int</code> 無法涵蓋原型別所有值，則提升為 <code>unsigned int</code>）；運算元同時有整數與 <code>double</code> 時，整數會轉為 <code>double</code> 再運算。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>C99 關鍵運算子優先順序表（由高至低）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">優先級</th><th scope="col">運算子</th><th scope="col">結合性</th><th scope="col">備註</th></tr></thead><tbody><tr><td>1（高）</td><td><code>()</code>、<code>[]</code>、<code>-&gt;</code>、<code>.</code>、後置 <code>++</code> / <code>--</code></td><td>左至右</td><td>最高優先</td></tr><tr><td>2</td><td>前置 <code>++</code> / <code>--</code>、<code>+</code> / <code>-</code>（正負號）、<code>!</code>、<code>~</code>、<code>(type)</code>、<code>*</code>、<code>&amp;</code>、<code>sizeof</code></td><td>右至左</td><td>所有單元運算子</td></tr><tr><td>3</td><td><code>*</code>、<code>/</code>、<code>%</code></td><td>左至右</td><td>乘除取餘</td></tr><tr><td>4</td><td><code>+</code>、<code>-</code></td><td>左至右</td><td>加減</td></tr><tr><td>5</td><td><code>&lt;&lt;</code>、<code>&gt;&gt;</code></td><td>左至右</td><td>位移高於關係與位元邏輯</td></tr><tr><td>6</td><td><code>&lt;</code>、<code>&lt;=</code>、<code>&gt;</code>、<code>&gt;=</code></td><td>左至右</td><td>關係運算</td></tr><tr><td>7</td><td><code>==</code>、<code>!=</code></td><td>左至右</td><td>相等運算</td></tr><tr><td>8</td><td><code>&amp;</code></td><td>左至右</td><td><strong>位元 AND</strong></td></tr><tr><td>9</td><td><code>^</code></td><td>左至右</td><td><strong>位元 XOR</strong></td></tr><tr><td>10</td><td><code>\|</code></td><td>左至右</td><td><strong>位元 OR</strong></td></tr><tr><td>11</td><td><code>&amp;&amp;</code></td><td>左至右</td><td>邏輯 AND（具短路）</td></tr><tr><td>12</td><td><code>\|\|</code></td><td>左至右</td><td>邏輯 OR（具短路）</td></tr><tr><td>13</td><td><code>?:</code></td><td>右至左</td><td>三元條件運算子</td></tr><tr><td>14</td><td><code>=</code>、<code>+=</code>、<code>-=</code>、<code>&amp;=</code>、<code>^=</code>、<code>\|=</code>、<code>&lt;&lt;=</code>、<code>&gt;&gt;=</code></td><td>右至左</td><td>指派與複合指派</td></tr><tr><td>15（低）</td><td><code>,</code></td><td>左至右</td><td>逗號運算子</td></tr></tbody></table></div>
+<ul>
+<li><p>常用位元運算恆等式與技巧（以下遮罩範例令 <code>x</code> 為 <code>unsigned int</code>，$k$ 為有效位移量）：</p>
+<ul>
+<li><p>取得最低位 <code>1</code>（lowest set bit）：$x \mathbin{\&amp;} (-x)$</p></li>
+<li><p>清除最低位 <code>1</code>（Brian Kernighan 算位元 <code>1</code> 個數）：$x \mathbin{\&amp;} (x - 1)$</p></li>
+<li><p>以互斥或（XOR）原地交換兩獨立變數 $a, b$：<code>a ^= b; b ^= a; a ^= b;</code>（僅限 $a, b$ 非同一記憶體位址）</p></li>
+<li><p>測試第 $k$ 位元（由最低位 $0$ 起算）是否為 <code>1</code>：<code>(x &gt;&gt; k) &amp; 1</code> 或 <code>x &amp; (1u &lt;&lt; k)</code></p></li>
+<li><p>一維索引 $idx$（從 $0$ 起算）與 $C$ 欄二維索引 $(r, c)$ 換算：$r = \lfloor idx / C \rfloor$（<code>idx / C</code>），$c = idx \bmod C$（<code>idx % C</code>）</p></li>
+</ul></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.basic.expression-history" role="tabpanel" aria-labelledby="prog.basic.expression-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prog.basic.expression-practice" role="tabpanel" aria-labelledby="prog.basic.expression-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-prog.basic.expression-1" data-solution-id="prog.basic.expression-1">
+  <h4>運算式與求值（優先序、遞增、短路、位元運算）</h4>
+  <p class="provenance">中正 115 學年 · 題號 5 · 5 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/329407343.zip">原卷</a></p>
+  <div class="markdown exercise-question"><p>關於 C 語言的位元運算子（bitwise operators），下列哪些敘述正確？（複選題，選出所有正確選項）</p>
+<ul>
+<li><p>(a) 若 16 位元無號整數變數 <code>i</code> 的值為 <code>7</code>，則運算式 <code>i &lt;&lt; 2</code> 的結果為 <code>56</code>。</p></li>
+<li><p>(b) 若 16 位元無號整數變數 <code>i</code> 的值為 <code>0x0010</code>，則運算式 <code>i &gt;&gt; 3</code> 的結果為 <code>1</code>。</p></li>
+<li><p>(c) 若兩個 16 位元無號整數變數分別為 <code>i = 3</code> 與 <code>j = 5</code>，則運算式 <code>i ^ j</code> 的結果為 <code>6</code>。</p></li>
+<li><p>(d) 若兩個 16 位元無號整數變數分別為 <code>i = 3</code> 與 <code>j = 5</code>，則運算式 <code>i | j</code> 的結果為 <code>9</code>。</p></li>
+<li><p>(e) 若 16 位元無號整數變數 <code>i</code> 的值為 <code>0x0030</code>，則運算式 <code>i | 2 &lt;&lt; 2</code> 的結果為 <code>56</code>。</p></li>
+<li><p>(f) 以上皆非。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>在 C99 中，對無號整數（經過整數提升（integer promotion）後仍為非負值）執行位元左移 <code>&lt;&lt; k</code> 等價於乘以 $2^k$（未溢位時），位元右移 <code>&gt;&gt; k</code> 等價於除以 $2^k$ 並無條件捨去小數。此外，位移運算子（<code>&lt;&lt;</code>、<code>&gt;&gt;</code>）的優先順序<strong>高於</strong>位元運算子（<code>&amp;</code>、<code>^</code>、<code>|</code>）。</p>
+<p>逐一驗算各選項：</p>
+<ul>
+<li><p><strong>選項 (a)</strong>：</p>
+<ul>
+<li><p><code>i = 7</code> 的二進位為 $(0000\,0111)_2$。</p></li>
+<li><p>左移 $2$ 位元：<code>i &lt;&lt; 2</code> $= (0001\,1100)_2 = 7 \times 2^2 = 28 \ne 56$（左移 $3$ 位元才是 $56$）。</p></li>
+<li><p>故 <strong>(a) 錯誤</strong>。</p></li>
+</ul></li>
+<li><p><strong>選項 (b)</strong>：</p>
+<ul>
+<li><p><code>i = 0x0010</code> 為十六進位，轉換為十進位是 $1 \times 16^1 = 16 = (0001\,0000)_2$。</p></li>
+<li><p>右移 $3$ 位元：<code>i &gt;&gt; 3</code> $= (0000\,0010)_2 = \lfloor 16 / 2^3 \rfloor = 2 \ne 1$。</p></li>
+<li><p>故 <strong>(b) 錯誤</strong>。</p></li>
+</ul></li>
+<li><p><strong>選項 (c)</strong>：</p>
+<ul>
+<li><p><code>i = 3</code> $= (0011)_2$，<code>j = 5</code> $= (0101)_2$。</p></li>
+<li><p>逐位元互斥或（bitwise XOR，相同為 $0$、相異為 $1$）： $$(0011)_2 \oplus (0101)_2 = (0110)_2 = 6$$</p></li>
+<li><p>故 <strong>(c) 正確</strong>。</p></li>
+</ul></li>
+<li><p><strong>選項 (d)</strong>：</p>
+<ul>
+<li><p><code>i = 3</code> $= (0011)_2$，<code>j = 5</code> $= (0101)_2$。</p></li>
+<li><p>逐位元或（bitwise OR，任一位元為 $1$ 即為 $1$）： $$(0011)_2 \mid (0101)_2 = (0111)_2 = 7 \ne 9$$</p></li>
+<li><p>故 <strong>(d) 錯誤</strong>。</p></li>
+</ul></li>
+<li><p><strong>選項 (e)</strong>：</p>
+<ul>
+<li><p><code>i = 0x0030</code> $= 3 \times 16^1 = 48 = (0011\,0000)_2$。</p></li>
+<li><p>由於 <code>&lt;&lt;</code> 的優先順序高於 <code>|</code>，運算式 <code>i | 2 &lt;&lt; 2</code> 等價於 <code>i | (2 &lt;&lt; 2)</code>：</p>
+<ol start="1">
+<li><p>先算 <code>2 &lt;&lt; 2</code> $= 2 \times 2^2 = 8 = (0000\,1000)_2$。</p></li>
+<li><p>再算 <code>i | 8</code> $= (0011\,0000)_2 \mid (0000\,1000)_2 = (0011\,1000)_2 = 48 + 8 = 56$。</p></li>
+</ol></li>
+<li><p>故 <strong>(e) 正確</strong>。</p></li>
+</ul></li>
+<li><p><strong>選項 (f)</strong>：因 (c) 與 (e) 正確，故 <strong>(f) 錯誤</strong>。</p></li>
+</ul><h4>答案</h4><p><strong>(c)、(e)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤判位元或 <code>|</code> 與左移 <code>&lt;&lt;</code> 的優先順序</strong>：若將 <code>i | 2 &lt;&lt; 2</code> 錯算為 <code>(i | 2) &lt;&lt; 2</code>，會得到 $(48 \mid 2) \times 4 = 50 \times 4 = 200$ 而漏選 (e)。務必記住位移運算子優先於所有二元位元邏輯運算子（<code>&amp;</code>、<code>^</code>、<code>|</code>）。</p></li>
+<li><p><strong>將十六進位常數 <code>0x0010</code> 誤看為十進位 <code>10</code> 或二進位</strong>：<code>0x</code> 前綴代表十六進位，<code>0x0010</code> 是 $16$ 而非 $10$（若誤當作 $10$，則 $10 \gg 3 = 1$ 會誤選 (b)）；同理 <code>0x0030</code> 是 $48$ 而非 $30$。</p></li>
+<li><p><strong>混淆位元左移與位元乘冪</strong>：<code>i &lt;&lt; 2</code> 是乘以 $2^2 = 4$，而非乘以 $2^3 = 8$。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.basic.expression-1"></div>
+</article>
+<article class="exercise" id="q-prog.basic.expression-2" data-solution-id="prog.basic.expression-2">
+  <h4>運算式與求值（優先序、遞增、短路、位元運算）</h4>
+  <p class="provenance">中山 115 學年 · 題號 5(a) · 5 分 · <a href="https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>考慮下列 C 語言程式片段。假設此片段置於已含入 <code>&lt;stdio.h&gt;</code> 的 <code>main</code> 函式中執行，且 <code>int</code> 為 32 位元二補數（two&#x27;s complement）有號整數。請問執行後會輸出什麼內容？</p>
+<pre><code>int x = 12;
+int y = 25;
+printf(&quot;%d\n&quot;, x ^ y &amp; ~x | y &lt;&lt; 2);
+// ^: bitwise XOR; &amp;: bitwise AND; ~: bitwise NOT; |: bitwise OR; &lt;&lt;: left shift</code></pre></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 依 C99 運算子優先順序加上括號</h5>
+<p>本運算式涉及的五種位元運算子，其優先順序由高至低依序為：</p>
+<ol start="1">
+<li><p>位元反轉（bitwise NOT）：<code>~</code>（單元運算子，最高）</p></li>
+<li><p>位元左移（left shift）：<code>&lt;&lt;</code></p></li>
+<li><p>位元且（bitwise AND）：<code>&amp;</code></p></li>
+<li><p>位元互斥或（bitwise XOR）：<code>^</code></p></li>
+<li><p>位元或（bitwise OR）：<code>|</code>（最低）</p></li>
+</ol>
+<p>因此 <code>x ^ y &amp; ~x | y &lt;&lt; 2</code> 完全等價於：</p>
+<pre><code>(x ^ (y &amp; (~x))) | (y &lt;&lt; 2)</code></pre>
+<h5>2. 逐行與逐步追蹤運算過程</h5>
+<p>以最低 8 位元（高位 24 位元在二補數下對正數全為 <code>0</code>、對負數全為 <code>1</code>）追蹤各值：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">步驟</th><th scope="col">運算式</th><th scope="col">32 位元二補數（省略前 24 位元）</th><th scope="col">十進位值</th></tr></thead><tbody><tr><td>1</td><td><code>int x = 12;</code></td><td><code>0000...0000 1100</code></td><td>$12$</td></tr><tr><td>2</td><td><code>int y = 25;</code></td><td><code>0000...0001 1001</code></td><td>$25$</td></tr><tr><td>3</td><td><code>~x</code></td><td><code>1111...1111 0011</code></td><td>$-13$</td></tr><tr><td>4</td><td><code>y &amp; (~x)</code></td><td><code>0000...0001 0001</code></td><td>$17$</td></tr><tr><td>5</td><td><code>x ^ (y &amp; (~x))</code></td><td><code>0000...0001 1101</code></td><td>$29$</td></tr><tr><td>6</td><td><code>y &lt;&lt; 2</code></td><td><code>0000...0110 0100</code></td><td>$100$</td></tr><tr><td>7</td><td><code>(x ^ (y &amp; (~x))) \| (y &lt;&lt; 2)</code></td><td><code>0000...0111 1101</code></td><td>$125$</td></tr></tbody></table></div>
+<p>詳細位元對齊計算如下：</p>
+<ul>
+<li><p><code>y &amp; (~x)</code>：<code>0001 1001 &amp; 1111 0011 = 0001 0001</code>（前 24 位元因 <code>y</code> 全為 <code>0</code>，AND 結果仍全為 <code>0</code>）$= 16 + 1 = 17$。</p></li>
+<li><p><code>x ^ 17</code>：<code>0000 1100 ^ 0001 0001 = 0001 1101</code> $= 16 + 8 + 4 + 1 = 29$。（註：布林代數恆等式 $x \oplus (y \land \neg x) = x \lor y$，故 $12 \mid 25 = 29$。）</p></li>
+<li><p><code>y &lt;&lt; 2</code>：$25 \times 2^2 = 100 = (0110\,0100)_2$（未超過 32 位元有號整數上限，無溢位）。</p></li>
+<li><p><code>29 | 100</code>：<code>0001 1101 | 0110 0100 = 0111 1101</code> $= 64 + 32 + 16 + 8 + 4 + 1 = 125$。</p></li>
+</ul>
+<p>最後 <code>printf(&quot;%d\n&quot;, 125);</code> 輸出 <code>125</code> 並換行。</p><h4>答案</h4><p><code>125</code></p><h4>常見錯誤</h4><ul>
+<li><p><strong>搞錯 <code>&amp;</code>、<code>^</code>、<code>|</code> 三者的優先順序</strong>：這三者並非相同優先順序，正確順序為 <code>&amp;</code> 高於 <code>^</code> 高於 <code>|</code>；若誤以為同級而由左至右算 <code>(x ^ y) &amp; (~x)</code>，會得到 $(12 \oplus 25) \land (-13) = 21 \land (-13) = 17$，最後錯算成 <code>17 | 100 = 117</code>。</p></li>
+<li><p><strong>將 <code>&lt;&lt;</code> 的優先順序排在 <code>|</code> 之後</strong>：若錯把後段看成 <code>(29 | y) &lt;&lt; 2</code>，會得到 $(29 \mid 25) \times 4 = 29 \times 4 = 116$。</p></li>
+<li><p><strong>忘記 <code>~x</code> 會反轉所有 32 個位元（含符號位元）</strong>：在 32 位元二補數下 <code>~12</code> 是 <code>-13</code>（高位全為 <code>1</code>），並非只反轉最後 4 個位元成 <code>0011</code>（<code>3</code>）；此處因為接著與正數 <code>y</code> 做 <code>&amp;</code> 才讓高位歸零，但若做 <code>|</code> 或 <code>^</code> 就會保留負號。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.basic.expression-2"></div>
+</article></div></div>
+</details></div></section><section class="topic-tier"><h2>常考 <span class="tier-count">8</span></h2><div class="tier-cards">
+<details class="topic reading" id="prog.basic.control" data-topic-id="prog.basic.control" data-unit="prog.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">分支、迴圈與基本程式撰寫</span>
+      <span class="topic-score">出現率 <strong data-rate="0.4865">49%</strong> · <span class="selected-hits">所選學校命中 18/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">語言基礎 · 配分占比 11%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="3" title="50%">50%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="5" title="100%">100%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="1" title="14%">14%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="3" title="50%">50%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="5" title="100%">100%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="5" title="90%">90%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="prog.basic.control-quick-tab" role="tab" aria-selected="true" aria-controls="prog.basic.control-quick" tabindex="0">速查</button><button type="button" class="btn" id="prog.basic.control-concept-tab" role="tab" aria-selected="false" aria-controls="prog.basic.control-concept" tabindex="-1">概念</button><button type="button" class="btn" id="prog.basic.control-history-tab" role="tab" aria-selected="false" aria-controls="prog.basic.control-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="prog.basic.control-practice-tab" role="tab" aria-selected="false" aria-controls="prog.basic.control-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="prog.basic.control-quick" role="tabpanel" aria-labelledby="prog.basic.control-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>追蹤含 <code>switch</code> 落下（fall-through）或懸空 <code>else</code> 的程式輸出</strong>　遇到 <code>switch</code> 時先圈出所有缺少 <code>break</code> 的 <code>case</code>，逐字元或逐值畫出「進入哪個 <code>case</code> $\to$ 貫穿經過哪些 <code>case</code> $\to$ 變數變化」；遇到巢狀 <code>if-else</code> 先忽略縮排，從內往外將每個 <code>else</code> 綁定至最近的未配對 <code>if</code> 再追蹤。</p></li>
+<li><p><strong>追蹤多層巢狀迴圈與陣列位移累加（如快速冪、倍增滑動和、條件計數）</strong>　建立「輪次 $\times$ 關鍵變數／陣列元素」追蹤表；若題目要求所有迴圈迭代數多，先手算前 $2 \sim 3$ 輪歸納數學規律（例如位元展開、配對計數或區間和），再代回驗算邊界（特別留意部分初始化陣列尾端自動補 <code>0</code>）。</p></li>
+<li><p><strong>程式碼填空（最大因數、質數、費氏數列、矩陣乘法、陣列反轉）</strong>　先看迴圈起始值、中止符號（<code>&lt;</code> 或 <code>&lt;=</code>）與回傳語意，代入最小邊界測資（$n = 0, 1, 2$ 或長度 $1, 2$）檢查是否會越界、少算一次或陷入無窮迴圈。</p></li>
+<li><p><strong>迴圈無窮執行與測試覆蓋率判斷</strong>　檢查迴圈控制變數是否朝終止條件單調變化（特別留意無號整數 <code>unsigned int i</code> 遞減到 <code>0</code> 後再減 <code>1</code> 會回繞成最大值而永不小於 <code>0</code>）；遇到「覆蓋所有分支」題目，列出每個 <code>if</code> 條件的真假路徑反推最小輸入組。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「<code>while</code> 中的 <code>continue</code>」與「<code>for</code> 中的 <code>continue</code>」的差別</strong>：在 <code>for (int i = 0; i &lt; n; i++)</code> 中執行 <code>continue</code> 仍會正常執行 <code>i++</code>；但在 <code>while (i &lt; n)</code> 中若把 <code>i++</code> 寫在 <code>continue</code> 之後，一旦觸發 <code>continue</code> 就會跳過 <code>i++</code>，直接陷入無窮迴圈。</p></li>
+<li><p><strong>「並列的連續 <code>if</code>」與「互斥的 <code>if ... else if</code>」的差別</strong>：連續兩個 <code>if</code> 即使第一個成立、甚至在其中修改了變數，第二個 <code>if</code> 仍會繼續判斷；<code>else if</code> 則只要前一個分支成立就跳過後續所有分支。</p></li>
+<li><p><strong>「迴圈內更新陣列的方向」造成的語意差異</strong>：執行 <code>a[j] = a[j] + a[j + c]</code>（$c &gt; 0$）時，當 <code>j</code> 由小到大遞增，右式讀取的 <code>a[j + c]</code> 是<strong>舊值</strong>；若改為 <code>a[j] = a[j] + a[j - c]</code> 卻仍由小到大遞增，右式讀取的 <code>a[j - c]</code> 就會變成<strong>剛更新的新值</strong>（前綴累加效果）。</p></li>
+<li><p><strong>「<code>break</code>」與「<code>return</code>」在巢狀迴圈中的作用範圍</strong>：<code>break</code> 只跳出一層（最內層）迴圈，外層迴圈仍會繼續；<code>return</code> 則直接結束整個函式並回傳結果。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.basic.control-concept" role="tabpanel" aria-labelledby="prog.basic.control-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>懸空 <code>else</code>（dangling else）配對規則</strong>：在 C99 與 C++11 中，縮排不影響語法結構；每一個 <code>else</code> 永遠與<strong>語法上最近且仍可配對的 <code>if</code></strong> 配對。若欲改變配對關係，必須使用大括號 <code>{}</code> 明確框出內層 <code>if</code>。</p></li>
+<li><p><strong><code>switch</code> 敘述的落下行為（fall-through）</strong>：進入符合的 <code>case</code> 標籤（或 <code>default</code>）後，只要控制流順序往下執行，就會繼續經過後續標籤而不重新比對。可用 <code>break</code> 離開這個 <code>switch</code>。<code>switch</code> 條件可用整數或列舉型別，C++ 也接受可依規則轉換成其中一種型別的類別物件。</p></li>
+<li><p><strong>三種迴圈與跳躍控制</strong>：</p>
+<ul>
+<li><p><code>for (init; cond; step)</code> 與 <code>while (cond)</code> 為前測式迴圈（條件不成立時執行 $0$ 次）；<code>do { ... } while (cond);</code> 為後測式迴圈（至少執行 $1$ 次）。</p></li>
+<li><p><code>break</code> 立即終止<strong>最內層</strong>迴圈或 <code>switch</code>；<code>continue</code> 跳過本輪剩餘敘述，在 <code>while</code>／<code>do-while</code> 中直接回到條件判斷，在 <code>for</code> 中則會<strong>先執行 <code>step</code> 遞增式</strong>再判斷 <code>cond</code>。</p></li>
+</ul></li>
+<li><p><strong>迴圈邊界、更新方向與溢位防護</strong>：</p>
+<ul>
+<li><p>原地更新陣列時，迴圈遞增（<code>j++</code>）與遞減（<code>j--</code>）會決定讀取到的是「上一輪舊值」還是「本輪剛更新的新值」。</p></li>
+<li><p>計算平均值或反轉整數時，直接加總或乘以 $10$ 可能超出 <code>INT_MAX</code>而造成有號整數溢位（C99 屬未定義行為）。<code>INT_MAX</code> 取決於實作，可用足以容納中間結果的型別，或在運算前檢查範圍。</p></li>
+</ul></li>
+<li><p><strong>Python 3 控制結構慣例</strong>：<code>range(start, stop, step)</code> 不含 <code>stop</code>。正步長須滿足目前值小於 <code>stop</code>，負步長則須大於 <code>stop</code>，步長不可為零；縮排即語法區塊；<code>for</code>/<code>while</code> 支援 <code>else</code> 子句（僅在迴圈未經 <code>break</code> 而正常結束時執行）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>常見迴圈算法範式與關鍵條件：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">常見演算法／技巧</th><th scope="col">關鍵條件或遞推式</th><th scope="col">常見陷阱</th></tr></thead><tbody><tr><td>快速冪（binary exponentiation）</td><td><code>if (b &amp; 1) res *= a; a *= a; b &gt;&gt;= 1;</code></td><td>適用非負指數，初始 <code>res = 1</code>。指數歸零後不必再平方；中間值須可表示</td></tr><tr><td>雙指標反轉長度 $n$ 陣列</td><td><code>for (int i = 0; i &lt; n / 2; i++) swap(a[i], a[n - 1 - i]);</code></td><td>條件若寫 <code>i &lt; n</code> 會反轉兩次變回原樣</td></tr><tr><td>試除法判斷質數（$n \ge 2$）</td><td><code>for (int d = 2; d &lt;= n / d; d++) if (n % d == 0) return false;</code></td><td>須特判 $n \le 1$；迴圈外回傳 <code>true</code></td></tr><tr><td>找正整數 $n &gt; 1$ 最大真因數</td><td><code>int f = n - 1; while (n % f != 0) f--;</code></td><td>條件是「不能整除時繼續減」</td></tr><tr><td>防溢位計算兩數中點／平均</td><td><code>mid = low + (high - low) / 2</code></td><td>適用 <code>0 &lt;= low &lt;= high</code>，此時差值可表示</td></tr><tr><td>離散序列卷積 $(x * h)[n]$</td><td>$y[n] = \sum_{k} x[k] \cdot h[n - k]$</td><td>內層須確保索引 $k$ 與 $n - k$ 皆未越界</td></tr><tr><td>矩陣乘法 $C = A_{m\times p} B_{p\times n}$</td><td><code>for i in 0..m-1: for j in 0..n-1: for k in 0..p-1: C[i][j] += A[i][k] * B[k][j]</code></td><td><code>C[i][j]</code> 累加前須先歸零</td></tr></tbody></table></div>
+<ul>
+<li><p>巢狀迴圈計數速算（$1 \le i \le n,\ 1 \le j \le n$）：</p>
+<ul>
+<li><p>滿足 $i + j = s$（$2 \le s \le n + 1$）的正整數配對數為 $s - 1$ 組（例如 $s = 2$ 有 $1$ 組，$s = 3$ 有 $2$ 組，$s = 4$ 有 $3$ 組）。</p></li>
+<li><p>上三角（$1 \le i \le j \le n$）迭代總次數為 $\frac{n(n + 1)}{2}$；嚴格上三角（$1 \le i &lt; j \le n$）為 $\frac{n(n - 1)}{2}$。</p></li>
+</ul></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.basic.control-history" role="tabpanel" aria-labelledby="prog.basic.control-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prog.basic.control-practice" role="tabpanel" aria-labelledby="prog.basic.control-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-prog.basic.control-1" data-solution-id="prog.basic.control-1">
+  <h4>分支、迴圈與基本程式撰寫</h4>
+  <p class="provenance">中山 114 學年 · 題號 1(b) · 9 分 · <a href="https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf">原卷</a></p>
+  <div class="markdown exercise-question"><p>考慮下列 C 語言程式片段。假設此片段置於已含入 <code>&lt;stdio.h&gt;</code> 的 <code>main</code> 函式中執行，請問執行後在標準輸出（standard output）會印出什麼結果？</p>
+<pre><code>int a[64] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
+int c = 1;
+for (int i = 1; i &lt;= 3; i++) {
+    for (int j = 0; j &lt;= 15; j++)
+        a[j] = a[j] + a[j+c];
+    c *= 2;
+}
+printf(&quot;%d %d %d \n&quot;, a[0], a[5], a[14]);</code></pre></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 初始陣列狀態</h5>
+<p>依 C99 的聚合初始化（aggregate initialization）規則，宣告 <code>int a[64] = {0, 1, ..., 15};</code> 時，已指定的 <code>a[0]</code> 至 <code>a[15]</code> 依序為 $0, 1, \dots, 15$，其餘未顯式初始化的 <code>a[16]</code> 至 <code>a[63]</code> 一律自動補 <code>0</code>。</p>
+<p>觀察內層迴圈 <code>for (int j = 0; j &lt;= 15; j++) a[j] = a[j] + a[j+c];</code>：由於 <code>j</code> 由小到大遞增且 $c &gt; 0$，計算 <code>a[j]</code> 時讀取的 <code>a[j+c]</code> 位於較大索引，尚未在該輪被覆寫，因此每一輪皆等同於用上一輪結束時的陣列值同步更新 <code>a[0..15]</code>；同時 <code>a[16..63]</code> 始終維持 <code>0</code>。</p>
+<h5>2. 逐輪追蹤陣列元素與變數 <code>c</code></h5>
+<ul>
+<li><p><strong>初始狀態（$i$ 尚未開始，$c = 1$）</strong>：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">索引 $j$</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">$\ge 16$</th></tr></thead><tbody><tr><td><code>a[j]</code></td><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td><td>$6$</td><td>$7$</td><td>$8$</td><td>$9$</td><td>$10$</td><td>$11$</td><td>$12$</td><td>$13$</td><td>$14$</td><td>$15$</td><td>$0$</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>第 1 輪（<code>i = 1</code>，進入時 <code>c = 1</code>）</strong>：對 $j = 0 \sim 15$ 執行 <code>a[j] = a[j] + a[j+1]</code>，結束後 <code>c *= 2</code> 使 <code>c = 2</code>。</p>
+<ul>
+<li><p><code>a[0] = 0 + 1 = 1</code>，<code>a[1] = 1 + 2 = 3</code>，...，<code>a[14] = 14 + 15 = 29</code>，<code>a[15] = 15 + 0 = 15</code>。</p></li>
+</ul></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">索引 $j$</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">$\ge 16$</th></tr></thead><tbody><tr><td><code>a[j]</code></td><td>$1$</td><td>$3$</td><td>$5$</td><td>$7$</td><td>$9$</td><td>$11$</td><td>$13$</td><td>$15$</td><td>$17$</td><td>$19$</td><td>$21$</td><td>$23$</td><td>$25$</td><td>$27$</td><td>$29$</td><td>$15$</td><td>$0$</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>第 2 輪（<code>i = 2</code>，進入時 <code>c = 2</code>）</strong>：對 $j = 0 \sim 15$ 執行 <code>a[j] = a[j] + a[j+2]</code>，結束後 <code>c *= 2</code> 使 <code>c = 4</code>。</p>
+<ul>
+<li><p><code>a[0] = 1 + 5 = 6</code>，<code>a[1] = 3 + 7 = 10</code>，<code>a[2] = 5 + 9 = 14</code>，<code>a[3] = 7 + 11 = 18</code>，<code>a[4] = 9 + 13 = 22</code>，<code>a[5] = 11 + 15 = 26</code>，<code>a[6] = 13 + 17 = 30</code>，<code>a[7] = 15 + 19 = 34</code>，<code>a[8] = 17 + 21 = 38</code>，<code>a[9] = 19 + 23 = 42</code>，<code>a[10] = 21 + 25 = 46</code>，<code>a[11] = 23 + 27 = 50</code>，<code>a[12] = 25 + 29 = 54</code>，<code>a[13] = 27 + 15 = 42</code>，<code>a[14] = 29 + 0 = 29</code>，<code>a[15] = 15 + 0 = 15</code>。</p></li>
+</ul></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">索引 $j$</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">$\ge 16$</th></tr></thead><tbody><tr><td><code>a[j]</code></td><td>$6$</td><td>$10$</td><td>$14$</td><td>$18$</td><td>$22$</td><td>$26$</td><td>$30$</td><td>$34$</td><td>$38$</td><td>$42$</td><td>$46$</td><td>$50$</td><td>$54$</td><td>$42$</td><td>$29$</td><td>$15$</td><td>$0$</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>第 3 輪（<code>i = 3</code>，進入時 <code>c = 4</code>）</strong>：對 $j = 0 \sim 15$ 執行 <code>a[j] = a[j] + a[j+4]</code>，結束後 <code>c *= 2</code> 使 <code>c = 8</code>（接著 <code>i</code> 變為 <code>4</code>，跳出外層迴圈）。</p>
+<ul>
+<li><p>檢查輸出所需的三個索引：</p>
+<ul>
+<li><p><code>a[0] = a[0] + a[4] = 6 + 22 = 28</code></p></li>
+<li><p><code>a[5] = a[5] + a[9] = 26 + 42 = 68</code></p></li>
+<li><p><code>a[14] = a[14] + a[18] = 29 + 0 = 29</code></p></li>
+</ul></li>
+</ul></li>
+</ul>
+<p>（倍增法驗證：此三輪迴圈實作長為 $2^3 = 8$ 的滑動視窗總和，每輪將區間長度倍增 $1 \to 2 \to 4 \to 8$，故結束時 <code>a[j]</code> 等於原陣列 <code>a[j] + a[j+1] + ... + a[j+7]</code>：</p>
+<ul>
+<li><p><code>a[0]</code> $= 0+1+2+3+4+5+6+7 = 28$</p></li>
+<li><p><code>a[5]</code> $= 5+6+7+8+9+10+11+12 = 68$</p></li>
+<li><p><code>a[14]</code> $= 14+15+0+0+0+0+0+0 = 29$）</p></li>
+</ul>
+<p>最後 <code>printf(&quot;%d %d %d \n&quot;, a[0], a[5], a[14]);</code> 印出 <code>28 68 29 </code> 並換行。</p><h4>答案</h4><p><code>28 68 29</code></p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以為未寫出的陣列元素 <code>a[16..63]</code> 為垃圾值</strong>：在 C 語言中，只要陣列有部分初始化清單（<code>{0, 1, ..., 15}</code>），剩餘未指定的元素皆會被保證初始化為 <code>0</code>，不會出現未定義垃圾值。</p></li>
+<li><p><strong>忽略迴圈方向而以為 <code>a[j+c]</code> 已經被同一輪前面改寫</strong>：因為 <code>j</code> 是遞增的且 <code>j + c &gt; j</code>，讀取 <code>a[j+c]</code> 時該位置還沒被本輪更新；若將迴圈改成遞減（<code>j</code> 從 <code>15</code> 到 <code>0</code>），才會讀到本輪剛更新的新值而算出完全不同的結果。</p></li>
+<li><p><strong>把 <code>a[14]</code> 套用等差級數公式而忘記索引 16 以後全為 0</strong>：若誤將 <code>a[14]</code> 算成 $14+15+16+\dots+21 = 140$，會忽略原始資料只填到索引 <code>15</code>、<code>a[16..21]</code> 全為 <code>0</code> 的邊界條件。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.basic.control-1"></div>
+</article>
+<article class="exercise" id="q-prog.basic.control-2" data-solution-id="prog.basic.control-2">
+  <h4>分支、迴圈與基本程式撰寫</h4>
+  <p class="provenance">中正 112 學年 · 題號 3 · 5 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/176/375181078.zip">原卷</a></p>
+  <div class="markdown exercise-question"><p>請問下列 C 語言程式執行後，在標準輸出（standard output）上會顯示哪個整數？</p>
+<pre><code>#include &lt;stdio.h&gt;
+int main() {
+    int x = 3, n = 6;
+    for (int i = 1; i &lt;= n; i = i + 1) {
+        for (int j = 1; j &lt;= n; j = j + 1) {
+            if ((i + j) == 2)
+                x = x + 3;
+            if ((i + j) == 3)
+                x = x + 4;
+            if ((i + j) == 4)
+                x = x + 5;
+        }
+    }
+    printf(&quot;%d\n&quot;, x);
+    return 0;
+}</code></pre></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 分析迴圈範圍與條件判斷</h5>
+<ul>
+<li><p>初始值：<code>x = 3</code>，<code>n = 6</code>。</p></li>
+<li><p>外層迴圈變數 <code>i</code> 依序取 $1, 2, 3, 4, 5, 6$；內層迴圈變數 <code>j</code> 亦依序取 $1, 2, 3, 4, 5, 6$，共執行 $6 \times 6 = 36$ 次迭代。</p></li>
+<li><p>內層迴圈中的三個 <code>if</code> 條件分別檢查 $i + j = 2$、$i + j = 3$、$i + j = 4$，由於 $i + j$ 在任一次迭代中只會有單一數值，三個條件彼此互斥：</p>
+<ul>
+<li><p>$i + j = 2$ 時，<code>x</code> 增加 $3$；</p></li>
+<li><p>$i + j = 3$ 時，<code>x</code> 增加 $4$；</p></li>
+<li><p>$i + j = 4$ 時，<code>x</code> 增加 $5$；</p></li>
+<li><p>$i + j \ge 5$ 時，<code>x</code> 維持不變。</p></li>
+</ul></li>
+</ul>
+<h5>2. 逐次追蹤所有會修改 <code>x</code> 的迭代</h5>
+<p>因 $i \ge 1$ 且 $j \ge 1$，當 $i \ge 4$ 時必有 $i + j \ge 5$，不再觸發任何 <code>if</code> 條件。下表列出所有觸發條件的 <code>(i, j)</code> 組合與 <code>x</code> 的變化：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">外層 <code>i</code></th><th scope="col">內層 <code>j</code></th><th scope="col"><code>i + j</code></th><th scope="col">成立的條件</th><th scope="col">執行的敘述</th><th scope="col">更新後的 <code>x</code></th></tr></thead><tbody><tr><td>—</td><td>—</td><td>—</td><td>初始狀態</td><td><code>int x = 3, n = 6;</code></td><td>$3$</td></tr><tr><td>$1$</td><td>$1$</td><td>$2$</td><td><code>(i + j) == 2</code></td><td><code>x = x + 3;</code></td><td>$3 + 3 = 6$</td></tr><tr><td>$1$</td><td>$2$</td><td>$3$</td><td><code>(i + j) == 3</code></td><td><code>x = x + 4;</code></td><td>$6 + 4 = 10$</td></tr><tr><td>$1$</td><td>$3$</td><td>$4$</td><td><code>(i + j) == 4</code></td><td><code>x = x + 5;</code></td><td>$10 + 5 = 15$</td></tr><tr><td>$1$</td><td>$4 \sim 6$</td><td>$5 \sim 7$</td><td>無</td><td>不變</td><td>$15$</td></tr><tr><td>$2$</td><td>$1$</td><td>$3$</td><td><code>(i + j) == 3</code></td><td><code>x = x + 4;</code></td><td>$15 + 4 = 19$</td></tr><tr><td>$2$</td><td>$2$</td><td>$4$</td><td><code>(i + j) == 4</code></td><td><code>x = x + 5;</code></td><td>$19 + 5 = 24$</td></tr><tr><td>$2$</td><td>$3 \sim 6$</td><td>$5 \sim 8$</td><td>無</td><td>不變</td><td>$24$</td></tr><tr><td>$3$</td><td>$1$</td><td>$4$</td><td><code>(i + j) == 4</code></td><td><code>x = x + 5;</code></td><td>$24 + 5 = 29$</td></tr><tr><td>$3$</td><td>$2 \sim 6$</td><td>$5 \sim 9$</td><td>無</td><td>不變</td><td>$29$</td></tr><tr><td>$4 \sim 6$</td><td>$1 \sim 6$</td><td>$5 \sim 12$</td><td>無</td><td>不變</td><td>$29$</td></tr></tbody></table></div>
+<h5>3. 加總驗算</h5>
+<ul>
+<li><p>$i + j = 2$ 共 $1$ 組：$(1, 1)$，貢獻 $1 \times 3 = 3$。</p></li>
+<li><p>$i + j = 3$ 共 $2$ 組：$(1, 2), (2, 1)$，貢獻 $2 \times 4 = 8$。</p></li>
+<li><p>$i + j = 4$ 共 $3$ 組：$(1, 3), (2, 2), (3, 1)$，貢獻 $3 \times 5 = 15$。</p></li>
+</ul>
+<p>最終結果為： $$x = 3 + 3 + 8 + 15 = 29$$</p>
+<p>最後 <code>printf(&quot;%d\n&quot;, x);</code> 印出 <code>29</code> 並換行。</p><h4>答案</h4><p><code>29</code></p><h4>常見錯誤</h4><ul>
+<li><p><strong>漏算初始值 <code>x = 3</code></strong>：只把條件累加量 $3 + 8 + 15 = 26$ 相加，忘記 <code>x</code> 一開始並非 <code>0</code> 而是 <code>3</code>。</p></li>
+<li><p><strong>漏算順序對調的 <code>(i, j)</code> 配對</strong>：例如只算 <code>(1, 2)</code> 卻漏算 <code>(2, 1)</code>，或只算 <code>(1, 3), (2, 2)</code> 卻漏算 <code>(3, 1)</code>，導致少加 $4$ 或 $5$。</p></li>
+<li><p><strong>誤以為 <code>i</code> 與 <code>j</code> 從 <code>0</code> 開始</strong>：題目迴圈起點皆為 <code>1</code>（<code>int i = 1</code>、<code>int j = 1</code>），若誤從 <code>0</code> 開始會多計入 <code>(0, 2)</code>、<code>(2, 0)</code> 等配對。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.basic.control-2"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="prog.oop.class" data-topic-id="prog.oop.class" data-unit="prog.oop">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">類別成員、存取權限、建構、解構與複製</span>
+      <span class="topic-score">出現率 <strong data-rate="0.4324">43%</strong> · <span class="selected-hits">所選學校命中 16/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">物件導向 · 配分占比 14%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="3" title="60%">60%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="5" title="100%">100%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="prog.oop.class-quick-tab" role="tab" aria-selected="true" aria-controls="prog.oop.class-quick" tabindex="0">速查</button><button type="button" class="btn" id="prog.oop.class-concept-tab" role="tab" aria-selected="false" aria-controls="prog.oop.class-concept" tabindex="-1">概念</button><button type="button" class="btn" id="prog.oop.class-history-tab" role="tab" aria-selected="false" aria-controls="prog.oop.class-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="prog.oop.class-practice-tab" role="tab" aria-selected="false" aria-controls="prog.oop.class-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="prog.oop.class-quick" role="tabpanel" aria-labelledby="prog.oop.class-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>判斷 <code>this</code> 指標、建構子性質與哪些宣告會觸發物件複製</strong>　牢記三原則：(1) 建構子無回傳型別（不是 <code>void</code>）；(2) <code>this</code> 是純右值指標（非參考、不可改指向）；(3) 傳值、宣告新物件 <code>T b = a</code> 會複製，綁定參考 <code>T&amp; r = a</code> 或 <code>const T&amp;</code> 與指標 <code>T* p = &amp;a</code> 不會複製。</p></li>
+<li><p><strong>追蹤區域物件、暫時物件與基底／衍生類別的建構與解構輸出順序</strong>　畫出呼叫堆疊與各 <code>{}</code> 區塊邊界：進入區塊依宣告順序建構（有繼承時先建基底再建衍生），暫時物件通常於完整運算式結束時解構，若生命週期因參考綁定而延長，則依該規則處理，離開區塊時以宣告的<strong>完全反序</strong>解構區域物件。</p></li>
+<li><p><strong>追蹤淺層複製 vs 深層複製下共享緩衝區或擴充容量的輸出</strong>　在草稿紙畫出「物件框 $\to$ 堆積緩衝區」箭頭：若使用預設複製／指派（淺層），兩物件箭頭指向同一塊緩衝區，其中一方 <code>append</code> 會同時改寫另一方內容（除非某方重新配置新位址而斷開共用）；若已實作深層複製，兩物件各自擁有獨立緩衝區與容量。</p></li>
+<li><p><strong>補全複製建構子、初始化串列、<code>friend</code> 工廠函式與 <code>static</code> 成員宣告</strong>　複製建構子的典型參數為 <code>const T&amp;</code>；無法在外部呼叫的私有建構子須於類別內宣告 <code>friend</code> 工廠函式；呼叫類別靜態成員函式補上 <code>ClassName::</code>；樣板類別內靜態計數成員每個具現化型別各自擁有一份獨立實體。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「初始化中的 <code>T b = a;</code>」與「指派敘述 <code>b = a;</code>」的差別</strong>：前者在宣告新物件時發生，呼叫的是<strong>複製建構子</strong>；後者兩物件皆已存在，呼叫的是<strong>複製指派運算子 <code>operator=</code></strong>。</p></li>
+<li><p><strong>「淺層複製（shallow copy）」與「深層複製（deep copy）」的差別</strong>：淺層複製僅複製指標位址，兩物件指向同一緩衝區（例如對 <code>b</code> 附加字串，連 <code>a</code> 的內容也跟著改變）；深層複製會另以 <code>new</code> 配置獨立記憶體並複製內容，此後兩物件修改互不干擾。</p></li>
+<li><p><strong>「<code>this</code>（指標）」與「<code>*this</code>（物件左值）」的差別</strong>：在 C++ 中 <code>this</code> 是不可重新指派的指標（非參考），透過 <code>this-&gt;x</code> 存取成員；若成員函式欲支援鏈式呼叫（如 <code>a.add(1).add(2)</code>），回傳型別為 <code>T&amp;</code> 且回傳敘述為 <code>return *this;</code>。</p></li>
+<li><p><strong>「<code>const</code> 成員函式（<code>int get() const</code>）」與「回傳 <code>const</code> 的函式（<code>const int get()</code>）」的差別</strong>：<code>const</code> 寫在參數列後方代表承諾不修改呼叫物件的資料成員（<code>this</code> 型別變為 <code>const T*</code>），可透過 <code>const</code> 物件呼叫的非靜態成員函式須具相容的 <code>const</code> 限定（<code>mutable</code> 成員仍可修改）。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.oop.class-concept" role="tabpanel" aria-labelledby="prog.oop.class-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>封裝與存取權限（access specifiers）</strong>：C++ 類別提供三種存取層級：<code>public</code>（任何外部程式碼皆可存取）、<code>protected</code>（僅類別自身、友元及衍生類別成員可存取）、<code>private</code>（僅類別自身與友元 <code>friend</code> 可存取）。<code>class</code> 的預設存取權限與預設繼承方式皆為 <code>private</code>；<code>struct</code> 則皆為 <code>public</code>。</p></li>
+<li><p><strong><code>this</code> 指標（C++17）</strong>：每個非靜態成員函式都隱含一個純右值（prvalue）指標 <code>this</code>，指向呼叫該成員函式的物件實例。於一般成員函式中型別為 <code>T*</code>，於 <code>const</code> 成員函式中型別為 <code>const T*</code>；因 <code>this</code> 是純右值（非可修改左值），<strong>無法在函式內修改 <code>this</code> 所指位址</strong>，且 <code>this</code> 是<strong>指標</strong>而非參考（<code>*this</code> 是指涉該物件或基底子物件的左值）。靜態成員函式（<code>static</code>）沒有 <code>this</code> 指標，可透過明確指定的物件存取非靜態成員。</p></li>
+<li><p><strong>建構子（constructor）與解構子（destructor）</strong>：</p>
+<ul>
+<li><p>建構子與類別同名、<strong>沒有回傳型別</strong>（連 <code>void</code> 都不可寫），可多載；以<strong>成員初始化串列（member initializer list）</strong>初始化成員時，實際初始化順序取決於<strong>類別內資料成員的宣告順序</strong>，而非初始化串列中的書寫順序。參考成員及無法預設初始化的成員（如 <code>const int</code>）需要成員初始化串列或預設成員初始化式。</p></li>
+<li><p>解構子名稱為 <code>~ClassName()</code>，無參數、無回傳型別、不可多載。區域物件的解構順序與建構順序<strong>完全相反（後進先出，LIFO）</strong>；衍生類別建構順序為「先基底、再成員、後衍生」，解構順序則為「先衍生、再成員、後基底」。</p></li>
+</ul></li>
+<li><p><strong>複製語意、深淺複製與三／五法則（Rule of Three / Five）</strong>：</p>
+<ul>
+<li><p>常見複製建構子為 <code>T(const T&amp; other)</code>。第一個參數須為指涉同型別的左值參考（可帶 <code>const</code> 或 <code>volatile</code>），其餘參數若有，皆需預設引數。</p></li>
+<li><p>編譯器自動合成的複製建構子與複製指派運算子（<code>operator=</code>）採<strong>逐成員複製（memberwise copy）</strong>；若類別以原始指標持有須自行釋放的資源，預設行為會造成<strong>淺層複製（shallow copy）</strong>——兩物件共用同一塊堆積記憶體，修改其一會影響另一者，若兩個解構子皆釋放同一資源，就有重複釋放風險。若需要獨立副本，可採深層複製，並依三／五法則一起考慮解構、複製與移動。也可禁止複製，或用具資源管理語意的成員型別。</p></li>
+</ul></li>
+<li><p><strong>友元（<code>friend</code>）與靜態成員（<code>static</code>）</strong>：<code>friend</code> 函式或類別可存取私有成員（例如外部工廠函式呼叫 <code>private</code> 建構子），但友元關係不可繼承且不具對稱性。類別內的 <code>static</code> 資料成員屬於整個類別共享（可用 <code>ClassName::member</code> 或物件成員存取語法）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>物件建立、複製與指派呼叫對照表（設 <code>T a;</code> 已存在）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">語法寫法</th><th scope="col">觸發函式</th><th scope="col">是否產生新物件複製</th></tr></thead><tbody><tr><td><code>T b;</code></td><td>預設建構子（default constructor）</td><td>否</td></tr><tr><td><code>T b(a);</code> 或 <code>T b = a;</code></td><td><strong>複製建構子（copy constructor）</strong></td><td><strong>是</strong>（注意 <code>=</code> 在初始化時是建構而非指派）</td></tr><tr><td><code>b = a;</code>（<code>b</code> 已存在）</td><td>複製指派運算子（<code>operator=</code>）</td><td>覆寫既有物件</td></tr><tr><td><code>T&amp; r = a;</code></td><td>參考綁定（別名）</td><td><strong>否</strong>（不呼叫任何建構子）</td></tr><tr><td><code>void f(T x); f(a);</code></td><td>傳值呼叫 $\to$ 複製建構子</td><td><strong>是</strong></td></tr><tr><td><code>void f(const T&amp; x); f(a);</code></td><td>傳常數參考</td><td><strong>否</strong></td></tr></tbody></table></div>
+<ul>
+<li><p>C++ 物件生命週期與特殊運算子慣例：</p>
+<ul>
+<li><p><strong>前置遞增 <code>T&amp; operator++()</code></strong>：直接修改 <code>*this</code> 並回傳 <code>*this</code> 的參考（不產生暫時物件）。</p></li>
+<li><p><strong>後置遞增 <code>T operator++(int)</code></strong>：帶一個無用 <code>int</code> 佔位參數；先複製舊值建立暫時物件，遞增 <code>*this</code>，再以傳值回傳舊值（返回時是否再複製取決於寫法及複製省略）。</p></li>
+<li><p>在類別外可用範圍解析運算子存取靜態成員：<code>ClassName::func()</code>。</p></li>
+</ul></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.oop.class-history" role="tabpanel" aria-labelledby="prog.oop.class-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prog.oop.class-practice" role="tabpanel" aria-labelledby="prog.oop.class-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-prog.oop.class-1" data-solution-id="prog.oop.class-1">
+  <h4>類別成員、存取權限、建構、解構與複製</h4>
+  <p class="provenance">中正 115 學年 · 題號 8 · 4 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/329407343.zip">原卷</a></p>
+  <div class="markdown exercise-question"><p>在 C++（C++17）中，關於類別非靜態成員函式內的特殊關鍵字 <code>this</code>，下列哪些敘述是<strong>錯誤</strong>的？（複選題，選出所有錯誤選項）</p>
+<ul>
+<li><p>(a) <code>this</code> 是一個參考（reference）值。</p></li>
+<li><p>(b) 在成員函式內部，程式設計師可以修改 <code>this</code> 所指向的物件位址。</p></li>
+<li><p>(c) <code>this</code> 指向呼叫該成員函式的物件實例（calling instance）。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依據 C++17對 <code>this</code> 的定義：在類別 <code>T</code> 的非靜態成員函式（non-static member function）中，關鍵字 <code>this</code> 是一個純右值（prvalue）<strong>指標（pointer）</strong>，在無 cv 限定的成員函式中型別為 <code>T*</code>，在 <code>const</code> 成員函式中則為 <code>const T*</code>。</p>
+<p>逐一檢驗各選項是否正確：</p>
+<ul>
+<li><p><strong>選項 (a)「<code>this</code> 是一個參考（reference）值」——錯誤</strong>：</p>
+<ul>
+<li><p>在 C++ 中，<code>this</code> 的型別是<strong>指標</strong>（例如 <code>T*</code>），而非參考（<code>T&amp;</code>）。也正因為 <code>this</code> 是指標，可用 <code>this-&gt;member</code> 或 <code>(*this).member</code> 明確指定物件。運算式 <code>*this</code> 是指涉該物件或其基底子物件的左值。</p></li>
+<li><p>題目要求選出「錯誤」敘述，故 <strong>(a) 應選</strong>。</p></li>
+</ul></li>
+<li><p><strong>選項 (b)「在成員函式內部，可以修改 <code>this</code> 所指向的物件位址」——錯誤</strong>：</p>
+<ul>
+<li><p><code>this</code> 是純右值（prvalue）。指派與內建遞增需要可修改的左值，因此不能用來改變 <code>this</code>。</p></li>
+<li><p>若在成員函式內嘗試寫入 <code>this = other_ptr;</code> 或 <code>this++;</code>，編譯器會直接報錯（例如 <code>lvalue required as left operand of assignment</code>）。</p></li>
+<li><p>題目要求選出「錯誤」敘述，故 <strong>(b) 應選</strong>。</p></li>
+</ul></li>
+<li><p><strong>選項 (c)「<code>this</code> 指向呼叫該成員函式的物件實例」——正確</strong>：</p>
+<ul>
+<li><p>當以 <code>obj.foo()</code> 或 <code>ptr-&gt;foo()</code> 呼叫非靜態成員函式時，函式內的 <code>this</code> 指向此次呼叫所作用的物件或對應的基底子物件。</p></li>
+<li><p>由於此敘述正確，故 <strong>(c) 不選</strong>。</p></li>
+</ul></li>
+</ul><h4>答案</h4><p><strong>(a)、(b)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以 Java／C# 觀念看待 C++ 的 <code>this</code></strong>：Java 的 <code>this</code> 是物件參考（reference），但 C++ 的 <code>this</code> 是<strong>指標（pointer）</strong>，<code>*this</code> 才是物件本身；若將兩語言混為一談，便會漏選錯誤敘述 (a)。</p></li>
+<li><p><strong>忽略題目問的是「何者錯誤（NOT true）」</strong>：考生容易看太快選成唯一正確的 (c)，卻未注意到題目要求選出所有<strong>錯誤</strong>敘述 (a) 與 (b)。</p></li>
+<li><p><strong>混淆「不能改變 <code>this</code> 指向的位置」與「不能透過 <code>this</code> 修改物件成員」</strong>：在一般非 <code>const</code> 成員函式中，<code>this</code> 本身不能重新指派，但仍可透過 <code>this-&gt;x = 10</code> 修改所指物件的資料成員。<code>const</code> 成員函式的 <code>this</code> 為 <code>const T*</code>，不能透過它直接寫入非 <code>mutable</code> 資料成員。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.oop.class-1"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="prog.oop.polymorphism" data-topic-id="prog.oop.polymorphism" data-unit="prog.oop">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">繼承與多型（多重繼承、虛擬函式、覆寫、動態繫結）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.4054">41%</strong> · <span class="selected-hits">所選學校命中 15/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">物件導向 · 配分占比 14%</span> <span class="trend down" title="近五年較前五年減少 29 個百分點">↓ 29 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="3" title="60%">60%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="5" title="90%">90%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="prog.oop.polymorphism-quick-tab" role="tab" aria-selected="true" aria-controls="prog.oop.polymorphism-quick" tabindex="0">速查</button><button type="button" class="btn" id="prog.oop.polymorphism-concept-tab" role="tab" aria-selected="false" aria-controls="prog.oop.polymorphism-concept" tabindex="-1">概念</button><button type="button" class="btn" id="prog.oop.polymorphism-history-tab" role="tab" aria-selected="false" aria-controls="prog.oop.polymorphism-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="prog.oop.polymorphism-practice-tab" role="tab" aria-selected="false" aria-controls="prog.oop.polymorphism-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="prog.oop.polymorphism-quick" role="tabpanel" aria-labelledby="prog.oop.polymorphism-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>多層繼承追蹤表（基底／衍生指標呼叫虛擬與非虛擬函式）</strong>　第一步先畫出「類別 $\times$ 函式名」表格，標明每一格是「無此成員 / 非虛擬 / 虛擬 / 覆寫」；第二步列出每個指標的靜態型別與動態型別；第三步對每個呼叫先檢查靜態型別有無此名稱（沒有即編譯錯誤），再看靜態型別該函式是否為虛擬（非虛擬走靜態型別、虛擬走動態型別）；若進入基底非虛擬函式內部呼叫另一虛擬函式，務必記得 <code>this</code> 仍指向衍生物件。</p></li>
+<li><p><strong>混合測驗：名稱遮蔽、物件切割與指標／參考多型比較</strong>　遇到衍生類別僅定義 <code>f(int)</code> 而呼叫端傳入 <code>double</code> 時，立刻分開看呼叫端型別：用<strong>衍生指標</strong>觸發名稱遮蔽（轉型呼叫 <code>Derived::f(int)</code>）；用<strong>基底指標或基底參考</strong>不遮蔽（依動態型別分派對應多載）；用<strong>基底傳值複本</strong>發生<strong>物件切割</strong>（一律呼叫 <code>Base</code> 版本）。</p></li>
+<li><p><strong>抽象類別與純虛擬函式／虛擬解構子填空</strong>　檢查四處關鍵語法：(1) 純虛擬函式開頭 <code>virtual</code>、結尾 <code>= 0;</code>；(2) 需透過基底指標刪除衍生物件時，基底解構子須為 <code>virtual</code>；(3) 覆寫函式末尾可加 <code>override</code>；(4) 若題目直接宣告抽象類別物件、透過基底指標呼叫衍生專屬成員、或從外部存取 <code>protected</code>/<code>private</code> 成員，皆屬編譯錯誤。</p></li>
+<li><p><strong>走訪基底指標容器（如 <code>vector&lt;Base*&gt;</code> 與 range-based <code>for</code>）加總輸出</strong>　確認容器中每個元素的真實動態型別（特別留意以複製建構產生的新物件是否保有原動態型別或被切割），逐一呼叫對應的虛擬函式並累加結果。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「覆寫（override）」、「多載（overload）」與「名稱遮蔽／隱藏（hiding）」的差別</strong>：<strong>覆寫</strong>發生在繼承階層中且基底函式為 <code>virtual</code>、簽章完全相同（執行期多型）；<strong>多載</strong>發生在同一個作用域內、同名但參數列表不同（編譯期決議）；<strong>遮蔽</strong>發生在衍生類別宣告與基底同名的函式且未加入基底同名宣告時，會遮蔽基底的同名多載。</p></li>
+<li><p><strong>「基底類別中非虛擬，僅衍生類別加上 <code>virtual</code>」的陷阱</strong>：若 <code>A::f1()</code> 非虛擬而 <code>C::f1()</code> 標記了 <code>virtual</code>，透過 <code>A*</code> 呼叫 <code>f1()</code> 依然採<strong>靜態繫結</strong>呼叫 <code>A::f1()</code>；當名稱查找選到 <code>C::f1()</code> 且呼叫未用類別名稱限定時，才會按虛擬函式規則分派。</p></li>
+<li><p><strong>「抽象類別不能建物件」與「抽象類別可以有建構子／指標」的差別</strong>：抽象類別不能直接實體化（<code>Abstract x;</code> 編譯錯誤），但仍可定義指標（<code>Abstract*</code>）、參考（<code>Abstract&amp;</code>）、資料成員（如 <code>protected</code> 成員）與建構子（供衍生類別初始化串列呼叫）。</p></li>
+<li><p><strong>「預設引數（default arguments）與動態繫結的搭配」</strong>：在 C++ 中，虛擬函式的<strong>實作本體</strong>是動態繫結，但<strong>預設引數值</strong>是在編譯期依<strong>靜態型別</strong>決定的，因此透過基底指標呼叫衍生類別覆寫函式時，會套用基底宣告的預設引數。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.oop.polymorphism-concept" role="tabpanel" aria-labelledby="prog.oop.polymorphism-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>靜態型別（static type）與動態型別（dynamic type）</strong>：對基底類別指標 <code>Base *p = new Derived;</code> 或參考 <code>Base &amp;r = d;</code> 而言，<code>p</code> 宣告為 <code>Base*</code>、<code>r</code> 宣告為 <code>Base&amp;</code>。物件運算式 <code>*p</code> 與 <code>r</code> 的靜態型別為 <code>Base</code>，其所指涉物件的動態型別為 <code>Derived</code>。<strong>名稱查找（name lookup）</strong>與<strong>存取權限檢查</strong>一律在編譯期依<strong>靜態型別</strong>完成。</p></li>
+<li><p><strong>靜態繫結（static binding）與動態繫結（dynamic binding）</strong>：</p>
+<ul>
+<li><p>呼叫<strong>非虛擬函式（non-virtual）</strong>時採靜態繫結，編譯期即固定呼叫靜態型別的版本。</p></li>
+<li><p>呼叫<strong>虛擬函式（virtual function）</strong>時，通常依物件動態型別選擇最終覆寫函式。像 <code>p-&gt;Base::f()</code> 的明確限定呼叫會直接使用 <code>Base::f()</code>。建構及解構期間，虛擬呼叫只能分派到當前建構或解構階段的類別。虛擬函式表（vtable）是常見實作方式。</p></li>
+<li><p>覆寫須符合函式名稱、參數型別及成員函式的 <code>const</code>／<code>volatile</code> 與參考限定規則，回傳型別須相同或符合共變回傳規則。覆寫後仍為虛擬函式，可用 <code>override</code> 讓編譯器檢查。</p></li>
+</ul></li>
+<li><p><strong>純虛擬函式（pure virtual function）與抽象類別（abstract class）</strong>：在虛擬函式宣告結尾加上 <code>= 0</code>（如 <code>virtual double area() const = 0;</code>）即為純虛擬函式；若至少一個虛擬函式的最終覆寫函式仍為純虛擬，該類別即為抽象類別。<strong>抽象類別不可直接實體化（不可宣告其物件實例）</strong>，但可宣告其指標或參考以達成多型；衍生類別若未實作所有繼承來的純虛擬函式，本身仍為抽象類別。</p></li>
+<li><p><strong>物件切割（object slicing）</strong>：將衍生類別物件以<strong>傳值</strong>方式指派或複製給基底類別物件（如 <code>Base b = d;</code>）時，只會複製基底子物件部分，新物件只包含基底類別部分，新物件 <code>b</code> 的動態型別純粹為 <code>Base</code>，不再觸發衍生類別的多型行為。</p></li>
+<li><p><strong>虛擬解構子（virtual destructor）</strong>：若透過基底類別指標刪除衍生類別物件（<code>Base *p = new Derived; delete p;</code>）且基底解構子<strong>非虛擬</strong>，依 C++17 屬未定義行為；若類別允許透過基底指標刪除衍生物件，可宣告 <code>virtual ~Base() = default;</code>。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>呼叫情境與繫結行為速查表（設 <code>class Derived : public Base</code>）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">呼叫載體</th><th scope="col">基底函式性質</th><th scope="col">衍生類別實作</th><th scope="col">實際呼叫版本</th><th scope="col">原因</th></tr></thead><tbody><tr><td><code>Base *p = &amp;d; p-&gt;f();</code></td><td>非虛擬</td><td>定義同名 <code>f()</code>（隱藏）</td><td><code>Base::f()</code></td><td>靜態繫結看靜態型別 <code>Base*</code></td></tr><tr><td><code>Base *p = &amp;d; p-&gt;f();</code></td><td><code>virtual</code></td><td>覆寫同簽章 <code>f()</code></td><td><strong><code>Derived::f()</code></strong></td><td>動態繫結看動態型別 <code>Derived</code></td></tr><tr><td><code>Base &amp;r = d; r.f();</code></td><td><code>virtual</code></td><td>覆寫同簽章 <code>f()</code></td><td><strong><code>Derived::f()</code></strong></td><td>參考同樣觸發動態繫結</td></tr><tr><td><code>Base b = d; b.f();</code></td><td><code>virtual</code></td><td>覆寫同簽章 <code>f()</code></td><td><code>Base::f()</code></td><td><strong>物件切割</strong>，<code>b</code> 動態型別為 <code>Base</code></td></tr><tr><td><code>Base *p = &amp;d; p-&gt;g();</code></td><td><code>Base</code> 無 <code>g()</code></td><td><code>Derived</code> 新增 <code>g()</code></td><td><strong>編譯錯誤</strong></td><td>名稱查找只看靜態型別 <code>Base</code></td></tr><tr><td>基底非虛擬 <code>f1()</code> 內呼叫 <code>f2()</code></td><td><code>f2()</code> 為 <code>virtual</code></td><td>覆寫 <code>f2()</code></td><td><strong><code>Derived::f2()</code></strong></td><td>內部 <code>this-&gt;f2()</code> 依動態型別分派</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>名稱遮蔽（name hiding）規則</strong>：若衍生類別宣告了與基底類別<strong>同名</strong>的函式（例如基底有 <code>virtual void f(int)</code> 與 <code>virtual void f(double)</code>，衍生僅定義 <code>void f(int)</code>），則透過<strong>衍生類別物件或指標</strong>呼叫 <code>dp-&gt;f(3.14)</code> 時，基底的 <code>f(double)</code> 會被名稱遮蔽，編譯器會將 <code>3.14</code> 隱含轉型為 <code>int</code> 而呼叫 <code>Derived::f(int)</code>；若要解除遮蔽須在衍生類別寫 <code>using Base::f;</code>。反之，透過<strong>基底指標或參考</strong>呼叫 <code>bp-&gt;f(3.14)</code> 時，名稱查找在 <code>Base</code> 中進行，會找到 <code>Base::f(double)</code>。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.oop.polymorphism-history" role="tabpanel" aria-labelledby="prog.oop.polymorphism-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prog.oop.polymorphism-practice" role="tabpanel" aria-labelledby="prog.oop.polymorphism-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-prog.oop.polymorphism-1" data-solution-id="prog.oop.polymorphism-1">
+  <h4>繼承與多型（多重繼承、虛擬函式、覆寫、動態繫結）</h4>
+  <p class="provenance">中正 110 學年 · 題號 2b · 12 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/176/610635178.zip">原卷</a></p>
+  <div class="markdown exercise-question"><p>考慮下列符合 C++11 標準且可無誤編譯的類別定義：</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class A {
+public:
+    void f1() { f2(); cout &lt;&lt; &quot;A::f1, &quot;; }
+    virtual void f2() { cout &lt;&lt; &quot;A::f2, &quot;; }
+private:
+    int m_ = 333;
+};
+
+class B : public A {
+public:
+    void f1() { cout &lt;&lt; &quot;B::f1, &quot;; }
+    virtual void f3() { cout &lt;&lt; &quot;B::f3, &quot;; }
+private:
+    int n_ = 451;
+};
+
+class C : public B {
+public:
+    virtual void f1() { cout &lt;&lt; &quot;C::f1, &quot;; }
+    void f2() { f3(); cout &lt;&lt; &quot;C::f2, &quot;; }
+};</code></pre>
+<p>假設在某函式中建立了以下五行的物件與指標：</p>
+<pre><code>B b;
+C c;
+A *ap1 = &amp;c;
+B *bp1 = &amp;b;
+B *bp2 = &amp;c;</code></pre>
+<p>請針對下表左欄的六個呼叫敘述，分別寫出其對應結果：若可正常執行，請寫出完整的標準輸出（stdout）字串；若無法編譯，請填 <code>compiler error</code>；若執行期出錯，請填 <code>runtime error</code>。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">呼叫敘述</th><th scope="col">結果</th></tr></thead><tbody><tr><td><code>bp1-&gt;f1();</code></td><td>(甲)</td></tr><tr><td><code>bp1-&gt;f2();</code></td><td>(乙)</td></tr><tr><td><code>bp2-&gt;f2();</code></td><td>(丙)</td></tr><tr><td><code>bp2-&gt;f3();</code></td><td>(丁)</td></tr><tr><td><code>ap1-&gt;f1();</code></td><td>(戊)</td></tr><tr><td><code>ap1-&gt;f3();</code></td><td>(己)</td></tr></tbody></table></div></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 整理各類別成員函式的虛擬性（virtuality）與繼承關係</h5>
+<p>繼承階層為 <code>A</code> $\leftarrow$ <code>B</code> $\leftarrow$ <code>C</code>（公開繼承）。在 C++ 中：</p>
+<ul>
+<li><p><strong>名稱查找（name lookup）</strong>與<strong>是否啟用動態繫結（dynamic binding）</strong>，皆先依據呼叫端指標的<strong>靜態型別（static type）</strong>決定。</p></li>
+<li><p>若靜態型別中的該函式為<strong>非虛擬函式（non-virtual）</strong>，採<strong>靜態繫結（static binding）</strong>，編譯期即固定呼叫靜態型別所對應的版本。</p></li>
+<li><p>若靜態型別中的該函式為<strong>虛擬函式（virtual）</strong>，採<strong>動態繫結（dynamic binding）</strong>，執行期依指標實際指向物件的<strong>動態型別（dynamic type）</strong>分派至最終覆寫函式（final overrider）。</p></li>
+<li><p>基底類別宣告為 <code>virtual</code> 的函式，在衍生類別中符合覆寫規則的函式會自動繼承 <code>virtual</code> 性質，即使未再寫 <code>virtual</code> 關鍵字亦然。</p></li>
+</ul>
+<p>整理三個類別對 <code>f1</code>、<code>f2</code>、<code>f3</code> 的版本與屬性如下：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">函式</th><th scope="col"><code>class A</code></th><th scope="col"><code>class B</code></th><th scope="col"><code>class C</code></th></tr></thead><tbody><tr><td><code>f1()</code></td><td>非虛擬（<code>A::f1</code>）</td><td>非虛擬（隱藏 <code>A::f1</code>，<code>B::f1</code>）</td><td>虛擬（隱藏 <code>B::f1</code>，<code>C::f1</code>）</td></tr><tr><td><code>f2()</code></td><td><strong>虛擬</strong>（<code>A::f2</code>）</td><td>繼承 <code>A::f2</code>（虛擬）</td><td><strong>覆寫</strong> <code>A::f2</code>（自動為虛擬，<code>C::f2</code>）</td></tr><tr><td><code>f3()</code></td><td><strong>無此成員</strong></td><td><strong>虛擬</strong>（<code>B::f3</code>）</td><td>繼承 <code>B::f3</code>（虛擬）</td></tr></tbody></table></div>
+<p>各指標的靜態型別與所指物件的動態型別：</p>
+<ul>
+<li><p><code>ap1</code>：靜態型別 <code>A*</code>，物件動態型別 <code>C</code>（指向 <code>c</code>）</p></li>
+<li><p><code>bp1</code>：靜態型別 <code>B*</code>，物件動態型別 <code>B</code>（指向 <code>b</code>）</p></li>
+<li><p><code>bp2</code>：靜態型別 <code>B*</code>，物件動態型別 <code>C</code>（指向 <code>c</code>）</p></li>
+</ul>
+<h5>2. 逐項追蹤執行過程</h5>
+<ul>
+<li><p><strong>(甲) <code>bp1-&gt;f1();</code></strong></p>
+<ol start="1">
+<li><p>靜態型別為 <code>B*</code>，查 <code>B::f1()</code> 為<strong>非虛擬函式</strong>，採靜態繫結直接呼叫 <code>B::f1()</code>。</p></li>
+<li><p>執行 <code>cout &lt;&lt; &quot;B::f1, &quot;;</code>。</p></li>
+<li><p>輸出：<code>B::f1, </code></p></li>
+</ol></li>
+<li><p><strong>(乙) <code>bp1-&gt;f2();</code></strong></p>
+<ol start="1">
+<li><p>靜態型別為 <code>B*</code>，<code>B</code> 繼承自 <code>A</code> 的虛擬函式 <code>f2()</code>，故採動態繫結。</p></li>
+<li><p><code>bp1</code> 所指物件的動態型別為 <code>B</code>，<code>B</code> 未覆寫 <code>f2()</code>，最終覆寫函式是 <code>A::f2()</code>。</p></li>
+<li><p>執行 <code>cout &lt;&lt; &quot;A::f2, &quot;;</code>。</p></li>
+<li><p>輸出：<code>A::f2, </code></p></li>
+</ol></li>
+<li><p><strong>(丙) <code>bp2-&gt;f2();</code></strong></p>
+<ol start="1">
+<li><p>靜態型別為 <code>B*</code>，<code>f2()</code> 繼承自 <code>A</code> 為虛擬函式，採動態繫結。</p></li>
+<li><p><code>bp2</code> 所指物件的動態型別為 <code>C</code>，<code>C</code> 覆寫了 <code>f2()</code>，分派至 <code>C::f2()</code>。</p></li>
+<li><p>進入 <code>C::f2()</code>，先執行 <code>f3()</code>（即 <code>this-&gt;f3()</code>）；<code>C</code> 繼承 <code>B::f3()</code>，呼叫 <code>B::f3()</code>，輸出 <code>B::f3, </code>。</p></li>
+<li><p>返回 <code>C::f2()</code>，執行 <code>cout &lt;&lt; &quot;C::f2, &quot;;</code>，輸出 <code>C::f2, </code>。</p></li>
+<li><p>輸出：<code>B::f3, C::f2, </code></p></li>
+</ol></li>
+<li><p><strong>(丁) <code>bp2-&gt;f3();</code></strong></p>
+<ol start="1">
+<li><p>靜態型別為 <code>B*</code>，<code>B::f3()</code> 為虛擬函式，採動態繫結。</p></li>
+<li><p><code>bp2</code> 所指物件的動態型別為 <code>C</code>，<code>C</code> 未覆寫 <code>f3()</code>，故呼叫繼承的 <code>B::f3()</code>。</p></li>
+<li><p>執行 <code>cout &lt;&lt; &quot;B::f3, &quot;;</code>。</p></li>
+<li><p>輸出：<code>B::f3, </code></p></li>
+</ol></li>
+<li><p><strong>(戊) <code>ap1-&gt;f1();</code></strong></p>
+<ol start="1">
+<li><p>靜態型別為 <code>A*</code>，查 <code>A::f1()</code> 為<strong>非虛擬函式</strong>（即使 <code>C::f1()</code> 宣告了 <code>virtual</code>，仍不影響透過 <code>A*</code> 的呼叫）。因此採靜態繫結，直接進入 <code>A::f1()</code>。</p></li>
+<li><p>在 <code>A::f1()</code> 中，先執行 <code>f2()</code>，等價於 <code>this-&gt;f2()</code>。此時 <code>this</code> 的靜態型別是 <code>A*</code>，但所指物件 <code>c</code> 的動態型別是 <code>C</code>；且 <code>A::f2()</code> 是<strong>虛擬函式</strong>，因此觸發動態繫結，分派至 <code>C::f2()</code>。</p></li>
+<li><p>進入 <code>C::f2()</code>，先呼叫 <code>f3()</code>（即 <code>B::f3()</code>），印出 <code>B::f3, </code>；接著執行 <code>cout &lt;&lt; &quot;C::f2, &quot;;</code>，印出 <code>C::f2, </code>。</p></li>
+<li><p><code>C::f2()</code> 返回至 <code>A::f1()</code>，繼續執行 <code>cout &lt;&lt; &quot;A::f1, &quot;;</code>，印出 <code>A::f1, </code>。</p></li>
+<li><p>輸出：<code>B::f3, C::f2, A::f1, </code></p></li>
+</ol></li>
+<li><p><strong>(己) <code>ap1-&gt;f3();</code></strong></p>
+<ol start="1">
+<li><p>靜態型別為 <code>A*</code>，編譯期在 <code>class A</code> 中查找成員名稱 <code>f3</code>。</p></li>
+<li><p><code>class A</code> 並未宣告 <code>f3()</code>（<code>f3()</code> 是在衍生類別 <code>B</code> 才新增的），因此編譯期即報錯（<code>class A has no member named &#x27;f3&#x27;</code>）。</p></li>
+<li><p>結果：<code>compiler error</code></p></li>
+</ol></li>
+</ul><h4>答案</h4><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">編號</th><th scope="col">結果</th></tr></thead><tbody><tr><td>(甲)</td><td><code>B::f1, </code></td></tr><tr><td>(乙)</td><td><code>A::f2, </code></td></tr><tr><td>(丙)</td><td><code>B::f3, C::f2, </code></td></tr><tr><td>(丁)</td><td><code>B::f3, </code></td></tr><tr><td>(戊)</td><td><code>B::f3, C::f2, A::f1, </code></td></tr><tr><td>(己)</td><td><code>compiler error</code></td></tr></tbody></table></div><h4>常見錯誤</h4><ul>
+<li><p><strong>誤判 (戊) <code>ap1-&gt;f1()</code> 會呼叫 <code>C::f1()</code></strong>：雖然 <code>C::f1()</code> 標記了 <code>virtual</code>，但基底類別 <code>A::f1()</code> 不是虛擬函式，故透過 <code>A*</code> 呼叫 <code>f1()</code> 只會靜態繫結至 <code>A::f1()</code>。</p></li>
+<li><p><strong>在 (戊) 進入 <code>A::f1()</code> 後忘記 <code>f2()</code> 仍具多型性</strong>：在 <code>A::f1()</code> 內呼叫 <code>f2()</code> 等同 <code>this-&gt;f2()</code>，由於 <code>this</code> 實際指向 <code>C</code> 物件且 <code>A::f2()</code> 是虛擬函式，依然會動態分派到 <code>C::f2()</code>，而非呼叫 <code>A::f2()</code>。</p></li>
+<li><p><strong>誤以為 <code>C::f2()</code> 沒寫 <code>virtual</code> 就不會覆寫 <code>A::f2()</code></strong>：繼承鏈中只要有基底宣告該虛擬函式，符合覆寫規則的衍生類別函式就會維持虛擬性（C++11 可加上 <code>override</code> 關鍵字讓編譯器協助檢查）。</p></li>
+<li><p><strong>將 (己) <code>ap1-&gt;f3()</code> 誤判為 <code>runtime error</code> 或能呼叫 <code>B::f3()</code></strong>：成員是否存在是由指標的<strong>靜態型別</strong>在編譯期檢查，即使執行期 <code>ap1</code> 指向的物件 <code>c</code> 確實擁有 <code>f3()</code>，透過 <code>A*</code> 存取仍屬編譯錯誤（compiler error）。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.oop.polymorphism-1"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="prog.data.strings" data-topic-id="prog.data.strings" data-unit="prog.data">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">字元與字串操作（字元陣列、空字元、字串函式）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.4054">41%</strong> · <span class="selected-hits">所選學校命中 15/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">陣列與資料型別 · 配分占比 5%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="3" title="60%">60%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="1" title="20%">20%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="3" title="50%">50%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="4" title="70%">70%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="prog.data.strings-quick-tab" role="tab" aria-selected="true" aria-controls="prog.data.strings-quick" tabindex="0">速查</button><button type="button" class="btn" id="prog.data.strings-concept-tab" role="tab" aria-selected="false" aria-controls="prog.data.strings-concept" tabindex="-1">概念</button><button type="button" class="btn" id="prog.data.strings-history-tab" role="tab" aria-selected="false" aria-controls="prog.data.strings-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="prog.data.strings-practice-tab" role="tab" aria-selected="false" aria-controls="prog.data.strings-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="prog.data.strings-quick" role="tabpanel" aria-labelledby="prog.data.strings-quick-tab" tabindex="0"><h4>考前速查</h4>
+<ul>
+<li><p><strong>追蹤字串指標位移、雙指標原地反轉與格式化輸出</strong>　畫出陣列每個索引格（務必把最後一格 <code>&#x27;\0&#x27;</code> 明確畫出來！）；追蹤 <code>while (*end) ++end;</code> 結束時 <code>end</code> 停在 <code>&#x27;\0&#x27;</code>，字串非空時，<code>--end;</code> 才能退回最後一個字元；遇到 <code>printf(&quot;%s&quot;, p + k)</code> 即從索引 <code>k</code> 印到第一個 <code>&#x27;\0&#x27;</code> 停止。</p></li>
+<li><p><strong>追蹤巢狀 <code>strcpy</code>、<code>strcat</code>、<code>strncpy</code>、<code>strncat</code> 與 <code>strcmp</code> 回傳值</strong>　由最內層函式往外逐一更新緩衝區字元格，明確標出每次呼叫後 <code>&#x27;\0&#x27;</code> 的新位置（注意 <code>strcpy</code>/<code>strcat</code> 皆回傳 <code>dst</code> 指標本身，可供外層繼續使用）；最後執行 <code>strcmp</code> 時，在第一個相異字元處比對其 <code>unsigned char</code> 值即可判定正、負或 <code>0</code>。</p></li>
+<li><p><strong>計算儲存字串所需陣列大小與字元轉換運算式</strong>　數出字串常值中的每一個可見字元（<strong>空白字元也算 1 格！</strong>）後再加 $1$（給 <code>&#x27;\0&#x27;</code>）；檢查大小寫轉換方向時先確認 <code>&#x27;a&#x27;</code> ($97$) $&gt;$ <code>&#x27;A&#x27;</code> ($65$)，避免加減寫反。</p></li>
+<li><p><strong>簡答辨析：修改字串常值為何區段錯誤、<code>strcmp</code>/<code>strdup</code> 規格與 <code>gets()</code> 風險</strong>　修改字串常值屬於未定義行為，區段錯誤只是可能結果；說明 <code>strdup</code> 時須點出回傳的配置空間可用 <code>free</code>；<code>gets()</code> 遭 C11 廢除則是因未限制讀取上限，極易引發緩衝區溢位（buffer overflow）。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>「<code>sizeof(str)</code>」與「<code>strlen(str)</code>」的差別</strong>：對 <code>char str[10] = &quot;abc&quot;;</code> 而言，<code>sizeof(str)</code> 是整個陣列配置的位元組數 <code>10</code>（編譯期決定），<code>strlen(str)</code> 則是到第一個 <code>&#x27;\0&#x27;</code> 之前的有效字元數 <code>3</code>（執行期掃描）；若 <code>str</code> 作為函式參數衰變為 <code>char*</code>，<code>sizeof(str)</code> 會變成指標本身大小（依實作而定）。</p></li>
+<li><p><strong>「<code>strncpy</code>」與「<code>strncat</code>」補空字元行為的差別</strong>：<code>strncpy(dst, src, n)</code> 當來源字串長度 $\ge n$ 時<strong>不會</strong>在結尾寫入 <code>&#x27;\0&#x27;</code>，容易造成未終止字串越界讀取；<code>strncat(dst, src, n)</code> 則<strong>一定會</strong>在最多接完 <code>n</code> 個字元後額外補上 <code>&#x27;\0&#x27;</code>。</p></li>
+<li><p><strong>「<code>s1 == s2</code>」與「<code>strcmp(s1, s2) == 0</code>」的差別</strong>：對兩個 C 字串指標，<code>s1 == s2</code> 比較的是「兩者是否指向同一個記憶體位址」，唯有 <code>strcmp(s1, s2) == 0</code> 才比較字串內容相等；且 <code>strcmp</code> 相等回傳 <code>0</code>（在 <code>if</code> 中為假！），不可誤寫成 <code>if (strcmp(s1, s2))</code> 代表相等。</p></li>
+<li><p><strong>「<code>char *s = &quot;abc&quot;</code> 修改報錯」與「<code>char s[] = &quot;abc&quot;</code> 修改成功」的差別</strong>：前者指標指向字串常值，寫入是未定義行為；後者將常值複製到可讀寫的區域陣列，因此可以原地修改。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="prog.data.strings-concept" role="tabpanel" aria-labelledby="prog.data.strings-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
+<ul>
+<li><p><strong>C 風格字串（C-style string）與空字元（null terminator）</strong>：在 C99 中沒有內建字串型別，字串是以<strong>空字元 <code>&#x27;\0&#x27;</code>（值為 <code>0</code>）</strong>結尾的 <code>char</code> 陣列。儲存長度為 $L$ 個位元組的字串，陣列大小<strong>至少需要 $L + 1$ 位元組</strong>（多出的 $1$ 格用來放 <code>&#x27;\0&#x27;</code>；例如 <code>&quot;123 45 6&quot;</code> 含 $8$ 個字元，需宣告至少 <code>char s[9]</code>）。</p></li>
+<li><p><strong>字元陣列 vs 字串常值指標（string literal）</strong>：</p>
+<ul>
+<li><p><code>char s[] = &quot;Hello&quot;;</code> 初始化一個 $6$ 位元組的可修改陣列，允許修改 <code>s[0] = &#x27;h&#x27;</code>；陣列名稱 <code>s</code> 不可執行 <code>s++</code>。</p></li>
+<li><p><code>char *p = &quot;Hello&quot;;</code> 使指標指向具有靜態儲存期的字串常值；嘗試寫入 <code>p[0] = &#x27;h&#x27;</code> 在 C99 屬未定義行為（可能出現區段錯誤），在 C++11 起更是非法轉換（必須宣告為 <code>const char *p</code>）。</p></li>
+</ul></li>
+<li><p><strong>ASCII 編碼連續性與字元算術</strong>：在美國資訊交換標準碼（American Standard Code for Information Interchange，ASCII）中，數字 <code>&#x27;0&#x27;</code>–<code>&#x27;9&#x27;</code>（$48$–$57$）、大寫字母 <code>&#x27;A&#x27;</code>–<code>&#x27;Z&#x27;</code>（$65$–$90$）、小寫字母 <code>&#x27;a&#x27;</code>–<code>&#x27;z&#x27;</code>（$97$–$122$）各自連續排列，因此常用字元差值做轉換與索引計算。</p></li>
+<li><p><strong>C++ <code>std::string</code> 與動態字元陣列差異</strong>：<code>std::string</code> 物件自動管理動態記憶體與容量擴充、支援 <code>+</code> 串接、<code>==</code> 相等比較與 <code>&lt;</code> 字典序比較、可以包含內嵌的 <code>&#x27;\0&#x27;</code> 字元且以 <code>.size()</code>／<code>.length()</code> 在 $O(1)$ 時間取得長度；傳統 C 字元陣列須以 <code>strlen</code> 掃描至 <code>&#x27;\0&#x27;</code>（$O(n)$），且直接用 <code>==</code> 比較兩個 <code>char*</code> 只會比較記憶體位址而非字串內容。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>常用 ASCII 編碼換算公式：</p>
+<ul>
+<li><p>數字字元轉整數：<code>c - &#x27;0&#x27;</code>；十六進位字母 <code>&#x27;A&#x27;</code>–<code>&#x27;F&#x27;</code> 轉數值 $10 \sim 15$：<code>c - &#x27;A&#x27; + 10</code>（小寫為 <code>c - &#x27;a&#x27; + 10</code>）</p></li>
+<li><p>大寫轉小寫（<code>&#x27;A&#x27; &lt;= c &amp;&amp; c &lt;= &#x27;Z&#x27;</code>）：<code>c + (&#x27;a&#x27; - &#x27;A&#x27;)</code>（即加 $32$）</p></li>
+<li><p>小寫轉大寫（<code>&#x27;a&#x27; &lt;= c &amp;&amp; c &lt;= &#x27;z&#x27;</code>）：<code>c - (&#x27;a&#x27; - &#x27;A&#x27;)</code>（即減 $32$）</p></li>
+<li><p>字母轉 $0$-based 表格索引：<code>c - &#x27;a&#x27;</code> 或 <code>c - &#x27;A&#x27;</code>；第 $k$ 個大寫字母（$0 \le k \le 25$）：<code>&#x27;A&#x27; + k</code></p></li>
+</ul></li>
+<li><p>C 標準字串函式（<code>&lt;string.h&gt;</code> 與 <code>&lt;stdlib.h&gt;</code>）規格表：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">函式原型</th><th scope="col">功能</th><th scope="col">回傳值與關鍵注意點</th></tr></thead><tbody><tr><td><code>size_t strlen(const char *s)</code></td><td>計算不含 <code>&#x27;\0&#x27;</code> 的字串長度</td><td>回傳第一個 <code>&#x27;\0&#x27;</code> 之前的位元組數</td></tr><tr><td><code>int strcmp(const char *s1, const char *s2)</code></td><td>依 <code>unsigned char</code> 逐字元字典序比較 <code>s1</code> 與 <code>s2</code></td><td>相等回傳 <code>0</code>；<code>s1 &lt; s2</code> 回傳負數；<code>s1 &gt; s2</code> 回傳正數（<strong>不保證為 $\pm 1$</strong>）</td></tr><tr><td><code>char *strcpy(char *dst, const char *src)</code></td><td>複製 <code>src</code>（含 <code>&#x27;\0&#x27;</code>）至 <code>dst</code></td><td>回傳 <code>dst</code>；不檢查緩衝區大小，空間不足會溢位</td></tr><tr><td><code>char *strncpy(char *dst, const char *src, size_t n)</code></td><td>最多複製 <code>n</code> 個字元；若 <code>src</code> 長度 $&lt; n$ 則補 <code>&#x27;\0&#x27;</code> 至滿 <code>n</code> 格</td><td><strong>若 <code>src</code> 長度 $\ge n$，不會自動補 <code>&#x27;\0&#x27;</code></strong></td></tr><tr><td><code>char *strcat(char *dst, const char *src)</code></td><td>從 <code>dst</code> 原本的 <code>&#x27;\0&#x27;</code> 位置開始寫入 <code>src</code>，含結尾空字元</td><td>回傳 <code>dst</code>（常作為巢狀呼叫內層引數）</td></tr><tr><td><code>char *strncat(char *dst, const char *src, size_t n)</code></td><td>最多串接 <code>src</code> 前 <code>n</code> 個字元，並<strong>保證補上 <code>&#x27;\0&#x27;</code></strong></td><td>回傳 <code>dst</code>；所需容量至少為 <code>strlen(dst) + min(n, strlen(src)) + 1</code></td></tr><tr><td><code>char *strdup(const char *s)</code>（POSIX／C23）</td><td>以 <code>malloc</code> 配置新記憶體並複製 <code>s</code>（含 <code>&#x27;\0&#x27;</code>）</td><td>成功回傳新配置指標（呼叫者須 <code>free</code>），失敗回傳 <code>NULL</code></td></tr><tr><td><code>int atoi(const char *s)</code>（<code>&lt;stdlib.h&gt;</code>）</td><td>略過前導空白，將十進位數字字串轉為 <code>int</code></td><td>接受可選正負號。超出 <code>int</code> 範圍時為未定義行為</td></tr></tbody></table></div></div><div class="markdown topic-panel lazy-math" id="prog.data.strings-history" role="tabpanel" aria-labelledby="prog.data.strings-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prog.data.strings-practice" role="tabpanel" aria-labelledby="prog.data.strings-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-prog.data.strings-1" data-solution-id="prog.data.strings-1">
+  <h4>字元與字串操作（字元陣列、空字元、字串函式）</h4>
+  <p class="provenance">臺師大 113 學年 · 題號 3 · 5 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90">原卷</a></p>
+  <div class="markdown exercise-question"><p>假設 C11 採用 ASCII 字元編碼，且 <code>s</code> 指向一個可修改、以空字元 <code>&#x27;\0&#x27;</code> 結尾的字元陣列。請說明下列函式 <code>f3</code> 的行為。</p>
+<pre><code>void f3(char *s)
+{
+    while (*s != 0)
+    {
+        *s = *s &gt;= &#x27;A&#x27; &amp;&amp; *s &lt;= &#x27;Z&#x27; ? *s += &#x27;a&#x27; - &#x27;A&#x27; : *s;
+        s++;
+    }
+    return;
+}</code></pre></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p><code>while (*s != 0)</code> 逐一檢查字元，遇到結尾空字元便停止。<code>&amp;&amp;</code> 與條件運算子 <code>?:</code> 使每一輪先判斷目前字元是否介於 <code>&#x27;A&#x27;</code> 與 <code>&#x27;Z&#x27;</code>。</p>
+<ul>
+<li><p>條件為假時，只執行外層自我指派 <code>*s = *s</code>，接著 <code>s++</code> 移向下一個字元。</p></li>
+<li><p>條件為真時，內層 <code>*s += &#x27;a&#x27; - &#x27;A&#x27;</code> 與外層 <code>*s = ...</code> 皆修改同一個字元。條件判斷先於選中的分支，但兩次寫入之間沒有定序關係（C11 §6.5 第 2 段與 §6.5.16 第 3 段）。因此遇到大寫字母時，程式行為未定義。</p></li>
+</ul>
+<p>若要原地將 ASCII 大寫字母轉成小寫，可將迴圈中的指派換成一個條件式寫入：</p>
+<pre><code>if (*s &gt;= &#x27;A&#x27; &amp;&amp; *s &lt;= &#x27;Z&#x27;)
+    *s += &#x27;a&#x27; - &#x27;A&#x27;;</code></pre>
+<p>在 ASCII 中，<code>&#x27;a&#x27; - &#x27;A&#x27;</code> 為 $32$。修正後，<code>&quot;AbC9!&quot;</code> 會變成 <code>&quot;abc9!&quot;</code>。</p><h4>答案</h4><p>程式的意圖是將 ASCII 大寫字母原地轉為小寫。<strong>原函式遇到大寫字母時有未定義行為</strong>；若輸入沒有 ASCII 大寫字母，字串內容維持原樣。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>以為條件運算子的定序能分開兩次寫入。</strong> 它只保證條件先於選中的分支。</p></li>
+<li><p><strong>將字串常值傳給會寫入字元的函式。</strong> C 對字串常值的任何修改皆為未定義行為。應傳入可修改的字元陣列，例如 <code>char str[] = &quot;AbC9!&quot;;</code>。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.data.strings-1"></div>
+</article>
+<article class="exercise" id="q-prog.data.strings-2" data-solution-id="prog.data.strings-2">
+  <h4>字元與字串操作（字元陣列、空字元、字串函式）</h4>
+  <p class="provenance">中正 113 學年 · 題號 12 · 5 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/345874530.zip">原卷</a></p>
+  <div class="markdown exercise-question"><p>考慮下列 C 語言程式。假設程式開頭已正確含入標準標頭檔 <code>&lt;stdio.h&gt;</code> 與 <code>&lt;stdlib.h&gt;</code>，且 <code>int</code> 為 32 位元有號整數。請問程式執行後會在標準輸出（standard output）上印出什麼結果？</p>
+<pre><code>void fun1(char *str) {
+    char *end = str;
+    char temp;
+    if (str) {
+        while (*end) {
+            ++end;
+        }
+        --end;
+        while (str &lt; end) {
+            temp = *str;
+            *str++ = *end;
+            *end-- = temp;
+        }
+    }
+}
+
+int main() {
+    char str[] = &quot;13579&quot;;
+    fun1(str);
+    int number = atoi(str);
+    printf(&quot;%d\n&quot;, number % 10);
+    return 0;
+}</code></pre></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 追蹤 <code>main</code> 函式初始化</h5>
+<ul>
+<li><p><code>char str[] = &quot;13579&quot;;</code> 建立可修改的 $6$ 位元組字元陣列，內容依索引 $0 \sim 5$ 為 <code>{&#x27;1&#x27;, &#x27;3&#x27;, &#x27;5&#x27;, &#x27;7&#x27;, &#x27;9&#x27;, &#x27;\0&#x27;}</code>。</p></li>
+<li><p>呼叫 <code>fun1(str);</code>，陣列名稱 <code>str</code> 衰變為指向 <code>str[0]</code> 的 <code>char *</code> 指標傳入。</p></li>
+</ul>
+<h5>2. 逐行追蹤 <code>fun1(char *str)</code></h5>
+<ol start="1">
+<li><p><code>char *end = str;</code>：<code>str</code> 與 <code>end</code> 皆指向索引 <code>0</code>（<code>&#x27;1&#x27;</code>）。</p></li>
+<li><p><code>if (str)</code>：<code>str</code> 不為空指標（<code>NULL</code>），條件成立，進入區塊。</p></li>
+<li><p>第一個迴圈 <code>while (*end) { ++end; }</code>：只要 <code>*end != &#x27;\0&#x27;</code> 就遞增 <code>end</code>，直到指向結尾空字元：</p>
+<ul>
+<li><p>依序走過索引 <code>0</code>（<code>&#x27;1&#x27;</code>）$\to$ <code>1</code>（<code>&#x27;3&#x27;</code>）$\to$ <code>2</code>（<code>&#x27;5&#x27;</code>）$\to$ <code>3</code>（<code>&#x27;7&#x27;</code>）$\to$ <code>4</code>（<code>&#x27;9&#x27;</code>）$\to$ <code>5</code>（<code>&#x27;\0&#x27;</code>），此時 <code>*end == &#x27;\0&#x27;</code>，跳出迴圈。</p></li>
+</ul></li>
+<li><p><code>--end;</code>：<code>end</code> 退回一格，指向最後一個有效字元索引 <code>4</code>（<code>&#x27;9&#x27;</code>）。</p></li>
+<li><p>第二個迴圈 <code>while (str &lt; end)</code>：利用雙指標從兩端向中央原地（in-place）交換字元。需注意後遞增／後遞減運算子與解參考運算子 <code>*</code> 結合為 <code>*(str++)</code> 與 <code>*(end--)</code>，寫入位置由遞增或遞減前的指標值決定：</p></li>
+</ol>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">迭代</th><th scope="col">進入時 <code>str</code> 索引</th><th scope="col">進入時 <code>end</code> 索引</th><th scope="col"><code>str &lt; end</code></th><th scope="col"><code>temp</code></th><th scope="col">交換後陣列內容（不含 <code>&#x27;\0&#x27;</code>）</th><th scope="col">結束時 <code>str</code> 索引</th><th scope="col">結束時 <code>end</code> 索引</th></tr></thead><tbody><tr><td>1</td><td><code>0</code> (<code>&#x27;1&#x27;</code>)</td><td><code>4</code> (<code>&#x27;9&#x27;</code>)</td><td>成立</td><td><code>&#x27;1&#x27;</code></td><td><code>&quot;93571&quot;</code></td><td><code>1</code></td><td><code>3</code></td></tr><tr><td>2</td><td><code>1</code> (<code>&#x27;3&#x27;</code>)</td><td><code>3</code> (<code>&#x27;7&#x27;</code>)</td><td>成立</td><td><code>&#x27;3&#x27;</code></td><td><code>&quot;97531&quot;</code></td><td><code>2</code></td><td><code>2</code></td></tr><tr><td>結束</td><td><code>2</code> (<code>&#x27;5&#x27;</code>)</td><td><code>2</code> (<code>&#x27;5&#x27;</code>)</td><td>不成立</td><td>—</td><td><code>&quot;97531&quot;</code></td><td><code>2</code></td><td><code>2</code></td></tr></tbody></table></div>
+<p><code>fun1(str)</code> 結束後，<code>main</code> 中的字元陣列 <code>str</code> 內容已原地反轉為 <code>&quot;97531&quot;</code>（索引 <code>5</code> 仍為 <code>&#x27;\0&#x27;</code>）。</p>
+<h5>3. 追蹤 <code>main</code> 函式剩餘敘述</h5>
+<ul>
+<li><p><code>int number = atoi(str);</code>：<code>&lt;stdlib.h&gt;</code> 中的 <code>atoi</code>將字串 <code>&quot;97531&quot;</code> 轉為十進位整數 <code>97531</code>。</p></li>
+<li><p><code>printf(&quot;%d\n&quot;, number % 10);</code>：計算 $97531 \bmod 10 = 1$，印出 <code>1</code> 並換行。</p></li>
+</ul><h4>答案</h4><p><code>1</code></p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以為 <code>fun1(str)</code> 採傳值呼叫而不會改動 <code>main</code> 的 <code>str</code></strong>：雖然指標變數 <code>str</code> 本身是傳值（修改形參指標 <code>str++</code> 不影響呼叫端陣列位址），但透過 <code>*str++ = *end</code> 改寫的是該指標所指的同一塊記憶體內容，因此 <code>main</code> 中的字串確實會被反轉。</p></li>
+<li><p><strong>漏算 <code>--end;</code> 的作用</strong>：<code>while (*end)</code> 結束時 <code>end</code> 停在空字元 <code>&#x27;\0&#x27;</code>，<code>--end;</code> 讓它退回到最後一個字元 <code>&#x27;9&#x27;</code>；若誤以為 <code>end</code> 停在 <code>&#x27;\0&#x27;</code>，會以為第一個字元被換成空字元而誤判字串被截斷為空字串。</p></li>
+<li><p><strong>誤解 <code>*str++ = *end</code> 的執行順序</strong>：<code>++</code> 優先順序高於 <code>*</code>，因此 <code>*str++</code> 是「以 <code>str</code> 的舊值決定寫入位置，並將 <code>str</code> 加 $1$」，並非把字元值加 $1$（字元值加 $1$ 須寫成 <code>(*str)++</code>）。</p></li>
+<li><p><strong>忽略空字串邊界風險</strong>：若傳入空字串 <code>&quot;&quot;</code>，<code>while (*end)</code> 不會執行，接下來的 <code>--end;</code> 會讓 <code>end</code> 指向 <code>str - 1</code>（陣列起點之前）。形成這種指標屬於未定義行為（此處輸入 <code>&quot;13579&quot;</code> 非空，故不會觸發此問題）。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="prog.data.strings-2"></div>
+</article></div></div>
+</details>
+<details class="topic reading" id="prog.data.containers" data-topic-id="prog.data.containers" data-unit="prog.data">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">陣列與內建容器操作（索引、切片、串列、字典、集合）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.3514">35%</strong> · <span class="selected-hits">所選學校命中 13/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">陣列與資料型別 · 配分占比 9%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="2" title="30%">30%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="1" title="20%">20%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="5" title="90%">90%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.functions.call" data-topic-id="prog.functions.call" data-unit="prog.functions">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">函式宣告、參數傳遞、預設引數與函式指標</span>
+      <span class="topic-score">出現率 <strong data-rate="0.3514">35%</strong> · <span class="selected-hits">所選學校命中 13/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">函式 · 配分占比 5%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="2" title="40%">40%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="2" title="40%">40%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="3" title="50%">50%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="3" title="60%">60%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.basic.types" data-topic-id="prog.basic.types" data-unit="prog.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">型別、宣告、轉型與變數有效範圍</span>
+      <span class="topic-score">出現率 <strong data-rate="0.3514">35%</strong> · <span class="selected-hits">所選學校命中 13/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">語言基礎 · 配分占比 5%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="2" title="40%">40%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="5" title="90%">90%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.functions.generic" data-topic-id="prog.functions.generic" data-unit="prog.functions">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">多載與樣板（函式、運算子、類別樣板）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2973">30%</strong> · <span class="selected-hits">所選學校命中 11/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">函式 · 配分占比 5%</span> <span class="trend up" title="近五年較前五年增加 25 個百分點">↑ 25 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="2" title="30%">30%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="4" title="80%">80%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details></div></section><details class="topic-tier rare-tier"><summary>較少 <span class="tier-count">6</span></summary><div class="tier-cards">
+<details class="topic reading" id="prog.memory.lifetime" data-topic-id="prog.memory.lifetime" data-unit="prog.memory">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">動態記憶體配置與釋放、物件有效期與無效存取</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2432">24%</strong> · <span class="selected-hits">所選學校命中 9/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">指標與記憶體 · 配分占比 4%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="2" title="30%">30%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="3" title="60%">60%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.basic.io" data-topic-id="prog.basic.io" data-unit="prog.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">標準與檔案輸入輸出、格式化與讀取錯誤</span>
+      <span class="topic-score">出現率 <strong data-rate="0.2162">22%</strong> · <span class="selected-hits">所選學校命中 8/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">語言基礎 · 配分占比 4%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="4" title="70%">70%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="1" title="20%">20%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="0" title="0%">0%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.data.records" data-topic-id="prog.data.records" data-unit="prog.data">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">結構型別、成員存取與資料對齊</span>
+      <span class="topic-score">出現率 <strong data-rate="0.1892">19%</strong> · <span class="selected-hits">所選學校命中 7/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">陣列與資料型別 · 配分占比 2%</span> <span class="trend up" title="近五年較前五年增加 15 個百分點">↑ 15 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="1" title="20%">20%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="3" title="50%">50%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.oop.uml" data-topic-id="prog.oop.uml" data-unit="prog.oop">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">UML 類別圖與物件導向設計（關聯、聚合、組合、繼承關係）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.1351">14%</strong> · <span class="selected-hits">所選學校命中 5/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">物件導向 · 配分占比 2%</span> <span class="trend down" title="近五年較前五年減少 17 個百分點">↓ 17 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="3" title="50%">50%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.basic.exception" data-topic-id="prog.basic.exception" data-unit="prog.basic">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">例外與錯誤處理（try/catch/except、例外傳遞、finally）</span>
+      <span class="topic-score">出現率 <strong data-rate="0.0541">5%</strong> · <span class="selected-hits">所選學校命中 2/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">語言基礎 · 配分占比 0%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="20%">20%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details>
+<details class="topic reading" id="prog.misc.other" data-topic-id="prog.misc.other" data-unit="prog.misc">
+  <summary>
+    <span class="topic-heading"><span class="topic-name">程式設計其他</span>
+      <span class="topic-score">出現率 <strong data-rate="0.0">0%</strong> · <span class="selected-hits">所選學校命中 0/37</span></span>
+    </span>
+    <span class="topic-stats"><span class="topic-detail">其他 · 配分占比 0%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺師大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>臺大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="0" title="0%">0%</span></span></span></span>
+  </summary>
+  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+</details></div></details>
+
+</div>
+  </main>
+  <footer class="container footer">
+    <span>資工所考古題衝刺站</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]},"subject":"prog","topics":[{"id":"prog.memory.pointers","name":"指標與參考（位移、解參考、別名、const 限定）","subject":"prog","tier":"must","rate":0.5676,"points":0.1024,"counts":{"ccu":[9,10],"nccu":[0,1],"nchu":[1,5],"ncu":[1,1],"nsysu":[2,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[8,10]}},{"id":"prog.basic.expression","name":"運算式與求值（優先序、遞增、短路、位元運算）","subject":"prog","tier":"must","rate":0.5405,"points":0.0927,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[3,5],"ncu":[0,1],"nsysu":[4,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[10,10]}},{"id":"prog.basic.control","name":"分支、迴圈與基本程式撰寫","subject":"prog","tier":"common","rate":0.4865,"points":0.1075,"counts":{"ccu":[5,10],"nccu":[1,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[1,7],"ntnu":[1,2],"ntu":[1,1],"ntut":[9,10]}},{"id":"prog.oop.class","name":"類別成員、存取權限、建構、解構與複製","subject":"prog","tier":"common","rate":0.4324,"points":0.1412,"counts":{"ccu":[6,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[10,10]}},{"id":"prog.oop.polymorphism","name":"繼承與多型（多重繼承、虛擬函式、覆寫、動態繫結）","subject":"prog","tier":"common","rate":0.4054,"points":0.1438,"counts":{"ccu":[6,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[9,10]}},{"id":"prog.data.strings","name":"字元與字串操作（字元陣列、空字元、字串函式）","subject":"prog","tier":"common","rate":0.4054,"points":0.0533,"counts":{"ccu":[6,10],"nccu":[0,1],"nchu":[1,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[1,2],"ntu":[0,1],"ntut":[7,10]}},{"id":"prog.data.containers","name":"陣列與內建容器操作（索引、切片、串列、字典、集合）","subject":"prog","tier":"common","rate":0.3514,"points":0.0913,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[1,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[9,10]}},{"id":"prog.functions.call","name":"函式宣告、參數傳遞、預設引數與函式指標","subject":"prog","tier":"common","rate":0.3514,"points":0.0527,"counts":{"ccu":[4,10],"nccu":[0,1],"nchu":[2,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[1,2],"ntu":[0,1],"ntut":[6,10]}},{"id":"prog.basic.types","name":"型別、宣告、轉型與變數有效範圍","subject":"prog","tier":"common","rate":0.3514,"points":0.0525,"counts":{"ccu":[4,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[9,10]}},{"id":"prog.functions.generic","name":"多載與樣板（函式、運算子、類別樣板）","subject":"prog","tier":"common","rate":0.2973,"points":0.0496,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[8,10]}},{"id":"prog.memory.lifetime","name":"動態記憶體配置與釋放、物件有效期與無效存取","subject":"prog","tier":"rare","rate":0.2432,"points":0.0365,"counts":{"ccu":[3,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[6,10]}},{"id":"prog.basic.io","name":"標準與檔案輸入輸出、格式化與讀取錯誤","subject":"prog","tier":"rare","rate":0.2162,"points":0.0362,"counts":{"ccu":[7,10],"nccu":[0,1],"nchu":[1,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[0,10]}},{"id":"prog.data.records","name":"結構型別、成員存取與資料對齊","subject":"prog","tier":"rare","rate":0.1892,"points":0.0202,"counts":{"ccu":[2,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[1,2],"ntu":[0,1],"ntut":[4,10]}},{"id":"prog.oop.uml","name":"UML 類別圖與物件導向設計（關聯、聚合、組合、繼承關係）","subject":"prog","tier":"rare","rate":0.1351,"points":0.0175,"counts":{"ccu":[0,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[5,10]}},{"id":"prog.basic.exception","name":"例外與錯誤處理（try/catch/except、例外傳遞、finally）","subject":"prog","tier":"rare","rate":0.0541,"points":0.0028,"counts":{"ccu":[0,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[2,10]}},{"id":"prog.misc.other","name":"程式設計其他","subject":"prog","tier":"rare","rate":0.0,"points":0.0,"counts":{"ccu":[0,10],"nccu":[0,1],"nchu":[0,5],"ncu":[0,1],"nsysu":[0,7],"ntnu":[0,2],"ntu":[0,1],"ntut":[0,10]}}],"history":{"prog.memory.pointers":[["ccu-115-ds_algo","4","多選","用指向陣列的指標走訪二維陣列，選出正確宣告與條件",5],["ntut-115-prog","2-2","填充","由雙重指標取得串列頭",2],["ccu-114-ds_algo","12","程式","const 指標與指向 const 的指標傳入函式後的輸出",10],["ccu-114-ds_algo","13","程式","整數截斷、指標轉型與位移後的輸出",10],["ccu-114-ds_algo","14C","填充","程式語言名詞配對：aliasing",2],["ccu-113-ds_algo","11","程式","用指標走訪陣列並累加偶數索引元素的輸出",10],["nchu-113-ds_algo-A","B1-1","填充","C 指標間接修改變數後的運算式輸出",4],["nchu-113-ds_algo-A","B1-2","填充","C 多重指標與前置遞增混合運算式的輸出",4],["ntut-113-prog","2-4","程式","以指標遞增走訪陣列並累加",3],["ccu-112-ds_algo","2","程式","字元指標前置與後置遞增搭配取值的輸出",10],["ntut-112-prog","2-4","程式","兩個指標指向同一變數後解參考並前置遞增",2],["ccu-111-ds_algo","3","單選","以指標運算式存取陣列元素",2],["ncu-111-ds_algo","6","多選","判斷 C 語言二維陣列的哪些指標運算式等價於指定元素",5],["nsysu-111-os_ds","1(a)","程式","以多種指標與陣列位移形式傳參後的輸出",5],["ccu-110-ds_algo","1.1a","是非","判斷 C++ 指向參考的指標宣告是否能通過編譯",2],["ccu-110-ds_algo","1.1b","是非","判斷 C++ 指標的參考宣告是否能通過編譯",2],["ccu-110-ds_algo","1.2a","單選","判斷 C++ 雙重 const 指標初始化的編譯結果",2],["ccu-110-ds_algo","1.2b","單選","判斷 C++ 指向常數指標的指標初始化是否違反 const 規範",2],["ccu-110-ds_algo","1.2c","單選","判斷 C++ 常數雙重指標初始化是否違反 const 規範",2],["ntut-110-prog","4-1","填充","push 需修改頂端指標的參數型別",2],["ntut-110-prog","4-4","填充","pop 需修改頂端指標的參數型別",1],["ntut-109-prog","2-1","填充","字串複製迴圈中解參考來源指標",3],["ntut-109-prog","2-5","填充","以指標位移加箭號存取結構陣列元素",3],["ntut-109-prog","4-4","填充","經指標呼叫成員函式的運算子",1],["ntut-109-prog","4-5","填充","經另一指標呼叫成員函式的運算子",1],["ccu-108-ds_algo","1.10","單選","追蹤 C++ 傳參考別名呼叫後的變數輸出結果",3],["ccu-108-ds_algo","14b","程式","追蹤指標算術修改整數陣列元素後的最終陣列內容",6],["ntut-108-prog","3-2","程式","指標成員改指向基底資料成員後的加總",2],["ntut-108-prog","3-5","程式","以參考參數將外部物件指定成暫時物件",2],["ccu-107-ds_algo","1.1","單選","判斷 C++ 空指標初始化敘述是否合法",1],["ccu-107-ds_algo","1.4","單選","判斷指標加法運算初始化新指標是否合法",1],["ccu-107-ds_algo","1.5","單選","判斷同陣列兩指標相減並輸出是否合法",1],["ccu-107-ds_algo","1.7","單選","判斷將非零整數常值指派給指標是否造成編譯錯誤",1],["ntut-107-prog","2-5","程式","以 sizeof 取尾元素位址後兩指標相減",3],["ntut-107-prog","3-5","填充","以指標參數當後序字串的寫入索引",3],["ntut-107-prog","4-3","填充","補上動態陣列用的指標資料成員宣告",3],["ccu-106-ds_algo","4","程式","追蹤 C 陣列指標算術與 *p++ 解參考的輸出結果",5],["nsysu-106-os_ds","6","程式","以單一 C 宣告建立位移指標使 p[1..256] 對應陣列 a[0..255]",10],["ntut-106-prog","5-5","程式","陣列指標加減位移後兩指標相減的結果",3],["ntut-106-prog","6-2","程式","指標成員改指向自身資料成員後的加總",3],["ntut-106-prog","6-5","程式","指標成員位移後解參考與資料成員相加",3]],"prog.basic.expression":[["ccu-115-ds_algo","3","多選","C 運算子的後置遞增、取餘數、邏輯運算與優先序判斷",4],["ccu-115-ds_algo","5","多選","C 位元運算子的計算結果判斷",5],["nsysu-115-os_ds","5(a)","程式","混合多種位元運算子的運算式依優先序求輸出",5],["ntut-115-prog","1-4","單選","除數總和為零時取餘數會發生的執行期錯誤",2],["ntut-115-prog","3-1","填充","以 XOR 交換兩數的中間步驟",3],["ntut-114-prog","1-3","程式","以位移遮罩計算整數中為一的位元數",3],["ntut-114-prog","1-4","程式","以位元遮罩列舉字串子集並串接特定長度者",2],["ntut-114-prog","1-6","程式","測試超出範圍的位元是否為一",2],["ntut-114-prog","1-10","填充","進位轉換中取餘數的運算子",2],["ntut-114-prog","1-11","填充","進位轉換中整數除法的運算子",2],["ntut-114-prog","3-2","填充","取個位數累加以求數字和",3],["nsysu-113-os_ds","1(a)","程式","整數與其負數加一做位元 AND 的運算式輸出",5],["ntut-113-prog","2-1","程式","強制轉型的浮點除法與整數取餘相加",3],["ntut-113-prog","2-3","程式","條件運算子取小值後左移",3],["nsysu-112-os_ds","1(a)","程式","以 AND、NOT、OR 組成互斥或的運算式輸出",5],["ntut-112-prog","2-5","程式","後置遞減、整數除法與取餘後轉 double 輸出",2],["ntut-112-prog","2-6","程式","位移清掉低位元後逐位元測試填入陣列",3],["ntut-112-prog","3-9","填充","區塊平均所用的整數除數",2],["ntut-112-prog","3-10","填充","由範圍與區塊邊長求輸出矩陣大小",2],["ntut-112-prog","3-11","填充","由一維計數值求列索引的運算子",2],["ntut-112-prog","3-12","填充","由一維計數值求行索引的運算子",2],["ccu-111-ds_algo","4","單選","整數先左移再右移一位的效果",2],["ntut-111-prog","2-1","程式","邏輯、位移與位元 OR 混合求值",2],["ntut-111-prog","2-2","程式","整數除法、取餘優先序與浮點除法混合",2],["nsysu-110-os_ds","6(a)","程式","追蹤 C 語言二補數負號位元及運算與右移後的輸出結果",5],["nsysu-110-os_ds","6(b)","程式","追蹤 C 語言連續互斥或（XOR）運算的輸出結果",5],["ntut-110-prog","3-1","程式","邏輯運算結果與位元運算結果相加",2],["nchu-109-ds_algo_co_os-A","5","程式","追蹤Java整數除法、浮點乘法與布林式的輸出",6],["ntut-109-prog","1-1","程式","依大小關係選用位元運算後的結果",2],["nchu-108-ds_algo_co_os-A","A-5","單選","追蹤C前置遞增與邏輯短路對變數的影響",3],["ntut-108-prog","1-1","程式","邏輯 NOT 與 AND 混合的求值",2],["ntut-108-prog","1-2","程式","位元補數與位元 AND 的求值",2],["ntut-108-prog","1-4","程式","巢狀條件運算子與前置遞增",2],["ntut-108-prog","5-2","填充","依計分規則寫出牌面分數運算式",3],["ntut-107-prog","2-9","程式","unsigned char 陣列位元運算後加總",3],["ntut-107-prog","3-6","填充","判斷字元落在小寫字母區間的邏輯運算子",3],["ntut-107-prog","4-2","填充","補上回傳平均值的運算式",3],["ccu-106-ds_algo","1","單選","選出在 C 語言中產生指定整數區間亂數的正確敘述",5],["nchu-106-ds_algo_co_os","1-b-1","程式","追蹤C條件式中的指派、相等比較及邏輯運算",6],["ntut-106-prog","5-6","程式","連續位元複合指定運算後的值",3],["ntut-106-prog","5-8","程式","回傳後置遞增運算式的值",3]],"prog.basic.control":[["ntut-115-prog","1-6","單選","迴圈變數只增不減造成的執行問題",2],["ntut-115-prog","1-11","程式","以 lambda 更新迴圈變數的累加結果",3],["ntut-115-prog","1-14","程式","含預設引數的函式中 while 迴圈反覆累加",3],["ntut-115-prog","2-3","填充","找到既有鍵並更新後提前結束函式",2],["ntut-115-prog","3-4","填充","回傳交換次數的計數變數",3],["ntut-115-prog","3-5","填充","陣列反轉迴圈的中止條件",3],["nsysu-114-os_ds","1(a)","程式","以位移與平方做快速冪的迴圈輸出",6],["nsysu-114-os_ds","1(b)","程式","陣列反覆與位移後元素相加的三層迴圈輸出",9],["ntut-114-prog","1-7","填充","長度不符時由輸出反推要指定的值",2],["ntut-114-prog","1-8","填充","位置與符號皆相符時的累加量",2],["ntut-114-prog","1-12","填充","符合條件時計數器的增量",2],["ntut-114-prog","1-13","填充","長度不符時的布林回傳值",2],["ntut-114-prog","1-14","填充","無重複字元時的布林回傳值",2],["ntut-114-prog","2-3","填充","字元相符時計數累加的寫法",2],["ntut-114-prog","3-9","填充","略過零係數項的比較運算子",2],["ccu-113-ds_algo","13(B)","程式","C++ 填空：找最大因數的 while 迴圈條件",3],["nccu-113-ds_algo","14","設計","設計不會溢位的方式計算一組數的平均值",10],["ntut-113-prog","3-9","填充","讓 range 涵蓋到串列長度的運算子",1],["ccu-112-ds_algo","3","程式","巢狀迴圈中條件累加後的輸出",5],["ccu-111-ds_algo","6","程式","寫 C 程式反轉整數的各位數並處理溢位",15],["ntut-111-prog","1-2-I","填充","質數判斷的整除條件",2],["ntut-111-prog","1-2-II","填充","質數判斷迴圈結束後的回傳值",2],["ntut-111-prog","2-5","程式","switch 依餘數串接字元且有 case 落下",2],["ntut-110-prog","2-2-i","填充","迴圈版費氏數列的起始索引",3],["ntut-110-prog","2-2-ii","填充","迴圈版費氏數列由前兩項填表",3],["ntut-110-prog","3-4","程式","迴圈以 continue 跳過前幾項的累加",2],["ntut-110-prog","3-5","程式","逐字元 switch 且有 case 落下的累加",2],["ntu-109-co_os","1(a)","程式","按給定公式以C實作離散序列卷積",5],["ntut-109-prog","1-5","程式","遞減迴圈以 continue 跳過偶數的累加",2],["ntut-109-prog","1-6","程式","浮點數 do-while 遞減後格式化輸出",2],["ntut-109-prog","1-7","程式","逐字元 switch 且部分 case 落下的累加",2],["ccu-108-ds_algo","12a","程式","追蹤 C 語言懸空 else 條件分支程式的輸出",3],["ntnu-108-ds_algo","2(b)","程式","補齊三重迴圈執行矩陣乘法的程式碼空格",5],["ntut-108-prog","1-5","程式","迴圈求階乘並以兩位小數輸出",2],["ntut-108-prog","1-7","程式","整數轉 enum 後 switch 落下的累加",2],["ntut-108-prog","4-4","程式","動態陣列產生費氏數列後的前幾項和",3],["ntut-108-prog","4-5","程式","部分元素加值後重新求和",3],["ntut-108-prog","5-6","填充","玩家勝出的比較條件",3],["ntut-108-prog","5-7","填充","電腦勝出的比較條件",3],["ntut-107-prog","1-1","單選","選出能讓巢狀 if 每行敘述都執行到的輸入組",3],["ntut-107-prog","1-2","單選","選出能涵蓋每個 if 真假分支的輸入組",3],["ntut-107-prog","1-3","單選","判斷給定輸入組不會執行到哪些行",3],["ntut-107-prog","2-3","程式","無窮 for 迴圈以 break 跳出時的變數值",3],["ntut-107-prog","2-6","程式","do-while 計算整數位數",3],["ntut-107-prog","2-7","程式","switch 無 break 落到 default 的結果",3],["ntut-107-prog","2-8","程式","while 搭配 continue 的累加結果",3],["ccu-106-ds_algo","2","程式","追蹤含 continue 的 C 迴圈計數程式輸出結果",5],["ccu-106-ds_algo","7","程式","補全 C++ 雙層迴圈內容以原地計算二維方陣轉置",5],["ntut-106-prog","5-3","程式","追蹤 do-while 逐位取餘數並提早 break",3],["ntut-106-prog","5-7","程式","沒有 break 的 switch 一路落下後的結果",3],["ntut-106-prog","5-9","程式","while 迴圈倍增到不小於參數的值",3],["ntut-106-prog","5-10","程式","追蹤試除法質數判斷函式的回傳值",3],["ntut-106-prog","7-3","填充","依預期輸出推出分支應回傳的代碼",3]],"prog.oop.class":[["ccu-115-ds_algo","7","多選","C++ 建構子的回傳型別",4],["ccu-115-ds_algo","8","多選","C++ this 指標的性質判斷",4],["ntut-115-prog","4-4","單選","前置遞增輸出，含先前暫時物件的建構解構訊息",2],["ntut-115-prog","4-6","單選","區塊內區域物件的建構與解構輸出順序",2],["ntut-115-prog","4-7","單選","遞增兩次後物件值的輸出",2],["ntut-115-prog","5-1","單選","淺層指定後被共用緩衝區的物件內容",2],["ntut-115-prog","5-2","單選","淺層複製下附加字串後自身的輸出",2],["ntut-115-prog","5-3","單選","預設複製建構的物件附加字串後的輸出",2],["ntut-115-prog","5-4","單選","經別名物件附加後另一物件看到的內容",2],["ntut-115-prog","5-5","單選","深層指定後原物件不受後續附加影響",2],["ntut-115-prog","5-6","單選","深層複製類別附加字串後容量與長度的變化",2],["ntut-115-prog","5-7","單選","深層複製建構的物件附加後擴充容量的結果",2],["ntut-115-prog","5-8","單選","另一物件附加不影響已深層複製的物件",2],["ntut-114-prog","4-2","填充","由範例輸出推出要加上的資料成員",2],["ntut-114-prog","4-3","填充","追蹤基底與衍生建構子的累加後反推乘數",2],["ntut-114-prog","4-4","填充","由範例輸出反推稅額的加項常數",2],["ntut-114-prog","4-5","填充","由範例輸出反推取餘後的減項常數",2],["ntut-114-prog","5-1","填充","類別樣板內靜態計數成員的宣告",2],["ntut-114-prog","5-3","填充","抽象類別中受保護的資料成員宣告",2],["ntut-114-prog","5-5","程式","預設建構物件的面積輸出",2],["ntut-113-prog","4-5","程式","衍生指標呼叫衍生類別的 getter",3],["ntut-113-prog","4-6","程式","衍生指標呼叫衍生類別的虛擬 getter",3],["ntut-113-prog","5-1","填充","由預期輸出反推充電費用的倍率",3],["ntut-113-prog","5-2","填充","租金計算中加上充電費成員函式",3],["ntut-113-prog","5-4","填充","由呼叫處推出加總函式的名稱與參數",3],["ccu-112-ds_algo","6(甲)","多選","C++ this 指標的性質判斷",3],["ccu-112-ds_algo","6(乙)","多選","C++ 類別中隱含 this 的型別",3],["ccu-112-ds_algo","6(丁)","多選","哪些宣告會造成 string 被複製",3],["ccu-112-ds_algo","7(甲)","多選","C++ 建構子的性質判斷",3],["ccu-112-ds_algo","7(乙)","多選","C++ 建構子的回傳型別",3],["ntut-112-prog","4-2","填充","初始化串列中以參數設定資料成員",3],["ntut-112-prog","4-3","填充","複製建構子參數需加的參考符號",3],["ntut-112-prog","4-4","填充","複製建構子中被指定的資料成員",3],["ntut-112-prog","5-3","填充","讓外部工廠函式能用私有建構子的宣告",2],["ntut-112-prog","5-7","填充","在類別外呼叫靜態成員函式的範圍限定",2],["ntut-112-prog","5-9","填充","呼叫友元工廠函式建立物件後相加",2],["ntut-112-prog","5-12","程式","累加 vector 內各物件的價格",1],["ccu-111-ds_algo","7","填充","C++ 類別名詞（建構子、解構子、成員、存取權限）配對",14],["ntut-111-prog","4-4","填充","複製建構子參數需加的參考符號",1],["ntut-111-prog","4-5","填充","複製建構子中呼叫來源物件的 getter",1],["ntut-111-prog","4-6","填充","複製建構子中取來源物件的私有成員",1],["ntut-111-prog","4-7","填充","解構子名稱前的符號",1],["ntut-111-prog","4-10","程式","衍生指標修改成員後呼叫自身的非虛擬函式",3],["ntut-111-prog","5-2","填充","讓衍生類別可存取資料成員的存取標籤",1],["ntut-111-prog","5-4","填充","當排序比較器用的靜態成員函式宣告",3],["ntut-111-prog","5-5","填充","衍生類別初始化串列呼叫基底建構子",2],["ntut-111-prog","5-8","填充","建構子本體中設定資料成員",1],["ntut-110-prog","5-4","程式","無繼承關係的類別物件呼叫成員函式",1],["ntut-110-prog","5-10","程式","獨立類別物件呼叫自身虛擬函式",2],["ntut-110-prog","5-11","程式","delete 中間層類別物件時的解構順序",3],["ntut-110-prog","5-13","程式","delete 衍生指標時三層解構子的輸出順序",3],["ntut-110-prog","6-1","填充","複製建構子的參數型別",2],["ntut-110-prog","6-9","填充","初始化串列中呼叫基底建構子",3],["ntut-110-prog","6-10","程式","回傳參考的元素存取函式輸出",1],["ccu-109-ds_algo","2","是非","判斷 C++ 類別是否可擁有多個解構子",2],["ccu-109-ds_algo","3","是非","判斷未定義建構子時 C++ 編譯器是否自動提供預設建構子",2],["ntut-109-prog","3-1","程式","基底物件呼叫非虛擬成員函式",3],["ntut-109-prog","3-9","程式","delete 基底物件時解構子的輸出",3],["ntut-109-prog","5-3","程式","衍生類別同名資料成員遮蔽基底後的八進位轉換",3],["ccu-108-ds_algo","1.3","單選","C++ 類別中 private 成員的存取權限範圍",2],["ccu-108-ds_algo","1.7","單選","辨識 C++ 複製建構子會被呼叫的時機",2],["ntut-108-prog","3-1","程式","衍生類別建構後取基底成員與指標成員之和",2],["ntut-108-prog","3-3","程式","預設建構子設定值後的加總",2],["ntut-108-prog","3-4","程式","成員函式回傳新配置物件指標後的加總",2],["ntut-108-prog","3-7","程式","基底物件呼叫自身 getter",2],["ntut-108-prog","3-9","程式","基底指標指向基底物件時的成員呼叫",2],["ntut-108-prog","5-1","填充","建構子中以 this 指定同名資料成員",3],["ntut-108-prog","5-4","填充","透過指標成員把偶數位置的牌發給玩家",3],["ntut-108-prog","5-5","填充","透過指標成員把奇數位置的牌發給電腦",3],["ccu-107-ds_algo","2.1","單選","判斷 C++ 類別成員、存取修飾詞與建構子基本特性",1],["ccu-107-ds_algo","3.15","是非","判斷成員類別能否存取外層類別的 protected 成員",1],["ntut-107-prog","4-6","程式","建構子填入等差分數後求整數平均",3],["ntut-107-prog","4-8","程式","比較兩組平均後布林值的輸出",3],["ntut-106-prog","6-1","程式","建構含指標成員的物件後取兩成員之和",3],["ntut-106-prog","6-6","程式","多載函式傳值觸發自訂複製建構子後的結果",3],["ntut-106-prog","7-1","填充","由呼叫處推出成員函式的名稱與宣告",3],["ntut-106-prog","7-4","填充","補上指向介面類別的指標成員宣告",3],["ntut-106-prog","7-5","填充","補上透過指標呼叫的成員函式與引數",3],["ntut-106-prog","7-6","填充","補上 setter 內指定給指標成員的參數",3]],"prog.oop.polymorphism":[["ccu-114-ds_algo","14D","填充","程式語言名詞配對：polymorphism",3],["ccu-114-ds_algo","15A","程式","C++ 虛擬函式與名稱遮蔽：衍生類別指標以整數呼叫",2],["ccu-114-ds_algo","15B","程式","C++ 虛擬函式與名稱遮蔽：衍生類別指標以浮點數呼叫",2],["ccu-114-ds_algo","15C","程式","C++ 虛擬函式：基底指標指向衍生物件以整數呼叫",2],["ccu-114-ds_algo","15D","程式","C++ 虛擬函式：基底指標指向衍生物件以浮點數呼叫",2],["ccu-114-ds_algo","15E","程式","C++ 虛擬函式：基底參考綁定衍生物件以整數呼叫",2],["ccu-114-ds_algo","15F","程式","C++ 虛擬函式：基底參考綁定衍生物件以浮點數呼叫",2],["ccu-114-ds_algo","15G","程式","C++ 物件切割：基底物件複本以整數呼叫",2],["ccu-114-ds_algo","15H","程式","C++ 物件切割：基底物件複本以浮點數呼叫",2],["ntut-114-prog","4-1","填充","補上純虛擬函式的完整宣告",2],["ntut-114-prog","4-7","填充","range-for 中經基底指標呼叫虛擬函式",1],["ntut-114-prog","4-8","程式","另一食品物件的稅額輸出",1],["ntut-114-prog","4-9","程式","另一房屋物件的稅額輸出",1],["ntut-114-prog","4-10","程式","另一汽車物件的稅額輸出",1],["ntut-114-prog","4-11","程式","基底函式內呼叫虛擬函式再加上成員的結果",1],["ntut-114-prog","5-4","程式","預設建構物件呼叫覆寫函式的輸出",2],["ntut-114-prog","5-10","程式","走訪基底指標 vector 呼叫虛擬函式",1],["ntut-113-prog","4-1","填充","純虛擬函式宣告的結尾",2],["ntut-113-prog","4-3","程式","基底指標呼叫非虛擬的同名函式",3],["ntut-113-prog","4-4","程式","基底指標呼叫被覆寫的虛擬函式",3],["ntut-113-prog","5-5","填充","經基底指標呼叫各車種的租金函式",3],["ntut-113-prog","5-6","程式","含複製出的物件時動態繫結加總租金",3],["ntut-113-prog","5(3)","簡答","說明抽象類別實體化與存取受限成員等編譯錯誤",4],["ntut-112-prog","4-1","填充","純虛擬函式宣告的結尾",3],["ntut-112-prog","4-7","程式","基底指標呼叫非虛擬函式",2],["ntut-112-prog","4-8","程式","基底指標呼叫虛擬函式",2],["ntut-112-prog","4-9","程式","衍生指標呼叫遮蔽基底的非虛擬函式",2],["ntut-112-prog","4-10","程式","衍生指標呼叫虛擬函式",2],["ntut-112-prog","5-1","填充","基底類別解構子與被覆寫函式共用的關鍵字",1],["ntut-112-prog","5-2","填充","基底函式宣告的結尾，使其可被覆寫",2],["ntut-111-prog","4-1","填充","純虛擬函式宣告開頭的關鍵字",1],["ntut-111-prog","4-2","填充","純虛擬函式宣告結尾的寫法",1],["ntut-111-prog","4-3","填充","把成員函式宣告為虛擬的關鍵字",1],["ntut-111-prog","4-8","程式","基底指標指向預設建構的衍生物件呼叫非虛擬函式",3],["ntut-111-prog","4-9","程式","基底指標指向複製建構的物件呼叫非虛擬函式",3],["ntut-111-prog","4-11","程式","基底指標指向預設建構的衍生物件呼叫虛擬函式",3],["ntut-111-prog","4-12","程式","基底指標指向複製建構的物件呼叫虛擬函式",3],["ntut-111-prog","4-13","程式","衍生指標修改成員後呼叫虛擬函式",3],["ntut-111-prog","5-3","填充","抽象基底類別的虛擬解構子",2],["ntut-111-prog","5-7","填充","覆寫虛擬函式時加上的標示",2],["ccu-110-ds_algo","2a","程式","追蹤 C++ 繼承物件經基底指標配置與釋放時的建構解構呼叫順序",3],["ccu-110-ds_algo","2b","程式","追蹤 C++ 多層繼承與虛擬函式透過不同指標呼叫的輸出與錯誤",12],["ntut-110-prog","5-1","程式","衍生物件直接呼叫覆寫的 move",1],["ntut-110-prog","5-2","程式","另一衍生物件直接呼叫覆寫的 move",1],["ntut-110-prog","5-3","程式","多重繼承物件呼叫自己定義的 move",1],["ntut-110-prog","5-5","程式","基底指標指向基底物件呼叫虛擬函式",2],["ntut-110-prog","5-6","程式","基底指標指向複製建構的衍生物件呼叫虛擬函式",2],["ntut-110-prog","5-7","程式","衍生指標呼叫覆寫的虛擬函式",2],["ntut-110-prog","5-8","程式","基底中未宣告 virtual 的同名函式經基底指標呼叫",2],["ntut-110-prog","5-9","程式","衍生物件直接呼叫覆寫函式",2],["ntut-110-prog","5-12","程式","解構子非虛擬時經基底指標 delete 衍生物件",3],["ntut-110-prog","6-6","填充","把周長函式宣告成 const 純虛擬",3],["ntut-110-prog","6-7","填充","抽象基底類別的虛擬解構子寫法",3],["ntut-110-prog","6-8","填充","衍生類別的公開繼承宣告",3],["ntut-110-prog","6-11","填充","new 出衍生物件交給基底指標",1],["ntut-110-prog","6-12","程式","經基底指標呼叫覆寫的周長函式",1],["ccu-109-ds_algo","1","是非","判斷 C++ 類別是否可擁有多個衍生類別",1],["ntut-109-prog","3-2","程式","衍生物件呼叫遮蔽基底的同名函式",3],["ntut-109-prog","3-3","程式","基底參考綁定衍生物件呼叫非虛擬函式",3],["ntut-109-prog","3-4","程式","基底參考綁定衍生物件呼叫虛擬函式",3],["ntut-109-prog","3-5","程式","基底指標指向基底物件呼叫非虛擬函式",3],["ntut-109-prog","3-6","程式","基底指標指向衍生物件呼叫非虛擬函式",3],["ntut-109-prog","3-7","程式","基底指標指向基底物件呼叫虛擬函式",3],["ntut-109-prog","3-8","程式","基底指標指向衍生物件呼叫虛擬函式",3],["ntut-109-prog","3-10","程式","解構子非虛擬時經基底指標 delete 衍生物件",3],["ntut-109-prog","4-1","填充","讓基底指標能呼叫到衍生版本所需的關鍵字",1],["ntut-109-prog","5-1","填充","補上基底類別的純虛擬轉換函式宣告",3],["ntut-109-prog","5-4","程式","衍生指標呼叫覆寫的虛擬函式",3],["ntut-109-prog","5-5","程式","衍生指標呼叫非純虛擬函式的覆寫版本",3],["ntut-109-prog","5-6","程式","基底指標設定字串後動態繫結做十六進位轉換",3],["ntut-109-prog","5-7","程式","基底指標呼叫衍生覆寫的名稱函式",3],["ntut-109-prog","5-8","程式","基底指標呼叫衍生覆寫的應用函式",3],["ccu-108-ds_algo","1.8","單選","辨識 C++ 純虛擬函式的正確宣告語法",2],["ntut-108-prog","3-10","程式","基底指標指向衍生物件呼叫非虛擬同名函式",2],["ntut-108-prog","4-1","填充","基底解構子需補上的關鍵字以正確釋放衍生物件",3],["ccu-107-ds_algo","3.1","是非","判斷 C++ 衍生類別能否直接存取基底類別 private 成員",1],["ccu-107-ds_algo","3.2","是非","判斷衍生類別建構子初始化繼承資料成員的規則",1],["ccu-107-ds_algo","3.3","是非","判斷 C++ 函式覆寫是否必須宣告為 virtual",1],["ccu-107-ds_algo","3.4","是非","判斷衍生類別預設指派運算子是否會呼叫基底類別指派運算子",1],["ccu-107-ds_algo","3.5","是非","判斷具虛擬解構子之基底類別是否須定義虛擬複製建構子",1],["ccu-107-ds_algo","3.6","是非","判斷覆寫成員函式時參數列是否須一致",1],["ccu-107-ds_algo","3.7","是非","判斷基底類別指標能否指向衍生類別物件",1],["ccu-107-ds_algo","3.8","是非","判斷衍生類別建構子是否覆寫基底類別建構子",1],["ccu-107-ds_algo","3.9","是非","判斷宣告虛擬函式是否會增加類別實例的記憶體大小",1],["ccu-107-ds_algo","3.10","是非","判斷含純虛擬函式的類別是否為抽象類別",1],["ccu-107-ds_algo","3.11","是非","判斷抽象基底類別是否能直接實例化物件",1],["ccu-107-ds_algo","3.12","是非","判斷函式參數是否能為抽象類別的參考",1],["ccu-107-ds_algo","3.13","是非","判斷是否能宣告指向抽象類別的指標",1],["ccu-107-ds_algo","3.14","是非","區分物件組合（成員宣告）與類別繼承的關係",1],["ntut-107-prog","4-1","填充","補上抽象類別的純虛擬比較函式宣告",3],["ccu-106-ds_algo","8a","簡答","說明 C++ 菱形多重繼承導致成員存取歧義而編譯失敗的原因",2],["ccu-106-ds_algo","8b","程式","以虛擬繼承修改類別宣告以解決菱形繼承歧義",4],["ccu-106-ds_algo","8c","程式","追蹤套用虛擬繼承後建構子執行順序與成員變數的最終輸出",4],["ccu-106-ds_algo","8d","程式","於混合虛擬與非虛擬多重繼承中覆寫虛擬函式解決呼叫歧義",5],["ntut-106-prog","7-2","填充","補上介面類別的純虛擬函式宣告",3]],"prog.data.strings":[["ccu-115-ds_algo","1","多選","存放含空白的字串常值所需的字元陣列大小",3],["ntut-114-prog","2-1","填充","判斷字元為大寫字母的上界條件",2],["ntut-114-prog","2-2","填充","大寫轉小寫的字元位移運算",2],["ntut-114-prog","2-4","填充","以字元加索引得到第幾個字母",2],["ntut-114-prog","2-5","填充","字元減去基準字母得到表格索引",2],["ntut-114-prog","2-6","程式","以固定長度而非字串結尾掃描字元陣列的計數結果",2],["ccu-113-ds_algo","12","程式","以雙指標原地反轉字串後轉整數取個位數的輸出",5],["ntnu-113-ds_algo","3","程式","說明把字串中大寫字母轉成小寫的 C 函式用途",5],["ntnu-113-ds_algo","4","簡答","說明修改字串常值為何造成記憶體區段錯誤",5],["ntut-112-prog","2-1","程式","以指標走到字串尾再逐字接上另一字串",2],["ccu-111-ds_algo","8","是非","動態字元陣列與 string 物件五項性質的是非比較",10],["ccu-110-ds_algo","15a","簡答","說明 C 語言標準函式 strcmp 的功能、參數型別與回傳值",2],["ccu-110-ds_algo","15b","簡答","說明 C 語言函式 strdup 的功能、參數型別與回傳值",3],["ntut-110-prog","3-7","程式","strncat、strcat、strncpy 組合後的字串",2],["ntut-109-prog","5-2","填充","十六進位字母字元換算成數值的運算式",3],["ccu-108-ds_algo","13","程式","修正 C 字串複製與陣列名稱遞增等指標錯誤以輸出指定字串",7],["nchu-108-ds_algo_co_os-A","A-3","單選","判斷C字串指標位移後交給格式化輸出的字串",3],["ntut-108-prog","1-6","程式","以指標逐字比較兩字串並累接字元",2],["ccu-107-ds_algo","2.2","單選","辨識 C/C++ 字串結尾空字元的表示法與用途",1],["ccu-107-ds_algo","14","程式","追蹤含指標位移與字元陣列反轉函式的 C 程式輸出",9],["ccu-107-ds_algo","15","程式","追蹤命令列引數串接、字串長度位元位移與截斷後的 C 程式輸出",8],["ntut-107-prog","2-4","程式","結構內兩字串巢狀 strcat 後 strcmp 的結果",3],["ntut-106-prog","5-4","程式","strcpy、巢狀 strcat 後 strcmp 的回傳值",3]],"prog.data.containers":[["ntut-115-prog","1-1","單選","空串列以負索引存取會發生的執行期錯誤",2],["ntut-115-prog","1-7","程式","字典 get 搭配預設值查等第，再由 lambda 印出",2],["ntut-115-prog","1-12","程式","以取餘數填兩個串列後合成並取指定索引",3],["ntut-115-prog","3-6","填充","陣列反轉時對稱位置的索引",1],["ntut-115-prog","3-7","填充","由輸出反推陣列初值缺少的元素",1],["ntut-115-prog","3-8","填充","sizeof 求陣列長度時的運算元",1],["ntut-114-prog","1-5","程式","串列配對存入字典後篩選及格者的鍵",2],["ntut-114-prog","1-9","填充","以 in 判斷字元是否出現在另一字串",2],["ntut-114-prog","4-6","填充","以參考傳入基底指標 vector 的參數名",2],["ntut-113-prog","2-5","程式","單一索引換算列行做矩陣相乘後求全部元素和",3],["ntut-113-prog","3-1","程式","依序列印字典的鍵",3],["ntut-113-prog","3-3","程式","以字典生成式統計詞頻，再用 lambda 依次數排序",3],["ntut-113-prog","3-5","程式","二維串列轉置後取指定元素",3],["ntut-113-prog","3-8","填充","用 count 判斷串列是否沒有待補的零",2],["ntut-113-prog","3-10","填充","回傳缺少的數字與零所在索引",1],["ntut-113-prog","5-3","填充","存放基底指標的 vector 資料成員名稱",3],["ccu-112-ds_algo","4","簡答","整數陣列用零值當結尾標記的問題",4],["ntut-112-prog","2-3","程式","二維陣列矩陣相乘後的指定元素",2],["ntut-112-prog","3-1","程式","含條件的串列生成式後取指定索引",3],["ntut-112-prog","3-2","程式","以字典統計字元出現次數",2],["ntut-112-prog","3-3","程式","字典生成式以 lambda 計算值後取鍵",2],["ntut-112-prog","3-5","程式","兩字串各取相同切片後串接",2],["ntut-112-prog","3-8","填充","累加二維串列區塊內的元素",2],["ntut-112-prog","5-5","填充","存放基底指標的 vector 元素型別",3],["ntut-112-prog","5-6","填充","走訪 vector 的迴圈上界",2],["ntut-112-prog","5-10","程式","以 lambda 依價格排序後首個元素的價格",1],["ntut-112-prog","5-11","程式","以 lambda 依價格排序後次個元素的價格",1],["ccu-111-ds_algo","2","單選","用 sizeof 求陣列元素個數",2],["ntut-111-prog","1-2-III","填充","串列生成式的產出運算式",2],["ntut-111-prog","1-2-IV","填充","串列生成式的篩選條件呼叫",2],["ntut-111-prog","1-2-V","填充","回傳生成的串列",2],["ntut-111-prog","1-3-I","填充","以索引取出要移到最前面的字元",2],["ntut-111-prog","1-3-II","填充","切片取出該字元之前的子字串",2],["ntut-111-prog","1-3-III","填充","切片取出該字元之後的子字串",2],["ntut-111-prog","1-3-IV","填充","把重組的字串包成串列後串接",2],["ntut-111-prog","2-4","程式","二維陣列參數把對角元素累加到首列",2],["ntut-111-prog","3-5","填充","以 sizeof 求結構陣列的元素個數",2],["ntut-111-prog","5-6","填充","以 vector 大小決定排序範圍的終點",2],["ntut-111-prog","5-9","程式","每次插入後以自訂比較器排序，取首個元素",2],["ntut-110-prog","1-5-i","程式","以搜尋結果為值建立字典後的輸出",2],["ntut-110-prog","1-5-ii","程式","含步長的串列切片輸出",1],["ntut-110-prog","3-6","程式","一維與二維陣列參數的加權累加",2],["ntut-109-prog","1-2","程式","以 sizeof 求陣列長度後雙層迴圈累加乘積",2],["ccu-108-ds_algo","14a","程式","指出 C 陣列初始化語法中使用小括號的錯誤",2],["nchu-108-ds_algo_co_os-A","A-4","單選","比較C語言sizeof作用於整個陣列及單一元素的值",3],["ntut-108-prog","2-2","填充","矩陣相乘前先將目標元素歸零",3],["ntut-108-prog","2-3","填充","矩陣相乘內層迴圈的另一個因子索引",3],["ntut-108-prog","5-3","填充","走訪物件指標的 vector 並累加成員函式回傳值",3],["ntut-107-prog","2-10","程式","二維陣列元素取址再解參考的值",3]],"prog.functions.call":[["ntut-115-prog","2-4","填充","建立新節點時傳入的引數",2],["ntut-115-prog","2-5","填充","由函式本體推出缺少的參數名稱",2],["ntut-114-prog","1-1","程式","把回傳 tuple 的 lambda 當引數後取兩項相加",3],["ntnu-113-ds_algo","2","程式","追蹤以函式指標陣列實作的狀態機，求最終狀態",5],["ntut-112-prog","3-4","程式","filter 搭配 lambda 篩選巢狀串列",2],["ntut-112-prog","3-6","程式","map 搭配雙參數 lambda 逐項求冪",2],["ntut-112-prog","5-8","填充","排序用 lambda 比較器的參數列",2],["ntut-111-prog","1-1-II","程式","函式當引數傳遞後的列印順序",2],["ntut-111-prog","1-1-III","程式","含條件運算式的 lambda 套用到串列",2],["ntut-111-prog","2-6","程式","傳值、傳指標與改指標本身對呼叫端的影響",2],["ntut-111-prog","3-6","填充","把陣列中的一個結構當引數傳入",2],["ccu-109-ds_algo","6","程式","以指標參數補完 C 語言兩整數交換函式",5],["ntut-109-prog","2-2","填充","呼叫傳值版交換函式時的引數",3],["ntut-109-prog","2-3","填充","呼叫傳址版交換函式時的引數",3],["ntut-109-prog","2-6","程式","傳值交換無效，排序後首位元素不變",3],["ntut-109-prog","2-7","程式","傳址交換完成遞減排序後的首位元素",3],["ccu-108-ds_algo","1.4","單選","判斷傳參考、傳指標與 const 參考函式能否遞增引數",2],["ccu-108-ds_algo","1.6","單選","判斷 C++ 函式預設參數宣告的合法性",2],["ntut-108-prog","1-8","程式","陣列參數在函式內被修改的效果",2],["ntut-108-prog","1-9","程式","傳值參數與傳指標參數對原陣列的影響",2],["ntut-108-prog","3-6","程式","混用指標與參考參數組出新物件並回傳",2],["ccu-107-ds_algo","16","程式","以指標實作 C 語言兩整數交換函式並補全呼叫參數",8],["nchu-107-ds_algo_co_os","1-B-1","程式","追蹤C函式以指標及值傳參時的變數更新與輸出",6],["ccu-106-ds_algo","3","程式","追蹤 C 語言全域變數遮蔽、傳值呼叫與後置遞增的輸出結果",5],["ccu-106-ds_algo","6a","程式","撰寫以指標交換兩整數的 C 語言函式",2],["ccu-106-ds_algo","6b","程式","撰寫以傳參考交換兩整數的 C++ 函式",3],["nchu-106-ds_algo_co_os","1-a-6","單選","判斷C函式宣告的參數語法是否合法",3]],"prog.basic.types":[["ntut-115-prog","1-2","單選","把串列傳給 range 會發生的執行期錯誤",2],["ntut-115-prog","1-3","單選","把非數字字元轉成整數會發生的執行期錯誤",2],["ntut-115-prog","1-5","單選","條件不成立時區域變數未指定就回傳的錯誤",2],["ccu-114-ds_algo","14B","填充","程式語言名詞配對：coercion",2],["ccu-113-ds_algo","14","填充","C++ 基本名詞（宣告、傳值、轉型、多載等）與敘述配對",20],["ntut-113-prog","2-2","程式","部分指定值的 enum 常數混合運算",3],["ccu-112-ds_algo","5","多選","哪些是宣告而不是定義",3],["ccu-112-ds_algo","6(丙)","多選","C++ const 變數的性質判斷",3],["ntut-112-prog","2-2","程式","enum 常數運算搭配條件運算子",2],["ntut-111-prog","2-3","程式","enum 變數經條件運算子重新指定",2],["ntut-110-prog","3-2","程式","強制轉型、整數取餘與浮點除法混合運算",2],["ntut-110-prog","3-3","程式","含負值與指定值的 enum 搭配條件運算子",2],["ntut-109-prog","1-3","程式","enum 常數運算搭配條件運算子",2],["ccu-108-ds_algo","1.2","單選","辨識 C++ 布林型別變數的正確宣告語法",2],["ntut-108-prog","1-3","程式","含指定值的 enum 常數相加",2],["ntut-107-prog","2-1","程式","整數相除後以 float 回傳並格式化輸出",3],["ntut-107-prog","2-2","程式","含指定值的 enum 常數相加結果",3],["ntut-106-prog","5-2","程式","enum 常數值與遞增後參與整數運算的結果",3]],"prog.functions.generic":[["ccu-115-ds_algo","9","多選","C++ 函式樣板的性質判斷",4],["ccu-115-ds_algo","25","程式","為二維向量類別實作 += 運算子多載",9],["ntut-115-prog","4-1","單選","加號運算子多載回傳物件的建構引數",3],["ntut-115-prog","4-2","單選","後置遞增多載中保存舊值的寫法",3],["ntut-115-prog","4-3","單選","串流輸出運算子多載要輸出的成員",3],["ntut-115-prog","4-5","單選","後置遞增輸出，含暫時物件的建構解構訊息",2],["ccu-114-ds_algo","14A","填充","程式語言名詞配對：overloading",2],["ntut-114-prog","5-2","填充","類別樣板建構子的參數型別",2],["ntut-114-prog","5-6","程式","從樣板容器取回內容物件後求面積",2],["ntut-114-prog","5-7","程式","另一樣板實體取回內容物件後求面積",1],["ntut-114-prog","5-8","程式","同一樣板實體的靜態計數器數值",1],["ntut-114-prog","5-9","程式","不同樣板實體各自擁有的靜態計數器數值",1],["ntut-113-prog","4-2","填充","加號運算子多載參數的參考符號",2],["ntut-113-prog","4-7","程式","多載加號合併兩物件後的顏色字串",3],["ntut-113-prog","4-8","程式","多載成員函式接收指標參數時的字串串接",3],["ntut-113-prog","4-9","程式","多載加號合併邊長後的體積",3],["ntut-112-prog","4-5","填充","加號運算子多載的函式名稱",3],["ntut-112-prog","4-6","程式","以多載加號串接兩物件顏色後的輸出",2],["ntut-112-prog","5-4","填充","指定與加號運算子多載的參數宣告",3],["ntut-112-prog","5-13","程式","多載加號產生的物件名稱",1],["ntut-112-prog","5-14","程式","多載加號產生的物件價格",1],["ntut-112-prog","5-15","程式","多載加號產生的物件濃度平均",1],["ccu-111-ds_algo","9","單選","C++ 樣板的用途",1],["ntut-111-prog","5-1","填充","函式樣板的宣告開頭",3],["ntut-111-prog","5-10","程式","指標改指向另一物件後以函式樣板取名稱",1],["ntut-110-prog","6-3","填充","指定運算子多載的參數型別",2],["ntut-110-prog","6-5","填充","指定運算子多載的回傳值",2],["ntut-108-prog","3-8","程式","多載成員函式依引數選擇後的取值",2],["ntut-107-prog","4-4","填充","補上類別樣板建構子的型別參數陣列",3],["ntut-107-prog","4-5","填充","以樣板型別宣告並初始化累加變數",3],["ntut-107-prog","4-7","程式","樣板物件與一般物件各自平均值的輸出",3]],"prog.memory.lifetime":[["ccu-115-ds_algo","10","多選","記憶體洩漏的定義",4],["ntut-114-prog","3-3","填充","malloc 配置節點的大小引數",2],["ntut-113-prog","1-2","填充","檢查 malloc 是否配置失敗的條件",2],["ntut-110-prog","4-2","填充","malloc 回傳值的轉型",2],["ntut-110-prog","6-2","填充","解構子釋放動態陣列",2],["ntut-110-prog","6-4","填充","指定運算子中依來源大小重新配置陣列",2],["ntut-109-prog","2-4","填充","malloc 配置結構陣列的元素個數",3],["ntut-109-prog","4-2","填充","動態建立衍生物件給基底指標",1],["ntut-109-prog","4-3","填充","動態建立另一個衍生物件給基底指標",1],["ccu-108-ds_algo","1.5","單選","辨識釋放動態配置陣列記憶體的正確 C++ delete[] 語法",2],["ntut-108-prog","2-4","填充","以 malloc 配置一個結構節點",3],["ntut-108-prog","4-2","填充","解構子釋放動態陣列的寫法",3],["ntut-108-prog","4-3","填充","衍生類別解構子釋放動態陣列的寫法",3],["ntut-108-prog","6(1)","簡答","說明程式發生記憶體洩漏的原因",2],["ntut-108-prog","6(2)","簡答","說明如何修正記憶體洩漏",2],["ccu-107-ds_algo","1.2","單選","判斷解參考空指標是否造成未定義行為",1],["ccu-107-ds_algo","1.3","單選","判斷 C++ 動態配置整數陣列敘述是否合法",1],["ccu-107-ds_algo","1.6","單選","判斷越界寫入動態陣列是否造成未定義行為",1],["ccu-107-ds_algo","1.8","單選","判斷以 delete 釋放 new[] 配置陣列是否造成未定義行為",1],["ntut-106-prog","6-3","程式","重新配置指標成員後資料成員是否受影響",3],["ntut-106-prog","6-4","程式","動態陣列經迴圈填值後取指定索引",3]],"prog.basic.io":[["ccu-115-ds_algo","2","多選","找出 printf 誤用加號串接格式字串的錯誤",3],["ccu-114-ds_algo","11","程式","八進位常值以十六進位格式輸出的結果",5],["ccu-113-ds_algo","10","程式","printf 以十六進位與浮點格式輸出整數的結果",10],["ccu-113-ds_algo","13(A)","程式","C++ 填空：讀入使用者輸入的整數",2],["ccu-112-ds_algo","1(a)","程式","寫一行 C 敘述以帶前導 0 的八進位格式輸出整數",5],["ccu-112-ds_algo","1(b)","程式","寫一行 C 敘述讀入字元直到遇到非數字為止",5],["ccu-110-ds_algo","13","程式","修正 C 語言判斷奇偶數程式中的 scanf 參數與位元運算錯誤",10],["ccu-109-ds_algo","7","程式","使用 fgets 讀取標準輸入並輸出最長一行的 C 程式",10],["ccu-108-ds_algo","1.1","單選","辨識 C++ 中 cout 的語言實體類型",2],["ccu-108-ds_algo","1.9","單選","追蹤 C++ cin 依序讀取整數、浮點數、字元與字串的結果",3],["ccu-108-ds_algo","1.11","單選","辨識 C++ 檔案串流讀取整數失敗的正確錯誤偵測寫法",3],["nchu-107-ds_algo_co_os","1-A-1","單選","判定C格式化輸出對浮點運算結果顯示的小數位數",3]],"prog.data.records":[["ccu-115-ds_algo","6","多選","巢狀 struct 與結構指標的成員存取寫法",5],["ntut-114-prog","3-1","填充","typedef 定義結構時缺少的關鍵字",3],["ntnu-113-ds_algo","6","簡答","說明由成員指標反推結構起始位址的巨集用途",5],["ntut-113-prog","1-1","填充","結構內指向同型別的 next 指標成員",2],["ntut-111-prog","3-1","填充","以結構型別宣告傳值參數",2],["ntut-111-prog","3-2","填充","存取結構內陣列成員的元素",2],["ntut-111-prog","3-7","填充","雙層索引印出結構陣列內的小考成績",1],["ccu-108-ds_algo","12b","程式","追蹤 C 結構對齊 sizeof 與字元指標操作後的輸出",7],["ntut-108-prog","2-1","填充","自我參照結構的指標成員型別",3]],"prog.oop.uml":[["ntut-111-prog","6-1","填充","類別圖中資料成員的可見性符號",1],["ntut-111-prog","6-2","填充","類別圖中另一資料成員的可見性符號",1],["ntut-111-prog","6-3","填充","類別圖中基底類別缺少的操作",1],["ntut-111-prog","6-4","填充","類別圖中的繼承關係畫法",1],["ntut-111-prog","6-5","填充","類別圖中衍生類別缺少的操作",1],["ntut-111-prog","6-6","填充","類別圖中另一衍生類別缺少的操作",1],["ntut-109-prog","6","填充","補上類別圖缺少的成員、可見性與繼承關係",6],["ntut-108-prog","6(3)","填充","依程式補完類別圖的屬性、操作與關係",5],["ntut-107-prog","5","填充","依程式補完類別圖的屬性、操作與關係",4],["ntut-106-prog","8","填充","依程式補完類別圖的屬性、操作與關係",4]],"prog.basic.exception":[["ntut-114-prog","5-11","程式","vector 越界存取丟出例外後 catch 的輸出",1],["ntut-113-prog","5-7","程式","建構子丟出字串例外後 catch 的輸出",3]],"prog.misc.other":[]},"papers":{"ccu-106-ds_algo":["ccu",106,""],"ccu-107-ds_algo":["ccu",107,""],"ccu-108-ds_algo":["ccu",108,"https://cs.ccu.edu.tw/var/file/94/1094/img/176/782466283.zip"],"ccu-109-ds_algo":["ccu",109,"https://cs.ccu.edu.tw/var/file/94/1094/img/176/711274949.zip"],"ccu-110-ds_algo":["ccu",110,"https://cs.ccu.edu.tw/var/file/94/1094/img/176/610635178.zip"],"ccu-111-ds_algo":["ccu",111,"https://cs.ccu.edu.tw/var/file/94/1094/img/176/218137965.zip"],"ccu-112-ds_algo":["ccu",112,"https://cs.ccu.edu.tw/var/file/94/1094/img/176/375181078.zip"],"ccu-113-ds_algo":["ccu",113,"https://cs.ccu.edu.tw/var/file/94/1094/img/345874530.zip"],"ccu-114-ds_algo":["ccu",114,"https://cs.ccu.edu.tw/var/file/94/1094/img/429423153.zip"],"ccu-115-ds_algo":["ccu",115,"https://cs.ccu.edu.tw/var/file/94/1094/img/329407343.zip"],"nccu-113-ds_algo":["nccu",113,"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf"],"nchu-106-ds_algo_co_os":["nchu",106,""],"nchu-107-ds_algo_co_os":["nchu",107,""],"nchu-108-ds_algo_co_os-A":["nchu",108,""],"nchu-109-ds_algo_co_os-A":["nchu",109,""],"nchu-113-ds_algo-A":["nchu",113,"https://histud.nchu.edu.tw:8082/ShowPdf/資料結構與演算法-甲組"],"ncu-111-ds_algo":["ncu",111,"https://rapid.lib.ncu.edu.tw/cexamn/exam/EC02_111_01.pdf"],"nsysu-106-os_ds":["nsysu",106,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf"],"nsysu-110-os_ds":["nsysu",110,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf"],"nsysu-111-os_ds":["nsysu",111,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf"],"nsysu-112-os_ds":["nsysu",112,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf"],"nsysu-113-os_ds":["nsysu",113,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf"],"nsysu-114-os_ds":["nsysu",114,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf"],"nsysu-115-os_ds":["nsysu",115,"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf"],"ntnu-108-ds_algo":["ntnu",108,"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&handle=036C7060-4FCB-3705-0399-80DB94D706E5"],"ntnu-113-ds_algo":["ntnu",113,"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90"],"ntu-109-co_os":["ntu",109,"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf"],"ntut-106-prog":["ntut",106,"https://library.ntut.edu.tw/var/file/24/1024/img/3437/106CI02.pdf"],"ntut-107-prog":["ntut",107,"https://library.ntut.edu.tw/var/file/24/1024/img/3436/107aCI02.pdf"],"ntut-108-prog":["ntut",108,"https://library.ntut.edu.tw/var/file/24/1024/img/3435/108CI02.pdf"],"ntut-109-prog":["ntut",109,"https://library.ntut.edu.tw/var/file/24/1024/img/3434/109CI02.pdf"],"ntut-110-prog":["ntut",110,"https://library.ntut.edu.tw/var/file/24/1024/img/3433/110CI02.pdf"],"ntut-111-prog":["ntut",111,"https://library.ntut.edu.tw/var/file/24/1024/img/3615/111CI02.pdf"],"ntut-112-prog":["ntut",112,"https://library.ntut.edu.tw/var/file/24/1024/img/3870/112CI02.pdf"],"ntut-113-prog":["ntut",113,"https://library.ntut.edu.tw/var/file/24/1024/img/4077/113CI02.pdf"],"ntut-114-prog":["ntut",114,"https://library.ntut.edu.tw/var/file/24/1024/img/4232/114CI02.pdf"],"ntut-115-prog":["ntut",115,"https://library.ntut.edu.tw/var/file/24/1024/img/4382/115CI02.pdf"]}}</script>
+  <script>'use strict';
+
+const byId = id => document.getElementById(id);
+const pageData = JSON.parse(byId('page-data').textContent);
+const HC = {
+  mathQueue: Promise.resolve(),
+  retype(root) {
+    const mathjax = window.MathJax;
+    if (!mathjax?.typesetPromise) {
+      HC.markWide(root);
+      return;
+    }
+    return HC.mathQueue = HC.mathQueue
+      .then(() => mathjax.startup.promise)
+      .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .then(() => HC.markWide(root))
+      .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  // 量測公式與表格：比容器寬才處理。區塊公式先縮字級（最小 70%）塞進容器，
+  // （手機 55%）仍放不下才加 .is-wide（才會出現捲軸）；其餘一律不捲動。
+  markWide(root = document) {
+    const blockOf = el => {
+      let node = el.parentElement;
+      while (node && getComputedStyle(node).display.startsWith('inline')) node = node.parentElement;
+      return node || document.body;
+    };
+    root.querySelectorAll('mjx-container, .table-scroll, .site-nav').forEach(el => {
+      if (!el.getClientRects().length) return;
+      el.classList.remove('is-wide');
+      const display = el.getAttribute('display') === 'true';
+      const minScale = innerWidth < 600 ? 0.55 : 0.7;
+      if (el.matches('mjx-container')) el.style.fontSize = '';
+      if (el.matches('mjx-container') && !display) {
+        const room = blockOf(el).clientWidth;
+        const width = el.getBoundingClientRect().width;
+        if (width > room + 2 && room / width >= minScale) el.style.fontSize = `${Math.floor(room / width * 98)}%`;
+        el.classList.toggle('is-wide', el.getBoundingClientRect().width > room + 2);
+        return;
+      }
+      if (display && el.scrollWidth > el.clientWidth + 2) {
+        const ratio = el.clientWidth / el.scrollWidth;
+        if (ratio >= minScale) el.style.fontSize = `${Math.floor(ratio * 98)}%`;
+      }
+      el.classList.toggle('is-wide', el.scrollWidth > el.clientWidth + 2);
+    });
+  },
+  saved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(value) ? value : []);
+    } catch {
+      return new Set();
+    }
+  },
+  save(key, values) {
+    try {
+      localStorage.setItem(key, JSON.stringify([...values]));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+
+let wideTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(wideTimer);
+  wideTimer = setTimeout(() => HC.markWide(), 150);
+});
+window.addEventListener('load', () => {
+  HC.markWide();
+  const nav = document.querySelector('.site-nav.is-wide');
+  const current = nav?.querySelector('[aria-current="page"]');
+  if (current) {
+    nav.scrollLeft = Math.max(0, current.getBoundingClientRect().right - nav.getBoundingClientRect().right + 12);
+  }
+});
+
+function revealMath(details) {
+  const content = details.querySelector(':scope > .lazy-math');
+  if (content) {
+    content.classList.remove('lazy-math');
+    HC.retype(content);
+  }
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.tagName === 'DETAILS' && event.target.open) {
+    revealMath(event.target);
+    HC.markWide(event.target);
+  }
+}, true);
+
+function revealHash() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = byId(id);
+  if (!target) return;
+  const ancestors = [];
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') ancestors.unshift(node);
+  }
+  if (ancestors.length) {
+    for (const details of ancestors) {
+      details.open = true;
+      revealMath(details);
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top
+        - parseInt(getComputedStyle(target).scrollMarginTop, 10));
+    });
+  }
+}
+
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', () => {
+  HC.retype(byId('main'));
+  revealHash();
+}, { once: true });
+
+const schoolKey = 'cs-grad-exam:schools';
+const allSchools = Object.keys(pageData.schools);
+const schoolInputs = [...byId('school-picker').querySelectorAll('input[type="checkbox"]')];
+let pickedSchools = new Set();
+
+HC.selectedSchools = () => pickedSchools.size ? [...pickedSchools] : allSchools;
+HC.schoolCounts = topic => HC.selectedSchools().reduce(([hits, total], school) => {
+  const [schoolHits, schoolTotal] = topic.counts[school] || [0, 0];
+  return [hits + schoolHits, total + schoolTotal];
+}, [0, 0]);
+HC.rankTopics = (topics, fallback = false) => topics.map(topic => {
+  const [hits, total] = HC.schoolCounts(topic);
+  return { ...topic, hits, total, selectedRate: total ? hits / total : fallback ? topic.rate : 0 };
+}).sort((a, b) => b.selectedRate - a.selectedRate || b.points - a.points || a.id.localeCompare(b.id));
+HC.percent = rate => `${Math.round(rate * 100)}%`;
+
+function updateSchools() {
+  const selected = HC.selectedSchools();
+  for (const input of schoolInputs) input.checked = pickedSchools.has(input.value);
+  byId('school-count').textContent = pickedSchools.size && selected.length !== allSchools.length
+    ? (selected.length === 1 ? pageData.schools[selected[0]] : `${selected.length} 校`) : '全部';
+  for (const link of document.querySelectorAll('[data-nav-subject]')) {
+    const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
+    link.classList.toggle('no-exam', !hasExam);
+    link.title = hasExam ? '' : '你選的學校不考這科';
+  }
+  document.dispatchEvent(new Event('schoolschange'));
+}
+
+function readSchools() {
+  pickedSchools = new Set([...HC.saved(schoolKey)].filter(school => allSchools.includes(school)));
+  updateSchools();
+}
+
+for (const input of schoolInputs) {
+  input.addEventListener('change', () => {
+    if (input.checked) pickedSchools.add(input.value);
+    else pickedSchools.delete(input.value);
+    HC.save(schoolKey, pickedSchools);
+    updateSchools();
+  });
+}
+byId('schools-reset').addEventListener('click', () => {
+  pickedSchools.clear();
+  HC.save(schoolKey, pickedSchools);
+  updateSchools();
+});
+const picker = byId('school-picker');
+document.addEventListener('click', event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  }
+});
+readSchools();
+
+const reviewKey = 'cs-grad-exam:review-v2';
+const legacyKey = 'cs-grad-exam:wrong-v1';
+const notesKey = 'cs-grad-exam:notes-v2';
+const lastKey = 'cs-grad-exam:last-study';
+const dayMs = 86400000;
+
+function readLocal(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function readReview(fallback = {}) {
+  const saved = readLocal(reviewKey, fallback);
+  const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
+  const legacy = HC.saved(legacyKey);
+  if (legacy.size) {
+    for (const id of legacy) {
+      if (!Object.hasOwn(review, id)) review[id] = { streak: 0, due: Date.now() };
+    }
+    if (writeLocal(reviewKey, review)) {
+      try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+    }
+  }
+  return review;
+}
+
+let review = readReview();
+let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
+let last = readLocal(lastKey, null);
+HC.review = id => review[id] || null;
+HC.wrongCount = () => Object.keys(review).length;
+HC.isDue = id => Boolean(review[id] && review[id].due <= Date.now());
+HC.note = id => notes[id] || '';
+HC.saveNote = (id, value) => {
+  notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
+  return writeLocal(notesKey, notes);
+};
+HC.lastStudy = () => last;
+HC.remember = (href, label) => {
+  last = { href, label };
+  writeLocal(lastKey, last);
+};
+HC.markAnswer = (id, correct) => {
+  review = readReview(review);
+  if (correct) {
+    if (review[id]) {
+      const streak = review[id].streak + 1;
+      const interval = [null, 3, 7][streak];
+      if (interval) review[id] = { streak, due: Date.now() + dayMs * interval };
+      else delete review[id];
+    }
+  } else {
+    review[id] = { streak: 0, due: Date.now() + dayMs };
+  }
+  const stored = writeLocal(reviewKey, review);
+  document.dispatchEvent(new Event('reviewchange'));
+  return stored;
+};
+
+const dueFormat = new Intl.DateTimeFormat('zh-TW', {
+  timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+});
+HC.reviewButtons = (root, id) => {
+  const wrong = el('button', '答錯', 'btn');
+  const correct = el('button', '已熟', 'btn');
+  const status = el('span', '', 'small muted');
+  status.setAttribute('role', 'status');
+  root.dataset.reviewId = id;
+  root.replaceChildren(wrong, correct, status);
+  for (const [button, success] of [[wrong, false], [correct, true]]) {
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const stored = HC.markAnswer(id, success);
+      if (!stored) status.textContent += ' · 此瀏覽器目前無法保存';
+      if (success && !review[id]) status.textContent = stored ? '已熟' : '已熟 · 此瀏覽器目前無法保存';
+      correct.disabled = success; // Each attempt can advance the schedule once.
+    });
+  }
+  updateReviewButtons(root);
+};
+
+function updateReviewButtons(root) {
+  const id = root.dataset.reviewId;
+  const entry = review[id];
+  root.querySelector('button').setAttribute('aria-pressed', String(Boolean(entry)));
+  root.querySelector('[role="status"]').textContent = entry
+    ? (HC.isDue(id) ? '錯題本 · 已到期' : `錯題本 · ${dueFormat.format(entry.due)} 到期`) : '';
+}
+document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
+document.addEventListener('reviewchange', () => {
+  document.querySelectorAll('[data-review-id]').forEach(updateReviewButtons);
+});
+window.addEventListener('storage', event => {
+  if (event.key === schoolKey || event.key === null) readSchools();
+  if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
+    review = readReview();
+    document.dispatchEvent(new Event('reviewchange'));
+  }
+  if (event.key === lastKey) {
+    last = readLocal(lastKey, null);
+    document.dispatchEvent(new Event('laststudychange'));
+  }
+});
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+(() => {
+  const { subject, topics, history, papers, schools } = pageData;
+  const cards = new Map(topics.map(topic => [topic.id, byId(topic.id)]));
+  const tiers = [...document.querySelectorAll('.topic-tier')];
+  const search = byId('topic-search');
+  const unit = byId('unit-filter');
+  const historyFilters = new Map();
+
+  function updateRanking() {
+    const unavailable = !pageData.offered[subject].some(school => HC.selectedSchools().includes(school));
+    byId('subject-unavailable').hidden = !unavailable;
+    byId('subject-body').classList.toggle('unavailable', unavailable);
+    const score = HC.rankTopics(topics, unavailable);
+    for (const tier of tiers) {
+      const group = tier.querySelector('.tier-cards');
+      const ordered = score.filter(topic => cards.get(topic.id).parentElement === group);
+      ordered.forEach((topic, index) => {
+        const card = cards.get(topic.id);
+        card.querySelector('[data-rate]').textContent = HC.percent(topic.selectedRate);
+        card.querySelector('.selected-hits').textContent = `所選學校命中 ${topic.hits}/${topic.total}`;
+        if (group.children[index] !== card) group.insertBefore(card, group.children[index]);
+      });
+    }
+  }
+
+  function filterTopics() {
+    const query = search.value.trim().toLocaleLowerCase();
+    let count = 0;
+    for (const topic of topics) {
+      const card = cards.get(topic.id);
+      card.hidden = Boolean((unit.value && unit.value !== card.dataset.unit)
+        || !topic.name.toLocaleLowerCase().includes(query));
+      if (!card.hidden) count++;
+    }
+    for (const tier of tiers) {
+      const visible = tier.querySelectorAll('.topic:not([hidden])').length;
+      tier.hidden = visible === 0;
+      tier.querySelector('.tier-count').textContent = visible;
+    }
+    const rare = document.querySelector('.rare-tier');
+    if ((query || unit.value) && rare && !rare.hidden) rare.open = true;
+    byId('topics-empty').hidden = count > 0;
+  }
+  search.addEventListener('input', filterTopics);
+  unit.addEventListener('change', filterTopics);
+
+  function filterSelect(label, choices) {
+    const field = el('label', label);
+    const select = el('select');
+    for (const [value, text] of choices) select.append(new Option(text, value));
+    field.append(select);
+    return [field, select];
+  }
+
+  function openHistory(card) {
+    if (historyFilters.has(card)) return;
+    const root = card.querySelector('.history-index');
+    const entries = history[card.id];
+    if (!entries.length) {
+      root.replaceChildren(el('p', '目前沒有此考點的歷年題目。', 'muted'));
+      return;
+    }
+
+    const controls = el('div', undefined, 'controls-bar');
+    const years = [...new Set(entries.map(([pid]) => papers[pid][1]))];
+    const [schoolLabel, school] = filterSelect('學校', [
+      ['targets', '我的學校'], ['', '全部學校'], ...Object.entries(schools),
+    ]);
+    const [yearLabel, year] = filterSelect('學年', [['', '全部學年'], ...years.map(year => [year, year])]);
+    controls.append(schoolLabel, yearLabel);
+    const status = el('p', undefined, 'small muted');
+    status.setAttribute('role', 'status');
+    const list = el('ol', undefined, 'history-results');
+    const more = el('button', '顯示全部', 'btn');
+    more.type = 'button';
+    let expanded = false;
+
+    function render() {
+      const selected = HC.selectedSchools();
+      const matching = entries.filter(([pid]) => {
+        const [code, examYear] = papers[pid];
+        return (school.value === 'targets' ? selected.includes(code) : !school.value || school.value === code)
+          && (!year.value || Number(year.value) === examYear);
+      });
+      const visible = expanded ? matching : matching.slice(0, 8);
+      list.replaceChildren(...visible.map(([pid, number, type, summary, points]) => {
+        const [code, year, url] = papers[pid];
+        const item = el('li');
+        const meta = el('div', undefined, 'provenance');
+        const score = points === null ? '配分未標示' : `${points} 分`;
+        meta.append(`${schools[code]} ${year} 學年 · 題號 ${number} · ${type} · ${score} · `);
+        if (url) {
+          const link = el('a', '原卷');
+          link.href = url;
+          meta.append(link);
+        } else meta.append('未提供公開連結');
+        item.append(el('p', summary), meta);
+        return item;
+      }));
+      status.textContent = matching.length ? `顯示 ${visible.length}／${matching.length} 題` : '沒有符合條件的歷年題目。';
+      more.hidden = matching.length <= 8;
+      more.textContent = expanded ? '收合至 8 題' : '顯示全部';
+      more.setAttribute('aria-expanded', String(expanded));
+      HC.markWide(root);
+    }
+    more.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+    });
+    controls.addEventListener('change', () => {
+      expanded = false;
+      render();
+    });
+    root.replaceChildren(controls, status, list, more);
+    historyFilters.set(card, () => {
+      if (school.value === 'targets') render();
+    });
+    render();
+  }
+
+  function activate(card, tab, focus = false) {
+    for (const button of card.querySelectorAll('[role="tab"]')) {
+      const panel = byId(button.getAttribute('aria-controls'));
+      const active = button === tab;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+      if (active) {
+        if (panel.querySelector('.history-index')) openHistory(card);
+        panel.classList.remove('lazy-math');
+        HC.retype(panel);
+        HC.markWide(panel);
+      }
+    }
+    if (focus) tab.focus();
+  }
+
+  for (const [id, card] of cards) {
+    const tabs = [...card.querySelectorAll('[role="tab"]')];
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(card, tab));
+      tab.addEventListener('keydown', event => {
+        const next = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length,
+          Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        activate(card, tabs[next], true);
+      });
+    });
+    card.addEventListener('toggle', () => {
+      if (!card.open) return;
+      const hashTarget = location.hash.startsWith('#q-') && byId(location.hash.slice(1));
+      const linkedPanel = hashTarget && card.contains(hashTarget) && hashTarget.closest('[role="tabpanel"]');
+      const tab = linkedPanel ? byId(linkedPanel.getAttribute('aria-labelledby')) :
+        tabs.find(button => button.getAttribute('aria-selected') === 'true');
+      if (tab) activate(card, tab);
+      else openHistory(card);
+      HC.remember(`${subject}.html#${id}`, card.querySelector('.topic-name').textContent);
+    });
+  }
+
+  function followLink() {
+    const target = byId(location.hash.slice(1));
+    const card = target?.closest('.topic');
+    if (!card) return;
+    if (card.hidden) {
+      unit.value = search.value = '';
+      filterTopics();
+    }
+    revealHash();
+    const panel = target.closest('[role="tabpanel"]');
+    if (panel) activate(card, byId(panel.getAttribute('aria-labelledby')));
+  }
+  window.addEventListener('hashchange', followLink);
+  document.addEventListener('schoolschange', () => {
+    updateRanking();
+    for (const refresh of historyFilters.values()) refresh();
+  });
+  updateRanking();
+  followLink();
+})();
+</script>
+</body>
+</html>

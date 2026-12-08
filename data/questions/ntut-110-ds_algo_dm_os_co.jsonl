@@ -1,11 +1,11 @@
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(1)", "points": 1, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "乙太網路 MAC 位址的位元長度"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(2)", "points": 2, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "將主機名稱對應至 IP 位址的協定名稱"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(3)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "列舉三項 TCP 可提供而 UDP 無法提供的傳輸服務"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(4)", "points": 2, "format": "calc", "topics": [], "scope": "network", "difficulty": 2, "summary": "計算應用層訊息經 TCP 與 IP 封裝後佔總資料報的比例"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(5)", "points": 4, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "列舉單一公有 IP 路由器讓多裝置同時上網所需的兩項協定或功能"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(6)", "points": 3, "format": "calc", "topics": [], "scope": "network", "difficulty": 1, "summary": "以鏈路速率、距離、傳播速度與封包大小表示端對端延遲"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(7)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明區域網路中採用媒體存取控制機制的主要目的"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(8)", "points": 2, "format": "short", "topics": [], "scope": "network", "difficulty": 2, "summary": "說明無線區域網路為何採用 CSMA/CA 而非 CSMA/CD"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(1)", "points": 1, "format": "short", "topics": ["net.link.ethernet"], "scope": "in", "difficulty": 1, "summary": "乙太網路 MAC 位址的位元長度"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(2)", "points": 2, "format": "short", "topics": ["net.application.protocols"], "scope": "in", "difficulty": 1, "summary": "將主機名稱對應至 IP 位址的協定名稱"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(3)", "points": 3, "format": "short", "topics": ["net.transport.tcp_udp"], "scope": "in", "difficulty": 1, "summary": "列舉三項 TCP 可提供而 UDP 無法提供的傳輸服務"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(4)", "points": 2, "format": "calc", "topics": ["net.basic.layers"], "scope": "in", "difficulty": 2, "summary": "計算應用層訊息經 TCP 與 IP 封裝後佔總資料報的比例"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(5)", "points": 4, "format": "short", "topics": ["net.internet.config"], "scope": "in", "difficulty": 1, "summary": "列舉單一公有 IP 路由器讓多裝置同時上網所需的兩項協定或功能"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(6)", "points": 3, "format": "calc", "topics": ["net.basic.performance"], "scope": "in", "difficulty": 1, "summary": "以鏈路速率、距離、傳播速度與封包大小表示端對端延遲"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(7)", "points": 3, "format": "short", "topics": ["net.link.access"], "scope": "in", "difficulty": 1, "summary": "說明區域網路中採用媒體存取控制機制的主要目的"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "一(8)", "points": 2, "format": "short", "topics": ["net.link.access"], "scope": "in", "difficulty": 2, "summary": "說明無線區域網路為何採用 CSMA/CA 而非 CSMA/CD"}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "二(1)", "points": 3, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷可數無窮集合性質相關敘述何者錯誤"}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "二(2)", "points": 3, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "求解二階齊次線性遞迴數列的封閉形式"}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "二(3)", "points": 3, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "判斷關係在聯集、交集與反關係運算下對稱、反對稱與遞移性的保持"}
@@ -25,10 +25,10 @@
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "六", "points": 5, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "說明系統呼叫的概念與作業系統處理系統呼叫的詳細步驟"}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "七(1)", "points": 2, "format": "tf", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷純分頁是否會產生外部碎裂並說明理由"}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "七(2)", "points": 2, "format": "tf", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "判斷鏈結與索引檔案配置是否皆能有效支援直接存取並說明"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "八", "points": 4, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "說明資訊安全中不可否認性的概念並舉例描述實作步驟"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "九(1)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷密碼系統是否應隱藏演算法細節以維持安全並說明"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "九(2)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷公鑰可直接安全發布而不需驗證機制的敘述並說明"}
-{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "九(3)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷非對稱加密是否必然比對稱加密更安全並說明"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "八", "points": 4, "format": "short", "topics": ["sec.basic.goals", "sec.crypto.integrity"], "scope": "in", "difficulty": 1, "summary": "說明資訊安全中不可否認性的概念並舉例描述實作步驟"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "九(1)", "points": 2, "format": "tf", "topics": ["sec.crypto.symmetric", "sec.crypto.publickey"], "scope": "in", "difficulty": 1, "summary": "判斷密碼系統是否應隱藏演算法細節以維持安全並說明"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "九(2)", "points": 2, "format": "tf", "topics": ["sec.crypto.trust", "sec.crypto.publickey"], "scope": "in", "difficulty": 2, "summary": "判斷公鑰可直接安全發布而不需驗證機制的敘述並說明"}
+{"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "九(3)", "points": 2, "format": "tf", "topics": ["sec.crypto.publickey", "sec.crypto.symmetric"], "scope": "in", "difficulty": 1, "summary": "判斷非對稱加密是否必然比對稱加密更安全並說明"}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "十(1)", "points": 4, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 3, "summary": "單週期 MIPS 執行加法時求最關鍵控制訊號及其允許產生延遲", "flags": ["ocr_figure"]}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "十(2)", "points": 3, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "求僅支援 add、sw 與 beq 的單週期處理器時脈週期時間", "flags": ["ocr_figure"]}
 {"paper_id": "ntut-110-ds_algo_dm_os_co", "qno": "十(3)", "points": 3, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "求支援 add、lw、sw 與 beq 的單週期處理器時脈週期時間", "flags": ["ocr_figure"]}

@@ -24,11 +24,11 @@
 {"paper_id": "ntut-115-ds_algo_os_co", "qno": "7(2)", "points": 2, "format": "tf", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "判斷鏈結配置是否支援有效率的隨機存取並說明"}
 {"paper_id": "ntut-115-ds_algo_os_co", "qno": "8(1)", "points": 1, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "說明自旋鎖在單核心系統上的主要缺點"}
 {"paper_id": "ntut-115-ds_algo_os_co", "qno": "8(2)", "points": 3, "format": "short", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "比較號誌與互斥鎖的擁有權、阻塞行為與使用情境"}
-{"paper_id": "ntut-115-ds_algo_os_co", "qno": "9", "points": 4, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 2, "summary": "把 /16 網段切成等大子網，判斷遮罩與位址範圍的敘述"}
-{"paper_id": "ntut-115-ds_algo_os_co", "qno": "10", "points": 4, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 2, "summary": "計算大檔案在鏈路上的傳輸延遲與傳播延遲並判斷敘述"}
-{"paper_id": "ntut-115-ds_algo_os_co", "qno": "11", "points": 4, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷非對稱加密、數位簽章與機密性的敘述"}
-{"paper_id": "ntut-115-ds_algo_os_co", "qno": "12", "points": 4, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷釣魚、社交工程、多因子驗證與勒索軟體的敘述"}
-{"paper_id": "ntut-115-ds_algo_os_co", "qno": "13", "points": 4, "format": "fill", "topics": [], "scope": "security", "difficulty": 2, "summary": "補完修補緩衝區溢位的 C 程式並指出 ASLR 防禦機制", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-115-ds_algo_os_co", "qno": "9", "points": 4, "format": "mc_multi", "topics": ["net.internet.addressing"], "scope": "in", "difficulty": 2, "summary": "把 /16 網段切成等大子網，判斷遮罩與位址範圍的敘述"}
+{"paper_id": "ntut-115-ds_algo_os_co", "qno": "10", "points": 4, "format": "mc_multi", "topics": ["net.basic.performance"], "scope": "in", "difficulty": 2, "summary": "計算大檔案在鏈路上的傳輸延遲與傳播延遲並判斷敘述"}
+{"paper_id": "ntut-115-ds_algo_os_co", "qno": "11", "points": 4, "format": "mc_multi", "topics": ["sec.crypto.publickey", "sec.crypto.integrity"], "scope": "in", "difficulty": 2, "summary": "判斷非對稱加密、數位簽章與機密性的敘述"}
+{"paper_id": "ntut-115-ds_algo_os_co", "qno": "12", "points": 4, "format": "mc_multi", "topics": ["sec.threat.attacks", "sec.basic.identity"], "scope": "in", "difficulty": 1, "summary": "判斷釣魚、社交工程、多因子驗證與勒索軟體的敘述"}
+{"paper_id": "ntut-115-ds_algo_os_co", "qno": "13", "points": 4, "format": "fill", "topics": ["sec.threat.implementation"], "scope": "in", "difficulty": 2, "summary": "補完修補緩衝區溢位的 C 程式並指出 ASLR 防禦機制", "flags": ["ocr_garbled"]}
 {"paper_id": "ntut-115-ds_algo_os_co", "qno": "14(1)(a)", "points": 3, "format": "mc_multi", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把含迴圈與陣列的 C 函式譯成 MIPS，判斷迴圈條件處的填空", "flags": ["ocr_garbled"]}
 {"paper_id": "ntut-115-ds_algo_os_co", "qno": "14(1)(b)", "points": 3, "format": "mc_multi", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把 C 函式譯成 MIPS，判斷陣列定址與載入處的填空", "flags": ["ocr_garbled"]}
 {"paper_id": "ntut-115-ds_algo_os_co", "qno": "14(1)(c)", "points": 3, "format": "mc_multi", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把 C 函式譯成 MIPS，判斷奇偶分支與累加處的填空", "flags": ["ocr_garbled"]}

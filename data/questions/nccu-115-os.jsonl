@@ -37,4 +37,4 @@
 {"paper_id": "nccu-115-os", "qno": "37", "points": 2.5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "UNIX 採用的目錄結構"}
 {"paper_id": "nccu-115-os", "qno": "38", "points": 2.5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "統一虛擬記憶體用哪種快取同時存放行程頁面與檔案資料"}
 {"paper_id": "nccu-115-os", "qno": "39", "points": 2.5, "format": "mc_single", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "檔案擁有者具備的權限"}
-{"paper_id": "nccu-115-os", "qno": "40", "points": 2.5, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "IPSec 使用的加密類型"}
+{"paper_id": "nccu-115-os", "qno": "40", "points": 2.5, "format": "mc_single", "topics": ["sec.crypto.symmetric"], "scope": "in", "difficulty": 1, "summary": "IPSec 使用的加密類型"}

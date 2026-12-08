@@ -4,7 +4,7 @@
 {"paper_id": "nccu-107-dm_la", "qno": "4", "points": 2, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "由初值解一階等比遞迴式", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-107-dm_la", "qno": "5", "points": 2, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "以模運算的規則計算巢狀冪次的餘數", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-107-dm_la", "qno": "6", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "求各變數有下限且總和有限制的非負整數解數"}
-{"paper_id": "nccu-107-dm_la", "qno": "7", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "由似然與先驗機率利用 Bayes 定理求條件機率", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-107-dm_la", "qno": "7", "points": 5, "format": "calc", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 2, "summary": "由似然與先驗機率利用 Bayes 定理求條件機率", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-107-dm_la", "qno": "8", "points": 5, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "用特徵方程解具有重根的齊次線性遞迴式"}
 {"paper_id": "nccu-107-dm_la", "qno": "9", "points": 5, "format": "calc", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "求二元關係的遞移閉包並畫出其有向圖"}
 {"paper_id": "nccu-107-dm_la", "qno": "10(1)", "points": 2, "format": "calc", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "由圖形判定完全多分圖各分部的大小", "flags": ["ocr_figure"]}

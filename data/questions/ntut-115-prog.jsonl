@@ -1,0 +1,45 @@
+{"paper_id": "ntut-115-prog", "qno": "1-1", "points": 2, "format": "mc_single", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "空串列以負索引存取會發生的執行期錯誤"}
+{"paper_id": "ntut-115-prog", "qno": "1-2", "points": 2, "format": "mc_single", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "把串列傳給 range 會發生的執行期錯誤"}
+{"paper_id": "ntut-115-prog", "qno": "1-3", "points": 2, "format": "mc_single", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "把非數字字元轉成整數會發生的執行期錯誤"}
+{"paper_id": "ntut-115-prog", "qno": "1-4", "points": 2, "format": "mc_single", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "除數總和為零時取餘數會發生的執行期錯誤"}
+{"paper_id": "ntut-115-prog", "qno": "1-5", "points": 2, "format": "mc_single", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "條件不成立時區域變數未指定就回傳的錯誤"}
+{"paper_id": "ntut-115-prog", "qno": "1-6", "points": 2, "format": "mc_single", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "迴圈變數只增不減造成的執行問題"}
+{"paper_id": "ntut-115-prog", "qno": "1-7", "points": 2, "format": "code", "topics": ["prog.data.containers", "prog.functions.call"], "scope": "in", "difficulty": 2, "summary": "字典 get 搭配預設值查等第，再由 lambda 印出"}
+{"paper_id": "ntut-115-prog", "qno": "1-8", "points": 2, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "單純遞迴與記憶化遞迴費氏數的差"}
+{"paper_id": "ntut-115-prog", "qno": "1-9", "points": 2, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "追蹤交換式遞迴排列後取指定元素"}
+{"paper_id": "ntut-115-prog", "qno": "1-10", "points": 3, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "追蹤三元素遞迴排列的第一組結果"}
+{"paper_id": "ntut-115-prog", "qno": "1-11", "points": 3, "format": "code", "topics": ["prog.basic.control", "prog.functions.call"], "scope": "in", "difficulty": 2, "summary": "以 lambda 更新迴圈變數的累加結果"}
+{"paper_id": "ntut-115-prog", "qno": "1-12", "points": 3, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "以取餘數填兩個串列後合成並取指定索引"}
+{"paper_id": "ntut-115-prog", "qno": "1-13", "points": 3, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "比較單純遞迴與記憶化遞迴的呼叫計數差"}
+{"paper_id": "ntut-115-prog", "qno": "1-14", "points": 3, "format": "code", "topics": ["prog.basic.control", "prog.functions.call"], "scope": "in", "difficulty": 2, "summary": "含預設引數的函式中 while 迴圈反覆累加"}
+{"paper_id": "ntut-115-prog", "qno": "2-1", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "新節點的 next 初值"}
+{"paper_id": "ntut-115-prog", "qno": "2-2", "points": 2, "format": "fill", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "由雙重指標取得串列頭"}
+{"paper_id": "ntut-115-prog", "qno": "2-3", "points": 2, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 2, "summary": "找到既有鍵並更新後提前結束函式"}
+{"paper_id": "ntut-115-prog", "qno": "2-4", "points": 2, "format": "fill", "topics": ["prog.functions.call"], "scope": "in", "difficulty": 1, "summary": "建立新節點時傳入的引數"}
+{"paper_id": "ntut-115-prog", "qno": "2-5", "points": 2, "format": "fill", "topics": ["prog.functions.call"], "scope": "in", "difficulty": 1, "summary": "由函式本體推出缺少的參數名稱"}
+{"paper_id": "ntut-115-prog", "qno": "2-6", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "搜尋到鍵時回傳節點的值"}
+{"paper_id": "ntut-115-prog", "qno": "2-7", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "走訪完仍找不到鍵時的回傳值"}
+{"paper_id": "ntut-115-prog", "qno": "2-8", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "走訪串列時印出節點的鍵"}
+{"paper_id": "ntut-115-prog", "qno": "3-1", "points": 3, "format": "fill", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "以 XOR 交換兩數的中間步驟"}
+{"paper_id": "ntut-115-prog", "qno": "3-2", "points": 3, "format": "fill", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "選擇排序變形的比較條件"}
+{"paper_id": "ntut-115-prog", "qno": "3-3", "points": 3, "format": "fill", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "選擇排序變形中交換對象的索引"}
+{"paper_id": "ntut-115-prog", "qno": "3-4", "points": 3, "format": "fill", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "回傳交換次數的計數變數"}
+{"paper_id": "ntut-115-prog", "qno": "3-5", "points": 3, "format": "fill", "topics": ["prog.basic.control", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "陣列反轉迴圈的中止條件"}
+{"paper_id": "ntut-115-prog", "qno": "3-6", "points": 1, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "陣列反轉時對稱位置的索引"}
+{"paper_id": "ntut-115-prog", "qno": "3-7", "points": 1, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "由輸出反推陣列初值缺少的元素"}
+{"paper_id": "ntut-115-prog", "qno": "3-8", "points": 1, "format": "fill", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "sizeof 求陣列長度時的運算元"}
+{"paper_id": "ntut-115-prog", "qno": "4-1", "points": 3, "format": "mc_single", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "加號運算子多載回傳物件的建構引數"}
+{"paper_id": "ntut-115-prog", "qno": "4-2", "points": 3, "format": "mc_single", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "後置遞增多載中保存舊值的寫法"}
+{"paper_id": "ntut-115-prog", "qno": "4-3", "points": 3, "format": "mc_single", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "串流輸出運算子多載要輸出的成員"}
+{"paper_id": "ntut-115-prog", "qno": "4-4", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.functions.generic"], "scope": "in", "difficulty": 3, "summary": "前置遞增輸出，含先前暫時物件的建構解構訊息"}
+{"paper_id": "ntut-115-prog", "qno": "4-5", "points": 2, "format": "mc_single", "topics": ["prog.functions.generic", "prog.oop.class"], "scope": "in", "difficulty": 3, "summary": "後置遞增輸出，含暫時物件的建構解構訊息"}
+{"paper_id": "ntut-115-prog", "qno": "4-6", "points": 2, "format": "mc_single", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "區塊內區域物件的建構與解構輸出順序"}
+{"paper_id": "ntut-115-prog", "qno": "4-7", "points": 2, "format": "mc_single", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "遞增兩次後物件值的輸出"}
+{"paper_id": "ntut-115-prog", "qno": "5-1", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 3, "summary": "淺層指定後被共用緩衝區的物件內容"}
+{"paper_id": "ntut-115-prog", "qno": "5-2", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 3, "summary": "淺層複製下附加字串後自身的輸出"}
+{"paper_id": "ntut-115-prog", "qno": "5-3", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 3, "summary": "預設複製建構的物件附加字串後的輸出"}
+{"paper_id": "ntut-115-prog", "qno": "5-4", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 3, "summary": "經別名物件附加後另一物件看到的內容"}
+{"paper_id": "ntut-115-prog", "qno": "5-5", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 2, "summary": "深層指定後原物件不受後續附加影響"}
+{"paper_id": "ntut-115-prog", "qno": "5-6", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 3, "summary": "深層複製類別附加字串後容量與長度的變化"}
+{"paper_id": "ntut-115-prog", "qno": "5-7", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 3, "summary": "深層複製建構的物件附加後擴充容量的結果"}
+{"paper_id": "ntut-115-prog", "qno": "5-8", "points": 2, "format": "mc_single", "topics": ["prog.oop.class", "prog.memory.lifetime"], "scope": "in", "difficulty": 2, "summary": "另一物件附加不影響已深層複製的物件"}

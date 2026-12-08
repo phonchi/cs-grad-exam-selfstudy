@@ -7,13 +7,13 @@
 {"paper_id": "nsysu-115-os_ds", "qno": "1(g)", "points": 2, "format": "fill", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "填空：哪個死結必要條件蘊含持有並等待"}
 {"paper_id": "nsysu-115-os_ds", "qno": "1(h)", "points": 2, "format": "fill", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "填空：檔案的定義"}
 {"paper_id": "nsysu-115-os_ds", "qno": "1(i)", "points": 2, "format": "fill", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "填空：行程只能存取完成工作所需資源的原則名稱"}
-{"paper_id": "nsysu-115-os_ds", "qno": "1(j)", "points": 2, "format": "fill", "topics": [], "scope": "security", "difficulty": 1, "summary": "填空：未經授權讀取資料屬於哪一種安全破壞"}
+{"paper_id": "nsysu-115-os_ds", "qno": "1(j)", "points": 2, "format": "fill", "topics": ["sec.basic.goals"], "scope": "in", "difficulty": 1, "summary": "填空：未經授權讀取資料屬於哪一種安全破壞"}
 {"paper_id": "nsysu-115-os_ds", "qno": "2(a)", "points": 6, "format": "short", "topics": ["os.process.process", "os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "執行中行程非自願讓出 CPU 的三種情況與進入的佇列"}
 {"paper_id": "nsysu-115-os_ds", "qno": "2(b)", "points": 4, "format": "short", "topics": ["os.sched.multicore"], "scope": "in", "difficulty": 1, "summary": "從處理器親和性的角度解釋 warm cache"}
 {"paper_id": "nsysu-115-os_ds", "qno": "3(a)", "points": 6, "format": "short", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "作業系統處理死結的三種常見方式"}
 {"paper_id": "nsysu-115-os_ds", "qno": "3(b)", "points": 4, "format": "short", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "從記憶體管理角度解釋 copy-on-write"}
 {"paper_id": "nsysu-115-os_ds", "qno": "4", "points": 10, "format": "short", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "磁碟 sector sparing 處理壞磁區的五個步驟"}
-{"paper_id": "nsysu-115-os_ds", "qno": "5(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "混合多種位元運算子的運算式依優先序求輸出"}
+{"paper_id": "nsysu-115-os_ds", "qno": "5(a)", "points": 5, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "混合多種位元運算子的運算式依優先序求輸出"}
 {"paper_id": "nsysu-115-os_ds", "qno": "5(b)", "points": 5, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤含 static 計數器與指標參數的遞迴函式輸出"}
 {"paper_id": "nsysu-115-os_ds", "qno": "6", "points": 10, "format": "calc", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由中序與後序走訪求二元樹的前序走訪"}
 {"paper_id": "nsysu-115-os_ds", "qno": "7", "points": 10, "format": "calc", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 2, "summary": "雙重雜湊依序插入後雜湊表的最終狀態"}

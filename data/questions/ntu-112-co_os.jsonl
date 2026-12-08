@@ -10,7 +10,7 @@
 {"paper_id": "ntu-112-co_os", "qno": "Q10", "points": 8, "format": "mc_multi", "topics": ["co.io.multicore", "os.sync.cs"], "scope": "in", "difficulty": 3, "summary": "三個處理器並行讀寫同一記憶體位置後可能的最終值", "flags": ["ambiguous_topic"]}
 {"paper_id": "ntu-112-co_os", "qno": "Q11", "points": 8, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "依四路組相聯快取內容判斷位址讀取命中與回傳值"}
 {"paper_id": "ntu-112-co_os", "qno": "Q12", "points": 5, "format": "mc_multi", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "連續、鏈結、索引配置與 FAT、空閒串列的特性判斷"}
-{"paper_id": "ntu-112-co_os", "qno": "Q13", "points": 5, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 2, "summary": "fork 炸彈、訊息鑑別碼的保證範圍與緩衝區溢位攻擊"}
+{"paper_id": "ntu-112-co_os", "qno": "Q13", "points": 5, "format": "mc_multi", "topics": ["sec.crypto.integrity", "sec.threat.attacks"], "scope": "in", "difficulty": 2, "summary": "fork 炸彈、訊息鑑別碼的保證範圍與緩衝區溢位攻擊"}
 {"paper_id": "ntu-112-co_os", "qno": "Q14", "points": 10, "format": "mc_multi", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "兩層分頁下哪些參數組合能讓外層頁表放進一頁", "flags": ["ocr_garbled"]}
 {"paper_id": "ntu-112-co_os", "qno": "Q15", "points": 10, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 3, "summary": "已知下一頁參考機率時最佳置換的期望缺頁次數"}
 {"paper_id": "ntu-112-co_os", "qno": "Q16", "points": 10, "format": "mc_multi", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 3, "summary": "允許部分期限失誤的週期性工作在動態優先權下的可排程條件"}

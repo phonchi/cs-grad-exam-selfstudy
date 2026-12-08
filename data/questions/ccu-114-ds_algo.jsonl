@@ -8,18 +8,18 @@
 {"paper_id": "ccu-114-ds_algo", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "判斷多個遞迴式的漸近解是否正確"}
 {"paper_id": "ccu-114-ds_algo", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["algo.dp.classic", "algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "多階段圖最短路徑：貪婪與 DP 的適用性及最小權重", "flags": ["ocr_figure"]}
 {"paper_id": "ccu-114-ds_algo", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["algo.graph.traversal", "algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "同一張圖上 Kruskal、最短路徑、最大流、拓樸排序與 SCC 的判斷", "flags": ["ambiguous_topic", "ocr_figure"]}
-{"paper_id": "ccu-114-ds_algo", "qno": "11", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "八進位常值以十六進位格式輸出的結果"}
-{"paper_id": "ccu-114-ds_algo", "qno": "12", "points": 10, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "const 指標與指向 const 的指標傳入函式後的輸出"}
-{"paper_id": "ccu-114-ds_algo", "qno": "13", "points": 10, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "整數截斷、指標轉型與位移後的輸出"}
-{"paper_id": "ccu-114-ds_algo", "qno": "14A", "points": 2, "format": "fill", "topics": [], "scope": "programming", "difficulty": 1, "summary": "程式語言名詞配對：overloading"}
-{"paper_id": "ccu-114-ds_algo", "qno": "14B", "points": 2, "format": "fill", "topics": [], "scope": "programming", "difficulty": 1, "summary": "程式語言名詞配對：coercion"}
-{"paper_id": "ccu-114-ds_algo", "qno": "14C", "points": 2, "format": "fill", "topics": [], "scope": "programming", "difficulty": 1, "summary": "程式語言名詞配對：aliasing"}
-{"paper_id": "ccu-114-ds_algo", "qno": "14D", "points": 3, "format": "fill", "topics": [], "scope": "programming", "difficulty": 1, "summary": "程式語言名詞配對：polymorphism"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15A", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 虛擬函式與名稱遮蔽：衍生類別指標以整數呼叫"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15B", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 虛擬函式與名稱遮蔽：衍生類別指標以浮點數呼叫"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15C", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 虛擬函式：基底指標指向衍生物件以整數呼叫"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15D", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 虛擬函式：基底指標指向衍生物件以浮點數呼叫"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15E", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 虛擬函式：基底參考綁定衍生物件以整數呼叫"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15F", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 虛擬函式：基底參考綁定衍生物件以浮點數呼叫"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15G", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 物件切割：基底物件複本以整數呼叫"}
-{"paper_id": "ccu-114-ds_algo", "qno": "15H", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "C++ 物件切割：基底物件複本以浮點數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "11", "points": 5, "format": "code", "topics": ["prog.basic.io", "prog.basic.types"], "scope": "in", "difficulty": 1, "summary": "八進位常值以十六進位格式輸出的結果"}
+{"paper_id": "ccu-114-ds_algo", "qno": "12", "points": 10, "format": "code", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "const 指標與指向 const 的指標傳入函式後的輸出"}
+{"paper_id": "ccu-114-ds_algo", "qno": "13", "points": 10, "format": "code", "topics": ["prog.memory.pointers", "prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "整數截斷、指標轉型與位移後的輸出"}
+{"paper_id": "ccu-114-ds_algo", "qno": "14A", "points": 2, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 1, "summary": "程式語言名詞配對：overloading"}
+{"paper_id": "ccu-114-ds_algo", "qno": "14B", "points": 2, "format": "fill", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 1, "summary": "程式語言名詞配對：coercion"}
+{"paper_id": "ccu-114-ds_algo", "qno": "14C", "points": 2, "format": "fill", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 1, "summary": "程式語言名詞配對：aliasing"}
+{"paper_id": "ccu-114-ds_algo", "qno": "14D", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "程式語言名詞配對：polymorphism"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15A", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 虛擬函式與名稱遮蔽：衍生類別指標以整數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15B", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 虛擬函式與名稱遮蔽：衍生類別指標以浮點數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15C", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 虛擬函式：基底指標指向衍生物件以整數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15D", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 虛擬函式：基底指標指向衍生物件以浮點數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15E", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 虛擬函式：基底參考綁定衍生物件以整數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15F", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 虛擬函式：基底參考綁定衍生物件以浮點數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15G", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 物件切割：基底物件複本以整數呼叫"}
+{"paper_id": "ccu-114-ds_algo", "qno": "15H", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "C++ 物件切割：基底物件複本以浮點數呼叫"}

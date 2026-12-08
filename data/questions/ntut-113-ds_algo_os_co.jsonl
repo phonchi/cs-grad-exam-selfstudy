@@ -15,10 +15,10 @@
 {"paper_id": "ntut-113-ds_algo_os_co", "qno": "4(1)", "points": 4, "format": "proof", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 2, "summary": "證明有奇數度頂點的連通圖沒有 Euler 迴路"}
 {"paper_id": "ntut-113-ds_algo_os_co", "qno": "4(2)", "points": 4, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "用主定理求分治遞迴式的漸近上界"}
 {"paper_id": "ntut-113-ds_algo_os_co", "qno": "4(3)", "points": 4, "format": "design", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "設計演算法求兩個已排序集合的對稱差", "flags": []}
-{"paper_id": "ntut-113-ds_algo_os_co", "qno": "5(1)", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "判斷 TCP/IP 各層使用的位址名稱"}
-{"paper_id": "ntut-113-ds_algo_os_co", "qno": "5(2)", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "哪些網路設備不會遞減封包的 TTL"}
-{"paper_id": "ntut-113-ds_algo_os_co", "qno": "6(1)", "points": 5, "format": "fill", "topics": [], "scope": "network", "difficulty": 1, "summary": "排出 OSI 模型由上層到下層的資料封裝順序"}
-{"paper_id": "ntut-113-ds_algo_os_co", "qno": "6(2)", "points": 5, "format": "fill", "topics": [], "scope": "security", "difficulty": 1, "summary": "選出屬於非對稱式加密的演算法"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "5(1)", "points": 5, "format": "mc_multi", "topics": ["net.basic.layers"], "scope": "in", "difficulty": 1, "summary": "判斷 TCP/IP 各層使用的位址名稱"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "5(2)", "points": 5, "format": "mc_multi", "topics": ["net.internet.addressing", "net.internet.routing"], "scope": "in", "difficulty": 1, "summary": "哪些網路設備不會遞減封包的 TTL"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "6(1)", "points": 5, "format": "fill", "topics": ["net.basic.layers"], "scope": "in", "difficulty": 1, "summary": "排出 OSI 模型由上層到下層的資料封裝順序"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "6(2)", "points": 5, "format": "fill", "topics": ["sec.crypto.publickey"], "scope": "in", "difficulty": 1, "summary": "選出屬於非對稱式加密的演算法"}
 {"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(1)", "points": 3, "format": "mc_single", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "給定 TLB 命中率與存取時間，求有效記憶體存取時間"}
 {"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(2)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷關於分頁系統與頁表的敘述何者正確"}
 {"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(3)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷 first/best/worst/next fit 配置策略的敘述"}

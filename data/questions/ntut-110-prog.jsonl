@@ -1,0 +1,51 @@
+{"paper_id": "ntut-110-prog", "qno": "1-1", "points": 1, "format": "code", "topics": ["ds.sort.search"], "scope": "in", "difficulty": 1, "summary": "追蹤遞迴二元搜尋回傳的索引"}
+{"paper_id": "ntut-110-prog", "qno": "1-2", "points": 3, "format": "code", "topics": ["ds.sort.search", "ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "寫出遞迴二元搜尋執行的行號順序"}
+{"paper_id": "ntut-110-prog", "qno": "1-3", "points": 3, "format": "short", "topics": ["ds.basic.recursion", "ds.sort.search"], "scope": "in", "difficulty": 2, "summary": "搜尋最右端元素時區間不縮小造成的錯誤類型"}
+{"paper_id": "ntut-110-prog", "qno": "1-4", "points": 3, "format": "fill", "topics": ["ds.sort.search"], "scope": "in", "difficulty": 2, "summary": "修正二元搜尋遞迴呼叫的左右邊界"}
+{"paper_id": "ntut-110-prog", "qno": "1-5-i", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "以搜尋結果為值建立字典後的輸出"}
+{"paper_id": "ntut-110-prog", "qno": "1-5-ii", "points": 1, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "含步長的串列切片輸出"}
+{"paper_id": "ntut-110-prog", "qno": "2-1", "points": 3, "format": "calc", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "計算列印前幾項時某個子問題被遞迴呼叫的次數"}
+{"paper_id": "ntut-110-prog", "qno": "2-2-i", "points": 3, "format": "fill", "topics": ["prog.basic.control", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "迴圈版費氏數列的起始索引"}
+{"paper_id": "ntut-110-prog", "qno": "2-2-ii", "points": 3, "format": "fill", "topics": ["prog.basic.control", "prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "迴圈版費氏數列由前兩項填表"}
+{"paper_id": "ntut-110-prog", "qno": "2-3-i", "points": 1, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤記憶化遞迴中條件式列印的輸出"}
+{"paper_id": "ntut-110-prog", "qno": "2-3-ii", "points": 2, "format": "short", "topics": ["algo.analysis.asymp", "algo.dp.design"], "scope": "in", "difficulty": 2, "summary": "比較記憶化與單純遞迴的時間與空間"}
+{"paper_id": "ntut-110-prog", "qno": "3-1", "points": 2, "format": "code", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "邏輯運算結果與位元運算結果相加"}
+{"paper_id": "ntut-110-prog", "qno": "3-2", "points": 2, "format": "code", "topics": ["prog.basic.types", "prog.basic.expression"], "scope": "in", "difficulty": 2, "summary": "強制轉型、整數取餘與浮點除法混合運算"}
+{"paper_id": "ntut-110-prog", "qno": "3-3", "points": 2, "format": "code", "topics": ["prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "含負值與指定值的 enum 搭配條件運算子"}
+{"paper_id": "ntut-110-prog", "qno": "3-4", "points": 2, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "迴圈以 continue 跳過前幾項的累加"}
+{"paper_id": "ntut-110-prog", "qno": "3-5", "points": 2, "format": "code", "topics": ["prog.basic.control", "prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "逐字元 switch 且有 case 落下的累加"}
+{"paper_id": "ntut-110-prog", "qno": "3-6", "points": 2, "format": "code", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 2, "summary": "一維與二維陣列參數的加權累加"}
+{"paper_id": "ntut-110-prog", "qno": "3-7", "points": 2, "format": "code", "topics": ["prog.data.strings"], "scope": "in", "difficulty": 2, "summary": "strncat、strcat、strncpy 組合後的字串"}
+{"paper_id": "ntut-110-prog", "qno": "4-1", "points": 2, "format": "fill", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "push 需修改頂端指標的參數型別"}
+{"paper_id": "ntut-110-prog", "qno": "4-2", "points": 2, "format": "fill", "topics": ["prog.memory.lifetime"], "scope": "in", "difficulty": 1, "summary": "malloc 回傳值的轉型"}
+{"paper_id": "ntut-110-prog", "qno": "4-3", "points": 2, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "走訪串列時前進到下一節點"}
+{"paper_id": "ntut-110-prog", "qno": "4-4", "points": 1, "format": "fill", "topics": ["prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "pop 需修改頂端指標的參數型別"}
+{"paper_id": "ntut-110-prog", "qno": "4-5", "points": 1, "format": "fill", "topics": ["ds.linear.stack", "ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "pop 時把頂端改指向下一節點"}
+{"paper_id": "ntut-110-prog", "qno": "4-6", "points": 1, "format": "code", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "連續 push 後由頂端印出的順序"}
+{"paper_id": "ntut-110-prog", "qno": "4-7", "points": 1, "format": "code", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "pop 回傳的值"}
+{"paper_id": "ntut-110-prog", "qno": "4-8", "points": 1, "format": "code", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "pop 之後頂端的值"}
+{"paper_id": "ntut-110-prog", "qno": "5-1", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "衍生物件直接呼叫覆寫的 move"}
+{"paper_id": "ntut-110-prog", "qno": "5-2", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "另一衍生物件直接呼叫覆寫的 move"}
+{"paper_id": "ntut-110-prog", "qno": "5-3", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "多重繼承物件呼叫自己定義的 move"}
+{"paper_id": "ntut-110-prog", "qno": "5-4", "points": 1, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "無繼承關係的類別物件呼叫成員函式"}
+{"paper_id": "ntut-110-prog", "qno": "5-5", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "基底指標指向基底物件呼叫虛擬函式"}
+{"paper_id": "ntut-110-prog", "qno": "5-6", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism", "prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "基底指標指向複製建構的衍生物件呼叫虛擬函式"}
+{"paper_id": "ntut-110-prog", "qno": "5-7", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "衍生指標呼叫覆寫的虛擬函式"}
+{"paper_id": "ntut-110-prog", "qno": "5-8", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 3, "summary": "基底中未宣告 virtual 的同名函式經基底指標呼叫"}
+{"paper_id": "ntut-110-prog", "qno": "5-9", "points": 2, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "衍生物件直接呼叫覆寫函式"}
+{"paper_id": "ntut-110-prog", "qno": "5-10", "points": 2, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "獨立類別物件呼叫自身虛擬函式"}
+{"paper_id": "ntut-110-prog", "qno": "5-11", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "delete 中間層類別物件時的解構順序"}
+{"paper_id": "ntut-110-prog", "qno": "5-12", "points": 3, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 3, "summary": "解構子非虛擬時經基底指標 delete 衍生物件"}
+{"paper_id": "ntut-110-prog", "qno": "5-13", "points": 3, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "delete 衍生指標時三層解構子的輸出順序"}
+{"paper_id": "ntut-110-prog", "qno": "6-1", "points": 2, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "複製建構子的參數型別"}
+{"paper_id": "ntut-110-prog", "qno": "6-2", "points": 2, "format": "fill", "topics": ["prog.memory.lifetime"], "scope": "in", "difficulty": 1, "summary": "解構子釋放動態陣列"}
+{"paper_id": "ntut-110-prog", "qno": "6-3", "points": 2, "format": "fill", "topics": ["prog.functions.generic", "prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "指定運算子多載的參數型別"}
+{"paper_id": "ntut-110-prog", "qno": "6-4", "points": 2, "format": "fill", "topics": ["prog.memory.lifetime"], "scope": "in", "difficulty": 2, "summary": "指定運算子中依來源大小重新配置陣列"}
+{"paper_id": "ntut-110-prog", "qno": "6-5", "points": 2, "format": "fill", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 2, "summary": "指定運算子多載的回傳值"}
+{"paper_id": "ntut-110-prog", "qno": "6-6", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "把周長函式宣告成 const 純虛擬"}
+{"paper_id": "ntut-110-prog", "qno": "6-7", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 2, "summary": "抽象基底類別的虛擬解構子寫法"}
+{"paper_id": "ntut-110-prog", "qno": "6-8", "points": 3, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "衍生類別的公開繼承宣告"}
+{"paper_id": "ntut-110-prog", "qno": "6-9", "points": 3, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 2, "summary": "初始化串列中呼叫基底建構子"}
+{"paper_id": "ntut-110-prog", "qno": "6-10", "points": 1, "format": "code", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "回傳參考的元素存取函式輸出"}
+{"paper_id": "ntut-110-prog", "qno": "6-11", "points": 1, "format": "fill", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "new 出衍生物件交給基底指標"}
+{"paper_id": "ntut-110-prog", "qno": "6-12", "points": 1, "format": "code", "topics": ["prog.oop.polymorphism"], "scope": "in", "difficulty": 1, "summary": "經基底指標呼叫覆寫的周長函式"}

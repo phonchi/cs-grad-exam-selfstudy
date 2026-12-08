@@ -6,8 +6,8 @@
 {"paper_id": "nchu-113-dm_la-A", "qno": "6", "points": 5, "format": "calc", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 2, "summary": "以圖的關聯矩陣與給定向量計算布林乘積", "flags": ["ocr_figure"]}
 {"paper_id": "nchu-113-dm_la-A", "qno": "7", "points": 5, "format": "calc", "topics": ["algo.greedy.greedy", "dm.count.genfunc"], "scope": "in", "difficulty": 3, "summary": "以生成函數係數作為權重建構最佳二元前綴碼"}
 {"paper_id": "nchu-113-dm_la-A", "qno": "8", "points": 5, "format": "proof", "topics": ["dm.logic.prop", "dm.logic.proof"], "scope": "in", "difficulty": 2, "summary": "用消解法與反證法證明錄取條件的邏輯結論"}
-{"paper_id": "nchu-113-dm_la-A", "qno": "9(a)", "points": 2, "format": "calc", "topics": [], "scope": "security", "difficulty": 1, "summary": "依凱撒位移規則將明文轉成密文"}
-{"paper_id": "nchu-113-dm_la-A", "qno": "9(b)", "points": 3, "format": "calc", "topics": [], "scope": "security", "difficulty": 1, "summary": "依凱撒位移規則由密文還原明文"}
+{"paper_id": "nchu-113-dm_la-A", "qno": "9(a)", "points": 2, "format": "calc", "topics": ["sec.crypto.symmetric"], "scope": "in", "difficulty": 1, "summary": "依凱撒位移規則將明文轉成密文"}
+{"paper_id": "nchu-113-dm_la-A", "qno": "9(b)", "points": 3, "format": "calc", "topics": ["sec.crypto.symmetric"], "scope": "in", "difficulty": 1, "summary": "依凱撒位移規則由密文還原明文"}
 {"paper_id": "nchu-113-dm_la-A", "qno": "10", "points": 5, "format": "calc", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 3, "summary": "分析迴圈內改寫控制變數的巢狀虛擬碼時間", "flags": ["ocr_garbled"]}
 {"paper_id": "nchu-113-dm_la-A", "qno": "11", "points": 10, "format": "calc", "topics": ["la.space.space", "la.space.rank"], "scope": "in", "difficulty": 2, "summary": "用向量所成矩陣的秩判斷線性獨立"}
 {"paper_id": "nchu-113-dm_la-A", "qno": "12", "points": 10, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "求具有多個零元素的矩陣之行列式"}

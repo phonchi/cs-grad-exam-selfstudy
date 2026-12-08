@@ -1,6 +1,6 @@
 {"paper_id": "ncu-111-dm_la", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷含兩個量詞的述詞敘述在不同量詞順序下的真假"}
 {"paper_id": "ncu-111-dm_la", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "用鴿籠原理證明存在連續時段恰好進行指定場數的比賽"}
-{"paper_id": "ncu-111-dm_la", "qno": "3", "points": 5, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷 RSA 公鑰系統的正確性基礎、金鑰產生與數位簽章流程", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-111-dm_la", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["sec.crypto.publickey", "sec.crypto.integrity"], "scope": "in", "difficulty": 2, "summary": "判斷 RSA 公鑰系統的正確性基礎、金鑰產生與數位簽章流程", "flags": ["ocr_garbled"]}
 {"paper_id": "ncu-111-dm_la", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "判斷連通平面圖的 Euler 公式、邊數上界與非平面判定"}
 {"paper_id": "ncu-111-dm_la", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 2, "summary": "判斷滿 m 元樹的頂點、內部節點與葉節點數量公式"}
 {"paper_id": "ncu-111-dm_la", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["dm.count.basic", "dm.set.set"], "scope": "in", "difficulty": 1, "summary": "計算兩有限集合間函數、一對一、映成與雙射的個數"}

@@ -1,11 +1,11 @@
 {"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-1","points":3,"format":"mc_single","topics":["co.arith.float"],"scope":"in","difficulty":1,"summary":"由偏移指數欄位的二進位編碼求實際指數"}
 {"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-2","points":3,"format":"mc_single","topics":["os.memory.demand_paging"],"scope":"in","difficulty":1,"summary":"辨認以固定大小頁面按需求載入程式的技術"}
-{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-3","points":3,"format":"mc_single","topics":[],"scope":"security","difficulty":1,"summary":"辨認採用通訊前金鑰交換的安全機制"}
-{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-4","points":3,"format":"mc_single","topics":[],"scope":"network","difficulty":1,"summary":"辨認資料鏈結層的基本傳輸單位","flags":["ocr_garbled"]}
+{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-3","points":3,"format":"mc_single","topics":["sec.crypto.trust"],"scope":"in","difficulty":1,"summary":"辨認採用通訊前金鑰交換的安全機制"}
+{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-4","points":3,"format":"mc_single","topics":["net.basic.layers"],"scope":"in","difficulty":1,"summary":"辨認資料鏈結層的基本傳輸單位","flags":["ocr_garbled"]}
 {"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-5","points":3,"format":"mc_single","topics":["co.arith.float"],"scope":"in","difficulty":1,"summary":"辨認浮點數表示法的欄位"}
-{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-6","points":3,"format":"mc_single","topics":[],"scope":"programming","difficulty":1,"summary":"判斷C函式宣告的參數語法是否合法"}
+{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-6","points":3,"format":"mc_single","topics":["prog.functions.call"],"scope":"in","difficulty":1,"summary":"判斷C函式宣告的參數語法是否合法"}
 {"paper_id":"nchu-106-ds_algo_co_os","qno":"1-a-7","points":3,"format":"mc_single","topics":["co.perf.metrics"],"scope":"in","difficulty":1,"summary":"由平均CPI、指令數及時脈頻率求執行時間"}
-{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-b-1","points":6,"format":"code","topics":[],"scope":"programming","difficulty":2,"summary":"追蹤C條件式中的指派、相等比較及邏輯運算","flags":["ocr_garbled"]}
+{"paper_id":"nchu-106-ds_algo_co_os","qno":"1-b-1","points":6,"format":"code","topics":["prog.basic.expression","prog.basic.control"],"scope":"in","difficulty":2,"summary":"追蹤C條件式中的指派、相等比較及邏輯運算","flags":["ocr_garbled"]}
 {"paper_id":"nchu-106-ds_algo_co_os","qno":"1-b-2","points":9,"format":"code","topics":["ds.basic.array"],"scope":"in","difficulty":2,"summary":"追蹤C二維陣列索引及等價指標運算的輸出","flags":["ocr_garbled"]}
 {"paper_id":"nchu-106-ds_algo_co_os","qno":"1-b-3","points":8,"format":"calc","topics":["co.arith.float"],"scope":"in","difficulty":2,"summary":"依偏移指數的IEEE浮點表示計算小數減法","flags":["ocr_garbled"]}
 {"paper_id":"nchu-106-ds_algo_co_os","qno":"1-b-4","points":6,"format":"short","topics":["os.process.process"],"scope":"in","difficulty":1,"summary":"依CPU執行及輸入輸出情境判定行程狀態","flags":["ocr_garbled"]}

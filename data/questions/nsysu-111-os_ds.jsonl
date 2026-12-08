@@ -1,4 +1,4 @@
-{"paper_id": "nsysu-111-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "以多種指標與陣列位移形式傳參後的輸出"}
+{"paper_id": "nsysu-111-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": ["prog.memory.pointers", "prog.functions.call"], "scope": "in", "difficulty": 2, "summary": "以多種指標與陣列位移形式傳參後的輸出"}
 {"paper_id": "nsysu-111-os_ds", "qno": "1(b)", "points": 10, "format": "code", "topics": ["ds.basic.recursion", "algo.other_tech.backtrack"], "scope": "in", "difficulty": 2, "summary": "追蹤以交換與回溯產生排列的遞迴函式輸出"}
 {"paper_id": "nsysu-111-os_ds", "qno": "2", "points": 10, "format": "calc", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "四個符號依序進堆疊，各開頭下不可能的輸出序列數"}
 {"paper_id": "nsysu-111-os_ds", "qno": "3", "points": 10, "format": "calc", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "依序插入後刪除根節點並以中序後繼取代的二元搜尋樹"}

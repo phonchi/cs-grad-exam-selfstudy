@@ -1,0 +1,18 @@
+<div class="viz-panel" id="pipeline">
+  <h3>管線危障時序</h3>
+  <p class="small muted">五級 MIPS，分支在 ID 判定，等待判定再取下一條指令。暫存器可在同一拍先寫後讀。請依實際執行順序輸入指令。</p>
+  <form class="sim-form">
+    <label class="full">MIPS 指令（每行一道，共 3–6 道）
+      <textarea name="instructions" rows="4" required>lw $t0, 0($s0)
+add $t1, $t0, $s1
+beq $t1, $zero, target
+sub $t2, $s1, $s2</textarea>
+    </label>
+    <p class="small muted full">支援 add、sub、and、or、xor、nor、slt、addi、andi、ori、xori、slti、sll、srl、sra、lui、lw、sw、beq、bne、nop。</p>
+    <label>Forwarding <select name="forwarding"><option value="yes">有</option><option value="no">無</option></select></label>
+    <label>先猜總週期數 <input type="number" name="guess" required min="1" step="1"></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">驗算時序</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>

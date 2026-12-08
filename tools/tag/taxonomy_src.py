@@ -1,4 +1,7 @@
-"""考點分類法 v1（2026-12-07，依 Sol 審查 reviews/sol_taxonomy_result.md 修訂）；v1.1 依 P3 各批 gap 回報新增 7 個考點（見 reviews/tagging_notes.md 末節）。執行後輸出 data/taxonomy.json。
+"""考點分類法 v2，新增程式設計、計算機網路、資訊安全、機率四科。執行後輸出 data/taxonomy.json。
+
+v1（2026-12-07）依 Sol 審查 reviews/sol_taxonomy_result.md 修訂。
+v1.1 依 P3 各批 gap 回報新增 7 個考點（見 reviews/tagging_notes.md 末節）。
 
 結構：科目 → 單元 → 考點。考點 id 形如 ds.tree.bst，標註時只用考點 id。
 每科另有一個 `<subj>.misc.other` 收納真的分不進去的題目，分析時若某科 other 比例 > 5% 就回頭擴充分類法。
@@ -233,11 +236,99 @@ T = {
     }),
     "misc": ("其他", {"other": "線性代數其他"}),
   }),
+  "prog": ("程式設計", {
+    "basic": ("語言基礎", {
+      "types": "型別、宣告、轉型與變數有效範圍",
+      "expression": "運算式與求值（優先序、遞增、短路、位元運算）",
+      "control": "分支、迴圈與基本程式撰寫",
+      "io": "標準與檔案輸入輸出、格式化與讀取錯誤",
+      "exception": "例外與錯誤處理（try/catch/except、例外傳遞、finally）",
+    }),
+    "data": ("陣列與資料型別", {
+      "containers": "陣列與內建容器操作（索引、切片、串列、字典、集合）",
+      "strings": "字元與字串操作（字元陣列、空字元、字串函式）",
+      "records": "結構型別、成員存取與資料對齊",
+    }),
+    "functions": ("函式", {
+      "call": "函式宣告、參數傳遞、預設引數與函式指標",
+      "generic": "多載與樣板（函式、運算子、類別樣板）",
+    }),
+    "memory": ("指標與記憶體", {
+      "pointers": "指標與參考（位移、解參考、別名、const 限定）",
+      "lifetime": "動態記憶體配置與釋放、物件有效期與無效存取",
+    }),
+    "oop": ("物件導向", {
+      "class": "類別成員、存取權限、建構、解構與複製",
+      "polymorphism": "繼承與多型（多重繼承、虛擬函式、覆寫、動態繫結）",
+      "uml": "UML 類別圖與物件導向設計（關聯、聚合、組合、繼承關係）",
+    }),
+    "misc": ("其他", {"other": "程式設計其他"}),
+  }),
+  "net": ("計算機網路", {
+    "basic": ("網路基礎", {
+      "layers": "網路分層、封裝與隧道（OSI、TCP/IP、VPN）",
+      "switching": "電路交換與封包交換",
+      "performance": "傳輸與傳播延遲、頻寬與吞吐量",
+    }),
+    "physical": ("實體層", {
+      "signal": "線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）",
+    }),
+    "link": ("資料鏈結層", {
+      "ethernet": "乙太網路、交換器與區域網路定址（MAC 位址、ARP）",
+      "access": "媒體存取與無線網路（CSMA、Wi-Fi、藍牙、Zigbee）",
+      "error_detection": "錯誤偵測與循環冗餘檢查（CRC）",
+    }),
+    "internet": ("網路層", {
+      "addressing": "IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）",
+      "routing": "路由與封包轉送（最長前綴比對、距離向量、BGP）",
+      "config": "主機位址配置與轉換（DHCP、NAT）",
+    }),
+    "transport": ("傳輸層", {
+      "tcp_udp": "傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）",
+      "reliability": "可靠傳輸與滑動視窗（確認、逾時與重送）",
+    }),
+    "application": ("應用層", {
+      "protocols": "應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）",
+    }),
+    "misc": ("其他", {"other": "計算機網路其他"}),
+  }),
+  "sec": ("資訊安全", {
+    "basic": ("安全目標與身分", {
+      "goals": "安全目標（機密性、完整性、可用性、不可否認性）",
+      "identity": "身分驗證與存取決策（多因子驗證、密碼鹽值、零信任）",
+    }),
+    "crypto": ("密碼學", {
+      "symmetric": "對稱式加密（古典密碼、AES）",
+      "publickey": "公開金鑰加密（RSA、金鑰生成、加解密）",
+      "integrity": "密碼雜湊、訊息鑑別碼（MAC）與數位簽章",
+      "trust": "金鑰交換、憑證與安全通訊（PKI、TLS、IPsec）",
+    }),
+    "threat": ("攻擊與防護", {
+      "attacks": "常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）",
+      "implementation": "實作弱點與防護（緩衝區溢位、旁通道、位址空間配置隨機化）",
+    }),
+    "misc": ("其他", {"other": "資訊安全其他"}),
+  }),
+  "prob": ("機率", {
+    "event": ("事件機率", {
+      "basic": "樣本空間、事件機率、互斥與獨立",
+      "conditional": "條件機率、全機率公式與貝氏定理",
+    }),
+    "random": ("隨機變數", {
+      "distribution": "隨機變數與機率分布（離散、連續、幾何分布）",
+      "moments": "期望值與變異數（指示變數、隨機變數之和）",
+      "bounds": "機率上界（馬可夫、柴比雪夫不等式）",
+    }),
+    "process": ("隨機過程", {
+      "markov": "狀態轉移與首次到達（隨機漫步、賭徒破產）",
+    }),
+    "misc": ("其他", {"other": "機率其他"}),
+  }),
 }
 
 
 def build():
-    out = {"version": "v1.1", "subjects": []}
+    out = {"version": "v2", "subjects": []}
     for sid, (sname, units) in T.items():
         us = []
         for uid, (uname, topics) in units.items():

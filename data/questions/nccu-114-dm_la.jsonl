@@ -6,7 +6,7 @@
 {"paper_id": "nccu-114-dm_la", "qno": "6", "points": 3, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "兩有限集合之間一對一函數的個數"}
 {"paper_id": "nccu-114-dm_la", "qno": "7", "points": 3, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求大指數冪的同餘值"}
 {"paper_id": "nccu-114-dm_la", "qno": "8", "points": 3, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求兩個大指數冪乘積的同餘值", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-114-dm_la", "qno": "9", "points": 3, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "擲骰子直到首次出現指定點數恰需若干次的機率"}
+{"paper_id": "nccu-114-dm_la", "qno": "9", "points": 3, "format": "mc_single", "topics": ["prob.random.distribution"], "scope": "in", "difficulty": 1, "summary": "擲骰子直到首次出現指定點數恰需若干次的機率"}
 {"paper_id": "nccu-114-dm_la", "qno": "10", "points": 3, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "用廣義鴿籠原理求保證同一類達指定人數的最少總人數"}
 {"paper_id": "nccu-114-dm_la", "qno": "11", "points": 3, "format": "mc_single", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "由頂點、邊、區域數判斷哪些情形可對應平面圖"}
 {"paper_id": "nccu-114-dm_la", "qno": "12", "points": 3, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "反矩陣的特徵值與原矩陣特徵值的關係", "flags": ["ocr_garbled"]}

@@ -7,7 +7,7 @@
 {"paper_id": "nsysu-115-dm", "qno": "A7", "points": 7, "format": "fill", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "求某數在模質數下的乘法階"}
 {"paper_id": "nsysu-115-dm", "qno": "A8", "points": 7, "format": "fill", "topics": ["dm.set.set", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "滿足多個前像條件的函數個數"}
 {"paper_id": "nsysu-115-dm", "qno": "A9", "points": 7, "format": "fill", "topics": ["dm.count.basic", "dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "長度有上限的字串中包含指定子字串的個數"}
-{"paper_id": "nsysu-115-dm", "qno": "A10", "points": 7, "format": "fill", "topics": [], "scope": "probability", "difficulty": 3, "summary": "公平賭局下賭徒破產問題的期望局數"}
+{"paper_id": "nsysu-115-dm", "qno": "A10", "points": 7, "format": "fill", "topics": ["prob.process.markov"], "scope": "in", "difficulty": 3, "summary": "公平賭局下賭徒破產問題的期望局數"}
 {"paper_id": "nsysu-115-dm", "qno": "B1", "points": 10, "format": "calc", "topics": ["dm.count.genfunc", "dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "多次擲骰點數和為定值的機率（有上界的整數解計數）", "flags": ["ambiguous_topic"]}
 {"paper_id": "nsysu-115-dm", "qno": "B2", "points": 10, "format": "calc", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "建構含雙條件與蘊含的複合命題真值表"}
 {"paper_id": "nsysu-115-dm", "qno": "B3", "points": 10, "format": "proof", "topics": ["dm.count.basic", "dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "證明六人中必有三人互相認識或互不認識（Ramsey）"}

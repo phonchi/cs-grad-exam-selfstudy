@@ -14,5 +14,5 @@
 {"paper_id": "nccu-106-os", "qno": "4(c)", "points": 5, "format": "short", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 2, "summary": "解釋為何需要遷移虛擬機及其典型使用情境"}
 {"paper_id": "nccu-106-os", "qno": "4(d)", "points": 5, "format": "short", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 2, "summary": "說明將執行中的虛擬機遷移時可能遇到的困難"}
 {"paper_id": "nccu-106-os", "qno": "5(a)", "points": 10, "format": "calc", "topics": ["os.security.protect"], "scope": "in", "difficulty": 2, "summary": "比較完整存取矩陣、存取控制清單與能力清單的空間成本"}
-{"paper_id": "nccu-106-os", "qno": "5(b)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 2, "summary": "說明透過各自共享金鑰的可信第三方建立新金鑰的方式"}
-{"paper_id": "nccu-106-os", "qno": "5(c)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 2, "summary": "說明如何借助可信第三方的公開金鑰建立共享金鑰"}
+{"paper_id": "nccu-106-os", "qno": "5(b)", "points": 5, "format": "short", "topics": ["sec.crypto.trust"], "scope": "in", "difficulty": 2, "summary": "說明透過各自共享金鑰的可信第三方建立新金鑰的方式"}
+{"paper_id": "nccu-106-os", "qno": "5(c)", "points": 5, "format": "short", "topics": ["sec.crypto.trust"], "scope": "in", "difficulty": 2, "summary": "說明如何借助可信第三方的公開金鑰建立共享金鑰"}

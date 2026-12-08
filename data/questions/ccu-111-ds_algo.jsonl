@@ -1,12 +1,12 @@
 {"paper_id": "ccu-111-ds_algo", "qno": "1", "points": 2, "format": "mc_single", "topics": ["ds.sort.search"], "scope": "in", "difficulty": 1, "summary": "二分搜尋在給定大小陣列的最大比較次數"}
-{"paper_id": "ccu-111-ds_algo", "qno": "2", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "用 sizeof 求陣列元素個數"}
-{"paper_id": "ccu-111-ds_algo", "qno": "3", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "以指標運算式存取陣列元素"}
-{"paper_id": "ccu-111-ds_algo", "qno": "4", "points": 2, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "整數先左移再右移一位的效果"}
+{"paper_id": "ccu-111-ds_algo", "qno": "2", "points": 2, "format": "mc_single", "topics": ["prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "用 sizeof 求陣列元素個數"}
+{"paper_id": "ccu-111-ds_algo", "qno": "3", "points": 2, "format": "mc_single", "topics": ["prog.memory.pointers", "prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "以指標運算式存取陣列元素"}
+{"paper_id": "ccu-111-ds_algo", "qno": "4", "points": 2, "format": "mc_single", "topics": ["prog.basic.expression"], "scope": "in", "difficulty": 1, "summary": "整數先左移再右移一位的效果"}
 {"paper_id": "ccu-111-ds_algo", "qno": "5", "points": 2, "format": "mc_single", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 1, "summary": "追蹤遞迴階乘函式的回傳值"}
-{"paper_id": "ccu-111-ds_algo", "qno": "6", "points": 15, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "寫 C 程式反轉整數的各位數並處理溢位"}
-{"paper_id": "ccu-111-ds_algo", "qno": "7", "points": 14, "format": "fill", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 類別名詞（建構子、解構子、成員、存取權限）配對"}
-{"paper_id": "ccu-111-ds_algo", "qno": "8", "points": 10, "format": "tf", "topics": [], "scope": "programming", "difficulty": 2, "summary": "動態字元陣列與 string 物件五項性質的是非比較"}
-{"paper_id": "ccu-111-ds_algo", "qno": "9", "points": 1, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 樣板的用途"}
+{"paper_id": "ccu-111-ds_algo", "qno": "6", "points": 15, "format": "code", "topics": ["prog.basic.control", "prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "寫 C 程式反轉整數的各位數並處理溢位"}
+{"paper_id": "ccu-111-ds_algo", "qno": "7", "points": 14, "format": "fill", "topics": ["prog.oop.class"], "scope": "in", "difficulty": 1, "summary": "C++ 類別名詞（建構子、解構子、成員、存取權限）配對"}
+{"paper_id": "ccu-111-ds_algo", "qno": "8", "points": 10, "format": "tf", "topics": ["prog.data.strings", "prog.memory.lifetime"], "scope": "in", "difficulty": 2, "summary": "動態字元陣列與 string 物件五項性質的是非比較"}
+{"paper_id": "ccu-111-ds_algo", "qno": "9", "points": 1, "format": "mc_single", "topics": ["prog.functions.generic"], "scope": "in", "difficulty": 1, "summary": "C++ 樣板的用途"}
 {"paper_id": "ccu-111-ds_algo", "qno": "10", "points": 3, "format": "mc_single", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "依序插入後 AVL 樹的陣列表示"}
 {"paper_id": "ccu-111-ds_algo", "qno": "11", "points": 3, "format": "mc_single", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由後序序列與各節點子節點數判斷唯一性並求前序"}
 {"paper_id": "ccu-111-ds_algo", "qno": "12", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare", "ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "堆積排序輸出前兩大元素後的陣列內容"}

@@ -1,4 +1,4 @@
-{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-1", "points": 3, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "判定C格式化輸出對浮點運算結果顯示的小數位數"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-1", "points": 3, "format": "mc_single", "topics": ["prog.basic.io"], "scope": "in", "difficulty": 1, "summary": "判定C格式化輸出對浮點運算結果顯示的小數位數"}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-2", "points": 3, "format": "mc_single", "topics": ["ds.hash.hashing"], "scope": "in", "difficulty": 1, "summary": "辨認擷取鍵值中的指定數位作位址的雜湊方法"}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-3", "points": 3, "format": "mc_single", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 1, "summary": "辨認圖靈機的基本構件", "flags": []}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-4", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "由找最小未排序項並交換的步驟辨認排序法"}
@@ -6,7 +6,7 @@
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-6", "points": 3, "format": "mc_single", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "辨認電腦儲存有號整數常用的編碼"}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-7", "points": 3, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "辨認切分實體硬體資源以提供虛擬機器的技術"}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-8", "points": 3, "format": "mc_single", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "由漢明距離求可更正位元數", "flags": []}
-{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-1", "points": 6, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "追蹤C函式以指標及值傳參時的變數更新與輸出", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-1", "points": 6, "format": "code", "topics": ["prog.functions.call", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "追蹤C函式以指標及值傳參時的變數更新與輸出", "flags": ["ocr_garbled"]}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-2", "points": 6, "format": "calc", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由前序及中序走訪結果重建二元樹"}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-3", "points": 8, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "將給定的兩個負小數轉成IEEE單精度表示"}
 {"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-4", "points": 6, "format": "code", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "寫出快速排序及其分割的虛擬碼"}

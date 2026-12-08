@@ -9,12 +9,12 @@
 {"paper_id": "ntut-107-ds_algo_os_co", "qno": "4(1)", "points": 2, "format": "tf", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "判斷給定有向無環圖的可能拓樸排序總數是否正確", "flags": ["ocr_figure"]}
 {"paper_id": "ntut-107-ds_algo_os_co", "qno": "4(2)", "points": 2, "format": "tf", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "判斷有向無環圖的 DFS 樹是否不可能存在前向邊", "flags": ["ocr_figure"]}
 {"paper_id": "ntut-107-ds_algo_os_co", "qno": "4(3)", "points": 2, "format": "tf", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "判斷給定 DAG 執行 DFS 後的跨邊個數是否正確", "flags": ["ocr_figure"]}
-{"paper_id": "ntut-107-ds_algo_os_co", "qno": "5(1)", "points": 2, "format": "calc", "topics": [], "scope": "network", "difficulty": 2, "summary": "由 IPv6 鏈路本地位址反推網卡的 48 位元 MAC 位址"}
-{"paper_id": "ntut-107-ds_algo_os_co", "qno": "5(2)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明 TCP 建立連線為何需要三方交握"}
-{"paper_id": "ntut-107-ds_algo_os_co", "qno": "5(3)", "points": 5, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "寫出電子郵件、網頁、檔案傳輸與網路管理各自的標準協定"}
-{"paper_id": "ntut-107-ds_algo_os_co", "qno": "6(1)", "points": 2, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "指出 ZigBee 與藍牙無線傳輸技術各自依據的標準"}
-{"paper_id": "ntut-107-ds_algo_os_co", "qno": "6(2)", "points": 4, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "解釋分散式阻斷服務攻擊與動態網域名稱系統的意義"}
-{"paper_id": "ntut-107-ds_algo_os_co", "qno": "6(3)", "points": 4, "format": "short", "topics": [], "scope": "network", "difficulty": 2, "summary": "指出無線區域網路採用的 MAC 方法並說明 NAV 機制運作方式"}
+{"paper_id": "ntut-107-ds_algo_os_co", "qno": "5(1)", "points": 2, "format": "calc", "topics": ["net.internet.addressing", "net.link.ethernet"], "scope": "in", "difficulty": 2, "summary": "由 IPv6 鏈路本地位址反推網卡的 48 位元 MAC 位址"}
+{"paper_id": "ntut-107-ds_algo_os_co", "qno": "5(2)", "points": 3, "format": "short", "topics": ["net.transport.tcp_udp"], "scope": "in", "difficulty": 1, "summary": "說明 TCP 建立連線為何需要三方交握"}
+{"paper_id": "ntut-107-ds_algo_os_co", "qno": "5(3)", "points": 5, "format": "short", "topics": ["net.application.protocols"], "scope": "in", "difficulty": 1, "summary": "寫出電子郵件、網頁、檔案傳輸與網路管理各自的標準協定"}
+{"paper_id": "ntut-107-ds_algo_os_co", "qno": "6(1)", "points": 2, "format": "short", "topics": ["net.link.access"], "scope": "in", "difficulty": 1, "summary": "指出 ZigBee 與藍牙無線傳輸技術各自依據的標準"}
+{"paper_id": "ntut-107-ds_algo_os_co", "qno": "6(2)", "points": 4, "format": "short", "topics": ["sec.threat.attacks", "net.application.protocols"], "scope": "in", "difficulty": 1, "summary": "解釋分散式阻斷服務攻擊與動態網域名稱系統的意義"}
+{"paper_id": "ntut-107-ds_algo_os_co", "qno": "6(3)", "points": 4, "format": "short", "topics": ["net.link.access"], "scope": "in", "difficulty": 2, "summary": "指出無線區域網路採用的 MAC 方法並說明 NAV 機制運作方式"}
 {"paper_id": "ntut-107-ds_algo_os_co", "qno": "7(1)", "points": 2, "format": "tf", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "判斷最短工作優先排程是否不會造成飢餓並說明理由"}
 {"paper_id": "ntut-107-ds_algo_os_co", "qno": "7(2)", "points": 2, "format": "tf", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "判斷多執行緒程式是否總能比單執行緒提供更好效能並說明"}
 {"paper_id": "ntut-107-ds_algo_os_co", "qno": "7(3)", "points": 2, "format": "tf", "topics": ["os.process.thread"], "scope": "in", "difficulty": 2, "summary": "判斷多使用者層級執行緒在多處理器系統能否提升效能並說明"}

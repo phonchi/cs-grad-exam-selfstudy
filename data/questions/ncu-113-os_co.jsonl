@@ -17,4 +17,4 @@
 {"paper_id": "ncu-113-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "判斷行程競爭範圍排程、優先權反轉與競爭條件的敘述"}
 {"paper_id": "ncu-113-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "判斷 RR、SJF、多層佇列排程及頁表大小的敘述"}
 {"paper_id": "ncu-113-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "判斷有效位元、監視器、銀行家演算法與寫入時複製的敘述", "flags": ["ambiguous_topic"]}
-{"paper_id": "ncu-113-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷資安標準、阻斷服務攻擊、TLS 與 DNS 查詢工具的敘述"}
+{"paper_id": "ncu-113-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["sec.threat.attacks", "sec.crypto.trust"], "scope": "in", "difficulty": 1, "summary": "判斷資安標準、阻斷服務攻擊、TLS 與 DNS 查詢工具的敘述"}

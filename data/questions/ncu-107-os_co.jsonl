@@ -1,6 +1,6 @@
 {"paper_id": "ncu-107-os_co", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["os.process.process", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷 fork、exec 與寫入時複製的行程和位址空間行為"}
 {"paper_id": "ncu-107-os_co", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "辨認原子操作以及互斥對臨界區的保障"}
-{"paper_id": "ncu-107-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "判斷 IPv4 位址、socket 與跨網路封包的傳送規則"}
+{"paper_id": "ncu-107-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["net.link.ethernet", "net.internet.addressing"], "scope": "in", "difficulty": 1, "summary": "判斷 IPv4 位址、socket 與跨網路封包的傳送規則"}
 {"paper_id": "ncu-107-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "辨認分頁的髒位元與有效位元及其作用"}
 {"paper_id": "ncu-107-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["os.sync.semaphore", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷自旋鎖、頁面交換與動態載入的行為", "flags": ["ambiguous_topic"]}
 {"paper_id": "ncu-107-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "比較連續配置、分段及分頁對執行時擴張空間的支援"}

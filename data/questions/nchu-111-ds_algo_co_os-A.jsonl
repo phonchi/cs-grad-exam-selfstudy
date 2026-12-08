@@ -10,7 +10,7 @@
 {"paper_id":"nchu-111-ds_algo_co_os-A","qno":"2-IV","points":2,"format":"mc_single","topics":["ds.basic.recursion"],"scope":"in","difficulty":1,"summary":"選出描述河內塔最少步數的遞迴式","flags":["points_split"]}
 {"paper_id":"nchu-111-ds_algo_co_os-A","qno":"2-V","points":2,"format":"mc_single","topics":["ds.basic.array"],"scope":"in","difficulty":2,"summary":"追蹤對方陣對稱位置逐一交換後的輸出","flags":["points_split"]}
 {"paper_id":"nchu-111-ds_algo_co_os-A","qno":"3-I","points":4,"format":"calc","topics":["dm.graph.bipartite"],"scope":"in","difficulty":2,"summary":"求頂點總數固定時二分圖的最大邊數","flags":["points_split"]}
-{"paper_id":"nchu-111-ds_algo_co_os-A","qno":"3-II","points":4,"format":"calc","topics":[],"scope":"network","difficulty":2,"summary":"模擬鏈路成本改變及斷線後的距離向量路由更新","flags":["points_split","ocr_figure"]}
+{"paper_id":"nchu-111-ds_algo_co_os-A","qno":"3-II","points":4,"format":"calc","topics":["net.internet.routing"],"scope":"in","difficulty":2,"summary":"模擬鏈路成本改變及斷線後的距離向量路由更新","flags":["points_split","ocr_figure"]}
 {"paper_id":"nchu-111-ds_algo_co_os-A","qno":"3-III","points":4,"format":"calc","topics":["ds.hash.open_addressing"],"scope":"in","difficulty":2,"summary":"依線性探查模擬插入後的雜湊表","flags":["points_split"]}
 {"paper_id":"nchu-111-ds_algo_co_os-A","qno":"3-IV","points":4,"format":"calc","topics":["algo.graph.mst"],"scope":"in","difficulty":3,"summary":"由頂點編號與邊權規則推導最小生成樹成本","flags":["points_split","ocr_figure"]}
 {"paper_id":"nchu-111-ds_algo_co_os-A","qno":"3-V","points":4,"format":"calc","topics":["algo.graph.sssp"],"scope":"in","difficulty":2,"summary":"依嚴格改善才更新的規則追蹤Dijkstra最短路徑","flags":["points_split","ocr_figure"]}

@@ -11,7 +11,7 @@
 {"paper_id": "nccu-113-ds_algo", "qno": "11", "points": 15, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "不用主定理求分治遞迴式的漸近緊界並說明推導"}
 {"paper_id": "nccu-113-ds_algo", "qno": "12", "points": 10, "format": "short", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "依給定 BST 的結構把鍵值由小到大排序", "flags": ["ocr_figure"]}
 {"paper_id": "nccu-113-ds_algo", "qno": "13", "points": 10, "format": "short", "topics": ["ds.sort.search", "ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "說明能否在已排序雙向鏈結串列上用二分搜尋達到對數時間", "flags": ["ocr_garbled"]}
-{"paper_id": "nccu-113-ds_algo", "qno": "14", "points": 10, "format": "design", "topics": [], "scope": "programming", "difficulty": 2, "summary": "設計不會溢位的方式計算一組數的平均值", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-ds_algo", "qno": "14", "points": 10, "format": "design", "topics": ["prog.basic.control", "prog.basic.types"], "scope": "in", "difficulty": 2, "summary": "設計不會溢位的方式計算一組數的平均值", "flags": ["ocr_garbled"]}
 {"paper_id": "nccu-113-ds_algo", "qno": "15A", "points": 5, "format": "short", "topics": ["ds.tree.btree", "ds.tree.redblack"], "scope": "in", "difficulty": 2, "summary": "說明 B 樹在適當最小度數下相對於紅黑樹的優點"}
 {"paper_id": "nccu-113-ds_algo", "qno": "15B", "points": 5, "format": "tf", "topics": ["ds.tree.btree"], "scope": "in", "difficulty": 2, "summary": "判斷 B 樹高度是否隨最小度數增加而降低並說明"}
 {"paper_id": "nccu-113-ds_algo", "qno": "15C", "points": 5, "format": "tf", "topics": ["ds.tree.btree"], "scope": "in", "difficulty": 2, "summary": "判斷 B 樹插入的時間複雜度是否隨最小度數增加而降低並說明"}

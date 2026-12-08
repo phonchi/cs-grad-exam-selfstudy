@@ -4,7 +4,7 @@
 {"paper_id":"nchu-108-dm_la-A","qno":"I-A-④","points":4,"format":"fill","topics":["dm.logic.prop"],"scope":"in","difficulty":2,"summary":"以量詞表達整數集合沒有最大元素"}
 {"paper_id":"nchu-108-dm_la-A","qno":"I-A-⑤","points":4,"format":"fill","topics":["dm.logic.prop"],"scope":"in","difficulty":2,"summary":"以量詞表達每個整數的加法反元素存在且唯一"}
 {"paper_id":"nchu-108-dm_la-A","qno":"I-A-⑥","points":4,"format":"fill","topics":["dm.count.recurrence","ds.basic.recursion"],"scope":"in","difficulty":1,"summary":"寫出河內塔最少移動次數的遞迴關係"}
-{"paper_id":"nchu-108-dm_la-A","qno":"I-A-⑦","points":4,"format":"fill","topics":[],"scope":"probability","difficulty":2,"summary":"由已知抽到紅球的條件求球來自指定箱的機率"}
+{"paper_id":"nchu-108-dm_la-A","qno":"I-A-⑦","points":4,"format":"fill","topics":["prob.event.conditional"],"scope":"in","difficulty":2,"summary":"由已知抽到紅球的條件求球來自指定箱的機率"}
 {"paper_id":"nchu-108-dm_la-A","qno":"I-A-⑧","points":4,"format":"fill","topics":["dm.count.basic"],"scope":"in","difficulty":2,"summary":"計算零比一多的固定長度二進位字串數"}
 {"paper_id":"nchu-108-dm_la-A","qno":"I-A-⑨","points":4,"format":"fill","topics":["dm.count.basic"],"scope":"in","difficulty":2,"summary":"計算至少含指定數量一的二進位字串數"}
 {"paper_id":"nchu-108-dm_la-A","qno":"I-B-1","points":2,"format":"tf","topics":["ds.graph.repr"],"scope":"in","difficulty":1,"summary":"判斷圖的關聯矩陣是否必然對稱"}

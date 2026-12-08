@@ -17,4 +17,4 @@
 {"paper_id": "ncu-108-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨別不同處理程序的執行緒能否共享所列資源"}
 {"paper_id": "ncu-108-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.process.process"], "scope": "in", "difficulty": 1, "summary": "辨認哪些行程狀態轉換會觸發排程決策"}
 {"paper_id": "ncu-108-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷 RR 排程性質與頁面大小對頁表及 TLB 的影響", "flags": ["ambiguous_topic"]}
-{"paper_id": "ncu-108-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "辨認 ARP、DNS、IPsec 與 ICMP 的用途"}
+{"paper_id": "ncu-108-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["net.link.ethernet", "net.application.protocols"], "scope": "in", "difficulty": 1, "summary": "辨認 ARP、DNS、IPsec 與 ICMP 的用途"}

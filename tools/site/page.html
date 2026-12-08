@@ -21,16 +21,26 @@
   <header class="masthead" id="top">
     <div class="container masthead-inner">
       <a href="index.html" class="site-title">資工所考古題衝刺站</a>
-      <nav class="site-nav" aria-label="網站導覽">$nav</nav>
+      <details class="school-picker" id="school-picker">
+        <summary>我的學校 <span id="school-count">全部</span></summary>
+        <div class="school-choices" role="group" aria-label="選擇目標學校">
+          $school_choices
+          <p class="small muted">未勾選時顯示全部學校</p>
+          <button type="button" class="btn" id="schools-reset">清除選擇</button>
+        </div>
+      </details>
     </div>
   </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0">$nav</nav>
+  </div>
   <main class="container" id="main">
     <header class="page-head">
       <h1>$title</h1>
-      <p>$subtitle</p>
+$subtitle
     </header>
-    $toc
-    $body
+$toc
+$body
   </main>
   <footer class="container footer">
     <span>資工所考古題衝刺站</span>

@@ -7,12 +7,12 @@
 {"paper_id": "ccu-113-ds_algo", "qno": "7", "points": 3, "format": "mc_single", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由中序與後序重建二元樹並求前序走訪"}
 {"paper_id": "ccu-113-ds_algo", "qno": "8", "points": 2, "format": "mc_single", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "Dijkstra 演算法選取頂點的順序", "flags": ["ocr_figure"]}
 {"paper_id": "ccu-113-ds_algo", "qno": "9", "points": 2, "format": "mc_single", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "有向圖依字母序優先的拓樸排序", "flags": ["ocr_figure"]}
-{"paper_id": "ccu-113-ds_algo", "qno": "10", "points": 10, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "printf 以十六進位與浮點格式輸出整數的結果", "flags": ["ocr_garbled"]}
-{"paper_id": "ccu-113-ds_algo", "qno": "11", "points": 10, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "用指標走訪陣列並累加偶數索引元素的輸出"}
-{"paper_id": "ccu-113-ds_algo", "qno": "12", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "以雙指標原地反轉字串後轉整數取個位數的輸出"}
-{"paper_id": "ccu-113-ds_algo", "qno": "13(A)", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 填空：讀入使用者輸入的整數"}
-{"paper_id": "ccu-113-ds_algo", "qno": "13(B)", "points": 3, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 填空：找最大因數的 while 迴圈條件"}
-{"paper_id": "ccu-113-ds_algo", "qno": "14", "points": 20, "format": "fill", "topics": [], "scope": "programming", "difficulty": 1, "summary": "C++ 基本名詞（宣告、傳值、轉型、多載等）與敘述配對"}
+{"paper_id": "ccu-113-ds_algo", "qno": "10", "points": 10, "format": "code", "topics": ["prog.basic.io", "prog.basic.types"], "scope": "in", "difficulty": 1, "summary": "printf 以十六進位與浮點格式輸出整數的結果", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-113-ds_algo", "qno": "11", "points": 10, "format": "code", "topics": ["prog.memory.pointers", "prog.data.containers"], "scope": "in", "difficulty": 1, "summary": "用指標走訪陣列並累加偶數索引元素的輸出"}
+{"paper_id": "ccu-113-ds_algo", "qno": "12", "points": 5, "format": "code", "topics": ["prog.data.strings", "prog.memory.pointers"], "scope": "in", "difficulty": 2, "summary": "以雙指標原地反轉字串後轉整數取個位數的輸出"}
+{"paper_id": "ccu-113-ds_algo", "qno": "13(A)", "points": 2, "format": "code", "topics": ["prog.basic.io"], "scope": "in", "difficulty": 1, "summary": "C++ 填空：讀入使用者輸入的整數"}
+{"paper_id": "ccu-113-ds_algo", "qno": "13(B)", "points": 3, "format": "code", "topics": ["prog.basic.control"], "scope": "in", "difficulty": 1, "summary": "C++ 填空：找最大因數的 while 迴圈條件"}
+{"paper_id": "ccu-113-ds_algo", "qno": "14", "points": 20, "format": "fill", "topics": ["prog.basic.types", "prog.functions.call"], "scope": "in", "difficulty": 1, "summary": "C++ 基本名詞（宣告、傳值、轉型、多載等）與敘述配對"}
 {"paper_id": "ccu-113-ds_algo", "qno": "15", "points": 2, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "用主定理解遞迴式（合併成本主導的情形）"}
 {"paper_id": "ccu-113-ds_algo", "qno": "16", "points": 2, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "用主定理解遞迴式（多一個對數因子的情形）"}
 {"paper_id": "ccu-113-ds_algo", "qno": "17", "points": 2, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "用主定理解遞迴式（非遞迴項為多項式主導）"}

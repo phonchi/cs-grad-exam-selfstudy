@@ -1,5 +1,5 @@
 {"paper_id": "ntnu-115-ds_algo", "qno": "1", "points": 10, "format": "calc", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "分析一維卷積層四層巢狀迴圈的最壞執行時間"}
-{"paper_id": "ntnu-115-ds_algo", "qno": "2", "points": 10, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "每對頂點以一半機率連邊的隨機圖，求邊數期望值"}
+{"paper_id": "ntnu-115-ds_algo", "qno": "2", "points": 10, "format": "calc", "topics": ["prob.random.moments"], "scope": "in", "difficulty": 2, "summary": "每對頂點以一半機率連邊的隨機圖，求邊數期望值"}
 {"paper_id": "ntnu-115-ds_algo", "qno": "3", "points": 10, "format": "calc", "topics": ["algo.other_tech.string"], "scope": "in", "difficulty": 3, "summary": "構造讓 Rabin-Karp 每個位移都發生偽命中的文字串"}
 {"paper_id": "ntnu-115-ds_algo", "qno": "4", "points": 10, "format": "design", "topics": ["ds.tree.heap", "ds.tree.augmented"], "scope": "in", "difficulty": 3, "summary": "設計支援插入與取出第一四分位數且皆為對數時間的優先佇列"}
 {"paper_id": "ntnu-115-ds_algo", "qno": "5", "points": 10, "format": "short", "topics": ["ds.tree.bst", "algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "以非平衡 BST 做樹排序，舉例說明最佳與最壞時間"}
