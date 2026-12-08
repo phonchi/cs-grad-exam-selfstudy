@@ -1,0 +1,12 @@
+{"paper_id": "nsysu-111-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "以多種指標與陣列位移形式傳參後的輸出"}
+{"paper_id": "nsysu-111-os_ds", "qno": "1(b)", "points": 10, "format": "code", "topics": ["ds.basic.recursion", "algo.other_tech.backtrack"], "scope": "in", "difficulty": 2, "summary": "追蹤以交換與回溯產生排列的遞迴函式輸出"}
+{"paper_id": "nsysu-111-os_ds", "qno": "2", "points": 10, "format": "calc", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "四個符號依序進堆疊，各開頭下不可能的輸出序列數"}
+{"paper_id": "nsysu-111-os_ds", "qno": "3", "points": 10, "format": "calc", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "依序插入後刪除根節點並以中序後繼取代的二元搜尋樹"}
+{"paper_id": "nsysu-111-os_ds", "qno": "4(a)", "points": 10, "format": "calc", "topics": ["ds.tree.heap", "ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "堆積排序第一階段建成的最大堆積"}
+{"paper_id": "nsysu-111-os_ds", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["ds.sort.compare", "ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "輸出第一個最大值並調整後的堆積"}
+{"paper_id": "nsysu-111-os_ds", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "含直接與多層間接區塊的 i-node 下最小檔案所需區塊數"}
+{"paper_id": "nsysu-111-os_ds", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "含直接與多層間接區塊的 i-node 下最大檔案所需區塊數"}
+{"paper_id": "nsysu-111-os_ds", "qno": "6", "points": 10, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "TLB 命中率要多高才能把平均查表開銷降到目標以下"}
+{"paper_id": "nsysu-111-os_ds", "qno": "7", "points": 10, "format": "calc", "topics": ["os.storage.disk", "os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "比較區塊分散與叢集配置下讀取檔案的總時間"}
+{"paper_id": "nsysu-111-os_ds", "qno": "8", "points": 10, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "用位元圖追蹤空閒記憶體所需的空間"}
+{"paper_id": "nsysu-111-os_ds", "qno": "9", "points": 10, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由虛擬位址位元數與頁大小求頁表項目數"}

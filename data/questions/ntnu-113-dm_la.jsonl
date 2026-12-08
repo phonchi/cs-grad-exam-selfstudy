@@ -1,0 +1,17 @@
+{"paper_id": "ntnu-113-dm_la", "qno": "1(a)", "points": 6, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "由最簡列梯形式與部分行向量還原矩陣 A"}
+{"paper_id": "ntnu-113-dm_la", "qno": "1(b)", "points": 2, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "求行空間的維度"}
+{"paper_id": "ntnu-113-dm_la", "qno": "1(c)", "points": 2, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "求零空間的維度"}
+{"paper_id": "ntnu-113-dm_la", "qno": "1(d)", "points": 4, "format": "calc", "topics": ["la.system.elim", "la.space.rank"], "scope": "in", "difficulty": 2, "summary": "以向量形式寫出齊次方程組的通解"}
+{"paper_id": "ntnu-113-dm_la", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用列運算性質求變形後矩陣的行列式"}
+{"paper_id": "ntnu-113-dm_la", "qno": "2(b)", "points": 5, "format": "calc", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "求參數 c 使線性算子不可對角化"}
+{"paper_id": "ntnu-113-dm_la", "qno": "3(a)", "points": 7, "format": "calc", "topics": ["la.ortho.ls", "la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求對平面作鏡射的線性算子明確公式"}
+{"paper_id": "ntnu-113-dm_la", "qno": "3(b)", "points": 6, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求平面上最接近給定向量的向量"}
+{"paper_id": "ntnu-113-dm_la", "qno": "4(a)", "points": 7, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求對稱矩陣的正交單位特徵向量基底與特徵值"}
+{"paper_id": "ntnu-113-dm_la", "qno": "4(b)", "points": 6, "format": "calc", "topics": ["la.sym.spectral", "la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "用譜分解寫出矩陣四次方"}
+{"paper_id": "ntnu-113-dm_la", "qno": "5(a)", "points": 5, "format": "proof", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "依鄰居數定義的兩種頂點子集性質，證明或否證前者蘊含後者"}
+{"paper_id": "ntnu-113-dm_la", "qno": "5(b)", "points": 10, "format": "proof", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 3, "summary": "依鄰居數定義的兩種頂點子集性質，證明或否證後者蘊含前者"}
+{"paper_id": "ntnu-113-dm_la", "qno": "6(a)", "points": 5, "format": "proof", "topics": [], "scope": "probability", "difficulty": 2, "summary": "隨機 0/1 矩陣中，判斷兩個位置的可行事件是否獨立"}
+{"paper_id": "ntnu-113-dm_la", "qno": "6(b)", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "求隨機 0/1 矩陣中可行位置個數的期望值"}
+{"paper_id": "ntnu-113-dm_la", "qno": "6(c)", "points": 5, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "行數夠多時，用鴿籠原理證明必有四角同值的矩形"}
+{"paper_id": "ntnu-113-dm_la", "qno": "6(d)", "points": 10, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "行數界限縮小後，證明或否證仍必有四角同值的矩形"}
+{"paper_id": "ntnu-113-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用中國餘數定理求同餘方程組第二小的正整數解"}

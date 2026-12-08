@@ -1,0 +1,26 @@
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-1", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare", "ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "判斷堆積排序建堆完成後可能的陣列排列"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-2", "points": 3, "format": "mc_single", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "辨認哪個插入序列無法建出給定的二元搜尋樹", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-3", "points": 3, "format": "mc_single", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 1, "summary": "以相鄰矩陣走訪指向特定頂點所有邊的運算次數"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-4", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "追蹤快速排序以指定樞紐分割後的陣列狀態"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-5", "points": 3, "format": "mc_single", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 1, "summary": "依序插入鍵值至線性探查雜湊表後選出正確結果", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-6", "points": 3, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "最大堆積連續執行兩次刪除最大值後選出正確陣列"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-7", "points": 3, "format": "mc_single", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "選出給定二元樹的前序走訪序列", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-8", "points": 3, "format": "mc_single", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "將多個函數依 Big-O 成長率由小到大排序"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "一-9", "points": 3, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "選出合併兩棵左偏堆積後的結果", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-109-ds_algo", "qno": "二(a)", "points": 3, "format": "calc", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "依序插入鍵值至空 AVL 樹並畫出最終結果"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "二(b)", "points": 3, "format": "calc", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "於既有 AVL 樹繼續插入新鍵值並畫出旋轉後結果"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "三", "points": 5, "format": "calc", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "逐步展示以堆疊將中序算術運算式轉為後序的過程"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "四(a)", "points": 3, "format": "code", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "以虛擬碼實作指標指向首節點的環狀串列刪除首節點"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "四(b)", "points": 3, "format": "code", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "以虛擬碼實作指標指向尾節點的環狀串列刪除首節點"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "四(c)", "points": 2, "format": "short", "topics": ["ds.linear.linkedlist", "algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "分析兩種環狀串列刪除首節點方式的時間複雜度"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "五", "points": 4, "format": "calc", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "求給定 AOE 網路中的所有關鍵活動"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "六(a)", "points": 5, "format": "calc", "topics": ["algo.dc.divide", "ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "求合併排序中合併兩等長已排序陣列的最壞比較次數"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "六(b)", "points": 5, "format": "short", "topics": ["algo.dc.divide", "ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "說明合併排序省去哪些比較使其優於暴力排序法"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "六(c)", "points": 5, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "判斷合併排序是否穩定並簡述理由"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "七(a)", "points": 5, "format": "short", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 1, "summary": "說明 Prim 演算法的用途"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "七(b)", "points": 5, "format": "calc", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "對給定加權圖執行 Prim 演算法求最小生成樹", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-109-ds_algo", "qno": "七(c)", "points": 5, "format": "proof", "topics": ["algo.graph.mst", "algo.greedy.greedy"], "scope": "in", "difficulty": 3, "summary": "說明 Prim 演算法的貪婪選擇為何能得到最佳解"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "七(d)", "points": 5, "format": "short", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "說明圖中存在負權重邊時 Prim 演算法的行為與正確性"}
+{"paper_id": "ntnu-109-ds_algo", "qno": "八(a)", "points": 5, "format": "calc", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 2, "summary": "由流網路與目前流量繪出殘餘網路", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-109-ds_algo", "qno": "八(b)", "points": 5, "format": "calc", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 2, "summary": "判斷目前流是否最大，若是以最小割證明否則找出增廣路徑", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-109-ds_algo", "qno": "八(c)", "points": 5, "format": "short", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 1, "summary": "說明如何將多源點多匯點最大流問題轉為單源單匯問題"}

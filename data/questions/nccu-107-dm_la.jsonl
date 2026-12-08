@@ -1,0 +1,23 @@
+{"paper_id": "nccu-107-dm_la", "qno": "1", "points": 2, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "從命題公式辨認並非重言式者"}
+{"paper_id": "nccu-107-dm_la", "qno": "2", "points": 2, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "判斷含全稱及存在量詞的敘述是否邏輯等價"}
+{"paper_id": "nccu-107-dm_la", "qno": "3", "points": 2, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "辨認實數到實數的函數是否為雙射"}
+{"paper_id": "nccu-107-dm_la", "qno": "4", "points": 2, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "由初值解一階等比遞迴式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-107-dm_la", "qno": "5", "points": 2, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "以模運算的規則計算巢狀冪次的餘數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-107-dm_la", "qno": "6", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "求各變數有下限且總和有限制的非負整數解數"}
+{"paper_id": "nccu-107-dm_la", "qno": "7", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "由似然與先驗機率利用 Bayes 定理求條件機率", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-107-dm_la", "qno": "8", "points": 5, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "用特徵方程解具有重根的齊次線性遞迴式"}
+{"paper_id": "nccu-107-dm_la", "qno": "9", "points": 5, "format": "calc", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "求二元關係的遞移閉包並畫出其有向圖"}
+{"paper_id": "nccu-107-dm_la", "qno": "10(1)", "points": 2, "format": "calc", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "由圖形判定完全多分圖各分部的大小", "flags": ["ocr_figure"]}
+{"paper_id": "nccu-107-dm_la", "qno": "10(2)", "points": 1, "format": "calc", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "求給定完全多分圖的最大獨立集大小", "flags": ["ocr_figure"]}
+{"paper_id": "nccu-107-dm_la", "qno": "10(3)", "points": 2, "format": "short", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "推導一般完全多分圖的獨立數公式"}
+{"paper_id": "nccu-107-dm_la", "qno": "11", "points": 5, "format": "design", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 2, "summary": "構造接受指定一元字串的狀態機", "flags": []}
+{"paper_id": "nccu-107-dm_la", "qno": "12", "points": 10, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "以 Fermat 小定理與中國餘數定理計算模冪"}
+{"paper_id": "nccu-107-dm_la", "qno": "13", "points": 10, "format": "proof", "topics": ["ds.graph.traversal", "dm.logic.proof"], "scope": "in", "difficulty": 3, "summary": "歸納證明廣度優先生成樹層數等於無權圖最短距離"}
+{"paper_id": "nccu-107-dm_la", "qno": "II-1", "points": 10, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "分類兩組參數線性系統無解、唯一解與無限多解的條件"}
+{"paper_id": "nccu-107-dm_la", "qno": "II-2", "points": 10, "format": "calc", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "判斷給定方陣是否可逆"}
+{"paper_id": "nccu-107-dm_la", "qno": "II-3(a)", "points": 2, "format": "tf", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "判斷非樞紐柱向量是否必然線性相依", "flags": ["points_split"]}
+{"paper_id": "nccu-107-dm_la", "qno": "II-3(b)", "points": 2, "format": "tf", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "判斷列運算是否改變列向量間的線性相依關係", "flags": ["points_split"]}
+{"paper_id": "nccu-107-dm_la", "qno": "II-3(c)", "points": 2, "format": "tf", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "判斷列運算是否保留矩陣零空間", "flags": ["points_split"]}
+{"paper_id": "nccu-107-dm_la", "qno": "II-3(d)", "points": 2, "format": "tf", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "判斷如何由階梯形矩陣的秩算出齊次解空間維度", "flags": ["points_split"]}
+{"paper_id": "nccu-107-dm_la", "qno": "II-3(e)", "points": 2, "format": "tf", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "判斷相同列最簡階梯形是否保證列空間相同", "flags": ["points_split"]}
+{"paper_id": "nccu-107-dm_la", "qno": "II-4", "points": 10, "format": "calc", "topics": ["la.eigen.eigen", "la.space.transform"], "scope": "in", "difficulty": 2, "summary": "由特徵方向的伸縮及線性性畫出各向量的像", "flags": ["ocr_figure"]}

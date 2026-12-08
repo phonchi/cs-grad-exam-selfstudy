@@ -1,0 +1,17 @@
+{"paper_id": "nccu-107-os", "qno": "1(1–3)", "points": 12, "format": "short", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 2, "summary": "解釋陷阱模擬、舊 x86 的限制及二進位轉譯如何補足", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "1(4)", "points": 4, "format": "short", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "說明容器式輕量虛擬化的原理及其效益", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "2(1)", "points": 4, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "定義微核心的系統結構", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "2(2)", "points": 4, "format": "short", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "定義執行緒忙等取得的自旋鎖", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "2(3)", "points": 4, "format": "short", "topics": ["os.sched.multicore"], "scope": "in", "difficulty": 1, "summary": "說明處理器親和性在多核心排程中的意義", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "2(4)", "points": 4, "format": "short", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "說明最早期限優先排程如何決定優先順序", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "3", "points": 8, "format": "code", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "用二元與計數號誌補完有界緩衝區的生產者消費者程式"}
+{"paper_id": "nccu-107-os", "qno": "4", "points": 10, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "畫圖比較 Android 與 iOS 的核心、服務、函式庫與介面層"}
+{"paper_id": "nccu-107-os", "qno": "5(1)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 2, "summary": "解釋安全程式設計及硬體如何防護緩衝區溢位攻擊", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "5(2)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "說明密碼鹽值的用途、存放位置及驗證時的用法", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "6(1)", "points": 5, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由頁面大小與虛實位址容量算出頁數、位元數和頁框數", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "6(2)", "points": 5, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "用有效存取時間的上限推算最低 TLB 命中率", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "6(3)", "points": 5, "format": "calc", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "由需求分頁的缺頁機率與服務成本求有效存取時間", "flags": ["points_split"]}
+{"paper_id": "nccu-107-os", "qno": "7(1)", "points": 5, "format": "short", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 3, "summary": "選擇區塊鏈的檔案一致性語義", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-107-os", "qno": "7(2)", "points": 5, "format": "design", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 3, "summary": "設計同步區塊鏈資料的方式", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-107-os", "qno": "8(1–2)", "points": 10, "format": "short", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "比較磁碟排程在高負載下的表現與避免飢餓的能力", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-107-os", "qno": "8(3)", "points": 5, "format": "short", "topics": ["os.storage.ssd", "os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "說明哪種磁碟排程適合固態硬碟的讀取請求", "flags": ["points_split", "ocr_garbled"]}

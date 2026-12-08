@@ -1,0 +1,28 @@
+{"paper_id": "ntnu-106-ds_algo", "qno": "1(1)", "points": 2, "format": "short", "topics": ["ds.sort.search", "ds.basic.array"], "scope": "in", "difficulty": 1, "summary": "從五種符號表候選結構中選出可套用二分搜尋者", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "1(2)", "points": 2, "format": "short", "topics": ["ds.hash.hashing", "ds.basic.array"], "scope": "in", "difficulty": 1, "summary": "從五種符號表候選結構中選出插入為常數時間者", "flags": ["points_split", "ambiguous_topic"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "1(3)", "points": 2, "format": "short", "topics": ["ds.tree.bst", "ds.sort.search"], "scope": "in", "difficulty": 1, "summary": "從五種符號表候選結構中選出搜尋為對數時間者", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "1(4)", "points": 2, "format": "short", "topics": ["ds.linear.linkedlist", "ds.basic.array"], "scope": "in", "difficulty": 1, "summary": "從五種符號表候選結構中選出一般搜尋效能最差者", "flags": ["points_split", "ambiguous_topic"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "1(5)", "points": 2, "format": "short", "topics": ["ds.hash.hashing"], "scope": "in", "difficulty": 1, "summary": "選出編譯器符號表最常採用的資料結構", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "2(1)(i)", "points": 2, "format": "code", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "從六段函式中辨認實作堆疊新增操作的函式", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "2(1)(ii)", "points": 2, "format": "code", "topics": ["ds.linear.queue"], "scope": "in", "difficulty": 1, "summary": "從六段函式中辨認實作佇列刪除操作的函式", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "2(1)(iii)", "points": 2, "format": "code", "topics": ["ds.linear.queue"], "scope": "in", "difficulty": 1, "summary": "從六段函式中辨認實作環狀佇列新增操作的函式", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "2(2)(i)", "points": 2, "format": "short", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "判斷走迷宮尋找路徑應使用堆疊或佇列", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "2(2)(ii)", "points": 2, "format": "short", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "判斷中序轉後序運算式應使用堆疊或佇列", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "2(2)(iii)", "points": 2, "format": "short", "topics": ["ds.linear.queue", "ds.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "判斷圖的廣度優先搜尋應使用堆疊或佇列", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "3(1)", "points": 5, "format": "code", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "補齊遞迴版快速排序程式碼中的交換與遞迴呼叫空格", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "3(2)", "points": 5, "format": "short", "topics": ["ds.sort.compare", "algo.dc.divide"], "scope": "in", "difficulty": 2, "summary": "說明快速排序最佳與最壞情況的時間複雜度並各舉實例", "flags": ["points_split"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "4(1)", "points": 4, "format": "calc", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "由無向圖成本矩陣找出所有雙連通元件", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "4(2)", "points": 6, "format": "calc", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "追蹤 Dijkstra 演算法程式碼在每輪迴圈後的距離陣列狀態", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "5(1)", "points": 3, "format": "calc", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "依序插入數列至最小堆積並畫出最終堆積結構"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "5(2)", "points": 2, "format": "short", "topics": ["ds.tree.heap", "algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "分析逐一插入 n 個元素建立最小堆積的時間複雜度"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "5(3)", "points": 3, "format": "short", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "說明最小堆積刪除最小值後的向下調整過程"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "6(a)", "points": 5, "format": "short", "topics": ["algo.dc.select"], "scope": "in", "difficulty": 1, "summary": "說明 RANDOMIZED-SELECT 演算法中計算秩變數的意義"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "6(b)", "points": 5, "format": "short", "topics": ["algo.dc.select"], "scope": "in", "difficulty": 1, "summary": "說明 RANDOMIZED-SELECT 的最壞情況執行時間"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "6(c)", "points": 5, "format": "calc", "topics": ["algo.dc.select"], "scope": "in", "difficulty": 2, "summary": "對給定數列舉出使隨機選擇產生最壞效能的分割序列"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "7(a)", "points": 5, "format": "short", "topics": ["algo.dp.classic"], "scope": "in", "difficulty": 1, "summary": "說明由下而上切棒演算法中陣列元素所儲存的意義"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "7(b)", "points": 5, "format": "calc", "topics": ["algo.dp.classic"], "scope": "in", "difficulty": 1, "summary": "依價格表計算給定長度棒子的最大切棒收益"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "7(c)", "points": 5, "format": "code", "topics": ["algo.dp.classic"], "scope": "in", "difficulty": 2, "summary": "修改由下而上切棒演算法以一併回傳最佳切割方案"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "8(a)", "points": 5, "format": "short", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 1, "summary": "說明 Floyd-Warshall 中間距離矩陣元素的意義"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "8(b)", "points": 4, "format": "calc", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "由權重矩陣計算 Floyd-Warshall 第一輪矩陣中的指定缺格", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-106-ds_algo", "qno": "8(c)", "points": 6, "format": "short", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "說明如何利用 Floyd-Warshall 的輸出偵測負權重環"}
+{"paper_id": "ntnu-106-ds_algo", "qno": "8(d)", "points": 5, "format": "short", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "判斷去掉上標就地更新的省空間版 Floyd-Warshall 是否正確"}

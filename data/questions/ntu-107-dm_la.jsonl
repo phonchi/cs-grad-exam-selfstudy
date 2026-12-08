@@ -1,0 +1,10 @@
+{"paper_id":"ntu-107-dm_la","qno":"1","points":10,"format":"fill","topics":["dm.count.basic"],"scope":"in","difficulty":2,"summary":"求總和受上下界限制的非負整數解數"}
+{"paper_id":"ntu-107-dm_la","qno":"2","points":10,"format":"fill","topics":["dm.count.recurrence"],"scope":"in","difficulty":2,"summary":"由初始值求二階線性遞迴的通項"}
+{"paper_id":"ntu-107-dm_la","qno":"3","points":10,"format":"fill","topics":["dm.count.genfunc"],"scope":"in","difficulty":2,"summary":"求平方數列的生成函數"}
+{"paper_id":"ntu-107-dm_la","qno":"4","points":10,"format":"fill","topics":["dm.set.relation","dm.count.basic"],"scope":"in","difficulty":2,"summary":"計算有限集合上兼具反身及對稱性的關係數"}
+{"paper_id":"ntu-107-dm_la","qno":"5","points":10,"format":"fill","topics":["dm.count.basic","dm.graph.basic"],"scope":"in","difficulty":2,"summary":"計算允許自環時及固定邊數時的有標號圖數"}
+{"paper_id":"ntu-107-dm_la","qno":"6","points":10,"format":"calc","topics":["la.eigen.power"],"scope":"in","difficulty":2,"summary":"求矩陣代入給定多項式的結果"}
+{"paper_id":"ntu-107-dm_la","qno":"7","points":10,"format":"calc","topics":["la.det.det"],"scope":"in","difficulty":2,"summary":"求伴隨型矩陣加純量單位矩陣的行列式"}
+{"paper_id":"ntu-107-dm_la","qno":"8","points":10,"format":"calc","topics":["la.ortho.gs","la.ortho.ls"],"scope":"in","difficulty":2,"summary":"求多項式的正交基底並投影高次多項式"}
+{"paper_id":"ntu-107-dm_la","qno":"9","points":10,"format":"mc_multi","topics":["la.eigen.eigen","la.det.det"],"scope":"in","difficulty":2,"summary":"判定特徵向量、反對稱、矩陣冪與分塊可逆性","flags":["ambiguous_topic"]}
+{"paper_id":"ntu-107-dm_la","qno":"10","points":10,"format":"mc_multi","topics":["la.eigen.eigen","la.ortho.inner"],"scope":"in","difficulty":2,"summary":"判定線性獨立、相似矩陣與內積正交性質","flags":["ambiguous_topic"]}

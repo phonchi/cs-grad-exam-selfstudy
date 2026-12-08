@@ -1,0 +1,25 @@
+{"paper_id": "ntu-106-co_os", "qno": "1", "points": 5, "format": "calc", "topics": ["co.perf.metrics", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "比較快取擴大後的未命中收益與時脈週期代價"}
+{"paper_id": "ntu-106-co_os", "qno": "2", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "判斷陣列及鏈結串列何者更適合固定步長預取"}
+{"paper_id": "ntu-106-co_os", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache", "co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "依Roofline模型判定哪些優化能改善各階段效能", "flags": ["ocr_figure", "ambiguous_topic"]}
+{"paper_id": "ntu-106-co_os", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["co.io.gpu", "co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "辨識能有效利用資料層級平行的架構特性"}
+{"paper_id": "ntu-106-co_os", "qno": "5", "points": 5, "format": "calc", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "求暫存器增加後的指令字長並分析程式大小"}
+{"paper_id": "ntu-106-co_os", "qno": "6(a)", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "依SPEC基準測試比較兩台主機的效能差距", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-106-co_os", "qno": "6(b)", "points": 3, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 3, "summary": "依基準程式的CPI挑選優化目標並提出改善方法", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-106-co_os", "qno": "7(a)", "points": 1, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "比較雲端儲存的本機快取與處理器快取"}
+{"paper_id": "ntu-106-co_os", "qno": "7(b)", "points": 2, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "選擇雲端儲存本機快取的區塊大小並解釋"}
+{"paper_id": "ntu-106-co_os", "qno": "7(c)", "points": 2, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "提出雲端儲存本機快取的預取策略"}
+{"paper_id": "ntu-106-co_os", "qno": "7(d)", "points": 1, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "選擇雲端儲存本機快取的映射方式"}
+{"paper_id": "ntu-106-co_os", "qno": "7(e)", "points": 2, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "依存取與傳輸特性設計雲端儲存快取的置換策略"}
+{"paper_id": "ntu-106-co_os", "qno": "7(f)", "points": 1, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "判定雲端儲存本機快取應使用的標籤"}
+{"paper_id": "ntu-106-co_os", "qno": "8(a)", "points": 4, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "對各類直接與間接分支舉出對應的C語言結構"}
+{"paper_id": "ntu-106-co_os", "qno": "8(b)", "points": 2, "format": "short", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "比較條件性及目標定址對分支預測難度的影響"}
+{"paper_id": "ntu-106-co_os", "qno": "8(c)", "points": 2, "format": "short", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "說明預測間接分支目標所用的硬體結構"}
+{"paper_id": "ntu-106-co_os", "qno": "9(a)", "points": 5, "format": "short", "topics": ["os.memory.demand_paging", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "解釋虛擬記憶體容量可超過實體記憶體及其位址轉譯"}
+{"paper_id": "ntu-106-co_os", "qno": "9(b)", "points": 5, "format": "short", "topics": ["os.process.process", "os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "說明C行程位址空間各區段及所存資料"}
+{"paper_id": "ntu-106-co_os", "qno": "9(c)", "points": 5, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 3, "summary": "評估快閃與SRAM容量限制下部署多個程式功能"}
+{"paper_id": "ntu-106-co_os", "qno": "10(a)", "points": 2.5, "format": "code", "topics": ["os.process.process", "co.datapath.exception"], "scope": "in", "difficulty": 2, "summary": "追蹤非法記憶體存取觸發訊號後的程式位置", "flags": ["points_split"]}
+{"paper_id": "ntu-106-co_os", "qno": "10(b)", "points": 2.5, "format": "short", "topics": ["os.intro.structure", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "說明系統呼叫被訊號中斷後恢復或終止的條件", "flags": ["points_split"]}
+{"paper_id": "ntu-106-co_os", "qno": "11", "points": 5, "format": "short", "topics": ["os.process.process", "os.process.thread"], "scope": "in", "difficulty": 2, "summary": "比較跨行程及跨執行緒傳遞量測資料的方法"}
+{"paper_id": "ntu-106-co_os", "qno": "12", "points": 8, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "說明單處理器與多處理器上各類底層鎖的取捨"}
+{"paper_id": "ntu-106-co_os", "qno": "13", "points": 9, "format": "short", "topics": ["os.storage.io", "os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "比較Linux裝置節點、裝置屬性及裝置樹的用途"}
+{"paper_id": "ntu-106-co_os", "qno": "14", "points": 8, "format": "design", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 3, "summary": "比較號誌控制的系統架構", "flags": ["ambiguous_topic"]}

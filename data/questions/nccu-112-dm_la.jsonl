@@ -1,0 +1,25 @@
+{"paper_id": "nccu-112-dm_la", "qno": "1", "points": 4, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "把矩陣分解成三個基本列運算矩陣的乘積並求參數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-dm_la", "qno": "2", "points": 4, "format": "mc_single", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷基本矩陣、乘積、轉置的行列式性質及其與秩的關係"}
+{"paper_id": "nccu-112-dm_la", "qno": "3", "points": 4, "format": "mc_single", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "由零空間維度推論行空間、列空間與左零空間的維度"}
+{"paper_id": "nccu-112-dm_la", "qno": "4", "points": 4, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "判斷數個向量函數是否為線性變換"}
+{"paper_id": "nccu-112-dm_la", "qno": "5", "points": 4, "format": "mc_single", "topics": ["la.ortho.inner", "la.ortho.gs"], "scope": "in", "difficulty": 1, "summary": "判斷 Gram-Schmidt 適用範圍及正交、單範正交集合的線性獨立性"}
+{"paper_id": "nccu-112-dm_la", "qno": "6", "points": 4, "format": "mc_single", "topics": ["la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "用對角化求二階矩陣的高次冪", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-dm_la", "qno": "7", "points": 4, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "判斷特徵值個數、特徵向量獨立性與相似矩陣的特徵性質"}
+{"paper_id": "nccu-112-dm_la", "qno": "8", "points": 4, "format": "mc_single", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣奇異值分解中的 U 矩陣"}
+{"paper_id": "nccu-112-dm_la", "qno": "9", "points": 4, "format": "mc_single", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣奇異值分解中的奇異值矩陣"}
+{"paper_id": "nccu-112-dm_la", "qno": "10", "points": 4, "format": "mc_single", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣奇異值分解中的 V 矩陣", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-dm_la", "qno": "11", "points": 4, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "判斷數個複合命題是否可滿足"}
+{"paper_id": "nccu-112-dm_la", "qno": "12", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷含空集合與巢狀集合的屬於、包含及冪集合敘述"}
+{"paper_id": "nccu-112-dm_la", "qno": "13", "points": 4, "format": "mc_single", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "判斷給定關係具有對稱、反對稱、自反、遞移中的哪些性質"}
+{"paper_id": "nccu-112-dm_la", "qno": "14", "points": 4, "format": "mc_single", "topics": ["dm.graph.path", "dm.graph.bipartite"], "scope": "in", "difficulty": 2, "summary": "判斷給定圖是否為二分圖、有無 Euler 迴路及最長簡單路徑", "flags": ["ocr_figure"]}
+{"paper_id": "nccu-112-dm_la", "qno": "15", "points": 4, "format": "mc_single", "topics": ["dm.graph.bipartite", "dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "判斷生成樹存在、握手定理與二分圖有 Hamilton 環的條件", "flags": ["ambiguous_topic"]}
+{"paper_id": "nccu-112-dm_la", "qno": "16", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求解形式中的常數項係數"}
+{"paper_id": "nccu-112-dm_la", "qno": "17", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求解形式中的一次項係數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-dm_la", "qno": "18", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求解形式中的二次項係數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-dm_la", "qno": "19", "points": 4, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用擴展歐幾里得法求模反元素，取其百位以上部分", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-dm_la", "qno": "20", "points": 4, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用擴展歐幾里得法求模反元素，取其末兩位部分", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-dm_la", "qno": "21", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子"}
+{"paper_id": "nccu-112-dm_la", "qno": "22", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母"}
+{"paper_id": "nccu-112-dm_la", "qno": "23", "points": 4, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 2, "summary": "找出 NFA、DFA 與正規語言封閉性的錯誤敘述"}
+{"paper_id": "nccu-112-dm_la", "qno": "24", "points": 4, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 2, "summary": "NFA 轉成最小 DFA 後狀態數的上界"}
+{"paper_id": "nccu-112-dm_la", "qno": "25", "points": 4, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 2, "summary": "判斷哪個語言不是上下文無關語言"}

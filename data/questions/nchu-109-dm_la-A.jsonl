@@ -1,0 +1,12 @@
+{"paper_id":"nchu-109-dm_la-A","qno":"1","points":7,"format":"short","topics":["la.eigen.eigen"],"scope":"in","difficulty":1,"summary":"寫出一般方陣的特徵多項式表示"}
+{"paper_id":"nchu-109-dm_la-A","qno":"2","points":10,"format":"calc","topics":["la.ortho.gs"],"scope":"in","difficulty":2,"summary":"求一個齊次方程所定子空間的正交規範基底","flags":["ocr_garbled"]}
+{"paper_id":"nchu-109-dm_la-A","qno":"3","points":7,"format":"calc","topics":[],"scope":"calculus","difficulty":2,"summary":"求線性聯立微分方程的初值解"}
+{"paper_id":"nchu-109-dm_la-A","qno":"4","points":5,"format":"short","topics":["la.ortho.inner"],"scope":"in","difficulty":2,"summary":"以保內積性判斷是否存在符合指定像的正交變換"}
+{"paper_id":"nchu-109-dm_la-A","qno":"5(a)","points":5,"format":"calc","topics":["la.system.elim","la.space.rank"],"scope":"in","difficulty":2,"summary":"求矩陣的最簡列梯形及秩","flags":["points_split","ocr_garbled"]}
+{"paper_id":"nchu-109-dm_la-A","qno":"5(b)","points":5,"format":"calc","topics":["la.system.matrix"],"scope":"in","difficulty":2,"summary":"求給定矩陣的LU分解","flags":["points_split","ocr_garbled"]}
+{"paper_id":"nchu-109-dm_la-A","qno":"5(c)","points":5,"format":"calc","topics":["la.space.rank"],"scope":"in","difficulty":2,"summary":"由齊次系統求矩陣的零空間","flags":["points_split","ocr_garbled"]}
+{"paper_id":"nchu-109-dm_la-A","qno":"6","points":6,"format":"proof","topics":["la.eigen.power","la.space.space"],"scope":"in","difficulty":2,"summary":"說明題列矩陣如何表示為原矩陣與單位矩陣的線性組合"}
+{"paper_id":"nchu-109-dm_la-A","qno":"7","points":10,"format":"calc","topics":["dm.number.number"],"scope":"in","difficulty":2,"summary":"利用乘冪同餘計算大指數的餘數"}
+{"paper_id":"nchu-109-dm_la-A","qno":"8","points":10,"format":"fill","topics":["dm.set.set"],"scope":"in","difficulty":1,"summary":"列舉一個有限集合的全部子集"}
+{"paper_id":"nchu-109-dm_la-A","qno":"9","points":15,"format":"calc","topics":["dm.misc.other"],"scope":"in","difficulty":2,"summary":"找出無向圖的最小支配集〔缺：圖的支配集〕","flags":["ocr_figure","gap"]}
+{"paper_id":"nchu-109-dm_la-A","qno":"10","points":15,"format":"calc","topics":["dm.algebra.algebra"],"scope":"in","difficulty":2,"summary":"利用子群階數整除性求質數階群的子群大小種類數"}

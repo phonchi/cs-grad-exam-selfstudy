@@ -1,0 +1,22 @@
+{"paper_id": "ntu-113-co_os", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["co.perf.power", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "處理器功耗、電壓頻率調整與漏電功率的敘述判斷", "flags": []}
+{"paper_id": "ntu-113-co_os", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "由各級延遲與指令比例比較管線與非管線的延遲、吞吐量"}
+{"paper_id": "ntu-113-co_os", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache", "co.io.coherence"], "scope": "in", "difficulty": 2, "summary": "三 C 模型、寫入策略、虛擬索引快取與快取一致性協定判斷", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-113-co_os", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "兩種 8 位元浮點格式可表示範圍的比較"}
+{"paper_id": "ntu-113-co_os", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["co.perf.metrics", "co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "閱讀 LLM 訓練基準測試報導，判斷參數容量與平行擴充性"}
+{"paper_id": "ntu-113-co_os", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["co.perf.metrics", "co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "閱讀 MLPerf 報導與圖表，判斷各加速器效能敘述", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-113-co_os", "qno": "7", "points": 10, "format": "mc_multi", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 3, "summary": "依算術密度與 roofline 模型判斷 LLM 晶片的效能瓶頸與改良", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-113-co_os", "qno": "8", "points": 10, "format": "mc_multi", "topics": ["co.io.gpu", "co.perf.metrics"], "scope": "in", "difficulty": 3, "summary": "GPU 超級電腦的記憶體容量、頻寬與互連對 LLM 訓練的限制", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-113-co_os", "qno": "9A", "points": 2, "format": "tf", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "執行緒數量與效能的關係是否必然"}
+{"paper_id": "ntu-113-co_os", "qno": "9B", "points": 2, "format": "tf", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "頁框越少缺頁率是否必然越高"}
+{"paper_id": "ntu-113-co_os", "qno": "9C", "points": 2, "format": "tf", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "時間量子越小平均回復時間是否越長"}
+{"paper_id": "ntu-113-co_os", "qno": "9D", "points": 2, "format": "tf", "topics": ["os.intro.boot"], "scope": "in", "difficulty": 1, "summary": "韌體在 ROM 執行是否比 RAM 快"}
+{"paper_id": "ntu-113-co_os", "qno": "9E", "points": 2, "format": "tf", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "工作集模型是否需要 MMU 支援"}
+{"paper_id": "ntu-113-co_os", "qno": "9F", "points": 2, "format": "tf", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "安全狀態是否不會進入死結"}
+{"paper_id": "ntu-113-co_os", "qno": "9G", "points": 2, "format": "tf", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "內容切換是否通常由硬體指令支援"}
+{"paper_id": "ntu-113-co_os", "qno": "9H", "points": 2, "format": "tf", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "檔案一致性語意中 session semantics 的定義"}
+{"paper_id": "ntu-113-co_os", "qno": "9I", "points": 2, "format": "tf", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "即時排程器是否依即時優先權排程"}
+{"paper_id": "ntu-113-co_os", "qno": "9J", "points": 2, "format": "tf", "topics": ["os.dist.distributed", "os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "兩階段鎖定是否保證可序列化並避免死結", "flags": []}
+{"paper_id": "ntu-113-co_os", "qno": "10", "points": 5, "format": "short", "topics": ["os.storage.io", "os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "滑鼠移動事件中驅動程式的工作、呼叫方式與視窗管理員的通知"}
+{"paper_id": "ntu-113-co_os", "qno": "11", "points": 10, "format": "short", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "說明侵入式鏈結串列在核心中較傳統串列有效率的記憶體理由", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-113-co_os", "qno": "12(a)", "points": 5, "format": "short", "topics": ["os.sched.sched", "os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "RR 排程器如何實作精確的定時搶占與恢復"}
+{"paper_id": "ntu-113-co_os", "qno": "12(b)", "points": 10, "format": "code", "topics": ["os.sched.sched", "os.storage.io"], "scope": "in", "difficulty": 3, "summary": "在 RR 下寫出執行一秒再阻塞一秒的常駐工作虛擬碼", "flags": ["ambiguous_topic"]}

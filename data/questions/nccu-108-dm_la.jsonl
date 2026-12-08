@@ -1,0 +1,18 @@
+{"paper_id": "nccu-108-dm_la", "qno": "1", "points": 6, "format": "proof", "topics": ["dm.logic.prop", "dm.logic.proof"], "scope": "in", "difficulty": 2, "summary": "用消解推論證明合取範式不可滿足"}
+{"paper_id": "nccu-108-dm_la", "qno": "2", "points": 6, "format": "calc", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "求有限集合上指定二元關係的遞移閉包"}
+{"paper_id": "nccu-108-dm_la", "qno": "3", "points": 7, "format": "proof", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "從元素歸屬證明差集與交集、聯集的恆等式"}
+{"paper_id": "nccu-108-dm_la", "qno": "4", "points": 7, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 3, "summary": "由不等規模的河內塔遞迴呼叫估算時間上界"}
+{"paper_id": "nccu-108-dm_la", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["algo.graph.mst", "ds.graph.repr"], "scope": "in", "difficulty": 2, "summary": "由指定起點執行 Prim 並寫出最小生成樹的相鄰矩陣", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 3, "summary": "在指定頂點必為葉節點的限制下求最小生成樹", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "6(a)", "points": 5, "format": "calc", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 3, "summary": "求葉節點有標號的有根與無根二元樹計數關係", "flags": ["ocr_figure", "ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["dm.graph.tree", "dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "推導有標號葉節點的有根二元樹個數公式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "7(a)", "points": 7, "format": "proof", "topics": [], "scope": "security", "difficulty": 3, "summary": "用模數性質證明 RSA 解密能還原原明文", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "7(b)", "points": 7, "format": "calc", "topics": [], "scope": "security", "difficulty": 2, "summary": "由給定 RSA 公鑰與密文求原明文", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "8(a)", "points": 2, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "計算給定矩陣的行列式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "8(b)", "points": 3, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用行列式乘法性質求矩陣乘積的行列式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "8(c)", "points": 5, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用伴隨矩陣恆等式求其行列式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "9", "points": 10, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "求指定線性變換的核空間與其維度", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "10", "points": 10, "format": "calc", "topics": ["algo.other_tech.lp"], "scope": "in", "difficulty": 2, "summary": "在線性限制下求整數目標極值", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "11(a)", "points": 2, "format": "proof", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "推導線性座標變換後共變異數矩陣的公式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "11(b)", "points": 3, "format": "proof", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "證明選用正交特徵向量可使變換後的共變異數矩陣對角化", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-dm_la", "qno": "11(c)", "points": 5, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求主成分座標下對應的共變異數矩陣", "flags": ["ocr_garbled"]}

@@ -1,0 +1,7 @@
+{"paper_id": "nccu-111-ds_algo", "qno": "1", "points": 10, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 3, "summary": "求子問題規模變大且係數小於一的遞迴式的漸近緊界"}
+{"paper_id": "nccu-111-ds_algo", "qno": "2", "points": 25, "format": "code", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "實作單向鏈結串列的初始化、插入、刪除與原地反轉"}
+{"paper_id": "nccu-111-ds_algo", "qno": "3", "points": 15, "format": "code", "topics": ["ds.linear.stack", "ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "以鏈結串列操作實作堆疊的 push、pop 與取頂端值"}
+{"paper_id": "nccu-111-ds_algo", "qno": "4", "points": 10, "format": "design", "topics": ["ds.graph.traversal", "ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "用自訂堆疊操作設計非遞迴的深度優先搜尋"}
+{"paper_id": "nccu-111-ds_algo", "qno": "5", "points": 10, "format": "code", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "設計對撲克牌依點數排序的插入排序並留意穩定性"}
+{"paper_id": "nccu-111-ds_algo", "qno": "6", "points": 10, "format": "calc", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "由相鄰矩陣用 Kruskal 演算法求最小生成樹", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-111-ds_algo", "qno": "7", "points": 20, "format": "design", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 3, "summary": "設計演算法找出圖中所有內部距離小於對外距離的緊緻集合並證明", "flags": ["ocr_garbled"]}

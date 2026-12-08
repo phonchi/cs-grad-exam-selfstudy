@@ -1,0 +1,18 @@
+{"paper_id": "nsysu-112-co", "qno": "1.1", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由命中延遲、失誤延遲與失誤率求平均記憶體延遲"}
+{"paper_id": "nsysu-112-co", "qno": "1.2", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "關聯式快取命中較慢時，失誤率要多低才優於直接映射"}
+{"paper_id": "nsysu-112-co", "qno": "1.3", "points": 5, "format": "calc", "topics": ["co.datapath.branch", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由分支比例、誤判率與誤判懲罰求 CPI"}
+{"paper_id": "nsysu-112-co", "qno": "1.4", "points": 5, "format": "calc", "topics": ["co.datapath.branch", "co.perf.metrics"], "scope": "in", "difficulty": 3, "summary": "時脈加倍的深管線在何種誤判懲罰條件下勝過淺管線"}
+{"paper_id": "nsysu-112-co", "qno": "2.1", "points": 5, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "多通道 DRAM 系統在一段時間內的刷新次數", "flags": []}
+{"paper_id": "nsysu-112-co", "qno": "2.2", "points": 5, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "DRAM 刷新造成的命令匯流排使用率", "flags": []}
+{"paper_id": "nsysu-112-co", "qno": "2.3", "points": 5, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "DRAM 刷新造成的 bank 平均使用率", "flags": []}
+{"paper_id": "nsysu-112-co", "qno": "3.1", "points": 5, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 3, "summary": "無快取且記憶體操作非阻塞時，串列走訪迴圈每次迭代的週期數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-112-co", "qno": "3.2", "points": 5, "format": "calc", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "固定輪轉切換的硬體多執行緒下讓處理器滿載的最少執行緒數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-112-co", "qno": "3.3", "points": 5, "format": "calc", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "資料相依才切換的硬體多執行緒下所需的最少執行緒數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-112-co", "qno": "4.1", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "矩陣乘法迴圈中三個矩陣的重用間隔（存取區域性）"}
+{"paper_id": "nsysu-112-co", "qno": "4.2", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "調換迴圈順序後三個矩陣的重用間隔"}
+{"paper_id": "nsysu-112-co", "qno": "4.3", "points": 5, "format": "design", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "為矩陣乘法加速器選迴圈順序並分配 SRAM 以減少 DRAM 存取", "flags": ["ambiguous_topic"]}
+{"paper_id": "nsysu-112-co", "qno": "5", "points": 15, "format": "short", "topics": ["co.io.coherence"], "scope": "in", "difficulty": 3, "summary": "循序一致性下判斷各暫存器終態是否可能並給出執行順序"}
+{"paper_id": "nsysu-112-co", "qno": "6.1", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由存取序列的命中率反推快取區塊大小"}
+{"paper_id": "nsysu-112-co", "qno": "6.2", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由存取序列的命中率反推快取關聯度"}
+{"paper_id": "nsysu-112-co", "qno": "6.3", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由存取序列的命中率反推快取容量"}
+{"paper_id": "nsysu-112-co", "qno": "6.4", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由存取序列的命中率反推快取替換策略"}

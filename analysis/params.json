@@ -1,0 +1,20 @@
+{
+ "primary_weight": 0.7,
+ "secondary_weight": 0.3,
+ "recent_years": [
+  111,
+  115
+ ],
+ "early_years": [
+  106,
+  110
+ ],
+ "tier_must": 0.5,
+ "tier_common": 0.25,
+ "rising_delta": 0.15,
+ "tiers": [
+  "A",
+  "B",
+  "U"
+ ]
+}

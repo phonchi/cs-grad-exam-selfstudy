@@ -1,0 +1,17 @@
+{"paper_id": "ntnu-107-co_os", "qno": "1(a)", "points": 2, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "將第一個無號八位元二進位數轉換為十進位"}
+{"paper_id": "ntnu-107-co_os", "qno": "1(b)", "points": 2, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "將第二個無號八位元二進位數轉換為十進位"}
+{"paper_id": "ntnu-107-co_os", "qno": "2(a)", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由時脈頻率換算處理器時脈週期時間"}
+{"paper_id": "ntnu-107-co_os", "qno": "2(b)", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由指令數、CPI 與時脈週期計算 CPU 執行時間"}
+{"paper_id": "ntnu-107-co_os", "qno": "3(a)", "points": 10, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "找出算術與儲存指令序列可由前遞解決的資料危障並求總週期數"}
+{"paper_id": "ntnu-107-co_os", "qno": "3(b)", "points": 10, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "找出含 load-use 指令序列的資料危障與前遞並求總週期數"}
+{"paper_id": "ntnu-107-co_os", "qno": "4", "points": 10, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由命中時間、失誤率與失誤懲罰計算平均記憶體存取時間"}
+{"paper_id": "ntnu-107-co_os", "qno": "5(a)", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "簡述二路集合關聯快取的概念"}
+{"paper_id": "ntnu-107-co_os", "qno": "5(b)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "簡述管線處理器的結構危障"}
+{"paper_id": "ntnu-107-co_os", "qno": "6(a)", "points": 5, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "依分段表與虛擬位址格式將第一個虛擬位址轉為實體位址", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-107-co_os", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "依分段表與虛擬位址格式將第二個虛擬位址轉為實體位址", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-107-co_os", "qno": "7(a)", "points": 5, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "給定頁面參考串與頁框數，求 FIFO 頁面置換的缺頁次數"}
+{"paper_id": "ntnu-107-co_os", "qno": "7(b)", "points": 5, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定頁面參考串與頁框數，求 LRU 頁面置換的缺頁次數"}
+{"paper_id": "ntnu-107-co_os", "qno": "8(a)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "給定行程到達與執行時間，求 FCFS 排程的平均等待時間"}
+{"paper_id": "ntnu-107-co_os", "qno": "8(b)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "給定行程到達與執行時間，求輪詢排程的平均等待時間"}
+{"paper_id": "ntnu-107-co_os", "qno": "9", "points": 10, "format": "calc", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "以銀行家演算法找出安全序列以證明系統處於安全狀態", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-107-co_os", "qno": "10", "points": 10, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "繪製行程生命週期的狀態與狀態轉換圖"}

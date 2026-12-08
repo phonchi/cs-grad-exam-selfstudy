@@ -1,0 +1,20 @@
+{"paper_id": "ncu-111-dm_la", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷含兩個量詞的述詞敘述在不同量詞順序下的真假"}
+{"paper_id": "ncu-111-dm_la", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "用鴿籠原理證明存在連續時段恰好進行指定場數的比賽"}
+{"paper_id": "ncu-111-dm_la", "qno": "3", "points": 5, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷 RSA 公鑰系統的正確性基礎、金鑰產生與數位簽章流程", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-111-dm_la", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "判斷連通平面圖的 Euler 公式、邊數上界與非平面判定"}
+{"paper_id": "ncu-111-dm_la", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 2, "summary": "判斷滿 m 元樹的頂點、內部節點與葉節點數量公式"}
+{"paper_id": "ncu-111-dm_la", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["dm.count.basic", "dm.set.set"], "scope": "in", "difficulty": 1, "summary": "計算兩有限集合間函數、一對一、映成與雙射的個數"}
+{"paper_id": "ncu-111-dm_la", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "由述詞滿足的公理判斷其為等價關係、偏序、全序、格或良序"}
+{"paper_id": "ncu-111-dm_la", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 3, "summary": "比較同一遞迴機制在三組參數下的時間複雜度", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-111-dm_la", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "判斷二項式係數恆等式是否成立"}
+{"paper_id": "ncu-111-dm_la", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["dm.count.genfunc", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "用生成函數解二階線性遞迴關係並求封閉式"}
+{"paper_id": "ncu-111-dm_la", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["la.eigen.eigen", "la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "判斷對角矩陣、正規矩陣可對角化及秩與零特徵值的敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-111-dm_la", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["la.sym.definite", "la.sym.spectral"], "scope": "in", "difficulty": 3, "summary": "判斷大型三對角差分矩陣的行列式、分解形式與特徵值正負"}
+{"paper_id": "ncu-111-dm_la", "qno": "13", "points": 5, "format": "mc_single", "topics": ["la.eigen.power", "la.eigen.diag"], "scope": "in", "difficulty": 3, "summary": "已知矩陣的五次方反求原矩陣及其行列式"}
+{"paper_id": "ncu-111-dm_la", "qno": "14", "points": 5, "format": "mc_single", "topics": ["la.system.elim", "la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "討論含參數線性系統的解數，並求另一超定系統的最小平方解"}
+{"paper_id": "ncu-111-dm_la", "qno": "15", "points": 5, "format": "mc_single", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "計算兩個矩陣的行列式並求其比值範圍"}
+{"paper_id": "ncu-111-dm_la", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "判斷相似矩陣的行列式、特徵向量與冪次是否保持相似"}
+{"paper_id": "ncu-111-dm_la", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["la.eigen.eigen", "la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "判斷實方陣特徵值與可逆性、可對角化、對稱性的關係"}
+{"paper_id": "ncu-111-dm_la", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["la.ortho.inner", "la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "判斷行向量集合與其正交補集的子空間性質及 QR 分解條件"}
+{"paper_id": "ncu-111-dm_la", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "辨認哪些術語與最小平方問題無關"}
+{"paper_id": "ncu-111-dm_la", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求二階對稱矩陣的譜分解並判斷哪些數值不在分解矩陣中"}

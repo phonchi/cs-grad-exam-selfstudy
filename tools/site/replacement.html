@@ -1,0 +1,12 @@
+<div class="viz-panel" id="replacement">
+  <h4>頁面置換</h4>
+  <p class="muted small">頁框初始為空。用逗號或空格分隔頁碼，再逐步查看命中、缺頁與淘汰結果。</p>
+  <form class="sim-form">
+    <label>置換策略<select name="policy"><option>FIFO</option><option>LRU</option><option>OPT</option></select></label>
+    <label>頁框數<input name="frames" type="number" min="1" max="16" value="3" required></label>
+    <label class="full">頁面參考串<textarea name="references" rows="2" spellcheck="false" required>7 0 1 2 0 3 0 4 2 3 0 3 2</textarea></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">模擬置換</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>

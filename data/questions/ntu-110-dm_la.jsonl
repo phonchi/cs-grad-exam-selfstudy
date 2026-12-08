@@ -1,0 +1,11 @@
+{"paper_id":"ntu-110-dm_la","qno":"1","points":10,"format":"fill","topics":["dm.graph.bipartite"],"scope":"in","difficulty":1,"summary":"判定二分圖的環長限制及所需顏色數"}
+{"paper_id":"ntu-110-dm_la","qno":"2","points":10,"format":"fill","topics":["dm.count.recurrence"],"scope":"in","difficulty":2,"summary":"從分拆型遞迴關係求對數成長率","flags":["ocr_garbled"]}
+{"paper_id":"ntu-110-dm_la","qno":"3","points":10,"format":"fill","topics":["dm.count.special"],"scope":"in","difficulty":3,"summary":"計算隨機漫步在指定步數首次回原點的路徑數","flags":["ocr_garbled"]}
+{"paper_id":"ntu-110-dm_la","qno":"4","points":10,"format":"fill","topics":["dm.count.basic"],"scope":"in","difficulty":2,"summary":"將二項係數的連續和化為單一二項係數","flags":["ocr_garbled"]}
+{"paper_id":"ntu-110-dm_la","qno":"5","points":10,"format":"proof","topics":["dm.algebra.algebra"],"scope":"in","difficulty":2,"summary":"證明有限群階數可被子群階數整除"}
+{"paper_id":"ntu-110-dm_la","qno":"6(a)","points":5,"format":"calc","topics":["la.space.space"],"scope":"in","difficulty":2,"summary":"依子空間維度條件求交集維度","flags":["ocr_garbled"]}
+{"paper_id":"ntu-110-dm_la","qno":"6(b)","points":5,"format":"calc","topics":["la.space.rank","la.space.transform"],"scope":"in","difficulty":2,"summary":"求對稱矩陣到多項式的線性映射之秩"}
+{"paper_id":"ntu-110-dm_la","qno":"7","points":10,"format":"calc","topics":["la.eigen.diag","la.system.matrix"],"scope":"in","difficulty":2,"summary":"由極小多項式表示反矩陣"}
+{"paper_id":"ntu-110-dm_la","qno":"8","points":10,"format":"calc","topics":["la.det.det"],"scope":"in","difficulty":2,"summary":"解分塊矩陣的行列式為零的方程"}
+{"paper_id":"ntu-110-dm_la","qno":"9","points":10,"format":"mc_multi","topics":["la.system.matrix","la.space.space"],"scope":"in","difficulty":2,"summary":"判斷可逆性、子空間、矩陣分解及秩等性質","flags":["ambiguous_topic"]}
+{"paper_id":"ntu-110-dm_la","qno":"10","points":10,"format":"mc_multi","topics":["la.eigen.diag","la.eigen.eigen"],"scope":"in","difficulty":2,"summary":"判斷對角化、特徵值、線性及行列式性質","flags":["ambiguous_topic"]}

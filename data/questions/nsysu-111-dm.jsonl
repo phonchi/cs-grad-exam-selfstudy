@@ -1,0 +1,10 @@
+{"paper_id": "nsysu-111-dm", "qno": "1", "points": 10, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "用鴿籠原理證明有上界的正整數集合其子集合和必有重複"}
+{"paper_id": "nsysu-111-dm", "qno": "2", "points": 10, "format": "design", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 2, "summary": "畫出辨識指定語言的有限狀態機狀態圖", "flags": []}
+{"paper_id": "nsysu-111-dm", "qno": "3", "points": 10, "format": "calc", "topics": ["dm.set.relation", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "正因數集合上整除關係所含的序對個數"}
+{"paper_id": "nsysu-111-dm", "qno": "4", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "正整數的迴文式分割中以指定數開頭的個數"}
+{"paper_id": "nsysu-111-dm", "qno": "5(a)", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 3, "summary": "隨機三進位序列中兩種數字皆出現偶數次的機率"}
+{"paper_id": "nsysu-111-dm", "qno": "5(b)", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 3, "summary": "隨機三進位序列中各數字出現次數滿足指定奇偶的機率"}
+{"paper_id": "nsysu-111-dm", "qno": "6(a)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "不含連續 0 的二元字串個數，建立並解遞迴"}
+{"paper_id": "nsysu-111-dm", "qno": "6(b)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "不含連續 1 且以 0 結尾的二元字串個數，建立並解遞迴"}
+{"paper_id": "nsysu-111-dm", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "解二階線性遞迴定義的機率序列並求首次低於門檻的時間", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-111-dm", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "相異物品放入相異容器的方法數"}

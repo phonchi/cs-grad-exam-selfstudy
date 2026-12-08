@@ -1,0 +1,26 @@
+{"paper_id": "nchu-114-ds_algo-A", "qno": "1", "points": 3, "format": "mc_single", "topics": ["ds.sort.linear"], "scope": "in", "difficulty": 1, "summary": "哪個排序法屬於非比較式排序"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "2", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "哪個排序法的最壞時間複雜度最佳"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "3", "points": 3, "format": "mc_single", "topics": ["algo.dp.design", "algo.dp.knapsack"], "scope": "in", "difficulty": 1, "summary": "有限資源下求最大價值應選用哪種演算法技巧"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "4", "points": 3, "format": "mc_single", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 1, "summary": "含負權邊的單源最短路徑應使用哪個演算法"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "5", "points": 3, "format": "mc_single", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "NP-complete、NP-hard 與停機問題的敘述判斷"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "6", "points": 3, "format": "mc_single", "topics": ["algo.other_tech.string"], "scope": "in", "difficulty": 1, "summary": "哪個字串比對演算法利用雜湊"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "7", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "合併排序後的陣列結果"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "8", "points": 3, "format": "mc_single", "topics": ["algo.dp.knapsack"], "scope": "in", "difficulty": 2, "summary": "以 DP 求 0/1 背包的最大總價值"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "9", "points": 3, "format": "mc_single", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "DFS 如何以 back edge 偵測圖中的環"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "10", "points": 3, "format": "mc_single", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "DAG 拓樸排序的性質判斷"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "11", "points": 3, "format": "mc_single", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "陣列實作堆疊中哪個操作為常數時間"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "12", "points": 3, "format": "mc_single", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "雙向鏈結串列相對單向的主要優點"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "13", "points": 3, "format": "mc_single", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "平衡 BST 中哪個元素搜尋時間最短"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "14", "points": 3, "format": "mc_single", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "文字編輯器 undo 功能最適合的資料結構"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "15", "points": 3, "format": "mc_single", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 1, "summary": "線性探查負載因子接近 1 時的效能影響"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "16", "points": 3, "format": "mc_single", "topics": ["ds.tree.btree"], "scope": "in", "difficulty": 1, "summary": "插入已滿的 B 樹節點時先進行的操作"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "17", "points": 3, "format": "mc_single", "topics": ["ds.tree.redblack"], "scope": "in", "difficulty": 1, "summary": "紅黑樹插入的時間複雜度"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "18", "points": 3, "format": "mc_single", "topics": ["ds.tree.redblack"], "scope": "in", "difficulty": 1, "summary": "紅黑樹插入後恢復性質所用的操作"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "19", "points": 3, "format": "mc_single", "topics": ["ds.linear.queue"], "scope": "in", "difficulty": 1, "summary": "陣列環狀佇列判斷已滿的條件"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "20", "points": 3, "format": "mc_single", "topics": ["ds.graph.traversal", "ds.linear.queue"], "scope": "in", "difficulty": 1, "summary": "BFS 通常使用哪種資料結構實作"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "II-1", "points": 5, "format": "calc", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 1, "summary": "以貪婪法求活動選擇問題可排入的最多活動數", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "II-2", "points": 5, "format": "calc", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "泡沫排序執行兩回合後的陣列"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "II-3", "points": 5, "format": "calc", "topics": ["ds.tree.bst", "ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "建 BST 後刪除節點並求後序走訪"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "II-4", "points": 5, "format": "calc", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 1, "summary": "以 Kruskal 演算法求給定圖的 MST 總成本", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "II-5", "points": 10, "format": "short", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "說明 min-heap 插入新元素的逐步上浮過程"}
+{"paper_id": "nchu-114-ds_algo-A", "qno": "II-6", "points": 10, "format": "design", "topics": ["ds.basic.array", "algo.analysis.amortized"], "scope": "in", "difficulty": 2, "summary": "設計可動態成長的陣列容器並說明記憶體管理", "flags": ["ocr_garbled"]}

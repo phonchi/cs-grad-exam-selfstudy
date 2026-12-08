@@ -1,0 +1,12 @@
+{"paper_id": "ntnu-115-co_os", "qno": "1", "points": 10, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "說明硬體須提供哪些機制來保護作業系統核心"}
+{"paper_id": "ntnu-115-co_os", "qno": "2", "points": 10, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "用一句話說明檔案系統中 inode 的角色"}
+{"paper_id": "ntnu-115-co_os", "qno": "3", "points": 15, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "三個到達時間不同的工作以 RR 排程，求平均周轉時間"}
+{"paper_id": "ntnu-115-co_os", "qno": "4", "points": 15, "format": "calc", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 3, "summary": "依記憶體傾印走訪兩層頁表，把虛擬位址轉成實體位址", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-115-co_os", "qno": "5", "points": 10, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "CPI 上升下要縮短執行時間，求兩處理器所需時脈頻率"}
+{"paper_id": "ntnu-115-co_os", "qno": "6(a)", "points": 5, "format": "calc", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 1, "summary": "追蹤 MIPS 左移與 or 指令後暫存器的內容"}
+{"paper_id": "ntnu-115-co_os", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 1, "summary": "追蹤 MIPS 右移與 andi 指令後暫存器的內容"}
+{"paper_id": "ntnu-115-co_os", "qno": "7(a)", "points": 5, "format": "short", "topics": ["co.arith.int"], "scope": "in", "difficulty": 2, "summary": "乘除法共用硬體中，乘數放在哪個暫存器與移位方向", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-115-co_os", "qno": "7(b)", "points": 5, "format": "short", "topics": ["co.arith.int"], "scope": "in", "difficulty": 2, "summary": "乘除法共用硬體中，商數放在哪個暫存器與移位方向", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-115-co_os", "qno": "8", "points": 10, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "依各元件延遲求只支援條件分支的資料路徑最短週期時間", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-115-co_os", "qno": "9(a)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "給定快取容量與區塊大小，求直接映射快取的 tag 位元數"}
+{"paper_id": "ntnu-115-co_os", "qno": "9(b)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "求直接映射快取含 tag 與 valid 的總位元數"}

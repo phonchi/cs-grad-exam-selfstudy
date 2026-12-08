@@ -1,0 +1,23 @@
+{"paper_id": "nsysu-109-co", "qno": "1.1", "points": 2, "format": "calc", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "計算 32 位元系統可定址的最大實體記憶體容量", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-109-co", "qno": "1.2", "points": 2, "format": "calc", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "扣除未映射高位元位址區段後求單一行程最大虛擬記憶體容量", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-109-co", "qno": "1.3", "points": 2, "format": "calc", "topics": ["os.memory.alloc", "co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "依虛擬記憶體容量與分頁大小計算每個行程可用的虛擬分頁數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-109-co", "qno": "1.4", "points": 2, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "計算單層分頁表所需的總記憶體大小"}
+{"paper_id": "nsysu-109-co", "qno": "1.5", "points": 2, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "在分頁表總空間上限內求兩層分頁表可使用的第二層分頁表數量"}
+{"paper_id": "nsysu-109-co", "qno": "2.1", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由各類指令比例與延遲週期計算處理器平均 CPI"}
+{"paper_id": "nsysu-109-co", "qno": "2.2", "points": 4, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "將加法指令置換為同延遲減法指令後計算新 CPI"}
+{"paper_id": "nsysu-109-co", "qno": "2.3", "points": 4, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "移除最長延遲指令並以最短延遲指令加上額外週期替代後計算 CPI"}
+{"paper_id": "nsysu-109-co", "qno": "2.4", "points": 4, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "縮短除法延遲並增加分支延遲後重新計算處理器 CPI"}
+{"paper_id": "nsysu-109-co", "qno": "3.1", "points": 5, "format": "calc", "topics": ["co.io.multicore", "co.perf.metrics"], "scope": "in", "difficulty": 3, "summary": "結合 Pollack 法則與 Amdahl 定律求大小核異質多核最佳配置之加速比"}
+{"paper_id": "nsysu-109-co", "qno": "3.2", "points": 5, "format": "calc", "topics": ["co.io.multicore", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "計算相同晶片面積配置為同質多小核處理器時的程式加速比"}
+{"paper_id": "nsysu-109-co", "qno": "4.1", "points": 4, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "追蹤分頁參考序列計算採用 LRU 替換之 TLB 的命中率"}
+{"paper_id": "nsysu-109-co", "qno": "4.2", "points": 3, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "追蹤分頁參考序列後寫出 TLB 最終保留的三個項目"}
+{"paper_id": "nsysu-109-co", "qno": "4.3", "points": 8, "format": "calc", "topics": ["os.memory.replacement", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "追蹤分頁參考序列於 LRU 分頁替換後寫出各實體頁框最終內容"}
+{"paper_id": "nsysu-109-co", "qno": "5.1", "points": 5, "format": "calc", "topics": ["co.datapath.pipeline", "co.datapath.branch"], "scope": "in", "difficulty": 1, "summary": "由七級管線分支解析級數計算每次分支預測錯誤浪費的指令數"}
+{"paper_id": "nsysu-109-co", "qno": "5.2", "points": 5, "format": "calc", "topics": ["co.datapath.branch", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "以正確路徑指令數與分支預測準確率表達處理器總擷取指令數"}
+{"paper_id": "nsysu-109-co", "qno": "5.3", "points": 5, "format": "calc", "topics": ["co.datapath.branch", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "改採雙路徑擷取執行時推導總擷取指令數對 N 的函數"}
+{"paper_id": "nsysu-109-co", "qno": "6", "points": 10, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由三路組關聯寫回式真 LRU 快取的標籤儲存總位元數反求區塊大小"}
+{"paper_id": "nsysu-109-co", "qno": "7", "points": 10, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 3, "summary": "依 DRAM 列緩衝與 FR-FCFS 排程反求最少 bank 數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-109-co", "qno": "8.1", "points": 4, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "列舉靜態指令排程的兩項缺點"}
+{"paper_id": "nsysu-109-co", "qno": "8.2", "points": 4, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "列舉動態指令排程的兩項缺點"}
+{"paper_id": "nsysu-109-co", "qno": "8.3", "points": 4, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "說明動態排程克服靜態排程缺點的兩種機制及其作用"}
+{"paper_id": "nsysu-109-co", "qno": "8.4", "points": 3, "format": "short", "topics": ["co.datapath.ilp", "co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "列舉亂序執行期間可能發生的資料相依類型"}

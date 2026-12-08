@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>各校考試輪廓｜資工所考古題衝刺站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(2rem, 6vw, 4.5rem) 0 1.35rem; }
+.page-head h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.section-note { max-width: 49rem; margin-bottom: 1.8rem; color: var(--muted); }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td, .papers-table td:nth-child(n+4) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.subject-heat th:first-child { min-width: 8.25rem; width: 25%; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: #d0cfdb; }
+.heat[data-level="2"] { background: #a6abc4; }
+.heat[data-level="3"] { background: #7885ae; }
+.heat[data-level="4"] { background: #526396; color: #fff; }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.ranking { margin: 0; padding: 0; list-style: none; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(16rem, 4fr) minmax(6rem, 1.3fr) repeat(5, minmax(3rem, 1fr));
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--card-border);
+  border-top: 0;
+  background: var(--card);
+  font-size: .88rem;
+}
+.rank-head { background: var(--accent2); color: #fff; border: 0; border-radius: 8px 8px 0 0; font-size: .85rem; }
+.rank-row:last-child { border-radius: 0 0 8px 8px; }
+.rank-name a { font-weight: 600; }
+.rank-name small { display: block; color: var(--muted); font-size: .76rem; }
+.rank-rate strong, .rank-number { font-family: var(--mono); }
+.mobile-label { display: none; }
+.bar { display: block; height: .31rem; border-radius: 1rem; background: var(--card-border); margin-top: .2rem; }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent2); }
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+.school-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.7rem; }
+.school-grid > div { min-width: 0; }
+.school-note { color: var(--accent2); font-weight: 600; }
+.method-list { margin: 1.2rem 0; }
+.method-list dt { font-weight: 700; color: var(--accent2); }
+.method-list dd { margin: 0 0 .65rem; max-width: 48rem; }
+.limitations { padding-left: 1.35rem; }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { overflow-x: auto; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+.practice { margin-top: 1rem; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.week-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.week-grid .info-card { padding: .85rem 1rem; }
+.week-grid ul { list-style: none; margin: .55rem 0 0; padding: 0; }
+.week-grid li { display: flex; align-items: baseline; gap: .45rem; margin: .35rem 0; }
+.week-grid input { align-self: start; margin: .35rem 0 0; }
+.week-grid label { cursor: pointer; }
+.week-grid a { margin-left: .34rem; font-size: .78rem; white-space: nowrap; }
+.week-grid .dates { font: 400 .82rem var(--mono); color: var(--muted); margin-top: .25rem; }
+
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 960px) {
+  .masthead-inner { flex-wrap: wrap; justify-content: flex-start; gap: .2rem 1rem; padding-block: .55rem; }
+}
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .rank-head { display: none; }
+  .rank-row, .rank-row:last-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .42rem .6rem;
+    margin-bottom: .5rem;
+    border: 1px solid var(--card-border);
+    border-radius: 7px;
+  }
+  .rank-name { grid-column: 1 / -1; }
+  .rank-rate { grid-column: span 2; }
+  .rank-rate strong::before { content: "出現率 "; font: 500 .77rem var(--sans); color: var(--muted); }
+  .mobile-label { display: block; font: 500 .73rem var(--sans); color: var(--muted); }
+  .school-grid, .week-grid { grid-template-columns: 1fr; }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+  .papers-table { min-width: 34rem; }
+}
+@media (max-width: 450px) {
+  .site-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; gap: .2rem; }
+  .site-nav a { font-size: .76rem; padding: .42rem .04rem; }
+  .toc { margin-bottom: 1.55rem; }
+  .toc a { font-size: .83rem; padding: .33rem .38rem; }
+  .section-head label { margin-bottom: .4rem; }
+  .section-head select { font-size: .87rem; }
+  #top-topics th, #top-topics td { font-size: .74rem; padding-inline: .29rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {ignoreHtmlClass: 'lazy-math'},
+      startup: {typeset: false}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-schools">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">資工所考古題衝刺站</a>
+      <nav class="site-nav" aria-label="網站導覽"><a href="index.html">總覽</a><a href="ds.html">資結</a><a href="algo.html">演算法</a><a href="co.html">計組</a><a href="os.html">作業系統</a><a href="dm.html">離散</a><a href="la.html">線代</a><a href="schools.html" aria-current="page">各校</a><a href="quiz.html">混題自測</a><a href="sources.html">來源</a></nav>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>各校考試輪廓</h1>
+      <p>考科、配分、題型和各校偏好的考點</p>
+    </header>
+    <nav class="toc" aria-label="本頁導覽"><a href="#ccu">中正</a><a href="#nccu">政大</a><a href="#nchu">中興</a><a href="#ncu">中央</a><a href="#nsysu">中山</a><a href="#ntnu">臺師大</a><a href="#ntu">臺大</a><a href="#ntut">北科</a></nav>
+    
+<p class="section-note">考科依已標註試卷的科目歸類。配分包含跨科考點，以該校試卷總分為分母。題型以六科範圍內的標註題數計算；偏好考點按該校出現率高於全體的差距排序。</p>
+
+<section id="ccu">
+  <h2>中正</h2>
+  <p class="muted">已標註 30 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、演算法、計算機組織、作業系統、離散數學、線性代數</p>
+  
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>9%</td><td>10</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>9%</td><td>10</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>17%</td><td>10</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>16%</td><td>10</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>17%</td><td>10</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>17%</td><td>10</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 15%</strong> · 程式設計 15%、資安 0%、網路 0%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">計算</th><td>191</td><td>35%</td></tr><tr><th scope="row">單選</th><td>147</td><td>27%</td></tr><tr><th scope="row">簡答</th><td>79</td><td>14%</td></tr><tr><th scope="row">多選</th><td>34</td><td>6%</td></tr><tr><th scope="row">是非</th><td>33</td><td>6%</td></tr><tr><th scope="row">填充</th><td>31</td><td>6%</td></tr><tr><th scope="row">證明</th><td>27</td><td>5%</td></tr><tr><th scope="row">程式</th><td>7</td><td>1%</td></tr><tr><th scope="row">設計</th><td>2</td><td>0%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="dm.html#dm.graph.isomorphism">圖同構、補圖、自補圖</a></th><td>60%（6/10）</td><td>14%</td></tr><tr><th scope="row"><a href="os.html#os.storage.fs">檔案系統實作（配置方式、目錄、空閒空間管理）</a></th><td>90%（9/10）</td><td>49%</td></tr><tr><th scope="row"><a href="la.html#la.space.space">向量空間、子空間、基底與維度</a></th><td>80%（8/10）</td><td>44%</td></tr><tr><th scope="row"><a href="dm.html#dm.graph.basic">圖的基本性質、度數與握手定理</a></th><td>70%（7/10）</td><td>35%</td></tr><tr><th scope="row"><a href="algo.html#algo.graph.traversal">BFS／DFS 應用（拓樸排序、強連通元件、雙連通、關節點）</a></th><td>80%（8/10）</td><td>49%</td></tr></tbody></table></div>
+</section>
+<section id="nccu">
+  <h2>政大</h2>
+  <p class="muted">已標註 30 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、演算法、作業系統、離散數學、線性代數</p>
+  <p class="school-note">政大不考計組。其他試卷仍可能出現計組觀念。</p>
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>16%</td><td>10</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>19%</td><td>10</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>3%</td><td>0</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>29%</td><td>10</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>15%</td><td>10</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>13%</td><td>10</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 5%</strong> · 機率 2%、資安 2%、其他 1%、程式設計 0%、網路 0%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">單選</th><td>366</td><td>61%</td></tr><tr><th scope="row">計算</th><td>87</td><td>14%</td></tr><tr><th scope="row">簡答</th><td>76</td><td>13%</td></tr><tr><th scope="row">設計</th><td>25</td><td>4%</td></tr><tr><th scope="row">證明</th><td>22</td><td>4%</td></tr><tr><th scope="row">程式</th><td>12</td><td>2%</td></tr><tr><th scope="row">是非</th><td>10</td><td>2%</td></tr><tr><th scope="row">多選</th><td>2</td><td>0%</td></tr><tr><th scope="row">填充</th><td>1</td><td>0%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="os.html#os.security.virtualization">虛擬化、容器與隔離機制</a></th><td>70%（7/10）</td><td>23%</td></tr><tr><th scope="row"><a href="os.html#os.sync.semaphore">號誌、互斥鎖、監視器與經典同步問題</a></th><td>80%（8/10）</td><td>37%</td></tr><tr><th scope="row"><a href="os.html#os.storage.ssd">SSD（FTL、TRIM、寫入放大、磨耗平均）</a></th><td>50%（5/10）</td><td>9%</td></tr><tr><th scope="row"><a href="os.html#os.intro.structure">OS 結構、系統呼叫、雙模式、中斷</a></th><td>90%（9/10）</td><td>49%</td></tr><tr><th scope="row"><a href="os.html#os.memory.demand_paging">需求分頁、缺頁處理、有效存取時間、工作集與 thrashing</a></th><td>90%（9/10）</td><td>54%</td></tr></tbody></table></div>
+</section>
+<section id="nchu">
+  <h2>中興</h2>
+  <p class="muted">已標註 21 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、演算法、計算機組織、作業系統、離散數學、線性代數</p>
+  
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>14%</td><td>9</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>10%</td><td>9</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>18%</td><td>9</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>14%</td><td>9</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>19%</td><td>9</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>21%</td><td>9</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 4%</strong> · 程式設計 2%、其他 1%、網路 0%、機率 0%、資安 0%、微積分 0%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">單選</th><td>196</td><td>38%</td></tr><tr><th scope="row">計算</th><td>113</td><td>22%</td></tr><tr><th scope="row">是非</th><td>91</td><td>18%</td></tr><tr><th scope="row">多選</th><td>51</td><td>10%</td></tr><tr><th scope="row">填充</th><td>24</td><td>5%</td></tr><tr><th scope="row">簡答</th><td>23</td><td>4%</td></tr><tr><th scope="row">程式</th><td>8</td><td>2%</td></tr><tr><th scope="row">證明</th><td>8</td><td>2%</td></tr><tr><th scope="row">設計</th><td>3</td><td>1%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="la.html#la.eigen.diag">對角化、Jordan 形式、Cayley-Hamilton</a></th><td>89%（8/9）</td><td>46%</td></tr><tr><th scope="row"><a href="ds.html#ds.basic.array">陣列、多維陣列定址、稀疏矩陣</a></th><td>56%（5/9）</td><td>13%</td></tr><tr><th scope="row"><a href="la.html#la.system.matrix">矩陣運算、反矩陣、LU 分解</a></th><td>89%（8/9）</td><td>47%</td></tr><tr><th scope="row"><a href="la.html#la.sym.definite">正定矩陣、二次型、Cholesky</a></th><td>56%（5/9）</td><td>17%</td></tr><tr><th scope="row"><a href="co.html#co.arith.int">整數表示與運算（補數、溢位、加法器、乘除法）</a></th><td>67%（6/9）</td><td>30%</td></tr></tbody></table></div>
+</section>
+<section id="ncu">
+  <h2>中央</h2>
+  <p class="muted">已標註 30 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、演算法、計算機組織、作業系統、離散數學、線性代數</p>
+  
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>15%</td><td>10</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>21%</td><td>10</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>17%</td><td>10</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>15%</td><td>10</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>15%</td><td>10</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>17%</td><td>10</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 2%</strong> · 網路 1%、資安 0%、程式設計 0%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">多選</th><td>408</td><td>66%</td></tr><tr><th scope="row">單選</th><td>102</td><td>17%</td></tr><tr><th scope="row">是非</th><td>65</td><td>11%</td></tr><tr><th scope="row">設計</th><td>18</td><td>3%</td></tr><tr><th scope="row">程式</th><td>9</td><td>1%</td></tr><tr><th scope="row">計算</th><td>6</td><td>1%</td></tr><tr><th scope="row">證明</th><td>6</td><td>1%</td></tr><tr><th scope="row">簡答</th><td>4</td><td>1%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html#ds.hash.open_addressing">開放定址（線性／平方探查、雙重雜湊、刪除）</a></th><td>80%（8/10）</td><td>33%</td></tr><tr><th scope="row"><a href="algo.html#algo.other_tech.backtrack">回溯與分支界限</a></th><td>50%（5/10）</td><td>9%</td></tr><tr><th scope="row"><a href="algo.html#algo.analysis.recurrence">遞迴式求解（主定理、代換法、遞迴樹）</a></th><td>90%（9/10）</td><td>51%</td></tr><tr><th scope="row"><a href="dm.html#dm.set.relation">關係、等價關係、偏序、Hasse 圖、格</a></th><td>90%（9/10）</td><td>53%</td></tr><tr><th scope="row"><a href="la.html#la.ortho.gs">Gram-Schmidt 與 QR 分解</a></th><td>70%（7/10）</td><td>34%</td></tr></tbody></table></div>
+</section>
+<section id="nsysu">
+  <h2>中山</h2>
+  <p class="muted">已標註 30 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、計算機組織、作業系統、離散數學</p>
+  <p class="school-note">中山甲組不考線代，演算法觀念偶爾見於其他試卷。</p>
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>10%</td><td>10</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>2%</td><td>0</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>33%</td><td>10</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>18%</td><td>10</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>34%</td><td>10</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>0%</td><td>0</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 2%</strong> · 程式設計 2%、資安 0%、機率 0%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">計算</th><td>270</td><td>52%</td></tr><tr><th scope="row">簡答</th><td>154</td><td>30%</td></tr><tr><th scope="row">填充</th><td>36</td><td>7%</td></tr><tr><th scope="row">證明</th><td>26</td><td>5%</td></tr><tr><th scope="row">是非</th><td>15</td><td>3%</td></tr><tr><th scope="row">程式</th><td>7</td><td>1%</td></tr><tr><th scope="row">設計</th><td>7</td><td>1%</td></tr><tr><th scope="row">單選</th><td>5</td><td>1%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="dm.html#dm.count.genfunc">生成函數</a></th><td>100%（10/10）</td><td>40%</td></tr><tr><th scope="row"><a href="os.html#os.storage.fs">檔案系統實作（配置方式、目錄、空閒空間管理）</a></th><td>90%（9/10）</td><td>49%</td></tr><tr><th scope="row"><a href="co.html#co.io.multicore">多核心與多處理器架構、平行效能</a></th><td>60%（6/10）</td><td>20%</td></tr><tr><th scope="row"><a href="os.html#os.storage.disk">磁碟排程、RAID 與大量儲存</a></th><td>80%（8/10）</td><td>41%</td></tr><tr><th scope="row"><a href="ds.html#ds.basic.recursion">遞迴與遞迴程式追蹤</a></th><td>60%（6/10）</td><td>24%</td></tr></tbody></table></div>
+</section>
+<section id="ntnu">
+  <h2>臺師大</h2>
+  <p class="muted">已標註 30 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、演算法、計算機組織、作業系統、離散數學、線性代數</p>
+  
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>13%</td><td>10</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>18%</td><td>10</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>18%</td><td>10</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>15%</td><td>10</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>16%</td><td>10</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>17%</td><td>10</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 2%</strong> · 程式設計 1%、機率 1%、資安 0%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">計算</th><td>265</td><td>50%</td></tr><tr><th scope="row">簡答</th><td>151</td><td>29%</td></tr><tr><th scope="row">單選</th><td>34</td><td>6%</td></tr><tr><th scope="row">證明</th><td>24</td><td>5%</td></tr><tr><th scope="row">程式</th><td>19</td><td>4%</td></tr><tr><th scope="row">填充</th><td>17</td><td>3%</td></tr><tr><th scope="row">多選</th><td>12</td><td>2%</td></tr><tr><th scope="row">設計</th><td>6</td><td>1%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="co.html#co.arith.int">整數表示與運算（補數、溢位、加法器、乘除法）</a></th><td>90%（9/10）</td><td>30%</td></tr><tr><th scope="row"><a href="co.html#co.perf.metrics">效能指標（CPI、MIPS、執行時間）與 Amdahl 定律</a></th><td>100%（10/10）</td><td>64%</td></tr><tr><th scope="row"><a href="algo.html#algo.graph.traversal">BFS／DFS 應用（拓樸排序、強連通元件、雙連通、關節點）</a></th><td>80%（8/10）</td><td>49%</td></tr><tr><th scope="row"><a href="ds.html#ds.graph.traversal">BFS、DFS、連通元件</a></th><td>60%（6/10）</td><td>29%</td></tr><tr><th scope="row"><a href="dm.html#dm.number.number">整除、同餘、GCD、模反元素、中國餘數定理</a></th><td>90%（9/10）</td><td>60%</td></tr></tbody></table></div>
+</section>
+<section id="ntu">
+  <h2>臺大</h2>
+  <p class="muted">已標註 30 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、演算法、計算機組織、作業系統、離散數學、線性代數</p>
+  
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>14%</td><td>10</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>19%</td><td>10</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>16%</td><td>10</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>16%</td><td>10</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>18%</td><td>10</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>17%</td><td>10</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 1%</strong> · 資安 0%、其他 0%、程式設計 0%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">單選</th><td>151</td><td>29%</td></tr><tr><th scope="row">多選</th><td>105</td><td>20%</td></tr><tr><th scope="row">填充</th><td>73</td><td>14%</td></tr><tr><th scope="row">簡答</th><td>67</td><td>13%</td></tr><tr><th scope="row">計算</th><td>51</td><td>10%</td></tr><tr><th scope="row">是非</th><td>32</td><td>6%</td></tr><tr><th scope="row">設計</th><td>17</td><td>3%</td></tr><tr><th scope="row">證明</th><td>15</td><td>3%</td></tr><tr><th scope="row">程式</th><td>14</td><td>3%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="os.html#os.sched.rt">即時排程（RM、EDF）</a></th><td>50%（5/10）</td><td>15%</td></tr><tr><th scope="row"><a href="dm.html#dm.count.recurrence">遞迴關係求解</a></th><td>100%（10/10）</td><td>65%</td></tr><tr><th scope="row"><a href="os.html#os.storage.io">核心 I/O 子系統（阻塞／非阻塞 I/O、緩衝、spooling、驅動）</a></th><td>50%（5/10）</td><td>18%</td></tr><tr><th scope="row"><a href="dm.html#dm.count.basic">基本計數、排列組合、鴿籠原理</a></th><td>100%（10/10）</td><td>69%</td></tr><tr><th scope="row"><a href="co.html#co.io.multicore">多核心與多處理器架構、平行效能</a></th><td>50%（5/10）</td><td>20%</td></tr></tbody></table></div>
+</section>
+<section id="ntut">
+  <h2>北科</h2>
+  <p class="muted">已標註 10 份 · 106、107、108、109、110、111、112、113、114、115 學年</p>
+  <p><strong>試卷標記科目</strong>　資料結構、演算法、計算機組織、作業系統、離散數學</p>
+  <p class="school-note">北科計概含網路與資安。卷名的科目標記與實際題目範圍可能不同。</p>
+  <div class="school-grid">
+    <div><h3>配分比重</h3><div class="table-scroll" tabindex="0" role="region" aria-label="各科配分比重"><table class="cmp-table "><thead><tr><th scope="col">科目</th><th scope="col">配分</th><th scope="col">考次</th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資料結構</a></th><td>12%</td><td>9</td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td>17%</td><td>9</td></tr><tr><th scope="row"><a href="co.html">計算機組織</a></th><td>25%</td><td>10</td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td>18%</td><td>10</td></tr><tr><th scope="row"><a href="dm.html">離散數學</a></th><td>4%</td><td>3</td></tr><tr><th scope="row"><a href="la.html">線性代數</a></th><td>0%</td><td>0</td></tr></tbody></table></div>
+    <p class="small"><strong>範圍外 25%</strong> · 網路 17%、資安 8%</p></div>
+    <div><h3>題型分布</h3><div class="table-scroll" tabindex="0" role="region" aria-label="範圍內題型分布"><table class="cmp-table "><thead><tr><th scope="col">題型</th><th scope="col">題數</th><th scope="col">占比</th></tr></thead><tbody><tr><th scope="row">是非</th><td>86</td><td>33%</td></tr><tr><th scope="row">計算</th><td>62</td><td>24%</td></tr><tr><th scope="row">簡答</th><td>56</td><td>22%</td></tr><tr><th scope="row">單選</th><td>20</td><td>8%</td></tr><tr><th scope="row">多選</th><td>15</td><td>6%</td></tr><tr><th scope="row">程式</th><td>8</td><td>3%</td></tr><tr><th scope="row">填充</th><td>7</td><td>3%</td></tr><tr><th scope="row">設計</th><td>4</td><td>2%</td></tr><tr><th scope="row">證明</th><td>1</td><td>0%</td></tr></tbody></table></div></div>
+  </div>
+  <h3>偏好的考點</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="偏好的考點"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">該校出現率</th><th scope="col">全體出現率</th></tr></thead><tbody><tr><th scope="row"><a href="co.html#co.isa.asm">組合語言程式與程序呼叫</a></th><td>80%（8/10）</td><td>26%</td></tr><tr><th scope="row"><a href="algo.html#algo.analysis.recurrence">遞迴式求解（主定理、代換法、遞迴樹）</a></th><td>100%（9/9）</td><td>51%</td></tr><tr><th scope="row"><a href="os.html#os.storage.fs">檔案系統實作（配置方式、目錄、空閒空間管理）</a></th><td>80%（8/10）</td><td>49%</td></tr><tr><th scope="row"><a href="os.html#os.process.thread">執行緒與多執行緒模型</a></th><td>80%（8/10）</td><td>53%</td></tr><tr><th scope="row"><a href="algo.html#algo.analysis.asymp">漸近符號、函數成長比較、一般複雜度分析</a></th><td>67%（6/9）</td><td>43%</td></tr></tbody></table></div>
+</section>
+  </main>
+  <footer class="container footer">
+    <span>資工所考古題衝刺站</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script id="page-data" type="application/json">{"ccu":{"papers_tagged":30,"subject_points_share":{"ds":0.0917,"algo":0.091,"co":0.1745,"os":0.1568,"dm":0.167,"la":0.1667},"out_of_scope_share":{"programming":0.1503,"security":0.0013,"network":0.0007},"formats":{"mc_single":147,"short":79,"calc":191,"proof":27,"code":7,"tf":33,"design":2,"mc_multi":34,"fill":31},"years":[106,107,108,109,110,111,112,113,114,115]},"nccu":{"papers_tagged":30,"subject_points_share":{"ds":0.1618,"algo":0.1918,"co":0.0263,"os":0.2892,"dm":0.152,"la":0.1267},"out_of_scope_share":{"security":0.0173,"probability":0.0223,"other":0.0067,"network":0.0025,"programming":0.0033},"formats":{"short":76,"calc":87,"code":12,"proof":22,"design":25,"mc_single":366,"tf":10,"fill":1,"mc_multi":2},"years":[106,107,108,109,110,111,112,113,114,115]},"nchu":{"papers_tagged":21,"subject_points_share":{"ds":0.1359,"algo":0.1033,"co":0.1808,"os":0.1379,"dm":0.1869,"la":0.211},"out_of_scope_share":{"security":0.0038,"network":0.0048,"programming":0.0195,"other":0.0086,"probability":0.0043,"calculus":0.0033},"formats":{"calc":113,"tf":91,"fill":24,"short":23,"mc_single":196,"code":8,"proof":8,"mc_multi":51,"design":3},"years":[106,107,108,109,110,111,112,113,114,115]},"ncu":{"papers_tagged":30,"subject_points_share":{"ds":0.146,"algo":0.2077,"co":0.1667,"os":0.1483,"dm":0.1457,"la":0.1655},"out_of_scope_share":{"network":0.0133,"security":0.005,"programming":0.0017},"formats":{"mc_single":102,"mc_multi":408,"code":9,"calc":6,"proof":6,"design":18,"short":4,"tf":65},"years":[106,107,108,109,110,111,112,113,114,115]},"nsysu":{"papers_tagged":30,"subject_points_share":{"ds":0.1014,"algo":0.0216,"co":0.3349,"os":0.1774,"dm":0.3413,"la":0.0},"out_of_scope_share":{"programming":0.0183,"security":0.0027,"probability":0.0023},"formats":{"tf":15,"calc":270,"proof":26,"code":7,"short":154,"design":7,"mc_single":5,"fill":36},"years":[106,107,108,109,110,111,112,113,114,115]},"ntnu":{"papers_tagged":30,"subject_points_share":{"ds":0.133,"algo":0.18,"co":0.1825,"os":0.1508,"dm":0.1631,"la":0.1723},"out_of_scope_share":{"programming":0.01,"security":0.0017,"probability":0.0067},"formats":{"calc":265,"short":151,"proof":24,"code":19,"design":6,"mc_single":34,"mc_multi":12,"fill":17},"years":[106,107,108,109,110,111,112,113,114,115]},"ntu":{"papers_tagged":30,"subject_points_share":{"ds":0.1368,"algo":0.1905,"co":0.1602,"os":0.1603,"dm":0.1776,"la":0.1657},"out_of_scope_share":{"security":0.005,"other":0.0023,"programming":0.0017},"formats":{"calc":51,"short":67,"mc_multi":105,"code":14,"design":17,"fill":73,"proof":15,"mc_single":151,"tf":32},"years":[106,107,108,109,110,111,112,113,114,115]},"ntut":{"papers_tagged":10,"subject_points_share":{"ds":0.1152,"algo":0.1656,"co":0.246,"os":0.179,"dm":0.0442,"la":0.0},"out_of_scope_share":{"network":0.171,"security":0.079},"formats":{"calc":62,"short":56,"code":8,"mc_multi":15,"tf":86,"fill":7,"design":4,"mc_single":20,"proof":1},"years":[106,107,108,109,110,111,112,113,114,115]}}</script>
+  <script>'use strict';
+
+const byId = id => document.getElementById(id);
+const pageData = JSON.parse(byId('page-data').textContent);
+const HC = {
+  mathQueue: Promise.resolve(),
+  retype(root) {
+    const mathjax = window.MathJax;
+    if (!mathjax?.typesetPromise) return;
+    HC.mathQueue = HC.mathQueue
+      .then(() => mathjax.startup.promise)
+      .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  saved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(value) ? value : []);
+    } catch {
+      return new Set();
+    }
+  },
+  save(key, values) {
+    try {
+      localStorage.setItem(key, JSON.stringify([...values]));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+
+function revealMath(details) {
+  const content = details.querySelector(':scope > .lazy-math');
+  if (content) {
+    content.classList.remove('lazy-math');
+    HC.retype(content);
+  }
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.tagName === 'DETAILS' && event.target.open) revealMath(event.target);
+}, true);
+
+function revealHash() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = byId(id);
+  if (!target) return;
+  const ancestors = [];
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') ancestors.unshift(node);
+  }
+  if (ancestors.length) {
+    for (const details of ancestors) {
+      details.open = true;
+      revealMath(details);
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top - 16);
+    });
+  }
+}
+
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', () => HC.retype(byId('main')), { once: true });
+revealHash();
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+</script>
+</body>
+</html>

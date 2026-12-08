@@ -1,0 +1,15 @@
+{"paper_id": "nccu-109-dm_la", "qno": "1", "points": 10, "format": "short", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 3, "summary": "由確定有限自動機寫出接受語言", "flags": ["ocr_garbled", "ocr_figure"]}
+{"paper_id": "nccu-109-dm_la", "qno": "2", "points": 10, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "用 Chebyshev 不等式估計偏離期望值的機率上界", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "3(a)", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 1, "summary": "用觀察到的郵件件數估計垃圾郵件的先驗機率", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "3(b)", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "用 Bayes 定理求含指定詞時郵件為垃圾郵件的機率", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "4(a)", "points": 5, "format": "short", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "列出等價關係必須滿足的三項性質"}
+{"paper_id": "nccu-109-dm_la", "qno": "4(b)", "points": 5, "format": "proof", "topics": ["dm.graph.isomorphism", "dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "證明簡單圖的同構關係為等價關係"}
+{"paper_id": "nccu-109-dm_la", "qno": "5", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "求齊次線性遞迴的特徵根並由初始條件求通解", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "6(a)", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求與給定大次方同餘的最小正整數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用擴展歐幾里得演算法求模反元素", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["algo.other_tech.lp"], "scope": "in", "difficulty": 2, "summary": "在線性不等式下最大化目標函數", "flags": []}
+{"paper_id": "nccu-109-dm_la", "qno": "8", "points": 10, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "求滿足轉移矩陣固定點條件的穩態向量", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "9(a)", "points": 5, "format": "calc", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 1, "summary": "將含交叉項的二次式寫成對稱矩陣形式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-109-dm_la", "qno": "9(b)", "points": 5, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "計算二次型矩陣的特徵值"}
+{"paper_id": "nccu-109-dm_la", "qno": "9(c)", "points": 5, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求可正交對角化二次型矩陣的變換矩陣"}
+{"paper_id": "nccu-109-dm_la", "qno": "9(d)", "points": 5, "format": "calc", "topics": ["la.sym.definite", "la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "用主軸定理把二次型化成無交叉項的形式"}

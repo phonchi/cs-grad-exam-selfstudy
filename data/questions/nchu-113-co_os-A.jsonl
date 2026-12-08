@@ -1,0 +1,19 @@
+{"paper_id": "nchu-113-co_os-A", "qno": "1", "points": 4, "format": "mc_multi", "topics": ["os.process.thread", "os.process.process"], "scope": "in", "difficulty": 1, "summary": "執行緒共享內容、兩階段鎖定、行程定義與狀態的敘述判斷", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-113-co_os-A", "qno": "2", "points": 4, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "使用者執行緒相對核心執行緒的優點"}
+{"paper_id": "nchu-113-co_os-A", "qno": "3", "points": 4, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "哪些排程法使同時到達行程的總回復時間不超過門檻"}
+{"paper_id": "nchu-113-co_os-A", "qno": "4", "points": 4, "format": "mc_multi", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "fork 後父子行程各自修改全域變數的輸出"}
+{"paper_id": "nchu-113-co_os-A", "qno": "5", "points": 4, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "FIFO、LRU、OPT 缺頁表現的可能情況判斷"}
+{"paper_id": "nchu-113-co_os-A", "qno": "6", "points": 5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "銀行家演算法判斷安全狀態、安全序列與請求可否核准"}
+{"paper_id": "nchu-113-co_os-A", "qno": "7", "points": 5, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "給定參考串求 LRU 的缺頁次數"}
+{"paper_id": "nchu-113-co_os-A", "qno": "8", "points": 5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "兩行程以號誌同步時哪個輸出順序不可能出現"}
+{"paper_id": "nchu-113-co_os-A", "qno": "9", "points": 5, "format": "mc_single", "topics": ["os.sync.semaphore", "os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "號誌原子性、spinlock、死結條件與忽略策略的錯誤敘述"}
+{"paper_id": "nchu-113-co_os-A", "qno": "10", "points": 5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "死結必要條件、資源配置圖與安全狀態的錯誤敘述"}
+{"paper_id": "nchu-113-co_os-A", "qno": "11", "points": 5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "inode 多層索引結構下讀取連續邏輯區塊需讀的實體區塊數"}
+{"paper_id": "nchu-113-co_os-A", "qno": "12", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "以 Amdahl 定律求達到目標加速時可容許的循序比例"}
+{"paper_id": "nchu-113-co_os-A", "qno": "13", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "合併 EX 與 MEM 階段後管線相對單週期的加速比"}
+{"paper_id": "nchu-113-co_os-A", "qno": "14", "points": 5, "format": "mc_single", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "關於 GPU 架構特性的錯誤敘述"}
+{"paper_id": "nchu-113-co_os-A", "qno": "15", "points": 5, "format": "mc_single", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "細粒度與粗粒度硬體多執行緒的錯誤敘述"}
+{"paper_id": "nchu-113-co_os-A", "qno": "16", "points": 5, "format": "mc_single", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由時脈、失誤率與記憶體存取時間求總 CPI"}
+{"paper_id": "nchu-113-co_os-A", "qno": "17", "points": 5, "format": "mc_single", "topics": ["os.storage.disk", "co.io.io"], "scope": "in", "difficulty": 2, "summary": "RAID 4 小量寫入更新後的新同位值"}
+{"paper_id": "nchu-113-co_os-A", "qno": "IV-1", "points": 10, "format": "design", "topics": ["co.arith.int", "co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "以邏輯閘修改四位元加法器使其可做加減法", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-113-co_os-A", "qno": "IV-2", "points": 10, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "在管線圖上標示 forwarding 路徑以消除資料危障", "flags": ["ocr_figure"]}

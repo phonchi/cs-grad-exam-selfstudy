@@ -1,0 +1,33 @@
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "1(1)", "points": 2, "format": "tf", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "判斷快速排序最壞執行時間的敘述"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "1(2)", "points": 2, "format": "tf", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "NP 中某問題有多項式解是否就代表 P 等於 NP"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "1(3)", "points": 2, "format": "tf", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "判斷多項式的 Ω 關係是否成立"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "1(4)", "points": 2, "format": "tf", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "所有邊權加倍後最短路徑樹是否不變"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "1(5)", "points": 2, "format": "tf", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 3, "summary": "MST 與連通子圖的交集是否包含於該子圖的某棵 MST"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "2(1)", "points": 2, "format": "tf", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "判斷給定頻率的最佳 Huffman 樹是否唯一"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "2(2)", "points": 2, "format": "tf", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "判斷兩個字元在 Huffman 樹中的路徑長是否相同"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "2(3)", "points": 2, "format": "tf", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "驗證 Huffman 樹的加權路徑長"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "2(4)", "points": 2, "format": "tf", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "判斷指定字元在 Huffman 樹中的路徑長"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "2(5)", "points": 2, "format": "tf", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 3, "summary": "比較兩組頻率的 Huffman 樹加權路徑長之差"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "3(1)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "驗證矩陣鏈乘 DP 表中某一項的最少乘法次數"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "3(2)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣鏈乘 DP 表格項的計算先後順序"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "3(3)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣鏈乘某一項是由哪兩個子問題得到"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "3(4)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 3, "summary": "判斷矩陣鏈乘的最佳括號方式"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "4(1)", "points": 4, "format": "proof", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 2, "summary": "證明有奇數度頂點的連通圖沒有 Euler 迴路"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "4(2)", "points": 4, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "用主定理求分治遞迴式的漸近上界"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "4(3)", "points": 4, "format": "design", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "設計演算法求兩個已排序集合的對稱差", "flags": []}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "5(1)", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "判斷 TCP/IP 各層使用的位址名稱"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "5(2)", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "哪些網路設備不會遞減封包的 TTL"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "6(1)", "points": 5, "format": "fill", "topics": [], "scope": "network", "difficulty": 1, "summary": "排出 OSI 模型由上層到下層的資料封裝順序"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "6(2)", "points": 5, "format": "fill", "topics": [], "scope": "security", "difficulty": 1, "summary": "選出屬於非對稱式加密的演算法"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(1)", "points": 3, "format": "mc_single", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "給定 TLB 命中率與存取時間，求有效記憶體存取時間"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(2)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷關於分頁系統與頁表的敘述何者正確"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(3)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷 first/best/worst/next fit 配置策略的敘述"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(4)", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "判斷目錄、FAT、inode 與符號連結的敘述何者正確"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(5)", "points": 3, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "判斷死結預防、避免與四個必要條件的敘述"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(6)", "points": 1, "format": "mc_single", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "選出讓處理器存取本地記憶體較快的技術（NUMA）"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(7)", "points": 1, "format": "mc_single", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 1, "summary": "選出屬於揮發性的儲存元件", "flags": []}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(8)", "points": 2, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "由配置與最大需求矩陣計算各行程的 Need"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "7(9)", "points": 4, "format": "short", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "用銀行家演算法判斷系統是否處於安全狀態"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "8(1)", "points": 8, "format": "fill", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把遞迴求各位數和的 C 函式譯成 MIPS，補完空格", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "8(2)", "points": 2, "format": "fill", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把存取陣列的 MIPS 片段譯回 C 運算式"}
+{"paper_id": "ntut-113-ds_algo_os_co", "qno": "8(3)", "points": 10, "format": "fill", "topics": ["co.datapath.exception", "co.datapath.pipeline"], "scope": "in", "difficulty": 3, "summary": "管線中 add 溢位例外發生時，填出各級的 PC、暫存器與控制訊號", "flags": ["ocr_figure"]}

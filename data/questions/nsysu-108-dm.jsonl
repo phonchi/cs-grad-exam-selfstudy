@@ -1,0 +1,12 @@
+{"paper_id": "nsysu-108-dm", "qno": "1(a)", "points": 7, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算從男女各十人中選出指定男女比例委員會的方法數"}
+{"paper_id": "nsysu-108-dm", "qno": "1(b)", "points": 7, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算選出委員會中男性至少達指定人數的組合總數"}
+{"paper_id": "nsysu-108-dm", "qno": "2", "points": 10, "format": "proof", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "驗證三命題循環雙條件合取與循環蘊含合取的邏輯等價性"}
+{"paper_id": "nsysu-108-dm", "qno": "3(a)", "points": 7, "format": "short", "topics": ["dm.logic.prop", "dm.set.set"], "scope": "in", "difficulty": 1, "summary": "以量詞述詞邏輯公式表示集合的真子集關係"}
+{"paper_id": "nsysu-108-dm", "qno": "3(b)", "points": 7, "format": "short", "topics": ["dm.logic.prop", "dm.set.set"], "scope": "in", "difficulty": 1, "summary": "對真子集量詞命題取否定以表徵非真子集的條件"}
+{"paper_id": "nsysu-108-dm", "qno": "4(a)", "points": 7, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算固定大小棋盤內含特定邊長子正方形的總數"}
+{"paper_id": "nsysu-108-dm", "qno": "4(b)", "points": 7, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "推導一般大小棋盤內含任意邊長子正方形數量的公式"}
+{"paper_id": "nsysu-108-dm", "qno": "5", "points": 12, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "以鴿籠原理證明上界受限之五個正整數必有兩非空子集和相等"}
+{"paper_id": "nsysu-108-dm", "qno": "6", "points": 12, "format": "proof", "topics": ["dm.logic.proof", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "證明非空字串集合若滿足自串接等於自身則必含空字串"}
+{"paper_id": "nsysu-108-dm", "qno": "7(a)", "points": 7, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 1, "summary": "求幾何級數乘冪展開式中指定次方項的係數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-dm", "qno": "7(b)", "points": 7, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 1, "summary": "求幾何級數一般正整數次方展開式中指定次方項的係數"}
+{"paper_id": "nsysu-108-dm", "qno": "8", "points": 10, "format": "proof", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "證明模數 q 下同餘且 p 整除 q 時兩數於模 p 下亦同餘"}

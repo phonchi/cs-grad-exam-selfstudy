@@ -1,0 +1,177 @@
+"""Render the Markdown subset used by the site content."""
+
+from html import escape
+import re
+from urllib.parse import urlsplit
+
+
+ATOMS = re.compile(
+    r"(?m)^( *)(`{3,}|~{3,})[^\n]*\n(.*?)^ *\2[ \t]*$"
+    r"|(`+)[^\n]*?\4(?!`)"
+    r"|(?<!\\)\$\$[\s\S]+?(?<!\\)\$\$"
+    r"|(?<![\\$])\$(?!\$)[^\n]+?(?<!\\)\$(?!\$)",
+    re.S,
+)
+MARKER = re.compile(r"@@(\d+)@@")
+BOLD_LINK = re.compile(
+    r"\*\*(?=\S)(.+?)(?<=\S)\*\*|\[([^\]]+)\]\((https?://[^\s)]+)\)"
+)
+LIST_ITEM = re.compile(r"^( *)([-+*]|\d+\.) +(.+)")
+HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+TABLE_DIVIDER = re.compile(r":?-{3,}:?")
+DIVIDER = re.compile(r" {0,3}(?:-{3,}|\*{3,}|_{3,})\s*$")
+
+
+def web_url(value):
+    if value:
+        url = urlsplit(value)
+        if url.scheme in {"https", "http"} and url.netloc:
+            return value
+    return ""
+
+
+def front_matter(source):
+    if not source.startswith("---\n"):
+        return {}, source
+    fields, body = source[4:].split("\n---\n", 1)
+    return dict(line.split(": ", 1) for line in fields.splitlines() if ": " in line), body
+
+
+def solution_sections(source):
+    metadata, body = front_matter(source)
+    parts = re.split(r"(?m)^## (題目|解答|答案|常見錯誤)\s*$", body)
+    sections = dict(zip(parts[1::2], parts[2::2]))
+    if list(sections) != ["題目", "解答", "答案", "常見錯誤"] or not all(
+        value.strip() for value in sections.values()
+    ):
+        raise ValueError(f"詳解節次不完整：{metadata.get('id')}")
+    return metadata, sections
+
+
+def markdown(source, heading_shift=0):
+    atoms = []
+
+    def protect(match):
+        raw = match[0]
+        indent = ""
+        if match[2]:
+            indent = match[1]
+            code = "\n".join(re.sub(rf"^ {{0,{len(indent)}}}", "", line) for line in match[3].splitlines())
+            entry = ("code-block", code)
+        elif match[4]:
+            width = len(match[4])
+            entry = ("code", raw[width:-width])
+        else:
+            entry = ("math", raw)
+        atoms.append(entry)
+        marker = f"@@{len(atoms) - 1}@@"
+        return indent + marker
+
+    def restore(match):
+        kind, raw = atoms[int(match[1])]
+        if kind == "code":
+            return f"<code>{escape(raw)}</code>"
+        return escape(raw)
+
+    def inline(line):
+        parts = []
+        pos = 0
+        for match in BOLD_LINK.finditer(line):
+            parts.append(escape(line[pos:match.start()]))
+            if match[1]:
+                parts.append(f"<strong>{inline(match[1])}</strong>")
+            else:
+                parts.append(f'<a href="{escape(web_url(match[3]))}">{escape(match[2])}</a>')
+            pos = match.end()
+        parts.append(escape(line[pos:]))
+        return MARKER.sub(restore, "".join(parts))
+
+    def cells(line):
+        line = line.strip().removeprefix("|").removesuffix("|")
+        return [cell.strip().replace(r"\|", "|") for cell in re.split(r"(?<!\\)\|", line)]
+
+    def table_at(lines, i):
+        return (
+            i + 1 < len(lines) and "|" in lines[i]
+            and all(TABLE_DIVIDER.fullmatch(cell) for cell in cells(lines[i + 1]))
+            and len(cells(lines[i])) == len(cells(lines[i + 1]))
+        )
+
+    def blocks(lines):
+        result = []
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            if not line.strip():
+                i += 1
+                continue
+            atom = MARKER.fullmatch(line.strip())
+            if atom and atoms[int(atom[1])][0] == "code-block":
+                result.append(f"<pre><code>{escape(atoms[int(atom[1])][1])}</code></pre>")
+                i += 1
+            elif heading := HEADING.match(line):
+                level = min(6, len(heading[1]) + heading_shift)
+                result.append(f"<h{level}>{inline(heading[2])}</h{level}>")
+                i += 1
+            elif DIVIDER.fullmatch(line):
+                result.append("<hr>")
+                i += 1
+            elif line.lstrip().startswith(">"):
+                quote = []
+                while i < len(lines) and lines[i].lstrip().startswith(">"):
+                    quote.append(lines[i].lstrip()[1:].removeprefix(" "))
+                    i += 1
+                result.append(f"<blockquote>{blocks(quote)}</blockquote>")
+            elif table_at(lines, i):
+                headings, columns = cells(line), []
+                i += 2
+                while i < len(lines) and "|" in lines[i] and len(row := cells(lines[i])) == len(headings):
+                    columns.append("<tr>" + "".join(f"<td>{inline(cell)}</td>" for cell in row) + "</tr>")
+                    i += 1
+                header = "".join(f'<th scope="col">{inline(cell)}</th>' for cell in headings)
+                result.append(
+                    f'<div class="table-scroll" tabindex="0" role="region" aria-label="表格">'
+                    f'<table class="cmp-table"><thead><tr>{header}</tr></thead>'
+                    f'<tbody>{"".join(columns)}</tbody></table></div>'
+                )
+            elif item := LIST_ITEM.match(line):
+                indent = len(item[1])
+                ordered = item[2].endswith(".")
+                tag = "ol" if ordered else "ul"
+                start = f' start="{int(item[2][:-1])}"' if ordered else ""
+                result.append(f"<{tag}{start}>")
+                while (
+                    i < len(lines) and (item := LIST_ITEM.match(lines[i]))
+                    and len(item[1]) == indent and item[2].endswith(".") == ordered
+                ):
+                    child_indent = item.start(3)
+                    content = [item[3]]
+                    i += 1
+                    while i < len(lines):
+                        following = lines[i]
+                        if not following.strip():
+                            i += 1
+                            content.append("")
+                        elif len(following) - len(following.lstrip(" ")) > indent:
+                            content.append(following[min(child_indent, len(following) - len(following.lstrip(" "))) :])
+                            i += 1
+                        else:
+                            break
+                    result.append(f"<li>{blocks(content)}</li>")
+                result.append(f"</{tag}>")
+            else:
+                paragraph = [line.strip()]
+                i += 1
+                while i < len(lines) and lines[i].strip():
+                    following = lines[i]
+                    marker = MARKER.fullmatch(following.strip())
+                    if (HEADING.match(following) or LIST_ITEM.match(following) or DIVIDER.fullmatch(following)
+                            or following.lstrip().startswith(">") or table_at(lines, i)
+                            or (marker and atoms[int(marker[1])][0] == "code-block")):
+                        break
+                    paragraph.append(following.strip())
+                    i += 1
+                result.append("<p>" + inline(" ".join(paragraph)) + "</p>")
+        return "\n".join(result)
+
+    return blocks(ATOMS.sub(protect, source.expandtabs(4)).splitlines())

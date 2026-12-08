@@ -1,0 +1,18 @@
+{"paper_id": "nsysu-114-co", "qno": "1.1", "points": 6, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "由刷新間隔求 DRAM 刷新命令的匯流排使用率", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-114-co", "qno": "1.2", "points": 12, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 3, "summary": "部分列可延長刷新間隔時匯流排使用率的降幅", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-114-co", "qno": "2.1", "points": 10, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "求頁偏移、VPN、PPN、TLB index 與 tag 的位元數"}
+{"paper_id": "nsysu-114-co", "qno": "2.2", "points": 4, "format": "calc", "topics": ["os.memory.alloc", "co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "求頁表的項目數"}
+{"paper_id": "nsysu-114-co", "qno": "3.1", "points": 4, "format": "calc", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 1, "summary": "深管線下每次分支誤判浪費的指令數"}
+{"paper_id": "nsysu-114-co", "qno": "3.2", "points": 4, "format": "calc", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "以正確路徑指令數與預測準確率表示實際擷取的指令數"}
+{"paper_id": "nsysu-114-co", "qno": "3.3", "points": 4, "format": "calc", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 3, "summary": "改用雙路徑執行時擷取的指令數"}
+{"paper_id": "nsysu-114-co", "qno": "3.4", "points": 6, "format": "calc", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 3, "summary": "結合信心估計器、分支預測與雙路徑執行時擷取的指令數"}
+{"paper_id": "nsysu-114-co", "qno": "4.1", "points": 4, "format": "calc", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "加入 forwarding 後 NOP 減少但週期變長的加速比"}
+{"paper_id": "nsysu-114-co", "qno": "4.2", "points": 4, "format": "short", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "判斷 NOP 比例較低的程式在有 forwarding 的管線上能否更快"}
+{"paper_id": "nsysu-114-co", "qno": "4.3", "points": 6, "format": "calc", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "程式至少要有多少比例的 NOP，forwarding 才划算"}
+{"paper_id": "nsysu-114-co", "qno": "5.1", "points": 8, "format": "short", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "兩種執行緒切換策略下讓處理器滿載所需的最少執行緒數"}
+{"paper_id": "nsysu-114-co", "qno": "5.2", "points": 10, "format": "short", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "載入延遲縮短後重新求讓處理器滿載的最少執行緒數"}
+{"paper_id": "nsysu-114-co", "qno": "6.1", "points": 3, "format": "short", "topics": ["co.datapath.ilp", "co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "VLIW、超純量與陣列處理的共同點"}
+{"paper_id": "nsysu-114-co", "qno": "6.2", "points": 6, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "VLIW 微架構比同寬度超純量簡單的兩個理由"}
+{"paper_id": "nsysu-114-co", "qno": "6.3", "points": 3, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "超純量可能比同寬度 VLIW 效能高的理由"}
+{"paper_id": "nsysu-114-co", "qno": "6.4", "points": 3, "format": "short", "topics": ["co.datapath.ilp", "co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "VLIW 處理器比陣列處理器更有彈性的理由"}
+{"paper_id": "nsysu-114-co", "qno": "6.5", "points": 3, "format": "short", "topics": ["co.datapath.ilp", "co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "陣列處理器比同寬度 VLIW 簡單的理由"}

@@ -1,0 +1,17 @@
+{"paper_id": "nccu-106-dm_la", "qno": "1(a)", "points": 5, "format": "short", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立三柱河內塔最少移動次數的遞迴式與初值"}
+{"paper_id": "nccu-106-dm_la", "qno": "1(b)", "points": 5, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "求三柱河內塔最少移動次數的漸近階"}
+{"paper_id": "nccu-106-dm_la", "qno": "1(c)", "points": 5, "format": "short", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "用三柱情形推導四柱河內塔最少移動次數的遞迴式"}
+{"paper_id": "nccu-106-dm_la", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "計算兩個模冪並求其最大公因數"}
+{"paper_id": "nccu-106-dm_la", "qno": "2(b)", "points": 5, "format": "code", "topics": ["dm.number.number", "ds.basic.recursion"], "scope": "in", "difficulty": 1, "summary": "以遞迴虛擬碼實作歐幾里得最大公因數演算法"}
+{"paper_id": "nccu-106-dm_la", "qno": "2(c)", "points": 5, "format": "calc", "topics": ["dm.number.number", "algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "以 Fibonacci 相鄰項分析輾轉相除法的最壞時間"}
+{"paper_id": "nccu-106-dm_la", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["dm.misc.other", "ds.graph.repr"], "scope": "in", "difficulty": 3, "summary": "以相鄰矩陣判斷並補邊成弦圖〔缺：弦圖與圖的平方〕", "flags": ["gap", "ocr_garbled"]}
+{"paper_id": "nccu-106-dm_la", "qno": "3(b)", "points": 5, "format": "short", "topics": ["ds.graph.repr", "dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "由相鄰矩陣與關係合成推導平方圖的相鄰矩陣", "flags": ["ocr_figure"]}
+{"paper_id": "nccu-106-dm_la", "qno": "3(c)", "points": 5, "format": "proof", "topics": ["dm.misc.other", "dm.graph.tree"], "scope": "in", "difficulty": 3, "summary": "證明樹的平方必為弦圖〔缺：弦圖與圖的平方〕", "flags": ["gap"]}
+{"paper_id": "nccu-106-dm_la", "qno": "4(a)", "points": 5, "format": "design", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 3, "summary": "構造生成指定語言的文法", "flags": []}
+{"paper_id": "nccu-106-dm_la", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "計算兩種字詞重複總次數固定時可生成的字串數"}
+{"paper_id": "nccu-106-dm_la", "qno": "4(c)", "points": 5, "format": "proof", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 3, "summary": "證明語言屬於第二型而非第三型", "flags": []}
+{"paper_id": "nccu-106-dm_la", "qno": "5", "points": 10, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "計算給定向量在指定方向上的正交投影"}
+{"paper_id": "nccu-106-dm_la", "qno": "6", "points": 10, "format": "calc", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "由給定基底建立正交正規基底"}
+{"paper_id": "nccu-106-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "求線性變換的秩與核空間"}
+{"paper_id": "nccu-106-dm_la", "qno": "8(a)", "points": 4, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "求區塊矩陣的特徵向量", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-106-dm_la", "qno": "8(b)", "points": 6, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求使對稱矩陣對角化的正交矩陣", "flags": ["ocr_garbled"]}

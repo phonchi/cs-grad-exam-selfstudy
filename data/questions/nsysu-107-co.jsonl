@@ -1,0 +1,31 @@
+{"paper_id": "nsysu-107-co", "qno": "1.1", "points": 2, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "依各類指令比例與延遲週期計算處理器原始 CPI", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "1.2", "points": 2, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "評估以時脈週期增加為代價將單一指令類別延遲減半的最佳選擇", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "1.3", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "計算套用指令延遲最佳化後的新處理器 CPI", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "1.4", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "計算修正設計相較於原始處理器的整體加速比", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "2.1", "points": 3, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "分析將五級管線的 D 與 X 級合併為四級對 CPI 的正面影響", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "2.2", "points": 3, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "分析將五級管線的 X 與 M 級合併為四級對 CPI 的正面影響", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "2.3", "points": 3, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "分析將五級管線的 M 與 W 級合併對管線時脈頻率的可能助益", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "2.4", "points": 3, "format": "short", "topics": ["co.datapath.pipeline", "co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "分析將 F 與 D 級合併對分支預測實作的影響", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "2.5", "points": 3, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "列舉單週期資料路徑切分為 p 級管線後週期大於 n/p 的兩項原因", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "3.1", "points": 2, "format": "short", "topics": ["co.datapath.ilp", "co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "說明 VLIW、超純量執行與陣列處理概念的共通點", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "3.2", "points": 4, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "列舉 VLIW 微架構比同寬度超純量微架構更簡單的兩項理由", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "3.3", "points": 4, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "列舉超純量微架構能提供高於同寬度 VLIW 效能的兩項理由", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "4.1", "points": 3, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由四組位址參考序列與命中率反推資料快取的關聯度", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "4.2", "points": 4, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由位址參考序列與命中率反推資料快取的區塊大小", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "4.3", "points": 4, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由位址參考序列與命中率反推資料快取的總容量", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "4.4", "points": 4, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由位址參考序列與命中率判斷資料快取採用的替換策略（LRU 或 FIFO）", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "5.1(i)", "points": 2, "format": "short", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "說明以單一匯流排互連大量處理器的一項缺點", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "5.1(ii)", "points": 2, "format": "short", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "說明以點對點全連接網路互連大量處理器的一項缺點", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "5.1(iii)", "points": 2, "format": "short", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "說明以二維網格（Mesh）拓樸互連大量處理器的一項缺點", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-107-co", "qno": "5.2", "points": 4, "format": "short", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "從三種互連拓樸中選擇最適合連接 625 個處理器者並說明理由"}
+{"paper_id": "nsysu-107-co", "qno": "6.1", "points": 3, "format": "calc", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "計算 Tomasulo 演算法中每個保留站項目所需的標籤比較器數量"}
+{"paper_id": "nsysu-107-co", "qno": "6.2", "points": 3, "format": "calc", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "計算整台 Tomasulo 處理器所需的標籤比較器總數"}
+{"paper_id": "nsysu-107-co", "qno": "6.3", "points": 3, "format": "calc", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "計算 Tomasulo 演算法所需標籤的最小位元寬度"}
+{"paper_id": "nsysu-107-co", "qno": "6.4", "points": 3, "format": "calc", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "計算暫存器別名表（RAT）所需的最小儲存位元數"}
+{"paper_id": "nsysu-107-co", "qno": "6.5", "points": 3, "format": "calc", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "計算整台處理器內所有標籤儲存空間的最小總位元數"}
+{"paper_id": "nsysu-107-co", "qno": "7.1", "points": 5, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "以 Amdahl 定律計算無限多核心下程式可達的最大加速比"}
+{"paper_id": "nsysu-107-co", "qno": "7.2", "points": 5, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "以 Amdahl 定律計算達到指定加速比所需的最少處理器數"}
+{"paper_id": "nsysu-107-co", "qno": "8.1", "points": 4, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 3, "summary": "由命令匯流排使用率求 DRAM 更新佔用時間", "flags": []}
+{"paper_id": "nsysu-107-co", "qno": "8.2", "points": 4, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 3, "summary": "由 bank 使用率反推每次 DRAM 更新佔用時間", "flags": []}
+{"paper_id": "nsysu-107-co", "qno": "8.3", "points": 3, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "計算 DRAM 更新直接造成的資料匯流排使用率", "flags": []}
+{"paper_id": "nsysu-107-co", "qno": "8.4", "points": 4, "format": "calc", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "計算指定時間內兩通道執行的總 DRAM 更新次數", "flags": ["ocr_garbled"]}

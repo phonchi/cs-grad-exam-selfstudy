@@ -1,0 +1,18 @@
+{"paper_id": "nccu-112-ds_algo", "qno": "1(1)", "points": 5, "format": "mc_single", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "判斷單向、雙向及已排序鏈結串列各操作的時間複雜度"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(2)", "points": 5, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "對幾乎已排序的陣列做插入排序的時間複雜度", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(3)", "points": 5, "format": "mc_single", "topics": ["ds.sort.compare", "ds.sort.linear"], "scope": "in", "difficulty": 1, "summary": "判斷計數排序與快速排序各情況的時間複雜度"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(4)", "points": 5, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "合併步驟較慢的合併排序變形的遞迴關係式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(5)", "points": 5, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "解上述合併排序變形的遞迴式求最壞時間"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(6)", "points": 5, "format": "mc_single", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "找出 BST 樹高、排序輸出、第 k 小與最小值位置的錯誤敘述"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(7)", "points": 5, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "找出二元堆積結構、排序時間、樹高與陣列實作的錯誤敘述"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(8)", "points": 5, "format": "mc_single", "topics": ["ds.tree.redblack"], "scope": "in", "difficulty": 1, "summary": "選出最適合範圍查詢的資料結構"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(9)", "points": 5, "format": "mc_single", "topics": ["ds.hash.hashing"], "scope": "in", "difficulty": 1, "summary": "判斷雜湊表插入、搜尋複雜度與雜湊函數性質"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(10)", "points": 5, "format": "mc_single", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "辨認圖上的問題中哪個是 NP-hard"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(11)", "points": 5, "format": "mc_single", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷 NP-hard、NP 完全的定義與多項式時間解的推論"}
+{"paper_id": "nccu-112-ds_algo", "qno": "1(12)", "points": 5, "format": "mc_single", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 1, "summary": "找出握手定理、連通圖邊數與相鄰矩陣操作時間的錯誤敘述"}
+{"paper_id": "nccu-112-ds_algo", "qno": "2(1)", "points": 10, "format": "design", "topics": ["algo.dp.knapsack"], "scope": "in", "difficulty": 2, "summary": "依給定子問題定義設計 0/1 背包的動態規劃並寫出遞迴式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-ds_algo", "qno": "2(2)", "points": 5, "format": "short", "topics": ["algo.dp.knapsack"], "scope": "in", "difficulty": 1, "summary": "分析背包動態規劃演算法的時間複雜度", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-ds_algo", "qno": "2(3)", "points": 5, "format": "short", "topics": ["algo.dp.knapsack", "algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "說明背包動態規劃是否為多項式時間演算法", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-ds_algo", "qno": "3(1)", "points": 10, "format": "design", "topics": ["algo.greedy.greedy", "algo.dp.knapsack"], "scope": "in", "difficulty": 2, "summary": "為背包問題設計貪婪啟發式並說明為何算是貪婪", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-ds_algo", "qno": "3(2)", "points": 5, "format": "short", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 1, "summary": "分析背包貪婪啟發式的時間複雜度", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-ds_algo", "qno": "3(3)", "points": 5, "format": "short", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "證明或舉反例說明背包貪婪啟發式是否必得最佳解", "flags": ["ocr_garbled"]}

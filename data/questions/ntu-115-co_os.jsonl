@@ -1,0 +1,14 @@
+{"paper_id": "ntu-115-co_os", "qno": "Q1", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "判斷手機、AI 伺服器、安全關鍵系統的 OS 設計目標"}
+{"paper_id": "ntu-115-co_os", "qno": "Q2", "points": 5, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "同行程執行緒共享哪些區段與執行緒切換特性"}
+{"paper_id": "ntu-115-co_os", "qno": "Q3", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "需求分頁、OPT、stack 性質、thrashing 與區域置換敘述判斷"}
+{"paper_id": "ntu-115-co_os", "qno": "Q4", "points": 5, "format": "mc_multi", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "雙模式、位址空間隔離、MAC、沙箱與加密等保護機制判斷"}
+{"paper_id": "ntu-115-co_os", "qno": "Q5", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.sched.rt"], "scope": "in", "difficulty": 2, "summary": "SJF、SRTF、EDF 在不同到達條件下是否最佳"}
+{"paper_id": "ntu-115-co_os", "qno": "Q6", "points": 5, "format": "mc_multi", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "兩種以 turn 變數實作的臨界區解法是否滿足三項要求", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-115-co_os", "qno": "Q7", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "ISA 設計選擇對指令數、CPI 與時脈週期的影響"}
+{"paper_id": "ntu-115-co_os", "qno": "Q8", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "直接映射快取下兩陣列逐元素存取的衝突失誤分析"}
+{"paper_id": "ntu-115-co_os", "qno": "Q9", "points": 10, "format": "mc_multi", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "LLM 推論權重量化與各級快取容量、記憶體頻寬的關係"}
+{"paper_id": "ntu-115-co_os", "qno": "Q10", "points": 10, "format": "mc_multi", "topics": ["co.io.io", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "CPU 與 NPU 間權重串流的傳輸與運算延遲瓶頸分析"}
+{"paper_id": "ntu-115-co_os", "qno": "Q11", "points": 10, "format": "mc_multi", "topics": ["co.datapath.pipeline", "co.datapath.branch"], "scope": "in", "difficulty": 3, "summary": "六級管線迴圈在有無 forwarding 下的週期數與分支預測準確率", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-115-co_os", "qno": "Q12", "points": 10, "format": "mc_multi", "topics": ["co.perf.power", "co.perf.metrics"], "scope": "in", "difficulty": 3, "summary": "雙核處理器部分平行工作負載的執行時間與能耗比較", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-115-co_os", "qno": "Q13", "points": 10, "format": "mc_multi", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 3, "summary": "連續、鏈結、叢集鏈結與索引配置所需區塊數的極限比較"}
+{"paper_id": "ntu-115-co_os", "qno": "Q14", "points": 10, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 3, "summary": "兩佇列非搶占任務含切換時間的最短完工排程", "flags": ["ocr_garbled", "ambiguous_topic"]}

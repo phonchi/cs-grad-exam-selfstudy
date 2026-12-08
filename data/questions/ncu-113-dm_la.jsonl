@@ -1,0 +1,20 @@
+{"paper_id": "ncu-113-dm_la", "qno": "1", "points": 5, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣的 LU 分解各元素"}
+{"paper_id": "ncu-113-dm_la", "qno": "2", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求多項式空間兩組有序基底之間的轉移矩陣"}
+{"paper_id": "ncu-113-dm_la", "qno": "3", "points": 5, "format": "mc_single", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "由簡化列梯形式與部分行向量推回矩陣的其餘行"}
+{"paper_id": "ncu-113-dm_la", "qno": "4", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求偏航、俯仰、滾轉三次旋轉合成後的變換矩陣"}
+{"paper_id": "ncu-113-dm_la", "qno": "5", "points": 5, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "求上三角矩陣的特徵向量所張空間的維度"}
+{"paper_id": "ncu-113-dm_la", "qno": "6", "points": 5, "format": "mc_single", "topics": ["la.eigen.diag", "la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用特徵多項式與 Cayley-Hamilton 求矩陣多項式的行列式"}
+{"paper_id": "ncu-113-dm_la", "qno": "7", "points": 5, "format": "mc_single", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "用 Gram-Schmidt 求子空間的單範正交基底"}
+{"paper_id": "ncu-113-dm_la", "qno": "8", "points": 5, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "把向量分解成子空間與其正交補空間上的兩個分量"}
+{"paper_id": "ncu-113-dm_la", "qno": "9", "points": 5, "format": "mc_single", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "將三階矩陣對角化，求特徵值與特徵向量矩陣"}
+{"paper_id": "ncu-113-dm_la", "qno": "10", "points": 5, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "用最小平方法求最接近資料點的拋物線係數"}
+{"paper_id": "ncu-113-dm_la", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "判斷哪些非平面圖刪去任一頂點後會變成平面圖"}
+{"paper_id": "ncu-113-dm_la", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["dm.graph.basic", "dm.graph.bipartite"], "scope": "in", "difficulty": 2, "summary": "西洋棋盤騎士走法圖的頂點度數分布與二分性"}
+{"paper_id": "ncu-113-dm_la", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "判斷哪些數列是簡單圖的度數序列"}
+{"paper_id": "ncu-113-dm_la", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["dm.graph.connectivity"], "scope": "in", "difficulty": 1, "summary": "找出給定圖的割點與割邊", "flags": ["ocr_figure"]}
+{"paper_id": "ncu-113-dm_la", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 3, "summary": "判斷 Hamilton 路徑／環、Euler 路徑／迴路存在性與完全二分圖條件"}
+{"paper_id": "ncu-113-dm_la", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation", "dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "把命題間的蘊涵視為關係，判斷自反、反對稱、遞移性"}
+{"paper_id": "ncu-113-dm_la", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["dm.count.basic", "dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "計算有限集合上二元運算函數、一對一與映成函數的個數"}
+{"paper_id": "ncu-113-dm_la", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "判斷 Josephus 問題的遞迴關係式"}
+{"paper_id": "ncu-113-dm_la", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["dm.number.number", "dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "綜合判斷輾轉相除法、格、二分圖表示函數與邏輯完備性敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-113-dm_la", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["dm.count.recurrence", "dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "用特徵方程式與生成函數解二階線性遞迴關係"}

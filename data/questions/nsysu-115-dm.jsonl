@@ -1,0 +1,13 @@
+{"paper_id": "nsysu-115-dm", "qno": "A1", "points": 7, "format": "fill", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "含重複字母的排列中特定字母互不相鄰的排法數"}
+{"paper_id": "nsysu-115-dm", "qno": "A2", "points": 7, "format": "fill", "topics": ["dm.count.basic", "dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "變數有上下界的整數方程式解的組數"}
+{"paper_id": "nsysu-115-dm", "qno": "A3", "points": 7, "format": "fill", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "用排容原理求三位數中可被三個數之一整除的個數"}
+{"paper_id": "nsysu-115-dm", "qno": "A4", "points": 7, "format": "fill", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "用輾轉相除法求兩個大整數的最大公因數"}
+{"paper_id": "nsysu-115-dm", "qno": "A5", "points": 7, "format": "fill", "topics": ["dm.count.basic", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "可向右、向上或斜向移動的方格路徑數"}
+{"paper_id": "nsysu-115-dm", "qno": "A6", "points": 7, "format": "fill", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "不含連續整數的固定大小子集合個數"}
+{"paper_id": "nsysu-115-dm", "qno": "A7", "points": 7, "format": "fill", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "求某數在模質數下的乘法階"}
+{"paper_id": "nsysu-115-dm", "qno": "A8", "points": 7, "format": "fill", "topics": ["dm.set.set", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "滿足多個前像條件的函數個數"}
+{"paper_id": "nsysu-115-dm", "qno": "A9", "points": 7, "format": "fill", "topics": ["dm.count.basic", "dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "長度有上限的字串中包含指定子字串的個數"}
+{"paper_id": "nsysu-115-dm", "qno": "A10", "points": 7, "format": "fill", "topics": [], "scope": "probability", "difficulty": 3, "summary": "公平賭局下賭徒破產問題的期望局數"}
+{"paper_id": "nsysu-115-dm", "qno": "B1", "points": 10, "format": "calc", "topics": ["dm.count.genfunc", "dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "多次擲骰點數和為定值的機率（有上界的整數解計數）", "flags": ["ambiguous_topic"]}
+{"paper_id": "nsysu-115-dm", "qno": "B2", "points": 10, "format": "calc", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "建構含雙條件與蘊含的複合命題真值表"}
+{"paper_id": "nsysu-115-dm", "qno": "B3", "points": 10, "format": "proof", "topics": ["dm.count.basic", "dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "證明六人中必有三人互相認識或互不認識（Ramsey）"}

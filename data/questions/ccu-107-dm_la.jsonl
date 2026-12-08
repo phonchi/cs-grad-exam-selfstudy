@@ -1,0 +1,16 @@
+{"paper_id": "ccu-107-dm_la", "qno": "1a", "points": 5, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 1, "summary": "求含參數三元線性方程組無解的參數值"}
+{"paper_id": "ccu-107-dm_la", "qno": "1b", "points": 5, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 1, "summary": "求含參數三元線性方程組恰有一解的參數值"}
+{"paper_id": "ccu-107-dm_la", "qno": "1c", "points": 5, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 1, "summary": "求含參數三元線性方程組有無窮多解的參數值"}
+{"paper_id": "ccu-107-dm_la", "qno": "2a", "points": 5, "format": "calc", "topics": ["la.det.det", "la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "利用行列式列交換性質由已知純量三重積求互換後的值"}
+{"paper_id": "ccu-107-dm_la", "qno": "2b", "points": 5, "format": "calc", "topics": ["la.det.det", "la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "利用內積交換律與行列式性質求純量三重積重排後的值"}
+{"paper_id": "ccu-107-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求三維向量在給定兩向量生成子空間上的正交投影"}
+{"paper_id": "ccu-107-dm_la", "qno": "4a", "points": 5, "format": "calc", "topics": ["la.eigen.eigen", "la.sym.svd"], "scope": "in", "difficulty": 1, "summary": "求二階矩陣轉置乘自身後的特徵值與特徵向量"}
+{"paper_id": "ccu-107-dm_la", "qno": "4b", "points": 7, "format": "calc", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "計算二階秩一矩陣的奇異值分解（SVD）"}
+{"paper_id": "ccu-107-dm_la", "qno": "4c", "points": 3, "format": "calc", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 1, "summary": "由奇異值分解寫出矩陣的秩一近似"}
+{"paper_id": "ccu-107-dm_la", "qno": "5a", "points": 5, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "將英文前提與結論語句轉寫為述詞邏輯符號式"}
+{"paper_id": "ccu-107-dm_la", "qno": "5b", "points": 10, "format": "proof", "topics": ["dm.logic.prop", "dm.logic.proof"], "scope": "in", "difficulty": 2, "summary": "使用推論規則建構有效論證由前提推導出述詞邏輯結論"}
+{"paper_id": "ccu-107-dm_la", "qno": "6a", "points": 5, "format": "proof", "topics": ["dm.logic.proof", "dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "寫出結構歸納法證明滿二元樹頂點數上界的基礎步驟"}
+{"paper_id": "ccu-107-dm_la", "qno": "6b", "points": 5, "format": "proof", "topics": ["dm.logic.proof", "dm.graph.tree"], "scope": "in", "difficulty": 2, "summary": "寫出歸納假設與歸納步驟完成滿二元樹頂點數上界之證明"}
+{"paper_id": "ccu-107-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "以中國餘數定理求解四條兩兩互質模數的聯立同餘方程組"}
+{"paper_id": "ccu-107-dm_la", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.count.ie", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "以排容原理計算長度為十含連續五個零或五個一的二元字串數"}
+{"paper_id": "ccu-107-dm_la", "qno": "9", "points": 5, "format": "short", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "說明無向圖頂點度數總和與邊數的關係（握手定理）及其理由"}

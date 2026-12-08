@@ -1,0 +1,35 @@
+{"paper_id": "nccu-112-os", "qno": "1", "points": 2.5, "format": "mc_single", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "TLB 可涵蓋的記憶體量的名稱"}
+{"paper_id": "nccu-112-os", "qno": "2", "points": 2.5, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "頁面已在記憶體但行程沒有對應時發生的缺頁種類"}
+{"paper_id": "nccu-112-os", "qno": "3", "points": 2.5, "format": "mc_single", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "未經授權破壞資料屬於哪一類安全違規"}
+{"paper_id": "nccu-112-os", "qno": "4", "points": 2.5, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "辨認修改客體 OS 以配合 VMM 的半虛擬化技術"}
+{"paper_id": "nccu-112-os", "qno": "5", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "處理外部碎裂問題的技術"}
+{"paper_id": "nccu-112-os", "qno": "6", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "把整個行程在主記憶體與備份儲存間搬移的機制名稱"}
+{"paper_id": "nccu-112-os", "qno": "7", "points": 2.5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "辨認以忙碌等待取得鎖的 spinlock"}
+{"paper_id": "nccu-112-os", "qno": "8", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "辨認哪個不是死結的必要條件"}
+{"paper_id": "nccu-112-os", "qno": "9", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認把執行緒建立與管理交給執行期函式庫的隱式執行緒"}
+{"paper_id": "nccu-112-os", "qno": "10", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "同一行程的執行緒之間共享哪些資源"}
+{"paper_id": "nccu-112-os", "qno": "11", "points": 3, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "哪一類頁面置換演算法不會出現 Belady 異常"}
+{"paper_id": "nccu-112-os", "qno": "12", "points": 3, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "避免頁面置換時不必要寫回的機制"}
+{"paper_id": "nccu-112-os", "qno": "13", "points": 3, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "找出壓縮記憶體、vfork、有效存取時間與計數式置換的錯誤敘述"}
+{"paper_id": "nccu-112-os", "qno": "14", "points": 3, "format": "mc_single", "topics": ["os.storage.ssd", "os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "Linux NOOP 排程器對 NVM 讀取請求採 FCFS 的原因"}
+{"paper_id": "nccu-112-os", "qno": "15", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "比較反轉分頁表與階層式分頁的優缺點"}
+{"paper_id": "nccu-112-os", "qno": "16", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由邏輯位址長度、分頁大小與實體記憶體大小計算頁數與位元數"}
+{"paper_id": "nccu-112-os", "qno": "17", "points": 3, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "由各行程工作集大小與可用頁框數判斷是否 thrashing"}
+{"paper_id": "nccu-112-os", "qno": "18", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由基底與界限暫存器判斷哪個位址存取會觸發 trap"}
+{"paper_id": "nccu-112-os", "qno": "19", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由實體記憶體分割與邏輯記憶體大小求所需頁數"}
+{"paper_id": "nccu-112-os", "qno": "20", "points": 3, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "使用號誌的正確操作順序"}
+{"paper_id": "nccu-112-os", "qno": "21", "points": 3, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "找出競爭條件、可搶占核心、Peterson 解法與互斥鎖的錯誤敘述"}
+{"paper_id": "nccu-112-os", "qno": "22", "points": 3, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "找出 POSIX 互斥鎖與號誌滿足臨界區條件的錯誤敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "23", "points": 3, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "高負載系統最適合的硬碟排程演算法", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "24", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷動態載入與動態連結的敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "25", "points": 3, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "中斷向量以編號索引的目的", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "26", "points": 3, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "找出安全狀態、不安全狀態與死結狀態關係的錯誤敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "27", "points": 3, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "找出並行、平行與資料平行的錯誤敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "28", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "追蹤 fork 程式碼中父行程的執行路徑", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "29", "points": 3, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "判斷遞增敘述的原子性、競爭條件定義與關閉中斷的敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "30", "points": 3, "format": "mc_single", "topics": ["os.intro.boot"], "scope": "in", "difficulty": 1, "summary": "Windows 開機時韌體讀取開機碼的磁碟位置名稱"}
+{"paper_id": "nccu-112-os", "qno": "31", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "辨認不影響 context switch 時間的因素"}
+{"paper_id": "nccu-112-os", "qno": "32", "points": 3, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "找出 Darwin 與 macOS 核心架構的錯誤敘述"}
+{"paper_id": "nccu-112-os", "qno": "33", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "Chrome 多行程架構中負責轉譯網頁的行程類型"}
+{"paper_id": "nccu-112-os", "qno": "34", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "由 C 程式片段辨認所用的 IPC 技術", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-112-os", "qno": "35", "points": 3, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "Linux 與 Windows 採用的執行緒模型"}

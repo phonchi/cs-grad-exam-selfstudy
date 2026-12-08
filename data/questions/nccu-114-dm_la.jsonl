@@ -1,0 +1,21 @@
+{"paper_id": "nccu-114-dm_la", "qno": "1", "points": 3, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷哪一組含蘊涵的命題邏輯等價"}
+{"paper_id": "nccu-114-dm_la", "qno": "2", "points": 3, "format": "mc_single", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "判斷給定關係的自反、對稱、反對稱性質"}
+{"paper_id": "nccu-114-dm_la", "qno": "3", "points": 3, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "找出不成立的集合恆等式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "4", "points": 3, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "相同球分給相異小孩且每人有下限的分法數"}
+{"paper_id": "nccu-114-dm_la", "qno": "5", "points": 3, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "兩有限集合之間函數的總數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "6", "points": 3, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "兩有限集合之間一對一函數的個數"}
+{"paper_id": "nccu-114-dm_la", "qno": "7", "points": 3, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求大指數冪的同餘值"}
+{"paper_id": "nccu-114-dm_la", "qno": "8", "points": 3, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求兩個大指數冪乘積的同餘值", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "9", "points": 3, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "擲骰子直到首次出現指定點數恰需若干次的機率"}
+{"paper_id": "nccu-114-dm_la", "qno": "10", "points": 3, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "用廣義鴿籠原理求保證同一類達指定人數的最少總人數"}
+{"paper_id": "nccu-114-dm_la", "qno": "11", "points": 3, "format": "mc_single", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "由頂點、邊、區域數判斷哪些情形可對應平面圖"}
+{"paper_id": "nccu-114-dm_la", "qno": "12", "points": 3, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "反矩陣的特徵值與原矩陣特徵值的關係", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "13", "points": 3, "format": "mc_single", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "比較矩陣與其並排擴充後區塊矩陣的秩", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "14", "points": 3, "format": "mc_single", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "找出可對角化條件與特徵向量性質的錯誤敘述"}
+{"paper_id": "nccu-114-dm_la", "qno": "15(a)", "points": 6, "format": "calc", "topics": ["la.space.rank", "la.system.elim"], "scope": "in", "difficulty": 2, "summary": "由齊次方程組的特殊解反推矩陣的簡化列梯形式", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "15(b)", "points": 8, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "求矩陣四個基本子空間的維度", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "15(c)", "points": 6, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "就資訊足夠的兩個基本子空間求基底", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "16", "points": 11, "format": "calc", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "對三乘二矩陣做奇異值分解", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "17", "points": 7, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "求三項式展開中指定項的係數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "18", "points": 10, "format": "calc", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "用排容原理計算範圍內不被三個數整除的整數個數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-dm_la", "qno": "19", "points": 10, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 2, "summary": "用數學歸納法證明費氏數列相鄰項乘積和的恆等式", "flags": ["ocr_garbled"]}

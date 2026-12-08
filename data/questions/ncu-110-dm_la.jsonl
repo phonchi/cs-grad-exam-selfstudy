@@ -1,0 +1,40 @@
+{"paper_id": "ncu-110-dm_la", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "判斷量詞與邏輯連接詞的等價式"}
+{"paper_id": "ncu-110-dm_la", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "由單射、滿射與雙射比較集合大小"}
+{"paper_id": "ncu-110-dm_la", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "判斷互質、模反元素與同餘定理"}
+{"paper_id": "ncu-110-dm_la", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "由 Hasse 圖判斷偏序、極小元與格", "flags": ["ocr_figure"]}
+{"paper_id": "ncu-110-dm_la", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["dm.graph.connectivity", "dm.graph.path"], "scope": "in", "difficulty": 2, "summary": "判斷有向圖的連通性、特殊路徑及平面性", "flags": ["ocr_figure", "ambiguous_topic"]}
+{"paper_id": "ncu-110-dm_la", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation", "dm.graph.connectivity"], "scope": "in", "difficulty": 2, "summary": "判斷質因數個數所定關係與對應圖的連通性"}
+{"paper_id": "ncu-110-dm_la", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "比較有限字串集合與實數集合的基數", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-dm_la", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立鈔票序列計數的遞迴關係"}
+{"paper_id": "ncu-110-dm_la", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.asymp", "algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷各演算法的時間界與旅行推銷員問題的複雜度"}
+{"paper_id": "ncu-110-dm_la", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "以生成函數解線性遞迴並辨認通項"}
+{"paper_id": "ncu-110-dm_la", "qno": "11", "points": 1, "format": "mc_multi", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "辨認矩陣可對角化的條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-dm_la", "qno": "12", "points": 1, "format": "mc_multi", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 1, "summary": "辨認矩陣可作 QR 分解的條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-dm_la", "qno": "13", "points": 1, "format": "mc_multi", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 1, "summary": "辨認矩陣可作正交對角化的條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-dm_la", "qno": "14", "points": 1, "format": "mc_multi", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 1, "summary": "辨認矩陣可展成特徵向量外積和的條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-dm_la", "qno": "15", "points": 1, "format": "mc_multi", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 1, "summary": "辨認矩陣可作 Cholesky 分解的條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-dm_la", "qno": "16", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化矩陣能否有零特徵值"}
+{"paper_id": "ncu-110-dm_la", "qno": "17", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化矩陣的特徵值是否必互異"}
+{"paper_id": "ncu-110-dm_la", "qno": "18", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化是否保證可逆"}
+{"paper_id": "ncu-110-dm_la", "qno": "19", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷轉置是否保留可對角化性"}
+{"paper_id": "ncu-110-dm_la", "qno": "20", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣的對角化是否唯一"}
+{"paper_id": "ncu-110-dm_la", "qno": "21", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "換基底後檢查線性變換矩陣是否含指定元素"}
+{"paper_id": "ncu-110-dm_la", "qno": "22", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "換基底後檢查另一組元素是否同時出現"}
+{"paper_id": "ncu-110-dm_la", "qno": "23", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "判斷換基底後的矩陣是否含指定負元素"}
+{"paper_id": "ncu-110-dm_la", "qno": "24", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "檢查新基底下的矩陣是否含指定正元素"}
+{"paper_id": "ncu-110-dm_la", "qno": "25", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "檢查新基底下的矩陣是否含指定正負元素"}
+{"paper_id": "ncu-110-dm_la", "qno": "26", "points": 1, "format": "tf", "topics": ["la.system.elim", "la.space.rank"], "scope": "in", "difficulty": 1, "summary": "判斷原方程無解與右端向量不屬柱空間的關係"}
+{"paper_id": "ncu-110-dm_la", "qno": "27", "points": 1, "format": "tf", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "判斷不一致系統的最小平方解是否必不唯一"}
+{"paper_id": "ncu-110-dm_la", "qno": "28", "points": 1, "format": "tf", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "判斷正規方程係數不可逆對解的存在性有何影響", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-dm_la", "qno": "29", "points": 1, "format": "tf", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "判斷最小平方擬合向量是否必在柱空間"}
+{"paper_id": "ncu-110-dm_la", "qno": "30", "points": 1, "format": "tf", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "判斷最小平方法的殘差是否屬於轉置零空間"}
+{"paper_id": "ncu-110-dm_la", "qno": "31", "points": 1, "format": "tf", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 1, "summary": "判斷共變異數矩陣是否有完整的正交特徵向量組"}
+{"paper_id": "ncu-110-dm_la", "qno": "32", "points": 1, "format": "tf", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 1, "summary": "判斷共變異數矩陣的特徵值是否為互異實數"}
+{"paper_id": "ncu-110-dm_la", "qno": "33", "points": 1, "format": "tf", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 1, "summary": "判斷共變異數矩陣的特徵值符號與能否為零"}
+{"paper_id": "ncu-110-dm_la", "qno": "34", "points": 1, "format": "tf", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 2, "summary": "判斷共變異數矩陣能否分解為矩陣與其轉置之積"}
+{"paper_id": "ncu-110-dm_la", "qno": "35", "points": 1, "format": "tf", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 1, "summary": "判斷共變異數矩陣是否必為正定"}
+{"paper_id": "ncu-110-dm_la", "qno": "36", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.asymp", "la.misc.other"], "scope": "in", "difficulty": 2, "summary": "比較線性系統直接法與迭代法的成本〔缺：線性系統迭代法〕", "flags": ["gap"]}
+{"paper_id": "ncu-110-dm_la", "qno": "37", "points": 5, "format": "mc_multi", "topics": ["la.misc.other", "la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "判斷對角優勢系統可用的求解法〔缺：線性系統迭代法〕", "flags": ["gap", "ambiguous_topic"]}
+{"paper_id": "ncu-110-dm_la", "qno": "38", "points": 5, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 2, "summary": "判斷哪些向量組構成實向量空間的基底"}
+{"paper_id": "ncu-110-dm_la", "qno": "39", "points": 5, "format": "mc_multi", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "判斷哪些向量可組成給定矩陣的零空間基底"}
+{"paper_id": "ncu-110-dm_la", "qno": "40", "points": 5, "format": "mc_multi", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "辨認遞迴程式的行列式展開並判斷哪些矩陣使結果為零", "flags": ["ocr_garbled"]}

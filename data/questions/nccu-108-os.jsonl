@@ -1,0 +1,23 @@
+{"paper_id": "nccu-108-os", "qno": "1(1)", "points": 3, "format": "mc_single", "topics": ["os.intro.structure", "os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "辨認微核心、微服務、自旋鎖與即時排程的敘述", "flags": ["points_split", "ambiguous_topic"]}
+{"paper_id": "nccu-108-os", "qno": "1(2)", "points": 3, "format": "mc_single", "topics": ["os.intro.boot"], "scope": "in", "difficulty": 1, "summary": "辨認開機時載入作業系統的來源與目的位置", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(3)", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "辨認可用來實作虛擬記憶體的分頁及分段技術", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(4)", "points": 3, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "辨認讓多名使用者同時使用電腦的多工模式", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(5)", "points": 3, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "辨認多使用者系統並行執行多項程式的方式", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(6)", "points": 3, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "辨認可能造成行程飢餓的排程策略", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(7)", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "辨認行程狀態圖中不合法的轉換", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(8)", "points": 3, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "比較各 RAID 配置的容錯能力", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(9)", "points": 3, "format": "mc_single", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "區分硬即時與軟即時系統錯過期限的後果", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(10)", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "辨認設計頁面大小時應考量的因素", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(11)", "points": 3, "format": "mc_single", "topics": ["os.sched.rt", "os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "從一般與即時 CPU 排程策略中辨認可搶占者", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(12)", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由實體頁框配置與邏輯記憶體總量計算虛擬頁數", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(13)", "points": 3, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "辨認死結發生所需的必要條件", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(14)", "points": 3, "format": "mc_single", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "由多層頁表走訪及 TLB 命中率計算有效存取時間", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "1(15)", "points": 3, "format": "mc_single", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "辨認存取矩陣可採用的實作方式", "flags": ["points_split"]}
+{"paper_id": "nccu-108-os", "qno": "2", "points": 10, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "比較單層及雙層分頁為行程配置頁表所需的頁數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-108-os", "qno": "3(1)", "points": 4, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "定義系統呼叫", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-108-os", "qno": "3(2)", "points": 4, "format": "short", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "定義過度缺頁造成的顛簸", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-108-os", "qno": "3(3)", "points": 4, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "定義行程切換時的上下文切換", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-108-os", "qno": "3(4)", "points": 4, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "定義可信賴運算基礎在系統保護中的角色", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-108-os", "qno": "3(5)", "points": 4, "format": "short", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "定義管理虛擬機的監督程式", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-108-os", "qno": "4", "points": 10, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "定義中間人攻擊並以圖說明其概念"}
+{"paper_id": "nccu-108-os", "qno": "5", "points": 15, "format": "code", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 3, "summary": "找出並修正用二元號誌實作計數號誌的同步錯誤"}

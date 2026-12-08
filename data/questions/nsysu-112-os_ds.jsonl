@@ -1,0 +1,21 @@
+{"paper_id": "nsysu-112-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "以 AND、NOT、OR 組成互斥或的運算式輸出"}
+{"paper_id": "nsysu-112-os_ds", "qno": "1(b)", "points": 10, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤依奇偶分支並修改陣列的遞迴函式輸出"}
+{"paper_id": "nsysu-112-os_ds", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "給定輸入下插入排序執行交換的次數"}
+{"paper_id": "nsysu-112-os_ds", "qno": "2(b)", "points": 5, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "使插入排序交換次數最少的排列及其次數"}
+{"paper_id": "nsysu-112-os_ds", "qno": "2(c)", "points": 5, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "使插入排序交換次數最多的排列及其次數"}
+{"paper_id": "nsysu-112-os_ds", "qno": "3", "points": 10, "format": "calc", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 3, "summary": "依搜尋頻率建構搜尋成本最小的最佳二元搜尋樹"}
+{"paper_id": "nsysu-112-os_ds", "qno": "4", "points": 10, "format": "design", "topics": ["algo.dp.knapsack", "algo.dp.design"], "scope": "in", "difficulty": 2, "summary": "部分面額缺貨時湊出指定金額的組合數遞迴式"}
+{"paper_id": "nsysu-112-os_ds", "qno": "5(a)", "points": 7, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "行程控制區塊的七項常見內容"}
+{"paper_id": "nsysu-112-os_ds", "qno": "5(b)", "points": 3, "format": "short", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "mutex、號誌與條件變數的用途"}
+{"paper_id": "nsysu-112-os_ds", "qno": "6(a)", "points": 6, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "編譯期、載入期與執行期位址繫結的差異"}
+{"paper_id": "nsysu-112-os_ds", "qno": "6(b)", "points": 4, "format": "short", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "如何用工作集模型解決 thrashing"}
+{"paper_id": "nsysu-112-os_ds", "qno": "7(a)", "points": 6, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "檔案的循序、直接與索引存取方式"}
+{"paper_id": "nsysu-112-os_ds", "qno": "7(b)", "points": 4, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "檔案系統的一致性語意"}
+{"paper_id": "nsysu-112-os_ds", "qno": "8(a)", "points": 4, "format": "short", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "死結預防的做法"}
+{"paper_id": "nsysu-112-os_ds", "qno": "8(b)", "points": 3, "format": "short", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 2, "summary": "即時系統關心的三種延遲"}
+{"paper_id": "nsysu-112-os_ds", "qno": "8(c)", "points": 3, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "分散式檔案系統不使用快取的三個理由"}
+{"paper_id": "nsysu-112-os_ds", "qno": "9(a)", "points": 2, "format": "short", "topics": ["os.storage.io"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：vectored I/O", "flags": ["points_split"]}
+{"paper_id": "nsysu-112-os_ds", "qno": "9(b)", "points": 2, "format": "short", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：safety-critical system", "flags": ["points_split"]}
+{"paper_id": "nsysu-112-os_ds", "qno": "9(c)", "points": 2, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "名詞解釋：logic bomb", "flags": ["points_split"]}
+{"paper_id": "nsysu-112-os_ds", "qno": "9(d)", "points": 2, "format": "short", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：turnaround time", "flags": ["points_split"]}
+{"paper_id": "nsysu-112-os_ds", "qno": "9(e)", "points": 2, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "名詞解釋：race condition", "flags": ["points_split"]}

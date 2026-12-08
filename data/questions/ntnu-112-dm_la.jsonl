@@ -1,0 +1,12 @@
+{"paper_id": "ntnu-112-dm_la", "qno": "1(a)", "points": 4, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "求參數使向量落在給定向量集合的生成空間中"}
+{"paper_id": "ntnu-112-dm_la", "qno": "1(b)", "points": 6, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "求矩陣行空間與零空間的基底"}
+{"paper_id": "ntnu-112-dm_la", "qno": "2", "points": 10, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "由三個基底向量的像求線性變換的一般式"}
+{"paper_id": "ntnu-112-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "新基底由舊基底向量相加而成，求向量的新座標"}
+{"paper_id": "ntnu-112-dm_la", "qno": "4", "points": 10, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求正交矩陣 P 與對角矩陣 D 把對稱矩陣正交對角化"}
+{"paper_id": "ntnu-112-dm_la", "qno": "5(a)", "points": 6, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求正交補空間所成子空間的正交投影矩陣"}
+{"paper_id": "ntnu-112-dm_la", "qno": "5(b)", "points": 4, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求子空間中最接近給定向量的向量"}
+{"paper_id": "ntnu-112-dm_la", "qno": "6", "points": 15, "format": "calc", "topics": ["dm.count.basic", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "計算兩有限集合間的函數、一對一函數與映成函數個數"}
+{"paper_id": "ntnu-112-dm_la", "qno": "7", "points": 5, "format": "proof", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "證明模質數下可消去與模數互質的乘積而得同餘式"}
+{"paper_id": "ntnu-112-dm_la", "qno": "8", "points": 10, "format": "short", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "列出兩元素集合上既非自反也非遞移的所有二元關係"}
+{"paper_id": "ntnu-112-dm_la", "qno": "9", "points": 15, "format": "proof", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 3, "summary": "幾乎所有頂點度數相異的連通圖，證明重複的度數並求點邊數"}
+{"paper_id": "ntnu-112-dm_la", "qno": "10", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "推導含二項式係數與倒數的和式封閉公式"}

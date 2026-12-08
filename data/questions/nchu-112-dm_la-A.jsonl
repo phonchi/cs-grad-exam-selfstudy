@@ -1,0 +1,29 @@
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(a)", "points": 1, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "判斷反矩陣的跡是否等於原矩陣之跡的倒數", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(b)", "points": 1, "format": "tf", "topics": ["la.eigen.power"], "scope": "in", "difficulty": 1, "summary": "判斷冪等矩陣是否只可能是零矩陣或單位矩陣", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(c)", "points": 1, "format": "tf", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷生成集的大小是否一定等於維度", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(d)", "points": 1, "format": "tf", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 1, "summary": "判斷兩個可逆對稱矩陣的乘積是否保持對稱", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(e)", "points": 1, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "由兩方陣相乘得單位矩陣判斷其互逆性", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(f)", "points": 1, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷列倍加變換是否改變行列式", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(g)", "points": 1, "format": "tf", "topics": ["la.system.elim", "la.space.rank"], "scope": "in", "difficulty": 1, "summary": "由線性方程組不相容判斷增廣矩陣的秩", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(h)", "points": 1, "format": "tf", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣與轉置的乘積及和的對稱性質", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(i)", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化是否要求特徵值彼此相異", "flags": ["points_split"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "1(j)", "points": 1, "format": "tf", "topics": ["la.system.elim"], "scope": "in", "difficulty": 1, "summary": "判斷滿秩最簡列梯方陣是否為單位矩陣", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "2", "points": 8, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "求給定對稱矩陣的特徵值及特徵向量"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "3(a)", "points": 4, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "由兩個向量及其像求線性變換的標準矩陣"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "3(b)", "points": 4, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "求線性變換值域的生成集"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "4", "points": 8, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "用高斯消去判定含參數線性方程組何時有唯一解"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "5", "points": 8, "format": "calc", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "由給定生成向量組求正交規範組"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "6", "points": 8, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "計算向量在指定線性子空間的正交投影"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "7(a)", "points": 3, "format": "fill", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "由數列的成長型態寫出遞迴關係"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "7(b)", "points": 5, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "求給定數列的普通生成函數"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "判斷各分治遞迴式的緊漸近界", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "9", "points": 10, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "解郵票面額的整數方程並求使用張數的極值"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "10", "points": 5, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 2, "summary": "用反證法證明指定平方根為無理數"}
+{"paper_id": "nchu-112-dm_la-A", "qno": "11(a)", "points": 5, "format": "proof", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 2, "summary": "依文法推導給定字串", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "11(b)", "points": 5, "format": "short", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 2, "summary": "描述文法所生成的語言", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "12(a)", "points": 2, "format": "tf", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 3, "summary": "判斷每疊能否各選一張牌而湊齊所有點數", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "12(b)", "points": 2, "format": "tf", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 1, "summary": "判斷頂點度數皆偶是否等價於存在歐拉迴路", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "12(c)", "points": 2, "format": "tf", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 1, "summary": "判斷樹是否一定為二分圖", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "12(d)", "points": 2, "format": "tf", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "由度數序列及握手定理判定邊數", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "12(e)", "points": 2, "format": "tf", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "判斷給定字元機率的最佳編碼所需位元數", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-dm_la-A", "qno": "12(f)", "points": 2, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "判定含析取與蘊涵的兩命題是否等價", "flags": ["ocr_garbled"]}

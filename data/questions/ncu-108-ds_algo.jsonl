@@ -1,0 +1,19 @@
+{"paper_id": "ncu-108-ds_algo", "qno": "1", "points": 5, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "由第一次分割結果辨認快速排序可能的樞紐", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-108-ds_algo", "qno": "2", "points": 5, "format": "mc_single", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "依鍵值插入順序建二元搜尋樹並檢查層級與親子關係", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-108-ds_algo", "qno": "3", "points": 5, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "從層序序列判斷是否符合最大堆性質", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-108-ds_algo", "qno": "4", "points": 5, "format": "mc_single", "topics": ["algo.other_tech.backtrack"], "scope": "in", "difficulty": 2, "summary": "補齊回溯列舉排列中選取元素的交換操作", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-108-ds_algo", "qno": "5", "points": 5, "format": "mc_single", "topics": ["algo.other_tech.backtrack"], "scope": "in", "difficulty": 2, "summary": "補齊回溯列舉排列中推進位置的遞迴呼叫", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-108-ds_algo", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 2, "summary": "比較線性與平方探查的滿桶內容及查找成本"}
+{"paper_id": "ncu-108-ds_algo", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["ds.hash.hashing", "ds.hash.chaining"], "scope": "in", "difficulty": 2, "summary": "判斷雜湊函數、鏈結排溢及動態雜湊的性質", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-108-ds_algo", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "計算 Floyd–Warshall 前期迭代的指定距離"}
+{"paper_id": "ncu-108-ds_algo", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "計算 Floyd–Warshall 後期迭代的指定距離", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-108-ds_algo", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "在加權圖中求各起點到固定終點的最短距離"}
+{"paper_id": "ncu-108-ds_algo", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "檢查候選路徑是否逐步縮短到終點的最短距離"}
+{"paper_id": "ncu-108-ds_algo", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["algo.dp.classic", "algo.graph.sssp"], "scope": "in", "difficulty": 3, "summary": "計算到固定終點距離逐步遞減的路徑條數"}
+{"paper_id": "ncu-108-ds_algo", "qno": "III-1(a)", "points": 9, "format": "design", "topics": ["algo.dc.divide"], "scope": "in", "difficulty": 2, "summary": "以既有合併程序設計完整的分治合併排序"}
+{"paper_id": "ncu-108-ds_algo", "qno": "III-1(b)", "points": 8, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "分析合併排序的時間複雜度"}
+{"paper_id": "ncu-108-ds_algo", "qno": "III-2", "points": 8, "format": "short", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "寫出矩陣鏈乘法的最少純量乘法次數遞迴式"}
+{"paper_id": "ncu-108-ds_algo", "qno": "III-3(a)", "points": 4, "format": "code", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "補齊全點對最短路徑的鬆弛條件與更新"}
+{"paper_id": "ncu-108-ds_algo", "qno": "III-3(b)", "points": 3, "format": "code", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 1, "summary": "補齊全點對最短路徑的距離矩陣初始化"}
+{"paper_id": "ncu-108-ds_algo", "qno": "III-4(a)", "points": 4, "format": "code", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "補齊最大堆下沉時搬移較大子節點的操作"}
+{"paper_id": "ncu-108-ds_algo", "qno": "III-4(b)", "points": 4, "format": "code", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "補齊最大堆下沉後放回原根鍵值的運算"}

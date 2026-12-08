@@ -1,0 +1,15 @@
+{"paper_id": "ntnu-114-co_os", "qno": "1", "points": 10, "format": "calc", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "追蹤含條件判斷的連續 fork 呼叫，求建立的行程數"}
+{"paper_id": "ntnu-114-co_os", "qno": "2", "points": 5, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "用一句話說明殭屍行程的定義"}
+{"paper_id": "ntnu-114-co_os", "qno": "3", "points": 7, "format": "mc_multi", "topics": ["os.intro.structure", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷交叉編譯核心、虛擬位址、執行緒共享位址空間的敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntnu-114-co_os", "qno": "4", "points": 7, "format": "mc_multi", "topics": ["os.memory.alloc", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "判斷 TLB 未命中、每行程頁表、分頁外部碎裂的敘述"}
+{"paper_id": "ntnu-114-co_os", "qno": "5", "points": 7, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "以 SJF 排程三個工作，依周轉時間由小到大排序"}
+{"paper_id": "ntnu-114-co_os", "qno": "6", "points": 7, "format": "mc_multi", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "判斷磁碟分割、檔案描述子、日誌式檔案系統的敘述"}
+{"paper_id": "ntnu-114-co_os", "qno": "7", "points": 7, "format": "mc_multi", "topics": ["os.sync.semaphore", "os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "判斷號誌實作鎖、自旋鎖飢餓、死結循環等待的敘述"}
+{"paper_id": "ntnu-114-co_os", "qno": "8(a)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "求直接映射快取的 tag 總位元數"}
+{"paper_id": "ntnu-114-co_os", "qno": "8(b)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "求四路集合關聯快取的 tag 總位元數"}
+{"paper_id": "ntnu-114-co_os", "qno": "9(a)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "找出指令序列中可用 forwarding 解決的資料危障"}
+{"paper_id": "ntnu-114-co_os", "qno": "9(b)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "找出指令序列中即使有 forwarding 仍須 stall 的資料危障"}
+{"paper_id": "ntnu-114-co_os", "qno": "10", "points": 10, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "寫出 Amdahl 定律在多核心下的最大加速比公式"}
+{"paper_id": "ntnu-114-co_os", "qno": "11(a)", "points": 5, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "把位元樣式當二補數，換算成十進位"}
+{"paper_id": "ntnu-114-co_os", "qno": "11(b)", "points": 5, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "把位元樣式當無號整數，換算成十六進位"}
+{"paper_id": "ntnu-114-co_os", "qno": "12", "points": 10, "format": "calc", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "追蹤 MIPS 迴圈，求暫存器的最終值"}

@@ -1,0 +1,11 @@
+{"paper_id": "nccu-106-ds_algo", "qno": "1", "points": 10, "format": "design", "topics": ["algo.misc.other"], "scope": "in", "difficulty": 2, "summary": "設計線性時間多項式求值法〔缺：Horner 多項式求值〕", "flags": ["gap"]}
+{"paper_id": "nccu-106-ds_algo", "qno": "2", "points": 10, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "依遞迴程式建立印出行數的遞迴式並求緊時間階"}
+{"paper_id": "nccu-106-ds_algo", "qno": "3", "points": 10, "format": "design", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 3, "summary": "設計在正權無向圖求通過指定邊之最短環的演算法"}
+{"paper_id": "nccu-106-ds_algo", "qno": "4(A)", "points": 8, "format": "design", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "設計服務次序以最小化顧客等待時間總和", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-106-ds_algo", "qno": "4(B)", "points": 2, "format": "proof", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "證明使總等候時間最短的貪婪服務次序正確"}
+{"paper_id": "nccu-106-ds_algo", "qno": "5", "points": 10, "format": "design", "topics": ["algo.dp.knapsack"], "scope": "in", "difficulty": 2, "summary": "設計判斷能否用不重複元素湊出目標和的動態規劃"}
+{"paper_id": "nccu-106-ds_algo", "qno": "6(A)", "points": 5, "format": "proof", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "說明如何用旅行推銷員最佳化解求解限制路程版本"}
+{"paper_id": "nccu-106-ds_algo", "qno": "6(B)", "points": 5, "format": "proof", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 3, "summary": "證明可用多項式次有界路程查詢求最短巡迴路線"}
+{"paper_id": "nccu-106-ds_algo", "qno": "7(A)", "points": 15, "format": "code", "topics": ["ds.linear.queue", "ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "實作鏈結佇列尾端插入並處理原先為空的情形", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-106-ds_algo", "qno": "7(B)", "points": 15, "format": "code", "topics": ["ds.linear.queue", "ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "實作鏈結佇列移除並回傳首元素", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-106-ds_algo", "qno": "8", "points": 10, "format": "code", "topics": ["ds.tree.threaded", "ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "不使用迴圈遞迴計算左子右兄弟表示的一般樹節點數", "flags": ["ocr_garbled"]}

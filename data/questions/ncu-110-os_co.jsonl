@@ -1,0 +1,20 @@
+{"paper_id": "ncu-110-os_co", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "計算組合關聯快取的組號與位址欄位寬度", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-os_co", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷區域性、快取組織與有效位元的性質", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "判斷 MIPS 管線危障與資料轉送及停頓的效果", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "比較單週期與多週期 CPU 的週期與指令耗時", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa", "co.arith.int"], "scope": "in", "difficulty": 2, "summary": "由指令編碼推算操作碼、暫存器與立即值範圍"}
+{"paper_id": "ncu-110-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "判斷動態分支預測器的索引、誤判與相關性"}
+{"paper_id": "ncu-110-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa", "co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "比較 RISC 與 CISC 的指令格式、定址及管線特性"}
+{"paper_id": "ncu-110-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "以指令比例及 CPI 計算浮點硬體改善的加速比"}
+{"paper_id": "ncu-110-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "判斷迴圈展開、暫存器改名與多發射對平行性的影響"}
+{"paper_id": "ncu-110-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "比較快取與虛擬記憶體的放置和寫入策略並判斷頁表大小"}
+{"paper_id": "ncu-110-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["os.memory.alloc", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷頁面大小對頁表、碎裂與缺頁成本的影響"}
+{"paper_id": "ncu-110-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "比較使用者與核心執行緒的建立、排程及阻塞行為"}
+{"paper_id": "ncu-110-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "判斷資源配置圖、非安全狀態與銀行家演算法的性質", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "比較容器與虛擬機的核心共享及隔離方式", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "辨識 IPv6、DHCP、NAT 與 DNS 的功能", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-110-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "辨認用戶端連線可被分配的來源連接埠"}
+{"paper_id": "ncu-110-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.sync.cs", "os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "辨認核心及軟體可採用的臨界區處理方法"}
+{"paper_id": "ncu-110-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "由 TLB 命中率與存取時間算有效記憶體存取時間"}
+{"paper_id": "ncu-110-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "追蹤 LRU 置換後各頁框保留的頁面"}
+{"paper_id": "ncu-110-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["os.storage.io"], "scope": "in", "difficulty": 1, "summary": "判斷阻塞式 I/O 系統呼叫對執行流程的影響"}

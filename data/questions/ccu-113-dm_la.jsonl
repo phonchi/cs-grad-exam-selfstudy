@@ -1,0 +1,22 @@
+{"paper_id": "ccu-113-dm_la", "qno": "1", "points": 10, "format": "mc_multi", "topics": ["la.space.geometry"], "scope": "in", "difficulty": 2, "summary": "三維向量純量三重積與向量三重積的性質判斷", "flags": []}
+{"paper_id": "ccu-113-dm_la", "qno": "2", "points": 10, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷哪些向量集合是三維空間的子空間"}
+{"paper_id": "ccu-113-dm_la", "qno": "3", "points": 10, "format": "mc_single", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "兩向量外積矩陣的秩"}
+{"paper_id": "ccu-113-dm_la", "qno": "4", "points": 10, "format": "mc_multi", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "三角矩陣高次冪的特徵值"}
+{"paper_id": "ccu-113-dm_la", "qno": "5", "points": 10, "format": "short", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "在加權內積下畫出平面上的單位圓"}
+{"paper_id": "ccu-113-dm_la", "qno": "6(a)", "points": 2, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "用述詞與量詞表示「沒有喜劇得獎」"}
+{"paper_id": "ccu-113-dm_la", "qno": "6(b)", "points": 2, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "用述詞表示特定人看過某片但不喜歡"}
+{"paper_id": "ccu-113-dm_la", "qno": "6(c)", "points": 2, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "用巢狀量詞表示「有人看過所有喜劇」"}
+{"paper_id": "ccu-113-dm_la", "qno": "6(d)", "points": 2, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "用巢狀量詞表示「沒有人喜歡他看過的每部電影」"}
+{"paper_id": "ccu-113-dm_la", "qno": "6(e)", "points": 2, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "用量詞表示某人從未看過得獎電影"}
+{"paper_id": "ccu-113-dm_la", "qno": "7", "points": 10, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 3, "summary": "用歸納法證明邊長為二的冪的棋盤可用 T 形骨牌鋪滿", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-113-dm_la", "qno": "8", "points": 10, "format": "proof", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "判斷給定的圖是否為平面圖並說明理由", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-113-dm_la", "qno": "9(a)", "points": 2, "format": "fill", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "給定頂點數的樹的邊數"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(b)", "points": 2, "format": "fill", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 2, "summary": "四個頂點的非同構有根樹個數"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(c)", "points": 2, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "把算術式改寫成前序表示法"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(d)", "points": 2, "format": "fill", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "環圖的生成樹個數"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(e)", "points": 2, "format": "fill", "topics": ["dm.graph.tree", "algo.graph.mst"], "scope": "in", "difficulty": 1, "summary": "邊權皆為一的超立方體圖最小生成樹成本"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(f)", "points": 2, "format": "fill", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "給定頂點數的滿二元樹最小高度"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(g)", "points": 2, "format": "fill", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "給定葉節點數的滿二元樹頂點數"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(h)", "points": 2, "format": "fill", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "輪圖關聯矩陣的列數與行數"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(i)", "points": 2, "format": "fill", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 1, "summary": "哪些完全圖具有 Euler 迴路"}
+{"paper_id": "ccu-113-dm_la", "qno": "9(j)", "points": 2, "format": "fill", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 2, "summary": "哪些完全二分圖有 Hamilton 路徑但無 Hamilton 迴路"}

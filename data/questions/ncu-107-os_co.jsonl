@@ -1,0 +1,20 @@
+{"paper_id": "ncu-107-os_co", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["os.process.process", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷 fork、exec 與寫入時複製的行程和位址空間行為"}
+{"paper_id": "ncu-107-os_co", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "辨認原子操作以及互斥對臨界區的保障"}
+{"paper_id": "ncu-107-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "判斷 IPv4 位址、socket 與跨網路封包的傳送規則"}
+{"paper_id": "ncu-107-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "辨認分頁的髒位元與有效位元及其作用"}
+{"paper_id": "ncu-107-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["os.sync.semaphore", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷自旋鎖、頁面交換與動態載入的行為", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-107-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "比較連續配置、分段及分頁對執行時擴張空間的支援"}
+{"paper_id": "ncu-107-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "由裝置利用率辨認顛簸並挑選可改善的措施"}
+{"paper_id": "ncu-107-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷不同程式結構與搜尋方式在需求分頁下的適用性"}
+{"paper_id": "ncu-107-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "辨認作業系統將機制與政策分離的目的"}
+{"paper_id": "ncu-107-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure", "os.security.protect"], "scope": "in", "difficulty": 2, "summary": "判斷沒有硬體特權模式時可用的系統保護方法"}
+{"paper_id": "ncu-107-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "比較最小項、最大項與化簡布林式是否等價"}
+{"paper_id": "ncu-107-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "由各階段延遲比較管線及非管線處理器的時脈與載入延遲"}
+{"paper_id": "ncu-107-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "追蹤無轉送管線的讀後寫危障、空指令與執行時間"}
+{"paper_id": "ncu-107-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "解釋管線重疊執行如何改善吞吐量"}
+{"paper_id": "ncu-107-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 1, "summary": "比較靜態與動態分支預測及其處理的危障"}
+{"paper_id": "ncu-107-os_co", "qno": "16", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "切分快取位址並追蹤組合關聯快取的 LRU 未命中"}
+{"paper_id": "ncu-107-os_co", "qno": "17", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "依時脈、指令數與指令組成計算兩臺電腦的耗時比", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-os_co", "qno": "18", "points": 5, "format": "mc_single", "topics": ["co.memory.cache", "co.memory.cache_hierarchy"], "scope": "in", "difficulty": 2, "summary": "由多級快取的命中延遲及未命中次數求平均存取時間"}
+{"paper_id": "ncu-107-os_co", "qno": "19", "points": 5, "format": "mc_single", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "找出 IEEE 754 最大正規與次正規值的零位元數"}
+{"paper_id": "ncu-107-os_co", "qno": "20", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "由指令數、時脈與每指令停頓週期估算執行時間"}

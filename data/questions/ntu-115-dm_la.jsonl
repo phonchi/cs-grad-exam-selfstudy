@@ -1,0 +1,10 @@
+{"paper_id": "ntu-115-dm_la", "qno": "1", "points": 10, "format": "fill", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "二維隨機漫步 n 步後可能到達的狀態數"}
+{"paper_id": "ntu-115-dm_la", "qno": "2", "points": 10, "format": "fill", "topics": ["dm.count.basic", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "函數集合到有限集合的函數個數取模"}
+{"paper_id": "ntu-115-dm_la", "qno": "3", "points": 10, "format": "fill", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解三階常係數線性齊次遞迴關係", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-115-dm_la", "qno": "4", "points": 10, "format": "fill", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "寫出該遞迴關係生成函數的部分分式分解"}
+{"paper_id": "ntu-115-dm_la", "qno": "5", "points": 10, "format": "fill", "topics": ["dm.count.basic", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "不等式非負整數解個數取模"}
+{"paper_id": "ntu-115-dm_la", "qno": "6", "points": 10, "format": "fill", "topics": ["la.system.elim", "la.det.det"], "scope": "in", "difficulty": 1, "summary": "齊次線性系統有非零解的參數條件"}
+{"paper_id": "ntu-115-dm_la", "qno": "7", "points": 10, "format": "fill", "topics": ["la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "以對角化求二階矩陣高次冪的元素和比值"}
+{"paper_id": "ntu-115-dm_la", "qno": "8", "points": 10, "format": "fill", "topics": ["la.ortho.ls", "la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "求秩虧系統的最小範數最小平方解"}
+{"paper_id": "ntu-115-dm_la", "qno": "9", "points": 10, "format": "fill", "topics": ["la.sym.spectral", "la.sym.svd"], "scope": "in", "difficulty": 3, "summary": "核範數限制下最小化 trace(AX) 的 Hermitian 矩陣"}
+{"paper_id": "ntu-115-dm_la", "qno": "10", "points": 10, "format": "fill", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 3, "summary": "以 Hessian 半正定條件求相對平滑常數的最小值", "flags": ["ambiguous_topic"]}

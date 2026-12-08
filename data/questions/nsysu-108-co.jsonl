@@ -1,0 +1,31 @@
+{"paper_id": "nsysu-108-co", "qno": "1.1", "points": 2, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "寫出 IEEE 754 單精度浮點格式中零的二進位表示", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.2", "points": 2, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "寫出負小數在 IEEE 754 單精度浮點格式的二進位表示", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.3", "points": 2, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "求 IEEE 754 單精度正規浮點數的最大量值", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.4", "points": 2, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "求 IEEE 754 單精度正規非零浮點數的最小量值", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.5", "points": 2, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "求 IEEE 754 單精度次正規數（subnormal）的最小量值", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.6", "points": 2, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "寫出 IEEE 754 單精度浮點數的可表示數值範圍", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.7", "points": 2, "format": "short", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "說明相鄰單精度浮點數之間的間距是否固定及其原因", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.8", "points": 2, "format": "short", "topics": ["co.arith.int", "co.arith.float"], "scope": "in", "difficulty": 1, "summary": "說明 32 位元二補數有號定點數相鄰兩數間距是否固定及其原因", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.9", "points": 2, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "求 32 位元二補數有號定點數的可表示數值範圍", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "1.10", "points": 2, "format": "short", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "以浮點加減法步驟說明浮點數加法通常需多於一個時脈週期的原因", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "2.1", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "以 Amdahl 定律計算更換更快處理器但維持 I/O 等待時間後的整體加速比"}
+{"paper_id": "nsysu-108-co", "qno": "2.2", "points": 5, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "依 Amdahl 定律求多處理器達目標加速比時允許的最大循序比例"}
+{"paper_id": "nsysu-108-co", "qno": "2.3", "points": 5, "format": "calc", "topics": ["co.io.multicore", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "計算多處理器遠端記憶體通訊停頓對實際 CPI 與整體加速比的影響"}
+{"paper_id": "nsysu-108-co", "qno": "2.4", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "比較加速浮點除法與降低整體浮點 CPI 兩種方案的處理器效能"}
+{"paper_id": "nsysu-108-co", "qno": "3.1", "points": 2, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "由五級管線各級關鍵路徑延遲計算處理器最高工作頻率"}
+{"paper_id": "nsysu-108-co", "qno": "3.2", "points": 6, "format": "calc", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "計算無危障下管線執行固定數量指令的吞吐量、總延遲與平均 CPI"}
+{"paper_id": "nsysu-108-co", "qno": "3.3", "points": 4, "format": "design", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "合併五級管線為四級以最佳化速度並求新設計的最高工作頻率"}
+{"paper_id": "nsysu-108-co", "qno": "3.4", "points": 4, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "解釋管線資料危障並以組合語言範例說明其中一種類型"}
+{"paper_id": "nsysu-108-co", "qno": "3.5", "points": 4, "format": "short", "topics": ["co.datapath.pipeline", "co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "說明超管線（super-pipeline）的定義及其優缺點"}
+{"paper_id": "nsysu-108-co", "qno": "4.1", "points": 2, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "計算直接映射快取含標籤與有效位元所需的總位元數"}
+{"paper_id": "nsysu-108-co", "qno": "4.2", "points": 2, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "計算二路組關聯快取含標籤與有效位元所需的總位元數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "4.3", "points": 2, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "計算全關聯快取含標籤與有效位元所需的總位元數"}
+{"paper_id": "nsysu-108-co", "qno": "4.4", "points": 4, "format": "short", "topics": ["co.memory.cache", "co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "比較三種快取映射設計的優缺點並說明 TLB 通常採用的映射方式"}
+{"paper_id": "nsysu-108-co", "qno": "4.5", "points": 2, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由命中時間、失誤率與失誤懲罰計算平均記憶體存取時間（AMAT）"}
+{"paper_id": "nsysu-108-co", "qno": "4.6", "points": 4, "format": "calc", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由指令與資料快取失誤率與存取比例求理想快取相較實際的加速比"}
+{"paper_id": "nsysu-108-co", "qno": "4.7", "points": 2, "format": "calc", "topics": ["co.memory.cache", "co.memory.cache_hierarchy"], "scope": "in", "difficulty": 2, "summary": "計算含 L1 與 L2 兩級快取架構的平均記憶體存取時間"}
+{"paper_id": "nsysu-108-co", "qno": "4.8", "points": 2, "format": "calc", "topics": ["co.memory.cache", "co.memory.cache_hierarchy"], "scope": "in", "difficulty": 2, "summary": "由兩級快取失誤統計與每指令存取次數計算平均記憶體停頓週期"}
+{"paper_id": "nsysu-108-co", "qno": "5.1", "points": 5, "format": "short", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "說明 SIMD 的優勢並比較傳統 CPU 與 GPU 上 SIMD 的差異"}
+{"paper_id": "nsysu-108-co", "qno": "5.2", "points": 5, "format": "short", "topics": ["co.datapath.pipeline", "co.datapath.branch"], "scope": "in", "difficulty": 1, "summary": "說明管線控制危障並提出改善其效能損失的方法", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "5.3", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "比較空間局部性與時間局部性並以兩種程式設計技巧舉例說明", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-108-co", "qno": "5.4", "points": 5, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "解釋並比較靜態多重發射與動態多重發射的差異", "flags": ["ocr_garbled"]}

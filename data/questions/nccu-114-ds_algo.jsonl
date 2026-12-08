@@ -1,0 +1,21 @@
+{"paper_id": "nccu-114-ds_algo", "qno": "1", "points": 4, "format": "mc_single", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "以排序串列表示集合時求交集的時間複雜度"}
+{"paper_id": "nccu-114-ds_algo", "qno": "2", "points": 4, "format": "mc_single", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "以 AVL 樹表示集合時求交集的時間複雜度"}
+{"paper_id": "nccu-114-ds_algo", "qno": "3", "points": 4, "format": "mc_single", "topics": ["ds.tree.bst", "ds.basic.array"], "scope": "in", "difficulty": 2, "summary": "用陣列存 BST 時最小鍵值可能所在的最大索引"}
+{"paper_id": "nccu-114-ds_algo", "qno": "4", "points": 4, "format": "mc_single", "topics": ["ds.hash.hashing"], "scope": "in", "difficulty": 1, "summary": "找出雜湊函數設計與雜湊表大小的錯誤敘述"}
+{"paper_id": "nccu-114-ds_algo", "qno": "5", "points": 4, "format": "mc_single", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "選擇適合對運算式樹求值的走訪方式"}
+{"paper_id": "nccu-114-ds_algo", "qno": "6", "points": 4, "format": "mc_single", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 1, "summary": "追蹤遞迴函式在負數輸入下的執行結果", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-ds_algo", "qno": "7", "points": 4, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "由前幾回合的中間結果辨認是哪一種排序法"}
+{"paper_id": "nccu-114-ds_algo", "qno": "8", "points": 4, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "陣列實作最大堆積時第三大元素可能所在的最大索引", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-ds_algo", "qno": "9", "points": 4, "format": "mc_single", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "找出生成樹性質與 Prim、Kruskal 實作的錯誤敘述"}
+{"paper_id": "nccu-114-ds_algo", "qno": "10", "points": 4, "format": "mc_single", "topics": ["ds.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "由連通元件數求使圖連通所需的最少加邊數"}
+{"paper_id": "nccu-114-ds_algo", "qno": "11", "points": 4, "format": "mc_single", "topics": ["algo.graph.traversal", "algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "判斷拓樸排序性質及其在 DAG 最短、最長路徑上的應用"}
+{"paper_id": "nccu-114-ds_algo", "qno": "12", "points": 4, "format": "mc_single", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "找出 AVL 旋轉、合併排序、KMP、LCS 複雜度的錯誤敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "nccu-114-ds_algo", "qno": "13", "points": 4, "format": "mc_single", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "找出多項式歸約與 NP 完全、NP-hard 定義的錯誤敘述"}
+{"paper_id": "nccu-114-ds_algo", "qno": "14", "points": 4, "format": "mc_single", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "找出 P、NP、NP-hard、NP 完全關係的錯誤敘述"}
+{"paper_id": "nccu-114-ds_algo", "qno": "15", "points": 4, "format": "mc_single", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 1, "summary": "辨認哪個問題是 NP-hard"}
+{"paper_id": "nccu-114-ds_algo", "qno": "16(1)", "points": 10, "format": "design", "topics": ["algo.graph.apsp", "algo.dp.classic"], "scope": "in", "difficulty": 3, "summary": "設計動態規劃演算法計算社群網路的平均分隔度並寫出虛擬碼", "flags": ["ocr_figure"]}
+{"paper_id": "nccu-114-ds_algo", "qno": "16(2)", "points": 5, "format": "short", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "寫出上述全點對最短路徑動態規劃的遞迴關係"}
+{"paper_id": "nccu-114-ds_algo", "qno": "16(3)", "points": 5, "format": "short", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 1, "summary": "分析上述演算法的時間複雜度"}
+{"paper_id": "nccu-114-ds_algo", "qno": "17(1)", "points": 5, "format": "short", "topics": ["ds.tree.augmented", "ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "說明如何擴充 AVL 樹節點以支援查詢第 k 小元素"}
+{"paper_id": "nccu-114-ds_algo", "qno": "17(2)", "points": 10, "format": "design", "topics": ["ds.tree.augmented"], "scope": "in", "difficulty": 2, "summary": "設計在擴充 AVL 樹上以對數時間找第 k 小元素的演算法"}
+{"paper_id": "nccu-114-ds_algo", "qno": "17(3)", "points": 5, "format": "short", "topics": ["ds.tree.augmented", "ds.tree.avl"], "scope": "in", "difficulty": 3, "summary": "說明插入與旋轉時如何維護擴充欄位並以給定樹示範", "flags": ["ocr_figure"]}

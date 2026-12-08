@@ -1,0 +1,25 @@
+{"paper_id": "nchu-112-co_os-A", "qno": "1", "points": 4, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定參考串求 LRU 的缺頁次數"}
+{"paper_id": "nchu-112-co_os-A", "qno": "2", "points": 4, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "同一參考串求最佳置換的缺頁次數"}
+{"paper_id": "nchu-112-co_os-A", "qno": "3", "points": 4, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "系統呼叫與 API 關係的錯誤敘述"}
+{"paper_id": "nchu-112-co_os-A", "qno": "4", "points": 4, "format": "mc_single", "topics": ["os.process.process", "os.process.thread"], "scope": "in", "difficulty": 1, "summary": "區域變數的配置位置、存取範圍與執行緒共享的錯誤敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "5", "points": 4, "format": "mc_single", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "TLB、ASID、記憶體映射檔與反轉分頁表的錯誤敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "6", "points": 4, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "需求分頁中 valid bit 與 dirty bit 的設定與用途"}
+{"paper_id": "nchu-112-co_os-A", "qno": "7", "points": 4, "format": "mc_single", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "要求變數起始位址為 4 的倍數的技術名稱", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "8", "points": 4, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "並行存取共享資料且結果取決於順序的現象名稱"}
+{"paper_id": "nchu-112-co_os-A", "qno": "9", "points": 4, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "trap 與 interrupt 的觸發來源與差異"}
+{"paper_id": "nchu-112-co_os-A", "qno": "10", "points": 4, "format": "mc_single", "topics": ["os.sync.semaphore", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "號誌、反轉分頁表、預讀與 PCB 的錯誤敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "11", "points": 4, "format": "mc_single", "topics": ["co.io.io"], "scope": "in", "difficulty": 2, "summary": "輪詢與中斷在內容切換、效率與快取影響上的錯誤敘述"}
+{"paper_id": "nchu-112-co_os-A", "qno": "12", "points": 4, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "多對多執行緒模型下可平行執行的使用者執行緒上限"}
+{"paper_id": "nchu-112-co_os-A", "qno": "13", "points": 4, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "printf 前後呼叫 fork 的可能輸出", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "14", "points": 4, "format": "mc_single", "topics": ["co.io.io"], "scope": "in", "difficulty": 2, "summary": "DMA 運作方式的敘述正確數"}
+{"paper_id": "nchu-112-co_os-A", "qno": "15", "points": 4, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "管線、移位取代乘法、forwarding 與快取失誤分類的錯誤敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "16", "points": 4, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由時脈與 CPI 比較三個處理器每秒執行指令數"}
+{"paper_id": "nchu-112-co_os-A", "qno": "17", "points": 4, "format": "mc_single", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "32 位元二補數的十進位值"}
+{"paper_id": "nchu-112-co_os-A", "qno": "18", "points": 4, "format": "mc_single", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "硬體無法支援同時執行的指令組合屬於哪種危障"}
+{"paper_id": "nchu-112-co_os-A", "qno": "19", "points": 4, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "存取鄰近資料傾向的區域性名稱"}
+{"paper_id": "nchu-112-co_os-A", "qno": "20", "points": 4, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "每個區塊可放在固定數個位置的快取名稱"}
+{"paper_id": "nchu-112-co_os-A", "qno": "21", "points": 4, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 3, "summary": "含 fork、exec、wait 的程式印出指定字元的次數", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "22", "points": 4, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "承上題 exec 執行 shell 腳本所印出的內容", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "23", "points": 4, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "承上題程式結束後區域變數的值", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-co_os-A", "qno": "24", "points": 4, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "write-through、write-back 與寫入緩衝的錯誤敘述"}
+{"paper_id": "nchu-112-co_os-A", "qno": "25", "points": 4, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "依分頁表由邏輯位址求頁號、位移與實體位址", "flags": ["ocr_figure"]}

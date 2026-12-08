@@ -1,0 +1,12 @@
+{"paper_id": "ntu-106-dm_la", "qno": "1", "points": 10, "format": "calc", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "求含參數的實矩陣之反矩陣"}
+{"paper_id": "ntu-106-dm_la", "qno": "2", "points": 10, "format": "calc", "topics": ["la.eigen.power", "la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "由可對角化矩陣的特徵值判定保持矩陣不變的最小冪次"}
+{"paper_id": "ntu-106-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.ortho.ls", "la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求平面上向過原點直線正交投影的標準矩陣"}
+{"paper_id": "ntu-106-dm_la", "qno": "4", "points": 10, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "求指定內積下包含給定向量的正交規範基底"}
+{"paper_id": "ntu-106-dm_la", "qno": "5", "points": 10, "format": "calc", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 3, "summary": "求矩形矩陣的廣義逆", "flags": []}
+{"paper_id": "ntu-106-dm_la", "qno": "6", "points": 10, "format": "calc", "topics": ["dm.set.relation", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "計算既非反身也非反反身的二元關係數"}
+{"paper_id": "ntu-106-dm_la", "qno": "7", "points": 10, "format": "fill", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "填寫對兩個析取命題執行消解後的結論"}
+{"paper_id": "ntu-106-dm_la", "qno": "8", "points": 10, "format": "fill", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "由任意初值求費氏型遞迴關係的閉式", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-106-dm_la", "qno": "9", "points": 5, "format": "proof", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "證明相鄰兩個正整數互質"}
+{"paper_id": "ntu-106-dm_la", "qno": "10", "points": 5, "format": "fill", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 1, "summary": "由所有環皆為偶數長辨認圖的類型"}
+{"paper_id": "ntu-106-dm_la", "qno": "11", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "用二項係數對稱性化簡前半項總和"}
+{"paper_id": "ntu-106-dm_la", "qno": "12", "points": 5, "format": "calc", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "依有向圖的可達關係繪製遞移閉包", "flags": ["ocr_figure"]}

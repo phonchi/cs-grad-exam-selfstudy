@@ -1,0 +1,23 @@
+{"paper_id": "nsysu-115-co", "qno": "Q1.1(1)", "points": 4, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "指出限制時脈頻率提升效益的兩項物理或架構限制"}
+{"paper_id": "nsysu-115-co", "qno": "Q1.1(2)", "points": 3, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "說明這些限制如何促成平行、預測與記憶體階層的設計"}
+{"paper_id": "nsysu-115-co", "qno": "Q1.2(1)", "points": 3, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由指令組合與各類 CPI 求 CPU 執行時間"}
+{"paper_id": "nsysu-115-co", "qno": "Q1.2(2)", "points": 4, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "記憶體指令 CPI 降低後的新執行時間與整體加速比"}
+{"paper_id": "nsysu-115-co", "qno": "Q1.3", "points": 6, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "說明「讓常見情況變快」原則及違反時效能變差的原因"}
+{"paper_id": "nsysu-115-co", "qno": "Q2.1(1)", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由指令組合求平均 CPI"}
+{"paper_id": "nsysu-115-co", "qno": "Q2.1(2)", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由平均 CPI 與指令數求 CPU 執行時間"}
+{"paper_id": "nsysu-115-co", "qno": "Q2.2", "points": 10, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "用 Amdahl 定律求浮點單元加速後的整體加速比"}
+{"paper_id": "nsysu-115-co", "qno": "Q3.1", "points": 8, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "說明現代指令集為何偏好簡單的 RISC 式指令"}
+{"paper_id": "nsysu-115-co", "qno": "Q3.2(a)", "points": 4, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "條件分支採 PC 相對定址優於絕對定址的指令集層級理由"}
+{"paper_id": "nsysu-115-co", "qno": "Q3.2(b)", "points": 3, "format": "short", "topics": ["co.isa.isa", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "PC 相對定址對管線化處理器的微架構層級好處"}
+{"paper_id": "nsysu-115-co", "qno": "Q4.1(a)", "points": 3, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "二補數固定位元寬度可表示的最小與最大整數"}
+{"paper_id": "nsysu-115-co", "qno": "Q4.1(b)", "points": 3, "format": "short", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "說明二補數表示範圍為何負數多一個"}
+{"paper_id": "nsysu-115-co", "qno": "Q4.1(c)", "points": 2, "format": "short", "topics": ["co.arith.int"], "scope": "in", "difficulty": 2, "summary": "指出造成不對稱的位元樣式及其在二補數運算中的角色"}
+{"paper_id": "nsysu-115-co", "qno": "Q4.2(a)", "points": 4, "format": "short", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "浮點加總順序不同結果不同所依據的兩項基本性質"}
+{"paper_id": "nsysu-115-co", "qno": "Q4.2(b)", "points": 3, "format": "short", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "說明哪種加總順序較準確及原因"}
+{"paper_id": "nsysu-115-co", "qno": "Q5.1(1)", "points": 3, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "說明 load 後緊接使用該值為何產生資料危障"}
+{"paper_id": "nsysu-115-co", "qno": "Q5.1(2)", "points": 3, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "說明 load-use 危障為何只靠 forwarding 無法解決"}
+{"paper_id": "nsysu-115-co", "qno": "Q5.1(3)", "points": 2, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "處理 load-use 危障最少需要的停頓週期數"}
+{"paper_id": "nsysu-115-co", "qno": "Q5.2(a)", "points": 3, "format": "calc", "topics": ["co.datapath.branch", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "不同管線深度下的分支誤判懲罰與每個分支平均成本", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-115-co", "qno": "Q5.2(b)", "points": 4, "format": "short", "topics": ["co.datapath.branch", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "說明管線越深為何越依賴準確的分支預測"}
+{"paper_id": "nsysu-115-co", "qno": "Q6.1", "points": 8, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由命中時間、失誤率與失誤懲罰求平均記憶體存取時間"}
+{"paper_id": "nsysu-115-co", "qno": "Q6.2", "points": 7, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "說明提高快取關聯度為何最終會損害效能"}

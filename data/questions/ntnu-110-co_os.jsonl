@@ -1,0 +1,19 @@
+{"paper_id": "ntnu-110-co_os", "qno": "1", "points": 9, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "列舉系統呼叫傳遞參數給作業系統的三種常見方式"}
+{"paper_id": "ntnu-110-co_os", "qno": "2(1)", "points": 6, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "給定行程到達與執行時間，求 FCFS 排程的平均等待時間"}
+{"paper_id": "ntnu-110-co_os", "qno": "2(2)", "points": 6, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "給定行程到達與執行時間，求非搶佔 SJF 排程的平均等待時間"}
+{"paper_id": "ntnu-110-co_os", "qno": "3", "points": 5, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "依 Amdahl 定律寫出多核心系統的最大加速比公式"}
+{"paper_id": "ntnu-110-co_os", "qno": "4(1)", "points": 6, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "給定磁柱請求序列，求 FCFS 磁碟排程的磁頭總移動距離"}
+{"paper_id": "ntnu-110-co_os", "qno": "4(2)", "points": 6, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "給定磁柱請求序列，求 SSTF 磁碟排程的磁頭總移動距離"}
+{"paper_id": "ntnu-110-co_os", "qno": "5(1)", "points": 6, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "給定參考串與頁框數，求 FIFO 頁面置換的缺頁次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-110-co_os", "qno": "5(2)", "points": 6, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定參考串與頁框數，求 LRU 頁面置換的缺頁次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-110-co_os", "qno": "6(1)", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "簡述直接映射快取的運作方式"}
+{"paper_id": "ntnu-110-co_os", "qno": "6(2)", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "簡述全關聯快取的運作方式"}
+{"paper_id": "ntnu-110-co_os", "qno": "6(3)", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "簡述 n 路集合關聯快取的運作方式"}
+{"paper_id": "ntnu-110-co_os", "qno": "7(1)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "簡述管線化處理器的資料危障"}
+{"paper_id": "ntnu-110-co_os", "qno": "7(2)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "簡述管線化處理器的結構危障"}
+{"paper_id": "ntnu-110-co_os", "qno": "7(3)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "簡述管線化處理器的控制危障"}
+{"paper_id": "ntnu-110-co_os", "qno": "8(1)", "points": 4, "format": "mc_single", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "將無號二進位數轉換為十進位表示"}
+{"paper_id": "ntnu-110-co_os", "qno": "8(2)", "points": 4, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由指令數與總時脈週期數計算 CPI"}
+{"paper_id": "ntnu-110-co_os", "qno": "8(3)", "points": 4, "format": "mc_single", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "辨認五級 RISC 管線中程式計數器所在的階段"}
+{"paper_id": "ntnu-110-co_os", "qno": "8(4)", "points": 4, "format": "mc_single", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "辨認五級 RISC 管線中算術邏輯單元所在的階段"}
+{"paper_id": "ntnu-110-co_os", "qno": "8(5)", "points": 4, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由命中時間、失誤率與失誤懲罰計算平均記憶體存取時間"}

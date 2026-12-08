@@ -1,0 +1,9 @@
+{"paper_id": "ntnu-115-dm_la", "qno": "1(a)", "points": 8, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "由最簡列梯形式與部分行向量還原矩陣 A"}
+{"paper_id": "ntnu-115-dm_la", "qno": "1(b)", "points": 8, "format": "calc", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "求參數 c 使線性算子不可對角化"}
+{"paper_id": "ntnu-115-dm_la", "qno": "2", "points": 11, "format": "calc", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "求給定方陣的 QR 分解"}
+{"paper_id": "ntnu-115-dm_la", "qno": "3", "points": 11, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "把向量分解為解空間 W 與其正交補空間的分量"}
+{"paper_id": "ntnu-115-dm_la", "qno": "4", "points": 12, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 3, "summary": "構造把指定單位向量映到另一單位向量的正交算子"}
+{"paper_id": "ntnu-115-dm_la", "qno": "5", "points": 5, "format": "short", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 1, "summary": "寫出兩圖同構的定義"}
+{"paper_id": "ntnu-115-dm_la", "qno": "6(i)", "points": 10, "format": "proof", "topics": ["dm.graph.isomorphism", "dm.graph.connectivity"], "scope": "in", "difficulty": 3, "summary": "證明或否證自補圖必為連通圖"}
+{"paper_id": "ntnu-115-dm_la", "qno": "6(ii)", "points": 20, "format": "proof", "topics": ["dm.graph.isomorphism", "dm.graph.basic"], "scope": "in", "difficulty": 3, "summary": "以度數序列論證列出所有五個頂點的自補圖"}
+{"paper_id": "ntnu-115-dm_la", "qno": "7", "points": 15, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 3, "summary": "利用相近同餘方程組的已知解，求新同餘方程組的特解"}

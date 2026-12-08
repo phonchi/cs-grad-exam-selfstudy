@@ -1,0 +1,25 @@
+{"paper_id": "nccu-109-os", "qno": "1(1)", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "比較動態載入與動態連結的作用", "flags": ["points_split"]}
+{"paper_id": "nccu-109-os", "qno": "1(2)", "points": 3, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認 Windows 儲存執行緒區域變數的資料結構", "flags": ["points_split"]}
+{"paper_id": "nccu-109-os", "qno": "1(3)", "points": 3, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "辨認作業系統中介層提供哪些服務", "flags": ["points_split"]}
+{"paper_id": "nccu-109-os", "qno": "1(4)", "points": 3, "format": "mc_single", "topics": ["co.io.io", "co.datapath.exception"], "scope": "in", "difficulty": 2, "summary": "判斷中斷請求線、可屏蔽性及處理器轉入中斷處理的行為", "flags": ["points_split"]}
+{"paper_id": "nccu-109-os", "qno": "1(5)", "points": 3, "format": "mc_single", "topics": ["co.io.io"], "scope": "in", "difficulty": 1, "summary": "辨認以數值索引中斷向量的好處", "flags": ["points_split"]}
+{"paper_id": "nccu-109-os", "qno": "1(6)", "points": 3, "format": "mc_single", "topics": ["os.dist.distributed", "os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "判斷叢集熱備援、共享儲存與擴充", "flags": ["points_split", "ocr_figure", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "1(7)", "points": 3, "format": "mc_single", "topics": ["os.intro.structure", "os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "判斷特權模式如何保護系統及其在虛擬機中的關係", "flags": ["points_split"]}
+{"paper_id": "nccu-109-os", "qno": "1(8)", "points": 3, "format": "mc_single", "topics": ["os.intro.structure", "os.process.process"], "scope": "in", "difficulty": 1, "summary": "判斷 Darwin 的核心結構、系統呼叫與訊息傳遞方式", "flags": ["points_split"]}
+{"paper_id": "nccu-109-os", "qno": "1(9)", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "辨認子行程終止而父行程尚未回收時的行程類別", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "1(10)", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "判斷行程控制區塊應記錄的狀態與資源", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "1(11)", "points": 3, "format": "mc_single", "topics": ["os.process.process", "os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "區分行程換出後進入就緒佇列或等待佇列的情況", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "1(12)", "points": 3, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "比較主流作業系統與使用者層的執行緒映射模型", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "1(13)", "points": 3, "format": "mc_single", "topics": ["os.sched.sched", "os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "判斷合作式與搶占式排程對競爭與臨界區的影響", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "1(14)", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc", "os.security.protect"], "scope": "in", "difficulty": 1, "summary": "辨別基底及界限暫存器的用途與存取保護", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "1(15)", "points": 3, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "辨認優先權排程可能發生的飢餓問題", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nccu-109-os", "qno": "2", "points": 9, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由頁面大小與虛實位址容量求頁數、位址位元數及頁框數"}
+{"paper_id": "nccu-109-os", "qno": "3(1)", "points": 3, "format": "short", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "說明 TLB 快取頁表轉譯的功能"}
+{"paper_id": "nccu-109-os", "qno": "3(2)", "points": 3, "format": "short", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "解釋某些 TLB 項目為何需鎖定避免被逐出"}
+{"paper_id": "nccu-109-os", "qno": "3(3)", "points": 4, "format": "short", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "解釋 ASID 如何區分位址空間並加速行程切換"}
+{"paper_id": "nccu-109-os", "qno": "4", "points": 6, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "解釋以少量高速暫存器存放頁表的限制"}
+{"paper_id": "nccu-109-os", "qno": "5", "points": 5, "format": "fill", "topics": ["os.intro.boot"], "scope": "in", "difficulty": 1, "summary": "排列韌體、開機載入器與核心的啟動流程"}
+{"paper_id": "nccu-109-os", "qno": "6(1)", "points": 3, "format": "short", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "說明執行緒池的定義"}
+{"paper_id": "nccu-109-os", "qno": "6(2)", "points": 6, "format": "short", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "說明重用執行緒及限制並行數的好處"}
+{"paper_id": "nccu-109-os", "qno": "6(3)", "points": 6, "format": "short", "topics": ["os.sched.multicore", "os.process.thread"], "scope": "in", "difficulty": 2, "summary": "說明 Fork–Join 執行緒池用工作竊取分散負載的目的"}
+{"paper_id": "nccu-109-os", "qno": "7", "points": 10, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "畫出反向頁表結構並解釋其支援共享程式庫的困難"}

@@ -1,0 +1,27 @@
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-1", "points": 3, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "判定C格式化輸出對浮點運算結果顯示的小數位數"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-2", "points": 3, "format": "mc_single", "topics": ["ds.hash.hashing"], "scope": "in", "difficulty": 1, "summary": "辨認擷取鍵值中的指定數位作位址的雜湊方法"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-3", "points": 3, "format": "mc_single", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 1, "summary": "辨認圖靈機的基本構件", "flags": []}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-4", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "由找最小未排序項並交換的步驟辨認排序法"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-5", "points": 3, "format": "mc_single", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "判斷浮點加法對齊不同指數時較小值的移位方式"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-6", "points": 3, "format": "mc_single", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "辨認電腦儲存有號整數常用的編碼"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-7", "points": 3, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "辨認切分實體硬體資源以提供虛擬機器的技術"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-A-8", "points": 3, "format": "mc_single", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "由漢明距離求可更正位元數", "flags": []}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-1", "points": 6, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "追蹤C函式以指標及值傳參時的變數更新與輸出", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-2", "points": 6, "format": "calc", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由前序及中序走訪結果重建二元樹"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-3", "points": 8, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "將給定的兩個負小數轉成IEEE單精度表示"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "1-B-4", "points": 6, "format": "code", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "寫出快速排序及其分割的虛擬碼"}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "2-1(a)", "points": 2, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "依先到先服務推算各行程的執行順序與平均時間", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "2-1(b)", "points": 2, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "依最短工作優先推算各行程的執行順序與平均時間", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "2-1(c)", "points": 2, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "依優先權排程推算各行程的執行順序與平均時間", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "2-1(d)", "points": 2, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "依循環排程時片推算各行程的執行順序與平均時間", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "2-2(a)", "points": 4, "format": "calc", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "由配置矩陣和最大需求矩陣求剩餘需求", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "2-2(b)", "points": 5, "format": "calc", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "依銀行家演算法檢查已配置資源下系統是否處於安全狀態", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "2-3", "points": 8, "format": "calc", "topics": ["os.memory.replacement", "ds.basic.array"], "scope": "in", "difficulty": 2, "summary": "比較列優先與行優先掃描陣列在LRU下的缺頁次數", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-1(a)", "points": 2, "format": "tf", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "判斷先行進位加法器與漣波進位加法器的成本敘述", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-1(b)", "points": 2, "format": "tf", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷管線化是否為記憶體階層有效運作的關鍵", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-1(c)", "points": 2, "format": "tf", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "判斷靜態多發射能否增加程式潛在指令層級平行", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-1(d)", "points": 2, "format": "tf", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "判斷磁碟故障預測對平均失效時間的影響", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-1(e)", "points": 2, "format": "tf", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 1, "summary": "判斷分支目標緩衝是否能提升分支預測正確率", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-2(a)", "points": 5, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "說明立即定址模式如何提供運算元", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-2(b)", "points": 5, "format": "short", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "繪製雙位元分支預測的狀態轉移圖", "flags": ["points_split"]}
+{"paper_id": "nchu-107-ds_algo_co_os", "qno": "3-2(c)", "points": 5, "format": "calc", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由指令及資料快取未命中成本計算總停頓週期", "flags": ["points_split"]}

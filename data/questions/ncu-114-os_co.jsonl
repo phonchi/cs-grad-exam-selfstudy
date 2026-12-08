@@ -1,0 +1,20 @@
+{"paper_id": "ncu-114-os_co", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "判斷虛擬記憶體的置換空間、頁表與隔離功能"}
+{"paper_id": "ncu-114-os_co", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "判斷 ECC 記憶體的冗餘編碼與偵錯更正機制", "flags": []}
+{"paper_id": "ncu-114-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 2, "summary": "判斷記憶體 bank、交錯與多通道對頻寬的影響", "flags": []}
+{"paper_id": "ncu-114-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷虛擬位址位元數、單層與多層頁表的大小與轉譯時間"}
+{"paper_id": "ncu-114-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 1, "summary": "判斷記憶體牆與記憶體內運算、近資料處理", "flags": []}
+{"paper_id": "ncu-114-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "管線處理器中 forwarding 的主要目的"}
+{"paper_id": "ncu-114-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "辨認管線結構危障的特徵"}
+{"paper_id": "ncu-114-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "選出解決管線資料危障的常見技術"}
+{"paper_id": "ncu-114-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["co.arith.float", "co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "平行程式中浮點運算不滿足結合律的影響"}
+{"paper_id": "ncu-114-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "浮點數表示法中指數加上偏移值的目的"}
+{"paper_id": "ncu-114-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷 TLB 快取內容、多層頁表下的效益及頁表歸屬"}
+{"paper_id": "ncu-114-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.process.thread", "os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "判斷銀行家演算法、飢餓及行程與執行緒切換成本的敘述"}
+{"paper_id": "ncu-114-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["os.sched.multicore"], "scope": "in", "difficulty": 2, "summary": "判斷 push/pull migration 與處理器親和性、Little 定律"}
+{"paper_id": "ncu-114-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 2, "summary": "判斷虛擬機管理程式與半虛擬化的特性"}
+{"paper_id": "ncu-114-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "判斷緩衝區溢位、機密性破壞、蠕蟲與阻斷服務攻擊的敘述"}
+{"paper_id": "ncu-114-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "比較容器與虛擬機的組成、核心共用與輕量程度"}
+{"paper_id": "ncu-114-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "機制與政策分離的設計目的"}
+{"paper_id": "ncu-114-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "判斷行程競爭範圍排程、優先權反轉與競爭條件的敘述"}
+{"paper_id": "ncu-114-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "判斷有效位元、監視器、銀行家演算法與寫入時複製的敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-114-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "判斷哪些指令應設為特權指令"}

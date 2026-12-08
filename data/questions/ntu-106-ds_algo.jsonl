@@ -1,0 +1,12 @@
+{"paper_id":"ntu-106-ds_algo","qno":"1(a)","points":5,"format":"calc","topics":["algo.analysis.recurrence"],"scope":"in","difficulty":2,"summary":"求單支等比例縮小遞迴的緊上界"}
+{"paper_id":"ntu-106-ds_algo","qno":"1(b)","points":5,"format":"calc","topics":["algo.analysis.recurrence"],"scope":"in","difficulty":2,"summary":"求等分多支且合併成本固定的遞迴緊上界"}
+{"paper_id":"ntu-106-ds_algo","qno":"1(c)","points":5,"format":"calc","topics":["algo.analysis.recurrence"],"scope":"in","difficulty":3,"summary":"求不等比分割且合併成本線性的遞迴緊上界"}
+{"paper_id":"ntu-106-ds_algo","qno":"1(d)","points":5,"format":"calc","topics":["algo.analysis.recurrence"],"scope":"in","difficulty":3,"summary":"求子問題規模為平方根的遞迴緊上界","flags":["ocr_garbled"]}
+{"paper_id":"ntu-106-ds_algo","qno":"2(a)","points":5,"format":"short","topics":["ds.tree.bst"],"scope":"in","difficulty":2,"summary":"依鍵值上下界判定第一組搜尋經過的節點序列"}
+{"paper_id":"ntu-106-ds_algo","qno":"2(b)","points":5,"format":"short","topics":["ds.tree.bst"],"scope":"in","difficulty":2,"summary":"依鍵值上下界判定第二組搜尋經過的節點序列"}
+{"paper_id":"ntu-106-ds_algo","qno":"2(c)","points":5,"format":"short","topics":["ds.tree.bst"],"scope":"in","difficulty":2,"summary":"依鍵值上下界判定第三組搜尋經過的節點序列"}
+{"paper_id":"ntu-106-ds_algo","qno":"3","points":15,"format":"code","topics":["algo.dp.sequence"],"scope":"in","difficulty":2,"summary":"補完最長共同子序列的長度更新與回溯虛擬碼","flags":["ocr_garbled"]}
+{"paper_id":"ntu-106-ds_algo","qno":"4(a)","points":10,"format":"design","topics":["algo.graph.sssp","algo.graph.traversal"],"scope":"in","difficulty":3,"summary":"設計含頂點與邊成本的有向無環圖單源最短路徑法"}
+{"paper_id":"ntu-106-ds_algo","qno":"4(b)","points":15,"format":"proof","topics":["algo.graph.sssp","algo.analysis.lowerbound"],"scope":"in","difficulty":3,"summary":"分析並證明有向無環圖最短路徑法的時間最優性"}
+{"paper_id":"ntu-106-ds_algo","qno":"5(a)","points":10,"format":"design","topics":["algo.graph.matching","algo.graph.flow"],"scope":"in","difficulty":3,"summary":"將教室分配的最大二分匹配建模為最大流"}
+{"paper_id":"ntu-106-ds_algo","qno":"5(b)","points":15,"format":"proof","topics":["algo.graph.matching","algo.graph.flow"],"scope":"in","difficulty":3,"summary":"證明最大流歸約及整數流可正確求出最多教室分配"}

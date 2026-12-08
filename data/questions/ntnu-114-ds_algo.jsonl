@@ -1,0 +1,20 @@
+{"paper_id": "ntnu-114-ds_algo", "qno": "一(一)", "points": 4, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "補完陣列堆疊的判空、push 與 pop 程式"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "一(二)", "points": 6, "format": "fill", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "補完用堆疊檢查括號是否配對的程式"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "一(三)", "points": 10, "format": "fill", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "補完合併兩條已排序鏈結串列的程式"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "二(一)", "points": 4, "format": "calc", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "決定多個已排序檔案的兩路合併順序使 I/O 總量最小"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "二(二)1", "points": 2, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "選出插入排序過程中可能出現的中間結果"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "二(二)2", "points": 2, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "選出迭代式合併排序過程中可能出現的中間結果"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "三(一)", "points": 3, "format": "mc_single", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 1, "summary": "相鄰矩陣下找出指向某頂點所有邊的時間複雜度"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "三(二)", "points": 3, "format": "mc_single", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "求二元樹高度的最壞時間複雜度"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "三(三)", "points": 3, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "在最大堆積中搜尋指定元素的時間複雜度"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "三(四)", "points": 3, "format": "mc_multi", "topics": ["ds.tree.bst", "ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "哪些走訪序列足以重建同一棵二元搜尋樹"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "四(一)", "points": 3, "format": "short", "topics": ["ds.graph.traversal", "ds.graph.repr"], "scope": "in", "difficulty": 2, "summary": "由相鄰多重串列讀出圖，畫出 BFS 生成樹", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-114-ds_algo", "qno": "四(二)", "points": 4, "format": "calc", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "做 DFS 求每個頂點的 dfn 與 low 值", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-114-ds_algo", "qno": "四(三)", "points": 3, "format": "short", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "依關節點畫出圖的雙連通元件", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-114-ds_algo", "qno": "五", "points": 7, "format": "design", "topics": ["ds.sort.search"], "scope": "in", "difficulty": 3, "summary": "不知有效長度的已排序陣列中，設計對數時間的搜尋"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "六", "points": 8, "format": "design", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "設計求模 n 乘法反元素的有效率演算法"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "七(一)", "points": 7, "format": "proof", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "邊權同加常數消除負權後，最小生成樹是否仍正確"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "七(二)", "points": 8, "format": "proof", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "邊權同加常數消除負權後，最短路徑是否仍正確"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "八(一)", "points": 9, "format": "proof", "topics": ["algo.np.approx"], "scope": "in", "difficulty": 3, "summary": "證明 MST 前序走訪所得迴圈權重不超過 MST 的兩倍"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "八(二)", "points": 8, "format": "proof", "topics": ["algo.np.approx", "algo.graph.mst"], "scope": "in", "difficulty": 3, "summary": "證明 MST 權重不超過最佳漢米爾頓迴圈去掉一邊的權重"}
+{"paper_id": "ntnu-114-ds_algo", "qno": "八(三)", "points": 3, "format": "proof", "topics": ["algo.np.approx"], "scope": "in", "difficulty": 2, "summary": "綜合前兩步證明旅行推銷員問題的 2 倍近似比"}

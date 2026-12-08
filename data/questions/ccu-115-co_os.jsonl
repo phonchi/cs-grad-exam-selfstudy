@@ -1,0 +1,7 @@
+{"paper_id": "ccu-115-co_os", "qno": "1", "points": 30, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "三種快取組織下逐筆判斷讀寫存取的命中與失誤並統計"}
+{"paper_id": "ccu-115-co_os", "qno": "2", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "主記憶體加大後快取總容量是否必須跟著調整"}
+{"paper_id": "ccu-115-co_os", "qno": "3", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "管線加深後 CPI 上升，求達成目標執行時間所需時脈"}
+{"paper_id": "ccu-115-co_os", "qno": "4", "points": 10, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "大小核分工執行下求程式的平均功耗"}
+{"paper_id": "ccu-115-co_os", "qno": "5", "points": 10, "format": "short", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "I/O-bound 行程優先的理由與多層回饋佇列如何辨識調整"}
+{"paper_id": "ccu-115-co_os", "qno": "6", "points": 10, "format": "short", "topics": ["os.memory.demand_paging", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "fork 採 copy-on-write 時 PTE 設定與缺頁原因的判別"}
+{"paper_id": "ccu-115-co_os", "qno": "7", "points": 30, "format": "proof", "topics": ["os.sync.cs", "os.sync.semaphore"], "scope": "in", "difficulty": 3, "summary": "以原子加減實作的讀寫自旋鎖，證明讀寫互斥與多讀者並行"}

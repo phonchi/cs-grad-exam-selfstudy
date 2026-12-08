@@ -1,0 +1,19 @@
+{"paper_id": "nchu-115-co_os-A", "qno": "1", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "管線深度加倍後哪項通常不會增加"}
+{"paper_id": "nchu-115-co_os-A", "qno": "2", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "單一記憶體埠造成結構危障時執行 N 個指令的週期數"}
+{"paper_id": "nchu-115-co_os-A", "qno": "3", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics", "co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "關於 IPC 影響因素的錯誤敘述"}
+{"paper_id": "nchu-115-co_os-A", "qno": "4", "points": 5, "format": "mc_single", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "reservation station 與暫存器重新命名如何支援亂序執行"}
+{"paper_id": "nchu-115-co_os-A", "qno": "5", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "兩級快取的平均記憶體存取時間"}
+{"paper_id": "nchu-115-co_os-A", "qno": "6", "points": 5, "format": "mc_single", "topics": ["co.io.coherence"], "scope": "in", "difficulty": 1, "summary": "MESI 協定下對 Shared 區塊寫入後各核心的狀態"}
+{"paper_id": "nchu-115-co_os-A", "qno": "7", "points": 4, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "哪些操作至少涉及一次系統呼叫"}
+{"paper_id": "nchu-115-co_os-A", "qno": "8", "points": 4, "format": "mc_multi", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "銀行家演算法判斷資源請求可否核准與安全序列", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-115-co_os-A", "qno": "9", "points": 4, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定參考串求 LRU、FIFO、OPT 的缺頁次數"}
+{"paper_id": "nchu-115-co_os-A", "qno": "10", "points": 4, "format": "mc_multi", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "分頁表在虛擬記憶體管理中的用法與反轉分頁表敘述判斷"}
+{"paper_id": "nchu-115-co_os-A", "qno": "11", "points": 4, "format": "mc_multi", "topics": ["os.memory.demand_paging", "co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "valid bit、copy-on-write、TLB 與記憶體保護敘述判斷", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-115-co_os-A", "qno": "12", "points": 5, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "虛擬機、JVM、VFS、容器與 hypervisor 的敘述何者正確"}
+{"paper_id": "nchu-115-co_os-A", "qno": "13", "points": 5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 3, "summary": "迴圈中 fork 與 exec 的程式共產生幾個行程"}
+{"paper_id": "nchu-115-co_os-A", "qno": "14", "points": 5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "含 I/O 的行程以 RR 排程的總等待時間", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-115-co_os-A", "qno": "15", "points": 5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由虛擬位址寬度與頁大小求頁數、實體位址位元數與頁框數", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-115-co_os-A", "qno": "16", "points": 5, "format": "mc_single", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "達到目標有效存取時間所需的最低 TLB 命中率"}
+{"paper_id": "nchu-115-co_os-A", "qno": "17", "points": 5, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "給定缺頁率與缺頁服務時間求有效存取時間"}
+{"paper_id": "nchu-115-co_os-A", "qno": "IV-1", "points": 10, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "列出快取寫入命中與寫入失誤的策略及一致性較強的組合"}
+{"paper_id": "nchu-115-co_os-A", "qno": "IV-2", "points": 10, "format": "calc", "topics": ["co.datapath.ilp", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "四發射超純量處理器在各類停頓下的平均 IPC"}

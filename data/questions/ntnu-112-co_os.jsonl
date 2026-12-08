@@ -1,0 +1,17 @@
+{"paper_id": "ntnu-112-co_os", "qno": "1(a)", "points": 10, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "畫行程狀態圖並說明行程從提交到結束的狀態轉移"}
+{"paper_id": "ntnu-112-co_os", "qno": "1(b)", "points": 5, "format": "short", "topics": ["os.sync.semaphore", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "用行程狀態圖說明讀者寫者問題中行程的狀態變化"}
+{"paper_id": "ntnu-112-co_os", "qno": "1(c)", "points": 5, "format": "short", "topics": ["os.sync.semaphore", "os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "讀者寫者問題改為不使用忙碌等待時會有什麼改變"}
+{"paper_id": "ntnu-112-co_os", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "以 SJF 畫甘特圖並求平均等待時間"}
+{"paper_id": "ntnu-112-co_os", "qno": "2(b)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "以 FCFS 畫甘特圖並求平均等待時間"}
+{"paper_id": "ntnu-112-co_os", "qno": "2(c)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "以 RR 畫甘特圖並求平均等待時間"}
+{"paper_id": "ntnu-112-co_os", "qno": "2(d)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 3, "summary": "以三層多層回饋佇列畫甘特圖並求平均等待時間"}
+{"paper_id": "ntnu-112-co_os", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "以 LRU 逐步列出三個頁框的內容"}
+{"paper_id": "ntnu-112-co_os", "qno": "3(b)", "points": 5, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "求 LRU 置換下的缺頁率"}
+{"paper_id": "ntnu-112-co_os", "qno": "4(a)", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由執行時間與時脈頻率求 CPU 時脈週期數"}
+{"paper_id": "ntnu-112-co_os", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "週期數增加下要達到目標執行時間，求所需時脈頻率"}
+{"paper_id": "ntnu-112-co_os", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "把無號二進位數換算成十進位"}
+{"paper_id": "ntnu-112-co_os", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "把無號十六進位數換算成十進位"}
+{"paper_id": "ntnu-112-co_os", "qno": "6", "points": 10, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "把十進位小數寫成 IEEE 754 單精度的十六進位表示"}
+{"paper_id": "ntnu-112-co_os", "qno": "7", "points": 10, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "無 forwarding 的五級管線中插入 NOP 消除資料危障"}
+{"paper_id": "ntnu-112-co_os", "qno": "8(a)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由位址欄位切分求直接映射快取的項數"}
+{"paper_id": "ntnu-112-co_os", "qno": "8(b)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "追蹤一串位址存取，求直接映射快取的命中率"}

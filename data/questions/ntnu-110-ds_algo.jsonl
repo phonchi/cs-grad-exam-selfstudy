@@ -1,0 +1,26 @@
+{"paper_id": "ntnu-110-ds_algo", "qno": "1", "points": 5, "format": "short", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "分析三段含迴圈與遞迴虛擬碼的最壞時間複雜度"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "2(a)", "points": 1.25, "format": "short", "topics": ["ds.tree.bst", "algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "求二元搜尋樹實作優先佇列找最小值的最壞時間上界", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "2(b)", "points": 1.25, "format": "short", "topics": ["ds.linear.stack", "ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "求鏈結串列實作堆疊執行彈出操作的最壞時間上界", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "2(c)", "points": 1.25, "format": "short", "topics": ["ds.tree.heap", "algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "求最小堆積刪除最小元素的最壞時間上界", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "2(d)", "points": 1.25, "format": "short", "topics": ["ds.tree.heap", "algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "求最小堆積尋找最大值的最壞時間上界", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "3-1", "points": 3, "format": "mc_single", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 1, "summary": "以相鄰矩陣走訪指向特定頂點所有邊的運算次數"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "3-2", "points": 3, "format": "mc_single", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 2, "summary": "以相鄰串列走訪指向特定頂點所有邊的運算次數"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "3-3", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "追蹤快速排序以指定樞紐進行分割後的陣列狀態"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "3-4", "points": 3, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "辨認最壞時間複雜度非平方級的排序演算法"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "3-5", "points": 3, "format": "mc_single", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "二元搜尋樹刪除具兩子節點的節點時左子樹取代節點的選擇"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "4", "points": 5, "format": "calc", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 1, "summary": "依序插入鍵值至線性探查雜湊表並寫出最終結果"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "5", "points": 5, "format": "calc", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "最大堆積連續執行兩次刪除最大值後的陣列狀態"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "6", "points": 5, "format": "calc", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "列出給定有向圖的所有強連通元件"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "7", "points": 5, "format": "code", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "追蹤反轉單向鏈結串列的程式並標出各指標位置", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "8", "points": 5, "format": "code", "topics": ["ds.tree.threaded"], "scope": "in", "difficulty": 2, "summary": "填寫在引線二元樹中尋找中序後繼節點的程式碼空格"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "9(a)", "points": 5, "format": "short", "topics": ["algo.dc.divide", "ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "說明合併排序的分割步驟與時間複雜度"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "9(b)", "points": 5, "format": "short", "topics": ["algo.dc.divide", "ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "說明合併排序的征服與合併步驟及時間複雜度"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "9(c)", "points": 5, "format": "short", "topics": ["algo.dc.divide", "ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "說明快速排序的分割步驟與時間複雜度"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "9(d)", "points": 5, "format": "short", "topics": ["algo.dc.divide", "ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "說明快速排序的征服步驟與時間複雜度"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "10(a)", "points": 5, "format": "short", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 1, "summary": "說明 Dijkstra 演算法中取出最小距離值的意義"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "10(b)", "points": 5, "format": "short", "topics": ["algo.graph.sssp", "algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "比較 Dijkstra 與 Prim 演算法的核心差異"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "11(a)i", "points": 3, "format": "short", "topics": ["algo.graph.apsp", "algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "說明 Johnson 法為何先用 Bellman-Ford 而非 Dijkstra"}
+{"paper_id": "ntnu-110-ds_algo", "qno": "11(a)ii", "points": 2, "format": "calc", "topics": ["algo.graph.apsp", "algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "計算增廣新節點後執行 Bellman-Ford 所需的遍歷次數", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "11(b)", "points": 5, "format": "calc", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "依勢能值重新賦權並畫出 Johnson 演算法的重權重圖", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "11(c)", "points": 5, "format": "calc", "topics": ["algo.graph.apsp", "algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "在重權重圖上執行 Dijkstra 求指定源點到各點的最短距離", "flags": ["ocr_figure"]}
+{"paper_id": "ntnu-110-ds_algo", "qno": "11(d)", "points": 5, "format": "short", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 3, "summary": "指出所有邊同加常數的簡化重賦權法為何會改變最短路徑"}

@@ -1,0 +1,20 @@
+{"paper_id": "ncu-113-os_co", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "在讀寫比例與 write-through 策略下推導平均記憶體存取時間"}
+{"paper_id": "ncu-113-os_co", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "選出影響快取效能的因素"}
+{"paper_id": "ncu-113-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["co.io.io"], "scope": "in", "difficulty": 1, "summary": "判斷非揮發性儲存裝置在記憶體階層中的特性"}
+{"paper_id": "ncu-113-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "選出記憶體管理單元 MMU 負責的工作"}
+{"paper_id": "ncu-113-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷直接映射、集合關聯、全關聯快取的特性"}
+{"paper_id": "ncu-113-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "判斷 CPU 管線化對吞吐量、危障與時脈的影響"}
+{"paper_id": "ncu-113-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "判斷虛擬記憶體的 TLB、缺頁、thrashing 與保護敘述"}
+{"paper_id": "ncu-113-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷快取記憶體的延遲、製程、容量與區域性特性"}
+{"paper_id": "ncu-113-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "選出 MIPS 指令集架構的特徵"}
+{"paper_id": "ncu-113-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "判斷 SIMD 平行的特性與適用場合"}
+{"paper_id": "ncu-113-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "硬體沒有特權模式時 OS 如何維持控制權"}
+{"paper_id": "ncu-113-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "選出決定分頁大小時要考慮的因素"}
+{"paper_id": "ncu-113-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定參考串與三個頁框，求 LRU、FIFO、OPT 的缺頁次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-113-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "比較容器與虛擬機的組成、核心共用與輕量程度"}
+{"paper_id": "ncu-113-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "機制與政策分離的設計目的"}
+{"paper_id": "ncu-113-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.storage.disk", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷 RAID 容錯能力與反轉分頁表的敘述"}
+{"paper_id": "ncu-113-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "判斷行程競爭範圍排程、優先權反轉與競爭條件的敘述"}
+{"paper_id": "ncu-113-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "判斷 RR、SJF、多層佇列排程及頁表大小的敘述"}
+{"paper_id": "ncu-113-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "判斷有效位元、監視器、銀行家演算法與寫入時複製的敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-113-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷資安標準、阻斷服務攻擊、TLS 與 DNS 查詢工具的敘述"}

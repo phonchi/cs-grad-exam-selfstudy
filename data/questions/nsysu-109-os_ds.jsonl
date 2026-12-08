@@ -1,0 +1,17 @@
+{"paper_id": "nsysu-109-os_ds", "qno": "1(a)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "以非搶佔式優先權排程計算指定行程的完成時間"}
+{"paper_id": "nsysu-109-os_ds", "qno": "1(b)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "以最短工作優先（SJF）排程計算所有行程的平均等待時間"}
+{"paper_id": "nsysu-109-os_ds", "qno": "2", "points": 10, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由虛擬位址寬度與分頁大小計算單層分頁表所需的項目總數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "計算以列優先走訪行主序二維陣列於 LRU 替換下的缺頁次數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "3(b)", "points": 5, "format": "calc", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "計算以行優先走訪行主序二維陣列於 LRU 替換下的缺頁次數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "4", "points": 10, "format": "code", "topics": ["os.process.process", "os.process.thread"], "scope": "in", "difficulty": 2, "summary": "追蹤混合多層 fork、waitpid 與 Pthreads 執行緒的 C 程式輸出"}
+{"paper_id": "nsysu-109-os_ds", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "求 UNIX i-node 檔案系統允許的最小檔案大小"}
+{"paper_id": "nsysu-109-os_ds", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "計算含直接與三級間接指標之 UNIX i-node 檔案系統的最大檔案大小"}
+{"paper_id": "nsysu-109-os_ds", "qno": "6(a)", "points": 4, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 SSTF 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "6(b)", "points": 4, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 SCAN 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "6(c)", "points": 4, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 LOOK 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "6(d)", "points": 4, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 C-SCAN 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "6(e)", "points": 4, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 C-LOOK 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-109-os_ds", "qno": "7", "points": 5, "format": "calc", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 1, "summary": "以 Kruskal 演算法求加權圖最小生成樹並列出選邊順序", "flags": ["ocr_figure"]}
+{"paper_id": "nsysu-109-os_ds", "qno": "8", "points": 5, "format": "calc", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 1, "summary": "依給定字元頻率優先佇列建構並繪出霍夫曼編碼樹"}
+{"paper_id": "nsysu-109-os_ds", "qno": "9", "points": 10, "format": "short", "topics": ["ds.sort.compare", "ds.sort.linear"], "scope": "in", "difficulty": 1, "summary": "寫出選擇、合併、堆積、基數與桶排序的平均時間複雜度"}
+{"paper_id": "nsysu-109-os_ds", "qno": "10", "points": 10, "format": "calc", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤阿克曼（Ackermann）遞迴函數並計算給定輸入的數值"}

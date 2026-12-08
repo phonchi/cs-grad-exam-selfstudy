@@ -1,0 +1,11 @@
+{"paper_id": "ntu-109-dm_la", "qno": "1", "points": 5, "format": "fill", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "建立上下界限制下整數分配計數的生成函數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-109-dm_la", "qno": "2", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算兩個笛卡兒積集合之間的函數總數"}
+{"paper_id": "ntu-109-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "計算總和小於指定上界的非負整數解數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-109-dm_la", "qno": "4", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "求一階非齊次遞迴關係的閉式"}
+{"paper_id": "ntu-109-dm_la", "qno": "5", "points": 10, "format": "fill", "topics": ["dm.count.genfunc", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "將非齊次遞迴的生成函數化成部分分式"}
+{"paper_id": "ntu-109-dm_la", "qno": "6", "points": 10, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 3, "summary": "證明中央二項係數的下界"}
+{"paper_id": "ntu-109-dm_la", "qno": "7", "points": 10, "format": "fill", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "由指定的多項式取值解出各項係數"}
+{"paper_id": "ntu-109-dm_la", "qno": "8", "points": 10, "format": "fill", "topics": ["la.space.rank", "la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "求矩陣乘上轉置後減去純量矩陣的零度"}
+{"paper_id": "ntu-109-dm_la", "qno": "9", "points": 10, "format": "fill", "topics": ["la.ortho.ls", "la.space.transform"], "scope": "in", "difficulty": 3, "summary": "求在子空間上按給定映射且在正交補上為零的矩陣"}
+{"paper_id": "ntu-109-dm_la", "qno": "10", "points": 10, "format": "fill", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 3, "summary": "由四項條件求廣義反矩陣的元素分布", "flags": []}
+{"paper_id": "ntu-109-dm_la", "qno": "11", "points": 10, "format": "fill", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 3, "summary": "求Jordan標準形並統計指定元素的個數"}

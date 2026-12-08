@@ -1,0 +1,19 @@
+{"paper_id": "nchu-112-ds_algo-A", "qno": "A-1", "points": 3, "format": "mc_single", "topics": ["ds.basic.array"], "scope": "in", "difficulty": 2, "summary": "依列優先儲存規則計算二維陣列的元素位址"}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "A-2", "points": 3, "format": "mc_single", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "比較多項式、指數與階乘函數的漸近成長", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-1", "points": 6, "format": "mc_multi", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "識別哪些鍵值序列可能出現在二元搜尋樹查找過程"}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-2", "points": 6, "format": "calc", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "求Floyd-Warshall限制中繼頂點後的最大有限距離", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-3", "points": 5, "format": "calc", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤以重複減法定義的遞迴函數"}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-4(a)", "points": 5, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "填寫依逐層平方數累加杯數的遞迴程式", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-4(b)", "points": 5, "format": "calc", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "計算杯塔遞迴函數在指定層數的回傳值", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-5(a)", "points": 3, "format": "calc", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "求活動邊網路的要徑", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-5(b)", "points": 6, "format": "calc", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "計算活動邊網路各事件最早與最晚發生時間", "flags": ["ocr_figure"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "B-6", "points": 8, "format": "calc", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 2, "summary": "由各鍵的搜尋深度求成功查找的期望比較次數", "flags": ["ocr_figure", "ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "C-I", "points": 5, "format": "mc_single", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "分析拼接單向鏈結串列的結果及空指標情況", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "C-II", "points": 5, "format": "mc_single", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 2, "summary": "選出將單向鏈結串列尾節點移至表頭的指標操作", "flags": ["points_split", "ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "C-III", "points": 5, "format": "mc_single", "topics": ["algo.dc.select"], "scope": "in", "difficulty": 2, "summary": "判定從陣列兩端淘汰較小值的迴圈終止條件", "flags": ["points_split"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "D-I", "points": 5, "format": "fill", "topics": ["algo.other_tech.string"], "scope": "in", "difficulty": 2, "summary": "依樣式字串填寫KMP失敗函數表"}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "D-II(1)", "points": 5, "format": "design", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 3, "summary": "將審稿指派的限制建模為有容量的流網路", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "D-II(2)", "points": 5, "format": "calc", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 3, "summary": "求審稿名額受限時能有效指派的論文數上限", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "D-III", "points": 5, "format": "calc", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "求矩陣鏈乘的最佳括號化及最少純量乘法次數", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "D-IV", "points": 5, "format": "calc", "topics": ["algo.other_tech.lp"], "scope": "in", "difficulty": 1, "summary": "求受線性限制的目標最大值", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-112-ds_algo-A", "qno": "D-V", "points": 10, "format": "fill", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 3, "summary": "判定多種圖問題與可滿足性問題屬於P或NP難", "flags": ["ocr_garbled"]}

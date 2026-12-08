@@ -1,0 +1,1756 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>線性代數｜資工所考古題衝刺站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(2rem, 6vw, 4.5rem) 0 1.35rem; }
+.page-head h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.section-note { max-width: 49rem; margin-bottom: 1.8rem; color: var(--muted); }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td, .papers-table td:nth-child(n+4) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.subject-heat th:first-child { min-width: 8.25rem; width: 25%; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: #d0cfdb; }
+.heat[data-level="2"] { background: #a6abc4; }
+.heat[data-level="3"] { background: #7885ae; }
+.heat[data-level="4"] { background: #526396; color: #fff; }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.ranking { margin: 0; padding: 0; list-style: none; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(16rem, 4fr) minmax(6rem, 1.3fr) repeat(5, minmax(3rem, 1fr));
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--card-border);
+  border-top: 0;
+  background: var(--card);
+  font-size: .88rem;
+}
+.rank-head { background: var(--accent2); color: #fff; border: 0; border-radius: 8px 8px 0 0; font-size: .85rem; }
+.rank-row:last-child { border-radius: 0 0 8px 8px; }
+.rank-name a { font-weight: 600; }
+.rank-name small { display: block; color: var(--muted); font-size: .76rem; }
+.rank-rate strong, .rank-number { font-family: var(--mono); }
+.mobile-label { display: none; }
+.bar { display: block; height: .31rem; border-radius: 1rem; background: var(--card-border); margin-top: .2rem; }
+.bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent2); }
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+.school-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.7rem; }
+.school-grid > div { min-width: 0; }
+.school-note { color: var(--accent2); font-weight: 600; }
+.method-list { margin: 1.2rem 0; }
+.method-list dt { font-weight: 700; color: var(--accent2); }
+.method-list dd { margin: 0 0 .65rem; max-width: 48rem; }
+.limitations { padding-left: 1.35rem; }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { overflow-x: auto; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+}
+.practice { margin-top: 1rem; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.week-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.week-grid .info-card { padding: .85rem 1rem; }
+.week-grid ul { list-style: none; margin: .55rem 0 0; padding: 0; }
+.week-grid li { display: flex; align-items: baseline; gap: .45rem; margin: .35rem 0; }
+.week-grid input { align-self: start; margin: .35rem 0 0; }
+.week-grid label { cursor: pointer; }
+.week-grid a { margin-left: .34rem; font-size: .78rem; white-space: nowrap; }
+.week-grid .dates { font: 400 .82rem var(--mono); color: var(--muted); margin-top: .25rem; }
+
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 960px) {
+  .masthead-inner { flex-wrap: wrap; justify-content: flex-start; gap: .2rem 1rem; padding-block: .55rem; }
+}
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .rank-head { display: none; }
+  .rank-row, .rank-row:last-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .42rem .6rem;
+    margin-bottom: .5rem;
+    border: 1px solid var(--card-border);
+    border-radius: 7px;
+  }
+  .rank-name { grid-column: 1 / -1; }
+  .rank-rate { grid-column: span 2; }
+  .rank-rate strong::before { content: "出現率 "; font: 500 .77rem var(--sans); color: var(--muted); }
+  .mobile-label { display: block; font: 500 .73rem var(--sans); color: var(--muted); }
+  .school-grid, .week-grid { grid-template-columns: 1fr; }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+  .papers-table { min-width: 34rem; }
+}
+@media (max-width: 450px) {
+  .site-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; gap: .2rem; }
+  .site-nav a { font-size: .76rem; padding: .42rem .04rem; }
+  .toc { margin-bottom: 1.55rem; }
+  .toc a { font-size: .83rem; padding: .33rem .38rem; }
+  .section-head label { margin-bottom: .4rem; }
+  .section-head select { font-size: .87rem; }
+  #top-topics th, #top-topics td { font-size: .74rem; padding-inline: .29rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {ignoreHtmlClass: 'lazy-math'},
+      startup: {typeset: false}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-la">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">資工所考古題衝刺站</a>
+      <nav class="site-nav" aria-label="網站導覽"><a href="index.html">總覽</a><a href="ds.html">資結</a><a href="algo.html">演算法</a><a href="co.html">計組</a><a href="os.html">作業系統</a><a href="dm.html">離散</a><a href="la.html" aria-current="page">線代</a><a href="schools.html">各校</a><a href="quiz.html">混題自測</a><a href="sources.html">來源</a></nav>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>線性代數</h1>
+      <p>59 個有效考次 · 17 個考點</p>
+    </header>
+    <nav class="toc" aria-label="本頁導覽"><a href="#ranking">考點排名</a><a href="#distribution">各校分布</a><a href="#practice">概念卡與代表題</a></nav>
+    
+<section id="ranking">
+  <h2>考點排名</h2>
+  <p class="muted">依出現率排序。趨勢是近五年（111–115）減前五年（106–110），以百分點表示。</p>
+  <div class="rank-row rank-head" aria-hidden="true"><span>考點</span><span>出現率</span><span>配分占比</span>
+    <span>近五年</span><span>前五年</span><span>趨勢</span><span>學校數</span></div>
+  <ol class="ranking">
+<li class="rank-row" data-topic-id="la.space.rank">
+  <div class="rank-name"><a href="#la.space.rank">秩、零空間、四大基本子空間</a><small>向量空間 · 必考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.6102">61%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:61%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>9%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>55%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>67%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 12 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.ortho.ls">
+  <div class="rank-name"><a href="#la.ortho.ls">投影與最小平方法</a><small>正交性 · 必考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.5932">59%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:59%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>11%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>62%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>57%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 5 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.space.transform">
+  <div class="rank-name"><a href="#la.space.transform">線性變換與矩陣表示、基底變換</a><small>向量空間 · 必考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.5254">53%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:53%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>10%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>59%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>47%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 12 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.eigen.eigen">
+  <div class="rank-name"><a href="#la.eigen.eigen">特徵值與特徵向量</a><small>特徵值 · 必考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.5085">51%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:51%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>8%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>55%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>47%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 8 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.sym.spectral">
+  <div class="rank-name"><a href="#la.sym.spectral">對稱矩陣、譜定理、正交對角化</a><small>對稱矩陣與分解 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.4915">49%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:49%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>7%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>55%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>43%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 12 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.system.matrix">
+  <div class="rank-name"><a href="#la.system.matrix">矩陣運算、反矩陣、LU 分解</a><small>線性系統 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.4746">47%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:47%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>6%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>38%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>57%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="trend down" aria-label="減少 19 個百分點">↓ 19</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.eigen.diag">
+  <div class="rank-name"><a href="#la.eigen.diag">對角化、Jordan 形式、Cayley-Hamilton</a><small>特徵值 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.4576">46%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:46%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>7%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>41%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>50%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 9 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.space.space">
+  <div class="rank-name"><a href="#la.space.space">向量空間、子空間、基底與維度</a><small>向量空間 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.4407">44%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:44%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>7%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>48%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>40%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 8 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.det.det">
+  <div class="rank-name"><a href="#la.det.det">行列式性質與計算</a><small>行列式 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.4407">44%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:44%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>6%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>45%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>43%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 2 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.ortho.inner">
+  <div class="rank-name"><a href="#la.ortho.inner">內積、正交性與正交算子</a><small>正交性 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.4237">42%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:42%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>7%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>48%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>37%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 12 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.system.elim">
+  <div class="rank-name"><a href="#la.system.elim">高斯消去、列梯形式、解的存在與唯一</a><small>線性系統 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.4237">42%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:42%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>6%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>41%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>43%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 2 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.ortho.gs">
+  <div class="rank-name"><a href="#la.ortho.gs">Gram-Schmidt 與 QR 分解</a><small>正交性 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.339">34%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:34%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>5%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>31%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>37%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 6 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>6 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.eigen.power">
+  <div class="rank-name"><a href="#la.eigen.power">矩陣函數與冪次（A^n、e^A）</a><small>特徵值 · 常考</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.2712">27%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:27%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>4%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>41%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>13%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="trend up" aria-label="增加 28 個百分點">↑ 28</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>5 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.sym.svd">
+  <div class="rank-name"><a href="#la.sym.svd">奇異值分解與擬反矩陣</a><small>對稱矩陣與分解 · 較少出現</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.2203">22%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:22%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>4%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>24%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>20%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 4 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>5 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.sym.definite">
+  <div class="rank-name"><a href="#la.sym.definite">正定矩陣、二次型、Cholesky</a><small>對稱矩陣與分解 · 較少出現</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.1695">17%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:17%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>2%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>14%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>20%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 6 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>4 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.space.geometry">
+  <div class="rank-name"><a href="#la.space.geometry">R³ 向量幾何（外積、三重積）</a><small>向量空間 · 較少出現</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.0339">3%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:3%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>0%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>7%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>0%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 7 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>2 <span class="unit">校</span></span>
+</li>
+<li class="rank-row" data-topic-id="la.misc.other">
+  <div class="rank-name"><a href="#la.misc.other">線性代數其他</a><small>其他 · 較少出現</small></div>
+  <div class="rank-rate"><strong class="topic-rate" data-rate="0.0169">2%</strong>
+    <span class="bar" aria-hidden="true"><span style="width:2%"></span></span></div>
+  <span class="rank-number"><span class="mobile-label">配分</span>0%</span>
+  <span class="rank-number"><span class="mobile-label">近五年</span>0%</span>
+  <span class="rank-number"><span class="mobile-label">前五年</span>3%</span>
+  <span class="rank-number"><span class="mobile-label">趨勢</span><span class="muted" aria-label="變化 3 個百分點，未達 15">持平</span></span>
+  <span class="rank-number"><span class="mobile-label">學校</span>1 <span class="unit">校</span></span>
+</li></ol>
+</section>
+<section id="distribution">
+  <h2>各校分布</h2>
+  <p class="muted">格內為出現考次／有效考次，色深對應出現率。無有效考次以「—」表示。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="線性代數各校考點出現率"><table class="cmp-table heat-table subject-heat"><thead><tr><th scope="col">考點</th><th scope="col">中正</th><th scope="col">政大</th><th scope="col">中興</th><th scope="col">中央</th><th scope="col">中山</th><th scope="col">臺師大</th><th scope="col">臺大</th><th scope="col">北科</th></tr></thead><tbody><tr><th scope="row"><a href="#la.space.rank">秩、零空間、四大基本子空間</a></th><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat" data-level="3" title="67%">6/9</span></td><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="4" title="70%">7/10</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.ortho.ls">投影與最小平方法</a></th><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="3" title="56%">5/9</span></td><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.space.transform">線性變換與矩陣表示、基底變換</a></th><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="2" title="44%">4/9</span></td><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="4" title="70%">7/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.eigen.eigen">特徵值與特徵向量</a></th><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat" data-level="3" title="67%">6/9</span></td><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.sym.spectral">對稱矩陣、譜定理、正交對角化</a></th><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="2" title="44%">4/9</span></td><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.system.matrix">矩陣運算、反矩陣、LU 分解</a></th><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat" data-level="4" title="89%">8/9</span></td><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.eigen.diag">對角化、Jordan 形式、Cayley-Hamilton</a></th><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat" data-level="4" title="89%">8/9</span></td><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.space.space">向量空間、子空間、基底與維度</a></th><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat" data-level="3" title="67%">6/9</span></td><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.det.det">行列式性質與計算</a></th><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="3" title="67%">6/9</span></td><td><span class="heat" data-level="4" title="80%">8/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.ortho.inner">內積、正交性與正交算子</a></th><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat" data-level="3" title="67%">6/9</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr><th scope="row"><a href="#la.system.elim">高斯消去、列梯形式、解的存在與唯一</a></th><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="3" title="67%">6/9</span></td><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="3" title="60%">6/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr id="la.ortho.gs"><th scope="row">Gram-Schmidt 與 QR 分解</th><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat" data-level="1" title="22%">2/9</span></td><td><span class="heat" data-level="4" title="70%">7/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat empty">—</span></td></tr><tr id="la.eigen.power"><th scope="row">矩陣函數與冪次（A^n、e^A）</th><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="1" title="20%">2/10</span></td><td><span class="heat" data-level="2" title="33%">3/9</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="3" title="50%">5/10</span></td><td><span class="heat empty">—</span></td></tr><tr id="la.sym.svd"><th scope="row">奇異值分解與擬反矩陣</th><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="2" title="40%">4/10</span></td><td><span class="heat" data-level="1" title="11%">1/9</span></td><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td></tr><tr id="la.sym.definite"><th scope="row">正定矩陣、二次型、Cholesky</th><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat" data-level="3" title="56%">5/9</span></td><td><span class="heat" data-level="2" title="30%">3/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat empty">—</span></td></tr><tr id="la.space.geometry"><th scope="row">R³ 向量幾何（外積、三重積）</th><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="1" title="11%">1/9</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat empty">—</span></td></tr><tr id="la.misc.other"><th scope="row">線性代數其他</th><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="0" title="0%">0/9</span></td><td><span class="heat" data-level="1" title="10%">1/10</span></td><td><span class="heat empty">—</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat" data-level="0" title="0%">0/10</span></td><td><span class="heat empty">—</span></td></tr></tbody></table></div>
+</section>
+<section id="practice">
+  <h2>概念卡與代表題</h2>
+  <p class="muted">本頁有 22 題改寫練習。先作答，再展開詳解核對。</p>
+  <details class="topic reading" id="la.space.rank"><summary>秩、零空間、四大基本子空間</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>任意 $m\times n$ 實矩陣 $A$ 決定四個基本子空間（four fundamental subspaces）：<strong>行空間（column space）</strong> $\mathcal{C}(A) \subseteq \mathbb{R}^m$、<strong>零空間（null space）</strong> $\mathcal{N}(A) \subseteq \mathbb{R}^n$、<strong>列空間（row space）</strong> $\mathcal{C}(A^T) \subseteq \mathbb{R}^n$ 與<strong>左零空間（left null space）</strong> $\mathcal{N}(A^T) \subseteq \mathbb{R}^m$。</p></li>
+<li><p><strong>秩（rank）</strong> $r = \operatorname{rank}(A)$ 等於 $A$ 化為列梯形式（Row Echelon Form，REF）後的主元（pivot）個數；矩陣的<strong>行秩恆等於列秩</strong>，即 $\dim \mathcal{C}(A) = \dim \mathcal{C}(A^T) = r$，且等於 $A$ 化簡後非零列的個數。</p></li>
+<li><p><strong>秩－零度定理（Rank-Nullity Theorem）</strong>指出對任意 $m\times n$ 實矩陣 $A$（或有限維線性變換 $T: V \to W$），行空間維度（秩）與零空間維度（零度，nullity）之和恆等於行數 $n$（定義域維度）：$\operatorname{rank}(A) + \operatorname{nullity}(A) = n$，其中 $\operatorname{nullity}(A) = n - r$ 恰等於齊次系統 $A\mathbf{x} = \mathbf{0}$ 的<strong>自由變數個數</strong>。</p></li>
+<li><p><strong>線性代數基本定理（正交關係）</strong>　在 $\mathbb{R}^n$ 中，列空間與零空間互為正交補空間（$\mathcal{C}(A^T) \perp \mathcal{N}(A)$，維度和為 $n$）；在 $\mathbb{R}^m$ 中，行空間與左零空間互為正交補空間（$\mathcal{C}(A) \perp \mathcal{N}(A^T)$，維度和為 $m$）。</p></li>
+<li><p>基本列運算<strong>保持列空間與零空間不變</strong>，行空間與左零空間則可能改變；因此求列空間基底可直接取簡化列梯形式（Reduced Row Echelon Form，RREF）的非零列，但求行空間基底必須取<strong>原矩陣 $A$</strong> 中對應於主元行的行向量！</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>$m \times n$ 矩陣 $A$（秩為 $r$）的四大基本子空間。令 $R$ 為 $A$ 的簡化列梯形式，$I$ 為相應尺寸的單位矩陣：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">基本子空間</th><th scope="col">符號</th><th scope="col">所在空間</th><th scope="col">維度</th><th scope="col">求基底標準做法</th></tr></thead><tbody><tr><td>行空間（Column Space）</td><td>$\mathcal{C}(A)$</td><td>$\mathbb{R}^m$</td><td>$r$</td><td><strong>原矩陣 $A$</strong> 中對應 RREF 主元（pivot）的行</td></tr><tr><td>列空間（Row Space）</td><td>$\mathcal{C}(A^T)$</td><td>$\mathbb{R}^n$</td><td>$r$</td><td>RREF（或 REF）的所有非零列</td></tr><tr><td>零空間（Null Space）</td><td>$\mathcal{N}(A)$</td><td>$\mathbb{R}^n$</td><td>$n - r$</td><td>解 $R\mathbf{x} = \mathbf{0}$，令各自由變數輪流為 $1$（其餘為 $0$）得特殊解</td></tr><tr><td>左零空間（Left Null Space）</td><td>$\mathcal{N}(A^T)$</td><td>$\mathbb{R}^m$</td><td>$m - r$</td><td>解 $A^T \mathbf{y} = \mathbf{0}$，或對 $[A \mid I]$ 列化簡取底部零列右側的列向量</td></tr></tbody></table></div>
+<ul>
+<li><p>常用秩不等式與恆等式：</p>
+<ul>
+<li><p><strong>外積矩陣（rank-1 matrix）</strong>：若非零向量 $\mathbf{u} \in \mathbb{R}^m, \mathbf{v} \in \mathbb{R}^n$，則 $\operatorname{rank}(\mathbf{u}\mathbf{v}^T) = 1$（每一行皆為 $\mathbf{u}$ 的純量倍）。</p></li>
+<li><p><strong>矩陣乘積與格拉姆矩陣</strong>：$\operatorname{rank}(AB) \le \min(\operatorname{rank}(A), \operatorname{rank}(B))$；對任意實矩陣 $A$，恆有 $$\mathcal{N}(A^T A) = \mathcal{N}(A), \qquad \operatorname{rank}(A^T A) = \operatorname{rank}(A A^T) = \operatorname{rank}(A)$$</p></li>
+<li><p><strong>矩陣加法與分塊擴充</strong>：$\operatorname{rank}(A + B) \le \operatorname{rank}(A) + \operatorname{rank}(B)$；並排矩陣 $\begin{bmatrix} A &amp; B \end{bmatrix}$ 滿足 $\operatorname{rank}(A) \le \operatorname{rank}([A \mid B]) \le \operatorname{rank}(A) + \operatorname{rank}(B)$（若 $B$ 的行皆屬 $\mathcal{C}(A)$ 則秩不變，例如 $[A \mid cA]$ 與 $A$ 同秩）。</p></li>
+<li><p><strong>寬矩陣（$m &lt; n$，列少行多）</strong>：必有 $r \le m &lt; n$，因此 $\operatorname{nullity}(A) = n - r \ge n - m &gt; 0$，齊次方程 $A\mathbf{x} = \mathbf{0}$ 必定存在<strong>無窮多組非零解</strong>。</p></li>
+</ul></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>求「列空間基底」和求「行空間基底」對 RREF 使用方式的差別在：列運算只是對原列做線性組合，不改變列空間，因此可以直接拿 RREF 的非零列當作 $\mathcal{C}(A^T)$ 的基底；但列運算會徹底改變行向量的分量值，<strong>絕不可拿 RREF 的主元行（單位向量）當作 $\mathcal{C}(A)$ 的基底</strong>，必須回頭挑選<strong>原矩陣 $A$</strong> 中對應位置的主元行！</p></li>
+<li><p>「行空間維度」和「所在環境空間維度」的差別在：$m \times n$ 矩陣 $A$ 的行向量長度為 $m$（位於 $\mathbb{R}^m$），列向量長度為 $n$（位於 $\mathbb{R}^n$），但行空間與列空間的<strong>維度皆等於秩 $r$</strong>（而非分別為 $n$ 與 $m$）；零空間位於 $\mathbb{R}^n$（維度 $n-r$），左零空間位於 $\mathbb{R}^m$（維度 $m-r$）。</p></li>
+<li><p>「列（row）」和「行（column）」對應的乘積方向差別：對 $m \times n$ 矩陣 $A$，$A\mathbf{x}$ 是 $A$ 的<strong>各行向量</strong>之線性組合（結果在 $\mathcal{C}(A) \subseteq \mathbb{R}^m$）；$\mathbf{y}^T A$ 是 $A$ 的<strong>各列向量</strong>之線性組合（結果在 $\mathcal{C}(A^T) \subseteq \mathbb{R}^n$）。</p></li>
+<li><p>齊次解空間和一般非齊次解集合的差別在：齊次方程 $A\mathbf{x} = \mathbf{0}$ 的解集即零空間 $\mathcal{N}(A)$，必為 $\mathbb{R}^n$ 的子空間；非齊次方程 $A\mathbf{x}=\mathbf b$ 若相容且 $\mathbf b\ne\mathbf0$，令 $\mathbf x_p$ 是特解，則解集為 $\mathbf{x}_p + \mathcal{N}(A)$（不含零向量，故不是子空間），但其中齊次通解的自由參數個數仍精確等於 $\operatorname{nullity}(A) = n - r$。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>由通解的自由變數個數或零空間維度反推四大基本子空間維度</strong>　先讀出矩陣尺寸 $m \times n$（列數 $m$＝方程式個數，行數 $n$＝未知數個數）；由已知的自由變數個數 $k = \dim \mathcal{N}(A)$ 立刻算出秩 $r = n - k$；隨即寫出全部四維度：$\dim \mathcal{C}(A) = r$、$\dim \mathcal{C}(A^T) = r$、$\dim \mathcal{N}(A) = n - r$、$\dim \mathcal{N}(A^T) = m - r$。</p></li>
+<li><p><strong>由齊次系統特殊解反推矩陣的 RREF（或原矩陣 $A$）</strong>　每個特殊解向量 $\mathbf{s}_j$ 對應一個自由行（該自由變數位置為 $1$、其他自由變數為 $0$）；由於主元行與自由行滿足 $R\mathbf{s}_j = \mathbf{0}$，<strong>自由行中對應各主元列的分量，恰等於該特殊解在主元位置的數值取負號</strong>！若進一步給定特解 $\mathbf{x}_p$ 與右端向量 $\mathbf{b}$，以 $A\mathbf x_p=\mathbf b$ 和 $A\mathbf s_j=\mathbf0$ 列出對 $A$ 的限制。若這些限制未決定 $A$ 的全部元素，就還需額外資料。</p></li>
+<li><p><strong>只給足夠資訊求四大子空間其中兩個的基底</strong>　若題目僅給出「$A$ 的 RREF（沒給原矩陣 $A$）」，則資訊只夠求<strong>列空間 $\mathcal{C}(A^T)$</strong>（RREF 非零列）與<strong>零空間 $\mathcal{N}(A)$</strong>（解 $R\mathbf{x}=\mathbf{0}$），一般無法唯一還原行空間與左零空間。若已知 $A$ 滿列秩，則後兩者分別為 $\mathbb R^m$ 與零空間 $\{\mathbf0\}$；反之若給出原矩陣 $A$ 則四個皆可求。</p></li>
+<li><p><strong>驗證向量是否屬於零空間或求線性變換值域生成集</strong>　判斷 $\mathbf{v} \in \mathcal{N}(A)$ 最快法直接做矩陣乘法檢查是否 $A\mathbf{v} = \mathbf{0}$；求線性變換 $T(\mathbf{x}) = A\mathbf{x}$ 的值域生成集直接取 $A$ 的所有行向量（要基底則化 RREF 取原矩陣主元行）。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.space.rank-1" data-solution-id="la.space.rank-1">
+  <h4>秩、零空間、四大基本子空間</h4>
+  <p class="provenance">臺大 110 學年 · 題號 6(b) · 5 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $V$ 為所有 $2 \times 2$ 實對稱矩陣（symmetric matrices）所構成的向量空間，$P_2(\mathbb{R})$ 為次數不超過 $2$ 的實係數多項式空間。定義線性變換 $T : V \to P_2(\mathbb{R})$ 如下：</p>
+<p>$$T\left(\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix}\right) = (a - b) + (b - c)x + (c - a)x^2$$</p>
+<p>請計算線性變換 $T$ 的秩（$\operatorname{rank}(T)$）。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>方法一：利用矩陣表示式求秩</h5>
+<p>選取 $V$ 的標準有序基底 $\mathcal{B} = \left\{ E_1, E_2, E_3 \right\}$，其中： $$E_1 = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}, \quad E_2 = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}, \quad E_3 = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$$ 故 $\dim(V) = 3$。再取 $P_2(\mathbb{R})$ 的標準有序基底 $\mathcal{C} = \{1, x, x^2\}$。</p>
+<p>計算基底元素在 $T$ 下的像及其對 $\mathcal{C}$ 的座標向量：</p>
+<ul>
+<li><p>$T(E_1) = 1 + 0x - x^2 \implies [T(E_1)]_{\mathcal{C}} = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}$</p></li>
+<li><p>$T(E_2) = -1 + x + 0x^2 \implies [T(E_2)]_{\mathcal{C}} = \begin{bmatrix} -1 \\ 1 \\ 0 \end{bmatrix}$</p></li>
+<li><p>$T(E_3) = 0 - x + x^2 \implies [T(E_3)]_{\mathcal{C}} = \begin{bmatrix} 0 \\ -1 \\ 1 \end{bmatrix}$</p></li>
+</ul>
+<p>因此 $T$ 相對於基底 $\mathcal{B}, \mathcal{C}$ 的矩陣表示式為： $$M = [T]_{\mathcal{B}}^{\mathcal{C}} = \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ -1 &amp; 0 &amp; 1 \end{bmatrix}$$</p>
+<p>對 $M$ 進行列運算化為列梯形式（row echelon form）： $$\begin{bmatrix} 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ -1 &amp; 0 &amp; 1 \end{bmatrix} \xrightarrow{R_3 \leftarrow R_3 + R_1} \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; -1 &amp; 1 \end{bmatrix} \xrightarrow{R_3 \leftarrow R_3 + R_2} \begin{bmatrix} 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$$</p>
+<p>非零列數（主元個數）為 $2$，故 $\operatorname{rank}(T) = \operatorname{rank}(M) = 2$。</p>
+<h5>方法二：利用秩—零度定理（Rank-Nullity Theorem）驗算</h5>
+<p>求核空間 $\ker(T)$：令 $T\left(\begin{bmatrix} a &amp; b \\ b &amp; c \end{bmatrix}\right) = 0$，即： $$\begin{cases} a - b = 0 \\ b - c = 0 \\ c - a = 0 \end{cases} \iff a = b = c$$ 因此 $\ker(T) = \left\{ a\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} \,\middle|\, a \in \mathbb{R} \right\}$，得 $\operatorname{nullity}(T) = \dim(\ker(T)) = 1$。 由秩—零度定理： $$\operatorname{rank}(T) = \dim(V) - \operatorname{nullity}(T) = 3 - 1 = 2$$</p><h4>答案</h4><p>$\operatorname{rank}(T) = 2$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤認 $2 \times 2$ 對稱矩陣空間的維度為 $4$</strong>：所有 $2 \times 2$ 矩陣的維度是 $4$，但對稱矩陣要求 $(1, 2)$ 與 $(2, 1)$ 元素相等（皆為 $b$），自由參數只有 $a, b, c$ 共 $3$ 個，故 $\dim(V) = 3$；若誤取 $\dim(V) = 4$ 並用秩—零度定理會錯算 $\operatorname{rank}(T) = 3$。</p></li>
+<li><p><strong>忽略多項式三個係數和恆為零</strong>：因 $(a - b) + (b - c) + (c - a) = 0$，像空間落在真子空間 $\{p(x) \in P_2(\mathbb{R}) \mid p(1) = 0\}$ 中，維度不可能為 $3$。</p></li>
+<li><p><strong>忘記先將 $T$ 化為基底矩陣或直接求核空間</strong>：直接觀察係數若未做列運算或解聯立方程，容易誤以為三個相異變數對應的像線性獨立。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.space.rank-2" data-solution-id="la.space.rank-2">
+  <h4>秩、零空間、四大基本子空間</h4>
+  <p class="provenance">政大 106 學年 · 題號 7 · 10 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設線性變換 $T : \mathbb{R}^3 \to \mathbb{R}^4$ 定義如下：</p>
+<p>$$T(x, y, z) = (x - 2y + z,\ 3x - 5y + 5z,\ 5x - 9y + 7z,\ 0)$$</p>
+<p>請計算 $T$ 的秩（$\operatorname{rank}(T)$）以及核空間（null space，$N(T)$）。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>寫出 $T$ 的標準矩陣表示式 $A$</strong>： 對標準基底向量計算像向量，將向量寫成行向量形式得 $T(\mathbf{v}) = A\mathbf{v}$，其中： $$A = \begin{bmatrix} 1 &amp; -2 &amp; 1 \\ 3 &amp; -5 &amp; 5 \\ 5 &amp; -9 &amp; 7 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$$</p></li>
+<li><p><strong>以高斯—喬登消去法將 $A$ 化為最簡列梯形式（Reduced Row Echelon Form，RREF）</strong>： $$\begin{bmatrix} 1 &amp; -2 &amp; 1 \\ 3 &amp; -5 &amp; 5 \\ 5 &amp; -9 &amp; 7 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}
+   \xrightarrow{\substack{R_2 \leftarrow R_2 - 3R_1 \\ R_3 \leftarrow R_3 - 5R_1}}
+   \begin{bmatrix} 1 &amp; -2 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}
+   \xrightarrow{\substack{R_3 \leftarrow R_3 - R_2 \\ R_1 \leftarrow R_1 + 2R_2}}
+   \begin{bmatrix} 1 &amp; 0 &amp; 5 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$$</p></li>
+<li><p><strong>求 $\operatorname{rank}(T)$</strong>： 最簡列梯形式共有 $2$ 個非零列（主元分別位於第 $1$ 行與第 $2$ 行），因此： $$\operatorname{rank}(T) = \operatorname{rank}(A) = 2$$</p></li>
+<li><p><strong>求核空間 $N(T)$</strong>： 解齊次方程組 $A\mathbf{v} = \mathbf{0}$，由最簡列梯形式對應： $$\begin{cases} x + 5z = 0 \\ y + 2z = 0 \end{cases} \implies \begin{cases} x = -5z \\ y = -2z \end{cases}$$ 令自由變數 $z = t$（$t \in \mathbb{R}$），得： $$(x, y, z) = (-5t,\ -2t,\ t) = t(-5, -2, 1)$$ 因此核空間為： $$N(T) = \{(-5t, -2t, t) \mid t \in \mathbb{R}\} = \operatorname{span}\{(-5, -2, 1)\}$$</p>
+<p><strong>驗算</strong>：將 $(-5, -2, 1)$ 代回 $T$： $$T(-5, -2, 1) = (-5 + 4 + 1,\ -15 + 10 + 5,\ -25 + 18 + 7,\ 0) = (0, 0, 0, 0)$$ 且 $\operatorname{rank}(T) + \dim(N(T)) = 2 + 1 = 3 = \dim(\mathbb{R}^3)$，符合秩—零度定理。</p></li>
+</ol><h4>答案</h4><ul>
+<li><p>$\operatorname{rank}(T) = 2$</p></li>
+<li><p>$N(T) = \{(-5t, -2t, t) \mid t \in \mathbb{R}\} = \operatorname{span}\{(-5, -2, 1)\}$</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>回代自由變數時漏變號</strong>：由 $x + 5z = 0, y + 2z = 0$ 誤寫出核空間基底向量為 $(5, 2, 1)$ 而非 $(-5, -2, 1)$；應移項變號並代回原式驗算。</p></li>
+<li><p><strong>混淆核空間 $N(T)$ 與零度（nullity）</strong>：題目問的是核空間 $N(T)$（它是 $\mathbb{R}^3$ 的一個子空間），只回答數字 $1$（維度）而不寫出子空間或生成集合並不完整。</p></li>
+<li><p><strong>將輸出維度誤當作定義域維度套用秩—零度定理</strong>：$T : \mathbb{R}^3 \to \mathbb{R}^4$ 的定義域維度為 $3$，故 $\dim(N(T)) = 3 - 2 = 1$，不可誤用對應域維度 $4$ 算成 $4 - 2 = 2$。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.ortho.ls"><summary>投影與最小平方法</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>給定子空間 $W \subseteq \mathbb{R}^m$ 與向量 $\mathbf{b} \in \mathbb{R}^m$，向量 $\mathbf{b}$ 可<strong>唯一正交分解</strong>為 $\mathbf{b} = \mathbf{p} + \mathbf{e}$，其中 $\mathbf{p} \in W$ 是 $\mathbf{b}$ 在 $W$ 上的<strong>正交投影（orthogonal projection）</strong>（即 $W$ 中距離 $\mathbf{b}$ 最近的唯一向量），而誤差向量 $\mathbf{e} = \mathbf{b} - \mathbf{p} \in W^\perp$（$W$ 的正交補空間）與 $W$ 中每個向量正交。</p></li>
+<li><p>對實矩陣 $A$（$m\times n$）及向量 $\mathbf b\in\mathbb R^m$，<strong>最小平方法（least squares）</strong>尋找 $\hat{\mathbf{x}}$ 最小化歐幾里得誤差平方 $\|\mathbf{b} - A\mathbf{x}\|^2$；幾何上等價於令 $A\hat{\mathbf{x}} = \mathbf{p}$ 為 $\mathbf{b}$ 在行空間（column space）$\mathcal C(A)$ 上的正交投影，故誤差向量 $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ 必落於左零空間 $\mathcal{C}(A)^\perp = \mathcal{N}(A^T)$，由此導出<strong>正規方程式（normal equations）</strong>：$A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。</p></li>
+<li><p>正規方程式 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$ <strong>永遠至少有一組解</strong>（相容）：當 $A$ 具有<strong>滿行秩（full column rank，各行線性獨立）</strong>時，$A^T A$ 為對稱正定且可逆，存在<strong>唯一</strong>最小平方解 $\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}$；當 $A$ 秩虧（rank-deficient，行線性相依）時有無窮多組最小平方解，其中唯一落在列空間 $\mathcal{C}(A^T)$（即與 $\mathcal{N}(A)$ 正交）者為<strong>最小範數最小平方解（minimum-norm least-squares solution）</strong> $\mathbf{x}^+ = A^+ \mathbf{b}$（$A^+$ 是 Moore–Penrose 偽反矩陣，$\mathcal N$ 表零空間）。</p></li>
+<li><p>正交投影矩陣 $P$（將任意向量投影至子空間 $W$）滿足兩條充要代數特徵：<strong>對稱（$P^T = P$）</strong>且<strong>冪等（$P^2 = P$）</strong>；投影至正交補空間 $W^\perp$ 的投影矩陣恰為 $I - P$；對子空間 $W$ 作<strong>鏡射（reflection）</strong>的線性算子矩陣為 $H = 2P - I$（或對超平面法向單位向量 $\mathbf{u}$ 寫成 Householder 矩陣 $I - 2\mathbf{u}\mathbf{u}^T$）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>正交投影矩陣與投影向量公式（設子空間 $W = \mathcal{C}(A)$）：</p>
+<ul>
+<li><p><strong>一般基底矩陣 $A$（行向量線性獨立）</strong>： $$P = A (A^T A)^{-1} A^T, \qquad \mathbf{p} = P\mathbf{b} = A\hat{\mathbf{x}}, \qquad \mathbf{e} = (I - P)\mathbf{b} = \mathbf{b} - \mathbf{p}$$</p></li>
+<li><p><strong>單一非零向量 $\mathbf{a}$ 張成的直線</strong>： $$\mathbf{p} = \frac{\mathbf{a}^T \mathbf{b}}{\mathbf{a}^T \mathbf{a}} \mathbf{a}, \qquad P = \frac{\mathbf{a}\mathbf{a}^T}{\mathbf{a}^T \mathbf{a}}$$</p></li>
+<li><p><strong>單範正交（orthonormal）基底矩陣 $Q$（$Q$ 的 $k$ 個基底行向量記為 $\mathbf q_1,\dots,\mathbf q_k$，且 $Q^TQ=I$）</strong>： $$P = Q Q^T = \mathbf{q}_1\mathbf{q}_1^T + \cdots + \mathbf{q}_k\mathbf{q}_k^T, \qquad \mathbf{p} = \sum_{i=1}^{k} (\mathbf{q}_i^T \mathbf{b})\mathbf{q}_i$$ 若 $A$ 的各行線性獨立且 $A=QR$ 是精簡的單範正交因子與上三角因子分解（QR 分解），最小平方解化簡為上三角系統 $R\hat{\mathbf{x}} = Q^T \mathbf{b}$。</p></li>
+<li><p><strong>利用正交補簡化超平面投影（重要速算！）</strong>：若 $W$ 是 $\mathbb{R}^n$ 中由非零法向量 $\mathbf{n}$ 定義的超平面（$\mathbf{n}^T \mathbf{x} = 0$，維度 $n-1$），直接先算在法線方向 $W^\perp = \operatorname{span}\{\mathbf{n}\}$ 的投影矩陣 $P_{W^\perp} = \frac{\mathbf{n}\mathbf{n}^T}{\mathbf{n}^T \mathbf{n}}$，則 $$P_W = I - \frac{\mathbf{n}\mathbf{n}^T}{\mathbf{n}^T \mathbf{n}}, \qquad \text{對平面 } W \text{ 的鏡射算子 } R_W = 2P_W - I = I - 2\frac{\mathbf{n}\mathbf{n}^T}{\mathbf{n}^T \mathbf{n}}$$</p></li>
+</ul></li>
+<li><p>最小平方線性／多項式迴歸建模（資料點 $(t_1, y_1), \dots, (t_m, y_m)$）：</p>
+<ul>
+<li><p><strong>擬合直線 $y = c + d t$</strong>：構造設計矩陣 $A = \begin{bmatrix} 1 &amp; t_1 \\ \vdots &amp; \vdots \\ 1 &amp; t_m \end{bmatrix}$、$\mathbf{x} = \begin{bmatrix} c \\ d \end{bmatrix}$、$\mathbf{b} = \begin{bmatrix} y_1 \\ \vdots \\ y_m \end{bmatrix}$，解 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。</p></li>
+<li><p><strong>擬合拋物線 $y = c_0 + c_1 t + c_2 t^2$</strong>：$A$ 的第 $i$ 列改為 $[1,\; t_i,\; t_i^2]$，同解 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。</p></li>
+</ul></li>
+<li><p><strong>秩虧系統求最小範數最小平方解 $\mathbf{x}^+$</strong>　先解正規方程式 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$ 得任一最小平方解 $\hat{\mathbf{x}}_0$，再將 $\hat{\mathbf{x}}_0$ 正交投影至列空間 $\mathcal{C}(A^T)$（或消去零空間分量：令 $\mathbf{x}^+ = \hat{\mathbf{x}}_0 + \mathbf{z}$ 其中 $\mathbf{z} \in \mathcal{N}(A)$，要求 $\mathbf{x}^+ \perp \mathcal{N}(A)$；若 $r=\operatorname{rank}(A)&gt;0$，亦可用只保留 $r$ 個正奇異值的精簡奇異值分解 $A=U_r\Sigma_rV_r^T$ 寫為 $\mathbf{x}^+ = V_r \Sigma_r^{-1} U_r^T \mathbf{b}$）。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>正交投影矩陣 $P$ 的「$A(A^T A)^{-1} A^T$」和直接「拆開 $(A^T A)^{-1}$」的錯誤：$A$ 通常是長方形矩陣（$m \times n$，$m &gt; n$），<strong>$A$ 與 $A^T$ 本身不可逆</strong>！絕不可將 $(A^T A)^{-1}$ 亂拆成 $A^{-1} (A^T)^{-1}$ 而把 $P$ 寫成單位矩陣 $I$（只有當 $A$ 為可逆方陣時 $P$ 才是 $I$）。</p></li>
+<li><p>「最小平方解 $\hat{\mathbf{x}}$ 唯一」和「正交投影 $\mathbf{p} = A\hat{\mathbf{x}}$ 唯一」的差別在：不管 $A$ 是否滿行秩，<strong>正交投影 $\mathbf{p}$ 與誤差 $\mathbf{e} = \mathbf{b} - \mathbf{p}$ 永遠唯一存在</strong>；但最小平方解 $\hat{\mathbf{x}}$ 只有在 $A$ <strong>滿行秩（$\mathcal{N}(A) = \{\mathbf{0}\}$）</strong>時才唯一，若 $A$ 行線性相依則有無窮多組 $\hat{\mathbf{x}}$ 皆映到同一個投影 $\mathbf{p}$。</p></li>
+<li><p>投影向量 $\mathbf{p}$ 與誤差向量 $\mathbf{e}$ 所屬基本子空間的差別在：對系統 $A\mathbf{x} = \mathbf{b}$，投影 $\mathbf{p} = A\hat{\mathbf{x}}$ 必屬於<strong>行空間（column space）$\mathcal C(A)$</strong>，誤差 $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ 必屬於<strong>左零空間 $\mathcal{N}(A^T)$</strong>（兩者皆在 $\mathbb{R}^m$ 中正交）；至於最小範數解 $\mathbf{x}^+$ 則位於<strong>列空間 $\mathcal{C}(A^T) \subseteq \mathbb{R}^n$</strong>。</p></li>
+<li><p>鏡射算子公式「對超平面 $W$ 鏡射」和「對法線 $W^\perp$ 鏡射」的正負號差別：對平面 $W$（法向量 $\mathbf{n}$）作鏡射時，平面內的分量 $\mathbf{p}$ 保持不變、法線分量 $\mathbf{e}$ 反號，故 $R_W(\mathbf{b}) = \mathbf{p} - \mathbf{e} = 2\mathbf{p} - \mathbf{b} = (2P_W - I)\mathbf{b} = \mathbf{b} - 2\frac{\mathbf{n}^T \mathbf{b}}{\mathbf{n}^T \mathbf{n}}\mathbf{n}$；檢驗方式很簡單：代入 $\mathbf{b} = \mathbf{n}$ 應得到 $-\mathbf{n}$，代入平面內向量應保持不變。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>求子空間正交投影矩陣 $P$ 與最接近向量 $\mathbf{p}$</strong>　若 $W$ 由單一非零向量 $\mathbf v$ 生成，先算 $P=\mathbf v\mathbf v^T/(\mathbf v^T\mathbf v)$。若已給兩個基底向量 $\mathbf v_1,\mathbf v_2$，先看 $\mathbf{v}_1 \cdot \mathbf{v}_2$ 是否為 $0$——若已正交直接用 $\frac{\mathbf{v}_1 \mathbf{v}_1^T}{\|\mathbf{v}_1\|^2} + \frac{\mathbf{v}_2 \mathbf{v}_2^T}{\|\mathbf{v}_2\|^2}$ 最快；若未正交可把 $[\mathbf{v}_1 \; \mathbf{v}_2]$ 當 $A$ 算 $A(A^TA)^{-1}A^T$；若 $W$ 是 $\mathbb{R}^3$ 中一個平面 $ax+by+cz=0$，用單一法向量 $\mathbf{n}=(a,b,c)^T$ 套 $P_W = I - \frac{\mathbf{n}\mathbf{n}^T}{\|\mathbf{n}\|^2}$ 即可。</p></li>
+<li><p><strong>求向量對 $W$ 與 $W^\perp$ 的正交分解</strong>　先求出 $\mathbf{p} = P_W \mathbf{b}$，另一分量直接相減 $\mathbf{e} = \mathbf{b} - \mathbf{p}$，最後做一次內積驗算 $\mathbf{p}^T \mathbf{e} = 0$。</p></li>
+<li><p><strong>最小平方法擬合直線或拋物線</strong>　先列出矩陣 $A$ 與 $\mathbf{b}$；計算對稱矩陣 $A^T A$（尺寸僅 $2 \times 2$ 或 $3 \times 3$）與右端 $A^T \mathbf{b}$；解出係數向量 $\hat{\mathbf{x}}$，最後驗算殘差 $\mathbf e=\mathbf b-A\hat{\mathbf x}$ 滿足 $A^T\mathbf e=\mathbf0$。含截距時，第一行（全 $1$ 向量）的檢查等價於殘差總和為 $0$。</p></li>
+<li><p><strong>求秩虧系統最小範數最小平方解 $\mathbf{x}^+$ 及其範數平方</strong>　先找出 $A$ 的零空間 $\mathcal{N}(A)$ 基底並用正規方程式求出全體最小平方解通式 $\hat{\mathbf{x}} = \mathbf{x}_0 + \sum c_i \mathbf{z}_i$；令 $\hat{\mathbf{x}} \cdot \mathbf{z}_j = 0$ 解出係數 $c_i$（等價最小化 $\|\hat{\mathbf{x}}\|^2$，或直接套用 $A$ 的列空間基底做正交投影），即可得唯一的 $\mathbf{x}^+$ 與 $\|\mathbf{x}^+\|^2$。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.ortho.ls-1" data-solution-id="la.ortho.ls-1">
+  <h4>投影與最小平方法</h4>
+  <p class="provenance">政大 111 學年 · 題號 11(a) · 4 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設實矩陣 $A \in \mathbb{R}^{m \times n}$ 具有滿秩（full rank，即 $\operatorname{rank}(A)=\min(m,n)$），且 $\mathbf{b} \in \mathbb{R}^m$。對於線性系統 $A\mathbf{x} = \mathbf{b}$，請逐步推導其最小平方解（least-squares solution）。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>最小平方解 $\hat{\mathbf{x}}\in\mathbb R^n$ 是使殘差向量（residual vector）的歐幾里得範數平方 $\|A\mathbf x-\mathbf b\|_2^2$ 最小的任一向量。</p>
+<p>題目只說 $A$ 滿秩，所以要分 $m\ge n$（解唯一）與 $m&lt;n$（解不唯一）兩種情況。以下以正交投影幾何觀點逐步推導（並附上微積分驗證）：</p>
+<h5>步驟 1：轉化為行空間上的正交投影條件</h5>
+<p>對所有 $\mathbf{x} \in \mathbb{R}^n$，向量 $A\mathbf{x}$ 構成 $A$ 的行空間（column space）$\operatorname{Col}(A) \subseteq \mathbb{R}^m$。欲使 $\mathbf{b}$ 與 $\operatorname{Col}(A)$ 中一點 $A\hat{\mathbf{x}}$ 的距離 $\|A\hat{\mathbf{x}} - \mathbf{b}\|_2$ 最小，依據最佳逼近定理（Best Approximation Theorem），$A\hat{\mathbf{x}}$ 必為 $\mathbf{b}$ 在 $\operatorname{Col}(A)$ 上的正交投影，亦即誤差向量 $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ 必須正交於 $\operatorname{Col}(A)$ 中的所有向量： $$\mathbf{b} - A\hat{\mathbf{x}} \in \operatorname{Col}(A)^{\perp}$$</p>
+<h5>步驟 2：建立正規方程式（Normal Equations）</h5>
+<p>由基本子空間的正交補集關係 $\operatorname{Col}(A)^{\perp} = N(A^T)$（$A^T$ 的核空間），上述正交條件等價於 $A$ 的每一行都與 $\mathbf{b} - A\hat{\mathbf{x}}$ 內積為零： $$A^T(\mathbf{b} - A\hat{\mathbf{x}}) = \mathbf{0}$$ 展開移項即得正規方程式（normal equations）： $$A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$$</p>
+<p>（亦可由微積分推導：展開目標函數 $f(\mathbf{x}) = \|A\mathbf{x} - \mathbf{b}\|_2^2 = \mathbf{x}^T A^T A \mathbf{x} - 2\mathbf{b}^T A \mathbf{x} + \mathbf{b}^T \mathbf{b}$，對 $\mathbf{x}$ 取梯度並令其為零向量：$\nabla f(\mathbf{x}) = 2A^T A\mathbf{x} - 2A^T \mathbf{b} = \mathbf{0} \implies A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。）</p>
+<h5>步驟 3：當 $m\ge n$，證明 $A^T A$ 可逆並解出 $\hat{\mathbf{x}}$</h5>
+<p>為將 $A^T A$ 移項求逆，必須先確認 $n \times n$ 方陣 $A^T A$ 為非奇異矩陣（可逆）。設 $\mathbf{z} \in \mathbb{R}^n$ 滿足 $A^T A \mathbf{z} = \mathbf{0}$，兩邊左乘 $\mathbf{z}^T$： $$\mathbf{z}^T A^T A \mathbf{z} = 0 \implies (A\mathbf{z})^T (A\mathbf{z}) = \|A\mathbf{z}\|_2^2 = 0 \implies A\mathbf{z} = \mathbf{0}$$ 在 $m\ge n$ 的情況下，$A$ 具滿行秩（$\operatorname{rank}(A) = n$），$A$ 的各行線性獨立，故 $A\mathbf{z} = \mathbf{0}$ 僅有唯一零解 $\mathbf{z} = \mathbf{0}$。因此 $N(A^T A) = \{\mathbf{0}\}$，$A^T A$ 必為可逆矩陣（且為對稱正定矩陣）。</p>
+<p>將正規方程式兩邊同時左乘 $(A^T A)^{-1}$，即得唯一的最小平方解： $$\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}$$</p>
+<h5>步驟 4：當 $m&lt;n$，求所有解及最小範數解</h5>
+<p>此時 $A$ 滿列秩，故 $A^T\mathbf y=\mathbf 0$ 只在 $\mathbf y=\mathbf 0$ 成立。由 $\mathbf y^TAA^T\mathbf y=\|A^T\mathbf y\|_2^2$，矩陣 $AA^T$ 可逆。令 $\mathbf x_* = A^T(AA^T)^{-1}\mathbf b$，則 $A\mathbf x_*=\mathbf b$，使殘差為零。全部最小平方解為 $\mathbf x_*+\mathbf z$，其中 $\mathbf z\in N(A)$。因 $\mathbf x_*$ 位於 $A^T$ 的行空間（也就是 $A$ 的列空間），它與 $N(A)$ 正交，由畢氏定理可知 $\mathbf x_*$ 是其中唯一的最小範數解。</p><h4>答案</h4><ul>
+<li><p>若 $m\ge n$，唯一最小平方解為 $\hat{\mathbf x}=(A^TA)^{-1}A^T\mathbf b$。</p></li>
+<li><p>若 $m&lt;n$，全部最小平方解為 $A^T(AA^T)^{-1}\mathbf b+\mathbf z$，其中 $\mathbf z\in N(A)$。取 $\mathbf z=0$ 得到唯一的最小範數解。</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>誤將 $(A^T A)^{-1}$ 拆成 $A^{-1} (A^T)^{-1}$</strong>：$A$ 若為非方陣，並不存在反矩陣 $A^{-1}$，不能把 $(A^T A)^{-1} A^T$ 錯誤化簡為 $A^{-1}$。</p></li>
+<li><p><strong>漏證 $A^T A$ 為可逆矩陣</strong>：直接由 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$ 寫出 $\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}$ 而未利用「$A$ 具滿行秩」說明 $A^T A$ 可逆，屬於推導缺漏；若 $A$ 非滿行秩則 $A^T A$ 不可逆且最小平方解不唯一。</p></li>
+<li><p><strong>正規方程式兩邊乘錯方向</strong>：寫成 $A A^T \hat{\mathbf{x}} = A \mathbf{b}$ 時維度不合（$A^T$ 為 $n \times m$、$A$ 為 $m \times n$，故正確是兩邊左乘 $A^T$ 得 $n \times n$ 矩陣 $A^T A$）。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.ortho.ls-2" data-solution-id="la.ortho.ls-2">
+  <h4>投影與最小平方法</h4>
+  <p class="provenance">臺大 106 學年 · 題號 3 · 10 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_414.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $(x, y)$ 為平面 $\mathbb{R}^2$ 中異於原點 $(0, 0)$ 的一點，並設 $L$ 為 $\mathbb{R}^2$ 中通過原點 $(0, 0)$ 與點 $(x, y)$ 的直線。請計算將 $\mathbb{R}^2$ 中任意向量正交投影（orthogonal projection）至直線 $L$ 的線性變換，相對於 $\mathbb{R}^2$ 標準基底的矩陣表示式。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>以方向向量表示一維子空間 $L$</strong>： 令非零行向量 $\mathbf{u} = \begin{bmatrix} x \\ y \end{bmatrix} \in \mathbb{R}^2$，因 $(x, y) \ne (0, 0)$，故 $\|\mathbf{u}\|^2 = \mathbf{u}^T \mathbf{u} = x^2 + y^2 &gt; 0$。直線 $L$ 即為由 $\mathbf{u}$ 生成的一維子空間： $$L = \operatorname{span}\{\mathbf{u}\}$$</p></li>
+<li><p><strong>推導正交投影公式與投影矩陣 $P$</strong>： 對任意向量 $\mathbf{v} \in \mathbb{R}^2$，其在 $\mathbf{u}$ 方向上的正交投影為： $$\operatorname{proj}_L(\mathbf{v}) = \frac{\mathbf{u} \cdot \mathbf{v}}{\mathbf{u} \cdot \mathbf{u}}\,\mathbf{u} = \mathbf{u}\left(\frac{\mathbf{u}^T \mathbf{v}}{\mathbf{u}^T \mathbf{u}}\right) = \left(\frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}\right)\mathbf{v}$$ （亦可直接套用子空間正交投影矩陣公式 $P = A(A^T A)^{-1} A^T$，其中 $A = \mathbf{u} \in \mathbb{R}^{2 \times 1}$。）</p></li>
+<li><p><strong>展開矩陣元素</strong>： $$\mathbf{u}\mathbf{u}^T = \begin{bmatrix} x \\ y \end{bmatrix} \begin{bmatrix} x &amp; y \end{bmatrix} = \begin{bmatrix} x^2 &amp; xy \\ xy &amp; y^2 \end{bmatrix}, \qquad \mathbf{u}^T \mathbf{u} = x^2 + y^2$$ 因此正交投影之標準矩陣為： $$P = \frac{1}{x^2 + y^2}\begin{bmatrix} x^2 &amp; xy \\ xy &amp; y^2 \end{bmatrix} = \begin{bmatrix} \dfrac{x^2}{x^2 + y^2} &amp; \dfrac{xy}{x^2 + y^2} \\[8pt] \dfrac{xy}{x^2 + y^2} &amp; \dfrac{y^2}{x^2 + y^2} \end{bmatrix}$$</p></li>
+<li><p><strong>性質驗證</strong>：</p>
+<ul>
+<li><p>對稱性：$P^T = P$；</p></li>
+<li><p>冪等性：$P^2 = \frac{1}{(x^2+y^2)^2} \mathbf{u}(\mathbf{u}^T \mathbf{u})\mathbf{u}^T = \frac{1}{x^2+y^2}\mathbf{u}\mathbf{u}^T = P$；</p></li>
+<li><p>$P\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}$ 且對正交向量 $\begin{bmatrix} -y \\ x \end{bmatrix}$ 有 $P\begin{bmatrix} -y \\ x \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$。</p></li>
+</ul></li>
+</ol><h4>答案</h4><p>$$\frac{1}{x^2 + y^2}\begin{bmatrix} x^2 &amp; xy \\ xy &amp; y^2 \end{bmatrix}$$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>忘記除以 $\|\mathbf{u}\|^2 = x^2 + y^2$</strong>：誤寫成 $\begin{bmatrix} x^2 &amp; xy \\ xy &amp; y^2 \end{bmatrix}$，未將方向向量正規化（只有在 $\mathbf{u}$ 為單位向量時才不需除以 $x^2 + y^2$）。</p></li>
+<li><p><strong>分母多開根號寫成 $\sqrt{x^2 + y^2}$</strong>：單位向量為 $\hat{\mathbf{u}} = \frac{\mathbf{u}}{\|\mathbf{u}\|}$，投影矩陣為 $\hat{\mathbf{u}}\hat{\mathbf{u}}^T = \frac{\mathbf{u}\mathbf{u}^T}{\|\mathbf{u}\|^2}$，分母是兩次 $\|\mathbf{u}\|$ 相乘即 $x^2 + y^2$，不可只除 $\sqrt{x^2 + y^2}$。</p></li>
+<li><p><strong>將 $\mathbf{u}\mathbf{u}^T$（$2 \times 2$ 外積矩陣）與 $\mathbf{u}^T \mathbf{u}$（純量內積）順序寫反</strong>：分子必須是行向量乘列向量 $\mathbf{u}\mathbf{u}^T$ 才會得到 $2 \times 2$ 矩陣。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.space.transform"><summary>線性變換與矩陣表示、基底變換</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>函數 $T: V \to W$ 稱為<strong>線性變換（linear transformation）</strong>若且唯若對所有向量 $\mathbf{u}, \mathbf{v} \in V$ 與純量 $c$ 皆保持加法與純量乘法：$T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})$ 且 $T(c\mathbf{u}) = cT(\mathbf{u})$（等價於 $T(c\mathbf{u} + \mathbf{v}) = cT(\mathbf{u}) + T(\mathbf{v})$，且必然滿足 $T(\mathbf{0}_V) = \mathbf{0}_W$）。</p></li>
+<li><p>線性變換完全由一組基底的像唯一決定：給定 $V$ 的有序基底 $\mathcal{B} = \{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ 與 $W$ 的有序基底 $\mathcal{C} = \{\mathbf{w}_1, \dots, \mathbf{w}_m\}$，$T$ 相對於 $\mathcal{B}, \mathcal{C}$ 的<strong>矩陣表示（matrix representation）</strong> $[T]_{\mathcal{B}}^{\mathcal{C}}$ 是一個 $m \times n$ 矩陣，其第 $j$ <strong>行（column）</strong>為 $T(\mathbf{v}_j)$ 在基底 $\mathcal{C}$ 下的座標向量 $[T(\mathbf{v}_j)]_{\mathcal{C}}$，滿足 $[T(\mathbf{v})]_{\mathcal{C}} = [T]_{\mathcal{B}}^{\mathcal{C}} [\mathbf{v}]_{\mathcal{B}}$。</p></li>
+<li><p><strong>核空間（kernel）</strong> $\ker(T) = \{\mathbf{v} \in V \mid T(\mathbf{v}) = \mathbf{0}_W\}$ 與<strong>值域（range）</strong> $R(T) = \{T(\mathbf{v}) \mid \mathbf{v} \in V\}$ 分別對應矩陣表示的零空間與行空間。以下取有限維空間，兩者滿足維度定理 $\dim \ker(T) + \dim R(T) = \dim V$；線性變換 $T$ 為<strong>一對一（單射）</strong>若且唯若 <strong>$\ker(T) = \{\mathbf{0}_V\}$</strong>；$T$ 為<strong>映成（滿射）</strong>若且唯若 $\dim R(T) = \dim W$；當 $\dim V = \dim W &lt; \infty$ 時，單射、滿射與可逆（雙射）三者互為充要條件，且可逆線性變換必為雙射，因而不會把兩個不相交集合（如兩不相交球體）映成重疊。</p></li>
+<li><p><strong>基底變換（change of basis）</strong>透過<strong>轉移矩陣（transition / change-of-basis matrix）</strong>連結同一向量在兩組基底 $\mathcal{B}, \mathcal{B}&#x27;$ 下的座標：從 $\mathcal{B}$ 轉到 $\mathcal{B}&#x27;$ 的轉移矩陣 $P_{\mathcal{B}&#x27; \leftarrow \mathcal{B}}$ 的第 $j$ 行是舊基底向量 $[\mathbf{v}_j]_{\mathcal{B}&#x27;}$，滿足 $[\mathbf{x}]_{\mathcal{B}&#x27;} = P_{\mathcal{B}&#x27; \leftarrow \mathcal{B}} [\mathbf{x}]_{\mathcal{B}}$；若 $T: V \to V$ 為線性算子，其在新舊兩組基底下的矩陣表示滿足<strong>相似關係（similarity）</strong>：$[T]_{\mathcal{B}&#x27;} = P^{-1} [T]_{\mathcal{B}} P$（其中 $P = P_{\mathcal{B} \leftarrow \mathcal{B}&#x27;}$ 的各行是新基底在舊基底下的座標）。</p></li>
+<li><p>幾何線性變換的合成對應矩陣<strong>由右至左相乘</strong>：先套用變換 $A$ 再套用變換 $B$ 的複合矩陣為 $BA$（注意三維旋轉偏航 yaw／俯仰 pitch／滾轉 roll 等一般旋轉不可交換，順序絕不能寫反）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>座標轉換與線性算子基底變換核心公式（記 $P_{\mathcal{C} \leftarrow \mathcal{B}}$ 為把 $\mathcal{B}$-座標轉為 $\mathcal{C}$-座標的矩陣）：</p>
+<ul>
+<li><p>若 $\mathcal{E}$ 為 $\mathbb{R}^n$ 標準基底，將基底 $\mathcal{B} = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}$ 向量直接排成行得矩陣 $B = [\mathbf{b}_1 \; \cdots \; \mathbf{b}_n] = P_{\mathcal{E} \leftarrow \mathcal{B}}$，則： $$\mathbf{x} = B [\mathbf{x}]_{\mathcal{B}} \iff [\mathbf{x}]_{\mathcal{B}} = B^{-1} \mathbf{x}$$</p></li>
+<li><p>兩組非標準基底的轉移矩陣，令 $C$ 為 $\mathcal C$ 的基底向量排成的矩陣： $$P_{\mathcal{C} \leftarrow \mathcal{B}} = C^{-1} B, \qquad [\mathbf{x}]_{\mathcal{C}} = C^{-1} B [\mathbf{x}]_{\mathcal{B}}$$ （實作速算法：把增廣矩陣化為簡化列梯形式（Reduced Row Echelon Form，RREF） $[C \mid B] \xrightarrow{\text{RREF}} [I \mid C^{-1} B]$，右側直接讀出 $P_{\mathcal{C} \leftarrow \mathcal{B}}$！）</p></li>
+<li><p><strong>線性變換一般換底公式</strong>（$T: V \to W$）：$[T]_{\mathcal{B}&#x27;}^{\mathcal{C}&#x27;} = P_{\mathcal{C}&#x27; \leftarrow \mathcal{C}} \cdot [T]_{\mathcal{B}}^{\mathcal{C}} \cdot P_{\mathcal{B} \leftarrow \mathcal{B}&#x27;}$。</p></li>
+<li><p><strong>線性算子換底公式</strong>（$T: V \to V$，標準矩陣為 $A = [T]_{\mathcal{E}}$，新基底矩陣 $B = [\mathbf{b}_1 \; \cdots \; \mathbf{b}_n]$）： $$[T]_{\mathcal{B}} = B^{-1} A B$$</p></li>
+</ul></li>
+<li><p>常見二維／三維幾何變換矩陣：</p>
+<ul>
+<li><p>二維逆時針旋轉角 $\theta$：$R(\theta) = \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix}$（連轉 $k$ 次為 $R(k\theta)$，保持長度不變）。</p></li>
+<li><p>二維對過原點、傾角 $\alpha$ 直線鏡射：$H(\alpha) = \begin{bmatrix} \cos 2\alpha &amp; \sin 2\alpha \\ \sin 2\alpha &amp; -\cos 2\alpha \end{bmatrix}$（$H^2 = I$，$\det = -1$）。</p></li>
+<li><p>三維繞 $z$ 軸（偏航 yaw $\psi$）、$y$ 軸（俯仰 pitch $\theta$）、$x$ 軸（滾轉 roll $\phi$）右手旋轉矩陣： $$R_z(\psi) = \begin{bmatrix}\cos\psi &amp; -\sin\psi &amp; 0 \\ \sin\psi &amp; \cos\psi &amp; 0 \\ 0 &amp; 0 &amp; 1\end{bmatrix},\; R_y(\theta) = \begin{bmatrix}\cos\theta &amp; 0 &amp; \sin\theta \\ 0 &amp; 1 &amp; 0 \\ -\sin\theta &amp; 0 &amp; \cos\theta\end{bmatrix},\; R_x(\phi) = \begin{bmatrix}1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\phi &amp; -\sin\phi \\ 0 &amp; \sin\phi &amp; \cos\phi\end{bmatrix}$$ （特別留意 $R_y(\theta)$ 的 $\sin\theta$ 符號在右上角為正、左下角為負，由右手定則 $\mathbf{e}_y\times\mathbf{e}_x=-\mathbf{e}_z$ 決定，$\mathbf{e}_x,\mathbf{e}_y,\mathbf{e}_z$ 為三條座標軸的正向單位向量！）</p></li>
+</ul></li>
+<li><p>單射與滿射的維度限制（$T: V \to W$）：$T$ 單射 $\implies \dim V \le \dim W$；$T$ 滿射 $\implies \dim V \ge \dim W$。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>轉移矩陣方向「從 $\mathcal{B}$ 到 $\mathcal{C}$」和「基底向量寫法」的差別在：欲求滿足 $[\mathbf{x}]_{\mathcal{C}} = P [\mathbf{x}]_{\mathcal{B}}$ 的矩陣 $P = P_{\mathcal{C} \leftarrow \mathcal{B}}$，必須把<strong>來源基底 $\mathcal{B}$ 的每個向量</strong>寫成<strong>目標基底 $\mathcal{C}$ 的線性組合</strong>，並將係數排成<strong>行向量</strong>（不是列向量！）；驗證最簡方法：代入 $\mathbf{x} = \mathbf{b}_1$（此時 $[\mathbf{b}_1]_{\mathcal{B}} = \mathbf{e}_1$），$P \mathbf{e}_1$ 即為 $P$ 的第一行，必等於 $[\mathbf{b}_1]_{\mathcal{C}}$。</p></li>
+<li><p>變換合成順序「先做 $T_1$ 再做 $T_2$」和矩陣左右乘法順序的差別在：由於向量寫在矩陣<strong>右側</strong>，$(T_2 \circ T_1)(\mathbf{x}) = T_2(T_1(\mathbf{x})) = A_2 (A_1 \mathbf{x}) = (A_2 A_1)\mathbf{x}$；因此<strong>先執行的變換矩陣放右邊，後執行的放左邊</strong>！</p></li>
+<li><p>「線性變換」和「仿射變換（如平移 $T(\mathbf{x}) = A\mathbf{x} + \mathbf{c}$，$\mathbf{c} \neq \mathbf{0}$）」的差別在：任何線性變換必將零向量映至零向量（$T(\mathbf{0}) = \mathbf{0}$）；若 $\mathbf c\ne\mathbf0$，則 $T(\mathbf0)=\mathbf c$，所以不線性。遇到絕對值或平方等形式，仍應在題目給定的定義域內測試加法與齊次性。</p></li>
+<li><p>多項式空間 $P_n$ 維度「$n + 1$」和「$n$」的差別在：次數不超過 $n$ 的多項式空間 $P_n$ 標準基底為 $\{1, x, x^2, \dots, x^n\}$，維度為 <strong>$n + 1$</strong>；例如 $P_2$ 是 $3$ 維空間，其上的微分算子 $D(p) = p&#x27;$ 在標準基底下為 $3 \times 3$ 嚴格上三角矩陣（不可逆，核為常數多項式）。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>由已知數個向量的像求線性變換標準矩陣 $A$ 或一般公式</strong>　設已知 $T(\mathbf{u}_1) = \mathbf{w}_1, \dots, T(\mathbf{u}_n) = \mathbf{w}_n$（其中 $\{\mathbf{u}_i\}$ 為基底），記 $U = [\mathbf{u}_1 \; \cdots \; \mathbf{u}_n]$、$W = [\mathbf{w}_1 \; \cdots \; \mathbf{w}_n]$，則 $A U = W \implies A = W U^{-1}$；手算可直接對 $[U^T \mid W^T]$ 做列化簡成 $[I \mid A^T]$，或算 $U^{-1}$ 後，由 $W$ 從左乘上它（欲求單一向量 $T(\mathbf{v})$ 時，直接解 $U\mathbf{c} = \mathbf{v}$ 得座標再算 $W\mathbf{c}$ 更快）。</p></li>
+<li><p><strong>求新基底（如舊基底的後綴和／相鄰和）下的座標向量</strong>　設新基底關係為 $\mathbf{v}&#x27;_j = \sum a_{ij} \mathbf{v}_i$，立刻寫出 $P_{\mathcal{B} \leftarrow \mathcal{B}&#x27;} = [a_{ij}]$，對任意向量 $\mathbf{x} = \sum c_i \mathbf{v}_i$，解三角系統 $P_{\mathcal{B} \leftarrow \mathcal{B}&#x27;} [\mathbf{x}]_{\mathcal{B}&#x27;} = [\mathbf{x}]_{\mathcal{B}}$ 若矩陣為三角形，用前代或回代求新座標。</p></li>
+<li><p><strong>求線性變換在兩組非標準基底 $\mathcal{B}, \mathcal{C}$ 下的矩陣表示</strong>　依定義逐一算出 $T(\mathbf{b}_1), \dots, T(\mathbf{b}_n)$，把這些像及目標基底的向量先寫成同一參考基底的座標，組成增廣矩陣再做列化簡 $\big[C \;\big|\; T(\mathbf{b}_1) \;\cdots\; T(\mathbf{b}_n)\big] \xrightarrow{\text{RREF}} \big[I \;\big|\; [T]_{\mathcal{B}}^{\mathcal{C}}\big]$ 一次求出所有行向量，精準又省時。</p></li>
+<li><p><strong>判斷線性變換是否單射／滿射</strong>　寫出矩陣表示 $A$（$m \times n$），求秩 $r = \operatorname{rank}(A)$——單射 $\iff r = n$（無自由變數、$\ker(T)=\{\mathbf{0}\}$）；滿射 $\iff r = m$（每列皆有主元）。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.space.transform-1" data-solution-id="la.space.transform-1">
+  <h4>線性變換與矩陣表示、基底變換</h4>
+  <p class="provenance">中正 114 學年 · 題號 1 · 10 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/429423153.zip">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $T : \mathbb{R}^2 \to \mathbb{R}^2$ 為一線性變換，且滿足：</p>
+<p>$$T\left(\begin{bmatrix} 1 \\ 1 \end{bmatrix}\right) = \begin{bmatrix} 1 \\ -2 \end{bmatrix}, \qquad T\left(\begin{bmatrix} 2 \\ 3 \end{bmatrix}\right) = \begin{bmatrix} -2 \\ 5 \end{bmatrix}$$</p>
+<p>請計算線性變換 $T$ 的標準矩陣（standard matrix）$A$。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>方法一：矩陣方程 $AB = C$ 求解</h5>
+<p>設 $T(\mathbf{x}) = A\mathbf{x}$，其中 $A$ 為 $2 \times 2$ 標準矩陣。將題設兩個條件合併寫成矩陣乘法形式： $$A \begin{bmatrix} 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix} = \begin{bmatrix} 1 &amp; -2 \\ -2 &amp; 5 \end{bmatrix}$$ 令 $B = \begin{bmatrix} 1 &amp; 2 \\ 1 &amp; 3 \end{bmatrix}$、$C = \begin{bmatrix} 1 &amp; -2 \\ -2 &amp; 5 \end{bmatrix}$。</p>
+<p>計算 $\det(B) = 1 \cdot 3 - 2 \cdot 1 = 1 \ne 0$，故 $B$ 可逆，其反矩陣為： $$B^{-1} = \frac{1}{1}\begin{bmatrix} 3 &amp; -2 \\ -1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 3 &amp; -2 \\ -1 &amp; 1 \end{bmatrix}$$</p>
+<p>兩邊同右乘 $B^{-1}$： $$A = C B^{-1} = \begin{bmatrix} 1 &amp; -2 \\ -2 &amp; 5 \end{bmatrix}\begin{bmatrix} 3 &amp; -2 \\ -1 &amp; 1 \end{bmatrix} = \begin{bmatrix} 1(3) + (-2)(-1) &amp; 1(-2) + (-2)(1) \\ (-2)(3) + 5(-1) &amp; (-2)(-2) + 5(1) \end{bmatrix} = \begin{bmatrix} 5 &amp; -4 \\ -11 &amp; 9 \end{bmatrix}$$</p>
+<h5>方法二：以線性組合直接求 $T(\mathbf{e}_1), T(\mathbf{e}_2)$ 驗算</h5>
+<p>將標準基底 $\mathbf{e}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \mathbf{e}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ 表為已知向量的線性組合：</p>
+<ul>
+<li><p>$\mathbf{e}_1 = 3\begin{bmatrix} 1 \\ 1 \end{bmatrix} - \begin{bmatrix} 2 \\ 3 \end{bmatrix} \implies T(\mathbf{e}_1) = 3\begin{bmatrix} 1 \\ -2 \end{bmatrix} - \begin{bmatrix} -2 \\ 5 \end{bmatrix} = \begin{bmatrix} 5 \\ -11 \end{bmatrix}$</p></li>
+<li><p>$\mathbf{e}_2 = -2\begin{bmatrix} 1 \\ 1 \end{bmatrix} + \begin{bmatrix} 2 \\ 3 \end{bmatrix} \implies T(\mathbf{e}_2) = -2\begin{bmatrix} 1 \\ -2 \end{bmatrix} + \begin{bmatrix} -2 \\ 5 \end{bmatrix} = \begin{bmatrix} -4 \\ 9 \end{bmatrix}$</p></li>
+</ul>
+<p>故標準矩陣 $A = \begin{bmatrix} T(\mathbf{e}_1) &amp; T(\mathbf{e}_2) \end{bmatrix} = \begin{bmatrix} 5 &amp; -4 \\ -11 &amp; 9 \end{bmatrix}$。</p>
+<p><strong>驗算</strong>：$A\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 5 - 4 \\ -11 + 9 \end{bmatrix} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}$，$A\begin{bmatrix} 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 10 - 12 \\ -22 + 27 \end{bmatrix} = \begin{bmatrix} -2 \\ 5 \end{bmatrix}$，完全相符。</p><h4>答案</h4><p>$$A = \begin{bmatrix} 5 &amp; -4 \\ -11 &amp; 9 \end{bmatrix}$$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>反矩陣乘錯邊</strong>：由 $AB = C$ 誤算成 $A = B^{-1} C$（左乘）而非 $A = C B^{-1}$（右乘），因矩陣乘法不具交換律，左右乘順序錯誤會得到完全不同的矩陣。</p></li>
+<li><p><strong>將輸入與輸出的向量拼錯位置</strong>：將像向量放成 $B$、原向量放成 $C$，算出的實際上是 $A^{-1}$ 而非 $A$；養成將結果 $A$ 代回原題兩個向量驗算的習慣即可立刻發現。</p></li>
+<li><p><strong>忘記標準矩陣的各行是 $T(\mathbf{e}_1), T(\mathbf{e}_2)$</strong>：錯把 $T(\mathbf{e}_1), T(\mathbf{e}_2)$ 橫著排成列（求成了 $A^T$）。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.space.transform-2" data-solution-id="la.space.transform-2">
+  <h4>線性變換與矩陣表示、基底變換</h4>
+  <p class="provenance">臺師大 114 學年 · 題號 3 · 10 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $\mathcal{A} = \{\mathbf{u}_1, \mathbf{u}_2, \dots, \mathbf{u}_n\}$ 為 $\mathbb{R}^n$ 的一組有序基底，並定義另一組有序基底 $\mathcal{B} = \{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\}$，其中每個新基底向量皆為舊基底向量的後綴和（suffix sum）：</p>
+<p>$$\mathbf{v}_i = \mathbf{u}_i + \mathbf{u}_{i+1} + \cdots + \mathbf{u}_n \qquad (i = 1, 2, \dots, n)$$</p>
+<p>若向量 $\mathbf{w} \in \mathbb{R}^n$ 相對於基底 $\mathcal{A}$ 的座標向量為 $[\mathbf{w}]_{\mathcal{A}} = \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix}$，請計算 $\mathbf{w}$ 相對於基底 $\mathcal{B}$ 的座標向量 $[\mathbf{w}]_{\mathcal{B}}$。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>方法一：直接展開基底並比較係數</h5>
+<p>設 $[\mathbf{w}]_{\mathcal{B}} = \begin{bmatrix} b_1 \\ b_2 \\ \vdots \\ b_n \end{bmatrix}$，亦即 $\mathbf{w} = \sum_{i=1}^{n} b_i \mathbf{v}_i$。將 $\mathbf{v}_i = \sum_{j=i}^{n} \mathbf{u}_j$ 代入並交換求和順序： $$\mathbf{w} = \sum_{i=1}^{n} b_i \left(\sum_{j=i}^{n} \mathbf{u}_j\right) = \sum_{j=1}^{n} \left(\sum_{i=1}^{j} b_i\right) \mathbf{u}_j$$</p>
+<p>另一方面，依已知條件 $\mathbf{w} = \sum_{j=1}^{n} a_j \mathbf{u}_j$。因為 $\mathcal{A} = \{\mathbf{u}_1, \dots, \mathbf{u}_n\}$ 為基底，座標表示唯一，逐項比較 $\mathbf{u}_j$ 的係數得： $$\begin{cases}
+b_1 = a_1 \\
+b_1 + b_2 = a_2 \\
+b_1 + b_2 + b_3 = a_3 \\
+\quad \vdots \\
+b_1 + b_2 + \cdots + b_n = a_n
+\end{cases}$$</p>
+<p>將相鄰兩式相減（第 $j$ 式減去第 $j - 1$ 式），立即解得： $$b_1 = a_1, \qquad b_j = a_j - a_{j-1} \quad (j = 2, 3, \dots, n)$$</p>
+<h5>方法二：以基底變換矩陣（Change-of-Basis Matrix）驗證</h5>
+<p>由 $\mathcal{B}$ 至 $\mathcal{A}$ 的轉移矩陣 $P_{\mathcal{A} \leftarrow \mathcal{B}} = \begin{bmatrix} [\mathbf{v}_1]_{\mathcal{A}} &amp; [\mathbf{v}_2]_{\mathcal{A}} &amp; \cdots &amp; [\mathbf{v}_n]_{\mathcal{A}} \end{bmatrix}$ 為下三角全 $1$ 矩陣： $$P_{\mathcal{A} \leftarrow \mathcal{B}} = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\ 1 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\ 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 1 &amp; 1 &amp; 1 &amp; \cdots &amp; 1 \end{bmatrix}$$ 對增廣矩陣 $[P_{\mathcal{A} \leftarrow \mathcal{B}} \mid I]$ 依序執行列運算 $R_n \leftarrow R_n - R_{n-1},\ R_{n-1} \leftarrow R_{n-1} - R_{n-2},\ \dots,\ R_2 \leftarrow R_2 - R_1$，求得其反矩陣為雙對角矩陣： $$P_{\mathcal{B} \leftarrow \mathcal{A}} = (P_{\mathcal{A} \leftarrow \mathcal{B}})^{-1} = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\ -1 &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; -1 &amp; 1 &amp; \cdots &amp; 0 \\ \vdots &amp; \ddots &amp; \ddots &amp; \ddots &amp; \vdots \\ 0 &amp; \cdots &amp; 0 &amp; -1 &amp; 1 \end{bmatrix}$$ 故： $$[\mathbf{w}]_{\mathcal{B}} = P_{\mathcal{B} \leftarrow \mathcal{A}} [\mathbf{w}]_{\mathcal{A}} = \begin{bmatrix} a_1 \\ a_2 - a_1 \\ a_3 - a_2 \\ \vdots \\ a_n - a_{n-1} \end{bmatrix}$$</p><h4>答案</h4><p>$$[\mathbf{w}]_{\mathcal{B}} = \begin{bmatrix} a_1 \\ a_2 - a_1 \\ a_3 - a_2 \\ \vdots \\ a_n - a_{n-1} \end{bmatrix}$$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>弄反轉移矩陣方向，直接乘上 $P_{\mathcal{A} \leftarrow \mathcal{B}}$</strong>：誤把 $P_{\mathcal{A} \leftarrow \mathcal{B}} [\mathbf{w}]_{\mathcal{A}}$ 當作答案，算出前綴和 $[a_1, a_1+a_2, \dots, a_1+\cdots+a_n]^T$；實際上已知 $[\mathbf{v}_i]_{\mathcal{A}}$ 排成的是把 $\mathcal{B}$-座標轉成 $\mathcal{A}$-座標的矩陣，要從 $\mathcal{A}$ 轉到 $\mathcal{B}$ 必須取其反矩陣。</p></li>
+<li><p><strong>把差分方向寫反成 $a_{j-1} - a_j$</strong>：應回代 $n = 2$ 快速檢查：$a_1 \mathbf{v}_1 + (a_2 - a_1)\mathbf{v}_2 = a_1(\mathbf{u}_1 + \mathbf{u}_2) + (a_2 - a_1)\mathbf{u}_2 = a_1\mathbf{u}_1 + a_2\mathbf{u}_2$，立刻確認符號正確。</p></li>
+<li><p><strong>將 $\mathbf{u}_i = \mathbf{v}_i - \mathbf{v}_{i+1}$ 誤直接當成座標關係</strong>：$\mathbf{u}_i = \mathbf{v}_i - \mathbf{v}_{i+1}$（對 $i &lt; n$）是<strong>基底向量</strong>的關係，代入 $\sum a_i \mathbf{u}_i = \sum_{i=1}^{n-1} a_i(\mathbf{v}_i - \mathbf{v}_{i+1}) + a_n \mathbf{v}_n$ 重新整理 $\mathbf{v}_j$ 的係數後，得到的是 $b_j = a_j - a_{j-1}$，而非 $a_j - a_{j+1}$。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.eigen.eigen"><summary>特徵值與特徵向量</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>對 $n \times n$ 方陣 $A$，若存在<strong>非零向量</strong> $\mathbf{v} \neq \mathbf{0}$ 與純量 $\lambda$ 滿足 $A\mathbf{v} = \lambda \mathbf{v}$，則稱 $\lambda$ 為 $A$ 的<strong>特徵值（eigenvalue）</strong>、$\mathbf{v}$ 為對應於 $\lambda$ 的<strong>特徵向量（eigenvector）</strong>；求特徵值即解<strong>特徵方程式</strong> $\det(A - \lambda I) = 0$，對應的特徵空間（eigenspace）為 $E_\lambda=\mathcal N(A-\lambda I)$，$\mathcal N$ 表零空間，$I$ 是單位矩陣。</p></li>
+<li><p>每個特徵值 $\lambda$ 具有兩個重數：<strong>代數重數（Algebraic Multiplicity，AM）</strong>是 $\lambda$ 在特徵多項式中的重根次數；<strong>幾何重數（Geometric Multiplicity，GM）</strong>是特徵空間維度 $\dim \mathcal{N}(A - \lambda I) = n - \operatorname{rank}(A - \lambda I)$；兩者恆滿足 <strong>$1 \le \text{GM}(\lambda) \le \text{AM}(\lambda)$</strong>。</p></li>
+<li><p><strong>相異特徵值對應的特徵向量必線性獨立</strong>　若 $\lambda_1, \dots, \lambda_k$ 兩兩相異，從各自特徵空間任取的非零特徵向量集合必為線性獨立（故 $n \times n$ 矩陣至多有 $n$ 個相異特徵值）；特別地，若 $A$ 有 $n$ 個相異特徵值，則 $A$ 必可對角化（但反之不成立，重根矩陣如 $I$ 仍可對角化）。</p></li>
+<li><p><strong>跡（trace）與行列式之特徵值恆等式</strong>　包含重根在內（在複數體 $\mathbb{C}$ 下共計 $n$ 個特徵值 $\lambda_1, \dots, \lambda_n$），所有特徵值之和恆等於矩陣的跡 $\operatorname{tr}(A)$，所有特徵值之積恆等於行列式 $\det(A)$；由此推知 <strong>$A$ 可逆（非奇異）若且唯若 $0$ 不是 $A$ 的特徵值</strong>。</p></li>
+<li><p>實矩陣 $A$ 的非實複數特徵值必定<strong>成共軛對出現</strong>（$a \pm bi$），因此任何<strong>奇數階實方陣</strong>至少必有 $1$ 個實特徵值；偶數階實方陣（如二維旋轉矩陣）可能完全沒有實特徵值。對 $2\times2$ 實矩陣，沒有實特徵值的充要條件是 $(\operatorname{tr} A)^2-4\det A&lt;0$。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>跡與行列式公式（$\lambda_1, \dots, \lambda_n$ 為計重數的全部特徵值）： $$\sum_{i=1}^{n} \lambda_i = \operatorname{tr}(A) = \sum_{i=1}^{n} a_{ii}, \qquad \prod_{i=1}^{n} \lambda_i = \det(A)$$</p></li>
+<li><p><strong>特徵值與特徵向量的矩陣運算變換總表</strong>（設 $A\mathbf{v} = \lambda \mathbf{v}$）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">變換後矩陣</th><th scope="col">特徵值</th><th scope="col">對應特徵向量是否保持同一向量 $\mathbf{v}$</th></tr></thead><tbody><tr><td>$c A$（純量倍）</td><td>$c \lambda$</td><td><strong>是</strong></td></tr><tr><td>$A + c I$（平移）</td><td>$\lambda + c$</td><td><strong>是</strong></td></tr><tr><td>$A^k$（$k \in \mathbb{Z}^+$）</td><td>$\lambda^k$</td><td><strong>是</strong>（注意 $A^k$ 可能產生額外新特徵向量）</td></tr><tr><td>多項式 $p(A)$</td><td>$p(\lambda)$</td><td><strong>是</strong></td></tr><tr><td>$A^{-1}$（若 $A$ 可逆）</td><td>$\lambda^{-1}$</td><td><strong>是</strong></td></tr><tr><td>$A^T$（轉置）</td><td>相同的 $\lambda$</td><td><strong>否</strong>（一般不同！）</td></tr><tr><td>相似矩陣 $B = P^{-1} A P$</td><td>相同的 $\lambda$（特徵多項式完全相同）</td><td><strong>變為 $P^{-1}\mathbf{v}$</strong>（非原 $\mathbf{v}$）</td></tr><tr><td>$AB$ 與 $BA$（方陣）</td><td><strong>非零特徵值完全相同</strong>（若 $A, B$ 皆 $n \times n$ 則全部特徵值連 $0$ 重數皆完全相同）</td><td>若 $AB\mathbf{v} = \lambda\mathbf{v}$（$\lambda \neq 0$），則 $BA(B\mathbf{v}) = \lambda(B\mathbf{v})$</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>三角與分塊三角矩陣特徵值定理</strong>：</p>
+<ul>
+<li><p>上三角、下三角與對角矩陣的特徵值即為<strong>主對角線元素</strong>。</p></li>
+<li><p><strong>分塊上／下三角矩陣</strong> $M = \begin{bmatrix} A &amp; B \\ 0 &amp; D \end{bmatrix}$ 的特徵多項式為 $\det(M - \lambda I) = \det(A - \lambda I)\det(D - \lambda I)$，故其特徵值集合即為對角分塊 $A$ 與 $D$ 各自特徵值的<strong>聯集（重數相加）</strong>！</p></li>
+</ul></li>
+<li><p><strong>秩與非零特徵值個數的關係</strong>　一般方陣僅保證「非零特徵值個數（計重數）$\le \operatorname{rank}(A)$」（因為冪零矩陣如 $\begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}$ 秩為 $1$ 卻所有特徵值皆為 $0$！）；若 $A$ 可對角化，則有「$\operatorname{rank}(A) =$ 非零特徵值個數（計重數）」。更一般地，只要 $0$ 的代數重數等於其幾何重數，等式即成立（若 $0$ 並非特徵值，兩種重數都視為 $0$）。</p></li>
+<li><p>零列或兩列相同矩陣：$A$ 含全零列（或任兩列成比例）$\implies \det(A) = 0 \implies \lambda = 0$ 必為特徵值。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>「$A$ 與 $A^T$ 有相同特徵值」和「有相同特徵向量」的差別在：由於 $\det(A^T - \lambda I) = \det((A - \lambda I)^T) = \det(A - \lambda I)$，$A$ 與 $A^T$ 的特徵多項式與特徵值完全相同；但它們的<strong>特徵向量一般並不相同</strong>。例如 $A=\begin{bmatrix}1&amp;1\\0&amp;2\end{bmatrix}$ 的特徵值 $1$ 對應向量 $(1,0)^T$，但此向量不是 $A^T$ 的特徵向量。</p></li>
+<li><p>「兩個方陣相加 $A + B$ 或相乘 $AB$ 的特徵值」和「單一矩陣多項式 $p(A)$」的差別在：若 $A$ 有特徵值 $\lambda$、$B$ 有特徵值 $\mu$，一般情況下 $A + B$ 的特徵值<strong>不是</strong> $\lambda + \mu$，$AB$ 的特徵值也<strong>不是</strong> $\lambda\mu$（除非兩者擁有共同特徵向量，例如可同時對角化的可交換矩陣）；唯有 $p(A)$ 才保證特徵值為 $p(\lambda)$。</p></li>
+<li><p>「零向量 $\mathbf{0}$ 屬不屬於特徵空間 $E_\lambda$」和「$\mathbf{0}$ 是不是特徵向量」的差別在：依定義<strong>特徵向量必須是非零向量</strong>（否則任意 $\lambda$ 皆滿足 $A\mathbf{0} = \lambda\mathbf{0}$）；但<strong>特徵空間 $E_\lambda = \mathcal{N}(A - \lambda I)$ 是一個向量子空間</strong>，因此 $E_\lambda$ 包含所有對應 $\lambda$ 的特徵向量<strong>再加上零向量 $\mathbf{0}$</strong>！</p></li>
+<li><p>「主元（pivot）正負」和「特徵值正負」的差別在：對一般非對稱矩陣，高斯消去法主元的正負號與特徵值正負號無關；實對稱矩陣若可寫成 $A=LDL^T$（$L$ 可逆、$D$ 為對角矩陣）時，由 Sylvester 慣性定理，$D$ 的正、負、零對角元個數分別等於正／負／零特徵值的個數。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>由特徵空間維度列出所有可能的特徵多項式</strong>　設 $n \times n$ 矩陣已知部分特徵值 $\lambda_i$ 及其特徵空間維度 $g_i = \dim E_{\lambda_i}$；利用「$g_i \le \text{AM}(\lambda_i)$」與「所有特徵值的代數重數總和必等於 $n$」，列出所有滿足 $\sum \text{AM}_i = n$ 且 $\text{AM}_i \ge g_i$ 的非負整數分配，即可寫出全部可能特徵多項式 $\pm \prod (\lambda - \lambda_i)^{\text{AM}_i}$（上述分配假設已知全部相異特徵值。若只知其中一部分，還須保留未知因式的次數）。</p></li>
+<li><p><strong>求分塊三角矩陣多項式 $p(M)$ 或高次冪 $M^k$ 的最大特徵值</strong>　完全不需把矩陣展開乘方！先將分塊三角矩陣拆成對角線上各小方塊（常為 $1 \times 1$ 或 $2 \times 2$），快速算出所有小方塊的特徵值 $\lambda_1, \dots, \lambda_n$，再代入 $p(\lambda_i)$ 或 $\lambda_i^k$。若皆是實數，按數值取最大。若問譜半徑，按絕對值取最大（別忘記負數特徵值取偶數次冪會變正且可能成為最大！）。</p></li>
+<li><p><strong>快速求 $2 \times 2$ 矩陣與特殊秩 $1$ 矩陣的特徵值</strong>　$2 \times 2$ 矩陣特徵方程式直接背 $\lambda^2 - (\operatorname{tr} A)\lambda + \det(A) = 0$（對實矩陣，無實特徵值 $\iff (\operatorname{tr} A)^2 - 4\det A &lt; 0$）；秩 $1$ 矩陣 $A = \mathbf{u}\mathbf{v}^T$ 必有 $n - 1$ 個特徵值為 $0$、以及唯一可能非零的特徵值 $\lambda = \mathbf{v}^T \mathbf{u} = \operatorname{tr}(A)$；每列元素和皆為常數 $c$ 的矩陣必有特徵值 $\lambda = c$（對應全 $1$ 特徵向量 $\mathbf{1}$）。</p></li>
+<li><p><strong>由 $M^T M$ 的特徵對求相關矩陣特徵對</strong>　若 $M^T M \mathbf{v} = \lambda \mathbf{v}$（$\lambda \neq 0$），兩側左乘 $M$ 立刻得 $(M M^T)(M\mathbf{v}) = \lambda (M\mathbf{v})$，故 $M M^T$ 有相同非零特徵值 $\lambda$ 與對應特徵向量 $M\mathbf{v}$；若題目問「三階矩陣特徵值總和」，直接加主對角線元素 $\operatorname{tr}(A)$ 即可得到總和！</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.eigen.eigen-1" data-solution-id="la.eigen.eigen-1">
+  <h4>特徵值與特徵向量</h4>
+  <p class="provenance">政大 111 學年 · 題號 12(b) · 5 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>考慮下列向量遞迴關係：</p>
+<p>$$(M^T M + 4I)\mathbf{x}_{n+1} = (M^T M - 4I)\mathbf{x}_n \qquad (n \in \mathbb{Z}_{\ge 0})$$</p>
+<p>其中 $M \in \mathbb{R}^{5 \times 3}$ 為實矩陣，$I$ 為 $3 \times 3$ 單位矩陣。令遞迴關係改寫為 $\mathbf{x}_{n+1} = A\mathbf{x}_n$（故 $\mathbf{x}_n = A^n \mathbf{x}_0$），其中 $A$ 為與 $\mathbf{x}_i$ 無關的 $3 \times 3$ 矩陣。已知 $\lambda$ 為 $M^T M$ 的一個特徵值，其對應的特徵向量為非零向量 $\mathbf{v} \in \mathbb{R}^3$。請推導矩陣 $A$ 的一組特徵對（eigenpair，包含特徵值與其對應之特徵向量）。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>步驟 1：確認 $M^T M + 4I$ 可逆並寫出矩陣 $A$</h5>
+<p>對任意非零向量 $\mathbf{y} \in \mathbb{R}^3$： $$\mathbf{y}^T (M^T M) \mathbf{y} = (M\mathbf{y})^T (M\mathbf{y}) = \|M\mathbf{y}\|_2^2 \ge 0$$ 因此 $M^T M$ 為實對稱半正定矩陣（positive semidefinite），其所有特徵值皆為非負實數，特別地 $\lambda \ge 0$。</p>
+<p>由此可知 $M^T M + 4I$ 的所有特徵值皆形如 $\lambda + 4 \ge 4 &gt; 0$（絕不為 $0$），故 $M^T M + 4I$ 為對稱正定且<strong>可逆</strong>矩陣。將原遞迴式兩邊左乘 $(M^T M + 4I)^{-1}$，可得： $$\mathbf{x}_{n+1} = (M^T M + 4I)^{-1}(M^T M - 4I)\mathbf{x}_n$$ 亦即： $$A = (M^T M + 4I)^{-1}(M^T M - 4I)$$</p>
+<h5>步驟 2：由 $M^T M \mathbf{v} = \lambda \mathbf{v}$ 推導 $A$ 的特徵對</h5>
+<p>已知 $M^T M \mathbf{v} = \lambda \mathbf{v}$（$\mathbf{v} \ne \mathbf{0}$ 且 $\lambda \ge 0$）：</p>
+<ol start="1">
+<li><p>先計算 $(M^T M - 4I)\mathbf{v}$： $$(M^T M - 4I)\mathbf{v} = M^T M \mathbf{v} - 4\mathbf{v} = (\lambda - 4)\mathbf{v}$$</p></li>
+<li><p>再計算 $(M^T M + 4I)^{-1}\mathbf{v}$： 因為 $(M^T M + 4I)\mathbf{v} = (\lambda + 4)\mathbf{v}$ 且 $\lambda + 4 &gt; 0$，兩邊左乘 $(M^T M + 4I)^{-1}$ 並同除以 $\lambda + 4$ 得： $$(M^T M + 4I)^{-1}\mathbf{v} = \frac{1}{\lambda + 4}\mathbf{v}$$</p></li>
+<li><p>合併求 $A\mathbf{v}$： $$\begin{aligned}
+   A\mathbf{v} &amp;= (M^T M + 4I)^{-1}(M^T M - 4I)\mathbf{v} \\
+   &amp;= (M^T M + 4I)^{-1}\big((\lambda - 4)\mathbf{v}\big) \\
+   &amp;= (\lambda - 4)(M^T M + 4I)^{-1}\mathbf{v} \\
+   &amp;= \frac{\lambda - 4}{\lambda + 4}\,\mathbf{v}
+   \end{aligned}$$</p></li>
+</ol>
+<p>由於 $\mathbf{v} \ne \mathbf{0}$，故 $\left(\dfrac{\lambda - 4}{\lambda + 4},\ \mathbf{v}\right)$ 即為矩陣 $A$ 的一組特徵對。</p><h4>答案</h4><p>矩陣 $A$ 的一組特徵對為：</p>
+<ul>
+<li><p>特徵值：$\mu = \dfrac{\lambda - 4}{\lambda + 4}$</p></li>
+<li><p>對應特徵向量：$\mathbf{v}$</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>未說明 $\lambda + 4 \ne 0$（即 $M^T M + 4I$ 可逆）</strong>：一般實方陣 $B$ 未必保證 $B + 4I$ 可逆（若 $B$ 有特徵值 $-4$ 則奇異），本題關鍵在於 $M^T M$ 為半正定矩陣故 $\lambda \ge 0$，從而 $\lambda + 4 \ge 4 &gt; 0$。</p></li>
+<li><p><strong>分子分母符號寫反</strong>：因題目為 $(M^T M + 4I)\mathbf{x}_{n+1} = (M^T M - 4I)\mathbf{x}_n$，移項後 $M^T M + 4I$ 取反矩陣在分母，故特徵值為 $\frac{\lambda - 4}{\lambda + 4}$，切勿誤寫成 $\frac{\lambda + 4}{\lambda - 4}$。</p></li>
+<li><p><strong>誤以為取反矩陣或做矩陣有理函數會改變特徵向量</strong>：若 $B\mathbf{v} = \lambda \mathbf{v}$，則對任意使分母可逆的有理函數 $f(B) = q(B)^{-1}p(B)$，相同的向量 $\mathbf{v}$ 仍是其特徵向量，僅特徵值變為 $f(\lambda)$。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.eigen.eigen-2" data-solution-id="la.eigen.eigen-2">
+  <h4>特徵值與特徵向量</h4>
+  <p class="provenance">臺師大 114 學年 · 題號 2(b) · 5 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $A$ 為一個 $4 \times 4$ 實矩陣，已知 $A$ 沒有非實數特徵值（no nonreal eigenvalues），且恰好只有兩個相異實數特徵值 $5$ 與 $-9$。令 $W_1$ 與 $W_2$ 分別表示對應於特徵值 $5$ 與 $-9$ 的特徵空間（eigenspace）。若已知 $\dim(W_2) = 2$，請列出所有與此條件相符的 $A$ 之可能特徵多項式（characteristic polynomial）。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>建立特徵多項式的因式分解形式</strong>： 因 $A$ 為 $4 \times 4$ 矩陣，其特徵多項式 $p(\lambda) = \det(\lambda I - A)$ 為 $4$ 次首一多項式（註：因階數 $4$ 為偶數，$\det(A - \lambda I) = (-1)^4 \det(\lambda I - A) = \det(\lambda I - A)$，兩種慣用定義完全相同）。 又已知 $A$ 沒有非實數特徵值，且恰好只有 $5$ 與 $-9$ 兩個相異特徵值，故特徵多項式必可分解為： $$p(\lambda) = (\lambda - 5)^{m_1} (\lambda + 9)^{m_2}$$ 其中正整數 $m_1, m_2$ 分別為特徵值 $5$ 與 $-9$ 的代數重數（algebraic multiplicity），滿足： $$m_1 \ge 1, \qquad m_2 \ge 1, \qquad m_1 + m_2 = 4$$</p></li>
+<li><p><strong>套用幾何重數與代數重數之不等式</strong>： 對任一特徵值，其幾何重數（特徵空間維度）必不超過其代數重數，即： $$1 \le \dim(W_1) \le m_1, \qquad 1 \le \dim(W_2) \le m_2$$ 題目已知 $\dim(W_2) = 2$，故必須滿足： $$m_2 \ge 2$$</p></li>
+<li><p><strong>列舉所有符合條件的 $(m_1, m_2)$ 組合並確認可構造性</strong>： 滿足 $m_1 \ge 1$、$m_2 \ge 2$ 且 $m_1 + m_2 = 4$ 的整數解僅有兩組：</p>
+<ul>
+<li><p><strong>情形一：$(m_1, m_2) = (2, 2)$</strong>，特徵多項式為 $(\lambda - 5)^2(\lambda + 9)^2$。 可構造實例：$A_1 = \operatorname{diag}(5, 5, -9, -9)$，其 $\dim(W_2) = 2$。</p></li>
+<li><p><strong>情形二：$(m_1, m_2) = (1, 3)$</strong>，特徵多項式為 $(\lambda - 5)(\lambda + 9)^3$。 可構造實例（含一個 $1 \times 1$ 與一個 $2 \times 2$ 之 $-9$ 若爾當塊）： $$A_2 = \begin{bmatrix} 5 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -9 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -9 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; -9 \end{bmatrix}$$ 此時 $\operatorname{rank}(A_2 + 9I) = 2$，故 $\dim(W_2) = 4 - 2 = 2$，完全符合條件。</p></li>
+</ul>
+<p>（注意：$(m_1, m_2) = (0, 4)$ 不合，因為 $5$ 必須是特徵值，故 $m_1 \ge 1$；$(m_1, m_2) = (3, 1)$ 亦不合，因 $m_2 = 1 &lt; \dim(W_2) = 2$。）</p></li>
+</ol><h4>答案</h4><p>所有可能的特徵多項式共有 $2$ 個：</p>
+<ol start="1">
+<li><p>$(\lambda - 5)^2 (\lambda + 9)^2$</p></li>
+<li><p>$(\lambda - 5) (\lambda + 9)^3$</p></li>
+</ol><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以為幾何重數必定等於代數重數</strong>：以為 $\dim(W_2) = 2$ 就只能取 $m_2 = 2$，因而漏掉 $(\lambda - 5)(\lambda + 9)^3$；實際上幾何重數僅是代數重數的下界（$\dim(W_2) \le m_2$），不可對角化矩陣可以有 $\dim(W_2) = 2 &lt; m_2 = 3$。</p></li>
+<li><p><strong>錯將 $(\lambda + 9)^4$ 列入答案</strong>：題目明確要求「恰好有兩個相異特徵值 $5$ 與 $-9$」，因此 $5$ 的代數重數 $m_1$ 至少為 $1$。</p></li>
+<li><p><strong>符號寫錯成 $(\lambda + 5)$ 與 $(\lambda - 9)$</strong>：特徵值 $\lambda_0$ 對應的因式為 $(\lambda - \lambda_0)$，故 $5$ 對應 $(\lambda - 5)$、$-9$ 對應 $(\lambda - (-9)) = (\lambda + 9)$。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.sym.spectral"><summary>對稱矩陣、譜定理、正交對角化</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>實方陣 $A$ 稱為<strong>實對稱（real symmetric）</strong>若 $A^T = A$；複矩陣 $A$ 稱為<strong>埃爾米特（Hermitian / 自伴 self-adjoint）</strong>若共軛轉置等於自身 $A^* = \overline{A}^T = A$（實對稱是 Hermitian 的特例）。任意實方陣皆可唯一拆為對稱部 $\frac{A+A^T}{2}$ 與反對稱部 $\frac{A-A^T}{2}$（故 $A - A^T$ 恆反對稱，而 $A + A^T$、$A^T A$ 與 $AA^T$ 恆對稱）。</p></li>
+<li><p><strong>實譜定理（Real Spectral Theorem）</strong>指出 $n \times n$ 實矩陣 $A$ 可<strong>正交對角化</strong>（存在正交矩陣 $Q$ 使 $A = Q \Lambda Q^T$，其中 $Q^TQ=I$、$\Lambda$ 為實對角矩陣）若且唯若 <strong>$A$ 為實對稱矩陣</strong>；實對稱矩陣必然具備三大核心性質：(1) <strong>所有特徵值皆為實數</strong>；(2) <strong>相異特徵值對應的特徵向量彼此正交</strong>；(3) 對每個特徵值恆有 幾何重數等於代數重數，故一定存在一組由特徵向量組成的<strong>單範正交基底（orthonormal basis）</strong>。</p></li>
+<li><p><strong>複譜定理（Complex Spectral Theorem）</strong>　$n \times n$ 複矩陣 $A$ 可<strong>么正對角化（unitarily diagonalizable，$A = U \Lambda U^*$，$U^* U = I$）</strong>若且唯若 $A$ 為<strong>正規矩陣（normal matrix，滿足 $A^* A = A A^*$）</strong>；特別地，Hermitian 矩陣（$A^* = A$）屬於正規矩陣，不僅可么正對角化，其所有特徵值皆必為<strong>實數</strong>且相異特徵空間正交。</p></li>
+<li><p>譜分解把矩陣寫成各特徵空間的投影矩陣之加權和 $A=\sum_k\mu_k P_k$。$\mu_k$ 遍歷相異特徵值，$P_k$ 是相應的正交投影，滿足 $P_k^2=P_k$、$P_jP_k=0$（$j\ne k$）及 $\sum_kP_k=I$。按光譜定義 $f(A)$ 時，以 $f(\mu_k)$ 取代 $\mu_k$。若以單範特徵向量 $\mathbf q_i$ 展開，實對稱情況用 $\mathbf q_i\mathbf q_i^T$，複 Hermitian 情況用 $\mathbf q_i\mathbf q_i^*$。</p></li>
+<li><p><strong>正定矩陣（Positive Definite，PD）</strong>　實對稱矩陣 $A$ 為正定（對所有非零 $\mathbf{x}$ 有 $\mathbf{x}^T A \mathbf{x} &gt; 0$）等價於所有特徵值皆<strong>嚴格大於 $0$</strong>、等價於所有順序主子式（leading principal minors）皆 $&gt; 0$、等價於存在可逆矩陣 $R$ 使 $A = R^T R$（Cholesky 分解）；若特徵值皆 $\ge 0$ 則稱半正定（Positive Semidefinite，PSD）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>實對稱矩陣正交對角化與譜分解公式（$\mathbf{q}_1, \dots, \mathbf{q}_n$ 為單範正交特徵向量，$Q = [\mathbf{q}_1 \; \cdots \; \mathbf{q}_n]$，$\Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$）： $$A = Q \Lambda Q^T = \lambda_1 \mathbf{q}_1 \mathbf{q}_1^T + \lambda_2 \mathbf{q}_2 \mathbf{q}_2^T + \cdots + \lambda_n \mathbf{q}_n \mathbf{q}_n^T$$ $$A^k = Q \Lambda^k Q^T = \sum_{i=1}^{n} \lambda_i^k \mathbf{q}_i \mathbf{q}_i^T, \qquad A^{-1/2} = Q \Lambda^{-1/2} Q^T \text{（當 } \lambda_i &gt; 0\text{）}$$</p></li>
+<li><p><strong>白化變換（whitening transformation）</strong>　若隨機向量 $\mathbf{x}$ 具有正定共變異數矩陣 $\Sigma = Q \Lambda Q^T$，令 $\mathbf{y} = W\mathbf{x}$，欲使 $\operatorname{Cov}(\mathbf{y}) = W \Sigma W^T = I$，可取<strong>對稱白化（Zero-Phase Component Analysis，ZCA）</strong> $W = \Sigma^{-1/2} = Q \Lambda^{-1/2} Q^T$ 或<strong>主成分分析（Principal Component Analysis，PCA）白化</strong> $W = \Lambda^{-1/2} Q^T$（任意正交矩陣 $R$ 左乘 $R \Lambda^{-1/2} Q^T$ 皆滿足 $W\Sigma W^T = I$）。</p></li>
+<li><p>實對稱矩陣運算封閉性速查：</p>
+<ul>
+<li><p>若 $A, B$ 皆對稱：$A + B$、$cA$、$A^k$、$A^{-1}$（若可逆）皆<strong>必對稱</strong>。</p></li>
+<li><p><strong>乘積 $AB$</strong>：對稱矩陣乘積 $AB$ 為對稱 $\iff$ <strong>$AB = BA$（兩者可交換）</strong>！（否則 $(AB)^T = B^T A^T = BA \neq AB$。）</p></li>
+<li><p>對任意實矩陣 $M$：$M^T M$ 與 $M M^T$ 恆對稱且<strong>半正定</strong>（若 $M$ 滿行秩則 $M^T M$ 正定）。</p></li>
+</ul></li>
+<li><p>設 $A$ 為 Hermitian 矩陣，$X$ 為同階 Hermitian 矩陣。核範數 $\|X\|_*$ 是奇異值總和。若 $\|X\|_*\le1$，則 $\operatorname{tr}(AX)$ 為實數。由 $|\operatorname{tr}(AX)|\le\max_i|\lambda_i(A)|\,\|X\|_*$，最小值為 $-\max_i|\lambda_i(A)|$。取絕對值最大特徵值 $\lambda_\star$ 的單範特徵向量 $\mathbf u$，令 $X=-\operatorname{sgn}(\lambda_\star)\mathbf u\mathbf u^*$ 即達下界。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>兩個對稱矩陣乘積「$AB$ 是否必為對稱」的差別在：即使 $A, B$ 都是可逆對稱矩陣，$(AB)^T = B^T A^T = BA$，唯有當 $A$ 與 $B$ <strong>可交換（$AB = BA$）</strong>時 $AB$ 才是對稱矩陣；一般情況下 $AB$ <strong>不對稱</strong>！</p></li>
+<li><p>「重根特徵值的特徵向量」和「相異特徵值的特徵向量」正交性的差別在：實對稱矩陣保證<strong>不同特徵值</strong>的特徵空間自動互相正交；但<strong>同一個重根特徵值</strong>的特徵空間內部，隨意挑出的兩組線性獨立特徵向量<strong>未必自動正交</strong>，必須在該重根特徵空間內執行一次 <strong>Gram-Schmidt 正交化</strong>並單位化，才能組成真正的正交矩陣 $Q$！</p></li>
+<li><p>「實對稱矩陣正交對角化 $Q \Lambda Q^T$」和「一般方陣可對角化 $P \Lambda P^{-1}$」的差別在：一般可對角化矩陣只需特徵向量線性獨立（$P$ 可逆，$P^{-1}$ 未必等於 $P^T$），特徵值可能是複數；實對稱矩陣則保證特徵值全實且 $Q$ 為正交矩陣（$Q^{-1} = Q^T$），求 $Q$ 的反矩陣只需轉置。</p></li>
+<li><p>Hermitian 矩陣（$A^* = A$）與實對稱矩陣（$A^T = A$）在複數條目上的差別在：複矩陣若僅滿足 $A^T = A$（複對稱，未取共軛），其特徵值<strong>未必為實數</strong>也未必可對角化；必須滿足<strong>共軛轉置相等 $A^* = A$</strong>（主對角線全為實數、對稱位置互為共軛複數 $a_{ji} = \overline{a_{ij}}$）才是 Hermitian 矩陣，才保證實特徵值與么正對角化。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>將實對稱（或 Hermitian）矩陣正交／么正對角化並寫出譜分解</strong>　(1) 解 $\det(A - \lambda I) = 0$ 求全部實特徵值；(2) 對每個 $\lambda_i$ 求特徵空間基底；(3) 相異特徵值的向量必正交（可順手做內積驗算是否為 $0$，防算錯！），若有重根則於該特徵空間內做 Gram-Schmidt 正交化；(4) 將所有特徵向量除以各自範數單位化得 $\mathbf{q}_i$，排成 $Q = [\mathbf{q}_1 \; \cdots \; \mathbf{q}_n]$（複數則用標準內積 $\mathbf{u}^* \mathbf{v}$ 得么正矩陣 $U$）；(5) 實數情況寫 $A=\sum_i\lambda_i\mathbf q_i\mathbf q_i^T$，複數情況將轉置改為共軛轉置。求 $A^4$ 時直接把每個係數改為 $\lambda_i^4$。</p></li>
+<li><p><strong>由給定特徵值與特徵向量判斷實對稱矩陣是否存在或還原 $A$</strong>　先檢驗所有特徵值是否為實數，且<strong>不同特徵值對應的特徵向量內積是否為 $0$</strong>——只要有一對相異特徵值的特徵向量不正交，這樣的實對稱矩陣就<strong>絕不存在</strong>；確認給定向量非零；對同一特徵值的向量先抽取基底並正交化。若未生成全空間，把這些向量補成單範正交基底，為補入向量指定實特徵值。若已有完整特徵資料，直接由 $A = \sum \lambda_i \mathbf{q}_i \mathbf{q}_i^T$ 還原原矩陣 $A$。</p></li>
+<li><p><strong>判定複矩陣是否為 Hermitian 矩陣</strong>　逐一檢查兩條件——(1) 主對角線每個元素虛部必為 $0$（全實數）；(2) 所有非對角元素滿足 $a_{ji} = \overline{a_{ij}}$（實部相等、虛部異號）。</p></li>
+<li><p><strong>求白化矩陣 $W$</strong>　先對對稱正定共變異數矩陣 $\Sigma$ 做正交對角化 $\Sigma = Q \Lambda Q^T$，將對角線各正特徵值取倒數平方根得 $\Lambda^{-1/2} = \operatorname{diag}(\lambda_1^{-1/2}, \dots, \lambda_n^{-1/2})$，寫出 $W = Q \Lambda^{-1/2} Q^T$（或 $\Lambda^{-1/2} Q^T$）並驗算 $W \Sigma W^T = I$。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.sym.spectral-1" data-solution-id="la.sym.spectral-1">
+  <h4>對稱矩陣、譜定理、正交對角化</h4>
+  <p class="provenance">中興 115 學年 · 題號 III-1(b) · 8 分 · <a href="https://histud.nchu.edu.tw:8082/ShowPdf/離散數學與線性代數-甲組">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $\mathbf{X} = (X_1, X_2, X_3)^T \in \mathbb{R}^3$ 為一個零均值（zero-mean）隨機向量，其共變異數矩陣（covariance matrix）為：</p>
+<p>$$\boldsymbol{\Sigma} = \begin{pmatrix} 3 &amp; 1 &amp; 0 \\ 1 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{pmatrix}$$</p>
+<p>現欲透過線性變換 $\mathbf{Y} = \mathbf{W}\mathbf{X}$ 對資料進行白化（whitening），使轉換後的隨機向量 $\mathbf{Y}$ 具有單位共變異數矩陣 $\operatorname{Cov}(\mathbf{Y}) = \mathbf{I}_3$。請推導並求出一個滿足條件的白化矩陣（whitening matrix）$\mathbf{W}$。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>步驟 1：建立白化條件方程式</h5>
+<p>因 $\mathbb{E}[\mathbf{X}] = \mathbf{0}$，故 $\mathbb{E}[\mathbf{Y}] = \mathbf{W}\mathbb{E}[\mathbf{X}] = \mathbf{0}$，因此 $\mathbf{Y} = \mathbf{W}\mathbf{X}$ 的共變異數矩陣為： $$\operatorname{Cov}(\mathbf{Y}) = \mathbb{E}[\mathbf{Y}\mathbf{Y}^T] = \mathbf{W}\,\mathbb{E}[\mathbf{X}\mathbf{X}^T]\,\mathbf{W}^T = \mathbf{W}\boldsymbol{\Sigma}\mathbf{W}^T$$ 白化要求即為： $$\mathbf{W}\boldsymbol{\Sigma}\mathbf{W}^T = \mathbf{I}_3$$</p>
+<h5>步驟 2：對實對稱矩陣 $\boldsymbol{\Sigma}$ 進行正交對角化（Spectral Decomposition）</h5>
+<p>計算 $\boldsymbol{\Sigma}$ 的特徵多項式： $$\det(\lambda \mathbf{I} - \boldsymbol{\Sigma}) = \begin{vmatrix} \lambda - 3 &amp; -1 &amp; 0 \\ -1 &amp; \lambda - 3 &amp; 0 \\ 0 &amp; 0 &amp; \lambda - 2 \end{vmatrix} = (\lambda - 2)\big((\lambda - 3)^2 - 1\big) = (\lambda - 2)(\lambda - 4)(\lambda - 2) = (\lambda - 4)(\lambda - 2)^2$$ 故特徵值為 $\lambda_1 = 4,\ \lambda_2 = 2,\ \lambda_3 = 2$（皆大於 $0$，確認 $\boldsymbol{\Sigma}$ 為正定矩陣）。</p>
+<p>分別求單範正交特徵向量：</p>
+<ul>
+<li><p><strong>對應 $\lambda_1 = 4$</strong>：解 $(4\mathbf{I} - \boldsymbol{\Sigma})\mathbf{v} = \mathbf{0}$，得 $v_1 - v_2 = 0,\ v_3 = 0$，取單位特徵向量： $$\mathbf{q}_1 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$$</p></li>
+<li><p><strong>對應 $\lambda_2 = \lambda_3 = 2$</strong>：解 $(2\mathbf{I} - \boldsymbol{\Sigma})\mathbf{v} = \mathbf{0}$，得 $-v_1 - v_2 = 0$（$v_3$ 自由），取兩兩正交之單位特徵向量： $$\mathbf{q}_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}, \qquad \mathbf{q}_3 = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$$</p></li>
+</ul>
+<p>於是 $\boldsymbol{\Sigma} = \mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^T$，其中： $$\mathbf{Q} = \begin{pmatrix} \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 \\ \frac{1}{\sqrt{2}} &amp; -\frac{1}{\sqrt{2}} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} \quad (\text{且 }\mathbf{Q}^T = \mathbf{Q}), \qquad \boldsymbol{\Lambda} = \begin{pmatrix} 4 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{pmatrix}$$</p>
+<h5>步驟 3：建構白化矩陣 $\mathbf{W}$</h5>
+<p>先求對角矩陣的負二分之一次方： $$\boldsymbol{\Lambda}^{-1/2} = \begin{pmatrix} \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{\sqrt{2}} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{\sqrt{2}} \end{pmatrix}$$</p>
+<ol start="1">
+<li><p><strong>主成分分析白化矩陣（Principal Component Analysis Whitening, PCA Whitening）</strong>：取 $\mathbf{W}_{\text{PCA}} = \boldsymbol{\Lambda}^{-1/2} \mathbf{Q}^T$，則： $$\mathbf{W}_{\text{PCA}} \boldsymbol{\Sigma} \mathbf{W}_{\text{PCA}}^T = (\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^T)(\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^T)(\mathbf{Q}\boldsymbol{\Lambda}^{-1/2}) = \boldsymbol{\Lambda}^{-1/2}\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{-1/2} = \mathbf{I}_3$$ 計算乘積得： $$\mathbf{W}_{\text{PCA}} = \begin{pmatrix} \frac{1}{2} &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{\sqrt{2}} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{\sqrt{2}} \end{pmatrix} \begin{pmatrix} \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} &amp; 0 \\ \frac{1}{\sqrt{2}} &amp; -\frac{1}{\sqrt{2}} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} \frac{1}{2\sqrt{2}} &amp; \frac{1}{2\sqrt{2}} &amp; 0 \\ \frac{1}{2} &amp; -\frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{\sqrt{2}} \end{pmatrix}$$</p></li>
+<li><p><strong>對稱白化矩陣（Zero-phase Component Analysis Whitening, ZCA Whitening）（另一常見解）</strong>：取 $\mathbf{W}_{\text{ZCA}} = \boldsymbol{\Sigma}^{-1/2} = \mathbf{Q}\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^T$，計算得： $$\mathbf{W}_{\text{ZCA}} = \begin{pmatrix} \frac{1 + \sqrt{2}}{4} &amp; \frac{1 - \sqrt{2}}{4} &amp; 0 \\ \frac{1 - \sqrt{2}}{4} &amp; \frac{1 + \sqrt{2}}{4} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{\sqrt{2}} \end{pmatrix}$$</p></li>
+</ol>
+<p>（一般而言，對任意 $3 \times 3$ 正交矩陣 $\mathbf{U}$，$\mathbf{W} = \mathbf{U}\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^T$ 皆為合法白化矩陣。）</p><h4>答案</h4><p>一個常見的白化矩陣（PCA 白化）為： $$\mathbf{W} = \boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^T = \begin{pmatrix} \dfrac{1}{2\sqrt{2}} &amp; \dfrac{1}{2\sqrt{2}} &amp; 0 \\[8pt] \dfrac{1}{2} &amp; -\dfrac{1}{2} &amp; 0 \\[8pt] 0 &amp; 0 &amp; \dfrac{1}{\sqrt{2}} \end{pmatrix}$$ （或取對稱 ZCA 白化矩陣 $\mathbf{W} = \boldsymbol{\Sigma}^{-1/2} = \begin{pmatrix} \frac{1+\sqrt{2}}{4} &amp; \frac{1-\sqrt{2}}{4} &amp; 0 \\ \frac{1-\sqrt{2}}{4} &amp; \frac{1+\sqrt{2}}{4} &amp; 0 \\ 0 &amp; 0 &amp; \frac{1}{\sqrt{2}} \end{pmatrix}$；左乘任意正交矩陣 $\mathbf{U}$ 後，亦有 $(\mathbf{U}\mathbf{W})\boldsymbol{\Sigma}(\mathbf{U}\mathbf{W})^T=\mathbf{I}_3$。）</p><h4>常見錯誤</h4><ul>
+<li><p><strong>忘記將特徵向量正規化為單位向量</strong>：若直接把未正規化的 $(1, 1, 0)^T$ 與 $(1, -1, 0)^T$ 放入 $\mathbf{Q}$，則 $\mathbf{Q}^T \mathbf{Q} \ne \mathbf{I}$，算出的 $\mathbf{W}\boldsymbol{\Sigma}\mathbf{W}^T$ 不會等於單位矩陣。</p></li>
+<li><p><strong>使用 $\boldsymbol{\Lambda}^{-1}$ 而非 $\boldsymbol{\Lambda}^{-1/2}$</strong>：因為 $\operatorname{Cov}(\mathbf{W}\mathbf{X}) = \mathbf{W}\boldsymbol{\Sigma}\mathbf{W}^T$ 會將 $\mathbf{W}$ 乘上<strong>兩次</strong>，必須取平方根倒數 $\boldsymbol{\Lambda}^{-1/2}$ 才能使 $\boldsymbol{\Lambda}^{-1/2}\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{-1/2} = \mathbf{I}$。</p></li>
+<li><p><strong>將 PCA 白化寫成 $\mathbf{Q}\boldsymbol{\Lambda}^{-1/2}$ 而未轉置</strong>：驗證 $(\mathbf{Q}\boldsymbol{\Lambda}^{-1/2})(\mathbf{Q}\boldsymbol{\Lambda}\mathbf{Q}^T)(\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^T)$ 無法消去中間的 $\mathbf{Q}$；左邊須是 $\mathbf{Q}^T$ 才能與 $\mathbf{Q}$ 抵消（即 $\mathbf{W} = \boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^T$ 或 $\mathbf{Q}\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^T$）。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.sym.spectral-2" data-solution-id="la.sym.spectral-2">
+  <h4>對稱矩陣、譜定理、正交對角化</h4>
+  <p class="provenance">中正 109 學年 · 題號 3 · 10 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/176/711274949.zip">原始來源</a></p>
+  <div class="markdown exercise-question"><p>已知實對稱矩陣：</p>
+<p>$$A = \begin{bmatrix} -1 &amp; 1 &amp; -1 \\ 1 &amp; -1 &amp; -1 \\ -1 &amp; -1 &amp; -1 \end{bmatrix}$$</p>
+<p>的特徵值為 $1, -2, -2$。請找出一個正交矩陣（orthogonal matrix）$P$ 與一個對角矩陣（diagonal matrix）$D$，使得 $A = P D P^T$。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>因 $A$ 為實對稱矩陣，對應於相異特徵值的特徵向量必自動正交；對於重根特徵值 $\lambda = -2$，則須於其二維特徵空間內以格拉姆—施密特正交化（Gram-Schmidt process）求出一組單範正交基底。</p>
+<h5>步驟 1：求特徵值 $\lambda_1 = 1$ 的單位特徵向量</h5>
+<p>解 $(A - I)\mathbf{x} = \mathbf{0}$： $$A - I = \begin{bmatrix} -2 &amp; 1 &amp; -1 \\ 1 &amp; -2 &amp; -1 \\ -1 &amp; -1 &amp; -2 \end{bmatrix} \xrightarrow{\text{列運算}} \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$$ 得 $x_1 = -x_3,\ x_2 = -x_3$。取 $x_3 = -1$ 得特徵向量 $\mathbf{v}_1 = \begin{bmatrix} 1 \\ 1 \\ -1 \end{bmatrix}$，正規化（$\|\mathbf{v}_1\| = \sqrt{3}$）： $$\mathbf{q}_1 = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ 1 \\ -1 \end{bmatrix}$$</p>
+<h5>步驟 2：求重根特徵值 $\lambda_2 = \lambda_3 = -2$ 的單範正交特徵向量</h5>
+<p>解 $(A + 2I)\mathbf{x} = \mathbf{0}$： $$A + 2I = \begin{bmatrix} 1 &amp; 1 &amp; -1 \\ 1 &amp; 1 &amp; -1 \\ -1 &amp; -1 &amp; 1 \end{bmatrix} \xrightarrow{\text{列運算}} \begin{bmatrix} 1 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$$ 得 $x_1 + x_2 - x_3 = 0 \implies x_3 = x_1 + x_2$。取一組基底： $$\mathbf{u}_1 = \begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix}, \qquad \mathbf{u}_2 = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$$</p>
+<p>對 $\{\mathbf{u}_1, \mathbf{u}_2\}$ 進行格拉姆—施密特正交化：</p>
+<ol start="1">
+<li><p>令 $\mathbf{w}_1 = \mathbf{u}_1 = \begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix}$，正規化（$\|\mathbf{w}_1\| = \sqrt{2}$）： $$\mathbf{q}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix}$$</p></li>
+<li><p>計算正交分量 $\mathbf{w}_2$： $$\mathbf{w}_2 = \mathbf{u}_2 - \frac{\mathbf{u}_2 \cdot \mathbf{w}_1}{\mathbf{w}_1 \cdot \mathbf{w}_1}\mathbf{w}_1 = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} - \frac{1}{2}\begin{bmatrix} 1 \\ -1 \\ 0 \end{bmatrix} = \begin{bmatrix} \frac{1}{2} \\ \frac{1}{2} \\ 1 \end{bmatrix} = \frac{1}{2}\begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix}$$ 將方向向量 $\begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix}$ 正規化（長度為 $\sqrt{1 + 1 + 4} = \sqrt{6}$）： $$\mathbf{q}_3 = \frac{1}{\sqrt{6}}\begin{bmatrix} 1 \\ 1 \\ 2 \end{bmatrix}$$</p></li>
+</ol>
+<h5>步驟 3：組合 $P$ 與 $D$ 並驗證</h5>
+<p>檢查三行兩兩內積：$\mathbf{q}_1 \cdot \mathbf{q}_2 = 0$、$\mathbf{q}_1 \cdot \mathbf{q}_3 = 0$、$\mathbf{q}_2 \cdot \mathbf{q}_3 = 0$，且每行長度皆為 $1$，故 $P = \begin{bmatrix} \mathbf{q}_1 &amp; \mathbf{q}_2 &amp; \mathbf{q}_3 \end{bmatrix}$ 為正交矩陣（$P^T P = I$），並與對角矩陣 $D = \operatorname{diag}(1, -2, -2)$ 滿足 $A = P D P^T$。</p><h4>答案</h4><p>$$P = \begin{bmatrix} \dfrac{1}{\sqrt{3}} &amp; \dfrac{1}{\sqrt{2}} &amp; \dfrac{1}{\sqrt{6}} \\[8pt] \dfrac{1}{\sqrt{3}} &amp; -\dfrac{1}{\sqrt{2}} &amp; \dfrac{1}{\sqrt{6}} \\[8pt] -\dfrac{1}{\sqrt{3}} &amp; 0 &amp; \dfrac{2}{\sqrt{6}} \end{bmatrix}, \qquad D = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; -2 &amp; 0 \\ 0 &amp; 0 &amp; -2 \end{bmatrix}$$</p>
+<p>（$P$ 的各行可依特徵值排列順序對應重排，或各自乘上 $-1$，於 $\lambda = -2$ 之特徵空間內亦可改選其他單範正交基底。）</p><h4>常見錯誤</h4><ul>
+<li><p><strong>重根特徵空間的兩個基底向量忘記做正交化</strong>：直接將 $\mathbf{u}_1 = (1, -1, 0)^T$ 與 $\mathbf{u}_2 = (1, 0, 1)^T$ 分別除以長度後放入 $P$；由於 $\mathbf{u}_1 \cdot \mathbf{u}_2 = 1 \ne 0$，所得矩陣不是正交矩陣（$P^T P \ne I$），因此 $P D P^T \ne A$。</p></li>
+<li><p><strong>忘記將特徵向量正規化為單位向量</strong>：僅正交但長度不為 $1$ 時，$P^T \ne P^{-1}$，必須將每個行向量除以其歐幾里得範數。</p></li>
+<li><p><strong>$P$ 的行順序與 $D$ 的對角特徵值順序不一致</strong>：$P$ 的第 $i$ 行必須對應 $D$ 的第 $(i, i)$ 個特徵值，否則 $P D P^T$ 不會還原為 $A$。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.system.matrix"><summary>矩陣運算、反矩陣、LU 分解</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>矩陣乘法滿足結合律與對加法的分配律，但<strong>不滿足交換律</strong>（一般 $AB \neq BA$）、<strong>不滿足消去律</strong>（$AB = AC$ 且 $A \neq 0$ 一般不能推得 $B=C$。若 $A$ 的零空間僅有零向量，即可消去），且<strong>存在零因子</strong>（$AB = 0$ 不代表 $A = 0$ 或 $B = 0$）。轉置與反矩陣對乘積皆採<strong>穿脫鞋規則（順序反轉）</strong>：$(AB)^T = B^T A^T$、當 $A,B$ 都是同階可逆方陣，$(AB)^{-1}=B^{-1}A^{-1}$。</p></li>
+<li><p><strong>可逆矩陣定理（Invertible Matrix Theorem）</strong>　對 $n \times n$ 方陣 $A$，以下條件全部等價——$A$ 可逆（非奇異）、$\det(A) \neq 0$、$\operatorname{rank}(A) = n$、$A$ 的簡化列梯形式（Reduced Row Echelon Form，RREF）為 $I_n$、$A\mathbf{x} = \mathbf{0}$ 僅有零解、對任意 $\mathbf{b}$ 系統 $A\mathbf{x} = \mathbf{b}$ 皆有唯一解、$0$ 不是 $A$ 的特徵值、存在左反矩陣 $BA = I$、存在右反矩陣 $AC = I$（方陣只要單側乘出 $I$ 即自動互為雙側反矩陣！）、$A$ 可寫為有限個基本矩陣（elementary matrices）之乘積。</p></li>
+<li><p><strong>基本矩陣（elementary matrix）</strong>是對單位矩陣 $I$ 執行一次基本列（row）運算所得的矩陣（左乘 $E$ 等價對 $A$ 做該列運算，右乘 $E$ 對各行（column）做對應運算。若 $E$ 是在單位矩陣的非對角位置 $(i,j)$ 填上 $c$ 所得，則右乘會把第 $i$ 行的 $c$ 倍加到第 $j$ 行）；所有基本矩陣皆可逆，且其反矩陣為對應的逆向列運算。</p></li>
+<li><p><strong>下三角與上三角分解（LU 分解）</strong>將無須列交換的高斯消去過程記錄為 $A = LU$（$L$ 為對角線全為 $1$ 的單位下三角矩陣，$U$ 為消去後的上三角列梯矩陣）：$L$ 下三角位置 $(i, j)$ 的元素直接等於消去時「第 $i$ 列減去 $\ell_{ij}$ 倍第 $j$ 列」的乘數 $\ell_{ij}$！當 $U$ 的對角元皆非零，可進一步把它們抽出成為對角矩陣 $D$（使新上三角矩陣 $U&#x27;$ 對角線皆為 $1$），即得唯一的下三角、對角、上三角分解（LDU 分解）$A=LDU&#x27;$，其中上下三角因子的對角元皆為 $1$（此時若 $A$ 對稱，則 $U&#x27;=L^T$，即 $A = LDL^T$）。</p></li>
+<li><p><strong>跡（trace）</strong> $\operatorname{tr}(A) = \sum_{i=1}^{n} a_{ii}$ 具線性性（$\operatorname{tr}(aA+bB) = a\operatorname{tr}(A) + b\operatorname{tr}(B)$）與<strong>循環不變性（cyclic property）</strong>：$\operatorname{tr}(AB) = \operatorname{tr}(BA)$（只要 $AB$ 與 $BA$ 皆為方陣，即使 $A, B$ 本身非方陣亦成立！），並有 $\operatorname{tr}(ABC) = \operatorname{tr}(BCA) = \operatorname{tr}(CAB)$（但一般不等於 $\operatorname{tr}(ACB)$）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>常用反矩陣與基本運算公式：</p>
+<ul>
+<li><p>$2 \times 2$ 反矩陣：若 $A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}$ 且 $ad - bc \neq 0$，則 $A^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d &amp; -b \\ -c &amp; a \end{bmatrix}$。</p></li>
+<li><p>一般 $n \times n$ 反矩陣求法：若 $A$ 可逆，對增廣矩陣 $[A\mid I]$ 進行高斯－喬丹消去法化簡為 $[I \mid A^{-1}]$。</p></li>
+<li><p>由多項式方程求反矩陣：若 $A$ 滿足 $A^2 + c_1 A + c_0 I = 0$（且 $c_0 \neq 0$），移項提公因式 $A(A + c_1 I) = -c_0 I$，立刻得 $$A^{-1} = -\frac{1}{c_0}(A + c_1 I)$$</p></li>
+<li><p><strong>LU 分解存在充要條件（針對可逆方陣）</strong>：$A$ 存在無列交換的 LU 分解 $\iff$ $A$ 的所有順序主子矩陣（leading principal submatrices $A_1, A_2, \dots, A_{n-1}$）皆可逆（行列式非零），亦即消去過程中對角主元皆不為 $0$；例如置換矩陣（permutation matrix）$P \neq I$ 在某順序主子矩陣必含全零列／行而<strong>不存在</strong>純 LU 分解（須寫成 $PA = LU$）。</p></li>
+</ul></li>
+<li><p>下三角（與上三角）矩陣封閉性質總覽：</p>
+<ul>
+<li><p>兩下三角矩陣之<strong>和、積</strong>皆仍為下三角矩陣；主對角元素之積即行列式；可逆下三角矩陣之<strong>反矩陣仍為下三角矩陣</strong>（且對角元為原對角元的倒數）；下三角矩陣之<strong>轉置變為上三角矩陣</strong>。</p></li>
+</ul></li>
+<li><p>基本列運算與基本矩陣逆運算對照：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">基本列運算</th><th scope="col">基本矩陣 $E$</th><th scope="col">逆矩陣 $E^{-1}$</th></tr></thead><tbody><tr><td>交換列 $i, j$（$R_i \leftrightarrow R_j$）</td><td>$I$ 交換列 $i, j$</td><td>$E$ 本身（$E^{-1} = E$）</td></tr><tr><td>列 $i$ 乘非零 $c$（$c R_i$）</td><td>$I$ 的 $(i,i)$ 改 $c$</td><td>$(i,i)$ 改 $1/c$</td></tr><tr><td>列 $i$ 加 $c$ 倍列 $j$（$R_i \leftarrow R_i + c R_j$）</td><td>$I$ 的 $(i,j)$ 改 $c$</td><td>$(i,j)$ 改 $-c$</td></tr></tbody></table></div>
+<h4>易混淆</h4>
+<ul>
+<li><p>「$\operatorname{tr}(A^{-1})$」和「$1 / \operatorname{tr}(A)$」的差別在：跡是特徵值的<strong>總和</strong>（$\operatorname{tr}(A) = \sum \lambda_i$），而反矩陣的跡是特徵值<strong>倒數的總和</strong>（$\operatorname{tr}(A^{-1}) = \sum \frac{1}{\lambda_i}$）；兩者沒有一般等式（例如 $A = I_2$ 時 $\operatorname{tr}(A) = 2$、$\operatorname{tr}(A^{-1}) = 2 \neq 1/2$）！同樣地，一般 $\operatorname{tr}(AB)$ 不等於 $\operatorname{tr}(A)\operatorname{tr}(B)$（只有行列式才滿足 $\det(AB) = \det(A)\det(B)$ 與 $\det(A^{-1}) = 1/\det(A)$）。</p></li>
+<li><p>「分解為基本矩陣乘積」時左乘順序與反矩陣的差別在：若依序對 $A$ 左乘 $E_1, E_2, E_3$ 將其化為單位矩陣 $I$，即 $E_3 E_2 E_1 A = I$，則 $A = (E_3 E_2 E_1)^{-1} = E_1^{-1} E_2^{-1} E_3^{-1}$；切記最後要<strong>順序反轉並各自取逆</strong>才是 $A$ 本身的分解（而 $A^{-1} = E_3 E_2 E_1$）！</p></li>
+<li><p>方陣「$AB = I \implies BA = I$」和非方陣的差別在：若 $A, B$ 皆為 <strong>$n \times n$ 方陣</strong>，只要滿足單側 $AB = I$ 就自動保證兩者互為反矩陣且 $BA = I$；但若 $A$ 是 $m \times n$ 非方陣（$m \neq n$），若存在右反矩陣使 $AB=I_m$，則 $m&lt;n$，此時 $BA$ 的尺寸是 $n \times n$ 且秩至多 $m &lt; n$，絕不可能等於 $I_n$。</p></li>
+<li><p>LU 分解中「$L$ 放消去乘數的正負號」的差別在：執行列運算 $R_i \leftarrow R_i - \ell_{ij} R_j$ 對應基本矩陣 $E$ 在 $(i, j)$ 放的是 <strong>$-\ell_{ij}$</strong>，而 單步逆操作的矩陣 $E^{-1}$ 在 $(i,j)$ 放的是<strong>正的 $+\ell_{ij}$</strong>！換言之，若第 2 列是「減去 $3$ 倍第 1 列」，則 $L_{21} = +3$（若是「加上 $3$ 倍第 1 列」，則 $L_{21} = -3$）。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>手算三階矩陣 LU 與 LDU 分解</strong>　(1) 準備單位矩陣框架給 $L$（對角全 $1$、上三角全 $0$）；(2) 依序由上而下做高斯消去（不可交換列，也不可縮放主元列），每執行一次 $R_i \leftarrow R_i - m_{ij} R_j$，直接把乘數 $m_{ij}$ 填入 $L$ 的 $(i, j)$ 格；(3) 消成上三角矩陣即得 $U$；(4) 欲轉成 $LDU$，先確認 $U$ 的各對角元 $d_i$ 都非零，再把 $U$ 的主對角線元素提出作對角矩陣 $D$，並將 $U$ 的第 $i$ 列整個除以 $d_i$ 得單位上三角矩陣 $U&#x27;$；(5) 務必乘一次 $LU$（或 $LDU&#x27;$）驗算與原 $A$ 完全一致。</p></li>
+<li><p><strong>求四階矩陣反矩陣（或由已知多項式求 $A^{-1}$）</strong>　對含許多零或分塊結構的 $4 \times 4$ 矩陣，優先觀察是否為分塊三角矩陣且兩個對角方塊都可逆（$\begin{bmatrix} A &amp; B \\ 0 &amp; D \end{bmatrix}^{-1} = \begin{bmatrix} A^{-1} &amp; -A^{-1}BD^{-1} \\ 0 &amp; D^{-1} \end{bmatrix}$）或可拆成列運算快速化簡 $[A \mid I] \to [I \mid A^{-1}]$；若題目給 $A^2 - 3A + 2I = 0$，直接改寫 $A(3I - A) = 2I \implies A^{-1} = \frac{1}{2}(3I - A)$。</p></li>
+<li><p><strong>解「$A = E_1 E_2 E_3$ 求參數」題型</strong>　先確認題目每個基本矩陣對應哪種列運算，直接由右至左計算乘積（或把 $E_1^{-1} A = E_2 E_3$ 兩邊展開比較對應位置元素），迅速解出未知參數。</p></li>
+<li><p><strong>檢驗矩陣恆等式</strong>　檢查矩陣尺寸與可逆條件。若聲稱可交換或可消去，試用不交換的兩個基本矩陣或有非零零空間的矩陣構造反例。遇到乘積轉置，逐項轉置並反轉次序。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.system.matrix-1" data-solution-id="la.system.matrix-1">
+  <h4>矩陣運算、反矩陣、LU 分解</h4>
+  <p class="provenance">臺大 106 學年 · 題號 1 · 10 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_414.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $r \in \mathbb{R}$ 為實數參數，求下列 $3 \times 3$ 實矩陣的反矩陣（inverse）：</p>
+<p>$$A = \begin{bmatrix} r^2 - 2 &amp; -r &amp; 1 \\ -r &amp; 1 &amp; 0 \\ 3 - r^2 &amp; r &amp; -1 \end{bmatrix}$$</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>利用高斯—喬登消去法（Gauss-Jordan elimination），對增廣矩陣 $[A \mid I]$ 施行基本列運算，將左半部化為單位矩陣 $I$：</p>
+<p>$$\left[\begin{array}{ccc|ccc}
+r^2 - 2 &amp; -r &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\
+-r &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\
+3 - r^2 &amp; r &amp; -1 &amp; 0 &amp; 0 &amp; 1
+\end{array}\right]$$</p>
+<ol start="1">
+<li><p><strong>觀察第 $1$ 列與第 $3$ 列相加可直接消去所有參數 $r$</strong>：執行 $R_1 \leftarrow R_1 + R_3$： $$\left[\begin{array}{ccc|ccc}
+   1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+   -r &amp; 1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\
+   3 - r^2 &amp; r &amp; -1 &amp; 0 &amp; 0 &amp; 1
+   \end{array}\right]$$</p></li>
+<li><p><strong>以第 $1$ 列消去第 $2$、$3$ 列第 $1$ 行</strong>：執行 $R_2 \leftarrow R_2 + r R_1$ 與 $R_3 \leftarrow R_3 - (3 - r^2) R_1$： $$\left[\begin{array}{ccc|ccc}
+   1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+   0 &amp; 1 &amp; 0 &amp; r &amp; 1 &amp; r \\
+   0 &amp; r &amp; -1 &amp; r^2 - 3 &amp; 0 &amp; r^2 - 2
+   \end{array}\right]$$</p></li>
+<li><p><strong>以第 $2$ 列消去第 $3$ 列第 $2$ 行</strong>：執行 $R_3 \leftarrow R_3 - r R_2$： $$\left[\begin{array}{ccc|ccc}
+   1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+   0 &amp; 1 &amp; 0 &amp; r &amp; 1 &amp; r \\
+   0 &amp; 0 &amp; -1 &amp; -3 &amp; -r &amp; -2
+   \end{array}\right]$$</p></li>
+<li><p><strong>將第 $3$ 列變號</strong>：執行 $R_3 \leftarrow -R_3$： $$\left[\begin{array}{ccc|ccc}
+   1 &amp; 0 &amp; 0 &amp; 1 &amp; 0 &amp; 1 \\
+   0 &amp; 1 &amp; 0 &amp; r &amp; 1 &amp; r \\
+   0 &amp; 0 &amp; 1 &amp; 3 &amp; r &amp; 2
+   \end{array}\right]$$</p></li>
+</ol>
+<p>由此可知，對所有實數 $r \in \mathbb{R}$ 皆有 $\det(A) = -1 \ne 0$，矩陣 $A$ 恆可逆，其反矩陣為： $$A^{-1} = \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ r &amp; 1 &amp; r \\ 3 &amp; r &amp; 2 \end{bmatrix}$$</p>
+<p><strong>驗算</strong>： $$A A^{-1} = \begin{bmatrix} r^2 - 2 &amp; -r &amp; 1 \\ -r &amp; 1 &amp; 0 \\ 3 - r^2 &amp; r &amp; -1 \end{bmatrix} \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ r &amp; 1 &amp; r \\ 3 &amp; r &amp; 2 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$$</p><h4>答案</h4><p>$$A^{-1} = \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ r &amp; 1 &amp; r \\ 3 &amp; r &amp; 2 \end{bmatrix}$$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>一開始就用 $r^2 - 2$ 作為主元硬除</strong>：直接執行 $R_1 \leftarrow \frac{1}{r^2 - 2} R_1$ 不僅會引入複雜分式，還會誤以為 $r = \pm\sqrt{2}$ 時矩陣不可逆；先觀察列相加 $R_1 + R_3 = [1, 0, 0]$ 可避免分類討論與繁瑣代數。</p></li>
+<li><p><strong>使用伴隨矩陣法時忘記轉置或漏掉 $\det(A) = -1$ 的負號</strong>：伴隨矩陣 $\operatorname{adj}(A)$ 是餘因子矩陣的<strong>轉置</strong>，且須除以 $\det(A) = -1$，漏掉任一步都會使符號或位置出錯。</p></li>
+<li><p><strong>未對所得反矩陣回乘驗算</strong>：將 $A A^{-1}$ 乘開僅需數秒即可檢查所有 $r$ 項是否完全抵消為單位矩陣。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.system.matrix-2" data-solution-id="la.system.matrix-2">
+  <h4>矩陣運算、反矩陣、LU 分解</h4>
+  <p class="provenance">政大 107 學年 · 題號 II-2 · 10 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>判斷下列兩個實方陣是否可逆（invertible），並寫出完整的推導依據：</p>
+<p>(a) $$A = \begin{bmatrix} 3 &amp; 0 &amp; -3 \\ 2 &amp; 0 &amp; 4 \\ -4 &amp; 0 &amp; 7 \end{bmatrix}$$</p>
+<p>(b) $$B = \begin{bmatrix} 4 &amp; 0 &amp; -3 &amp; -7 \\ -6 &amp; 9 &amp; 9 &amp; 9 \\ 7 &amp; -5 &amp; 10 &amp; 19 \\ -1 &amp; 2 &amp; 4 &amp; -1 \end{bmatrix}$$</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>一個 $n \times n$ 方陣可逆若且唯若其行列式不為零（亦等價於其秩為 $n$、行向量線性獨立或列梯形式具有 $n$ 個主元）。</p>
+<h5>(a) 判斷矩陣 $A$</h5>
+<p>觀察矩陣 $A$ 的第 $2$ 行，其所有元素皆為 $0$（零行）。沿第 $2$ 行展開行列式即得： $$\det(A) = 0$$ （亦可看出 $\operatorname{rank}(A) \le 2 &lt; 3$，且 $A\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} = \mathbf{0}$ 存在非零解。）</p>
+<p>因此矩陣 $A$ <strong>不可逆（not invertible）</strong>。</p>
+<hr>
+<h5>(b) 判斷矩陣 $B$</h5>
+<p>對 $B$ 施行列運算化為上三角型以計算 $\det(B)$（並同時檢查主元個數）：</p>
+<ol start="1">
+<li><p>交換第 $1$ 列與第 $4$ 列（行列式變號一次），再將新第 $1$ 列乘以 $-1$（行列式再變號一次，總係數為 $(-1)(-1) = +1$）： $$B \to \begin{bmatrix} 1 &amp; -2 &amp; -4 &amp; 1 \\ -6 &amp; 9 &amp; 9 &amp; 9 \\ 7 &amp; -5 &amp; 10 &amp; 19 \\ 4 &amp; 0 &amp; -3 &amp; -7 \end{bmatrix}$$</p></li>
+<li><p>以第 $1$ 列消去第 $1$ 行下方元素（執行 $R_2 \leftarrow R_2 + 6R_1$、$R_3 \leftarrow R_3 - 7R_1$、$R_4 \leftarrow R_4 - 4R_1$，行列式不變）： $$\to \begin{bmatrix} 1 &amp; -2 &amp; -4 &amp; 1 \\ 0 &amp; -3 &amp; -15 &amp; 15 \\ 0 &amp; 9 &amp; 38 &amp; 12 \\ 0 &amp; 8 &amp; 13 &amp; -11 \end{bmatrix}$$</p></li>
+<li><p>從第 $2$ 列提出公因數 $-3$（亦即記錄係數 $-3$，將第 $2$ 列化為 $[0,\ 1,\ 5,\ -5]$）： $$\det(B) = (-3) \det\begin{bmatrix} 1 &amp; -2 &amp; -4 &amp; 1 \\ 0 &amp; 1 &amp; 5 &amp; -5 \\ 0 &amp; 9 &amp; 38 &amp; 12 \\ 0 &amp; 8 &amp; 13 &amp; -11 \end{bmatrix}$$</p></li>
+<li><p>以第 $2$ 列消去第 $2$ 行下方元素（執行 $R_3 \leftarrow R_3 - 9R_2$、$R_4 \leftarrow R_4 - 8R_2$）： $$\det(B) = (-3) \det\begin{bmatrix} 1 &amp; -2 &amp; -4 &amp; 1 \\ 0 &amp; 1 &amp; 5 &amp; -5 \\ 0 &amp; 0 &amp; -7 &amp; 57 \\ 0 &amp; 0 &amp; -27 &amp; 29 \end{bmatrix}$$</p></li>
+<li><p>沿前兩行展開並計算右下角 $2 \times 2$ 行列式： $$\det(B) = (-3) \cdot \big((-7)(29) - (57)(-27)\big) = (-3)\cdot(-203 + 1539) = (-3) \times 1336 = -4008 \ne 0$$</p></li>
+</ol>
+<p>由於 $\det(B) = -4008 \ne 0$（滿秩 $\operatorname{rank}(B) = 4$），故矩陣 $B$ <strong>可逆（invertible）</strong>。</p><h4>答案</h4><ul>
+<li><p>(a) <strong>不可逆（not invertible）</strong>（因第 $2$ 行為零行，$\det(A) = 0$）。</p></li>
+<li><p>(b) <strong>可逆（invertible）</strong>（因 $\det(B) = -4008 \ne 0$）。</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>對 $4 \times 4$ 矩陣硬做餘因子展開而算錯正負號</strong>：直接展開 $4 \times 4$ 行列式須計算多個 $3 \times 3$ 行列式，極易出錯；利用列運算（先將含 $-1$ 的第 $4$ 列換到第 $1$ 列）可全程以整數消去，大幅降低計算錯誤率。</p></li>
+<li><p><strong>忘記「整行或整列為零」即可立刻判定不可逆</strong>：對 (a) 若未先觀察第 $2$ 行全為 $0$ 而去算行列式或高斯消去，會浪費不必要的時間。</p></li>
+<li><p><strong>列運算時遺漏記錄列交換或列倍乘對行列式的係數影響</strong>：雖然倍乘非零常數或交換列不會改變「行列式是否為 $0$」的結論，但若要寫出精確行列式值仍須確實追蹤係數變化。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.eigen.diag"><summary>對角化、Jordan 形式、Cayley-Hamilton</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>$n \times n$ 矩陣 $A$ 稱為<strong>可對角化（diagonalizable）</strong>若存在可逆矩陣 $P$ 與對角矩陣 $D$ 使 $A = P D P^{-1}$（等價於 $A$ 與對角矩陣相似，且 $P$ 的各行為 $A$ 的 $n$ 個線性獨立特徵向量、$D$ 的對角元為對應特徵值）；可對角化的充要條件是<strong>對每個特徵值，幾何重數（Geometric Multiplicity，GM）等於代數重數（Algebraic Multiplicity，AM）</strong>，且所有特徵值之代數重數總和等於 $n$（在所考慮的體上完全分解）。</p></li>
+<li><p>可對角化性與可逆性完全獨立：可對角化矩陣<strong>可以</strong>有 $0$ 特徵值（例如非零空間上的零矩陣，或投影到真子空間的投影矩陣，皆可對角化且不可逆），而可逆矩陣也未必可對角化（例如 $\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}$ 可逆但不可對角化）；此外對角化分解<strong>不唯一</strong>（調換 $P$ 的行順序或對各特徵向量乘非零純量皆得不同 $P$ 與對應排列的 $D$）。</p></li>
+<li><p>任何複數方陣 $A$ 皆相似於幾乎唯一的<strong>喬丹標準形（Jordan canonical form）</strong> $J = \bigoplus J_{k_i}(\lambda_i)$（不計 Jordan 區塊排列順序）：每個特徵值 $\lambda$ 的 <strong>Jordan 區塊個數</strong>等於其<strong>幾何重數 $\dim\mathcal N(A-\lambda I)$，其中 $\mathcal N$ 是零空間</strong>，該特徵值所有區塊大小總和等於其<strong>代數重數</strong>，最大區塊大小等於 $(x - \lambda)$ 在<strong>極小多項式（minimal polynomial）</strong> $m_A(x)$ 中的最高次方；矩陣可對角化若且唯若所有 Jordan 區塊大小皆為 $1$（等價於極小多項式無重根）。</p></li>
+<li><p><strong>凱萊－漢米爾頓定理（Cayley–Hamilton Theorem）</strong>指出任何 $n \times n$ 方陣 $A$ 皆滿足其自身的特徵方程式：若 $p(\lambda) = \det(\lambda I - A) = \lambda^n + c_{n-1}\lambda^{n-1} + \dots + c_1 \lambda + c_0$，則 $p(A) = A^n + c_{n-1} A^{n-1} + \dots + c_1 A + c_0 I = \mathbf{0}$；該定理可用來將高次矩陣多項式降次為低於 $n$ 次的多項式，並於 $c_0 \neq 0$ 時直接表達 $A^{-1}$。</p></li>
+<li><p><strong>冪等矩陣（idempotent matrix，$A^2 = A$）</strong>被多項式 $x(x-1)$ 消去（無重根！），因此任何冪等矩陣必<strong>可對角化</strong>，其特徵值僅能為 $0$ 或 $1$，在實數或複數域上，$\operatorname{rank}(A)=\operatorname{tr}(A)$；轉置 $A^T$ 必與 $A$ 保持相同可對角化性（且有相同 Jordan 區塊結構）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p><strong>可對角化充要條件與推論總表</strong>：</p>
+<ul>
+<li><p>$A$ 在體 $\mathbb{F}$ 上可對角化 $\iff$ $A$ 有 $n$ 個線性獨立特徵向量 $\iff$ 對所有特徵值 $\text{GM}(\lambda) = \text{AM}(\lambda)$ 且特徵多項式在 $\mathbb{F}$ 上完全分解為一次因式 $\iff$ 極小多項式 $m_A(x)$ 為相異一次因式乘積（所有根須在 $\mathbb F$ 內）。若特徵多項式已在 $\mathbb F$ 分裂，也等價於所有 Jordan 區塊皆為 $1\times1$。</p></li>
+<li><p>充分非必要條件：有 $n$ 個<strong>相異特徵值</strong>。實對稱矩陣可在實數域對角化，複正規矩陣（含 Hermitian 矩陣）可在複數域對角化。冪等矩陣及實、複對合矩陣 $A^2=I$ 也可對角化$\implies$ 必可對角化。</p></li>
+<li><p>利用對角化求高次冪：$A = P D P^{-1} \implies A^k = P D^k P^{-1}$（對角元直接取 $k$ 次方）。</p></li>
+</ul></li>
+<li><p><strong>Jordan 區塊 $J_k(\lambda)$ 關鍵性質</strong>（$k \times k$ 矩陣，主對角全為 $\lambda$、緊鄰上對角線全為 $1$）：</p>
+<ul>
+<li><p>$(J_k(\lambda) - \lambda I)$ 的秩為 $k - 1$，零度（特徵空間維度）為 <strong>$1$</strong>；每升高一次冪，$(J_k(\lambda) - \lambda I)^m$ 的零度增加 $1$ 直到 $m = k$ 時歸零矩陣。</p></li>
+<li><p><strong>由 $\operatorname{rank}((A-\lambda I)^m)$ 反推 Jordan 區塊</strong>：對任意特徵值 $\lambda$ 與 $m\ge1$，大小<strong>至少為 $m$</strong> 的 Jordan 區塊個數為 $$\nu_m = \operatorname{nullity}((A - \lambda I)^m) - \operatorname{nullity}((A - \lambda I)^{m-1})$$ 因此大小<strong>恰好為 $m$</strong> 的區塊數為 $\nu_m - \nu_{m+1}$。</p></li>
+</ul></li>
+<li><p><strong>極小多項式 $m_A(x)$ 與 Cayley–Hamilton 應用</strong>：</p>
+<ul>
+<li><p>極小多項式 $m_A(x)$ 是使 $m_A(A) = 0$ 的最低次首一（monic）多項式，必整除特徵多項式 $p_A(x)$，且與 $p_A(x)$ 擁有<strong>完全相同的相異根集合</strong>。</p></li>
+<li><p>若 $m_A(x) = x^k + a_{k-1} x^{k-1} + \dots + a_1 x + a_0$ 且 $a_0 \neq 0$（$A$ 可逆），則 $$A^{-1} = -\frac{1}{a_0}\left(A^{k-1} + a_{k-1} A^{k-2} + \dots + a_1 I\right)$$</p></li>
+</ul></li>
+<li><p><strong>相似矩陣（$B = P^{-1} A P$）不變量</strong>　相似矩陣必擁有相同的<strong>行列式、跡、秩、特徵多項式、極小多項式、特徵值（含 AM 與 GM）、Jordan 標準形與可對角化性</strong>；且對任意多項式 $f$，$f(B) = P^{-1} f(A) P$ 依然相似（若 $\mathbf v$ 是 $A$ 的特徵向量，則 $P^{-1}\mathbf v$ 是 $B$ 對應的特徵向量）。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>「可對角化」和「特徵值必須互異」的差別在：特徵值互異只是可對角化的<strong>充分條件而非必要條件</strong>！例如單位矩陣 $I_n$ 所有特徵值皆為 $1$（$n$ 重根），但 $\text{GM}(1) = n = \text{AM}(1)$，顯然已是對角矩陣故可對角化。</p></li>
+<li><p>「兩可對角化矩陣 $A, B$ 之乘積 $AB$ 或和 $A + B$ 是否必可對角化」的差別在：一般情況下<strong>不一定</strong>！兩個可對角化矩陣的和或積可能變得不可對角化；若兩者可交換且都已能在同一個體上對角化，便可<strong>同時對角化（simultaneously diagonalizable）</strong>，此時 $A + B$ 與 $AB$ 皆必可對角化。平移 $A+cI$、非零倍數 $cA$ 與轉置 $A^T$ 都和 $A$ 有相同的可對角化性。$c=0$ 時則必可對角化。</p></li>
+<li><p>「三角矩陣含重根」是否可對角化的判別差別：遇到對角線有重複特徵值 $\lambda_0$ 的三角矩陣，<strong>絕不可直接斷定不可對角化</strong>，也不可斷定可對角化；必須實際計算 $\operatorname{rank}(A - \lambda_0 I)$ 檢查 $\text{GM}(\lambda_0) = n - \operatorname{rank}(A - \lambda_0 I)$ 是否等於 $\text{AM}(\lambda_0)$（例如 $\begin{bmatrix} 2 &amp; 0 &amp; 1 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{bmatrix}$ 雖有重根 $2$ 但 $\operatorname{rank}(A-2I) = 1 \implies \text{GM}(2) = 2 = \text{AM}(2)$，故<strong>可對角化</strong>！）。</p></li>
+<li><p>「可對角化」和「可逆（非奇異）」的差別在：可逆只看「有無 $0$ 特徵值」；可對角化要求特徵多項式在指定體上分裂，且每個特徵值滿足 $\mathrm{GM}=\mathrm{AM}$。四種組合（可對角化可逆、可對角化不可逆、不可對角化可逆、不可對角化不可逆）全部都存在。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>求參數 $c$ 使矩陣或線性算子「不可對角化」（或「可對角化」）</strong>　先求特徵多項式並找出所有讓特徵值出現<strong>重根</strong>的關鍵參數值。先排除特徵多項式無法在指定體上完全分裂的參數，再檢查重根；對每個使矩陣含重根 $\lambda_0$ 的參數 $c$，代入計算 $\operatorname{rank}(A - \lambda_0 I)$——若 $\text{GM}(\lambda_0) = n - \operatorname{rank}(A - \lambda_0 I) &lt; \text{AM}(\lambda_0)$，該 $c$ 即令矩陣不可對角化（若是實空間 $\mathbb{R}^n$ 下討論，亦需留意使特徵值落為非實複數的 $c$ 範圍）。</p></li>
+<li><p><strong>由特徵多項式與 Cayley–Hamilton 求矩陣多項式 $q(A)$ 的行列式或秩</strong>：</p>
+<ul>
+<li><p>求 $\det(q(A))$：完全不必真的算 $q(A)$！直接求出 $A$ 的全部特徵值 $\lambda_1, \dots, \lambda_n$，則 $q(A)$ 的特徵值即為 $q(\lambda_1), \dots, q(\lambda_n)$，故 $\det(q(A)) = \prod_{i=1}^{n} q(\lambda_i)$。</p></li>
+<li><p>求 $\operatorname{rank}(q(A))$：先將 $q(x)$ 除以 $p_A(x)$（或極小多項式）降次化簡 $q(A) = r(A)$；若 $A$ 可對角化，直接數出滿足 $q(\lambda_i) \neq 0$ 的特徵值個數（計重數）即為 $\operatorname{rank}(q(A))$；若不可對角化則依各 Jordan 區塊 $q(J_k(\lambda))$ 的秩相加（當 $q(\lambda) \neq 0$ 時滿秩 $k$，若 $q$ 在 $\lambda$ 有 $s$ 重根，秩為 $\max(k-s,0)$，因為其餘多項式因子給出可逆矩陣）。</p></li>
+</ul></li>
+<li><p><strong>將三階矩陣對角化並算高次冪 $A^k$</strong>　求各相異特徵值 $\lambda$，再解 $(A-\lambda I)\mathbf v=\mathbf0$ 取各特徵空間基底。若能得到三個線性獨立特徵向量，排成 $P$ $\to$ 對應順序排 $D = \operatorname{diag}(\lambda_1, \lambda_2, \lambda_3)$（務必確認第 $i$ 行向量對應第 $i$ 個特徵值！）$\to$ 算 $P^{-1}$ 並驗證 $AP = PD$ $\to$ 寫出 $A^k = P D^k P^{-1}$。</p></li>
+<li><p><strong>直接分析含 Jordan 區塊矩陣 $J$ 的核與值域維度</strong>　直接把每個 Jordan 區塊分開看——對角線 $\lambda \neq 0$ 的區塊全滿秩（對核貢獻 $0$、對秩貢獻區塊大小 $k$）；對角線 $\lambda = 0$ 的每個 $k \times k$ 區塊 $J_k(0)$ 對核空間貢獻 <strong>$1$</strong> 維、對值域（秩）貢獻 <strong>$k - 1$</strong> 維；全矩陣可對角化 $\iff$ 所有區塊皆無超對角線上的 <code>1</code>（即全為 $1 \times 1$）。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.eigen.diag-1" data-solution-id="la.eigen.diag-1">
+  <h4>對角化、Jordan 形式、Cayley-Hamilton</h4>
+  <p class="provenance">臺大 110 學年 · 題號 7 · 10 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $r$ 為極小多項式的次數，$I$ 為 $n\times n$ 單位矩陣。設 $A$ 為一個 $n \times n$ 可逆（非奇異，nonsingular）方陣，且其極小多項式（minimal polynomial）為：</p>
+<p>$$m(t) = t^r + a_{r-1} t^{r-1} + \cdots + a_1 t + a_0$$</p>
+<p>請以矩陣 $A$ 的多項式及係數 $a_0, a_1, \dots, a_{r-1}$ 表示反矩陣 $A^{-1}$。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>利用極小多項式的定義</strong>： 極小多項式 $m(t)$ 是使 $m(A) = O$（零矩陣）成立的次數最小首一多項式，因此： $$A^r + a_{r-1} A^{r-1} + \cdots + a_1 A + a_0 I = O$$</p></li>
+<li><p><strong>證明常數項 $a_0 \ne 0$</strong>： 由於 $A$ 為非奇異矩陣（可逆），故 $0$ 不是 $A$ 的特徵值。又因極小多項式 $m(t)$ 與特徵多項式具有完全相同的根（即 $A$ 的所有相異特徵值），故 $t = 0$ 不是 $m(t)$ 的根，即： $$a_0 = m(0) \ne 0$$ （亦可直接反證：若 $a_0 = 0$，則 $A(A^{r-1} + a_{r-1} A^{r-2} + \cdots + a_1 I) = O$；因 $A$ 可逆，兩邊左乘 $A^{-1}$ 得 $A^{r-1} + a_{r-1} A^{r-2} + \cdots + a_1 I = O$，出現次數為 $r - 1 &lt; r$ 的零化多項式，與 $m(t)$ 為極小多項式矛盾。）</p></li>
+<li><p><strong>移項並提出 $A$ 以解出 $A^{-1}$</strong>： 將常數項 $a_0 I$ 移至等號右側： $$A^r + a_{r-1} A^{r-1} + \cdots + a_1 A = -a_0 I$$ 因 $a_0 \ne 0$，提出公因式 $A$ 並兩邊同除以 $-a_0$： $$A \left[ -\frac{1}{a_0}\left(A^{r-1} + a_{r-1} A^{r-2} + \cdots + a_1 I\right) \right] = I$$ 由方陣反矩陣的唯一性（$AB = I \implies B = A^{-1}$），即得： $$A^{-1} = -\frac{1}{a_0}\left(A^{r-1} + a_{r-1} A^{r-2} + \cdots + a_1 I\right)$$</p></li>
+</ol><h4>答案</h4><p>令 $a_r=1$，則 $A^{-1}=-a_0^{-1}\sum_{j=1}^{r}a_j A^{j-1}$。若 $r=1$，此式即 $-a_0^{-1}I$。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>漏寫常數項前的單位矩陣 $I$</strong>：誤把 $a_1 I$ 寫成純量 $a_1$（如 $-\frac{1}{a_0}(A^{r-1} + \cdots + a_1)$），在矩陣運算中矩陣不能與純量直接相加，必須寫為 $a_1 I$。</p></li>
+<li><p><strong>移項時忘記負號</strong>：寫成 $+\frac{1}{a_0}(A^{r-1} + \cdots + a_1 I)$，忽略了將 $+a_0 I$ 移到等號另一邊會變成 $-a_0 I$。</p></li>
+<li><p><strong>未說明為何可以除以 $a_0$</strong>：必須利用「$A$ 可逆」與「極小多項式的性質」證明 $a_0 \ne 0$，否則除法步驟缺乏依據。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.eigen.diag-2" data-solution-id="la.eigen.diag-2">
+  <h4>對角化、Jordan 形式、Cayley-Hamilton</h4>
+  <p class="provenance">臺師大 115 學年 · 題號 1(b) · 8 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=6F89C03C-DDE6-747B-19E0-14EA13F9E4B3&amp;handle=8C4A477A-4E50-1B1D-26EA-5AF9D805FE51">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $T : \mathbb{R}^3 \to \mathbb{R}^3$ 為一個線性算子（linear operator），定義如下：</p>
+<p>$$T\left(\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}\right) = \begin{bmatrix} c x_1 \\ 2x_1 - 3x_2 + 2x_3 \\ -3x_1 - x_3 \end{bmatrix}$$</p>
+<p>其中 $c \in \mathbb{R}$ 為實數參數。請找出所有使線性算子 $T$ <strong>不可對角化（not diagonalizable）</strong>的 $c$ 值。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>寫出 $T$ 的標準矩陣 $A$ 並求特徵值</strong>： $$A = \begin{bmatrix} c &amp; 0 &amp; 0 \\ 2 &amp; -3 &amp; 2 \\ -3 &amp; 0 &amp; -1 \end{bmatrix}$$ 沿第 $1$ 列展開計算特徵多項式 $p(\lambda) = \det(\lambda I - A)$： $$\det(\lambda I - A) = \begin{vmatrix} \lambda - c &amp; 0 &amp; 0 \\ -2 &amp; \lambda + 3 &amp; -2 \\ 3 &amp; 0 &amp; \lambda + 1 \end{vmatrix} = (\lambda - c)\begin{vmatrix} \lambda + 3 &amp; -2 \\ 0 &amp; \lambda + 1 \end{vmatrix} = (\lambda - c)(\lambda + 3)(\lambda + 1)$$ 因此 $A$ 的三個特徵值為 $\lambda = c,\ -3,\ -1$。</p></li>
+<li><p><strong>依 $c$ 是否造成重根分類討論</strong>：</p>
+<ul>
+<li><p><strong>情形一：$c \ne -3$ 且 $c \ne -1$</strong> 矩陣 $A$ 具有 $3$ 個兩兩相異的實數特徵值 $c, -3, -1$，因此 $A$（亦即 $T$）<strong>必定可對角化</strong>。</p></li>
+<li><p><strong>情形二：$c = -3$</strong> 此時特徵值為 $-3$（代數重數 $2$）與 $-1$（代數重數 $1$）。檢查重根 $\lambda = -3$ 的幾何重數 $\dim(N(A + 3I))$： $$A + 3I = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 2 &amp; 0 &amp; 2 \\ -3 &amp; 0 &amp; 2 \end{bmatrix} \xrightarrow{\text{列運算}} \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$$ 因 $\operatorname{rank}(A + 3I) = 2$，故幾何重數為： $$\dim(N(A + 3I)) = 3 - 2 = 1 &lt; 2$$ 幾何重數嚴格小於代數重數，因此當 <strong>$c = -3$</strong> 時 $T$ <strong>不可對角化</strong>。</p></li>
+<li><p><strong>情形三：$c = -1$</strong> 此時特徵值為 $-1$（代數重數 $2$）與 $-3$（代數重數 $1$）。檢查重根 $\lambda = -1$ 的幾何重數 $\dim(N(A + I))$： $$A + I = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 2 &amp; -2 &amp; 2 \\ -3 &amp; 0 &amp; 0 \end{bmatrix} \xrightarrow{\text{列運算}} \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; -1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$$ 因 $\operatorname{rank}(A + I) = 2$，故幾何重數為： $$\dim(N(A + I)) = 3 - 2 = 1 &lt; 2$$ 幾何重數嚴格小於代數重數，因此當 <strong>$c = -1$</strong> 時 $T$ <strong>不可對角化</strong>。</p></li>
+</ul></li>
+</ol>
+<p>綜合以上三種情形，使 $T$ 不可對角化的所有參數值為 $c = -3$ 與 $c = -1$。</p><h4>答案</h4><p>$c = -3$ 或 $c = -1$。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以為「有重根特徵值就必然不可對角化」而省略秩的檢查</strong>：出現重根只是「可能」不可對角化，必須實際計算重根對應之 $\operatorname{nullity}(A - \lambda I) = 3 - \operatorname{rank}(A - \lambda I)$ 並確認其小於代數重數 $2$，才算完整證明。</p></li>
+<li><p><strong>將標準矩陣 $A$ 寫錯列或漏掉係數 $0$</strong>：例如第 $3$ 分量 $-3x_1 - x_3$ 缺少 $x_2$ 項，其對應列為 $[-3,\ 0,\ -1]$，漏填 $0$ 會使特徵值與秩全部算錯。</p></li>
+<li><p><strong>漏檢其中一個重根值</strong>：只檢查了 $c = -3$ 而忘記 $c = -1$ 也會造成重根，兩者皆須分別驗證。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.space.space"><summary>向量空間、子空間、基底與維度</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>向量空間 $V$ 的非空子集 $W \subseteq V$ 構成<strong>子空間（subspace）</strong>的充要條件為對向量加法與純量乘法皆封閉（等價於同時滿足：(1) <strong>包含零向量 $\mathbf{0} \in W$</strong>；(2) 對所有 $\mathbf{u}, \mathbf{v} \in W$ 與純量 $c$，有 $c\mathbf{u} + \mathbf{v} \in W$）。兩個子空間的<strong>交集 $W_1 \cap W_2$ 必為子空間</strong>，但兩子空間的聯集 $W_1 \cup W_2$ 一般<strong>不是</strong>子空間（僅當其中一方包含另一方時才是）。</p></li>
+<li><p>向量集合 $S = \{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ 稱為<strong>線性獨立（linearly independent）</strong>若向量方程 $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$ 僅有全零解 $c_1 = \dots = c_k = 0$；否則稱為線性相依（linearly dependent）。所有線性組合構成的集合稱為<strong>生成空間（span）</strong> $\operatorname{span}(S)$。</p></li>
+<li><p>集合 $\mathcal{B}$ 是向量空間 $V$ 的<strong>基底（basis）</strong>若且唯若 $\mathcal{B}$ 同時滿足<strong>(1) 線性獨立</strong>且<strong>(2) 生成整個 $V$</strong>；等價地，基底是「極大線性獨立集合」也是「極小生成集合」，且 $V$ 中每個向量皆可<strong>唯一</strong>寫成基底的線性組合（係數構成該向量的<strong>座標向量 $[\mathbf{v}]_{\mathcal{B}}$</strong>）。</p></li>
+<li><p>有限維空間 $V$ 的所有基底皆含相同個數的向量，此數稱為<strong>維度（dimension）</strong> $\dim(V)$：在 $n$ 維空間中，超過 $n$ 個向量<strong>必線性相依</strong>，少於 $n$ 個向量<strong>必不能生成 $V$</strong>；恰好 $n$ 個向量時，「線性獨立」與「生成 $V$」兩條件互為充要（只需驗證其中一個即可斷定為基底）。</p></li>
+<li><p>任意有限維實向量空間（如多項式空間 $P_n$ 或 $m \times n$ 矩陣空間 $M_{m \times n}$）皆透過取座標向量<strong>同構（isomorphic）</strong>於對應維度的 $\mathbb{R}^d$；因此檢驗多項式或矩陣是否線性獨立、是否屬於生成空間、或求基底，只需先寫出相對於標準基底的座標向量再做矩陣列化簡即可。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>常見標準向量空間維度速查表：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">空間（或集合）</th><th scope="col">維度 / 自由度</th><th scope="col">說明</th></tr></thead><tbody><tr><td>歐幾里得空間 $\mathbb{R}^n$</td><td>$n$</td><td>標準基底 $\{\mathbf{e}_1, \dots, \mathbf{e}_n\}$</td></tr><tr><td>次數 $\le n$ 的多項式空間 $P_n$</td><td><strong>$n + 1$</strong></td><td>標準基底 $\{1, x, x^2, \dots, x^n\}$</td></tr><tr><td>一般 $m \times n$ 實矩陣 $M_{m \times n}$</td><td>$m n$</td><td>每個位置獨立</td></tr><tr><td>$n \times n$ <strong>對稱矩陣</strong>子空間</td><td>$\frac{n(n+1)}{2}$</td><td>主對角 $n$ 個＋上三角 $\binom{n}{2}$ 個</td></tr><tr><td>$n \times n$ <strong>反對稱矩陣</strong>子空間</td><td>$\frac{n(n-1)}{2}$</td><td>主對角必為 $0$，僅上三角自由</td></tr><tr><td>$n \times n$ <strong>對角矩陣</strong>子空間</td><td>$n$</td><td>僅主對角線元素</td></tr><tr><td>$n \times n$ <strong>上／下三角矩陣</strong>子空間</td><td>$\frac{n(n+1)}{2}$</td><td>含對角與單側三角</td></tr><tr><td>$n \times n$ 跡為 $0$ 的矩陣子空間</td><td>$n^2 - 1$</td><td>單一線性限制 $\sum a_{ii} = 0$</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>格拉斯曼維度公式（子空間和與交集維度）</strong>　對有限維空間 $V$ 的任意兩個子空間 $W_1, W_2$： $$\dim(W_1 + W_2) = \dim(W_1) + \dim(W_2) - \dim(W_1 \cap W_2)$$</p></li>
+<li><p>函數線性獨立檢驗——<strong>朗斯基行列式（Wronskian）</strong>：對 $n-1$ 次可微函數 $f_1, \dots, f_n$，若存在某點 $x_0$ 使 Wronskian $W(f_1, \dots, f_n)(x_0) = \det\begin{bmatrix} f_1 &amp; \cdots &amp; f_n \\ f_1&#x27; &amp; \cdots &amp; f_n&#x27; \\ \vdots &amp; &amp; \vdots \\ f_1^{(n-1)} &amp; \cdots &amp; f_n^{(n-1)} \end{bmatrix}_{x_0} \neq 0$，則此函數集合在包含 $x_0$ 的區間上必<strong>線性獨立</strong>。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>「生成集合（spanning set）」和「基底（basis）」大小的差別在：生成集合只要求能生成整個空間 $V$，可以含有多餘向量，因此其向量個數<strong>大於或等於 $\dim(V)$</strong>（未必恰等於 $\dim(V)$）；只有既生成又線性獨立的<strong>基底</strong>才保證元素個數恰好等於 $\dim(V)$。</p></li>
+<li><p>「$n \times n$ 可逆矩陣／正交矩陣集合」和「子空間」的差別在：可逆矩陣集合（$\det A \neq 0$）與正交矩陣集合（$Q^T Q = I$）都<strong>不包含零矩陣 $\mathbf{0}$</strong> 且對矩陣加法不封閉，因此<strong>絕不是向量子空間</strong>！（相對地，對稱矩陣、反對稱矩陣、上三角矩陣、跡為 $0$ 矩陣、與給定矩陣可交換的矩陣皆包含 $\mathbf{0}$ 且對線性組合封閉，皆為合法子空間。）</p></li>
+<li><p>「兩向量組生成同一空間」和「各向量相等」的差別在：檢驗向量 $\mathbf{b}$ 是否在 $\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ 內，等價於檢查線性系統 $[\mathbf{v}_1 \; \cdots \; \mathbf{v}_k]\mathbf{c} = \mathbf{b}$ <strong>是否有解（相容）</strong>；無須要求解唯一，只要有至少一組解即落在生成空間中。</p></li>
+<li><p>Wronskian 為 $0$ 和函數線性相依的差別在：Wronskian 在某點非零是函數線性獨立的<strong>充分條件</strong>；但 Wronskian 恆為 $0$ 對一般可微函數並不絕對保證線性相依（例如 $x^2$ 與 $x|x|$ 在 $\mathbb{R}$ 上 Wronskian 恆為 $0$ 卻線性獨立）；對多項式或同一連通區間上的解析函數，則等價於線性相依。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>判斷向量／多項式／矩陣集合是否線性獨立、是否為基底、並選出基底子集</strong>　先把每個多項式或矩陣轉成標準基底下的<strong>行向量</strong>排成矩陣 $A$ 的各行（column），做高斯消去化為列梯形式（Row Echelon Form，REF）：</p>
+<ul>
+<li><p>全體線性獨立 $\iff \operatorname{rank}(A) =$ 向量個數（每行都有主元）。</p></li>
+<li><p>是 $d$ 維空間的基底 $\iff$ 向量數恰好為 $d$ 且 $\operatorname{rank}(A) = d$（假設這些向量已在該 $d$ 維空間內。若座標矩陣為方陣，亦等價於 $\det(A)\ne0$）。</p></li>
+<li><p>從生成集合抽出基底：挑選<strong>原集合中對應 REF 主元行</strong>的那些向量即可！</p></li>
+</ul></li>
+<li><p><strong>將子空間基底 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ 擴充為 $\mathbb{R}^n$ 的基底</strong>　把已知向量與標準基底排成 $n \times (k + n)$ 矩陣 $[\mathbf{v}_1 \; \cdots \; \mathbf{v}_k \mid \mathbf{e}_1 \; \cdots \; \mathbf{e}_n]$ 做列化簡，前 $k$ 行必全為主元行，在右側標準基底中挑出出現新主元的 $n - k$ 個 $\mathbf{e}_j$ 補入即可。</p></li>
+<li><p><strong>求兩生成子空間 $W_1 = \operatorname{span}(S_1)$ 與 $W_2 = \operatorname{span}(S_2)$ 交集的維度</strong>　利用格拉斯曼公式 $\dim(W_1 \cap W_2) = \dim(W_1) + \dim(W_2) - \dim(W_1 + W_2)$；只需將 $S_1$ 與 $S_2$ 全部向量併排成單一矩陣算其秩得 $\dim(W_1 + W_2)$（$W_1 + W_2 = \operatorname{span}(S_1 \cup S_2)$），分別算出 $\dim(W_1)$ 與 $\dim(W_2)$ 代入公式即得精確交集維度！</p></li>
+<li><p><strong>求參數使向量 $\mathbf{b}$ 落在生成空間，或求相對於基底 $\mathcal{B}$ 的座標向量</strong>　列增廣矩陣 $[\mathbf{v}_1 \; \cdots \; \mathbf{v}_k \mid \mathbf{b}]$ 做高斯消去——欲使 $\mathbf{b}$ 落在生成空間中，必須令左側全零列的右側對應項<strong>也等於 $0$</strong>（不相容條件消去）；若 $\mathcal B$ 是由 $\mathbf v_1,\dots,\mathbf v_k$ 組成的有序基底，唯一解 $\mathbf c$ 即為座標向量 $[\mathbf b]_{\mathcal B}$。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.space.space-1" data-solution-id="la.space.space-1">
+  <h4>向量空間、子空間、基底與維度</h4>
+  <p class="provenance">中正 115 學年 · 題號 3 · 10 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/329407343.zip">原始來源</a></p>
+  <div class="markdown exercise-question"><p>在次數不超過 3 的實係數多項式空間 $P_3(\mathbb{R})$ 中，給定三個多項式： $$p_1(x) = 8 - 2x + x^2 - 4x^3, \quad p_2(x) = -3 + 9x + 11x^2 + 6x^3, \quad p_3(x) = 13 - x + 2x^2 + 4x^3$$</p>
+<p>請判斷多項式 $p(x) = 1 + x + x^2 + x^3$ 是否屬於生成空間（span）$\operatorname{span}\{p_1, p_2, p_3\}$。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>將多項式線性組合問題轉化為座標線性方程組</strong>： 多項式 $p \in \operatorname{span}\{p_1, p_2, p_3\}$ 若且唯若存在實數 $c_1, c_2, c_3 \in \mathbb{R}$ 使得： $$c_1 p_1(x) + c_2 p_2(x) + c_3 p_3(x) = p(x)$$ 取 $P_3(\mathbb{R})$ 的標準有序基底 $\{1, x, x^2, x^3\}$，比較各項係數得增廣矩陣： $$\left[\begin{array}{ccc|c}
+   8 &amp; -3 &amp; 13 &amp; 1 \\
+   -2 &amp; 9 &amp; -1 &amp; 1 \\
+   1 &amp; 11 &amp; 2 &amp; 1 \\
+   -4 &amp; 6 &amp; 4 &amp; 1
+   \end{array}\right]$$</p></li>
+<li><p><strong>以高斯消去法判斷方程組是否有解</strong>：</p>
+<ul>
+<li><p>交換第 $1$ 列與第 $3$ 列（$R_1 \leftrightarrow R_3$），使左上角主元為 $1$： $$\left[\begin{array}{ccc|c}
+     1 &amp; 11 &amp; 2 &amp; 1 \\
+     -2 &amp; 9 &amp; -1 &amp; 1 \\
+     8 &amp; -3 &amp; 13 &amp; 1 \\
+     -4 &amp; 6 &amp; 4 &amp; 1
+     \end{array}\right]$$</p></li>
+<li><p>消去第 $1$ 行下方元素（$R_2 \leftarrow R_2 + 2R_1$、$R_3 \leftarrow R_3 - 8R_1$、$R_4 \leftarrow R_4 + 4R_1$）： $$\left[\begin{array}{ccc|c}
+     1 &amp; 11 &amp; 2 &amp; 1 \\
+     0 &amp; 31 &amp; 3 &amp; 3 \\
+     0 &amp; -91 &amp; -3 &amp; -7 \\
+     0 &amp; 50 &amp; 12 &amp; 5
+     \end{array}\right]$$</p></li>
+<li><p>觀察第 $3$ 行係數 $(3, -3, 12)$ 皆為 $3$ 的倍數，先以 $R_2$ 消去 $R_3$ 與 $R_4$ 的第 $3$ 行（執行 $R_3 \leftarrow R_3 + R_2$ 與 $R_4 \leftarrow R_4 - 4R_2$）： $$\left[\begin{array}{ccc|c}
+     1 &amp; 11 &amp; 2 &amp; 1 \\
+     0 &amp; 31 &amp; 3 &amp; 3 \\
+     0 &amp; -60 &amp; 0 &amp; -4 \\
+     0 &amp; -74 &amp; 0 &amp; -7
+     \end{array}\right]$$</p></li>
+<li><p>由第 $3$ 列與第 $4$ 列直接讀出關於 $c_2$ 的兩條方程式： $$\begin{cases} -60 c_2 = -4 \implies c_2 = \dfrac{1}{15} \\[6pt] -74 c_2 = -7 \implies c_2 = \dfrac{7}{74} \end{cases}$$ 因 $\dfrac{1}{15} \ne \dfrac{7}{74}$（交叉相乘 $74 \ne 105$；若繼續消去第 $4$ 列即得矛盾列 $[0,\ 0,\ 0 \mid -\frac{31}{15}]$），故此線性方程組<strong>無解（inconsistent）</strong>。</p></li>
+</ul>
+<p>（亦可驗證 $4 \times 4$ 增廣矩陣行列式為 $372 \ne 0$，表示 $\{p_1, p_2, p_3, p\}$ 線性獨立，故 $p$ 不可能為 $p_1, p_2, p_3$ 的線性組合。）</p></li>
+</ol>
+<p>因此，$p(x)$ <strong>不屬於</strong> $\operatorname{span}\{p_1, p_2, p_3\}$。</p><h4>答案</h4><p><strong>否（No）</strong>，$p(x) = 1 + x + x^2 + x^3$ 不屬於 $\operatorname{span}\{p_1, p_2, p_3\}$。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>把多項式係數橫放成列而非直放成行</strong>：每個多項式 $p_i(x)$ 的座標向量對應方程組係數矩陣的<strong>行（column）</strong>，而非列（row）；若橫放成列會解出錯誤的方程組。</p></li>
+<li><p><strong>係數升冪與降冪順序混用</strong>：$p_1, p_2, p_3$ 與 $p$ 必須統一按相同次數順序（例如 $1, x, x^2, x^3$）填入各列，切勿某行用升冪、某行用降冪。</p></li>
+<li><p><strong>遇到較大係數就放棄消去</strong>：透過先將 $x^2$ 列（主元為 $1$）移至第 $1$ 列，再利用第 $3$ 行係數皆為 $3$ 的倍數消元，即可全程以小整數快速看出矛盾。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.space.space-2" data-solution-id="la.space.space-2">
+  <h4>向量空間、子空間、基底與維度</h4>
+  <p class="provenance">中興 113 學年 · 題號 11 · 10 分 · 未提供公開連結</p>
+  <div class="markdown exercise-question"><p>設集合 $S$ 由四個 $\mathbb{R}^4$ 中的行向量組成：</p>
+<p>$$S = \left\{ \mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \\ 3 \\ 4 \end{bmatrix},\ \mathbf{v}_2 = \begin{bmatrix} 0 \\ 1 \\ 0 \\ 1 \end{bmatrix},\ \mathbf{v}_3 = \begin{bmatrix} 2 \\ 0 \\ 2 \\ 0 \end{bmatrix},\ \mathbf{v}_4 = \begin{bmatrix} 1 \\ -1 \\ 1 \\ -1 \end{bmatrix} \right\}$$</p>
+<p>請將這四個向量排成矩陣 $A = [\mathbf{v}_1\ \mathbf{v}_2\ \mathbf{v}_3\ \mathbf{v}_4]$ 並計算其秩（rank），藉以判斷集合 $S$ 是否為線性獨立（linearly independent）集合。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>組成矩陣 $A$</strong>： $$A = \begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; 1 \\ 2 &amp; 1 &amp; 0 &amp; -1 \\ 3 &amp; 0 &amp; 2 &amp; 1 \\ 4 &amp; 1 &amp; 0 &amp; -1 \end{bmatrix}$$</p></li>
+<li><p><strong>以高斯—喬登消去法將 $A$ 化為最簡列梯形式（RREF）</strong>：</p>
+<ul>
+<li><p>消去第 $1$ 行下方元素（$R_2 \leftarrow R_2 - 2R_1$、$R_3 \leftarrow R_3 - 3R_1$、$R_4 \leftarrow R_4 - 4R_1$）： $$\begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -4 &amp; -3 \\ 0 &amp; 0 &amp; -4 &amp; -2 \\ 0 &amp; 1 &amp; -8 &amp; -5 \end{bmatrix}$$</p></li>
+<li><p>以第 $2$ 列消去第 $4$ 列第 $2$ 行（$R_4 \leftarrow R_4 - R_2$）： $$\begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -4 &amp; -3 \\ 0 &amp; 0 &amp; -4 &amp; -2 \\ 0 &amp; 0 &amp; -4 &amp; -2 \end{bmatrix}$$</p></li>
+<li><p>以第 $3$ 列消去第 $4$ 列（$R_4 \leftarrow R_4 - R_3$），並將第 $3$ 列除以 $-4$（$R_3 \leftarrow -\frac{1}{4} R_3$）： $$\begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; -4 &amp; -3 \\ 0 &amp; 0 &amp; 1 &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}$$</p></li>
+<li><p>向上消去第 $3$ 行（$R_1 \leftarrow R_1 - 2R_3$、$R_2 \leftarrow R_2 + 4R_3$）： $$\begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; -1 \\ 0 &amp; 0 &amp; 1 &amp; \frac{1}{2} \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}$$</p></li>
+</ul></li>
+<li><p><strong>由秩判定線性相依性</strong>： 矩陣 $A$ 僅有 $3$ 個非零列（主元數為 $3$），故： $$\operatorname{rank}(A) = 3 &lt; 4$$ 因為行數為 $4$ 而 $\operatorname{rank}(A) = 3 &lt; 4$，故集合 $S$ <strong>不是線性獨立集合（為線性相依，linearly dependent）</strong>。</p>
+<p>由最簡列梯形式的第 $4$ 行可直接看出明確的線性相依關係： $$\mathbf{v}_4 = -\mathbf{v}_2 + \frac{1}{2}\mathbf{v}_3 \quad \Longleftrightarrow \quad 2\mathbf{v}_2 - \mathbf{v}_3 + 2\mathbf{v}_4 = \mathbf{0}$$ （驗算：$-\begin{bmatrix} 0 \\ 1 \\ 0 \\ 1 \end{bmatrix} + \frac{1}{2}\begin{bmatrix} 2 \\ 0 \\ 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \\ 1 \\ -1 \end{bmatrix} = \mathbf{v}_4$，完全成立。）</p></li>
+</ol><h4>答案</h4><p>$\operatorname{rank}(A) = 3 &lt; 4$，因此集合 $S$ <strong>不是線性獨立集合</strong>（為線性相依集合，且滿足 $\mathbf{v}_4 = -\mathbf{v}_2 + \frac{1}{2}\mathbf{v}_3$）。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>以為 $4$ 個 $\mathbb{R}^4$ 向量個數等於空間維度就一定線性獨立</strong>：向量個數等於維度僅代表「有機會」形成基底，必須檢查 $\operatorname{rank}(A) = 4$（或 $\det(A) \ne 0$）才能確認線性獨立。</p></li>
+<li><p><strong>漏看後三個向量的簡單線性組合</strong>：觀察 $\mathbf{v}_2 = [0,1,0,1]^T$ 與 $\mathbf{v}_3 = [2,0,2,0]^T$ 的奇偶分量結構，可直接看出 $\frac{1}{2}\mathbf{v}_3 - \mathbf{v}_2 = [1,-1,1,-1]^T = \mathbf{v}_4$，可作為列運算結果的快速驗算。</p></li>
+<li><p><strong>寫出線性相依關係時符號弄反</strong>：從最簡列梯形式第 $4$ 行 $[0, -1, \frac{1}{2}, 0]^T$ 讀出的是 $\mathbf{v}_4 = 0\mathbf{v}_1 - 1\mathbf{v}_2 + \frac{1}{2}\mathbf{v}_3$，移項成齊次組合時應為 $\mathbf{v}_2 - \frac{1}{2}\mathbf{v}_3 + \mathbf{v}_4 = \mathbf{0}$。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.det.det"><summary>行列式性質與計算</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p><strong>行列式（determinant）</strong>將每個 $n\times n$ 實方陣 $A$ 對應到單一純量 $\det(A)$，幾何上 $|\det(A)|$ 等於由 $A$ 的列（或行）向量所張成 $n$ 維平行多面體的體積，符號表示定向（orientation）；$A$ 為<strong>非奇異／可逆</strong>的充要條件為 <strong>$\det(A) \neq 0$</strong>（等價於 $\operatorname{rank}(A) = n$）。</p></li>
+<li><p>行列式對<strong>每一列（或每一行）分別具有多重線性性（multilinearity）</strong>與<strong>交替性（alternating）</strong>：交換任意兩列（或兩行）使行列式<strong>變號</strong>（$\times (-1)$）；將單一列乘以常數 $c$ 使行列式乘以 $c$（因此整個 $n \times n$ 矩陣乘以常數 $c$ 時，<strong>$\det(cA) = c^n \det(A)$</strong>！）；將一列的倍數加到另一列（列倍加運算）<strong>完全不改變行列式</strong>。</p></li>
+<li><p>行列式對矩陣乘法具保乘性：<strong>$\det(AB) = \det(A)\det(B)$</strong>，且滿足轉置不變性 $\det(A^T) = \det(A)$、可逆時滿足 $\det(A^{-1}) = 1/\det(A)$ 與相似不變性 $\det(P^{-1} A P) = \det(A)$；但對加法<strong>絕無分配律</strong>（一般 $\det(A + B) \neq \det(A) + \det(B)$）。</p></li>
+<li><p><strong>拉普拉斯餘因子展開（cofactor expansion）</strong>可沿任意一列或一行展開。選零元素多者可省計算。沿第 $i$ 列（row）展開得 $\det(A) = \sum_{j=1}^{n} a_{ij} C_{ij}$（其中 $C_{ij} = (-1)^{i+j} M_{ij}$，$M_{ij}$ 為刪去第 $i$ 列第 $j$ 行後的子行列式）；伴隨矩陣（adjugate / classical adjoint）$\operatorname{adj}(A) = [C_{ij}]^T$ 滿足 $A \cdot \operatorname{adj}(A) = \det(A) I$，由此導出 <strong>Cramer 法則</strong>：當 $\det(A) \neq 0$ 時，$A\mathbf{x} = \mathbf{b}$ 的唯一解為 $x_j = \frac{\det(A_j(\mathbf{b}))}{\det(A)}$（$A_j(\mathbf{b})$ 為將 $A$ 第 $j$ 行換成 $\mathbf{b}$ 的矩陣）。</p></li>
+<li><p>利用特徵值或分塊結構可免去繁瑣展開：<strong>奇數階反對稱矩陣</strong>（$A^T = -A$，$n$ 為奇數）的行列式恆為 <strong>$0$</strong>（因 $\det(A) = \det(A^T) = \det(-A) = (-1)^n \det(A) = -\det(A)$）；三角矩陣與分塊三角矩陣的行列式直接等於對角元素（或對角分塊行列式）之乘積。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>行列式核心代數性質速查表（設 $A, B$ 為 $n \times n$ 方陣，$c$ 為純量，次方 $k\ge1$。反矩陣公式要求 $A$ 可逆）：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">運算 / 性質</th><th scope="col">公式</th><th scope="col">常見陷阱備註</th></tr></thead><tbody><tr><td>純量倍整張矩陣</td><td>$\det(cA) = c^n \det(A)$</td><td>是 <strong>$c^n$</strong></td></tr><tr><td>乘積與次方</td><td>$\det(AB) = \det(A)\det(B)$，$\det(A^k) = (\det A)^k$</td><td>注意 一般無 $\det(A+B)=\det A+\det B$</td></tr><tr><td>轉置與反矩陣</td><td>$\det(A^T) = \det(A)$，$\det(A^{-1}) = (\det A)^{-1}$</td><td>$\det(\operatorname{adj}(A)) = (\det A)^{n-1}$</td></tr><tr><td>相似變換</td><td>$\det(P^{-1} A P) = \det(A)$</td><td>相似矩陣行列式必相等</td></tr><tr><td>基本列運算</td><td>交換兩列 $\times (-1)$；列乘 $c$ $\times c$；列倍加 $\times 1$</td><td>列倍加完全不變</td></tr><tr><td>正交矩陣 $Q$</td><td>$\det(Q) = \pm 1$</td><td>由 $Q^T Q = I \Rightarrow (\det Q)^2 = 1$</td></tr><tr><td>奇數階反對稱矩陣</td><td>$A^T = -A$ 且 $n$ 奇數 $\implies \det(A) = 0$</td><td>偶數階反對稱行列式未必為 $0$</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>特殊矩陣行列式公式</strong>：</p>
+<ol start="1">
+<li><p><strong>分塊三角矩陣與 Schur 補公式</strong>（對角方塊 $A,D$ 是方陣）： $$\det\begin{bmatrix} A &amp; B \\ 0 &amp; D \end{bmatrix} = \det(A)\det(D), \qquad \det\begin{bmatrix} A &amp; B \\ C &amp; D \end{bmatrix} = \det(A)\det(D - C A^{-1} B) \text{（若 } A \text{ 可逆）}$$ 特別地，當 $A, B, C, D$ 為同階方陣且 $CD = DC$ 時，$\det\begin{bmatrix} A &amp; B \\ C &amp; D \end{bmatrix} = \det(AD - BC)$；對稱反對角分塊 $\begin{bmatrix} 0 &amp; B \\ C &amp; 0 \end{bmatrix}$（$B, C$ 皆 $k \times k$）行列式為 $(-1)^{k^2} \det(B)\det(C) = (-1)^k \det(B)\det(C)$。</p></li>
+<li><p><strong>對角為 $a$、其餘全為 $b$ 的 $n \times n$ 矩陣</strong> $M = (a - b)I + b J$（$J$ 為全 $1$ 矩陣，特徵值為 $n$ 與 $n-1$ 個 $0$）： $$\det(M) = \big(a + (n - 1)b\big)(a - b)^{n-1}$$ （例如對角為 $x$、其餘全為 $1$ 時，行列式為 $(x + n - 1)(x - 1)^{n-1}$！）</p></li>
+<li><p><strong>范德蒙行列式（Vandermonde determinant）</strong>：第 $i$ 列為 $[1, x_i, x_i^2, \dots, x_i^{n-1}]$ 的 $n \times n$ 矩陣行列式為 $\prod_{1 \le i &lt; j \le n} (x_j - x_i)$。</p></li>
+<li><p><strong>三對角（tridiagonal）對稱矩陣</strong>（對角全 $d$、次對角全 $c$）：設 $D_n$ 為 $n$ 階行列式，$D_0=1$，滿足二階遞迴 $D_n = d D_{n-1} - c^2 D_{n-2}$（$D_1 = d, D_2 = d^2 - c^2$）；例如對角全 $0$、次對角全 $1$ 時 $D_n = -D_{n-2}$，故所有奇數階皆為 $0$、偶數階為 $(-1)^{n/2}$！</p></li>
+</ol></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>「單一列乘 $c$」和「整個矩陣乘 $c$」的差別在：把單一列乘上 $c$，行列式只乘一次 $c$；但把整個 $n \times n$ 矩陣乘上 $c$（即 $cA$），等於把全部 $n$ 列各乘一次 $c$，因此行列式會乘上 <strong>$c^n$</strong>！算 $\det(-A)$ 時亦為 $(-1)^n \det(A)$，偶數階不變號、奇數階變號。</p></li>
+<li><p>「各列線性組合後的新矩陣」倍率計算的差別在：若新矩陣的各列為原矩陣列的線性組合，可將其寫成左乘轉換矩陣 $B = E A$，則恆有 $\det(B)=\det(E)\det(A)$。若 $\det(A)\ne0$，兩者比值為 $\det(E)$！例如把三列換成 $[R_1 + R_2,\; R_2 + R_3,\; R_3 + R_1]$，轉換矩陣 $E = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{bmatrix}$ 的 $\det(E) = 2$，故新行列式為 $2\det(A)$（切勿憑直覺亂猜加起來不變！）。</p></li>
+<li><p>「列倍加 $R_i \leftarrow R_i + c R_j$」和「將同一列加給自己 $R_i \leftarrow R_i + c R_i$」的差別在：把<strong>另一列</strong>的倍數加到第 $i$ 列，行列式完全不變；但把第 $i$ 列自己加給自己（變成 $(1+c)R_i$）是純量縮放，行列式會乘上 $(1+c)$。</p></li>
+<li><p>「$\det(A) = 0$」對應線性系統解的個數差別：$\det(A) = 0$ 代表矩陣奇異（$\operatorname{rank}(A) &lt; n$），此時齊次系統 $A\mathbf{x} = \mathbf{0}$ 必有<strong>無窮多解</strong>；但非齊次系統 $A\mathbf{x} = \mathbf{b}$ 則可能是<strong>無解</strong>或<strong>無窮多解</strong>（視增廣矩陣秩而定），絕不會有唯一解。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>計算 $4 \times 4$ 或 $5 \times 5$ 數值矩陣行列式（整數矩陣或許多零元素）</strong>　切忌直接硬展開！第一步掃描有沒有<strong>兩列／兩行相同或成比例</strong>或<strong>奇數階反對稱</strong>（立刻判 $0$）；第二步優先找含最多 <code>0</code> 的列或行做<strong>列倍加消去</strong>（保持行列式不變，只剩單一非零元再降階餘因子展開）；若為全對角 $a$ 其餘全 $b$，直接套公式 $(a + (n-1)b)(a - b)^{n-1}$ 求值。若對角、上次對角、下次對角分別固定為 $a,b,c$，設 $D_0=1,D_1=a$，以 $D_n=aD_{n-1}-bcD_{n-2}$ 推到所需階數。若題目只求模 $m$ 的餘數，途中可對 $m$ 取餘。使用除法前先確認除數在模 $m$ 下有反元素。</p></li>
+<li><p><strong>求變形後矩陣的行列式（如 $\det(2 A^T B^{-1})$ 或列重組）</strong>　把所有係數與矩陣逐一拆出——$\det(2 A^T B^{-1}) = 2^n \cdot \det(A) / \det(B)$；遇列線性組合 $R&#x27;_i = \sum e_{ij} R_j$ 直接寫出係數矩陣 $E$ 算 $\det(E) \cdot \det(A)$。</p></li>
+<li><p><strong>求 $a$ 的冪次對稱矩陣（如 $a^{|i-j|}$）的特徵值乘積</strong>　特徵值乘積即為行列式 $\det(A)$！針對 Kac–Murdock–Szegő 矩陣 $A_{ij} = a^{|i-j|}$，由底向上依序執行列倍加 $R_k \leftarrow R_k - a R_{k-1}$（$k = n, n-1, \dots, 2$），可瞬間化為上三角矩陣，主對角線元素變為 $1, 1-a^2, 1-a^2, \dots, 1-a^2$，因此行列式（特徵值乘積）精確等於 <strong>$(1 - a^2)^{n-1}$</strong>！</p></li>
+<li><p><strong>解分塊矩陣行列式為零的參數方程</strong>　優先對區塊做區塊列倍加消成區塊上三角（或套用 Schur 補 $\det(A)\det(D - CA^{-1}B) = 0$，若方塊同階且 $CD=DC$，可用 $\det(AD - BC) = 0$），再分解出參數解。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.det.det-1" data-solution-id="la.det.det-1">
+  <h4>行列式性質與計算</h4>
+  <p class="provenance">臺大 110 學年 · 題號 8 · 10 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>求解下列 $5 \times 5$ 分塊對角矩陣（block diagonal matrix）行列式方程式中的所有 $t$ 值：</p>
+<p>$$\det\begin{bmatrix}
+3 - t &amp; 2 &amp; 0 &amp; 0 &amp; 0 \\
+1 &amp; 4 - t &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 3 - t &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1 &amp; 3 - t &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 4 - t
+\end{bmatrix} = 0$$</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>利用分塊對角矩陣的行列式性質拆解</strong>： 題目矩陣為由三個對角方塊組成的分塊對角矩陣 $\operatorname{diag}(B_1, B_2, B_3)$，其中： $$B_1 = \begin{bmatrix} 3 - t &amp; 2 \\ 1 &amp; 4 - t \end{bmatrix}, \qquad B_2 = \begin{bmatrix} 3 - t &amp; 1 \\ 1 &amp; 3 - t \end{bmatrix}, \qquad B_3 = \begin{bmatrix} 4 - t \end{bmatrix}$$ 分塊對角矩陣的行列式等於各對角方塊行列式的乘積： $$\det(M) = \det(B_1) \cdot \det(B_2) \cdot \det(B_3)$$</p></li>
+<li><p><strong>分別計算三個對角方塊的行列式並因式分解</strong>：</p>
+<ul>
+<li><p><strong>第一塊 $B_1$</strong>： $$\det(B_1) = (3 - t)(4 - t) - 2 \cdot 1 = t^2 - 7t + 12 - 2 = t^2 - 7t + 10 = (t - 2)(t - 5)$$</p></li>
+<li><p><strong>第二塊 $B_2$</strong>： $$\det(B_2) = (3 - t)^2 - 1^2 = \big((3 - t) - 1\big)\big((3 - t) + 1\big) = (2 - t)(4 - t) = (t - 2)(t - 4)$$</p></li>
+<li><p><strong>第三塊 $B_3$</strong>： $$\det(B_3) = 4 - t = -(t - 4)$$</p></li>
+</ul></li>
+<li><p><strong>合併並求解方程式</strong>： $$\det(M) = -(t - 2)^2 (t - 4)^2 (t - 5) = 0$$ 令每一因式為零，即得所有解： $$t = 2,\quad 4,\quad 5$$ （若計入重數，五個根依序為 $2, 2, 4, 4, 5$。）</p></li>
+</ol><h4>答案</h4><p>$t = 2,\ 4,\ 5$（計入重數為 $2, 2, 4, 4, 5$）。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>展開 $B_1$ 行列式時忘記減去副對角線乘積 $2$</strong>：誤把 $\det(B_1)$ 算成 $(3 - t)(4 - t)$ 而錯得根 $3, 4$，忽略了非零的 $(1,2)$ 與 $(2,1)$ 元素。</p></li>
+<li><p><strong>將整個 $5 \times 5$ 矩陣強行展開而非利用分塊結構</strong>：不僅耗時且容易算錯正負號；先辨識出分塊對角結構即可直接拆成兩個 $2 \times 2$ 與一個 $1 \times 1$ 行列式相乘。</p></li>
+<li><p><strong>漏寫最後的 $1 \times 1$ 方塊 $4 - t$</strong>：本題中 $4$ 剛好也是 $B_2$ 的根，但若題目改成其他數值時遺漏 $B_3$ 就會少掉一個根，解題時務必檢查所有對角區塊。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.det.det-2" data-solution-id="la.det.det-2">
+  <h4>行列式性質與計算</h4>
+  <p class="provenance">中興 113 學年 · 題號 12 · 10 分 · 未提供公開連結</p>
+  <div class="markdown exercise-question"><p>計算下列 $5 \times 5$ 實矩陣的行列式（determinant）：</p>
+<p>$$A = \begin{bmatrix}
+3 &amp; 4 &amp; 0 &amp; 0 &amp; 0 \\
+2 &amp; 5 &amp; 0 &amp; 0 &amp; 0 \\
+0 &amp; -9 &amp; 2 &amp; 0 &amp; 0 \\
+4 &amp; 5 &amp; 0 &amp; 6 &amp; -7 \\
+-2 &amp; 0 &amp; -6 &amp; -13 &amp; 16
+\end{bmatrix}$$</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>觀察矩陣 $A$ 的右上半部有大量零元素，整體呈現<strong>分塊下三角矩陣（block lower triangular matrix）</strong>結構：</p>
+<p>$$A = \left[\begin{array}{cc|c|cc}
+3 &amp; 4 &amp; 0 &amp; 0 &amp; 0 \\
+2 &amp; 5 &amp; 0 &amp; 0 &amp; 0 \\
+\hline
+0 &amp; -9 &amp; 2 &amp; 0 &amp; 0 \\
+\hline
+4 &amp; 5 &amp; 0 &amp; 6 &amp; -7 \\
+-2 &amp; 0 &amp; -6 &amp; -13 &amp; 16
+\end{array}\right] = \begin{bmatrix}
+B_1 &amp; O &amp; O \\
+* &amp; B_2 &amp; O \\
+* &amp; * &amp; B_3
+\end{bmatrix}$$</p>
+<p>其中三個對角方塊分別為： $$B_1 = \begin{bmatrix} 3 &amp; 4 \\ 2 &amp; 5 \end{bmatrix}, \qquad B_2 = \begin{bmatrix} 2 \end{bmatrix}, \qquad B_3 = \begin{bmatrix} 6 &amp; -7 \\ -13 &amp; 16 \end{bmatrix}$$</p>
+<p>由分塊三角矩陣（block triangular matrix）的行列式定理，下三角非對角區塊的元素（如 $-9, 4, 5, -2, -6$）皆不影響行列式的值，整體行列式即為各對角方塊行列式的乘積： $$\det(A) = \det(B_1) \cdot \det(B_2) \cdot \det(B_3)$$</p>
+<p>分別計算各塊行列式：</p>
+<ol start="1">
+<li><p>$\det(B_1) = 3 \times 5 - 4 \times 2 = 15 - 8 = 7$</p></li>
+<li><p>$\det(B_2) = 2$</p></li>
+<li><p>$\det(B_3) = 6 \times 16 - (-7)(-13) = 96 - 91 = 5$</p></li>
+</ol>
+<p>相乘即得： $$\det(A) = 7 \times 2 \times 5 = 70$$</p><h4>答案</h4><p>$\det(A) = 70$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>計算 $\det(B_3)$ 時負負得正的符號搞錯</strong>：$(-7)(-13) = +91$，因此 $\det(B_3) = 96 - 91 = 5$；若多帶一個負號算成 $96 + 91 = 187$ 就會得到錯誤結果。</p></li>
+<li><p><strong>未辨識分塊下三角結構而硬做 $5 \times 5$ 高斯消去或餘因子展開</strong>：雖然逐步沿第 $3$ 列或前兩列展開也能算出同樣答案，但先切出 $2 \times 2$、$1 \times 1$、$2 \times 2$ 分塊下三角結構可立即消除左下角所有干擾數字。</p></li>
+<li><p><strong>誤把分塊下三角當成「對角線元素直接相乘」</strong>：只有當每個對角塊都是 $1 \times 1$（真正的三角矩陣）時才等於主對角線乘積；這裡 $B_1$ 與 $B_3$ 皆為 $2 \times 2$ 非三角方塊，必須分別算出其 $2 \times 2$ 行列式（$7$ 與 $5$），而非只乘 $3 \times 5 \times 2 \times 6 \times 16$。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.ortho.inner"><summary>內積、正交性與正交算子</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p>實向量空間 $V$ 上的<strong>內積（inner product）</strong> $\langle \mathbf{u}, \mathbf{v} \rangle$ 是滿足下列三項條件的雙變數實值函數：(1) <strong>對稱性</strong> $\langle \mathbf{u}, \mathbf{v} \rangle = \langle \mathbf{v}, \mathbf{u} \rangle$（在複內積空間中，內積取複值，並改用<strong>共軛對稱</strong> $\langle \mathbf{u}, \mathbf{v} \rangle = \overline{\langle \mathbf{v}, \mathbf{u} \rangle}$）；(2) <strong>第一變數線性性</strong> $\langle a\mathbf{u} + b\mathbf{w}, \mathbf{v} \rangle = a\langle \mathbf{u}, \mathbf{v} \rangle + b\langle \mathbf{w}, \mathbf{v} \rangle$；(3) <strong>正定性（positive-definiteness）</strong>：對所有 $\mathbf{u}$ 有 $\langle \mathbf{u}, \mathbf{u} \rangle \ge 0$，且 <strong>$\langle \mathbf{u}, \mathbf{u} \rangle = 0 \iff \mathbf{u} = \mathbf{0}$</strong>（常見非內積陷阱就是帶負號係數或只看導數導致非零常數多項式範數為 $0$！）。</p></li>
+<li><p>由內積誘導的範數為 $\|\mathbf{u}\| = \sqrt{\langle \mathbf{u}, \mathbf{u} \rangle}$，滿足<strong>柯西－舒瓦茨不等式（Cauchy–Schwarz）</strong> $|\langle \mathbf{u}, \mathbf{v} \rangle| \le \|\mathbf{u}\|\|\mathbf{v}\|$ 與<strong>畢氏定理（Pythagorean Theorem）</strong>：在實內積空間中，$\mathbf{u} \perp \mathbf{v} \iff \|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2$（且 $\|\mathbf{u} - \mathbf{v}\| = \|\mathbf{u} + \mathbf{v}\| \iff \mathbf{u} \perp \mathbf{v}$）。</p></li>
+<li><p>任何<strong>不含零向量</strong>的正交集合（orthogonal set，任兩相異向量內積為 $0$）必為<strong>線性獨立</strong>；若進一步每個向量皆為單位長度（$\|\mathbf{q}_i\| = 1$），稱為<strong>單範正交集合（orthonormal set）</strong>。相對於單範正交基底 $\{\mathbf{q}_1, \dots, \mathbf{q}_n\}$，任意向量 $\mathbf{v}$ 的展開係數（<strong>傅立葉係數，Fourier coefficients</strong>）無須解聯立方程，直接由內積求得：$\mathbf{v} = \sum_{i=1}^{n} \langle \mathbf{v}, \mathbf{q}_i \rangle \mathbf{q}_i$。</p></li>
+<li><p><strong>Gram–Schmidt 正交化程序</strong>可將任意線性獨立向量組 $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ 逐步轉為張成相同前綴子空間的單範正交基底 $\{\mathbf{q}_1, \dots, \mathbf{q}_k\}$，矩陣形式即為 <strong>單範正交因子與上三角因子分解（QR 分解）</strong> $A = QR$（此處 $A$ 的各行（column）線性獨立，$Q$ 各行單範正交，$R$ 為對角元皆正的可逆上三角矩陣）。</p></li>
+<li><p><strong>正交矩陣（orthogonal matrix，$Q^T Q = Q Q^T = I$，複空間對應么正矩陣 unitary matrix $U^*U=I$，$U^*$ 表共軛轉置）</strong>是維持內積、長度與夾角不變的等距線性算子：$\|Q\mathbf{x}\| = \|\mathbf{x}\|$、$\langle Q\mathbf{x}, Q\mathbf{y} \rangle = \langle \mathbf{x}, \mathbf{y} \rangle$，且 $Q^{-1} = Q^T$、$\det(Q) = \pm 1$（么正矩陣 $|\det U| = 1$）、所有特徵值模長恆為 $1$（$|\lambda| = 1$）；正交矩陣的乘積、反矩陣與轉置皆仍為正交矩陣（構成正交群 $O(n)$）。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>常見標準內積與一般內積之 <strong>Gram 矩陣</strong>：</p>
+<ul>
+<li><p>歐幾里得內積：$\langle \mathbf{x}, \mathbf{y} \rangle = \mathbf{x}^T \mathbf{y}$；加權內積：$\langle \mathbf{x}, \mathbf{y} \rangle = \mathbf{x}^T W \mathbf{y}$（成為合法內積 $\iff W$ 為<strong>對稱正定矩陣</strong>；單位圓 $\|\mathbf{x}\|_W = 1$ 即橢圓 $\mathbf{x}^T W \mathbf{x} = 1$）。</p></li>
+<li><p>矩陣 Frobenius 內積：$\langle A, B \rangle = \operatorname{tr}(A^T B) = \sum_{i,j} a_{ij} b_{ij}$（複矩陣為 $\operatorname{tr}(B^* A)$）。</p></li>
+<li><p>實連續函數／實多項式在 $a&lt;b$ 上的積分內積：$\langle f, g \rangle = \int_a^b f(x) g(x)\,dx$。</p></li>
+<li><p>實內積對有序基底 $\mathcal{B} = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}$ 的 <strong>Gram 矩陣</strong> $G$：第 $(i, j)$ 元為 $G_{ij} = \langle \mathbf{b}_i, \mathbf{b}_j \rangle$，滿足 $\langle \mathbf{u}, \mathbf{v} \rangle = [\mathbf{u}]_{\mathcal{B}}^T G [\mathbf{v}]_{\mathcal{B}}$（實內積時 $G$ 必對稱正定）。</p></li>
+</ul></li>
+<li><p><strong>Gram–Schmidt 正交化公式</strong>（輸入線性獨立向量 $\mathbf{v}_1, \dots, \mathbf{v}_k$）： $$\mathbf{u}_1 = \mathbf{v}_1, \qquad \mathbf{u}_j = \mathbf{v}_j - \sum_{i=1}^{j-1} \frac{\langle \mathbf{v}_j, \mathbf{u}_i \rangle}{\langle \mathbf{u}_i, \mathbf{u}_i \rangle}\,\mathbf{u}_i, \qquad \mathbf{q}_j = \frac{\mathbf{u}_j}{\|\mathbf{u}_j\|}$$</p></li>
+<li><p><strong>在實內積採標準內積時，構造把單位向量 $\mathbf{u}$ 映到另一單位向量 $\mathbf{v}$ 的正交算子（Householder 鏡射法）</strong>：</p>
+<ul>
+<li><p>若 $\mathbf{u} = \mathbf{v}$，取 $H = I$；若 $\mathbf{u} \neq \mathbf{v}$，令鏡射法向量 $\mathbf{w} = \mathbf{u} - \mathbf{v} \neq \mathbf{0}$，定義 Householder 矩陣： $$H = I - 2\frac{\mathbf{w}\mathbf{w}^T}{\mathbf{w}^T \mathbf{w}}$$ 則 $H$ 對稱、正交（$H^T = H = H^{-1}$）、$\det(H) = -1$，且精確滿足 $H\mathbf{u} = \mathbf{v}$ 與 $H\mathbf{v} = \mathbf{u}$！</p></li>
+</ul></li>
+<li><p>正交補空間 $W^\perp = \{\mathbf{x} \in V \mid \langle \mathbf{x}, \mathbf{w} \rangle = 0,\; \forall \mathbf{w} \in W\}$ 必為子空間，且當 $W$ 是有限維內積空間 $V$ 的子空間時，滿足： $$V = W \oplus W^\perp, \qquad \dim(W) + \dim(W^\perp) = \dim(V), \qquad (W^\perp)^\perp = W$$</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>「正交集合（orthogonal set）」是否必線性獨立和「是否含零向量」的差別在：零向量 $\mathbf{0}$ 與任何向量都正交，若正交集合<strong>包含零向量</strong>則立刻線性相依！唯有「<strong>由非零向量組成</strong>的正交集合（或單範正交集合，因單位向量絕非零向量）」才必然線性獨立。</p></li>
+<li><p>「各行向量單範正交的長方形矩陣 $Q$（$m \times n, m &gt; n$）」和「正交方陣（$n \times n$）」的差別在：長方形矩陣 $Q$ 雖滿足 $Q^T Q = I_n$，但 $Q Q^T$ 是 $m \times m$ 的投影矩陣而非 $I_m$，且稱「正交矩陣（orthogonal matrix）」嚴格定義要求為<strong>方陣</strong>（才同時滿足 $Q^T Q = Q Q^T = I$ 與 $Q^{-1} = Q^T$）。</p></li>
+<li><p>「在 $\mathbb{R}^3$ 補齊第三個單位正交向量」的選擇數差別：給定兩個單範正交向量 $\mathbf{q}_1, \mathbf{q}_2 \in \mathbb{R}^3$，與兩者同時正交的方向是唯一的一條法線（可由外積 $\mathbf{q}_1 \times \mathbf{q}_2$ 求得），單位化後有正負兩個相反方向（$+\mathbf{q}_1 \times \mathbf{q}_2$ 與 $-\mathbf{q}_1 \times \mathbf{q}_2$），故恰有 <strong>$2$ 種選擇</strong>（一個使 $\det Q = +1$ 右手系，另一個使 $\det Q = -1$ 左手系）。</p></li>
+<li><p>檢查雙線性式是否為合法內積時的「對稱性」和「正定性」陷阱：例如 $\langle \mathbf{x}, \mathbf{y} \rangle = x_1 y_1 - x_2 y_2$ 滿足對稱與線性，但取 $\mathbf{x} = (0, 1)$ 得 $-1 &lt; 0$ 違反正定性；又如 $\langle p, q \rangle = \int_0^1 p&#x27;(x) q&#x27;(x)\,dx$ 雖恆 $\ge 0$，但取非零常數多項式 $p(x) = 1$ 得 $0$，違反「$\langle p, p \rangle = 0 \iff p = 0$」，故兩者皆<strong>不是</strong>內積！</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>檢驗給定公式是否為內積（向量、矩陣或積分式）</strong>　依序檢驗三關——(1) 對稱性（換 $u, v$ 結果是否不變；注意 $\operatorname{tr}(A^T B) = \operatorname{tr}(B^T A)$ 對稱，但 $\operatorname{tr}(AB)$ 不正定！）；(2) 線性性（固定第二個向量，用加法與純量乘法的等式驗證第一變數）；(3) 正定性（嘗試找讓 $\langle u, u \rangle \le 0$ 的<strong>非零</strong>反例，如負號座標、常數多項式使導數為零、反對稱矩陣使 $\operatorname{tr}(A^2) &lt; 0$）。</p></li>
+<li><p><strong>求多項式空間積分內積的 Gram 矩陣與傅立葉係數</strong>　以標準基底 $\{1, x, x^2, \dots\}$ 逐格計算 $G_{ij} = \int_a^b x^{i-1} x^{j-1}\,dx$（注意對稱性 $G_{ij} = G_{ji}$ 可省一半計算量）；求 $f$ 沿正交多項式（未必單位化）$\{p_0, p_1, \dots\}$ 的展開係數（傅立葉係數），套用 $c_k = \frac{\langle f, p_k \rangle}{\langle p_k, p_k \rangle}$（若 $p_k$ 未單位化，<strong>必須除以 $\|p_k\|^2 = \langle p_k, p_k \rangle$</strong>！）。</p></li>
+<li><p><strong>求同時正交於兩三維向量的向量或構造單位正交基底</strong>　對 $\mathbb{R}^3$ 中兩線性獨立向量 $\mathbf{u}, \mathbf{v}$，直接算外積 $\mathbf{u} \times \mathbf{v}$ 立刻得同時正交向量（或解 $2 \times 3$ 齊次系統找零空間），除以長度得 $\pm\mathbf q_3$ 兩個單位向量。若要組成單範正交基底，還須將前兩個向量正交化與單位化。</p></li>
+<li><p><strong>證明正交矩陣運算性質（如 $(Q_1 Q_2)^{-1}$ 仍正交）</strong>　只需驗證 $M^T M = I$！設 $M = (Q_1 Q_2)^{-1} = Q_2^{-1} Q_1^{-1} = Q_2^T Q_1^T$，則 $M^T M = (Q_1 Q_2)(Q_2^T Q_1^T) = Q_1 (Q_2 Q_2^T) Q_1^T = Q_1 I Q_1^T = I$，簡潔一行得證。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.ortho.inner-1" data-solution-id="la.ortho.inner-1">
+  <h4>內積、正交性與正交算子</h4>
+  <p class="provenance">臺大 114 學年 · 題號 8(A) · 10 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設實內積空間 $V = P_3(\mathbb{R})$（次數不超過 $3$ 的實係數多項式空間）配備如下積分內積（inner product）：</p>
+<p>$$\langle f, g \rangle = \int_{-1}^{1} f(x) g(x)\,dx$$</p>
+<p>令 $\mathcal{B} = \{1, x, x^2, x^3\}$ 為 $V$ 的標準有序基底，且對任意 $f, g \in V$，以 $[f]$ 與 $[g]$ 分別表示它們相對於基底 $\mathcal{B}$ 的座標行向量。請找出 $4 \times 4$ 的格拉姆矩陣（Gram matrix）$A$，使得對所有 $f, g \in V$ 皆滿足：</p>
+<p>$$\langle f, g \rangle = [f]^T A [g]$$</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><ol start="1">
+<li><p><strong>利用內積的雙線性與基底定義格拉姆矩陣元素</strong>： 令基底元素為 $e_k(x) = x^k$（$k = 0, 1, 2, 3$）。對任意 $f(x) = \sum_{i=0}^{3} c_i x^i$ 與 $g(x) = \sum_{j=0}^{3} d_j x^j$，由內積之雙線性： $$\langle f, g \rangle = \sum_{i=0}^{3} \sum_{j=0}^{3} c_i d_j \langle x^i, x^j \rangle = [f]^T A [g]$$ 因此矩陣 $A$（列與行以 $i, j \in \{0, 1, 2, 3\}$ 編號）的 $(i, j)$ 元素即為： $$A_{i, j} = \langle x^i, x^j \rangle = \int_{-1}^{1} x^{i+j}\,dx$$</p></li>
+<li><p><strong>計算各次冪在對稱區間 $[-1, 1]$ 上的定積分</strong>： 對於非負整數 $m = i + j$： $$\int_{-1}^{1} x^m\,dx = \left[\frac{x^{m+1}}{m+1}\right]_{-1}^{1} = \frac{1 - (-1)^{m+1}}{m+1} = \begin{cases} \dfrac{2}{m + 1}, &amp; \text{若 } m \text{ 為偶數} \\[8pt] 0, &amp; \text{若 } m \text{ 為奇數} \end{cases}$$</p>
+<p>列出所有需要的積分值：</p>
+<ul>
+<li><p>$m = 0$：$\int_{-1}^{1} 1\,dx = 2$</p></li>
+<li><p>$m = 1$：$\int_{-1}^{1} x\,dx = 0$</p></li>
+<li><p>$m = 2$：$\int_{-1}^{1} x^2\,dx = \dfrac{2}{3}$</p></li>
+<li><p>$m = 3$：$\int_{-1}^{1} x^3\,dx = 0$</p></li>
+<li><p>$m = 4$：$\int_{-1}^{1} x^4\,dx = \dfrac{2}{5}$</p></li>
+<li><p>$m = 5$：$\int_{-1}^{1} x^5\,dx = 0$</p></li>
+<li><p>$m = 6$：$\int_{-1}^{1} x^6\,dx = \dfrac{2}{7}$</p></li>
+</ul></li>
+<li><p><strong>填入 $4 \times 4$ 格拉姆矩陣 $A$</strong>： $$A = \begin{bmatrix}
+   \langle 1, 1 \rangle &amp; \langle 1, x \rangle &amp; \langle 1, x^2 \rangle &amp; \langle 1, x^3 \rangle \\
+   \langle x, 1 \rangle &amp; \langle x, x \rangle &amp; \langle x, x^2 \rangle &amp; \langle x, x^3 \rangle \\
+   \langle x^2, 1 \rangle &amp; \langle x^2, x \rangle &amp; \langle x^2, x^2 \rangle &amp; \langle x^2, x^3 \rangle \\
+   \langle x^3, 1 \rangle &amp; \langle x^3, x \rangle &amp; \langle x^3, x^2 \rangle &amp; \langle x^3, x^3 \rangle
+   \end{bmatrix}
+   = \begin{bmatrix}
+   2 &amp; 0 &amp; \frac{2}{3} &amp; 0 \\[4pt]
+   0 &amp; \frac{2}{3} &amp; 0 &amp; \frac{2}{5} \\[4pt]
+   \frac{2}{3} &amp; 0 &amp; \frac{2}{5} &amp; 0 \\[4pt]
+   0 &amp; \frac{2}{5} &amp; 0 &amp; \frac{2}{7}
+   \end{bmatrix}$$</p>
+<p>（檢驗：$A$ 為實對稱正定漢克爾矩陣（Hankel matrix），符合內積的對稱性與正定性。）</p></li>
+</ol><h4>答案</h4><p>$$A = \begin{bmatrix}
+2 &amp; 0 &amp; \dfrac{2}{3} &amp; 0 \\[8pt]
+0 &amp; \dfrac{2}{3} &amp; 0 &amp; \dfrac{2}{5} \\[8pt]
+\dfrac{2}{3} &amp; 0 &amp; \dfrac{2}{5} &amp; 0 \\[8pt]
+0 &amp; \dfrac{2}{5} &amp; 0 &amp; \dfrac{2}{7}
+\end{bmatrix}$$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤將積分區間算成 $[0, 1]$ 而得到希爾伯特矩陣（Hilbert matrix）</strong>：在 $[0, 1]$ 上積分為 $\frac{1}{i+j+1}$，但本題區間為對稱區間 $[-1, 1]$，奇數次冪積分為 $0$、偶數次冪積分為 $\frac{2}{i+j+1}$。</p></li>
+<li><p><strong>漏寫下限 $-1$ 導致偶數次冪少乘 $2$</strong>：計算 $\int_{-1}^{1} x^{2k}\,dx$ 時忘記減去下限 $\frac{(-1)^{2k+1}}{2k+1} = -\frac{1}{2k+1}$，誤寫成 $\frac{1}{2k+1}$ 而少了一倍。</p></li>
+<li><p><strong>把 $P_3(\mathbb{R})$ 維度誤算為 $3$</strong>：次數不超過 $3$ 的多項式空間包含常數項 $1$ 到 $x^3$ 共 $4$ 個基底元素，因此格拉姆矩陣是 $4 \times 4$ 而非 $3 \times 3$。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.ortho.inner-2" data-solution-id="la.ortho.inner-2">
+  <h4>內積、正交性與正交算子</h4>
+  <p class="provenance">臺師大 115 學年 · 題號 4 · 12 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=6F89C03C-DDE6-747B-19E0-14EA13F9E4B3&amp;handle=8C4A477A-4E50-1B1D-26EA-5AF9D805FE51">原始來源</a></p>
+  <div class="markdown exercise-question"><p>在歐幾里得空間 $\mathbb{R}^3$ 中，給定兩個單位向量（unit vectors）：</p>
+<p>$$\mathbf{v} = \frac{1}{\sqrt{10}}\begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix}, \qquad \mathbf{w} = \frac{1}{\sqrt{5}}\begin{bmatrix} 0 \\ -2 \\ 1 \end{bmatrix}$$</p>
+<p>請構造一個 $\mathbb{R}^3$ 上的正交線性算子（orthogonal linear operator）$T : \mathbb{R}^3 \to \mathbb{R}^3$，使得 $T(\mathbf{v}) = \mathbf{w}$，並寫出其標準矩陣 $Q$（滿足 $Q^T Q = I_3$ 且 $Q\mathbf{v} = \mathbf{w}$）。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>構造正交算子使 $T(\mathbf{v}) = \mathbf{w}$ 的最簡潔方法是將 $\mathbf{v}$ 與 $\mathbf{w}$ 分別擴充為 $\mathbb{R}^3$ 的兩組單範正交基底（orthonormal bases），再令 $T$ 將第一組基底逐一映至第二組基底。</p>
+<h5>步驟 1：將 $\mathbf{v}$ 擴充為 $\mathbb{R}^3$ 的單範正交基底 $\{\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3\}$</h5>
+<ol start="1">
+<li><p>取 $\mathbf{v}_1 = \mathbf{v} = \dfrac{1}{\sqrt{10}}\begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix}$（檢驗 $\|\mathbf{v}_1\| = \frac{\sqrt{9+1+0}}{\sqrt{10}} = 1$）。</p></li>
+<li><p>在 $xy$ 平面內取與 $\mathbf{v}_1$ 正交的單位向量： $$\mathbf{v}_2 = \frac{1}{\sqrt{10}}\begin{bmatrix} -1 \\ 3 \\ 0 \end{bmatrix}$$</p></li>
+<li><p>取同時垂直於 $\mathbf{v}_1$ 與 $\mathbf{v}_2$ 的單位向量（即 $z$ 軸方向）： $$\mathbf{v}_3 = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$$</p></li>
+</ol>
+<p>由此構成正交矩陣 $V = \begin{bmatrix} \mathbf{v}_1 &amp; \mathbf{v}_2 &amp; \mathbf{v}_3 \end{bmatrix} = \begin{bmatrix} \frac{3}{\sqrt{10}} &amp; -\frac{1}{\sqrt{10}} &amp; 0 \\ \frac{1}{\sqrt{10}} &amp; \frac{3}{\sqrt{10}} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$，滿足 $V^T V = I_3$。</p>
+<h5>步驟 2：將 $\mathbf{w}$ 擴充為 $\mathbb{R}^3$ 的單範正交基底 $\{\mathbf{w}_1, \mathbf{w}_2, \mathbf{w}_3\}$</h5>
+<ol start="1">
+<li><p>取 $\mathbf{w}_1 = \mathbf{w} = \dfrac{1}{\sqrt{5}}\begin{bmatrix} 0 \\ -2 \\ 1 \end{bmatrix}$（檢驗 $\|\mathbf{w}_1\| = \frac{\sqrt{0+4+1}}{\sqrt{5}} = 1$）。</p></li>
+<li><p>在 $yz$ 平面內取與 $\mathbf{w}_1$ 正交的單位向量： $$\mathbf{w}_2 = \frac{1}{\sqrt{5}}\begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}$$</p></li>
+<li><p>取同時垂直於 $\mathbf{w}_1$ 與 $\mathbf{w}_2$ 的單位向量（即 $x$ 軸方向）： $$\mathbf{w}_3 = \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}$$</p></li>
+</ol>
+<p>由此構成正交矩陣 $W = \begin{bmatrix} \mathbf{w}_1 &amp; \mathbf{w}_2 &amp; \mathbf{w}_3 \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 &amp; 1 \\ -\frac{2}{\sqrt{5}} &amp; \frac{1}{\sqrt{5}} &amp; 0 \\ \frac{1}{\sqrt{5}} &amp; \frac{2}{\sqrt{5}} &amp; 0 \end{bmatrix}$，滿足 $W^T W = I_3$。</p>
+<h5>步驟 3：計算正交矩陣 $Q = W V^T$</h5>
+<p>定義線性算子 $T(\mathbf{x}) = Q\mathbf{x}$，其中 $Q = W V^T$：</p>
+<ul>
+<li><p>因為兩個正交矩陣之乘積仍為正交矩陣，故 $Q^T Q = (V W^T)(W V^T) = V I_3 V^T = I_3$，$T$ 為正交算子。</p></li>
+<li><p>由於 $Q V = W V^T V = W$，比較第 $1$ 行即得 $Q \mathbf{v}_1 = \mathbf{w}_1$，即 $T(\mathbf{v}) = \mathbf{w}$。</p></li>
+</ul>
+<p>展開矩陣乘法（注意 $\frac{1}{\sqrt{5}}\cdot\frac{1}{\sqrt{10}} = \frac{1}{5\sqrt{2}} = \frac{\sqrt{2}}{10}$）： $$\begin{aligned}
+Q = W V^T &amp;= \begin{bmatrix}
+0 &amp; 0 &amp; 1 \\
+-\frac{2}{\sqrt{5}} &amp; \frac{1}{\sqrt{5}} &amp; 0 \\
+\frac{1}{\sqrt{5}} &amp; \frac{2}{\sqrt{5}} &amp; 0
+\end{bmatrix}
+\begin{bmatrix}
+\frac{3}{\sqrt{10}} &amp; \frac{1}{\sqrt{10}} &amp; 0 \\
+-\frac{1}{\sqrt{10}} &amp; \frac{3}{\sqrt{10}} &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix} \\
+&amp;= \begin{bmatrix}
+0 &amp; 0 &amp; 1 \\
+\frac{-6 - 1}{\sqrt{50}} &amp; \frac{-2 + 3}{\sqrt{50}} &amp; 0 \\
+\frac{3 - 2}{\sqrt{50}} &amp; \frac{1 + 6}{\sqrt{50}} &amp; 0
+\end{bmatrix}
+= \begin{bmatrix}
+0 &amp; 0 &amp; 1 \\
+-\frac{7\sqrt{2}}{10} &amp; \frac{\sqrt{2}}{10} &amp; 0 \\
+\frac{\sqrt{2}}{10} &amp; \frac{7\sqrt{2}}{10} &amp; 0
+\end{bmatrix}
+\end{aligned}$$</p>
+<h5>步驟 4：驗算</h5>
+<ol start="1">
+<li><p>正交性：$Q^T Q = I_3$（因 $(-\frac{7\sqrt{2}}{10})^2 + (\frac{\sqrt{2}}{10})^2 = \frac{98 + 2}{100} = 1$，且各行兩兩內積為 $0$）。</p></li>
+<li><p>映像驗證： $$Q\mathbf{v} = \begin{bmatrix} 0 &amp; 0 &amp; 1 \\ -\frac{7\sqrt{2}}{10} &amp; \frac{\sqrt{2}}{10} &amp; 0 \\ \frac{\sqrt{2}}{10} &amp; \frac{7\sqrt{2}}{10} &amp; 0 \end{bmatrix} \frac{1}{\sqrt{10}}\begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix} = \frac{\sqrt{2}}{10\sqrt{10}}\begin{bmatrix} 0 \\ -21 + 1 \\ 3 + 7 \end{bmatrix} = \frac{1}{10\sqrt{5}}\begin{bmatrix} 0 \\ -20 \\ 10 \end{bmatrix} = \frac{1}{\sqrt{5}}\begin{bmatrix} 0 \\ -2 \\ 1 \end{bmatrix} = \mathbf{w}$$</p></li>
+</ol>
+<p>（註：滿足題意的正交算子不唯一；亦可使用豪斯霍爾德鏡射矩陣 $H = I - 2\dfrac{(\mathbf{v}-\mathbf{w})(\mathbf{v}-\mathbf{w})^T}{\|\mathbf{v}-\mathbf{w}\|^2}$ 構造，同樣滿足 $H^T H = I$ 且 $H\mathbf{v} = \mathbf{w}$。）</p><h4>答案</h4><p>一個滿足 $T(\mathbf{v}) = \mathbf{w}$ 的正交算子為 $T(\mathbf{x}) = Q\mathbf{x}$，其中：</p>
+<p>$$Q = \begin{bmatrix}
+0 &amp; 0 &amp; 1 \\[4pt]
+-\dfrac{7\sqrt{2}}{10} &amp; \dfrac{\sqrt{2}}{10} &amp; 0 \\[8pt]
+\dfrac{\sqrt{2}}{10} &amp; \dfrac{7\sqrt{2}}{10} &amp; 0
+\end{bmatrix}$$</p>
+<p>（寫成顯式公式即 $T(x_1, x_2, x_3) = \left(x_3,\ -\dfrac{7\sqrt{2}}{10}x_1 + \dfrac{\sqrt{2}}{10}x_2,\ \dfrac{\sqrt{2}}{10}x_1 + \dfrac{7\sqrt{2}}{10}x_2\right)$；答案不唯一。）</p><h4>常見錯誤</h4><ul>
+<li><p><strong>公式乘反寫成 $Q = V W^T$</strong>：由 $Q V = W$ 解出的是 $Q = W V^{-1} = W V^T$；若誤算成 $V W^T$ 則是把 $\mathbf{w}$ 映到 $\mathbf{v}$（$Q^{-1}$）而非把 $\mathbf{v}$ 映到 $\mathbf{w}$。</p></li>
+<li><p><strong>擴充基底時忘記檢查正交性或忘記正規化</strong>：只要 $V$ 或 $W$ 的任一行不是單位向量或兩行內積不為 $0$，乘積 $W V^T$ 就不具正交性（$Q^T Q \ne I_3$）。</p></li>
+<li><p><strong>只找滿足 $A\mathbf{v} = \mathbf{w}$ 的一般矩陣而未保證正交性</strong>：例如直接取外積矩陣 $\mathbf{w}\mathbf{v}^T$ 雖滿足 $(\mathbf{w}\mathbf{v}^T)\mathbf{v} = \mathbf{w}$，但其秩僅為 $1$，絕非正交矩陣。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details><details class="topic reading" id="la.system.elim"><summary>高斯消去、列梯形式、解的存在與唯一</summary><div class="topic-content lazy-math"><div class="info-card markdown concept"><h4>核心觀念</h4>
+<ul>
+<li><p><strong>高斯消去法（Gaussian elimination）</strong>透過三種可逆的基本列（row）運算（交換兩列、單列乘非零純量、一列加另一列倍數）將增廣矩陣 $[A \mid \mathbf{b}]$ 化為<strong>列梯形式（Row Echelon Form，REF）</strong>，進一步將每個主元（pivot）化為 $1$ 且其上方元素全消為 $0$ 即得<strong>唯一的簡化列梯形式（Reduced Row Echelon Form，RREF）</strong>。兩矩陣稱為<strong>列等價（row equivalent）</strong>若其中一個可經有限次基本列運算化為另一個（等價於兩者具有完全相同的 RREF）。</p></li>
+<li><p><strong>Rouché–Capelli 定理（線性系統解的存在與唯一性判定）</strong>　對實數域上的 $m\times n$ 系統 $A\mathbf{x} = \mathbf{b}$，令 $r = \operatorname{rank}(A)$、$r&#x27; = \operatorname{rank}([A \mid \mathbf{b}])$——(1) <strong>$r &lt; r&#x27;$（增廣矩陣出現 <code>[0 0 ... 0 | c]</code> 且 $c \neq 0$）</strong>：<strong>無解（不相容，inconsistent）</strong>，等價於 $\mathbf b\notin\mathcal C(A)$（$\mathcal C(A)$ 是行空間，行指 column）；(2) <strong>$r = r&#x27; = n$（無自由變數）</strong>：<strong>唯一解</strong>；(3) <strong>$r = r&#x27; &lt; n$（含 $n - r$ 個自由變數）</strong>：<strong>無窮多解</strong>。</p></li>
+<li><p>相容的線性系統 $A\mathbf{x}=\mathbf b$ 的通解都具有<strong>特解加齊次通解</strong>結構：$\mathbf{x} = \mathbf{x}_p + c_1 \mathbf{s}_1 + \dots + c_{n-r} \mathbf{s}_{n-r}$，其中 $\mathbf{x}_p$ 為任一特解，$\{\mathbf{s}_j\}$ 為齊次系統 $A\mathbf{x} = \mathbf{0}$ 的基底（特殊解）；特別地，齊次系統 $A\mathbf{x} = \mathbf{0}$ 永遠至少有零解，存在<strong>非零解</strong>的充要條件是 $\operatorname{rank}(A) &lt; n$（方陣時等價於 $\det(A) = 0$）。</p></li>
+<li><p><strong>列運算保持所有行向量之間的線性相依關係不變</strong>（亦即原矩陣 $A$ 的零空間等於其 RREF 矩陣 $R$ 的零空間！）：因此若 $R$ 中第 $k$ 個自由行等於主元行的線性組合 $\mathbf{r}_k = \sum c_i \mathbf{e}_i$，則<strong>原矩陣 $A$ 的第 $k$ 行必精確等於原矩陣主元行的同一組線性組合</strong> $\mathbf{a}_k = \sum c_i \mathbf{a}_{p_i}$！這是「由 RREF 與主元行還原整張原矩陣 $A$」的核心依據。</p></li>
+<li><p>高斯消去法同樣適用於<strong>有限體（如模質數體 $\mathbb{Z}_p$，$\mathbb{Z}_3 = \{0, 1, 2\}$）</strong>：所有加減乘除皆在模 $p$ 下運算，除以非零數 $a$ 改乘其模反元素 $a^{-1} \bmod p$（例如在 $\mathbb{Z}_3$ 中 $2^{-1} = 2$，$-1 \equiv 2$），若系統相容，自由變數有 $n-r$ 個，則恰有 $p^{n-r}$ 組解。</p></li>
+</ul>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>線性系統 $A\mathbf{x} = \mathbf{b}$（$A$ 為 $m\times n$ 實矩陣）解的判別表，$\mathcal N(A)$ 是零空間：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">秩關係</th><th scope="col">RREF 增廣矩陣特徵</th><th scope="col">解的個數</th><th scope="col">幾何意義</th></tr></thead><tbody><tr><td>$\operatorname{rank}(A) &lt; \operatorname{rank}([A \mid \mathbf{b}])$</td><td>最後一行（右端 $\mathbf{b}$）出現主元</td><td><strong>無解（0 個）</strong></td><td>$\mathbf b\notin\mathcal C(A)$（$\mathcal C(A)$ 是行空間，行指 column）</td></tr><tr><td>$\operatorname{rank}(A) = \operatorname{rank}([A \mid \mathbf{b}]) = n$</td><td>係數每行皆有主元，右端無主元</td><td><strong>唯一解（1 個）</strong></td><td>$\mathbf{b} \in \mathcal{C}(A)$ 且 $\mathcal{N}(A) = \{\mathbf{0}\}$</td></tr><tr><td>$\operatorname{rank}(A) = \operatorname{rank}([A \mid \mathbf{b}]) = r &lt; n$</td><td>係數有 $n - r$ 個自由行，右端無主元</td><td><strong>無窮多解</strong></td><td>$\mathbf{x}_p + \mathcal{N}(A)$（$n-r$ 維仿射空間）</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>RREF 的四大快速變形規則</strong>（設 $A$ 的簡化列梯形式為 $R$）：</p>
+<ol start="1">
+<li><p><strong>後面接上零行</strong> $[A \mid \mathbf{0}]$：RREF 直接為 $[R \mid \mathbf{0}]$。</p></li>
+<li><p><strong>僅取前 $k$ 行</strong> $A_{:, 1..k}$：因為左乘可逆列運算矩陣對各行獨立作用，前 $k$ 行的 RREF <strong>直接就是 $R$ 的前 $k$ 行</strong>（$R_{:, 1..k}$）！</p></li>
+<li><p><strong>並排自身純量倍</strong> $[A \mid cA]$：同一組列運算同時把 $A$ 化為 $R$、把 $cA$ 化為 $cR$，故其 RREF 直接為 $[R \mid cR]$！</p></li>
+<li><p><strong>方陣滿秩與下三角判定</strong>：$n \times n$ 方陣 $A$ 與單位矩陣 $I_n$ 列等價（即 $\text{RREF}(A) = I_n$）$\iff A$ 可逆（滿秩）；特別地，下三角矩陣與 $I_n$ 列等價 $\iff$ 其<strong>主對角線元素全部非零</strong>！</p></li>
+</ol></li>
+<li><p><strong>由 RREF 與主元行還原原矩陣 $A$</strong>　設 $A$ 經列運算得 $R$，主元行索引為 $j_1, \dots, j_r$；對任意行 $k$，其原行向量滿足 $$\mathbf{a}_k = \sum_{i=1}^{r} R_{i, k}\,\mathbf{a}_{j_i}$$ 換言之，$R$ 的第 $k$ 行前 $r$ 個數字，就是把 $\mathbf{a}_k$ 寫成原主元行線性組合的精確權重！</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p>「列梯形式（REF）」和「簡化列梯形式（RREF）」唯一性的差別在：REF 允許主元不是 $1$、主元上方有非零值。非零實矩陣可藉由縮放非零列得到無窮多個 REF。同一列等價類只有一個 RREF。各 REF 的主元行索引與主元數相同。</p></li>
+<li><p>「一次基本列運算」和「多次組合列運算」的差別在：單一次基本列運算只能執行以下三者之一——(1) 交換兩列；(2) 將某一列乘以非零常數；(3) 將某一列加上另一列的常數倍。若題目同時改動了兩列（非單純互換）或同時把某列乘 $2$ 又加上另一列，那需要至少 $2$ 次基本列運算，<strong>不能</strong>由單一次完成。</p></li>
+<li><p>「齊次系統有非零解」和「非齊次系統有唯一解」條件的差別在：對 $n \times n$ 方陣含參數 $k$ 的系統——齊次系統 $A\mathbf{x} = \mathbf{0}$ 有非零解 $\iff \det(A) = 0$；非齊次系統 $A\mathbf{x} = \mathbf{b}$ 有唯一解 $\iff \det(A) \neq 0$；當 $\det(A) = 0$ 時，非齊次系統必須再把該參數值<strong>代回增廣矩陣 $[A \mid \mathbf{b}]$ 做列化簡</strong>，才能分辨是無解還是無窮多解！</p></li>
+<li><p>「行關係不變」和「行向量本身不變」的差別在：列運算會改變原矩陣每個行向量的數值，但<strong>完全保持行向量之間的線性組合係數</strong>（如果原矩陣 $\mathbf{a}_3 = 2\mathbf{a}_1 - 5\mathbf{a}_2$，則化為 RREF 後依然保證 $\mathbf{r}_3 = 2\mathbf{r}_1 - 5\mathbf{r}_2$）；但列運算會把原來的列混在一起，不保留各列原本的係數對應。</p></li>
+</ul>
+<h4>考前速查</h4>
+<ul>
+<li><p><strong>由 RREF 與部分原行向量還原整個矩陣 $A$</strong>　先在 RREF 中找出全部主元行位置 $j_1, \dots, j_r$；若題目已給原主元行，每個未知自由行 $\mathbf{a}_k$ 直接照 $R$ 第 $k$ 行的係數做線性組合 $\sum R_{i,k}\mathbf{a}_{j_i}$ 即得；若題目給的某行不是主元行（例如給了自由行與部分主元行），照樣寫出 $\mathbf{a}_k = \sum R_{i,k}\mathbf{a}_{j_i}$ 聯立求未知主元行。若係數系統仍有自由變數，就無法唯一還原。</p></li>
+<li><p><strong>討論含參數線性方程組的解數（唯一解／無解／無窮多解）</strong>　若為方陣，先算 $\det(A) = 0$ 快速鎖定關鍵參數臨界值（其餘值立刻確定唯一解）；再將每個臨界值<strong>逐一代回增廣矩陣</strong>做列化簡，若出現左側全零但右側非零的一列，則無解。否則數係數矩陣的主元，有自由變數便有無窮多解，沒有自由變數則解唯一。若為非方陣，直接對增廣矩陣做高斯消去（避免用可能為 $0$ 的含參表達式作除數，必要時分情況討論）。</p></li>
+<li><p><strong>以向量參數式寫出齊次系統通解</strong>　化為 RREF 後圈出主元變數與自由變數；將每個主元變數移項寫成自由變數的線性組合，把自由變數分別記為 $t_1, t_2, \dots$，拆開成 $t_1 \mathbf{s}_1 + t_2 \mathbf{s}_2 + \cdots$ 的向量形式（每個特殊解 $\mathbf{s}_j$ 對應第 $j$ 個自由變數為 $1$、其餘自由變數為 $0$）。</p></li>
+<li><p><strong>在有限體 $\mathbb{Z}_p$（如模 $3$）上解插值多項式</strong>　將三個橫座標互異的插值點 $(x_i,y_i)$ 代入 $q(x)=a_0+a_1x+a_2x^2$ 列線性方程組並把所有係數化簡到 $\{0, \dots, p-1\}$；執行高斯消去時全程維持模 $p$ 運算（在 $\mathbb{Z}_3$ 中：$1+2 \equiv 0$、$-1 \equiv 2$、$-2 \equiv 1$、除以 $2$ 等價於乘以 $2$），解出所有係數後代回每個插值點驗證模 $p$ 餘數完全符合。</p></li>
+</ul></div><div class="practice"><h4>代表題</h4>
+<article class="exercise" id="q-la.system.elim-1" data-solution-id="la.system.elim-1">
+  <h4>高斯消去、列梯形式、解的存在與唯一</h4>
+  <p class="provenance">政大 107 學年 · 題號 II-1 · 10 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf">原始來源</a></p>
+  <div class="markdown exercise-question"><p>針對下列兩個含實數參數 $h, k$ 的二元線性方程組，分別求出使解集合滿足以下三種情況的 $h$ 與 $k$ 條件：(i) 無解（解集合為空）、(ii) 恰有唯一解、(iii) 有無限多解。</p>
+<p>(a) $$\begin{cases}
+x_1 + 3x_2 = k \\
+4x_1 + h x_2 = 8
+\end{cases}$$</p>
+<p>(b) $$\begin{cases}
+-2x_1 + h x_2 = 1 \\
+6x_1 + k x_2 = -2
+\end{cases}$$</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>利用高斯消去法將各方程組的增廣矩陣化為列梯形式（row echelon form），再依主元與常數項是否為零進行分類討論。</p>
+<h5>(a) 系統 $\begin{cases} x_1 + 3x_2 = k \\ 4x_1 + h x_2 = 8 \end{cases}$</h5>
+<p>列出增廣矩陣並執行列運算 $R_2 \leftarrow R_2 - 4R_1$： $$\left[\begin{array}{cc|c}
+1 &amp; 3 &amp; k \\
+4 &amp; h &amp; 8
+\end{array}\right]
+\xrightarrow{R_2 \leftarrow R_2 - 4R_1}
+\left[\begin{array}{cc|c}
+1 &amp; 3 &amp; k \\
+0 &amp; h - 12 &amp; 8 - 4k
+\end{array}\right]$$</p>
+<p>第 $2$ 列對應方程式 $(h - 12)x_2 = 8 - 4k$，據此分類：</p>
+<ul>
+<li><p><strong>(i) 無解</strong>：係數為 $0$ 且右端常數不為 $0$，即 $h - 12 = 0$ 且 $8 - 4k \ne 0$： $$h = 12 \quad \text{且} \quad k \ne 2$$</p></li>
+<li><p><strong>(ii) 唯一解</strong>：第 $2$ 列存在非零主元，即 $h - 12 \ne 0$（此時不論 $k$ 為何皆可唯一解出 $x_2$ 與 $x_1$）： $$h \ne 12,\quad k \in \mathbb{R}\text{（任意實數）}$$</p></li>
+<li><p><strong>(iii) 無限多解</strong>：整列皆為 $0$，即 $h - 12 = 0$ 且 $8 - 4k = 0$： $$h = 12 \quad \text{且} \quad k = 2$$</p></li>
+</ul>
+<hr>
+<h5>(b) 系統 $\begin{cases} -2x_1 + h x_2 = 1 \\ 6x_1 + k x_2 = -2 \end{cases}$</h5>
+<p>列出增廣矩陣並執行列運算 $R_2 \leftarrow R_2 + 3R_1$： $$\left[\begin{array}{cc|c}
+-2 &amp; h &amp; 1 \\
+6 &amp; k &amp; -2
+\end{array}\right]
+\xrightarrow{R_2 \leftarrow R_2 + 3R_1}
+\left[\begin{array}{cc|c}
+-2 &amp; h &amp; 1 \\
+0 &amp; k + 3h &amp; 1
+\end{array}\right]$$</p>
+<p>第 $2$ 列對應方程式 $(k + 3h)x_2 = 1$（注意右端常數恆為 $-2 + 3(1) = 1 \ne 0$），據此分類：</p>
+<ul>
+<li><p><strong>(i) 無解</strong>：當 $k + 3h = 0$ 時，第 $2$ 列化為矛盾式 $0 = 1$： $$k + 3h = 0 \quad (\text{即 } k = -3h)$$</p></li>
+<li><p><strong>(ii) 唯一解</strong>：當 $k + 3h \ne 0$ 時，係數矩陣滿秩（兩主元 $-2$ 與 $k + 3h$ 皆非零）： $$k + 3h \ne 0 \quad (\text{即 } k \ne -3h)$$</p></li>
+<li><p><strong>(iii) 無限多解</strong>：欲有無限多解須使第 $2$ 列全為零，但常數項恆為 $1 \ne 0$，因此<strong>不存在任何實數 $h, k$</strong> 能使此方程組有無限多解。</p></li>
+</ul><h4>答案</h4><ul>
+<li><p><strong>(a)</strong></p>
+<ul>
+<li><p>(i) 無解：$h = 12$ 且 $k \ne 2$</p></li>
+<li><p>(ii) 唯一解：$h \ne 12$（$k$ 為任意實數）</p></li>
+<li><p>(iii) 無限多解：$h = 12$ 且 $k = 2$</p></li>
+</ul></li>
+<li><p><strong>(b)</strong></p>
+<ul>
+<li><p>(i) 無解：$k = -3h$</p></li>
+<li><p>(ii) 唯一解：$k \ne -3h$</p></li>
+<li><p>(iii) 無限多解：<strong>不存在使方程組有無限多解的參數 $h,k$</strong></p></li>
+</ul></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>在 (b)(iii) 硬湊出無限多解條件</strong>：未確實計算列運算後的常數項 $-2 + 3(1) = 1 \ne 0$，誤以為每題的三種情況都必定存在對應參數；實際上當兩條直線的常數項比例不等於係數比例時，兩直線只可能相交（唯一解）或平行不重合（無解），不可能重合。</p></li>
+<li><p><strong>漏寫唯一解時的另一個參數條件</strong>：在 (a)(ii) 寫出 $h \ne 12$ 時，誤額外加上 $k \ne 2$ 或 $k = 2$ 的多餘限制；只要係數矩陣行列式 $h - 12 \ne 0$，對任意實數 $k$ 皆有唯一解。</p></li>
+<li><p><strong>列運算加減號失誤</strong>：在 (b) 中 $R_1$ 第一項是 $-2$、$R_2$ 第一項是 $+6$，消去時應做 $R_2 + 3R_1$（加法），而非 $R_2 - 3R_1$。</p></li>
+</ul></div>
+  </details>
+</article>
+<article class="exercise" id="q-la.system.elim-2" data-solution-id="la.system.elim-2">
+  <h4>高斯消去、列梯形式、解的存在與唯一</h4>
+  <p class="provenance">臺師大 115 學年 · 題號 1(a) · 8 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=6F89C03C-DDE6-747B-19E0-14EA13F9E4B3&amp;handle=8C4A477A-4E50-1B1D-26EA-5AF9D805FE51">原始來源</a></p>
+  <div class="markdown exercise-question"><p>設 $3 \times 6$ 實矩陣 $A = \begin{bmatrix} \mathbf{a}_1 &amp; \mathbf{a}_2 &amp; \mathbf{a}_3 &amp; \mathbf{a}_4 &amp; \mathbf{a}_5 &amp; \mathbf{a}_6 \end{bmatrix}$ 經基本列運算化為最簡列梯形式（Reduced Row Echelon Form，RREF）後，得到矩陣：</p>
+<p>$$R = \begin{bmatrix}
+1 &amp; -1 &amp; 0 &amp; -2 &amp; 0 &amp; 2 \\
+0 &amp; 0 &amp; 1 &amp; 3 &amp; 0 &amp; -4 \\
+0 &amp; 0 &amp; 0 &amp; 0 &amp; 1 &amp; 1
+\end{bmatrix}$$</p>
+<p>已知矩陣 $A$ 的第 $2$、第 $4$ 與第 $6$ 行向量分別為：</p>
+<p>$$\mathbf{a}_2 = \begin{bmatrix} -1 \\ 0 \\ -1 \end{bmatrix}, \qquad \mathbf{a}_4 = \begin{bmatrix} 1 \\ 6 \\ -2 \end{bmatrix}, \qquad \mathbf{a}_6 = \begin{bmatrix} -1 \\ -7 \\ 3 \end{bmatrix}$$</p>
+<p>請還原出完整的矩陣 $A$。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>核心原理：列運算不改變行向量之間的線性關係</h5>
+<p>基本列運算等價於在 $A$ 左側乘上一個可逆矩陣 $E$（即 $R = EA$），因此對任意係數向量 $\mathbf{c}$ 皆有 $A\mathbf{c} = \mathbf{0} \iff R\mathbf{c} = \mathbf{0}$。換言之，$A$ 的各行向量之間的線性組合關係與 $R$ 的各行向量完全相同。</p>
+<p>觀察 $R$ 的主元行（pivot columns）為第 $1, 3, 5$ 行（對應 $\mathbf{r}_1 = \mathbf{e}_1,\ \mathbf{r}_3 = \mathbf{e}_2,\ \mathbf{r}_5 = \mathbf{e}_3$），非主元行（第 $2, 4, 6$ 行）可由主元行線性表出：</p>
+<ul>
+<li><p>$\mathbf{r}_2 = -\mathbf{r}_1$</p></li>
+<li><p>$\mathbf{r}_4 = -2\mathbf{r}_1 + 3\mathbf{r}_3$</p></li>
+<li><p>$\mathbf{r}_6 = 2\mathbf{r}_1 - 4\mathbf{r}_3 + \mathbf{r}_5$</p></li>
+</ul>
+<p>因此 $A$ 的各行向量必然滿足完全相同的三個等式： $$\begin{cases}
+\mathbf{a}_2 = -\mathbf{a}_1 \\
+\mathbf{a}_4 = -2\mathbf{a}_1 + 3\mathbf{a}_3 \\
+\mathbf{a}_6 = 2\mathbf{a}_1 - 4\mathbf{a}_3 + \mathbf{a}_5
+\end{cases}$$</p>
+<h5>逐步反推未知行向量 $\mathbf{a}_1, \mathbf{a}_3, \mathbf{a}_5$</h5>
+<ol start="1">
+<li><p><strong>求 $\mathbf{a}_1$</strong>： $$\mathbf{a}_1 = -\mathbf{a}_2 = -\begin{bmatrix} -1 \\ 0 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix}$$</p></li>
+<li><p><strong>求 $\mathbf{a}_3$</strong>： 由 $\mathbf{a}_4 = -2\mathbf{a}_1 + 3\mathbf{a}_3$ 得 $3\mathbf{a}_3 = \mathbf{a}_4 + 2\mathbf{a}_1$： $$3\mathbf{a}_3 = \begin{bmatrix} 1 \\ 6 \\ -2 \end{bmatrix} + 2\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \\ 0 \end{bmatrix} \implies \mathbf{a}_3 = \begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix}$$</p></li>
+<li><p><strong>求 $\mathbf{a}_5$</strong>： 由 $\mathbf{a}_6 = 2\mathbf{a}_1 - 4\mathbf{a}_3 + \mathbf{a}_5$ 得 $\mathbf{a}_5 = \mathbf{a}_6 - 2\mathbf{a}_1 + 4\mathbf{a}_3$： $$\mathbf{a}_5 = \begin{bmatrix} -1 \\ -7 \\ 3 \end{bmatrix} - 2\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} + 4\begin{bmatrix} 1 \\ 2 \\ 0 \end{bmatrix} = \begin{bmatrix} -1 - 2 + 4 \\ -7 - 0 + 8 \\ 3 - 2 + 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$$</p></li>
+</ol>
+<h5>組合完整矩陣 $A$ 並驗證</h5>
+<p>$$A = \begin{bmatrix} \mathbf{a}_1 &amp; \mathbf{a}_2 &amp; \mathbf{a}_3 &amp; \mathbf{a}_4 &amp; \mathbf{a}_5 &amp; \mathbf{a}_6 \end{bmatrix} = \begin{bmatrix}
+1 &amp; -1 &amp; 1 &amp; 1 &amp; 1 &amp; -1 \\
+0 &amp; 0 &amp; 2 &amp; 6 &amp; 1 &amp; -7 \\
+1 &amp; -1 &amp; 0 &amp; -2 &amp; 1 &amp; 3
+\end{bmatrix}$$</p>
+<p>驗算：主元行所成子矩陣 $P = [\mathbf{a}_1\ \mathbf{a}_3\ \mathbf{a}_5] = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 1 \end{bmatrix}$，其行列式為 $\det(P) = 1(2) - 1(-1) + 1(-2) = 1 \ne 0$，故 $P$ 可逆且 $A = P R$，因此 $A$ 的最簡列梯形式確為 $R$。</p><h4>答案</h4><p>$$A = \begin{bmatrix}
+1 &amp; -1 &amp; 1 &amp; 1 &amp; 1 &amp; -1 \\
+0 &amp; 0 &amp; 2 &amp; 6 &amp; 1 &amp; -7 \\
+1 &amp; -1 &amp; 0 &amp; -2 &amp; 1 &amp; 3
+\end{bmatrix}$$</p><h4>常見錯誤</h4><ul>
+<li><p><strong>誤以為可以直接把 $R$ 的主元行 $e_1, e_2, e_3$ 填入 $\mathbf{a}_1, \mathbf{a}_3, \mathbf{a}_5$</strong>：列運算會改變行向量本身（將主元行 $\mathbf{a}_1, \mathbf{a}_3, \mathbf{a}_5$ 變成標準單位向量），但不會改變「非主元行是主元行的哪一種線性組合」。</p></li>
+<li><p><strong>移項解 $\mathbf{a}_3$ 或 $\mathbf{a}_5$ 時正負號算錯</strong>：例如由 $\mathbf{a}_4 = -2\mathbf{a}_1 + 3\mathbf{a}_3$ 移項時錯寫成 $3\mathbf{a}_3 = \mathbf{a}_4 - 2\mathbf{a}_1$；求出 $P = [\mathbf{a}_1\ \mathbf{a}_3\ \mathbf{a}_5]$ 後可透過快速驗證 $P R = A$（檢查第 $2, 4, 6$ 行是否與題設完全吻合）來防錯。</p></li>
+<li><p><strong>忘記檢查還原後的主元行是否線性獨立</strong>：若 $\mathbf{a}_1, \mathbf{a}_3, \mathbf{a}_5$ 算錯而變得線性相依，則 $A$ 的秩會小於 $3$，不可能化出秩為 $3$ 的 $R$；檢查 $\det([\mathbf{a}_1\ \mathbf{a}_3\ \mathbf{a}_5]) \ne 0$ 是非常有效的檢驗步驟。</p></li>
+</ul></div>
+  </details>
+</article></div></div></details>
+</section>
+  </main>
+  <footer class="container footer">
+    <span>資工所考古題衝刺站</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script id="page-data" type="application/json">{"topics":[{"id":"la.space.rank","appear_rate":0.6102,"recent_rate":0.5517,"early_rate":0.6667,"points_share":0.0892,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":5},"nccu":{"slots":10,"hits":8},"nchu":{"slots":9,"hits":6},"ncu":{"slots":10,"hits":6},"ntnu":{"slots":10,"hits":7},"ntu":{"slots":10,"hits":4}}},{"id":"la.ortho.ls","appear_rate":0.5932,"recent_rate":0.6207,"early_rate":0.5667,"points_share":0.1139,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":6},"nccu":{"slots":10,"hits":4},"nchu":{"slots":9,"hits":5},"ncu":{"slots":10,"hits":8},"ntnu":{"slots":10,"hits":8},"ntu":{"slots":10,"hits":4}}},{"id":"la.space.transform","appear_rate":0.5254,"recent_rate":0.5862,"early_rate":0.4667,"points_share":0.1003,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":5},"nccu":{"slots":10,"hits":4},"nchu":{"slots":9,"hits":4},"ncu":{"slots":10,"hits":8},"ntnu":{"slots":10,"hits":7},"ntu":{"slots":10,"hits":3}}},{"id":"la.eigen.eigen","appear_rate":0.5085,"recent_rate":0.5517,"early_rate":0.4667,"points_share":0.077,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":5},"nccu":{"slots":10,"hits":8},"nchu":{"slots":9,"hits":6},"ncu":{"slots":10,"hits":6},"ntnu":{"slots":10,"hits":2},"ntu":{"slots":10,"hits":3}}},{"id":"la.sym.spectral","appear_rate":0.4915,"recent_rate":0.5517,"early_rate":0.4333,"points_share":0.0746,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":4},"nccu":{"slots":10,"hits":4},"nchu":{"slots":9,"hits":4},"ncu":{"slots":10,"hits":8},"ntnu":{"slots":10,"hits":6},"ntu":{"slots":10,"hits":3}}},{"id":"la.system.matrix","appear_rate":0.4746,"recent_rate":0.3793,"early_rate":0.5667,"points_share":0.062,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":2},"nccu":{"slots":10,"hits":5},"nchu":{"slots":9,"hits":8},"ncu":{"slots":10,"hits":5},"ntnu":{"slots":10,"hits":3},"ntu":{"slots":10,"hits":5}}},{"id":"la.eigen.diag","appear_rate":0.4576,"recent_rate":0.4138,"early_rate":0.5,"points_share":0.066,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":2},"nccu":{"slots":10,"hits":3},"nchu":{"slots":9,"hits":8},"ncu":{"slots":10,"hits":6},"ntnu":{"slots":10,"hits":5},"ntu":{"slots":10,"hits":3}}},{"id":"la.space.space","appear_rate":0.4407,"recent_rate":0.4828,"early_rate":0.4,"points_share":0.0725,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":8},"nccu":{"slots":10,"hits":1},"nchu":{"slots":9,"hits":6},"ncu":{"slots":10,"hits":5},"ntnu":{"slots":10,"hits":1},"ntu":{"slots":10,"hits":5}}},{"id":"la.det.det","appear_rate":0.4407,"recent_rate":0.4483,"early_rate":0.4333,"points_share":0.0594,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":2},"nccu":{"slots":10,"hits":4},"nchu":{"slots":9,"hits":6},"ncu":{"slots":10,"hits":8},"ntnu":{"slots":10,"hits":3},"ntu":{"slots":10,"hits":3}}},{"id":"la.ortho.inner","appear_rate":0.4237,"recent_rate":0.4828,"early_rate":0.3667,"points_share":0.0713,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":6},"nccu":{"slots":10,"hits":3},"nchu":{"slots":9,"hits":6},"ncu":{"slots":10,"hits":3},"ntnu":{"slots":10,"hits":4},"ntu":{"slots":10,"hits":3}}},{"id":"la.system.elim","appear_rate":0.4237,"recent_rate":0.4138,"early_rate":0.4333,"points_share":0.0606,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":2},"nccu":{"slots":10,"hits":2},"nchu":{"slots":9,"hits":6},"ncu":{"slots":10,"hits":6},"ntnu":{"slots":10,"hits":6},"ntu":{"slots":10,"hits":3}}},{"id":"la.ortho.gs","appear_rate":0.339,"recent_rate":0.3103,"early_rate":0.3667,"points_share":0.0511,"schools_hit":6,"by_school":{"ccu":{"slots":10,"hits":5},"nccu":{"slots":10,"hits":3},"nchu":{"slots":9,"hits":2},"ncu":{"slots":10,"hits":7},"ntnu":{"slots":10,"hits":2},"ntu":{"slots":10,"hits":1}}},{"id":"la.eigen.power","appear_rate":0.2712,"recent_rate":0.4138,"early_rate":0.1333,"points_share":0.0376,"schools_hit":5,"by_school":{"ccu":{"slots":10,"hits":2},"nccu":{"slots":10,"hits":2},"nchu":{"slots":9,"hits":3},"ncu":{"slots":10,"hits":4},"ntnu":{"slots":10,"hits":0},"ntu":{"slots":10,"hits":5}}},{"id":"la.sym.svd","appear_rate":0.2203,"recent_rate":0.2414,"early_rate":0.2,"points_share":0.0411,"schools_hit":5,"by_school":{"ccu":{"slots":10,"hits":4},"nccu":{"slots":10,"hits":4},"nchu":{"slots":9,"hits":1},"ncu":{"slots":10,"hits":1},"ntnu":{"slots":10,"hits":0},"ntu":{"slots":10,"hits":3}}},{"id":"la.sym.definite","appear_rate":0.1695,"recent_rate":0.1379,"early_rate":0.2,"points_share":0.0175,"schools_hit":4,"by_school":{"ccu":{"slots":10,"hits":0},"nccu":{"slots":10,"hits":1},"nchu":{"slots":9,"hits":5},"ncu":{"slots":10,"hits":3},"ntnu":{"slots":10,"hits":0},"ntu":{"slots":10,"hits":1}}},{"id":"la.space.geometry","appear_rate":0.0339,"recent_rate":0.069,"early_rate":0.0,"points_share":0.0042,"schools_hit":2,"by_school":{"ccu":{"slots":10,"hits":1},"nccu":{"slots":10,"hits":0},"nchu":{"slots":9,"hits":1},"ncu":{"slots":10,"hits":0},"ntnu":{"slots":10,"hits":0},"ntu":{"slots":10,"hits":0}}},{"id":"la.misc.other","appear_rate":0.0169,"recent_rate":0.0,"early_rate":0.0333,"points_share":0.0018,"schools_hit":1,"by_school":{"ccu":{"slots":10,"hits":0},"nccu":{"slots":10,"hits":0},"nchu":{"slots":9,"hits":0},"ncu":{"slots":10,"hits":1},"ntnu":{"slots":10,"hits":0},"ntu":{"slots":10,"hits":0}}}]}</script>
+  <script>'use strict';
+
+const byId = id => document.getElementById(id);
+const pageData = JSON.parse(byId('page-data').textContent);
+const HC = {
+  mathQueue: Promise.resolve(),
+  retype(root) {
+    const mathjax = window.MathJax;
+    if (!mathjax?.typesetPromise) return;
+    HC.mathQueue = HC.mathQueue
+      .then(() => mathjax.startup.promise)
+      .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  saved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(value) ? value : []);
+    } catch {
+      return new Set();
+    }
+  },
+  save(key, values) {
+    try {
+      localStorage.setItem(key, JSON.stringify([...values]));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+
+function revealMath(details) {
+  const content = details.querySelector(':scope > .lazy-math');
+  if (content) {
+    content.classList.remove('lazy-math');
+    HC.retype(content);
+  }
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.tagName === 'DETAILS' && event.target.open) revealMath(event.target);
+}, true);
+
+function revealHash() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = byId(id);
+  if (!target) return;
+  const ancestors = [];
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') ancestors.unshift(node);
+  }
+  if (ancestors.length) {
+    for (const details of ancestors) {
+      details.open = true;
+      revealMath(details);
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top - 16);
+    });
+  }
+}
+
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', () => HC.retype(byId('main')), { once: true });
+revealHash();
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+</script>
+</body>
+</html>

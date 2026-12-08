@@ -1,0 +1,849 @@
+{
+ "version": "v1.1",
+ "subjects": [
+  {
+   "id": "ds",
+   "name": "資料結構",
+   "units": [
+    {
+     "id": "ds.basic",
+     "name": "基礎與複雜度",
+     "topics": [
+      {
+       "id": "ds.basic.array",
+       "name": "陣列、多維陣列定址、稀疏矩陣"
+      },
+      {
+       "id": "ds.basic.recursion",
+       "name": "遞迴與遞迴程式追蹤"
+      }
+     ]
+    },
+    {
+     "id": "ds.linear",
+     "name": "線性結構",
+     "topics": [
+      {
+       "id": "ds.linear.linkedlist",
+       "name": "鏈結串列（單向、雙向、環狀）操作"
+      },
+      {
+       "id": "ds.linear.stack",
+       "name": "堆疊與運算式轉換（中序／前序／後序）"
+      },
+      {
+       "id": "ds.linear.queue",
+       "name": "佇列、環狀佇列、雙端佇列"
+      }
+     ]
+    },
+    {
+     "id": "ds.tree",
+     "name": "樹",
+     "topics": [
+      {
+       "id": "ds.tree.binary",
+       "name": "二元樹性質、走訪、由走訪序列重建"
+      },
+      {
+       "id": "ds.tree.bst",
+       "name": "二元搜尋樹"
+      },
+      {
+       "id": "ds.tree.avl",
+       "name": "AVL 樹"
+      },
+      {
+       "id": "ds.tree.redblack",
+       "name": "紅黑樹"
+      },
+      {
+       "id": "ds.tree.multiway",
+       "name": "2-3 樹、2-3-4 樹"
+      },
+      {
+       "id": "ds.tree.balanced_other",
+       "name": "其他平衡／自調整樹（splay、treap、skip list）與跨家族比較"
+      },
+      {
+       "id": "ds.tree.augmented",
+       "name": "增廣樹（子樹大小、動態 rank/select、區間樹）"
+      },
+      {
+       "id": "ds.tree.btree",
+       "name": "B 樹、B+ 樹"
+      },
+      {
+       "id": "ds.tree.heap",
+       "name": "堆積與優先佇列（含 min-max、d-heap、leftist、binomial、Fibonacci heap）"
+      },
+      {
+       "id": "ds.tree.threaded",
+       "name": "引線二元樹、森林與一般樹轉換"
+      },
+      {
+       "id": "ds.tree.unionfind",
+       "name": "不相交集合（union-find）"
+      },
+      {
+       "id": "ds.tree.trie",
+       "name": "字典樹與前綴操作"
+      }
+     ]
+    },
+    {
+     "id": "ds.graph",
+     "name": "圖的表示與基本走訪",
+     "topics": [
+      {
+       "id": "ds.graph.repr",
+       "name": "圖的表示（相鄰矩陣、相鄰串列）與基本性質"
+      },
+      {
+       "id": "ds.graph.traversal",
+       "name": "BFS、DFS、連通元件"
+      }
+     ]
+    },
+    {
+     "id": "ds.hash",
+     "name": "雜湊",
+     "topics": [
+      {
+       "id": "ds.hash.hashing",
+       "name": "雜湊共通原理（雜湊函數、負載因子、擴容、通用雜湊）"
+      },
+      {
+       "id": "ds.hash.chaining",
+       "name": "鏈結法（chaining）"
+      },
+      {
+       "id": "ds.hash.open_addressing",
+       "name": "開放定址（線性／平方探查、雙重雜湊、刪除）"
+      }
+     ]
+    },
+    {
+     "id": "ds.sort",
+     "name": "排序與搜尋",
+     "topics": [
+      {
+       "id": "ds.sort.compare",
+       "name": "比較式排序（插入、選擇、泡沫、合併、快速、堆積、Shell）與穩定性"
+      },
+      {
+       "id": "ds.sort.linear",
+       "name": "非比較式排序（計數、基數、桶）"
+      },
+      {
+       "id": "ds.sort.search",
+       "name": "搜尋（二分搜尋、內插搜尋）"
+      }
+     ]
+    },
+    {
+     "id": "ds.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "ds.misc.other",
+       "name": "資料結構其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "algo",
+   "name": "演算法",
+   "units": [
+    {
+     "id": "algo.analysis",
+     "name": "分析工具",
+     "topics": [
+      {
+       "id": "algo.analysis.asymp",
+       "name": "漸近符號、函數成長比較、一般複雜度分析"
+      },
+      {
+       "id": "algo.analysis.recurrence",
+       "name": "遞迴式求解（主定理、代換法、遞迴樹）"
+      },
+      {
+       "id": "algo.analysis.amortized",
+       "name": "攤銷分析"
+      },
+      {
+       "id": "algo.analysis.lowerbound",
+       "name": "下界（比較排序下界、決策樹、對手論證）"
+      }
+     ]
+    },
+    {
+     "id": "algo.dc",
+     "name": "分治",
+     "topics": [
+      {
+       "id": "algo.dc.divide",
+       "name": "分治法（合併排序、快速排序分析、最近點對、Strassen 等）"
+      },
+      {
+       "id": "algo.dc.select",
+       "name": "選擇演算法（中位數的中位數、隨機選擇）"
+      }
+     ]
+    },
+    {
+     "id": "algo.dp",
+     "name": "動態規劃",
+     "topics": [
+      {
+       "id": "algo.dp.sequence",
+       "name": "序列 DP（LCS、編輯距離、LIS）"
+      },
+      {
+       "id": "algo.dp.knapsack",
+       "name": "容量 DP（0/1 背包、找零、子集和）"
+      },
+      {
+       "id": "algo.dp.interval",
+       "name": "區間 DP（矩陣鏈乘、最佳 BST、括號化）"
+      },
+      {
+       "id": "algo.dp.classic",
+       "name": "其他經典 DP（最短路徑型 DP、裝配線、棒切割等）"
+      },
+      {
+       "id": "algo.dp.design",
+       "name": "DP 設計與遞迴關係推導"
+      }
+     ]
+    },
+    {
+     "id": "algo.greedy",
+     "name": "貪婪",
+     "topics": [
+      {
+       "id": "algo.greedy.greedy",
+       "name": "貪婪法與正確性證明（活動選擇、霍夫曼編碼、分數背包）"
+      }
+     ]
+    },
+    {
+     "id": "algo.graph",
+     "name": "圖演算法",
+     "topics": [
+      {
+       "id": "algo.graph.traversal",
+       "name": "BFS／DFS 應用（拓樸排序、強連通元件、雙連通、關節點）"
+      },
+      {
+       "id": "algo.graph.mst",
+       "name": "最小生成樹（Kruskal、Prim、Borůvka）"
+      },
+      {
+       "id": "algo.graph.sssp",
+       "name": "單源最短路徑（Dijkstra、Bellman-Ford、DAG）"
+      },
+      {
+       "id": "algo.graph.apsp",
+       "name": "全點對最短路徑（Floyd-Warshall、Johnson）"
+      },
+      {
+       "id": "algo.graph.flow",
+       "name": "網路流與最小割"
+      },
+      {
+       "id": "algo.graph.matching",
+       "name": "二分匹配與一般匹配"
+      }
+     ]
+    },
+    {
+     "id": "algo.np",
+     "name": "計算複雜度",
+     "topics": [
+      {
+       "id": "algo.np.npc",
+       "name": "P、NP、NP 完全、歸約"
+      },
+      {
+       "id": "algo.np.approx",
+       "name": "近似演算法"
+      }
+     ]
+    },
+    {
+     "id": "algo.other_tech",
+     "name": "其他技巧",
+     "topics": [
+      {
+       "id": "algo.other_tech.backtrack",
+       "name": "回溯與分支界限"
+      },
+      {
+       "id": "algo.other_tech.random",
+       "name": "隨機化演算法與機率分析"
+      },
+      {
+       "id": "algo.other_tech.string",
+       "name": "字串比對（KMP、Rabin-Karp）"
+      },
+      {
+       "id": "algo.other_tech.lp",
+       "name": "線性規劃與整數規劃"
+      }
+     ]
+    },
+    {
+     "id": "algo.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "algo.misc.other",
+       "name": "演算法其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "co",
+   "name": "計算機組織",
+   "units": [
+    {
+     "id": "co.perf",
+     "name": "效能",
+     "topics": [
+      {
+       "id": "co.perf.metrics",
+       "name": "效能指標（CPI、MIPS、執行時間）與 Amdahl 定律"
+      },
+      {
+       "id": "co.perf.power",
+       "name": "功耗、能源效率與可靠度（DVFS、漏電、MTTF/MTTR）"
+      }
+     ]
+    },
+    {
+     "id": "co.isa",
+     "name": "指令集",
+     "topics": [
+      {
+       "id": "co.isa.isa",
+       "name": "指令集架構、定址模式、指令格式（MIPS／RISC-V）"
+      },
+      {
+       "id": "co.isa.asm",
+       "name": "組合語言程式與程序呼叫"
+      }
+     ]
+    },
+    {
+     "id": "co.arith",
+     "name": "計算機算術",
+     "topics": [
+      {
+       "id": "co.arith.int",
+       "name": "整數表示與運算（補數、溢位、加法器、乘除法）"
+      },
+      {
+       "id": "co.arith.float",
+       "name": "浮點數（IEEE 754）"
+      }
+     ]
+    },
+    {
+     "id": "co.datapath",
+     "name": "處理器",
+     "topics": [
+      {
+       "id": "co.datapath.single",
+       "name": "單週期與多週期資料路徑、控制"
+      },
+      {
+       "id": "co.datapath.pipeline",
+       "name": "管線化與危障（資料、控制、結構）、forwarding、stall"
+      },
+      {
+       "id": "co.datapath.branch",
+       "name": "分支預測"
+      },
+      {
+       "id": "co.datapath.exception",
+       "name": "例外與中斷的處理器語義（精確例外、EPC、flush）"
+      },
+      {
+       "id": "co.datapath.ilp",
+       "name": "指令層級平行（超純量、動態排程、VLIW）"
+      }
+     ]
+    },
+    {
+     "id": "co.memory",
+     "name": "記憶體階層",
+     "topics": [
+      {
+       "id": "co.memory.cache",
+       "name": "快取基本（映射方式、位址切分、命中率、AMAT、寫入策略、替換）"
+      },
+      {
+       "id": "co.memory.dram",
+       "name": "主記憶體技術（DRAM/SRAM/ROM、刷新、bank 與交錯、ECC、記憶體牆）"
+      },
+      {
+       "id": "co.memory.cache_hierarchy",
+       "name": "多級快取策略（包容性、跨級策略、NUCA）"
+      },
+      {
+       "id": "co.memory.translation",
+       "name": "硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）"
+      }
+     ]
+    },
+    {
+     "id": "co.io",
+     "name": "輸入輸出與平行",
+     "topics": [
+      {
+       "id": "co.io.io",
+       "name": "I/O、匯流排、中斷、DMA、儲存裝置"
+      },
+      {
+       "id": "co.io.multicore",
+       "name": "多核心與多處理器架構、平行效能"
+      },
+      {
+       "id": "co.io.coherence",
+       "name": "快取一致性協定與記憶體一致性"
+      },
+      {
+       "id": "co.io.gpu",
+       "name": "GPU、SIMD/SIMT 與 GPU 記憶體"
+      }
+     ]
+    },
+    {
+     "id": "co.logic",
+     "name": "數位邏輯基礎",
+     "topics": [
+      {
+       "id": "co.logic.logic",
+       "name": "邏輯閘與組合／循序電路基礎"
+      }
+     ]
+    },
+    {
+     "id": "co.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "co.misc.other",
+       "name": "計算機組織其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "os",
+   "name": "作業系統",
+   "units": [
+    {
+     "id": "os.intro",
+     "name": "基本概念",
+     "topics": [
+      {
+       "id": "os.intro.structure",
+       "name": "OS 結構、系統呼叫、雙模式、中斷"
+      },
+      {
+       "id": "os.intro.boot",
+       "name": "開機流程（韌體、bootloader、核心初始化）"
+      }
+     ]
+    },
+    {
+     "id": "os.process",
+     "name": "行程與執行緒",
+     "topics": [
+      {
+       "id": "os.process.process",
+       "name": "行程狀態、PCB、行程建立（fork）與 IPC"
+      },
+      {
+       "id": "os.process.thread",
+       "name": "執行緒與多執行緒模型"
+      }
+     ]
+    },
+    {
+     "id": "os.sched",
+     "name": "CPU 排程",
+     "topics": [
+      {
+       "id": "os.sched.sched",
+       "name": "排程演算法（FCFS、SJF、SRTF、RR、優先權、多層佇列）與計算"
+      },
+      {
+       "id": "os.sched.rt",
+       "name": "即時排程（RM、EDF）"
+      },
+      {
+       "id": "os.sched.multicore",
+       "name": "多處理器排程（affinity、負載平衡、NUMA）"
+      }
+     ]
+    },
+    {
+     "id": "os.sync",
+     "name": "同步",
+     "topics": [
+      {
+       "id": "os.sync.cs",
+       "name": "臨界區問題與軟硬體解法（Peterson、test-and-set）"
+      },
+      {
+       "id": "os.sync.semaphore",
+       "name": "號誌、互斥鎖、監視器與經典同步問題"
+      }
+     ]
+    },
+    {
+     "id": "os.deadlock",
+     "name": "死結",
+     "topics": [
+      {
+       "id": "os.deadlock.deadlock",
+       "name": "死結條件、預防、避免（銀行家演算法）、偵測與復原"
+      }
+     ]
+    },
+    {
+     "id": "os.memory",
+     "name": "記憶體管理",
+     "topics": [
+      {
+       "id": "os.memory.alloc",
+       "name": "連續配置、分段、分頁、分頁表結構"
+      },
+      {
+       "id": "os.memory.demand_paging",
+       "name": "需求分頁、缺頁處理、有效存取時間、工作集與 thrashing"
+      },
+      {
+       "id": "os.memory.replacement",
+       "name": "頁面置換演算法（FIFO、LRU、OPT、Clock）與 Belady 異常"
+      }
+     ]
+    },
+    {
+     "id": "os.storage",
+     "name": "儲存與檔案系統",
+     "topics": [
+      {
+       "id": "os.storage.disk",
+       "name": "磁碟排程、RAID 與大量儲存"
+      },
+      {
+       "id": "os.storage.ssd",
+       "name": "SSD（FTL、TRIM、寫入放大、磨耗平均）"
+      },
+      {
+       "id": "os.storage.io",
+       "name": "核心 I/O 子系統（阻塞／非阻塞 I/O、緩衝、spooling、驅動）"
+      },
+      {
+       "id": "os.storage.fs",
+       "name": "檔案系統實作（配置方式、目錄、空閒空間管理）"
+      }
+     ]
+    },
+    {
+     "id": "os.security",
+     "name": "保護與其他",
+     "topics": [
+      {
+       "id": "os.security.protect",
+       "name": "保護、存取控制與安全"
+      },
+      {
+       "id": "os.security.virtualization",
+       "name": "虛擬化、容器與隔離機制"
+      }
+     ]
+    },
+    {
+     "id": "os.dist",
+     "name": "分散式系統",
+     "topics": [
+      {
+       "id": "os.dist.distributed",
+       "name": "分散式系統、交易並行控制與分散式檔案系統"
+      }
+     ]
+    },
+    {
+     "id": "os.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "os.misc.other",
+       "name": "作業系統其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dm",
+   "name": "離散數學",
+   "units": [
+    {
+     "id": "dm.logic",
+     "name": "邏輯與證明",
+     "topics": [
+      {
+       "id": "dm.logic.prop",
+       "name": "命題邏輯與述詞邏輯"
+      },
+      {
+       "id": "dm.logic.proof",
+       "name": "證明方法與數學歸納法"
+      }
+     ]
+    },
+    {
+     "id": "dm.set",
+     "name": "集合、關係、函數",
+     "topics": [
+      {
+       "id": "dm.set.set",
+       "name": "集合與函數（單射、滿射、可數性）"
+      },
+      {
+       "id": "dm.set.relation",
+       "name": "關係、等價關係、偏序、Hasse 圖、格"
+      }
+     ]
+    },
+    {
+     "id": "dm.count",
+     "name": "計數",
+     "topics": [
+      {
+       "id": "dm.count.basic",
+       "name": "基本計數、排列組合、鴿籠原理"
+      },
+      {
+       "id": "dm.count.ie",
+       "name": "排容原理與錯排"
+      },
+      {
+       "id": "dm.count.genfunc",
+       "name": "生成函數"
+      },
+      {
+       "id": "dm.count.recurrence",
+       "name": "遞迴關係求解"
+      },
+      {
+       "id": "dm.count.special",
+       "name": "特殊數（Catalan、Stirling、整數分割）"
+      }
+     ]
+    },
+    {
+     "id": "dm.number",
+     "name": "數論",
+     "topics": [
+      {
+       "id": "dm.number.number",
+       "name": "整除、同餘、GCD、模反元素、中國餘數定理"
+      }
+     ]
+    },
+    {
+     "id": "dm.graph",
+     "name": "圖論",
+     "topics": [
+      {
+       "id": "dm.graph.basic",
+       "name": "圖的基本性質、度數與握手定理"
+      },
+      {
+       "id": "dm.graph.isomorphism",
+       "name": "圖同構、補圖、自補圖"
+      },
+      {
+       "id": "dm.graph.connectivity",
+       "name": "連通性、割點、割邊"
+      },
+      {
+       "id": "dm.graph.bipartite",
+       "name": "二分圖判定與匹配性質"
+      },
+      {
+       "id": "dm.graph.path",
+       "name": "Euler 與 Hamilton 路徑"
+      },
+      {
+       "id": "dm.graph.planar",
+       "name": "平面圖與著色"
+      },
+      {
+       "id": "dm.graph.tree",
+       "name": "樹的性質與計數"
+      }
+     ]
+    },
+    {
+     "id": "dm.lang",
+     "name": "自動機與形式語言",
+     "topics": [
+      {
+       "id": "dm.lang.automata",
+       "name": "有限自動機、正規語言、形式文法與可計算性"
+      }
+     ]
+    },
+    {
+     "id": "dm.algebra",
+     "name": "代數結構",
+     "topics": [
+      {
+       "id": "dm.algebra.algebra",
+       "name": "群、環、布林代數"
+      }
+     ]
+    },
+    {
+     "id": "dm.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "dm.misc.other",
+       "name": "離散數學其他"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "la",
+   "name": "線性代數",
+   "units": [
+    {
+     "id": "la.system",
+     "name": "線性系統",
+     "topics": [
+      {
+       "id": "la.system.elim",
+       "name": "高斯消去、列梯形式、解的存在與唯一"
+      },
+      {
+       "id": "la.system.matrix",
+       "name": "矩陣運算、反矩陣、LU 分解"
+      }
+     ]
+    },
+    {
+     "id": "la.space",
+     "name": "向量空間",
+     "topics": [
+      {
+       "id": "la.space.space",
+       "name": "向量空間、子空間、基底與維度"
+      },
+      {
+       "id": "la.space.rank",
+       "name": "秩、零空間、四大基本子空間"
+      },
+      {
+       "id": "la.space.transform",
+       "name": "線性變換與矩陣表示、基底變換"
+      },
+      {
+       "id": "la.space.geometry",
+       "name": "R³ 向量幾何（外積、三重積）"
+      }
+     ]
+    },
+    {
+     "id": "la.det",
+     "name": "行列式",
+     "topics": [
+      {
+       "id": "la.det.det",
+       "name": "行列式性質與計算"
+      }
+     ]
+    },
+    {
+     "id": "la.eigen",
+     "name": "特徵值",
+     "topics": [
+      {
+       "id": "la.eigen.eigen",
+       "name": "特徵值與特徵向量"
+      },
+      {
+       "id": "la.eigen.diag",
+       "name": "對角化、Jordan 形式、Cayley-Hamilton"
+      },
+      {
+       "id": "la.eigen.power",
+       "name": "矩陣函數與冪次（A^n、e^A）"
+      }
+     ]
+    },
+    {
+     "id": "la.ortho",
+     "name": "正交性",
+     "topics": [
+      {
+       "id": "la.ortho.inner",
+       "name": "內積、正交性與正交算子"
+      },
+      {
+       "id": "la.ortho.gs",
+       "name": "Gram-Schmidt 與 QR 分解"
+      },
+      {
+       "id": "la.ortho.ls",
+       "name": "投影與最小平方法"
+      }
+     ]
+    },
+    {
+     "id": "la.sym",
+     "name": "對稱矩陣與分解",
+     "topics": [
+      {
+       "id": "la.sym.spectral",
+       "name": "對稱矩陣、譜定理、正交對角化"
+      },
+      {
+       "id": "la.sym.definite",
+       "name": "正定矩陣、二次型、Cholesky"
+      },
+      {
+       "id": "la.sym.svd",
+       "name": "奇異值分解與擬反矩陣"
+      }
+     ]
+    },
+    {
+     "id": "la.misc",
+     "name": "其他",
+     "topics": [
+      {
+       "id": "la.misc.other",
+       "name": "線性代數其他"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

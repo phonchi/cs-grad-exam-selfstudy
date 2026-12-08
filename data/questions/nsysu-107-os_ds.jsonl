@@ -1,0 +1,37 @@
+{"paper_id": "nsysu-107-os_ds", "qno": "1(1)", "points": 4, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "說明行程間通訊（IPC）的兩種基本模型（共享記憶體與訊息傳遞）"}
+{"paper_id": "nsysu-107-os_ds", "qno": "1(2)", "points": 2, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "說明競爭條件（race condition）發生的情境"}
+{"paper_id": "nsysu-107-os_ds", "qno": "1(3)", "points": 3, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "列出臨界區問題解法必須滿足的三項條件"}
+{"paper_id": "nsysu-107-os_ds", "qno": "1(4)", "points": 4, "format": "short", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "比較死結預防與死結避免的差異"}
+{"paper_id": "nsysu-107-os_ds", "qno": "1(5)", "points": 2, "format": "short", "topics": ["os.sync.semaphore", "os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "說明行程同步中優先權反轉（priority inversion）發生的條件"}
+{"paper_id": "nsysu-107-os_ds", "qno": "2(1)", "points": 3, "format": "short", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "指出負責位址轉譯的硬體裝置（MMU）及不需使用該裝置的情況"}
+{"paper_id": "nsysu-107-os_ds", "qno": "2(2)", "points": 4, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "列舉採用分頁記憶體管理機制的兩項優點"}
+{"paper_id": "nsysu-107-os_ds", "qno": "2(3)", "points": 2, "format": "short", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "說明實際系統是否能採用最佳（OPT）頁面置換法及其原因"}
+{"paper_id": "nsysu-107-os_ds", "qno": "2(4)", "points": 4, "format": "calc", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "由缺頁處理時間與記憶體存取時間反推達目標有效存取時間之缺頁率"}
+{"paper_id": "nsysu-107-os_ds", "qno": "2(5)", "points": 2, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "解釋可重入程式碼（reentrant code）的意義"}
+{"paper_id": "nsysu-107-os_ds", "qno": "3(1)", "points": 4, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "列舉 UNIX 開啟檔案時在開啟檔案表中維護的四項檔案資訊"}
+{"paper_id": "nsysu-107-os_ds", "qno": "3(2)", "points": 6, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "對給定磁碟請求佇列分別計算 SSTF 與 C-LOOK 磁碟排程結果"}
+{"paper_id": "nsysu-107-os_ds", "qno": "3(3)", "points": 2, "format": "short", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "說明 RAID 中同位位元（parity bit）的容錯運作方式"}
+{"paper_id": "nsysu-107-os_ds", "qno": "3(4)", "points": 3, "format": "short", "topics": ["co.io.io", "os.storage.io"], "scope": "in", "difficulty": 1, "summary": "列舉 CPU 得知 I/O 裝置資料就緒的三種方式（輪詢、中斷、DMA）"}
+{"paper_id": "nsysu-107-os_ds", "qno": "4(1)", "points": 4, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "說明最小權限原則及 Solaris 系統的實作方式"}
+{"paper_id": "nsysu-107-os_ds", "qno": "4(2)", "points": 3, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 2, "summary": "說明以程式語言為基礎的保護機制為何可能不夠安全"}
+{"paper_id": "nsysu-107-os_ds", "qno": "4(3)", "points": 4, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 2, "summary": "說明多型病毒與通道病毒如何規避防毒軟體偵測"}
+{"paper_id": "nsysu-107-os_ds", "qno": "4(4)", "points": 2, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "說明數位簽章演算法的運作流程"}
+{"paper_id": "nsysu-107-os_ds", "qno": "4(5)", "points": 2, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "說明分散式阻斷服務攻擊（DDoS）的運作方式"}
+{"paper_id": "nsysu-107-os_ds", "qno": "5(1)", "points": 3, "format": "calc", "topics": ["ds.tree.binary", "ds.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "由二元樹的深度優先與廣度優先走訪序列重建該二元樹"}
+{"paper_id": "nsysu-107-os_ds", "qno": "5(2)", "points": 3, "format": "calc", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "計算給定後序算術運算式的數值結果"}
+{"paper_id": "nsysu-107-os_ds", "qno": "5(3)", "points": 2, "format": "short", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "解釋二元搜尋樹的定義與鍵值順序性質"}
+{"paper_id": "nsysu-107-os_ds", "qno": "5(4)", "points": 4, "format": "short", "topics": ["ds.tree.redblack"], "scope": "in", "difficulty": 1, "summary": "列出二元搜尋樹滿足紅黑樹定義所需的著色與黑高性質"}
+{"paper_id": "nsysu-107-os_ds", "qno": "5(5)", "points": 3, "format": "proof", "topics": ["ds.sort.compare", "algo.dc.divide"], "scope": "in", "difficulty": 1, "summary": "證明快速排序演算法的最壞情況時間複雜度為 O(n²)"}
+{"paper_id": "nsysu-107-os_ds", "qno": "6(1)", "points": 8, "format": "proof", "topics": ["ds.tree.btree"], "scope": "in", "difficulty": 2, "summary": "寫出並證明含 n 個鍵值且最小度數為 t 之 B 樹的高度上界"}
+{"paper_id": "nsysu-107-os_ds", "qno": "6(2)", "points": 2, "format": "short", "topics": ["ds.tree.btree"], "scope": "in", "difficulty": 1, "summary": "說明 B* 樹的定義與結構特色"}
+{"paper_id": "nsysu-107-os_ds", "qno": "6(3)", "points": 5, "format": "proof", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "證明 k 階二項樹在深度 i 處恰有 C(k, i) 個節點"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(1)", "points": 1, "format": "tf", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "判斷選擇排序平均情況時間複雜度敘述之真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(2)", "points": 1, "format": "tf", "topics": ["ds.linear.stack", "ds.linear.queue"], "scope": "in", "difficulty": 1, "summary": "判斷 LIFO 與 FIFO 策略分別對應佇列與堆疊之敘述真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(3)", "points": 1, "format": "tf", "topics": ["ds.hash.hashing"], "scope": "in", "difficulty": 1, "summary": "判斷雜湊函數是否沒有反函數之敘述真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(4)", "points": 1, "format": "tf", "topics": ["ds.tree.redblack"], "scope": "in", "difficulty": 1, "summary": "判斷含 k 個內部節點之紅黑樹高度上界公式之真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(5)", "points": 1, "format": "tf", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "判斷樹不含環之敘述真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(6)", "points": 1, "format": "tf", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "判斷同一行程內執行緒可直接共享記憶體與變數之敘述真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(7)", "points": 1, "format": "tf", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "判斷使用者行程在任何情況下皆禁止使用核心資料結構之敘述真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(8)", "points": 1, "format": "tf", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "判斷硬即時作業系統能否以搶佔式優先權排程實作之敘述真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(9)", "points": 1, "format": "tf", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "判斷 wait-die 死結預防機制是否為搶佔式之敘述真偽"}
+{"paper_id": "nsysu-107-os_ds", "qno": "7(10)", "points": 1, "format": "tf", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷快取直寫策略是否比寫回策略更可靠之敘述真偽"}

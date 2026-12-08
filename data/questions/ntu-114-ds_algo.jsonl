@@ -1,0 +1,20 @@
+{"paper_id": "ntu-114-ds_algo", "qno": "1", "points": 5, "format": "mc_single", "topics": ["algo.other_tech.random", "algo.analysis.recurrence"], "scope": "in", "difficulty": 3, "summary": "隨機切分遞迴程式印出兩種符號的期望次數"}
+{"paper_id": "ntu-114-ds_algo", "qno": "2", "points": 5, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "Akra-Bazzi 定理的適用條件與性質"}
+{"paper_id": "ntu-114-ds_algo", "qno": "3", "points": 5, "format": "mc_single", "topics": ["algo.misc.other"], "scope": "in", "difficulty": 2, "summary": "以 k-means 對 DNA 序列分群的性質〔缺：分群演算法 k-means〕", "flags": ["gap"]}
+{"paper_id": "ntu-114-ds_algo", "qno": "4", "points": 5, "format": "mc_single", "topics": ["algo.dp.sequence"], "scope": "in", "difficulty": 2, "summary": "蛋白質序列全域比對 DP 的複雜度、遞迴式與回溯"}
+{"paper_id": "ntu-114-ds_algo", "qno": "5", "points": 5, "format": "mc_single", "topics": ["ds.graph.repr"], "scope": "in", "difficulty": 2, "summary": "在分子圖上迭代累加鄰居值後排序頂點", "flags": ["ocr_figure", "ambiguous_topic"]}
+{"paper_id": "ntu-114-ds_algo", "qno": "6", "points": 5, "format": "mc_single", "topics": ["algo.dp.knapsack"], "scope": "in", "difficulty": 2, "summary": "無限背包問題求最大價值"}
+{"paper_id": "ntu-114-ds_algo", "qno": "7", "points": 5, "format": "mc_single", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 3, "summary": "棒球淘汰問題建流量網路並求最大流", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-ds_algo", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "比較含二項式係數與指數對數函數的成長率"}
+{"paper_id": "ntu-114-ds_algo", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "判斷多個遞迴式的解是否正確"}
+{"paper_id": "ntu-114-ds_algo", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["ds.tree.bst", "ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "二元樹與 BST 的高度、後繼、建構時間等敘述判斷"}
+{"paper_id": "ntu-114-ds_algo", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["ds.hash.hashing", "ds.hash.chaining"], "scope": "in", "difficulty": 3, "summary": "不同雜湊函數族下期望碰撞對數與通用雜湊判斷"}
+{"paper_id": "ntu-114-ds_algo", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 3, "summary": "兩棵 MST 的對稱差邊集性質"}
+{"paper_id": "ntu-114-ds_algo", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["algo.graph.sssp", "algo.graph.mst"], "scope": "in", "difficulty": 3, "summary": "同一 Dijkstra/Prim 框架填空解最短路、瓶頸路徑與 MST"}
+{"paper_id": "ntu-114-ds_algo", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["algo.graph.flow", "algo.graph.sssp"], "scope": "in", "difficulty": 3, "summary": "網格圖最小割的暴力、DP、最大流與對偶最短路作法判斷"}
+{"paper_id": "ntu-114-ds_algo", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["algo.dp.design"], "scope": "in", "difficulty": 3, "summary": "二元樹重新著色使父子異色的最小權重遞迴式", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-ds_algo", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["algo.other_tech.lp"], "scope": "in", "difficulty": 3, "summary": "0-1 整數規劃的可行解數、最佳解數與整數性間隙", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-ds_algo", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "由多項式歸約鏈推論各問題所屬複雜度類別", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-ds_algo", "qno": "18", "points": 5, "format": "design", "topics": ["algo.analysis.amortized"], "scope": "in", "difficulty": 3, "summary": "寫入成本不均的二進位計數器，設計位能函數使攤銷 O(1)"}
+{"paper_id": "ntu-114-ds_algo", "qno": "19(a)", "points": 5, "format": "proof", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 3, "summary": "證明一個子集和變形問題為 NP-complete", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-ds_algo", "qno": "19(b)", "points": 5, "format": "design", "topics": ["algo.np.approx"], "scope": "in", "difficulty": 3, "summary": "為子集和最佳化設計 (1-ε) 近似的多項式時間演算法"}

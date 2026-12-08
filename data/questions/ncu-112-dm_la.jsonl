@@ -1,0 +1,20 @@
+{"paper_id": "ncu-112-dm_la", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "由關係矩陣判斷自反、反對稱、遞移、偏序及對稱閉包性質", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-112-dm_la", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "計算關係的自反、對稱、遞移閉包各需補上多少元素"}
+{"paper_id": "ncu-112-dm_la", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation", "dm.graph.connectivity"], "scope": "in", "difficulty": 3, "summary": "把關係畫成有向圖，判斷連通性、最長路徑與 Hamilton 路徑"}
+{"paper_id": "ncu-112-dm_la", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation", "dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "判斷關係的對稱自反閉包可對應哪些布林運算子"}
+{"paper_id": "ncu-112-dm_la", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 3, "summary": "判斷各組敘述是否為充分但非必要條件", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-112-dm_la", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "判斷無向圖的度數總和、連通圖邊數與同度數頂點存在性"}
+{"paper_id": "ncu-112-dm_la", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "由遞迴程序寫出描述其複雜度的遞迴關係式"}
+{"paper_id": "ncu-112-dm_la", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "承上題解遞迴式，判斷程序可能的時間複雜度等級"}
+{"paper_id": "ncu-112-dm_la", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "為禁止特定相鄰字元的字串個數建立遞迴關係與初始值"}
+{"paper_id": "ncu-112-dm_la", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["dm.count.genfunc", "dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "用生成函數解上題的遞迴關係並求封閉式"}
+{"paper_id": "ncu-112-dm_la", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "判斷對稱矩陣的正交特徵向量、實特徵值與秩的關係"}
+{"paper_id": "ncu-112-dm_la", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "判斷寬矩陣的秩、零度、列秩行秩與消去後零列數"}
+{"paper_id": "ncu-112-dm_la", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "判斷主元正負、可交換矩陣、相似矩陣的特徵值關係"}
+{"paper_id": "ncu-112-dm_la", "qno": "14", "points": 5, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "求四階矩陣的反矩陣並計算元素和"}
+{"paper_id": "ncu-112-dm_la", "qno": "15", "points": 5, "format": "mc_single", "topics": ["la.det.det", "la.eigen.eigen"], "scope": "in", "difficulty": 3, "summary": "由程式描述求對角為定值、其餘全一的矩陣行列式"}
+{"paper_id": "ncu-112-dm_la", "qno": "16", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求線性算子相對於新基底的矩陣表示", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-112-dm_la", "qno": "17", "points": 5, "format": "mc_single", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "用 Gram-Schmidt 求子空間的正交基底"}
+{"paper_id": "ncu-112-dm_la", "qno": "18", "points": 5, "format": "mc_single", "topics": ["la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣的高次冪並計算元素和"}
+{"paper_id": "ncu-112-dm_la", "qno": "19", "points": 5, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求超定線性系統的最小平方解"}
+{"paper_id": "ncu-112-dm_la", "qno": "20", "points": 5, "format": "mc_single", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求將對稱矩陣正交對角化的正交矩陣與對角矩陣"}

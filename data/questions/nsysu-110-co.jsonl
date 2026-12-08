@@ -1,0 +1,12 @@
+{"paper_id": "nsysu-110-co", "qno": "1.1", "points": 2, "format": "mc_single", "topics": ["co.isa.isa", "co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "計算給定記憶體容量與字組大小下定址單一字組所需最少位元數"}
+{"paper_id": "nsysu-110-co", "qno": "1.2", "points": 2, "format": "mc_single", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "判斷發生 TLB 失誤時關於快取、主記憶體與實體位址的正確敘述"}
+{"paper_id": "nsysu-110-co", "qno": "1.3", "points": 2, "format": "mc_single", "topics": ["co.io.coherence"], "scope": "in", "difficulty": 1, "summary": "判斷監聽式（Snoopy）快取一致性協定的正確敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-110-co", "qno": "1.4", "points": 2, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷強制、一致性失誤及區塊大小與關聯度影響的正確敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-110-co", "qno": "1.5", "points": 2, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "判斷多字組標籤、迴圈交換、路預測與管線化快取的正確敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-110-co", "qno": "2.1", "points": 10, "format": "calc", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "依基礎 CPI、主記憶體存取時間與單級快取失誤率計算實際 CPI", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-110-co", "qno": "2.2", "points": 20, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "以 Amdahl 定律估計單核心升級為雙核心處理器後的整體加速比", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-110-co", "qno": "3", "points": 20, "format": "calc", "topics": ["co.io.gpu", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "考慮分支發散與發射率計算多 SIMD 處理器 GPU 的單精度浮點吞吐量", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-110-co", "qno": "4.1", "points": 10, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "計算含控制位元之全關聯分頁表與兩級內嵌 TLB 所需的總位元數"}
+{"paper_id": "nsysu-110-co", "qno": "4.2a", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "計算採用二路組關聯映射的 L1 快取所需總位元數"}
+{"paper_id": "nsysu-110-co", "qno": "4.2b", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "計算採用二路組關聯映射的 L2 快取所需總位元數"}
+{"paper_id": "nsysu-110-co", "qno": "4.3", "points": 20, "format": "design", "topics": ["co.memory.cache_hierarchy", "co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "綜合多級快取效能與製造成本權衡比較三種快取階層與映射策略", "flags": ["ocr_garbled"]}

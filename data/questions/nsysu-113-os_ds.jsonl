@@ -1,0 +1,21 @@
+{"paper_id": "nsysu-113-os_ds", "qno": "1(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "整數與其負數加一做位元 AND 的運算式輸出"}
+{"paper_id": "nsysu-113-os_ds", "qno": "1(b)", "points": 10, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤分治式遞迴求區間最大值時各層的輸出"}
+{"paper_id": "nsysu-113-os_ds", "qno": "2", "points": 10, "format": "short", "topics": ["ds.basic.array"], "scope": "in", "difficulty": 3, "summary": "觀察二維陣列的蛇行填數規律，寫出元素值的公式", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-113-os_ds", "qno": "3", "points": 10, "format": "short", "topics": ["ds.sort.compare", "ds.sort.linear"], "scope": "in", "difficulty": 1, "summary": "判斷五種排序演算法是否為穩定排序"}
+{"paper_id": "nsysu-113-os_ds", "qno": "4(a)", "points": 5, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "用 L 形與方塊鋪滿兩列方塊的分解方法數（小規模）", "flags": ["ocr_figure"]}
+{"paper_id": "nsysu-113-os_ds", "qno": "4(b)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "求鋪磚分解方法數三階遞迴式的係數", "flags": ["ocr_figure"]}
+{"paper_id": "nsysu-113-os_ds", "qno": "5(a)", "points": 6, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "即時系統中三種位址轉譯方式"}
+{"paper_id": "nsysu-113-os_ds", "qno": "5(b)", "points": 4, "format": "short", "topics": ["co.io.io", "os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "可遮罩與不可遮罩中斷的差別"}
+{"paper_id": "nsysu-113-os_ds", "qno": "6(a)", "points": 6, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "求 RR、SJF 與非搶占優先權排程的平均等待時間"}
+{"paper_id": "nsysu-113-os_ds", "qno": "6(b)", "points": 4, "format": "calc", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "由有效存取時間上限求需求分頁可容許的缺頁率"}
+{"paper_id": "nsysu-113-os_ds", "qno": "7", "points": 10, "format": "short", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 2, "summary": "說明時間戳記排序協定如何處理讀寫以保證可序列化", "flags": []}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(a)", "points": 2, "format": "fill", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "填空：每個執行緒指示下一道指令位址的暫存器"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(b)", "points": 2, "format": "fill", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "填空：臨界區解法三要求中缺少的一項"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(c)", "points": 2, "format": "fill", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "填空：可視為頁表快取的緩衝器名稱"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(d)", "points": 2, "format": "fill", "topics": ["os.memory.alloc", "co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "填空：把邏輯頁對應到實體頁框的硬體單元"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(e)", "points": 2, "format": "fill", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "填空：行程花在換頁的時間多於執行的現象"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(f)", "points": 2, "format": "fill", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "填空：含有檔案系統的實體通稱"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(g)", "points": 2, "format": "fill", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "填空：RAID 6 採用的冗餘方式"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(h)", "points": 2, "format": "fill", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "填空：角色式存取控制中執行系統呼叫的權利名稱"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(i)", "points": 2, "format": "fill", "topics": [], "scope": "security", "difficulty": 1, "summary": "填空：AES 可用的金鑰長度"}
+{"paper_id": "nsysu-113-os_ds", "qno": "8(j)", "points": 2, "format": "fill", "topics": [], "scope": "security", "difficulty": 1, "summary": "填空：修改系統偵測機制以躲避偵測的病毒類型"}

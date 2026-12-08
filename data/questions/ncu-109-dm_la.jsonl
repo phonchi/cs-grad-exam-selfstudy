@@ -1,0 +1,50 @@
+{"paper_id": "ncu-109-dm_la", "qno": "1", "points": 1, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣乘法是否可交換"}
+{"paper_id": "ncu-109-dm_la", "qno": "2", "points": 1, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣乘法是否可消去共同的左因子"}
+{"paper_id": "ncu-109-dm_la", "qno": "3", "points": 1, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "判斷乘積為零是否表示至少一因子為零"}
+{"paper_id": "ncu-109-dm_la", "qno": "4", "points": 1, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣乘積轉置時的因子次序"}
+{"paper_id": "ncu-109-dm_la", "qno": "5", "points": 1, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣倍乘對反矩陣的影響"}
+{"paper_id": "ncu-109-dm_la", "qno": "6", "points": 1, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷行列式是否可分配至矩陣加法"}
+{"paper_id": "ncu-109-dm_la", "qno": "7", "points": 1, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣乘積行列式與個別行列式的關係"}
+{"paper_id": "ncu-109-dm_la", "qno": "8", "points": 1, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷交換矩陣乘積的因子是否改變行列式"}
+{"paper_id": "ncu-109-dm_la", "qno": "9", "points": 1, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷純量倍乘對矩陣行列式的影響"}
+{"paper_id": "ncu-109-dm_la", "qno": "10", "points": 1, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷反矩陣的行列式與原行列式的關係"}
+{"paper_id": "ncu-109-dm_la", "qno": "11", "points": 1, "format": "tf", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷非齊次一致系統的解集合能否成為子空間"}
+{"paper_id": "ncu-109-dm_la", "qno": "12", "points": 1, "format": "tf", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷非齊次一致系統的解集合是否必非子空間"}
+{"paper_id": "ncu-109-dm_la", "qno": "13", "points": 1, "format": "tf", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷齊次系統的解集合是否可能不是子空間"}
+{"paper_id": "ncu-109-dm_la", "qno": "14", "points": 1, "format": "tf", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷齊次系統的解集合是否必非子空間"}
+{"paper_id": "ncu-109-dm_la", "qno": "15", "points": 1, "format": "tf", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷齊次系統的解集合是否必為子空間"}
+{"paper_id": "ncu-109-dm_la", "qno": "16", "points": 1, "format": "tf", "topics": ["la.det.det", "la.space.transform"], "scope": "in", "difficulty": 1, "summary": "判斷相似矩陣的行列式是否相等"}
+{"paper_id": "ncu-109-dm_la", "qno": "17", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "判斷平方運算是否保留矩陣相似關係"}
+{"paper_id": "ncu-109-dm_la", "qno": "18", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "判斷轉置運算是否保留矩陣相似關係"}
+{"paper_id": "ncu-109-dm_la", "qno": "19", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "判斷求逆運算是否保留矩陣相似關係"}
+{"paper_id": "ncu-109-dm_la", "qno": "20", "points": 1, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "判斷交換可逆矩陣乘積的因子後是否相似"}
+{"paper_id": "ncu-109-dm_la", "qno": "21", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化矩陣的特徵值是否必互異"}
+{"paper_id": "ncu-109-dm_la", "qno": "22", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化矩陣的柱向量是否必線性獨立"}
+{"paper_id": "ncu-109-dm_la", "qno": "23", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷轉置與反矩陣是否都可對角化"}
+{"paper_id": "ncu-109-dm_la", "qno": "24", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化矩陣能否有零特徵值"}
+{"paper_id": "ncu-109-dm_la", "qno": "25", "points": 1, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷可對角化條件對特徵空間個數的限制"}
+{"paper_id": "ncu-109-dm_la", "qno": "26", "points": 1, "format": "tf", "topics": ["la.space.rank", "la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷零空間是否為列空間的正交補"}
+{"paper_id": "ncu-109-dm_la", "qno": "27", "points": 1, "format": "tf", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷任意向量集合的正交補是否必為子空間"}
+{"paper_id": "ncu-109-dm_la", "qno": "28", "points": 1, "format": "tf", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷取兩次正交補是否回到原集合"}
+{"paper_id": "ncu-109-dm_la", "qno": "29", "points": 1, "format": "tf", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "判斷正交柱向量所定的矩陣是否保持向量正交"}
+{"paper_id": "ncu-109-dm_la", "qno": "30", "points": 1, "format": "tf", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷向量集合與其正交補的聯集是否為整個空間"}
+{"paper_id": "ncu-109-dm_la", "qno": "31", "points": 2, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "換基後檢查矩陣是否含零與指定負元素"}
+{"paper_id": "ncu-109-dm_la", "qno": "32", "points": 2, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "換基後檢查矩陣是否含指定正負元素"}
+{"paper_id": "ncu-109-dm_la", "qno": "33", "points": 2, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "換基後檢查矩陣是否含指定負元素組"}
+{"paper_id": "ncu-109-dm_la", "qno": "34", "points": 2, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "換基後檢查矩陣是否含另一組負元素"}
+{"paper_id": "ncu-109-dm_la", "qno": "35", "points": 2, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "換基後檢查另一組正負元素是否同時出現"}
+{"paper_id": "ncu-109-dm_la", "qno": "36", "points": 2, "format": "tf", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "求 QR 分解並檢查上三角因子的指定元素"}
+{"paper_id": "ncu-109-dm_la", "qno": "37", "points": 2, "format": "tf", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "檢查另一指定元素是否出現在 QR 的上三角因子"}
+{"paper_id": "ncu-109-dm_la", "qno": "38", "points": 2, "format": "tf", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "由 QR 分解判斷上三角因子是否缺少指定值"}
+{"paper_id": "ncu-109-dm_la", "qno": "39", "points": 2, "format": "tf", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "判斷 QR 分解所得的上三角因子是否含指定值"}
+{"paper_id": "ncu-109-dm_la", "qno": "40", "points": 2, "format": "tf", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "由上三角因子的元素判斷給定 QR 分解敘述"}
+{"paper_id": "ncu-109-dm_la", "qno": "41", "points": 5, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "由陳述真偽及說謊人數推斷行為人"}
+{"paper_id": "ncu-109-dm_la", "qno": "42", "points": 5, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "判斷不同無窮數集之間是否存在雙射"}
+{"paper_id": "ncu-109-dm_la", "qno": "43", "points": 5, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "檢查同一整數冪在不同模數下的餘數", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-109-dm_la", "qno": "44", "points": 5, "format": "mc_single", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "由關係矩陣判斷反對稱性、等價性與各種閉包"}
+{"paper_id": "ncu-109-dm_la", "qno": "45", "points": 5, "format": "mc_single", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 1, "summary": "辨認無向圖同構所保留的不變量"}
+{"paper_id": "ncu-109-dm_la", "qno": "46", "points": 5, "format": "mc_single", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 3, "summary": "辨別不完備定理可支持的主張", "flags": []}
+{"paper_id": "ncu-109-dm_la", "qno": "47", "points": 5, "format": "mc_single", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 2, "summary": "辨認集合與數值等運算是否有結合律", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-109-dm_la", "qno": "48", "points": 5, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "由分治的子問題數與合併成本推導時間界"}
+{"paper_id": "ncu-109-dm_la", "qno": "49", "points": 5, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立兩種訂位群組的計數遞迴並求通項"}
+{"paper_id": "ncu-109-dm_la", "qno": "50", "points": 5, "format": "mc_single", "topics": ["dm.graph.basic", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "由有向關係的度數限制推斷符合門檻的人數"}

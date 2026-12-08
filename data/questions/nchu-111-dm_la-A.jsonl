@@ -1,0 +1,32 @@
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC1", "points": 2, "format": "mc_multi", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 1, "summary": "以 1 開頭或以 00 結尾的位元字串個數"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC2", "points": 2, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "偏序關係需具備的性質"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC3", "points": 2, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "與蘊含式等價的命題"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC4", "points": 2, "format": "mc_multi", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "哪些數在模整數系統中有乘法反元素", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC5", "points": 2, "format": "mc_multi", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "判斷哪個 Mersenne 型數為質數"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC6", "points": 2, "format": "mc_multi", "topics": [], "scope": "other", "difficulty": 1, "summary": "二元辨識器的 precision 與 accuracy 計算"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC7", "points": 2, "format": "mc_multi", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "空集合、冪集合的元素與子集關係判斷"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC8", "points": 2, "format": "mc_multi", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "哪些集合與自然數等勢", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC9", "points": 2, "format": "mc_multi", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "同餘在加法與乘法下的運算性質"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-MC10", "points": 2, "format": "mc_multi", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "由度數與邊數以握手定理求正則圖頂點數"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-C1", "points": 5, "format": "calc", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "找出由遞迴定義產生的集合", "flags": ["ambiguous_topic"]}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-C2", "points": 5, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "寫出河內塔移動次數的遞迴關係"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-C3", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "以鴿籠原理求保證抽到指定花色張數所需的牌數"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-C4", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "從三種面額鈔票取固定張數可得的不同金額數"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-C5", "points": 5, "format": "calc", "topics": [], "scope": "probability", "difficulty": 2, "summary": "以貝氏定理求檢驗陽性者實際未感染的機率"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "I-C6", "points": 5, "format": "calc", "topics": ["dm.set.relation", "dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "四元素集合上自反關係的個數"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF1", "points": 2, "format": "tf", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "以列運算判斷行列式是否為零"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF2", "points": 2, "format": "tf", "topics": ["la.space.geometry"], "scope": "in", "difficulty": 1, "summary": "計算三維向量的外積", "flags": []}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF3", "points": 2, "format": "tf", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "判斷二階矩陣是否沒有實特徵值"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF4", "points": 2, "format": "tf", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "線性變換的維度定理（rank-nullity）"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF5", "points": 2, "format": "tf", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "子空間的生成集合是否恰含維度個向量"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF6", "points": 2, "format": "tf", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 1, "summary": "判斷二階矩陣是否可對角化"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF7", "points": 2, "format": "tf", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "判斷給定線性變換是否一對一"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF8", "points": 2, "format": "tf", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "對稱矩陣能否寫成正交投影矩陣的組合"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF9", "points": 2, "format": "tf", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "置換矩陣是否有 LU 分解"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-TF10", "points": 2, "format": "tf", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 1, "summary": "判斷多項式是否為二次型"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-MC1", "points": 4, "format": "mc_multi", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "正交矩陣的行列式、乘積、反矩陣與轉置性質"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-MC2", "points": 4, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "哪些向量是兩給定向量的線性組合"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-MC3", "points": 4, "format": "mc_multi", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "求平面線性算子的特徵值"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-MC4", "points": 4, "format": "mc_multi", "topics": ["la.system.elim"], "scope": "in", "difficulty": 1, "summary": "以列化簡找出矩陣的 pivot 位置"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-MC5", "points": 4, "format": "mc_multi", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷哪些向量組構成正規正交集"}
+{"paper_id": "nchu-111-dm_la-A", "qno": "II-C1", "points": 10, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求超定系統的最小平方解與誤差"}

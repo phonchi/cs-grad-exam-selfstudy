@@ -1,0 +1,17 @@
+{"paper_id": "nchu-115-dm_la-A", "qno": "1", "points": 2, "format": "mc_single", "topics": ["dm.count.basic", "dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "各變數帶奇偶、倍數與範圍限制的非負整數解個數"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "2", "points": 2, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "滿足兩條件至少其一的二元字串個數"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "3", "points": 2, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 1, "summary": "元素個數為奇數或含指定元素的子集個數"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "4", "points": 2, "format": "mc_single", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "由總頂點數求滿三元樹的葉節點數"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "5", "points": 2, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "以中國餘數定理解聯立同餘式後再取模"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "6", "points": 8, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "述詞邏輯式與英文敘述的對應是否正確"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "7", "points": 8, "format": "mc_multi", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "判斷各函數是否為滿射"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "8", "points": 8, "format": "mc_multi", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "Euler phi 函數的公式與整除性質判斷", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-115-dm_la-A", "qno": "9", "points": 8, "format": "mc_multi", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "選擇題答案卷相同的機率與鴿籠原理所需人數"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "10", "points": 8, "format": "mc_multi", "topics": [], "scope": "other", "difficulty": 2, "summary": "二元分類器的 precision、recall 與 F1 等指標計算"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "11", "points": 8, "format": "mc_multi", "topics": ["la.det.det", "la.system.elim"], "scope": "in", "difficulty": 2, "summary": "餘因子展開、列運算、Cramer 法則與秩對解的影響"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "12", "points": 8, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 2, "summary": "判斷向量、多項式、矩陣與函數集合是否線性獨立"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "13", "points": 8, "format": "mc_multi", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "對稱、反對稱與可逆矩陣運算性質的錯誤敘述"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "14", "points": 8, "format": "mc_multi", "topics": ["la.eigen.diag", "la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "含 Jordan 區塊矩陣的核、值域維度與可對角化判斷"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "15", "points": 8, "format": "mc_multi", "topics": ["la.ortho.inner", "la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "內積空間的範數、夾角、正交基底展開與投影敘述判斷"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "III-1(a)", "points": 2, "format": "proof", "topics": ["la.sym.definite"], "scope": "in", "difficulty": 1, "summary": "驗證給定矩陣為 Hermitian 且符合共變異數矩陣性質"}
+{"paper_id": "nchu-115-dm_la-A", "qno": "III-1(b)", "points": 8, "format": "calc", "topics": ["la.sym.spectral", "la.eigen.power"], "scope": "in", "difficulty": 3, "summary": "求使共變異數變為單位矩陣的白化矩陣"}

@@ -1,0 +1,21 @@
+<div class="viz-panel" id="scheduler">
+  <h4>CPU 排程甘特圖</h4>
+  <p class="muted small">每行輸入「名稱、到達時間、執行時間、優先權」，以逗號或空格分隔。優先權數字越小越優先，同順位先看抵達時間，再依輸入順序。RR 在時間片邊界先加入抵達的行程，再把未完成的行程放回佇列。</p>
+  <form class="sim-form">
+    <label>演算法
+      <select name="policy">
+        <option>FCFS</option><option>SJF</option><option>SRTF</option><option>RR</option><option>Priority</option>
+      </select>
+    </label>
+    <label>RR 時間片<input type="number" name="quantum" min="1" max="1000000" value="2" disabled></label>
+    <label>Priority 模式
+      <select name="priorityMode" disabled><option value="nonpreemptive">非搶先</option><option value="preemptive">搶先</option></select>
+    </label>
+    <label class="full">行程清單<textarea name="processes" rows="4" spellcheck="false" required>P1, 0, 5, 2
+P2, 1, 3, 1
+P3, 2, 1, 3</textarea></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">計算排程</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>

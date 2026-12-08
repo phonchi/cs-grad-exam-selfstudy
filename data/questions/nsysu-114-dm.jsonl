@@ -1,0 +1,11 @@
+{"paper_id": "nsysu-114-dm", "qno": "1", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "三層巢狀迴圈執行後累加變數的值（迴圈次數計數）"}
+{"paper_id": "nsysu-114-dm", "qno": "2", "points": 10, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 3, "summary": "用良序原理證明數學歸納法原理"}
+{"paper_id": "nsysu-114-dm", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "值域恰為指定三元素集合的函數個數（映成函數計數）"}
+{"paper_id": "nsysu-114-dm", "qno": "3(b)", "points": 5, "format": "calc", "topics": ["dm.count.ie", "dm.count.special"], "scope": "in", "difficulty": 2, "summary": "值域大小恰為三的函數個數"}
+{"paper_id": "nsysu-114-dm", "qno": "4", "points": 10, "format": "short", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "構造沒有長度三遞增或遞減子序列的相異實數序列", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-114-dm", "qno": "5", "points": 10, "format": "design", "topics": ["dm.lang.automata"], "scope": "in", "difficulty": 2, "summary": "畫出辨識指定語言的有限狀態機狀態圖", "flags": []}
+{"paper_id": "nsysu-114-dm", "qno": "6(a)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "兩種耗時不同的程式依序排滿定長時間的方式數，建立並解遞迴"}
+{"paper_id": "nsysu-114-dm", "qno": "6(b)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "其中一種程式有多種工作類型時，建立並解遞迴"}
+{"paper_id": "nsysu-114-dm", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "其中一種品項須買偶數盒的選購方式數"}
+{"paper_id": "nsysu-114-dm", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 3, "summary": "隨機八進位序列中兩個數字皆出現偶數次的機率"}
+{"paper_id": "nsysu-114-dm", "qno": "9", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "以變數代換解平方項的非齊次線性遞迴關係"}

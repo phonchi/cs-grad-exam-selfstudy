@@ -1,0 +1,25 @@
+{"paper_id": "ntnu-106-co_os", "qno": "一(一)", "points": 3, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "將第一個十六進位數轉換為二進位表示"}
+{"paper_id": "ntnu-106-co_os", "qno": "一(二)", "points": 3, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "將第二個十六進位數轉換為二進位表示"}
+{"paper_id": "ntnu-106-co_os", "qno": "二(一)", "points": 2, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由指令數與總時脈週期計算程式碼的 CPI"}
+{"paper_id": "ntnu-106-co_os", "qno": "二(二)", "points": 2, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由總時脈週期數與週期時間計算 CPU 執行時間"}
+{"paper_id": "ntnu-106-co_os", "qno": "二(三)", "points": 2, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "計算執行給定 MIPS 指令序列的指令記憶體存取次數"}
+{"paper_id": "ntnu-106-co_os", "qno": "二(四)", "points": 2, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "計算執行給定 MIPS 指令序列的資料記憶體存取次數"}
+{"paper_id": "ntnu-106-co_os", "qno": "二(五)", "points": 2, "format": "short", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "找出序列中使用 ALU 計算資料記憶體位址的所有指令"}
+{"paper_id": "ntnu-106-co_os", "qno": "三(一)", "points": 3, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "直接映射快取中求第一個位元組位址對應的快取區塊編號"}
+{"paper_id": "ntnu-106-co_os", "qno": "三(二)", "points": 3, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "直接映射快取中求第二個位元組位址對應的快取區塊編號"}
+{"paper_id": "ntnu-106-co_os", "qno": "三(三)", "points": 3, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "計算改為二路集合關聯快取後的集合總數"}
+{"paper_id": "ntnu-106-co_os", "qno": "三(四)", "points": 3, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "二路集合關聯快取中求指定位元組位址對應的集合編號"}
+{"paper_id": "ntnu-106-co_os", "qno": "四(一)", "points": 5, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "在具前遞的五級管線上求算術指令序列所需時脈週期數"}
+{"paper_id": "ntnu-106-co_os", "qno": "四(二)", "points": 5, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "在具前遞與危障偵測的五級管線上求含 load-use 序列的週期數"}
+{"paper_id": "ntnu-106-co_os", "qno": "五(一)", "points": 4, "format": "calc", "topics": ["co.memory.cache", "co.memory.cache_hierarchy"], "scope": "in", "difficulty": 2, "summary": "計算兩級快取中 L2 快取的平均記憶體存取時間"}
+{"paper_id": "ntnu-106-co_os", "qno": "五(二)", "points": 4, "format": "calc", "topics": ["co.memory.cache", "co.memory.cache_hierarchy"], "scope": "in", "difficulty": 2, "summary": "計算兩級快取中 L1 快取的失誤懲罰"}
+{"paper_id": "ntnu-106-co_os", "qno": "五(三)", "points": 4, "format": "calc", "topics": ["co.memory.cache", "co.memory.cache_hierarchy"], "scope": "in", "difficulty": 2, "summary": "計算兩級快取中 L1 快取的平均記憶體存取時間"}
+{"paper_id": "ntnu-106-co_os", "qno": "六", "points": 9, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "列舉系統呼叫傳遞參數給作業系統的三種常見方式"}
+{"paper_id": "ntnu-106-co_os", "qno": "七", "points": 10, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "繪製行程生命週期的狀態與狀態轉換圖"}
+{"paper_id": "ntnu-106-co_os", "qno": "八(一)", "points": 3, "format": "short", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "說明多執行緒伺服器中的執行緒池模型"}
+{"paper_id": "ntnu-106-co_os", "qno": "八(二)", "points": 6, "format": "short", "topics": ["os.process.thread"], "scope": "in", "difficulty": 2, "summary": "說明執行緒池模型如何限制伺服器處理並行請求的資源消耗"}
+{"paper_id": "ntnu-106-co_os", "qno": "九(一)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "繪製搶佔式 SJF（SRTF）排程甘特圖並求平均等待時間"}
+{"paper_id": "ntnu-106-co_os", "qno": "九(二)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "繪製 FCFS 排程甘特圖並求平均等待時間"}
+{"paper_id": "ntnu-106-co_os", "qno": "九(三)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "繪製輪詢排程甘特圖並求平均等待時間"}
+{"paper_id": "ntnu-106-co_os", "qno": "十(一)", "points": 3, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "列舉指令與資料進行記憶體位址繫結的三個階段"}
+{"paper_id": "ntnu-106-co_os", "qno": "十(二)", "points": 4, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "說明內部碎裂與外部碎裂的差異"}

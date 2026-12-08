@@ -1,0 +1,11 @@
+{"paper_id": "ntu-112-dm_la", "qno": "1", "points": 10, "format": "mc_single", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 2, "summary": "判斷哪個圖沒有 Hamilton 迴路", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-112-dm_la", "qno": "2", "points": 10, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "以初始值參數表示二階線性遞迴關係的解"}
+{"paper_id": "ntu-112-dm_la", "qno": "3", "points": 10, "format": "mc_single", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "遞迴關係生成函數的部分分式分解"}
+{"paper_id": "ntu-112-dm_la", "qno": "4", "points": 10, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "不等式的非負整數解個數"}
+{"paper_id": "ntu-112-dm_la", "qno": "5", "points": 10, "format": "mc_single", "topics": ["dm.count.basic", "dm.set.set"], "scope": "in", "difficulty": 1, "summary": "兩有限集合間的函數個數"}
+{"paper_id": "ntu-112-dm_la", "qno": "6", "points": 10, "format": "mc_multi", "topics": ["la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "隨機矩陣高次冪作用於向量的極限"}
+{"paper_id": "ntu-112-dm_la", "qno": "7", "points": 10, "format": "mc_multi", "topics": ["la.space.transform", "la.det.det"], "scope": "in", "difficulty": 2, "summary": "多項式微分算子的矩陣表示及其反矩陣加純量矩陣的行列式", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-112-dm_la", "qno": "8", "points": 10, "format": "mc_multi", "topics": ["la.system.matrix", "la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "trace 的運算性質及其與特徵值的關係判斷"}
+{"paper_id": "ntu-112-dm_la", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 2, "summary": "對稱、對角、正交矩陣的自由度差"}
+{"paper_id": "ntu-112-dm_la", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["la.space.rank", "la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "零空間、正交矩陣、可對角化、對稱與正定矩陣敘述判斷", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-112-dm_la", "qno": "11", "points": 10, "format": "mc_multi", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "自伴算子的譜分解與特徵空間正交投影性質"}

@@ -1,0 +1,20 @@
+{"paper_id": "ncu-108-os_co", "qno": "1", "points": 5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "由多工程度與行程等待 I/O 的比例估算 CPU 利用率"}
+{"paper_id": "ncu-108-os_co", "qno": "2", "points": 5, "format": "mc_single", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由指令與資料快取未命中率計算程式時脈數"}
+{"paper_id": "ncu-108-os_co", "qno": "3", "points": 5, "format": "mc_single", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "將 IEEE 754 特殊值與一般值編碼後比較異或位元"}
+{"paper_id": "ncu-108-os_co", "qno": "4", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "追蹤組合關聯快取採 LRU 時的命中次數"}
+{"paper_id": "ncu-108-os_co", "qno": "5", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "依載入相依、分支誤判及跳躍停頓算平均 CPI"}
+{"paper_id": "ncu-108-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "判斷 TLB 與快取的命中關係及其他處理器設計性質", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-108-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "比較單週期與多週期資料路徑的時脈與吞吐量"}
+{"paper_id": "ncu-108-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "辨認 MIPS 相鄰指令的資料危障並評估轉送處理"}
+{"paper_id": "ncu-108-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["co.datapath.branch", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "判斷分支目標緩衝與誤判後的管線處理"}
+{"paper_id": "ncu-108-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "判斷五級管線加速上限、階段平衡與控制危障"}
+{"paper_id": "ncu-108-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "由 MIPS 指令組成推算資料路徑元件與控制訊號使用率", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-108-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure", "os.security.protect"], "scope": "in", "difficulty": 2, "summary": "判斷沒有硬體特權模式時如何維持系統控制與保護"}
+{"paper_id": "ncu-108-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "由等待與執行時的優先權變化推導排程結果"}
+{"paper_id": "ncu-108-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 2, "summary": "判斷多對多執行緒模型的核心執行緒數對平行性的影響"}
+{"paper_id": "ncu-108-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "以銀行家演算法判斷資源和最大需求變更的安全性"}
+{"paper_id": "ncu-108-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "依參考串比較數種頁面置換策略的缺頁次數"}
+{"paper_id": "ncu-108-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨別不同處理程序的執行緒能否共享所列資源"}
+{"paper_id": "ncu-108-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.process.process"], "scope": "in", "difficulty": 1, "summary": "辨認哪些行程狀態轉換會觸發排程決策"}
+{"paper_id": "ncu-108-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷 RR 排程性質與頁面大小對頁表及 TLB 的影響", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-108-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "辨認 ARP、DNS、IPsec 與 ICMP 的用途"}

@@ -1,0 +1,9 @@
+{"paper_id": "ccu-114-dm_la", "qno": "1", "points": 10, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "由兩個向量的像求線性變換的標準矩陣"}
+{"paper_id": "ccu-114-dm_la", "qno": "2", "points": 10, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 2, "summary": "求多項式集合所生成子空間的一組基底"}
+{"paper_id": "ccu-114-dm_la", "qno": "3", "points": 15, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "求矩陣列空間與行空間的基底"}
+{"paper_id": "ccu-114-dm_la", "qno": "4", "points": 15, "format": "calc", "topics": ["la.eigen.diag", "la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "驗證給定矩陣可將 A 對角化並求 A 的高次冪"}
+{"paper_id": "ccu-114-dm_la", "qno": "5", "points": 16, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "實數論域下判斷多個巢狀量詞敘述的真假"}
+{"paper_id": "ccu-114-dm_la", "qno": "6", "points": 9, "format": "short", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "用鴿籠原理求保證出現三組和為定值數對的最少取數"}
+{"paper_id": "ccu-114-dm_la", "qno": "7", "points": 13, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "以變數代換解平方項的非線性遞迴關係"}
+{"paper_id": "ccu-114-dm_la", "qno": "8(a)", "points": 6, "format": "short", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 2, "summary": "判斷兩個圖是否同構並給出頂點對應", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-114-dm_la", "qno": "8(b)", "points": 6, "format": "calc", "topics": ["dm.graph.basic", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "完全圖中任兩頂點間定長路徑的數目"}

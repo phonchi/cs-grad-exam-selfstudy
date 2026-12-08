@@ -1,0 +1,13 @@
+{"paper_id": "nsysu-106-os_ds", "qno": "1", "points": 10, "format": "code", "topics": ["os.process.process", "os.process.thread"], "scope": "in", "difficulty": 2, "summary": "追蹤混合多層 fork、waitpid 與 Pthreads 執行緒的 C 程式輸出"}
+{"paper_id": "nsysu-106-os_ds", "qno": "2(a)", "points": 5, "format": "short", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "求任意頁面置換演算法對長度 n 參考串產生缺頁次數的上界"}
+{"paper_id": "nsysu-106-os_ds", "qno": "2(b)", "points": 5, "format": "short", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "求任意頁面置換演算法對含 p 個相異頁參考串產生缺頁次數的下界"}
+{"paper_id": "nsysu-106-os_ds", "qno": "3", "points": 10, "format": "calc", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "給定 TLB 與分頁表存取延遲求達到目標平均額外負擔所需的 TLB 命中率"}
+{"paper_id": "nsysu-106-os_ds", "qno": "4(a)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "求 UNIX i-node 檔案系統允許的最小檔案大小"}
+{"paper_id": "nsysu-106-os_ds", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "計算含直接與三級間接指標之 UNIX i-node 檔案系統的最大檔案大小"}
+{"paper_id": "nsysu-106-os_ds", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "由平均尋軌、旋轉延遲與傳輸時間計算讀取隨機散置檔案所需時間"}
+{"paper_id": "nsysu-106-os_ds", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "計算叢集配置縮短區塊間距後讀取同大小檔案所需時間"}
+{"paper_id": "nsysu-106-os_ds", "qno": "6", "points": 10, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "以單一 C 宣告建立位移指標使 p[1..256] 對應陣列 a[0..255]"}
+{"paper_id": "nsysu-106-os_ds", "qno": "7", "points": 10, "format": "calc", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 2, "summary": "追蹤阿克曼（Ackermann）遞迴函數並計算給定參數之結果"}
+{"paper_id": "nsysu-106-os_ds", "qno": "8", "points": 10, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "求解二元分治遞迴關係式在 2 的冪次輸入下的封閉解"}
+{"paper_id": "nsysu-106-os_ds", "qno": "9", "points": 10, "format": "calc", "topics": ["algo.dc.divide", "ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "分析快速排序在最優與最劣樞紐交替出現時的時間複雜度"}
+{"paper_id": "nsysu-106-os_ds", "qno": "10", "points": 10, "format": "calc", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "將給定含括號的四則中序運算式轉換為前序與後序表示法"}

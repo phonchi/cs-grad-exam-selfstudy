@@ -1,0 +1,23 @@
+{"paper_id": "ccu-112-dm_la", "qno": "1(a)", "points": 2, "format": "mc_single", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "齊次線性系統零空間維度與解的存在性判斷"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(b)", "points": 2, "format": "mc_single", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "哪個二階矩陣子集合構成向量子空間"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(c)", "points": 2, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "可逆矩陣等價性質中的錯誤敘述"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(d)", "points": 2, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "由特徵值判斷可逆、可對角化、跡與行列式"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(e)", "points": 2, "format": "mc_single", "topics": ["la.space.space"], "scope": "in", "difficulty": 2, "summary": "哪組矩陣不是二階對稱矩陣空間的基底"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(f)", "points": 2, "format": "mc_single", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "非方陣的秩、行空間維度與秩零度定理"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(g)", "points": 2, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "下三角矩陣的反矩陣、行列式、乘冪與轉置性質"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(h)", "points": 2, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "反矩陣、平方、轉置與平移後的特徵值"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(i)", "points": 2, "format": "mc_single", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "積分內積下哪一對函數互相正交"}
+{"paper_id": "ccu-112-dm_la", "qno": "1(j)", "points": 2, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "最小平方解與正規方程式性質的錯誤敘述"}
+{"paper_id": "ccu-112-dm_la", "qno": "2(a)", "points": 5, "format": "short", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 1, "summary": "說明譜分解的適用矩陣、特徵值關係與定義"}
+{"paper_id": "ccu-112-dm_la", "qno": "2(b)", "points": 5, "format": "short", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 1, "summary": "說明奇異值分解的適用矩陣、奇異值與定義"}
+{"paper_id": "ccu-112-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.ortho.gs", "la.space.rank"], "scope": "in", "difficulty": 2, "summary": "由簡化列梯形式求列空間的單範正交基底"}
+{"paper_id": "ccu-112-dm_la", "qno": "4(a)", "points": 4, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "由基底向量的像求線性算子在指定向量的值"}
+{"paper_id": "ccu-112-dm_la", "qno": "4(b)", "points": 6, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "由基底向量的像求線性算子的一般公式"}
+{"paper_id": "ccu-112-dm_la", "qno": "5", "points": 18, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "整數論域下判斷多個量詞敘述的真假"}
+{"paper_id": "ccu-112-dm_la", "qno": "6", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "用鴿籠原理求保證出現三組和為定值數對的最少取數"}
+{"paper_id": "ccu-112-dm_la", "qno": "7(a)", "points": 5, "format": "short", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立含連續兩個 0 的二元字串個數的遞迴關係"}
+{"paper_id": "ccu-112-dm_la", "qno": "7(b)", "points": 2, "format": "short", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "寫出該遞迴關係的初始條件"}
+{"paper_id": "ccu-112-dm_la", "qno": "7(c)", "points": 3, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "求不含連續兩個 0 的定長二元字串個數"}
+{"paper_id": "ccu-112-dm_la", "qno": "8(a)", "points": 4, "format": "calc", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "由度數與邊數用握手定理求正則圖的頂點數"}
+{"paper_id": "ccu-112-dm_la", "qno": "8(b)", "points": 4, "format": "calc", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 2, "summary": "由圖與補圖的邊數求頂點數"}
+{"paper_id": "ccu-112-dm_la", "qno": "8(c)", "points": 4, "format": "calc", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 1, "summary": "以頂點數與邊數表示補圖的邊數"}

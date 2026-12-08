@@ -1,0 +1,10 @@
+{"paper_id": "nsysu-106-dm", "qno": "1", "points": 10, "format": "proof", "topics": ["dm.count.basic", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "以鴿籠原理與前綴和證明整數序列必存在和可被 k 整除的連續子序列"}
+{"paper_id": "nsysu-106-dm", "qno": "2", "points": 10, "format": "calc", "topics": ["dm.count.genfunc", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "求二階線性遞迴數列的生成函數並導出通項公式"}
+{"paper_id": "nsysu-106-dm", "qno": "3", "points": 10, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "證明帕斯卡恆等式並給出其組合意義解釋"}
+{"paper_id": "nsysu-106-dm", "qno": "4(a)", "points": 10, "format": "proof", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 2, "summary": "透過頂點分割證明任意 k 維超立方體圖皆為二分圖"}
+{"paper_id": "nsysu-106-dm", "qno": "4(b)", "points": 10, "format": "proof", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 1, "summary": "證明二分圖必不包含奇數長度的環"}
+{"paper_id": "nsysu-106-dm", "qno": "4(c)", "points": 10, "format": "proof", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 2, "summary": "證明不含奇數長度環的無向圖必為二分圖"}
+{"paper_id": "nsysu-106-dm", "qno": "5", "points": 10, "format": "proof", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "以鴿籠原理證明邊長為 2 之正方形內任取五點必有兩點距離不超過根號 2"}
+{"paper_id": "nsysu-106-dm", "qno": "6", "points": 10, "format": "proof", "topics": ["dm.logic.proof", "dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "以數學歸納法證明費氏數列第 3k 項恆為偶數", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-106-dm", "qno": "7(a)", "points": 10, "format": "proof", "topics": ["dm.number.number", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "證明若 n 為質數則 n 整除所有中間二項式係數"}
+{"paper_id": "nsysu-106-dm", "qno": "7(b)", "points": 10, "format": "proof", "topics": ["dm.number.number", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "證明若 n 為合數則存在某中間二項式係數不被 n 整除"}

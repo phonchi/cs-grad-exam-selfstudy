@@ -1,0 +1,28 @@
+{"paper_id": "ntu-108-co_os", "qno": "1(a)", "points": 2, "format": "tf", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "判斷軟體管線與全域指令排程是否依賴多發射"}
+{"paper_id": "ntu-108-co_os", "qno": "1(b)", "points": 2, "format": "tf", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "判斷指令有資料相依時是否必然造成管線停頓"}
+{"paper_id": "ntu-108-co_os", "qno": "2(a)", "points": 4, "format": "mc_single", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "判定加大頁面後隨機存取加速的主要原因"}
+{"paper_id": "ntu-108-co_os", "qno": "2(b)", "points": 4, "format": "mc_single", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "判斷超純量處理器亂序執行的特性"}
+{"paper_id": "ntu-108-co_os", "qno": "2(c)", "points": 4, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "辨識適合放在可信執行環境的功能", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-108-co_os", "qno": "3(a)", "points": 2, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "說明虛擬指令的定義與用途"}
+{"paper_id": "ntu-108-co_os", "qno": "3(b)", "points": 3, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "說明前置與後置遞增定址的優點及適用程式結構"}
+{"paper_id": "ntu-108-co_os", "qno": "3(c)", "points": 1, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 3, "summary": "解釋Itanium採後置遞增定址的理由"}
+{"paper_id": "ntu-108-co_os", "qno": "3(d)", "points": 2, "format": "short", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "說明指令集納入自動遞增定址的代價"}
+{"paper_id": "ntu-108-co_os", "qno": "4(a)", "points": 2, "format": "short", "topics": ["co.datapath.exception", "co.io.io"], "scope": "in", "difficulty": 1, "summary": "區分處理器例外與外部硬體中斷"}
+{"paper_id": "ntu-108-co_os", "qno": "4(b)", "points": 3, "format": "short", "topics": ["co.datapath.exception", "co.datapath.ilp"], "scope": "in", "difficulty": 3, "summary": "排列各微架構實作維持精確例外的難度"}
+{"paper_id": "ntu-108-co_os", "qno": "4(c)", "points": 3, "format": "short", "topics": ["co.io.io", "os.security.virtualization"], "scope": "in", "difficulty": 3, "summary": "比較不同處理器及虛擬化環境處理中斷的難度"}
+{"paper_id": "ntu-108-co_os", "qno": "5(a)", "points": 2, "format": "short", "topics": ["co.datapath.ilp", "co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "說明指令、資料、記憶體及執行緒層級平行", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-108-co_os", "qno": "5(b)", "points": 4, "format": "short", "topics": ["co.datapath.ilp", "co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "舉出利用各類平行性的硬體架構技術", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-108-co_os", "qno": "5(c)", "points": 3, "format": "short", "topics": ["co.datapath.ilp", "co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "舉出提高各類平行程度的軟體技術", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-108-co_os", "qno": "6(a)", "points": 4.5, "format": "short", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "評估異質多核心所用大小核心的比例", "flags": ["points_split"]}
+{"paper_id": "ntu-108-co_os", "qno": "6(b)", "points": 4.5, "format": "short", "topics": ["co.io.coherence"], "scope": "in", "difficulty": 2, "summary": "說明大小核心叢集間維持快取一致性的機制", "flags": ["points_split"]}
+{"paper_id": "ntu-108-co_os", "qno": "7(a)(1)", "points": 6, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "比較行程的實際、有效及保存使用者識別碼"}
+{"paper_id": "ntu-108-co_os", "qno": "7(a)(2)", "points": 4, "format": "short", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "判定更改行程存取權限時應調整的使用者識別碼"}
+{"paper_id": "ntu-108-co_os", "qno": "7(b)(1)", "points": 5, "format": "short", "topics": ["os.process.thread", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "比較多行程與多執行緒的記憶體、排程及資源共享"}
+{"paper_id": "ntu-108-co_os", "qno": "7(b)(2)", "points": 3, "format": "code", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "追蹤fork後子行程改值是否影響父行程輸出", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-108-co_os", "qno": "7(b)(3)", "points": 3, "format": "code", "topics": ["os.process.process", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "解釋fork後父子行程的指標位址是否相同", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-108-co_os", "qno": "7(b)(4)", "points": 4, "format": "code", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "改用vfork後推斷父行程的變數輸出", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-108-co_os", "qno": "8(a)", "points": 5, "format": "design", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 3, "summary": "設計庫存有限時以收益為目標的交易排程"}
+{"paper_id": "ntu-108-co_os", "qno": "8(b)", "points": 5, "format": "design", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 3, "summary": "設計無全域時鐘的交易排序", "flags": []}
+{"paper_id": "ntu-108-co_os", "qno": "8(c)", "points": 5, "format": "design", "topics": ["os.dist.distributed"], "scope": "in", "difficulty": 3, "summary": "設計並行交易的庫存同步", "flags": []}
+{"paper_id": "ntu-108-co_os", "qno": "8(d)", "points": 5, "format": "design", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 3, "summary": "設計能可靠處理取消交易的檔案系統儲存方式"}
+{"paper_id": "ntu-108-co_os", "qno": "8(e)", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 3, "summary": "辨識高流量網購交易的安全威脅及防護方式"}

@@ -1,0 +1,24 @@
+{"paper_id": "ccu-107-co_os", "qno": "1(1)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "中斷處理常式完成處理後的系統行為"}
+{"paper_id": "ccu-107-co_os", "qno": "1(2)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure", "os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "行程存取合法範圍外記憶體位址時立即觸發的硬體陷阱"}
+{"paper_id": "ccu-107-co_os", "qno": "1(3)", "points": 2, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "先來先服務（FCFS）CPU 排程演算法的主要缺點"}
+{"paper_id": "ccu-107-co_os", "qno": "1(4)", "points": 2, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "最短剩餘時間優先（SRTF）排程演算法的問題"}
+{"paper_id": "ccu-107-co_os", "qno": "1(5)", "points": 2, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "fork 系統呼叫要求作業系統執行的動作"}
+{"paper_id": "ccu-107-co_os", "qno": "1(6)", "points": 2, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "Linux 行程建立自身複本所使用的系統呼叫"}
+{"paper_id": "ccu-107-co_os", "qno": "1(7)", "points": 2, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "辨識屬於死結預防（prevention）的資源鎖定策略"}
+{"paper_id": "ccu-107-co_os", "qno": "1(8)", "points": 2, "format": "mc_single", "topics": ["os.process.process", "os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "共享記憶體作為行程間通訊機制的主要缺點"}
+{"paper_id": "ccu-107-co_os", "qno": "1(9)", "points": 2, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "虛擬記憶體架構下分頁表項目 valid 位元的意義"}
+{"paper_id": "ccu-107-co_os", "qno": "1(10)", "points": 2, "format": "mc_single", "topics": ["co.io.io", "os.storage.io"], "scope": "in", "difficulty": 1, "summary": "記憶體與 I/O 裝置間採用區塊傳輸的原因判斷"}
+{"paper_id": "ccu-107-co_os", "qno": "2", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "計算含直接與三級間接指標之 inode 檔案系統的最大檔案大小"}
+{"paper_id": "ccu-107-co_os", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 2, "summary": "以比率單調排程（RMS）判斷四個週期性即時行程能否滿足截止期"}
+{"paper_id": "ccu-107-co_os", "qno": "3(b)", "points": 5, "format": "calc", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 2, "summary": "以最早截止期優先（EDF）判斷四個週期性即時行程能否滿足截止期"}
+{"paper_id": "ccu-107-co_os", "qno": "4(a)", "points": 5, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由字組定址之虛擬位址空間與分頁大小計算單一行程最多分頁數"}
+{"paper_id": "ccu-107-co_os", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "依虛擬位址寬度、分頁與項目大小計算多層分頁表所需層數"}
+{"paper_id": "ccu-107-co_os", "qno": "4(c)", "points": 5, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "依實體位址寬度與分頁大小計算反向分頁表所需記憶體大小"}
+{"paper_id": "ccu-107-co_os", "qno": "5", "points": 10, "format": "calc", "topics": ["co.datapath.ilp", "co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "平行化神經元加權和與二階多項式活化函數之乘加運算求最短延遲", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-107-co_os", "qno": "6", "points": 10, "format": "calc", "topics": ["co.datapath.ilp", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "在每週期單乘法器與單加法器限制下求神經元運算最少時脈週期數"}
+{"paper_id": "ccu-107-co_os", "qno": "7", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "分別針對命中時間、失誤率與失誤懲罰各舉一種快取最佳化方法"}
+{"paper_id": "ccu-107-co_os", "qno": "8(a)", "points": 5, "format": "calc", "topics": ["co.isa.isa", "co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由存取位址序列找出讀取 32 位元變數時首筆未對齊的記憶體存取"}
+{"paper_id": "ccu-107-co_os", "qno": "8(b)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "於單位元組區塊直接映射快取中找出首次發生快取命中的讀取位址"}
+{"paper_id": "ccu-107-co_os", "qno": "8(c)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "計算單位元組區塊直接映射快取於整個位址序列的總命中次數"}
+{"paper_id": "ccu-107-co_os", "qno": "8(d)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "將區塊放大為多位元組後找出直接映射快取首次命中的讀取位址"}
+{"paper_id": "ccu-107-co_os", "qno": "8(e)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "計算放大區塊後直接映射快取於整個位址序列的總命中次數"}

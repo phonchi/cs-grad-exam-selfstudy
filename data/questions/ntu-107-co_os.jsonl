@@ -1,0 +1,25 @@
+{"paper_id": "ntu-107-co_os", "qno": "1(a)", "points": 2, "format": "short", "topics": ["os.security.protect", "co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "說明隔離並行行程位址空間所需的硬體支援"}
+{"paper_id": "ntu-107-co_os", "qno": "1(b)", "points": 2, "format": "short", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "解釋亂序執行如何提升處理器效能"}
+{"paper_id": "ntu-107-co_os", "qno": "1(c)", "points": 3, "format": "short", "topics": ["co.datapath.ilp", "co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "說明推測執行的效益與代價"}
+{"paper_id": "ntu-107-co_os", "qno": "1(d)", "points": 3, "format": "short", "topics": ["co.datapath.exception", "co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "說明亂序處理器如何維持精確例外"}
+{"paper_id": "ntu-107-co_os", "qno": "1(e)", "points": 3, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "說明快取的效能作用及命中與未命中的差異"}
+{"paper_id": "ntu-107-co_os", "qno": "2(f)", "points": 3, "format": "calc", "topics": ["co.io.io"], "scope": "in", "difficulty": 2, "summary": "由磁碟數、傳輸率及尋道時間估計資料讀取上下界"}
+{"paper_id": "ntu-107-co_os", "qno": "2(g)", "points": 3, "format": "calc", "topics": ["co.io.gpu", "co.io.io"], "scope": "in", "difficulty": 2, "summary": "依匯流排頻寬估計多GPU處理資料的時間"}
+{"paper_id": "ntu-107-co_os", "qno": "2(h)", "points": 3, "format": "calc", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "估計叢集平行歸約所需的節點間傳輸時間"}
+{"paper_id": "ntu-107-co_os", "qno": "2(i)", "points": 3, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "整合重疊的傳輸與計算以估計執行時間及瓶頸"}
+{"paper_id": "ntu-107-co_os", "qno": "3", "points": 5, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 2, "summary": "辨識不受Meltdown影響的處理器"}
+{"paper_id": "ntu-107-co_os", "qno": "4", "points": 5, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 1, "summary": "判定各項應用對GPU市場成長的相對影響", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-107-co_os", "qno": "5", "points": 4, "format": "mc_single", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "判斷TPU運算與頻寬特性", "flags": []}
+{"paper_id": "ntu-107-co_os", "qno": "6", "points": 4, "format": "mc_single", "topics": ["co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "判斷哪些處理器效能改善方式利用了平行性"}
+{"paper_id": "ntu-107-co_os", "qno": "7", "points": 2, "format": "tf", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 1, "summary": "判斷加深管線是否提高分支預測的重要性"}
+{"paper_id": "ntu-107-co_os", "qno": "8", "points": 2, "format": "tf", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "判斷資料相依是否必然形成管線危障"}
+{"paper_id": "ntu-107-co_os", "qno": "9", "points": 3, "format": "tf", "topics": ["co.memory.translation", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "依頁面及快取配置判斷VIPT是否可能出現別名"}
+{"paper_id": "ntu-107-co_os", "qno": "10(a)", "points": 5, "format": "short", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "說明TLB如何加速虛擬位址到實體位址的轉譯"}
+{"paper_id": "ntu-107-co_os", "qno": "10(b)", "points": 6, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "依頁表將虛擬位址轉為實體位址並辨識未映射頁"}
+{"paper_id": "ntu-107-co_os", "qno": "10(c)", "points": 4, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "提出降低大位址空間分頁表用量的方法"}
+{"paper_id": "ntu-107-co_os", "qno": "10(d)", "points": 5, "format": "short", "topics": ["os.security.protect", "co.memory.translation"], "scope": "in", "difficulty": 3, "summary": "說明以軟體改善核心位址空間隔離及其效能代價"}
+{"paper_id": "ntu-107-co_os", "qno": "10(e)", "points": 5, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "說明使用者與核心模式切換及取得行程識別碼的方式"}
+{"paper_id": "ntu-107-co_os", "qno": "11", "points": 5, "format": "short", "topics": ["os.sched.sched", "ds.tree.redblack"], "scope": "in", "difficulty": 2, "summary": "說明Linux行程排程用紅黑樹改善何種操作"}
+{"paper_id": "ntu-107-co_os", "qno": "12", "points": 5, "format": "short", "topics": ["os.storage.io", "co.io.io"], "scope": "in", "difficulty": 2, "summary": "說明滑鼠事件如何經硬體及軟體送至介面"}
+{"paper_id": "ntu-107-co_os", "qno": "13", "points": 5, "format": "short", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "比較先到先服務與最短尋道優先的適用情境"}
+{"paper_id": "ntu-107-co_os", "qno": "14", "points": 10, "format": "code", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 3, "summary": "用二元號誌實作計數號誌"}

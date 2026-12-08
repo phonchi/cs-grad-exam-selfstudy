@@ -1,0 +1,22 @@
+{"paper_id": "ncu-107-ds_algo", "qno": "1", "points": 4, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "由重疊子陣列的遞迴排序呼叫求時間複雜度"}
+{"paper_id": "ncu-107-ds_algo", "qno": "2", "points": 4, "format": "mc_single", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "由遞迴呼叫深度求排序程式的額外空間"}
+{"paper_id": "ncu-107-ds_algo", "qno": "3", "points": 4, "format": "mc_single", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "判斷全圖或單一環上的唯一最輕邊是否必在最小生成樹內"}
+{"paper_id": "ncu-107-ds_algo", "qno": "4", "points": 4, "format": "mc_single", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "計算 Floyd–Warshall 限定中繼點時的指定距離"}
+{"paper_id": "ncu-107-ds_algo", "qno": "5", "points": 4, "format": "mc_single", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "計算 Floyd–Warshall 納入所有中繼點後的指定距離"}
+{"paper_id": "ncu-107-ds_algo", "qno": "6", "points": 4, "format": "mc_single", "topics": ["algo.dp.sequence"], "scope": "in", "difficulty": 2, "summary": "求兩序列的最長共同子序列長度"}
+{"paper_id": "ncu-107-ds_algo", "qno": "7", "points": 4, "format": "mc_single", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 3, "summary": "求圓盤分散在多柱的河內塔變形之最少移動次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-ds_algo", "qno": "8", "points": 4, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "補齊最大堆下沉時搬移較大子節點的敘述"}
+{"paper_id": "ncu-107-ds_algo", "qno": "9", "points": 4, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "補齊最大堆下沉完成時放置原根鍵值的敘述"}
+{"paper_id": "ncu-107-ds_algo", "qno": "10", "points": 4, "format": "mc_single", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "辨認自底向上建堆應從哪一個索引開始"}
+{"paper_id": "ncu-107-ds_algo", "qno": "11", "points": 5, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "判斷快速排序分割時何時交換掃描指標所指元素"}
+{"paper_id": "ncu-107-ds_algo", "qno": "12", "points": 5, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "判斷快速排序分割迴圈應在何種條件下繼續"}
+{"paper_id": "ncu-107-ds_algo", "qno": "13", "points": 5, "format": "mc_single", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "判斷快速排序分割後如何將樞紐換到定位"}
+{"paper_id": "ncu-107-ds_algo", "qno": "14", "points": 5, "format": "mc_single", "topics": ["ds.hash.hashing", "ds.hash.chaining"], "scope": "in", "difficulty": 2, "summary": "判斷雜湊偏斜、擴容成本與鏈結法的搜尋性質"}
+{"paper_id": "ncu-107-ds_algo", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["algo.dp.classic"], "scope": "in", "difficulty": 2, "summary": "修改最大連續子序列和的動態規劃以容許空子序列", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-ds_algo", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷 NP 困難的定義與多項式歸約方向", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-ds_algo", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷 NP 完全與 NP 困難分類在歸約下的推論", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-ds_algo", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 3, "summary": "選出將 Bellman–Ford 改為偵測負權環的步驟"}
+{"paper_id": "ncu-107-ds_algo", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["algo.dp.knapsack", "algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "分析子集和動態規劃的擬多項式成本與複雜度分類"}
+{"paper_id": "ncu-107-ds_algo", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "判斷全點對最短路徑演算法的鬆弛條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-ds_algo", "qno": "21", "points": 5, "format": "mc_multi", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "判斷全點對最短路徑演算法的距離更新式"}
+{"paper_id": "ncu-107-ds_algo", "qno": "22", "points": 5, "format": "mc_multi", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "判斷全點對最短路徑演算法適用的圖類型與缺邊表示"}

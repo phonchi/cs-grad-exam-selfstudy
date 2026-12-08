@@ -1,0 +1,20 @@
+{"paper_id": "ncu-114-dm_la", "qno": "1", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求線性變換在兩組非標準基底下的矩陣表示"}
+{"paper_id": "ncu-114-dm_la", "qno": "2", "points": 5, "format": "mc_single", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "已知 Q 求 Gram-Schmidt QR 分解中的 R 矩陣元素"}
+{"paper_id": "ncu-114-dm_la", "qno": "3", "points": 5, "format": "mc_single", "topics": ["la.eigen.power", "la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "計算二階矩陣代入高次多項式後的結果"}
+{"paper_id": "ncu-114-dm_la", "qno": "4", "points": 5, "format": "mc_single", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求將 Hermitian 矩陣對角化的么正矩陣"}
+{"paper_id": "ncu-114-dm_la", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "判斷哪些向量屬於給定矩陣的零空間"}
+{"paper_id": "ncu-114-dm_la", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣乘積、相似矩陣與正規矩陣的特徵值關係"}
+{"paper_id": "ncu-114-dm_la", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["la.sym.spectral", "la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "判斷對稱矩陣的反矩陣、正交特徵向量與特徵值性質"}
+{"paper_id": "ncu-114-dm_la", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["la.space.transform", "la.eigen.power"], "scope": "in", "difficulty": 3, "summary": "平面上旋轉、鏡射與重複線性變換後的點位置與伸縮量", "flags": ["ocr_figure", "ambiguous_topic"]}
+{"paper_id": "ncu-114-dm_la", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["la.system.elim", "la.det.det"], "scope": "in", "difficulty": 3, "summary": "由列運算後的矩陣推論原矩陣的行列式、外積與解的唯一性", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-114-dm_la", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "判斷數個五階矩陣（反對稱、三對角等）的行列式是否為零"}
+{"paper_id": "ncu-114-dm_la", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "由關係矩陣判斷自反、反對稱、遞移與偏序性質"}
+{"paper_id": "ncu-114-dm_la", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷關係的遞移閉包可對應哪些集合運算或比較"}
+{"paper_id": "ncu-114-dm_la", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "判斷整除偏序集是否為全序、良序、格及有無極大元素"}
+{"paper_id": "ncu-114-dm_la", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "由遞迴程序列出遞迴式，判斷子程序複雜度上限使整體為線性"}
+{"paper_id": "ncu-114-dm_la", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["dm.count.genfunc", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "用生成函數解二階線性遞迴關係並判斷封閉式", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-114-dm_la", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 1, "summary": "判斷環、輪、完全圖、完全二分圖、超立方體有無 Euler 迴路"}
+{"paper_id": "ncu-114-dm_la", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 3, "summary": "夫妻握手問題：由握手次數皆不同推論自己與伴侶的握手數"}
+{"paper_id": "ncu-114-dm_la", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "為含偶數個 0 的十進位字串個數建立遞迴關係"}
+{"paper_id": "ncu-114-dm_la", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["dm.graph.connectivity"], "scope": "in", "difficulty": 2, "summary": "求給定圖的點連通度與邊連通度", "flags": ["ocr_figure"]}
+{"paper_id": "ncu-114-dm_la", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "判斷哪些圖與 K3,3 同胚", "flags": ["ocr_figure"]}

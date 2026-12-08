@@ -1,0 +1,14 @@
+{"paper_id": "nsysu-107-dm", "qno": "1(a)", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 1, "summary": "求有理生成函數展開式中指定次方項的係數"}
+{"paper_id": "nsysu-107-dm", "qno": "1(b)", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 1, "summary": "以部分分式分解求生成函數展開式中指定次方項的係數"}
+{"paper_id": "nsysu-107-dm", "qno": "2(a)", "points": 10, "format": "calc", "topics": ["dm.count.genfunc", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "建立計算有限集合間滿射函數個數的指數生成函數"}
+{"paper_id": "nsysu-107-dm", "qno": "2(b)", "points": 10, "format": "calc", "topics": ["dm.count.genfunc", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "利用指數生成函數計算給定大小集合間的滿射函數總數"}
+{"paper_id": "nsysu-107-dm", "qno": "3(a)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立並求解由指定字碼集串接構成之長度 n 字串數的遞迴關係"}
+{"paper_id": "nsysu-107-dm", "qno": "3(b)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "求該字碼集構成長度為 n 且視為二進位數為偶數的字串總數"}
+{"paper_id": "nsysu-107-dm", "qno": "4(a)", "points": 5, "format": "calc", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 1, "summary": "求模 8 加法循環群中指定元素的階數並說明理由"}
+{"paper_id": "nsysu-107-dm", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 1, "summary": "找出模 8 加法循環群的所有生成元"}
+{"paper_id": "nsysu-107-dm", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["dm.algebra.algebra", "dm.number.number"], "scope": "in", "difficulty": 1, "summary": "以歐拉函數計算模 196 乘法群的群階並說明理由"}
+{"paper_id": "nsysu-107-dm", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["dm.algebra.algebra", "dm.number.number"], "scope": "in", "difficulty": 1, "summary": "求模 196 乘法群中指定元素的乘法反元素"}
+{"paper_id": "nsysu-107-dm", "qno": "6(a)", "points": 2, "format": "calc", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 1, "summary": "計算自訂整數序對群運算下的元素三次冪"}
+{"paper_id": "nsysu-107-dm", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 1, "summary": "求自訂二元運算群的單位元素"}
+{"paper_id": "nsysu-107-dm", "qno": "6(c)", "points": 5, "format": "calc", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 1, "summary": "求自訂二元運算群中任意元素的反元素"}
+{"paper_id": "nsysu-107-dm", "qno": "6(d)", "points": 8, "format": "calc", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 2, "summary": "利用群同態性質由兩個已知像表示指定元素在同態下的像"}

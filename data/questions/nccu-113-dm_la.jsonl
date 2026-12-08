@@ -1,0 +1,25 @@
+{"paper_id": "nccu-113-dm_la", "qno": "1", "points": 4, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "把矩陣分解成三個基本列運算矩陣的乘積並求參數"}
+{"paper_id": "nccu-113-dm_la", "qno": "2", "points": 4, "format": "mc_single", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "判斷秩、零度、列空間維度與行列相依性的敘述"}
+{"paper_id": "nccu-113-dm_la", "qno": "3", "points": 4, "format": "mc_single", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "判斷哪個矩陣為非奇異矩陣", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-dm_la", "qno": "4", "points": 4, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "判斷特徵值個數、秩與非零特徵值、同特徵值特徵向量的敘述"}
+{"paper_id": "nccu-113-dm_la", "qno": "5", "points": 4, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "求矩陣多項式的特徵值"}
+{"paper_id": "nccu-113-dm_la", "qno": "6", "points": 4, "format": "mc_single", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣相似、冪等矩陣性質與可對角化條件"}
+{"paper_id": "nccu-113-dm_la", "qno": "7", "points": 4, "format": "mc_single", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷向量正交與單範正交集合的性質"}
+{"paper_id": "nccu-113-dm_la", "qno": "8", "points": 4, "format": "mc_single", "topics": ["la.ortho.inner", "la.sym.definite"], "scope": "in", "difficulty": 2, "summary": "判斷正交矩陣性質與正定矩陣加單位矩陣是否仍正定"}
+{"paper_id": "nccu-113-dm_la", "qno": "9", "points": 4, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求平面上兩組基底之間的轉移矩陣"}
+{"paper_id": "nccu-113-dm_la", "qno": "10", "points": 4, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "求三階矩陣特徵值的總和"}
+{"paper_id": "nccu-113-dm_la", "qno": "11", "points": 4, "format": "mc_single", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "判斷給定關係具有對稱、反對稱、自反、遞移中的哪些性質"}
+{"paper_id": "nccu-113-dm_la", "qno": "12", "points": 4, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用 Fermat 小定理求大指數的同餘值"}
+{"paper_id": "nccu-113-dm_la", "qno": "13", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求齊次解指數項的係數"}
+{"paper_id": "nccu-113-dm_la", "qno": "14", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求特解的二次項係數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-dm_la", "qno": "15", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求特解的一次項係數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-dm_la", "qno": "16", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求解中的常數項"}
+{"paper_id": "nccu-113-dm_la", "qno": "17", "points": 4, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "用三種面額鈔票湊出指定金額的方法數"}
+{"paper_id": "nccu-113-dm_la", "qno": "18", "points": 4, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "兩有限集合之間一對一函數的個數", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-dm_la", "qno": "19", "points": 4, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "計算值域恰含指定個數元素的函數個數"}
+{"paper_id": "nccu-113-dm_la", "qno": "20", "points": 4, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "計算滿足指定子集像集合與禁用值條件的函數個數"}
+{"paper_id": "nccu-113-dm_la", "qno": "21", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子"}
+{"paper_id": "nccu-113-dm_la", "qno": "22", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母"}
+{"paper_id": "nccu-113-dm_la", "qno": "23", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "由集合間的屬於與包含關係判斷可推得的結論", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-dm_la", "qno": "24", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷數個函數是否為一對一、映成或雙射"}
+{"paper_id": "nccu-113-dm_la", "qno": "25", "points": 4, "format": "mc_single", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 2, "summary": "判斷哪個整數加法群上的函數是同態", "flags": ["ocr_garbled"]}

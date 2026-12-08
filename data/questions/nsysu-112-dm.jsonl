@@ -1,0 +1,10 @@
+{"paper_id": "nsysu-112-dm", "qno": "1", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "用多項式定理求展開式中指定項的係數"}
+{"paper_id": "nsysu-112-dm", "qno": "2", "points": 10, "format": "proof", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "證明兩個線性式對任意正整數皆互質"}
+{"paper_id": "nsysu-112-dm", "qno": "3", "points": 10, "format": "short", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "相異數列中必然存在的遞減子序列最小長度（鴿籠原理）"}
+{"paper_id": "nsysu-112-dm", "qno": "4", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "長度有上限的字串中以指定字串為真前綴的個數"}
+{"paper_id": "nsysu-112-dm", "qno": "5", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "求三個數列摺積的公式"}
+{"paper_id": "nsysu-112-dm", "qno": "6(a)", "points": 10, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 3, "summary": "旗號排列中某色為奇數面、另一色為偶數面的信號數"}
+{"paper_id": "nsysu-112-dm", "qno": "6(b)", "points": 10, "format": "calc", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "旗號排列中至少若干面白旗或完全沒有藍旗的信號數"}
+{"paper_id": "nsysu-112-dm", "qno": "7(a)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "機車與汽車佔不同格數的停車方式數，建立並解遞迴"}
+{"paper_id": "nsysu-112-dm", "qno": "7(b)", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "汽車另有多種顏色時的停車方式數，建立並解遞迴"}
+{"paper_id": "nsysu-112-dm", "qno": "8", "points": 10, "format": "proof", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "證明模 n 同餘的兩數與 n 的最大公因數相同"}

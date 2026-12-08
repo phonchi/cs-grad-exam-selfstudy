@@ -1,0 +1,13 @@
+{"paper_id": "nsysu-109-dm", "qno": "1(a)", "points": 6, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算將相同球分配至相異容器且每個容器非空的方法數"}
+{"paper_id": "nsysu-109-dm", "qno": "1(b)", "points": 6, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "計算相同球分配至相異容器且指定容器內為偶數顆球的方法數"}
+{"paper_id": "nsysu-109-dm", "qno": "2", "points": 10, "format": "proof", "topics": ["dm.number.number", "dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "證明兩正奇數平方和必被 2 整除但不被 4 整除"}
+{"paper_id": "nsysu-109-dm", "qno": "3(a)", "points": 6, "format": "calc", "topics": ["dm.count.basic", "dm.set.set"], "scope": "in", "difficulty": 1, "summary": "計算有限集合上所有封閉二元運算的總數"}
+{"paper_id": "nsysu-109-dm", "qno": "3(b)", "points": 6, "format": "calc", "topics": ["dm.count.basic", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "計算有限集合上具交換律之封閉二元運算的總數"}
+{"paper_id": "nsysu-109-dm", "qno": "4", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "以鴿籠原理求禮堂至少入座幾人才能保證兩人姓名縮寫相同"}
+{"paper_id": "nsysu-109-dm", "qno": "5", "points": 10, "format": "calc", "topics": ["dm.count.ie", "dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "計算含上下界限制之整數分配問題的方法數"}
+{"paper_id": "nsysu-109-dm", "qno": "6(a)", "points": 6, "format": "calc", "topics": ["dm.count.genfunc", "dm.count.special"], "scope": "in", "difficulty": 2, "summary": "寫出每個加數出現偶數次之整數分割數的生成函數"}
+{"paper_id": "nsysu-109-dm", "qno": "6(b)", "points": 6, "format": "calc", "topics": ["dm.count.genfunc", "dm.count.special"], "scope": "in", "difficulty": 2, "summary": "寫出每個加數皆為偶數之整數分割數的生成函數"}
+{"paper_id": "nsysu-109-dm", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "由一階齊次遞迴關係的兩項數值反求遞迴常數係數"}
+{"paper_id": "nsysu-109-dm", "qno": "8(a)", "points": 6, "format": "short", "topics": ["dm.graph.bipartite", "dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "寫出完全二分圖的頂點數與邊數公式"}
+{"paper_id": "nsysu-109-dm", "qno": "8(b)", "points": 6, "format": "calc", "topics": ["dm.graph.bipartite", "dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "已知完全二分圖的一側頂點數與總邊數求另一側頂點數"}
+{"paper_id": "nsysu-109-dm", "qno": "9", "points": 12, "format": "proof", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "證明同餘兩數各自與模數的最大公因數相等"}

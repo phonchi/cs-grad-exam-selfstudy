@@ -1,0 +1,21 @@
+{"paper_id": "ntnu-108-dm_la", "qno": "1", "points": 6, "format": "calc", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "由簡化列梯形式與主元行向量還原原矩陣的所有行"}
+{"paper_id": "ntnu-108-dm_la", "qno": "2", "points": 12, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求線性算子對指定基底的矩陣表示、標準矩陣與顯式公式"}
+{"paper_id": "ntnu-108-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "求三維線性算子的所有特徵值及各特徵空間的一組基底"}
+{"paper_id": "ntnu-108-dm_la", "qno": "4", "points": 12, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求聯立方程解空間的正交投影矩陣並將向量正交分解"}
+{"paper_id": "ntnu-108-dm_la", "qno": "5", "points": 10, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 3, "summary": "構造把指定單位向量映到另一單位向量的三維正交算子"}
+{"paper_id": "ntnu-108-dm_la", "qno": "6(1)", "points": 2, "format": "calc", "topics": ["dm.count.basic", "dm.set.set"], "scope": "in", "difficulty": 1, "summary": "計算兩個有限集合之間所有部分函數的個數", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "6(2)", "points": 2, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算人數相等的男女生交錯排成一列的方法數", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "6(3)", "points": 2, "format": "short", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "由有向圖判斷對應的二元關係是否為等價關係", "flags": ["points_split", "ocr_figure"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "6(4)", "points": 2, "format": "calc", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "列出給定有向圖中每個頂點的入度與出度", "flags": ["points_split", "ocr_figure"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "7(1)", "points": 4, "format": "proof", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "判斷不含位元 1 的位元串集合可數性並給出一對一對應", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "7(2)", "points": 4, "format": "short", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "繪製由下取整與上取整相加所定義的函數圖形", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "8(1)", "points": 2, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "依模數檢查碼規則驗證識別號碼是否有效", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "8(2)", "points": 2, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "利用二項式定理求展開式中指定項的係數", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "8(3)", "points": 2, "format": "calc", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "計算給定二元關係的三次合成冪", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "8(4)", "points": 2, "format": "short", "topics": ["dm.graph.connectivity"], "scope": "in", "difficulty": 1, "summary": "判斷給定無向圖是否連通", "flags": ["points_split", "ocr_figure"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "9", "points": 6, "format": "proof", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "以命題邏輯推論規則證明給定英文論證有效"}
+{"paper_id": "ntnu-108-dm_la", "qno": "10", "points": 6, "format": "calc", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "求解三階方陣方程式中的未知矩陣"}
+{"paper_id": "ntnu-108-dm_la", "qno": "11", "points": 6, "format": "calc", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 1, "summary": "寫出給定多項式生成函數所對應數列的封閉公式"}
+{"paper_id": "ntnu-108-dm_la", "qno": "12(1)", "points": 2, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "利用費馬小定理或模指數法求高次冪取餘數", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "12(2)", "points": 2, "format": "calc", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "求多層巢狀集合的基數", "flags": ["points_split"]}
+{"paper_id": "ntnu-108-dm_la", "qno": "13", "points": 4, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 2, "summary": "以數學歸納法證明階乘乘積級數的封閉和式"}

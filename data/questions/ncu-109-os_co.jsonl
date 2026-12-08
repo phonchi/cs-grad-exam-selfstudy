@@ -1,0 +1,20 @@
+{"paper_id": "ncu-109-os_co", "qno": "1", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由指令組成與額外時脈成本求管線化加速比"}
+{"paper_id": "ncu-109-os_co", "qno": "2", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "計算直接對映快取位址的標籤位元數"}
+{"paper_id": "ncu-109-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "辨認虛擬機直接執行時須受控的敏感指令", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-109-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "判斷哪些排程演算法可能造成飢餓"}
+{"paper_id": "ncu-109-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "判斷計數號誌的原子操作與臨界區用途"}
+{"paper_id": "ncu-109-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 2, "summary": "比較多對多模型中核心執行緒數目對平行性的影響"}
+{"paper_id": "ncu-109-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "比較 LRU、FIFO 與最佳置換的缺頁次數"}
+{"paper_id": "ncu-109-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "辨認一般使用者通常不直接感知的作業系統服務"}
+{"paper_id": "ncu-109-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "判斷排程搶占及時間片行為，並比較頁表與 TLB", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-109-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["os.process.process", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷多工與行程狀態，並比較虛擬及實體位址切分"}
+{"paper_id": "ncu-109-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["os.deadlock.deadlock", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "判斷死結偵測、避免與多層頁表走訪的存取次數"}
+{"paper_id": "ncu-109-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 1, "summary": "判斷 IPv6 標頭、廣播與封包分段的規則"}
+{"paper_id": "ncu-109-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "比較單週期及多週期處理器的時脈和資源重用"}
+{"paper_id": "ncu-109-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache", "co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "判斷快取寫入策略、暫存器改名及共享記憶體特性", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-109-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["co.datapath.ilp", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "判斷動態排程、分離快取與多核心發展的理由", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-109-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷虛實位址轉譯、TLB 未命中及切換行程時的頁表隔離"}
+{"paper_id": "ncu-109-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline", "co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "判斷管線轉送、分支目標與同時執行指令的性質", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-109-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["co.isa.asm", "co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "判斷 MIPS 堆疊框架、程序呼叫與分支指令的性質"}
+{"paper_id": "ncu-109-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷快取區域性、寫入策略與關聯度的影響"}
+{"paper_id": "ncu-109-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "判斷迴圈展開、暫存器改名及多發射技術的作用", "flags": ["ocr_garbled"]}

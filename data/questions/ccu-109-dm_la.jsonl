@@ -1,0 +1,19 @@
+{"paper_id": "ccu-109-dm_la", "qno": "1", "points": 10, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "計算三階實矩陣的行列式值"}
+{"paper_id": "ccu-109-dm_la", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "求四維空間中最後一分量為零之子空間的維度"}
+{"paper_id": "ccu-109-dm_la", "qno": "2(b)", "points": 5, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "求滿足兩組線性等式限制之四維子空間的維度"}
+{"paper_id": "ccu-109-dm_la", "qno": "2(c)", "points": 5, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "求所有分量皆相等之四維子空間的維度"}
+{"paper_id": "ccu-109-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "求實對稱矩陣的正交對角化矩陣 P 與對角矩陣 D"}
+{"paper_id": "ccu-109-dm_la", "qno": "4", "points": 6, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "補齊第三個向量構成三維單範正交基底並討論選擇數"}
+{"paper_id": "ccu-109-dm_la", "qno": "5(a)", "points": 3, "format": "calc", "topics": ["la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "由二階矩陣的特徵值與對應特徵向量反求原矩陣"}
+{"paper_id": "ccu-109-dm_la", "qno": "5(b)", "points": 2, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "由原矩陣特徵值求加單位矩陣後的特徵值"}
+{"paper_id": "ccu-109-dm_la", "qno": "5(c)", "points": 4, "format": "calc", "topics": ["la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "利用對角化計算矩陣加單位矩陣的高次方"}
+{"paper_id": "ccu-109-dm_la", "qno": "6", "points": 5, "format": "short", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "依超立方體圖定義繪製指定維度的超立方體圖", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-109-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "利用變數代換求解非線性一階遞迴關係"}
+{"paper_id": "ccu-109-dm_la", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "求給定圖中兩頂點間長度為四的所有路徑數量並列出路徑", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-109-dm_la", "qno": "9(a)", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求給定整數對指定模數的乘法模反元素"}
+{"paper_id": "ccu-109-dm_la", "qno": "9(b)", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "利用模反元素求解一次線性同餘方程式"}
+{"paper_id": "ccu-109-dm_la", "qno": "10(a)", "points": 3, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "以鴿籠原理求撲克牌至少抽幾張才能保證同花色達五張"}
+{"paper_id": "ccu-109-dm_la", "qno": "10(b)", "points": 2, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "以鴿籠原理求撲克牌至少抽幾張才能保證特定花色達五張"}
+{"paper_id": "ccu-109-dm_la", "qno": "11(a)", "points": 5, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立包含連續三個零的二元字串計數遞迴關係"}
+{"paper_id": "ccu-109-dm_la", "qno": "11(b)", "points": 2, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "求包含連續三個零的二元字串遞迴關係之初始條件"}
+{"paper_id": "ccu-109-dm_la", "qno": "11(c)", "points": 3, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "以遞迴關係計算特定長度含連續三個零的二元字串數量"}

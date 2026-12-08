@@ -1,0 +1,22 @@
+{"paper_id": "ccu-106-co_os", "qno": "1(1)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "判斷使用者模式下應用程式無法直接執行的特權操作"}
+{"paper_id": "ccu-106-co_os", "qno": "1(2)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure", "co.io.io"], "scope": "in", "difficulty": 1, "summary": "硬體控制器發出中斷訊號後的處理流程"}
+{"paper_id": "ccu-106-co_os", "qno": "1(3)", "points": 2, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "CPU 排程允許搶佔時所付出的主要代價"}
+{"paper_id": "ccu-106-co_os", "qno": "1(4)", "points": 2, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨識核心層級執行緒的主要缺點"}
+{"paper_id": "ccu-106-co_os", "qno": "1(5)", "points": 2, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "說明遞增指令在多行程同步下產生競爭條件的根本原因"}
+{"paper_id": "ccu-106-co_os", "qno": "1(6)", "points": 2, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "死結避免中不安全狀態（Unsafe State）的定義"}
+{"paper_id": "ccu-106-co_os", "qno": "1(7)", "points": 2, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "判斷何時觸發死結偵測演算法的常見時機"}
+{"paper_id": "ccu-106-co_os", "qno": "1(8)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "設計多層分頁表的主要動機"}
+{"paper_id": "ccu-106-co_os", "qno": "1(9)", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "日誌式檔案系統記錄中繼資料交易以提升可靠性的功能"}
+{"paper_id": "ccu-106-co_os", "qno": "1(10)", "points": 2, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "比較 RAID 6 相較於 RAID 5 的主要優勢"}
+{"paper_id": "ccu-106-co_os", "qno": "2", "points": 5, "format": "short", "topics": ["os.memory.demand_paging", "os.storage.ssd"], "scope": "in", "difficulty": 1, "summary": "說明行動裝置作業系統通常不支援分頁置換交換（swapping）的原因"}
+{"paper_id": "ccu-106-co_os", "qno": "3", "points": 15, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "為五個行程分別繪製 FCFS、SJF、非搶佔優先權與 RR 的甘特圖"}
+{"paper_id": "ccu-106-co_os", "qno": "4a", "points": 3, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 FCFS 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "ccu-106-co_os", "qno": "4b", "points": 3, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 SSTF 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "ccu-106-co_os", "qno": "4c", "points": 4, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "計算 C-LOOK 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "ccu-106-co_os", "qno": "5", "points": 10, "format": "calc", "topics": ["co.datapath.ilp", "co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "平行化神經元加權和與二階多項式活化函數之乘加運算求最短延遲", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-106-co_os", "qno": "6", "points": 5, "format": "calc", "topics": ["co.datapath.ilp", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "在每週期雙加法器與單乘法器限制下求神經元運算最少時脈週期數"}
+{"paper_id": "ccu-106-co_os", "qno": "7", "points": 5, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "計算權重以 IEEE 754 單精度、雙精度與 16 位元定點數儲存之空間"}
+{"paper_id": "ccu-106-co_os", "qno": "8", "points": 5, "format": "short", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "比較 DRAM、SRAM 與快閃記憶體中存取速度最快者"}
+{"paper_id": "ccu-106-co_os", "qno": "9", "points": 8, "format": "calc", "topics": ["co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "寫出反相器與正反器電路的次態方程式並由時序參數求最高操作頻率", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-106-co_os", "qno": "10", "points": 7, "format": "calc", "topics": ["co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "寫出另一組循序邏輯電路的次態方程式並求最高操作頻率", "flags": ["ocr_figure"]}
+{"paper_id": "ccu-106-co_os", "qno": "11", "points": 10, "format": "short", "topics": ["co.memory.cache", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "比較分頁表與快取標籤記憶體的對應關係及檢查資料是否存在的機制"}

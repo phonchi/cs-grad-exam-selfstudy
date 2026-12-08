@@ -1,0 +1,14 @@
+{"paper_id": "ntnu-110-dm_la", "qno": "1(a)", "points": 5, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用行列式性質求反矩陣與轉置矩陣乘積的行列式"}
+{"paper_id": "ntnu-110-dm_la", "qno": "1(b)", "points": 3, "format": "calc", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "利用純量倍數與行列式性質求矩陣乘積的行列式"}
+{"paper_id": "ntnu-110-dm_la", "qno": "2", "points": 6, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "求給定矩陣的行空間、列空間與左零空間維度"}
+{"paper_id": "ntnu-110-dm_la", "qno": "3", "points": 12, "format": "calc", "topics": ["la.ortho.inner", "la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求三維空間對給定平面的鏡射線性算子顯式公式"}
+{"paper_id": "ntnu-110-dm_la", "qno": "4", "points": 12, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "以最小平方法求無解線性系統的最佳近似解"}
+{"paper_id": "ntnu-110-dm_la", "qno": "5", "points": 12, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 3, "summary": "構造把指定正交單位向量映到目標向量的三維正交算子"}
+{"paper_id": "ntnu-110-dm_la", "qno": "6", "points": 10, "format": "proof", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "判斷整數子集的可數性並構造與正整數的一對一對應"}
+{"paper_id": "ntnu-110-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解具重根特徵方程式的二階齊次線性遞迴關係"}
+{"paper_id": "ntnu-110-dm_la", "qno": "8(1)", "points": 5, "format": "short", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "由零一矩陣判斷給定關係是否為等價關係", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-dm_la", "qno": "8(2)", "points": 5, "format": "short", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "判斷給定圖是否為平面圖並畫出無交錯邊的圖形", "flags": ["points_split", "ocr_figure"]}
+{"paper_id": "ntnu-110-dm_la", "qno": "9(1)", "points": 5, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "應用廣義鴿籠原理求排課所需最少教室數", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-dm_la", "qno": "9(2)", "points": 5, "format": "calc", "topics": [], "scope": "security", "difficulty": 1, "summary": "以給定置換規則對字串進行分塊移位密碼加密", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-dm_la", "qno": "10(1)", "points": 5, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "為整數域上的量化述詞命題找出反例", "flags": ["points_split"]}
+{"paper_id": "ntnu-110-dm_la", "qno": "10(2)", "points": 5, "format": "calc", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "計算二階方陣反矩陣的三次方", "flags": ["points_split"]}

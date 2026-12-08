@@ -1,0 +1,20 @@
+{"paper_id": "ccu-114-co_os", "qno": "I-1", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "找出關於效能衡量方式的錯誤敘述"}
+{"paper_id": "ccu-114-co_os", "qno": "I-2", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "記憶體階層各層實作技術與管理者的錯誤敘述"}
+{"paper_id": "ccu-114-co_os", "qno": "I-3", "points": 5, "format": "mc_single", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "哪種指令集架構特性對編譯器產生程式碼沒有幫助"}
+{"paper_id": "ccu-114-co_os", "qno": "I-4", "points": 5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "分散式檔案系統的主要功能"}
+{"paper_id": "ccu-114-co_os", "qno": "I-5", "points": 5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "哪種同步機制保證一次只有一個執行緒存取資源"}
+{"paper_id": "ccu-114-co_os", "qno": "I-6", "points": 5, "format": "mc_single", "topics": ["co.io.io"], "scope": "in", "difficulty": 1, "summary": "I/O 使用 DMA 的主要目的"}
+{"paper_id": "ccu-114-co_os", "qno": "II-1", "points": 5, "format": "mc_multi", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "分支預測的正確敘述（1-bit、2-bit、靜態與動態比較）"}
+{"paper_id": "ccu-114-co_os", "qno": "II-2", "points": 5, "format": "mc_multi", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "一補數、二補數、零擴展與 ALU 串接的錯誤敘述"}
+{"paper_id": "ccu-114-co_os", "qno": "II-3", "points": 5, "format": "mc_multi", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "現代檔案系統通常提供的功能"}
+{"paper_id": "ccu-114-co_os", "qno": "II-4", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure", "co.io.io"], "scope": "in", "difficulty": 1, "summary": "作業系統使用中斷的好處"}
+{"paper_id": "ccu-114-co_os", "qno": "III-1", "points": 5, "format": "fill", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "快取與記憶體之間的對應單位名稱"}
+{"paper_id": "ccu-114-co_os", "qno": "III-2", "points": 5, "format": "fill", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "直接映射快取含 tag 與 valid 的總位元數"}
+{"paper_id": "ccu-114-co_os", "qno": "III-3(a)", "points": 5, "format": "fill", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "指出指令序列中的資料相依關係"}
+{"paper_id": "ccu-114-co_os", "qno": "III-3(b)", "points": 5, "format": "fill", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "不用任何技巧時執行該指令序列所需週期數"}
+{"paper_id": "ccu-114-co_os", "qno": "III-3(c)", "points": 5, "format": "fill", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "可用來解決資料危障的技術名稱"}
+{"paper_id": "ccu-114-co_os", "qno": "III-4", "points": 5, "format": "fill", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "含 I/O 的兩段式 CPU burst，求 SRTF 各行程等待時間"}
+{"paper_id": "ccu-114-co_os", "qno": "III-5", "points": 5, "format": "fill", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "三層分頁表下求各層要存取的 PTE 位址"}
+{"paper_id": "ccu-114-co_os", "qno": "III-6", "points": 5, "format": "fill", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "計數號誌經數次取得與釋放後的值"}
+{"paper_id": "ccu-114-co_os", "qno": "III-7", "points": 5, "format": "fill", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定參考串與頁框數，求 LRU 的缺頁次數"}
+{"paper_id": "ccu-114-co_os", "qno": "III-8", "points": 5, "format": "fill", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "RAID 0+1 陣列最多可容忍的磁碟故障數"}

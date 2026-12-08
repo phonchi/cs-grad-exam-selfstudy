@@ -1,0 +1,20 @@
+{"paper_id": "ncu-111-os_co", "qno": "1", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "用 Amdahl 定律計算局部加速後的整體加速比"}
+{"paper_id": "ncu-111-os_co", "qno": "2", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "計算集合關聯快取的 tag 位元數"}
+{"paper_id": "ncu-111-os_co", "qno": "3", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由各類指令週期數與頻率計算管線化後的加速比"}
+{"paper_id": "ncu-111-os_co", "qno": "4", "points": 5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "計算迴圈中重複呼叫 fork 後產生的行程總數"}
+{"paper_id": "ncu-111-os_co", "qno": "5", "points": 5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "用 RR 排程計算四個行程的平均等待時間", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-111-os_co", "qno": "6", "points": 5, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定參考串求 FIFO、LRU、OPT 的缺頁次數"}
+{"paper_id": "ncu-111-os_co", "qno": "7", "points": 5, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "判斷 Kubernetes、Docker、半虛擬化與 JVM 的敘述"}
+{"paper_id": "ncu-111-os_co", "qno": "8", "points": 5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "補上生產者消費者問題中消費者程式缺少的號誌"}
+{"paper_id": "ncu-111-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "依單週期 CPU 資料路徑圖判斷各元件與控制訊號的功能", "flags": ["ocr_figure"]}
+{"paper_id": "ncu-111-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "比較半精度浮點格式調整指數與尾數位元後的範圍、精度與數值"}
+{"paper_id": "ncu-111-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache_hierarchy"], "scope": "in", "difficulty": 2, "summary": "判斷包容式快取的子集關係、逐出行為與空間利用"}
+{"paper_id": "ncu-111-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "比較指令快取與資料快取分離或合併的失誤率與危障"}
+{"paper_id": "ncu-111-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa", "co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "找出指令集設計與 CPU 實作方式的錯誤敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-111-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline", "co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "判斷編譯器排程、快取分離與暫存器重新命名能解決哪些危障"}
+{"paper_id": "ncu-111-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache", "co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "綜合判斷快取關聯度與大小、MIPS 分支位移及管線暫存器", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-111-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "判斷執行緒排程的行程競爭範圍與系統競爭範圍"}
+{"paper_id": "ncu-111-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["os.sched.multicore"], "scope": "in", "difficulty": 2, "summary": "判斷處理器親和性的軟硬之分及與負載平衡的關係"}
+{"paper_id": "ncu-111-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": [], "scope": "network", "difficulty": 2, "summary": "判斷 BGP、HTTP 與 TLS、ARP 及 ARP 欺騙的敘述"}
+{"paper_id": "ncu-111-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.process.thread", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "判斷同行程執行緒共享的資源與 thrashing 的定義及解法"}
+{"paper_id": "ncu-111-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "判斷行程遷移與行程合作的理由", "flags": ["ocr_garbled"]}

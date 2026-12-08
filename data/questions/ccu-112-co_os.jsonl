@@ -1,0 +1,20 @@
+{"paper_id": "ccu-112-co_os", "qno": "I-1", "points": 5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 3, "summary": "含多段 CPU 與 I/O burst 的行程，最小平均等待排程下某時刻執行誰", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-co_os", "qno": "I-2", "points": 5, "format": "mc_single", "topics": ["os.storage.fs", "os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "統一虛擬記憶體用哪種快取同時快取行程頁面與檔案資料"}
+{"paper_id": "ccu-112-co_os", "qno": "I-3", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "關於 MIPS 作為效能指標的正確敘述"}
+{"paper_id": "ccu-112-co_os", "qno": "I-4", "points": 5, "format": "mc_single", "topics": ["co.arith.int", "co.arith.float"], "scope": "in", "difficulty": 1, "summary": "浮點結合律、移位與除法、Booth 演算法、溢位的敘述判斷"}
+{"paper_id": "ccu-112-co_os", "qno": "I-5", "points": 5, "format": "mc_single", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "RISC 與 CISC 比較的錯誤敘述"}
+{"paper_id": "ccu-112-co_os", "qno": "II-1", "points": 5, "format": "mc_multi", "topics": ["os.storage.fs", "os.storage.io"], "scope": "in", "difficulty": 1, "summary": "目錄、掛載點、緩衝與快取、DMA、磁碟幾何的錯誤敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ccu-112-co_os", "qno": "II-2", "points": 5, "format": "mc_multi", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "哪些屬於硬體式的同步工具"}
+{"paper_id": "ccu-112-co_os", "qno": "II-3", "points": 5, "format": "mc_multi", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "哪些情況必定引發 context switch"}
+{"paper_id": "ccu-112-co_os", "qno": "II-4", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "五級管線下給定 load 與 add 指令序列有哪些相依與危障"}
+{"paper_id": "ccu-112-co_os", "qno": "II-5", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "可用哪些技術解決該指令序列的危障"}
+{"paper_id": "ccu-112-co_os", "qno": "III-1(a)", "points": 5, "format": "fill", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "由 CHS 位址位元數與磁區大小求磁碟最大容量"}
+{"paper_id": "ccu-112-co_os", "qno": "III-1(b)", "points": 5, "format": "fill", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "以 CHS 位址表示的請求序列，求 C-SCAN 的尋道距離"}
+{"paper_id": "ccu-112-co_os", "qno": "III-2(c)", "points": 5, "format": "fill", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "核心預先規定上鎖順序是為了打破哪個死結條件"}
+{"paper_id": "ccu-112-co_os", "qno": "III-3(d)", "points": 5, "format": "fill", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "銀行家演算法下可立即核准某工作的最大資源請求量", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-112-co_os", "qno": "III-4(e)", "points": 5, "format": "fill", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "用多顆磁碟改善效能與可靠度的技術名稱"}
+{"paper_id": "ccu-112-co_os", "qno": "III-5(f)", "points": 5, "format": "fill", "topics": ["co.arith.float"], "scope": "in", "difficulty": 1, "summary": "IEEE 754 單精度位元樣式換算成十進位值"}
+{"paper_id": "ccu-112-co_os", "qno": "III-6(g)", "points": 5, "format": "fill", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "含指令與資料快取失誤懲罰時相對完美快取的加速比"}
+{"paper_id": "ccu-112-co_os", "qno": "III-7(h)", "points": 5, "format": "fill", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "給定失誤率與 DRAM 存取時間求平均記憶體存取時間"}
+{"paper_id": "ccu-112-co_os", "qno": "III-7(i)", "points": 5, "format": "fill", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "加入第二層快取後的平均記憶體存取時間"}
+{"paper_id": "ccu-112-co_os", "qno": "III-8(j)", "points": 5, "format": "fill", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "純量加法與矩陣加法用多處理器平行的加速比"}

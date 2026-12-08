@@ -1,0 +1,11 @@
+{"paper_id": "nccu-110-ds_algo", "qno": "1(a)", "points": 5, "format": "proof", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "證明或反駁所有排序法都符合指定的二次時間上界"}
+{"paper_id": "nccu-110-ds_algo", "qno": "1(b)", "points": 5, "format": "proof", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 2, "summary": "證明或反駁插入排序的最佳情況時間界"}
+{"paper_id": "nccu-110-ds_algo", "qno": "2(a)", "points": 5, "format": "tf", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 1, "summary": "判斷 NP 困難是否蘊含問題屬於 NP"}
+{"paper_id": "nccu-110-ds_algo", "qno": "2(b)", "points": 5, "format": "tf", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 1, "summary": "在 P 與 NP 不同的假設下判斷 NP 是否蘊含 NP 完全"}
+{"paper_id": "nccu-110-ds_algo", "qno": "3", "points": 15, "format": "proof", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "構造負權邊使 Dijkstra 得到錯誤最短路徑的反例"}
+{"paper_id": "nccu-110-ds_algo", "qno": "4", "points": 10, "format": "short", "topics": ["ds.tree.redblack", "ds.hash.hashing"], "scope": "in", "difficulty": 2, "summary": "比較紅黑樹與雜湊表並說明紅黑樹的兩項優點"}
+{"paper_id": "nccu-110-ds_algo", "qno": "5", "points": 15, "format": "design", "topics": ["algo.dp.design"], "scope": "in", "difficulty": 3, "summary": "設計在樹上找最大獨立集的動態規劃"}
+{"paper_id": "nccu-110-ds_algo", "qno": "6", "points": 15, "format": "proof", "topics": ["ds.linear.linkedlist", "algo.analysis.lowerbound"], "scope": "in", "difficulty": 2, "summary": "論證僅給頭指標時能否在對數時間搜尋排序串列"}
+{"paper_id": "nccu-110-ds_algo", "qno": "7", "points": 15, "format": "design", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 3, "summary": "設計多項式時間演算法判定無向圖是否含足夠短的環"}
+{"paper_id": "nccu-110-ds_algo", "qno": "8(a)", "points": 5, "format": "calc", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "由陣列中的子節點索引求二元堆的父節點索引", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-110-ds_algo", "qno": "8(b)", "points": 5, "format": "calc", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "依二元堆大小與索引判斷指定節點是否有左子節點", "flags": ["ocr_garbled"]}

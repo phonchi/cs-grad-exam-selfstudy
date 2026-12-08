@@ -1,0 +1,35 @@
+{"paper_id": "nccu-113-os", "qno": "1", "points": 2.5, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "辨認不會發生 Belady 異常的堆疊式演算法"}
+{"paper_id": "nccu-113-os", "qno": "2", "points": 2.5, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "辨認修改客體 OS 以配合 VMM 的半虛擬化技術"}
+{"paper_id": "nccu-113-os", "qno": "3", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "辨認保證行程在執行期間持續有進展的 liveness 性質"}
+{"paper_id": "nccu-113-os", "qno": "4", "points": 2.5, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "辨認頁框不足導致過度分頁的 thrashing 現象"}
+{"paper_id": "nccu-113-os", "qno": "5", "points": 2.5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "父行程未呼叫 wait 就結束時子行程的狀態"}
+{"paper_id": "nccu-113-os", "qno": "6", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認同時執行多個工作的平行定義"}
+{"paper_id": "nccu-113-os", "qno": "7", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認對不同資料同時執行相同工作的資料平行"}
+{"paper_id": "nccu-113-os", "qno": "8", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認由編譯器與執行期函式庫管理執行緒的隱式執行緒"}
+{"paper_id": "nccu-113-os", "qno": "9", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "記錄分頁表大小的暫存器名稱"}
+{"paper_id": "nccu-113-os", "qno": "10", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "辨認每個實體頁框一個項目的反轉分頁表"}
+{"paper_id": "nccu-113-os", "qno": "11", "points": 3, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "判斷二次機會、附加參考位元、LRU 等置換演算法的敘述"}
+{"paper_id": "nccu-113-os", "qno": "12", "points": 3, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "判斷各虛擬化產品屬於哪一型 hypervisor"}
+{"paper_id": "nccu-113-os", "qno": "13", "points": 3, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "以命中率與失誤代價計算訊息快取的有效存取時間"}
+{"paper_id": "nccu-113-os", "qno": "14", "points": 3, "format": "mc_single", "topics": ["os.memory.demand_paging", "os.process.process"], "scope": "in", "difficulty": 2, "summary": "找出寫入時複製與 vfork 的錯誤敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-os", "qno": "15", "points": 3, "format": "mc_single", "topics": ["os.process.process", "os.intro.boot"], "scope": "in", "difficulty": 3, "summary": "找出 Linux 行程實作、堆積指標與開機流程的錯誤敘述"}
+{"paper_id": "nccu-113-os", "qno": "16", "points": 3, "format": "mc_single", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 1, "summary": "辨認哪個不是 GPGPU 的程式設計模型"}
+{"paper_id": "nccu-113-os", "qno": "17", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "訊息傳遞中直接通訊的特性"}
+{"paper_id": "nccu-113-os", "qno": "18", "points": 3, "format": "mc_single", "topics": ["co.io.io", "os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "找出中斷鏈結、可遮罩中斷與下半部處理的錯誤敘述"}
+{"paper_id": "nccu-113-os", "qno": "19", "points": 3, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 2, "summary": "判斷 Docker 分層檔案系統與可寫層的敘述"}
+{"paper_id": "nccu-113-os", "qno": "20", "points": 3, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "辨認 CPU 無法直接存取的儲存元件"}
+{"paper_id": "nccu-113-os", "qno": "21", "points": 3, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "哪種排程演算法會有護航效應"}
+{"paper_id": "nccu-113-os", "qno": "22", "points": 3, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "需求分頁中頁面載入記憶體的時機"}
+{"paper_id": "nccu-113-os", "qno": "23", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷基底暫存器與界限暫存器的作用"}
+{"paper_id": "nccu-113-os", "qno": "24", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "分頁大小較大造成的影響"}
+{"paper_id": "nccu-113-os", "qno": "25", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由邏輯位址長度、分頁大小與實體記憶體大小計算頁數與位元數"}
+{"paper_id": "nccu-113-os", "qno": "26", "points": 3, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "找出監視器的錯誤敘述"}
+{"paper_id": "nccu-113-os", "qno": "27", "points": 3, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "Linux CFS 排程器追蹤可執行工作所用的資料結構"}
+{"paper_id": "nccu-113-os", "qno": "28", "points": 3, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "Linux 核心記錄工作持有鎖數量的計數器名稱", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-os", "qno": "29", "points": 3, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "判斷監視器的等待集合、進入集合與互斥性質", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-113-os", "qno": "30", "points": 3, "format": "mc_single", "topics": ["co.io.io"], "scope": "in", "difficulty": 1, "summary": "哪種技術可減少 CPU 搬移大量資料的負擔"}
+{"paper_id": "nccu-113-os", "qno": "31", "points": 3, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "銀行家演算法屬於哪一類死結處理策略"}
+{"paper_id": "nccu-113-os", "qno": "32", "points": 3, "format": "mc_single", "topics": ["co.io.io", "os.intro.structure"], "scope": "in", "difficulty": 2, "summary": "找出不可遮罩中斷、中斷請求線與關閉中斷的錯誤敘述"}
+{"paper_id": "nccu-113-os", "qno": "33", "points": 3, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 2, "summary": "找出 Java Callable 與 Executor 機制的錯誤敘述"}
+{"paper_id": "nccu-113-os", "qno": "34", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "單層分頁下計算位址位元數、頁數與含 TLB 的有效存取時間"}
+{"paper_id": "nccu-113-os", "qno": "35", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 3, "summary": "判斷 binder 與 Mach 訊息傳遞各種埠的用途"}

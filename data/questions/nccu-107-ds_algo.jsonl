@@ -1,0 +1,13 @@
+{"paper_id": "nccu-107-ds_algo", "qno": "1", "points": 10, "format": "design", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 2, "summary": "設計多項式時間演算法判斷圖是否含環"}
+{"paper_id": "nccu-107-ds_algo", "qno": "2(a)", "points": 5, "format": "short", "topics": ["ds.linear.linkedlist", "ds.basic.array"], "scope": "in", "difficulty": 1, "summary": "說明鏈結串列相對於陣列的一項優勢"}
+{"paper_id": "nccu-107-ds_algo", "qno": "2(b)", "points": 5, "format": "short", "topics": ["ds.basic.array", "ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "說明陣列相對於鏈結串列的一項優勢"}
+{"paper_id": "nccu-107-ds_algo", "qno": "3", "points": 10, "format": "short", "topics": ["algo.dc.divide"], "scope": "in", "difficulty": 2, "summary": "解釋快速排序的最壞分割如何導致二次時間"}
+{"paper_id": "nccu-107-ds_algo", "qno": "4", "points": 10, "format": "short", "topics": ["algo.dc.divide"], "scope": "in", "difficulty": 2, "summary": "由合併排序的分治結構說明最壞時間界"}
+{"paper_id": "nccu-107-ds_algo", "qno": "5", "points": 10, "format": "design", "topics": ["algo.graph.sssp", "algo.dp.classic"], "scope": "in", "difficulty": 3, "summary": "設計計算等權無向圖兩點之間最短路徑條數的演算法"}
+{"paper_id": "nccu-107-ds_algo", "qno": "6", "points": 10, "format": "design", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "設計求最大權重生成樹的多項式時間演算法"}
+{"paper_id": "nccu-107-ds_algo", "qno": "7", "points": 15, "format": "design", "topics": ["algo.dp.classic"], "scope": "in", "difficulty": 3, "summary": "設計找出最大和連續子序列且容許空序列的演算法"}
+{"paper_id": "nccu-107-ds_algo", "qno": "8", "points": 5, "format": "short", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "定義最小堆並舉例"}
+{"paper_id": "nccu-107-ds_algo", "qno": "9(a)", "points": 5, "format": "short", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "說明平衡二元搜尋樹的定義"}
+{"paper_id": "nccu-107-ds_algo", "qno": "9(b)", "points": 5, "format": "short", "topics": ["ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "說明維持二元搜尋樹平衡對操作成本的好處"}
+{"paper_id": "nccu-107-ds_algo", "qno": "10(a)", "points": 5, "format": "proof", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷並論證屬於 NP 是否排除多項式時間解法"}
+{"paper_id": "nccu-107-ds_algo", "qno": "10(b)", "points": 5, "format": "proof", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷並論證單一 NP 問題可高效求解對 P 與 NP 的影響"}

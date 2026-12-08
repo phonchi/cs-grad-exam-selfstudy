@@ -1,0 +1,24 @@
+{"paper_id": "ccu-109-co_os", "qno": "1(1)", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "日誌式檔案系統發生系統當機後的復原行為"}
+{"paper_id": "ccu-109-co_os", "qno": "1(2)", "points": 2, "format": "mc_single", "topics": ["os.memory.demand_paging", "os.process.process"], "scope": "in", "difficulty": 1, "summary": "父子行程初始共享分頁於寫入時才複製的機制（Copy-on-Write）"}
+{"paper_id": "ccu-109-co_os", "qno": "1(3)", "points": 2, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "判斷安全狀態、不安全狀態與死結狀態之間的關係"}
+{"paper_id": "ccu-109-co_os", "qno": "1(4)", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "判斷檔案配置表（FAT）所屬的磁碟區塊配置方式"}
+{"paper_id": "ccu-109-co_os", "qno": "1(5)", "points": 2, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "辨識臨界區問題解法的三項必要條件"}
+{"paper_id": "ccu-109-co_os", "qno": "1(6)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "判斷使用者模式下應用程式無法直接執行的特權指令"}
+{"paper_id": "ccu-109-co_os", "qno": "1(7)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure", "os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "行程存取越界記憶體位址時硬體立即觸發的陷阱處理"}
+{"paper_id": "ccu-109-co_os", "qno": "1(8)", "points": 2, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "Linux 行程產生自身複本所使用的系統呼叫"}
+{"paper_id": "ccu-109-co_os", "qno": "1(9)", "points": 2, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "多層回饋佇列排程在各佇列間分配 CPU 時間的方式"}
+{"paper_id": "ccu-109-co_os", "qno": "1(10)", "points": 2, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "虛擬記憶體下分頁表項目中 valid 位元的意義", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-109-co_os", "qno": "2", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "計算含直接與三級間接指標之 inode 檔案系統的最大檔案大小", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-109-co_os", "qno": "3(1)", "points": 4, "format": "short", "topics": ["os.storage.ssd"], "scope": "in", "difficulty": 1, "summary": "列舉 NAND 快閃記憶體的兩項先天限制", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-109-co_os", "qno": "3(2)", "points": 6, "format": "short", "topics": ["os.storage.ssd"], "scope": "in", "difficulty": 1, "summary": "說明 SSD FTL 中垃圾回收器與磨耗平均器的功能", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-109-co_os", "qno": "3(3)", "points": 3, "format": "short", "topics": ["os.storage.ssd"], "scope": "in", "difficulty": 2, "summary": "解釋 SSD 預留空間對垃圾回收與磨耗平均的效能助益", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-109-co_os", "qno": "4", "points": 6, "format": "calc", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "以銀行家演算法判斷兩組可用資源向量下的系統安全性並求安全序列", "flags": ["ocr_garbled"]}
+{"paper_id": "ccu-109-co_os", "qno": "5", "points": 6, "format": "short", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "由需求分頁系統各裝置使用率判別顛簸並提出三種改善 CPU 使用率的方法"}
+{"paper_id": "ccu-109-co_os", "qno": "6", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "比較相同指令集兩台機器於不同 CPI 與時脈頻率下的效能"}
+{"paper_id": "ccu-109-co_os", "qno": "7", "points": 5, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "由五級管線各級關鍵路徑延遲求無停頓下執行 N 道指令的最短時間"}
+{"paper_id": "ccu-109-co_os", "qno": "8", "points": 5, "format": "calc", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由分離式指令與資料快取失誤率與失誤懲罰計算處理器實際 CPI"}
+{"paper_id": "ccu-109-co_os", "qno": "9", "points": 10, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "以 IEEE 754 單精度浮點數計算二維卷積並輸出十六進位表示", "flags": ["ocr_garbled", "ocr_figure"]}
+{"paper_id": "ccu-109-co_os", "qno": "10(1)", "points": 5, "format": "short", "topics": ["co.logic.logic"], "scope": "in", "difficulty": 1, "summary": "以時序圖說明正反器的建立時間、時脈到輸出延遲與保持時間", "flags": ["points_split"]}
+{"paper_id": "ccu-109-co_os", "qno": "10(2)", "points": 5, "format": "short", "topics": ["co.logic.logic", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "以正反器時序參數與資料路徑關鍵路徑延遲表達同步電路的最小時脈週期", "flags": ["points_split"]}
+{"paper_id": "ccu-109-co_os", "qno": "10(3)", "points": 5, "format": "short", "topics": ["co.perf.metrics", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "以 Amdahl 定律解釋將資料路徑切成 N 級管線無法達 N 倍加速的原因", "flags": ["points_split"]}
+{"paper_id": "ccu-109-co_os", "qno": "11", "points": 10, "format": "design", "topics": ["co.logic.logic"], "scope": "in", "difficulty": 3, "summary": "以最少正反器與反相器設計四位元移位暫存器滿足保持時間並求最高頻率", "flags": ["ocr_garbled"]}

@@ -1,0 +1,12 @@
+{"paper_id": "ntu-111-dm_la", "qno": "1", "points": 10, "format": "mc_single", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 1, "summary": "判斷哪個圖具有 Euler 迴路", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-111-dm_la", "qno": "2", "points": 10, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "以初始值參數表示二階線性遞迴關係的解"}
+{"paper_id": "ntu-111-dm_la", "qno": "3", "points": 10, "format": "mc_single", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "遞迴關係生成函數的部分分式分解"}
+{"paper_id": "ntu-111-dm_la", "qno": "4", "points": 10, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "方程式正整數解個數的公式"}
+{"paper_id": "ntu-111-dm_la", "qno": "5", "points": 10, "format": "mc_single", "topics": ["dm.set.relation", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "有限集合上非對稱關係的個數"}
+{"paper_id": "ntu-111-dm_la", "qno": "6", "points": 5, "format": "mc_single", "topics": ["la.space.transform", "la.eigen.eigen"], "scope": "in", "difficulty": 1, "summary": "相似矩陣共有性質的敘述正確數"}
+{"paper_id": "ntu-111-dm_la", "qno": "7", "points": 5, "format": "mc_single", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "正交矩陣與么正矩陣性質的敘述正確數"}
+{"paper_id": "ntu-111-dm_la", "qno": "8", "points": 5, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "由矩陣滿足的二次式求反矩陣的線性表示", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-111-dm_la", "qno": "9", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "多項式對平移冪次基底的座標"}
+{"paper_id": "ntu-111-dm_la", "qno": "10", "points": 10, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "區塊上三角矩陣的最大特徵值"}
+{"paper_id": "ntu-111-dm_la", "qno": "11", "points": 10, "format": "mc_single", "topics": ["la.eigen.power", "la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "以對角化求二階矩陣的實立方根"}
+{"paper_id": "ntu-111-dm_la", "qno": "12", "points": 10, "format": "mc_single", "topics": ["la.space.space", "la.space.rank"], "scope": "in", "difficulty": 2, "summary": "兩個生成子空間交集的維度"}

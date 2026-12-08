@@ -1,0 +1,35 @@
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "1(1)", "points": 2, "format": "tf", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 1, "summary": "n 個節點的樹是否恰有 n−1 條邊"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "1(2)", "points": 2, "format": "tf", "topics": ["ds.sort.compare", "algo.analysis.lowerbound"], "scope": "in", "difficulty": 1, "summary": "堆積排序是否為最佳的排序演算法"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "1(3)", "points": 2, "format": "tf", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "判斷多項式的 Big-O 關係是否成立", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "1(4)", "points": 2, "format": "tf", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "邊權不全相異的圖是否必有多棵最小生成樹"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "1(5)", "points": 2, "format": "tf", "topics": ["ds.tree.btree"], "scope": "in", "difficulty": 1, "summary": "指定階數的 B 樹內部節點可能的分支度"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "2(1)", "points": 2, "format": "short", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "把中序運算式改寫成前序"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "2(2)", "points": 2, "format": "short", "topics": ["ds.tree.balanced_other"], "scope": "in", "difficulty": 3, "summary": "畫出搜尋成本為根號 n 的兩層 skip list 結構"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "2(3)", "points": 2, "format": "calc", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 2, "summary": "線性探查下求指定鍵值在雜湊表中的位置"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "2(4)", "points": 2, "format": "calc", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 2, "summary": "雙重雜湊下求指定鍵值在雜湊表中的位置"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "2(5)", "points": 2, "format": "short", "topics": ["dm.count.special", "ds.tree.bst"], "scope": "in", "difficulty": 1, "summary": "寫出 n 個鍵的二元搜尋樹個數"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "3(1)", "points": 2, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用中國餘數定理由三個同餘式求整數"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "3(2)", "points": 2, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "解分治型遞迴關係並寫出明確的封閉形式"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "3(3)", "points": 2, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "用主定理求分治遞迴式的漸近上界"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "3(4)", "points": 2, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "寫出隨機化快速排序的最壞執行時間"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "3(5)", "points": 2, "format": "calc", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "求分數背包問題的最大利潤"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "4", "points": 5, "format": "calc", "topics": ["algo.dp.sequence"], "scope": "in", "difficulty": 2, "summary": "求兩個字串的最長共同子序列並寫出過程"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "5(1)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "選出用來驗證訊息完整性的技術"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "5(2)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "相同金鑰長度下哪種密碼演算法計算成本最低"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "5(3)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "選出防範重送攻擊的技術"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "5(4)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "選出無助於提升網路安全的項目"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "5(5)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "公開金鑰系統需要什麼機制讓使用者互信"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "6(1)", "points": 3, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "以 RR 排程五個行程，求平均等待時間"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "6(2)", "points": 3, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "哪種到達順序讓 FCFS 的平均等待時間最小"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "6(3)", "points": 3, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷實體位址、base/limit 暫存器與 best fit 的敘述"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "6(4)", "points": 3, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "判斷銀行家演算法、死結必要條件與預防的敘述"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "6(5)", "points": 3, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "四種排程時機中哪些屬於搶佔式、哪些屬於非搶佔式"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "7", "points": 5, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明路由與轉送的差異"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "8", "points": 5, "format": "short", "topics": [], "scope": "network", "difficulty": 2, "summary": "列舉資料鏈結層提供的服務並對照 IP 與 TCP"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "9", "points": 10, "format": "calc", "topics": [], "scope": "network", "difficulty": 3, "summary": "計算 802.11 使用 RTS/CTS 傳送一個訊框所需的時間"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "10(1)", "points": 6, "format": "fill", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把遞迴 C 函式譯成 MIPS，補完空格", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "10(2)", "points": 4, "format": "fill", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把存取陣列的 while 迴圈譯成 MIPS，補完空格"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "11(1)", "points": 4, "format": "fill", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "有 forwarding 與 stall 的管線，求指定週期時各級的指令"}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "11(2)(a)", "points": 2, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "找出指令序列中所有資料相依", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "11(2)(b)", "points": 2, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "分別列出有無 forwarding 時指令序列的危障", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-112-ds_algo_os_co", "qno": "11(2)(c)", "points": 2, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "判斷是否有 forwarding 無法解決的危障並重排指令", "flags": ["ocr_garbled"]}

@@ -1,0 +1,20 @@
+{"paper_id": "ncu-114-ds_algo", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 2, "summary": "由平方探查雜湊表的結果反推可能的插入順序", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-114-ds_algo", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "中序、前序、後序運算式之間的轉換"}
+{"paper_id": "ncu-114-ds_algo", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["ds.sort.linear"], "scope": "in", "difficulty": 2, "summary": "追蹤 LSD 基數排序各回合後的串列內容"}
+{"paper_id": "ncu-114-ds_algo", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由中序與後序走訪重建二元樹並判斷層序與高度"}
+{"paper_id": "ncu-114-ds_algo", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["ds.tree.heap", "ds.linear.stack"], "scope": "in", "difficulty": 2, "summary": "追蹤同一串 push/pop 在堆疊、佇列與堆積上的結果", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-114-ds_algo", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["ds.tree.redblack"], "scope": "in", "difficulty": 2, "summary": "判斷紅黑樹節點顏色並追蹤連續插入後的結構"}
+{"paper_id": "ncu-114-ds_algo", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["algo.graph.apsp"], "scope": "in", "difficulty": 2, "summary": "判斷 Floyd-Warshall 遞迴式中中繼點是否在最短路徑上的條件"}
+{"paper_id": "ncu-114-ds_algo", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["algo.greedy.greedy", "ds.tree.heap"], "scope": "in", "difficulty": 3, "summary": "最少加油次數問題的堆積貪婪程式，補上迴圈條件"}
+{"paper_id": "ncu-114-ds_algo", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["ds.tree.heap", "algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "判斷最少加油次數演算法中容器應採用哪種資料結構"}
+{"paper_id": "ncu-114-ds_algo", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["algo.greedy.greedy", "algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "分析最少加油次數演算法與問題本身的時間複雜度"}
+{"paper_id": "ncu-114-ds_algo", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["ds.hash.hashing"], "scope": "in", "difficulty": 2, "summary": "判斷雜湊函數、負載因子、探查序列與完美雜湊的敘述"}
+{"paper_id": "ncu-114-ds_algo", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["algo.dp.sequence"], "scope": "in", "difficulty": 2, "summary": "判斷 LCS 暴力法複雜度、遞迴式與最佳子結構的敘述"}
+{"paper_id": "ncu-114-ds_algo", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "判斷 MST 唯一性及 Prim、Kruskal 搭配的資料結構與複雜度"}
+{"paper_id": "ncu-114-ds_algo", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["algo.graph.flow"], "scope": "in", "difficulty": 2, "summary": "判斷流量網路、Ford-Fulkerson 複雜度與最大流最小割敘述"}
+{"paper_id": "ncu-114-ds_algo", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "判斷負環、最佳子結構與 Dijkstra 複雜度的敘述"}
+{"paper_id": "ncu-114-ds_algo", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 1, "summary": "選出證明一個決策問題為 NP 完全所需的步驟"}
+{"paper_id": "ncu-114-ds_algo", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["algo.np.npc"], "scope": "in", "difficulty": 2, "summary": "判斷 NP、NP-hard、NP 完全之間多項式歸約方向的敘述"}
+{"paper_id": "ncu-114-ds_algo", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "判斷多項式函數的 Big-O 與 Big-Omega 界"}
+{"paper_id": "ncu-114-ds_algo", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["algo.dp.design"], "scope": "in", "difficulty": 1, "summary": "判斷動態規劃的重疊子問題、記憶化與適用條件"}
+{"paper_id": "ncu-114-ds_algo", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["algo.other_tech.backtrack", "algo.graph.sssp"], "scope": "in", "difficulty": 2, "summary": "判斷 BFS/DFS、A*、爬山法、分支界限等搜尋策略的性質", "flags": ["ambiguous_topic"]}

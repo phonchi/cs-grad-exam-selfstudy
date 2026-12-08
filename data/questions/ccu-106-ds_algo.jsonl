@@ -1,0 +1,25 @@
+{"paper_id": "ccu-106-ds_algo", "qno": "1", "points": 5, "format": "mc_single", "topics": [], "scope": "programming", "difficulty": 1, "summary": "選出在 C 語言中產生指定整數區間亂數的正確敘述"}
+{"paper_id": "ccu-106-ds_algo", "qno": "2", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤含 continue 的 C 迴圈計數程式輸出結果"}
+{"paper_id": "ccu-106-ds_algo", "qno": "3", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C 語言全域變數遮蔽、傳值呼叫與後置遞增的輸出結果"}
+{"paper_id": "ccu-106-ds_algo", "qno": "4", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C 陣列指標算術與 *p++ 解參考的輸出結果"}
+{"paper_id": "ccu-106-ds_algo", "qno": "5", "points": 5, "format": "code", "topics": ["ds.basic.recursion"], "scope": "in", "difficulty": 1, "summary": "追蹤含靜態計數變數之河內塔遞迴函式的輸出結果"}
+{"paper_id": "ccu-106-ds_algo", "qno": "6a", "points": 2, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "撰寫以指標交換兩整數的 C 語言函式"}
+{"paper_id": "ccu-106-ds_algo", "qno": "6b", "points": 3, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "撰寫以傳參考交換兩整數的 C++ 函式"}
+{"paper_id": "ccu-106-ds_algo", "qno": "7", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "補全 C++ 雙層迴圈內容以原地計算二維方陣轉置"}
+{"paper_id": "ccu-106-ds_algo", "qno": "8a", "points": 2, "format": "short", "topics": [], "scope": "programming", "difficulty": 2, "summary": "說明 C++ 菱形多重繼承導致成員存取歧義而編譯失敗的原因"}
+{"paper_id": "ccu-106-ds_algo", "qno": "8b", "points": 4, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "以虛擬繼承修改類別宣告以解決菱形繼承歧義"}
+{"paper_id": "ccu-106-ds_algo", "qno": "8c", "points": 4, "format": "code", "topics": [], "scope": "programming", "difficulty": 2, "summary": "追蹤套用虛擬繼承後建構子執行順序與成員變數的最終輸出"}
+{"paper_id": "ccu-106-ds_algo", "qno": "8d", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 3, "summary": "於混合虛擬與非虛擬多重繼承中覆寫虛擬函式解決呼叫歧義"}
+{"paper_id": "ccu-106-ds_algo", "qno": "9a", "points": 7, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "為給定雙層迴圈與多分支遞迴函式寫出時間複雜度遞迴式"}
+{"paper_id": "ccu-106-ds_algo", "qno": "9b", "points": 5, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "以主定理求解該遞迴式的緊漸近複雜度"}
+{"paper_id": "ccu-106-ds_algo", "qno": "10(a)", "points": 2, "format": "mc_single", "topics": ["algo.graph.sssp"], "scope": "in", "difficulty": 1, "summary": "選出最適合求解含負權邊單源最短路徑問題的演算法"}
+{"paper_id": "ccu-106-ds_algo", "qno": "10(b)", "points": 2, "format": "mc_single", "topics": ["algo.graph.traversal"], "scope": "in", "difficulty": 1, "summary": "選出最適合求解拓樸排序問題的演算法"}
+{"paper_id": "ccu-106-ds_algo", "qno": "10(c)", "points": 2, "format": "mc_single", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 1, "summary": "選出最適合求解分數背包問題的演算法"}
+{"paper_id": "ccu-106-ds_algo", "qno": "10(d)", "points": 2, "format": "mc_single", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 1, "summary": "選出最適合建構霍夫曼編碼的演算法"}
+{"paper_id": "ccu-106-ds_algo", "qno": "11", "points": 5, "format": "proof", "topics": ["algo.analysis.lowerbound"], "scope": "in", "difficulty": 2, "summary": "證明或以反例推翻比較排序最壞情況比較次數至少為 n log n"}
+{"paper_id": "ccu-106-ds_algo", "qno": "12a", "points": 2, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "寫出快速排序演算法的最壞情況時間複雜度"}
+{"paper_id": "ccu-106-ds_algo", "qno": "12b", "points": 2, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "寫出堆積排序演算法的平均情況時間複雜度"}
+{"paper_id": "ccu-106-ds_algo", "qno": "12c", "points": 2, "format": "short", "topics": ["ds.sort.compare"], "scope": "in", "difficulty": 1, "summary": "寫出選擇排序演算法的最佳情況時間複雜度"}
+{"paper_id": "ccu-106-ds_algo", "qno": "12d", "points": 2, "format": "short", "topics": ["ds.linear.linkedlist"], "scope": "in", "difficulty": 1, "summary": "寫出在已排序鏈結串列中搜尋的平均情況時間複雜度"}
+{"paper_id": "ccu-106-ds_algo", "qno": "12e", "points": 2, "format": "short", "topics": ["ds.tree.multiway"], "scope": "in", "difficulty": 1, "summary": "寫出在 2-3 樹中搜尋的最壞情況時間複雜度"}
+{"paper_id": "ccu-106-ds_algo", "qno": "13", "points": 15, "format": "code", "topics": ["ds.tree.bst", "ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "撰寫 C 程式自標準輸入讀取關鍵字建構二元搜尋樹並以中序走訪輸出"}

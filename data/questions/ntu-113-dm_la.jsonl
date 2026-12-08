@@ -1,0 +1,13 @@
+{"paper_id": "ntu-113-dm_la", "qno": "1", "points": 10, "format": "fill", "topics": ["dm.count.basic", "dm.number.number"], "scope": "in", "difficulty": 1, "summary": "有限集合間函數個數取模"}
+{"paper_id": "ntu-113-dm_la", "qno": "2", "points": 10, "format": "fill", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "計算命題公式的滿足賦值個數"}
+{"paper_id": "ntu-113-dm_la", "qno": "3", "points": 10, "format": "fill", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "計算 Euler phi 函數值"}
+{"paper_id": "ntu-113-dm_la", "qno": "4", "points": 10, "format": "fill", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解二階常係數線性齊次遞迴關係"}
+{"paper_id": "ntu-113-dm_la", "qno": "5(a)", "points": 4, "format": "fill", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "求給定圖的著色數", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-113-dm_la", "qno": "5(b)", "points": 4, "format": "fill", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 2, "summary": "求給定圖的最大獨立集大小", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-113-dm_la", "qno": "5(c)", "points": 1, "format": "tf", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 1, "summary": "判斷給定圖是否為 Euler 圖", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-113-dm_la", "qno": "5(d)", "points": 1, "format": "tf", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 1, "summary": "判斷給定圖是否為 Hamilton 圖", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-113-dm_la", "qno": "6", "points": 10, "format": "fill", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求最小平方解集合中最小範數解的範數平方", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-113-dm_la", "qno": "7", "points": 10, "format": "fill", "topics": ["la.ortho.ls", "la.space.space"], "scope": "in", "difficulty": 2, "summary": "求子空間在另一子空間中的正交補使其成正交直和"}
+{"paper_id": "ntu-113-dm_la", "qno": "8", "points": 10, "format": "fill", "topics": ["la.system.elim", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "在模 3 的體上求滿足插值條件的二次多項式係數"}
+{"paper_id": "ntu-113-dm_la", "qno": "9", "points": 10, "format": "fill", "topics": ["la.eigen.diag", "la.space.rank"], "scope": "in", "difficulty": 3, "summary": "由特徵多項式與 Cayley-Hamilton 求算子多項式的秩"}
+{"paper_id": "ntu-113-dm_la", "qno": "10", "points": 10, "format": "fill", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 3, "summary": "由奇異值資訊求擬反矩陣伴隨的奇異值乘積", "flags": ["ocr_garbled"]}

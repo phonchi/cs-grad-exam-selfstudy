@@ -1,0 +1,25 @@
+{"paper_id": "nccu-115-dm_la", "qno": "1", "points": 4, "format": "mc_single", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "由 LU 分解等式解出下三角與上三角矩陣的未知元素"}
+{"paper_id": "nccu-115-dm_la", "qno": "2", "points": 4, "format": "mc_single", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "由零空間維度判斷行空間、列空間與左零空間的維度", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "3", "points": 4, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "求平面上兩組基底之間的轉移矩陣", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "4", "points": 4, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "判斷數個線性變換的核、一對一與映成性質", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "5", "points": 4, "format": "mc_single", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "判斷反矩陣、零列、矩陣平方的特徵值與特徵向量敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "6", "points": 4, "format": "mc_single", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "用 Gram-Schmidt 求矩陣行空間的單範正交基底", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "7", "points": 4, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "用最小平方法求資料點的最佳擬合直線"}
+{"paper_id": "nccu-115-dm_la", "qno": "8", "points": 4, "format": "mc_single", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣奇異值分解中的 U 矩陣", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "9", "points": 4, "format": "mc_single", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣奇異值分解中的奇異值矩陣", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "10", "points": 4, "format": "mc_single", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "求三階矩陣奇異值分解中的 V 矩陣", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "11", "points": 4, "format": "mc_single", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "判斷給定關係具有對稱、反對稱、自反、遞移中的哪些性質", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "12", "points": 4, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "用 Fermat 小定理求大指數的同餘值", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "13", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷含空集合與巢狀集合的屬於、包含及冪集合敘述", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "14", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分子", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "15", "points": 4, "format": "mc_single", "topics": [], "scope": "probability", "difficulty": 1, "summary": "由兩事件機率與條件機率求另一條件機率的分母", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "16", "points": 4, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "計算兩有限集合之間映成函數的個數"}
+{"paper_id": "nccu-115-dm_la", "qno": "17", "points": 4, "format": "mc_single", "topics": ["dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "計算值域恰含指定個數元素的函數個數"}
+{"paper_id": "nccu-115-dm_la", "qno": "18", "points": 4, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "計算滿足指定子集像集合與禁用值條件的函數個數"}
+{"paper_id": "nccu-115-dm_la", "qno": "19", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求特解形式中的常數項係數"}
+{"paper_id": "nccu-115-dm_la", "qno": "20", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求特解形式中的一次項係數"}
+{"paper_id": "nccu-115-dm_la", "qno": "21", "points": 4, "format": "mc_single", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解非齊次二階線性遞迴關係，求特解形式中的二次項係數"}
+{"paper_id": "nccu-115-dm_la", "qno": "22", "points": 4, "format": "mc_single", "topics": ["dm.graph.bipartite", "dm.graph.path"], "scope": "in", "difficulty": 2, "summary": "判斷給定圖是否為二分圖、平面圖、有無 Euler 路徑及最長路徑", "flags": ["ambiguous_topic"]}
+{"paper_id": "nccu-115-dm_la", "qno": "23", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "判斷子集、屬於關係與聯集交集的敘述何者為真"}
+{"paper_id": "nccu-115-dm_la", "qno": "24", "points": 4, "format": "mc_single", "topics": ["dm.graph.bipartite", "dm.graph.path"], "scope": "in", "difficulty": 2, "summary": "判斷二分圖成為樹、奇度頂點數與 Hamilton 環路徑的條件", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-dm_la", "qno": "25", "points": 4, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷數個函數是否為一對一、映成或雙射", "flags": ["ocr_garbled"]}

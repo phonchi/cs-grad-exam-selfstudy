@@ -1,0 +1,40 @@
+{"paper_id": "nccu-115-os", "qno": "1", "points": 2.5, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "使用者空間與核心空間之間的唯一通道"}
+{"paper_id": "nccu-115-os", "qno": "2", "points": 2.5, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "UNIX 關檔系統呼叫在 Windows 的對應"}
+{"paper_id": "nccu-115-os", "qno": "3", "points": 2.5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "行程記憶體配置中存放可執行程式碼的區段"}
+{"paper_id": "nccu-115-os", "qno": "4", "points": 2.5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "行程由就緒狀態可轉換到的狀態"}
+{"paper_id": "nccu-115-os", "qno": "5", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "分辨並行與平行的定義"}
+{"paper_id": "nccu-115-os", "qno": "6", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認隱式執行緒的實作方法"}
+{"paper_id": "nccu-115-os", "qno": "7", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 2, "summary": "多執行緒程式中同步訊號應遞送給哪個執行緒"}
+{"paper_id": "nccu-115-os", "qno": "8", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "輕量級行程 LWP 的定義與位置"}
+{"paper_id": "nccu-115-os", "qno": "9", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "可搶占排程可能發生的時機"}
+{"paper_id": "nccu-115-os", "qno": "10", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "最短剩餘時間優先是哪種排程的可搶占版本"}
+{"paper_id": "nccu-115-os", "qno": "11", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "互動式系統最重視的排程評估指標"}
+{"paper_id": "nccu-115-os", "qno": "12", "points": 2.5, "format": "mc_single", "topics": ["co.perf.metrics", "os.process.thread"], "scope": "in", "difficulty": 2, "summary": "用 Amdahl 定律求部分可平行程式在多核心上的加速比"}
+{"paper_id": "nccu-115-os", "qno": "13", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "合作行程之間需要進行的動作"}
+{"paper_id": "nccu-115-os", "qno": "14", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "臨界區問題中請求進入許可的程式區段名稱"}
+{"paper_id": "nccu-115-os", "qno": "15", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "無死結、進展與有限等待三條件之間的蘊涵關係"}
+{"paper_id": "nccu-115-os", "qno": "16", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "找出 test_and_set 指令的錯誤敘述"}
+{"paper_id": "nccu-115-os", "qno": "17", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "找出 compare_and_swap 指令的錯誤敘述"}
+{"paper_id": "nccu-115-os", "qno": "18", "points": 2.5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "以二元號誌實作互斥鎖時的初始值"}
+{"paper_id": "nccu-115-os", "qno": "19", "points": 2.5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "計數號誌的初始值設定"}
+{"paper_id": "nccu-115-os", "qno": "20", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "Linux 原子整數的適用時機"}
+{"paper_id": "nccu-115-os", "qno": "21", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "辨認記憶體交易（transactional memory）的定義"}
+{"paper_id": "nccu-115-os", "qno": "22", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "資源配置圖中請求邊與配置邊的定義"}
+{"paper_id": "nccu-115-os", "qno": "23", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "以搶占資源預防死結時不適用的資源種類"}
+{"paper_id": "nccu-115-os", "qno": "24", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "執行時期位址繫結下邏輯位址與實體位址是否變動", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-os", "qno": "25", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "CPU 產生的位址名稱", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-os", "qno": "26", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "頁框表記錄的內容", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-os", "qno": "27", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "分頁表中保護位元的作用", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-os", "qno": "28", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "置換的 roll out、roll in 變形用於何種排程", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-115-os", "qno": "29", "points": 2.5, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "指令修改多個位置時缺頁的處理方式"}
+{"paper_id": "nccu-115-os", "qno": "30", "points": 2.5, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "最佳頁面置換演算法的特性與用途"}
+{"paper_id": "nccu-115-os", "qno": "31", "points": 2.5, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "頁框均等或比例配置的缺點"}
+{"paper_id": "nccu-115-os", "qno": "32", "points": 2.5, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "磁碟盤面的劃分單位"}
+{"paper_id": "nccu-115-os", "qno": "33", "points": 2.5, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "哪種磁碟排程不考慮讀寫頭目前位置"}
+{"paper_id": "nccu-115-os", "qno": "34", "points": 2.5, "format": "mc_single", "topics": ["co.io.io", "os.storage.io"], "scope": "in", "difficulty": 1, "summary": "I/O 裝置控制暫存器的用途"}
+{"paper_id": "nccu-115-os", "qno": "35", "points": 2.5, "format": "mc_single", "topics": ["os.storage.io"], "scope": "in", "difficulty": 1, "summary": "阻塞式系統呼叫中行程被暫停到何時"}
+{"paper_id": "nccu-115-os", "qno": "36", "points": 2.5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "在檔案系統內唯一識別檔案的屬性"}
+{"paper_id": "nccu-115-os", "qno": "37", "points": 2.5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "UNIX 採用的目錄結構"}
+{"paper_id": "nccu-115-os", "qno": "38", "points": 2.5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "統一虛擬記憶體用哪種快取同時存放行程頁面與檔案資料"}
+{"paper_id": "nccu-115-os", "qno": "39", "points": 2.5, "format": "mc_single", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "檔案擁有者具備的權限"}
+{"paper_id": "nccu-115-os", "qno": "40", "points": 2.5, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "IPSec 使用的加密類型"}

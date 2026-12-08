@@ -1,0 +1,40 @@
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(1)", "points": 1, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "IPv4 位址的位元長度"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(2)", "points": 2, "format": "short", "topics": [], "scope": "network", "difficulty": 2, "summary": "網際網路路由協定能否保證延遲並說明理由"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(3)", "points": 2, "format": "short", "topics": [], "scope": "network", "difficulty": 2, "summary": "網際網路路由協定能否保證頻寬並說明理由"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(4)", "points": 4, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明 offered load 與 throughput 的意義"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(5)", "points": 2, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明 DHCP 伺服器提供的主要服務"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(6)", "points": 2, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明 DNS 協定的主要功能"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(7)(a)", "points": 2, "format": "calc", "topics": [], "scope": "network", "difficulty": 1, "summary": "以距離與傳播速度表示鏈路的傳播延遲"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(7)(b)", "points": 2, "format": "calc", "topics": [], "scope": "network", "difficulty": 1, "summary": "以封包長度與鏈路速率表示傳輸時間"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(8)(a)", "points": 2, "format": "calc", "topics": [], "scope": "network", "difficulty": 2, "summary": "把 /24 網段切成四個子網，寫出各子網位址"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "1(8)(b)", "points": 1, "format": "calc", "topics": [], "scope": "network", "difficulty": 1, "summary": "把 /24 網段切成四個子網，寫出子網遮罩"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "2(1)", "points": 2, "format": "mc_single", "topics": ["ds.tree.redblack", "ds.tree.multiway"], "scope": "in", "difficulty": 2, "summary": "判斷紅黑樹子樹性質及其與 (2,4) 樹對應關係的敘述"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "2(2)", "points": 2, "format": "mc_single", "topics": ["algo.analysis.lowerbound", "algo.np.npc"], "scope": "in", "difficulty": 3, "summary": "由問題間的歸約關係推論時間下界的傳遞方向"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "2(3)", "points": 2, "format": "mc_single", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "依字元頻率建 Huffman 樹，求樹的深度"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "2(4)", "points": 2, "format": "mc_single", "topics": ["algo.greedy.greedy"], "scope": "in", "difficulty": 2, "summary": "依字元頻率建 Huffman 樹，求指定字元的碼長"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "2(5)", "points": 2, "format": "mc_single", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 2, "summary": "判斷關於二分圖性質與判定的敘述何者錯誤"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "3(1)", "points": 2, "format": "tf", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "判斷多項式的 Ω 關係是否成立"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "3(2)", "points": 2, "format": "tf", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 1, "summary": "判斷含對數因子函數的 Θ 關係是否成立"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "3(3)", "points": 2, "format": "tf", "topics": ["algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "判斷函數是否必為自身平方的 Big-O"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "3(4)", "points": 2, "format": "tf", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "AVL 樹刪除後是否最多一次重構就能恢復平衡"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "3(5)", "points": 2, "format": "tf", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 1, "summary": "以已排序串列實作優先佇列時插入是否為線性時間"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "4(1)", "points": 3, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "求遞減型線性遞迴式的漸近上界"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "4(2)", "points": 3, "format": "short", "topics": ["ds.tree.heap"], "scope": "in", "difficulty": 2, "summary": "畫出指定大小的二項式樹（堆積）形狀"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "4(3)", "points": 3, "format": "short", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "把中序運算式改寫成後序"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "4(4)", "points": 3, "format": "short", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "由陣列表示畫出完全二元樹"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "4(5)", "points": 3, "format": "short", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 1, "summary": "高度為 h 的 k 元樹最多有幾個節點"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "5(1)", "points": 2, "format": "tf", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "判斷 SJF 排程是否不會造成飢餓並說明理由"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "5(2)", "points": 2, "format": "tf", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "判斷增加核心的效能增益是否主要取決於核心數（Amdahl）"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "5(3)", "points": 2, "format": "tf", "topics": ["os.process.thread"], "scope": "in", "difficulty": 2, "summary": "判斷使用者層級執行緒在多處理器上能否提升效能並說明"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "6", "points": 4, "format": "short", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "說明鏈結配置與索引配置的概念、差異並舉實際檔案系統為例"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "7(1)", "points": 2, "format": "tf", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷純分頁與純分段各自碎裂類型的敘述並說明"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "7(2)", "points": 2, "format": "tf", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "判斷需求分頁能否執行比實體記憶體大的程式並說明"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "8(1)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷密碼系統是否應隱藏演算法細節才安全"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "8(2)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷數位簽章能否同時驗證來源與資料完整性"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "8(3)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷公開金鑰密碼中加密容易而解密不可行的敘述"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "9", "points": 5, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "說明機密性、完整性、可用性三大安全目標"}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "10(1)", "points": 2, "format": "calc", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "追蹤 MIPS 迴圈，求執行的指令總數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "10(2)", "points": 3, "format": "code", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "把 MIPS 迴圈寫成等價的 C 程式", "flags": ["ocr_garbled"]}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "10(3)", "points": 5, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 3, "summary": "分支在 MEM 決定且有 forwarding 時，求停頓數與總週期數", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "10(4)", "points": 5, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 3, "summary": "分支提前到 ID 決定後，求停頓數與總週期數", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-111-ds_algo_os_co", "qno": "10(5)", "points": 5, "format": "calc", "topics": ["co.datapath.branch", "co.datapath.pipeline"], "scope": "in", "difficulty": 3, "summary": "改用二位元分支預測器後，求停頓數與總週期數", "flags": ["ocr_figure"]}

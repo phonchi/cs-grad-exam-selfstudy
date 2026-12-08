@@ -1,0 +1,10 @@
+{"paper_id": "nsysu-110-dm", "qno": "1(a)", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算雙層巢狀迴圈內列印敘述的總執行次數（一次級數求和）"}
+{"paper_id": "nsysu-110-dm", "qno": "1(b)", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "將內層迴圈上限改為平方後計算列印敘述的總執行次數"}
+{"paper_id": "nsysu-110-dm", "qno": "2", "points": 10, "format": "proof", "topics": ["dm.number.number", "dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "證明任一正合數必存在一個質因數整除該數"}
+{"paper_id": "nsysu-110-dm", "qno": "3(a)", "points": 10, "format": "proof", "topics": ["dm.count.basic", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "以鴿籠原理證明從連續正整數中任取超過半數必有兩數互為倍數"}
+{"paper_id": "nsysu-110-dm", "qno": "3(b)", "points": 10, "format": "short", "topics": ["dm.count.basic", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "將鴿籠原理整除性命題推廣為一般化敘述"}
+{"paper_id": "nsysu-110-dm", "qno": "4", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算給定字母表長度範圍內以指定二字元為真前綴的字串總數"}
+{"paper_id": "nsysu-110-dm", "qno": "5", "points": 10, "format": "calc", "topics": ["dm.count.genfunc", "dm.count.ie"], "scope": "in", "difficulty": 2, "summary": "以生成函數求投擲多顆公正骰子點數總和為指定值的機率"}
+{"paper_id": "nsysu-110-dm", "qno": "6", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "求解具常數非齊次項與初始條件的二階線性遞迴關係"}
+{"paper_id": "nsysu-110-dm", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "以歐幾里得演算法求剩餘類環中指定元素的乘法反元素"}
+{"paper_id": "nsysu-110-dm", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "求五元一次不定方程的非負整數解個數"}

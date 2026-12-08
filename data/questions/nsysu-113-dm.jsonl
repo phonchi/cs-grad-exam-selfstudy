@@ -1,0 +1,12 @@
+{"paper_id": "nsysu-113-dm", "qno": "1", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "相同球分到相異桶且指定桶為偶數顆的分法數"}
+{"paper_id": "nsysu-113-dm", "qno": "2", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "不逐一列舉而求三位數迴文數的總和"}
+{"paper_id": "nsysu-113-dm", "qno": "3", "points": 10, "format": "proof", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "證明質數有無限多個"}
+{"paper_id": "nsysu-113-dm", "qno": "4", "points": 10, "format": "short", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "說明如何用輾轉相除法求模反元素"}
+{"paper_id": "nsysu-113-dm", "qno": "5", "points": 10, "format": "calc", "topics": ["dm.count.special"], "scope": "in", "difficulty": 3, "summary": "把整數寫成三個大於一因數的無序分解個數"}
+{"paper_id": "nsysu-113-dm", "qno": "6(a)", "points": 5, "format": "short", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 2, "summary": "判斷整數上的二元運算是否滿足交換律與結合律"}
+{"paper_id": "nsysu-113-dm", "qno": "6(b)", "points": 5, "format": "short", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 2, "summary": "判斷另一個整數二元運算是否滿足交換律與結合律", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-113-dm", "qno": "7(a)", "points": 5, "format": "calc", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "恰含三個序對的對稱關係個數"}
+{"paper_id": "nsysu-113-dm", "qno": "7(b)", "points": 5, "format": "calc", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "恰含六個序對的對稱關係個數"}
+{"paper_id": "nsysu-113-dm", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.count.ie", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "每組有上下限的相同物品分配方式數"}
+{"paper_id": "nsysu-113-dm", "qno": "9", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "解特徵根為複數的二階齊次線性遞迴關係"}
+{"paper_id": "nsysu-113-dm", "qno": "10", "points": 10, "format": "calc", "topics": ["dm.count.genfunc", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "用生成函數法解二階齊次線性遞迴關係"}

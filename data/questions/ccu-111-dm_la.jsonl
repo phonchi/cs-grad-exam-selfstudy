@@ -1,0 +1,16 @@
+{"paper_id": "ccu-111-dm_la", "qno": "1", "points": 10, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "求向量沿另一向量的分量與正交分量"}
+{"paper_id": "ccu-111-dm_la", "qno": "2", "points": 10, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "求同時與兩個三維向量正交的向量"}
+{"paper_id": "ccu-111-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "求向量相對於給定基底的座標向量"}
+{"paper_id": "ccu-111-dm_la", "qno": "4", "points": 10, "format": "calc", "topics": ["la.eigen.power", "la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "用對角化求矩陣的高次冪"}
+{"paper_id": "ccu-111-dm_la", "qno": "5", "points": 10, "format": "calc", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "積分內積下對多項式標準基底做 Gram-Schmidt 正交化"}
+{"paper_id": "ccu-111-dm_la", "qno": "6(a)", "points": 5, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "用對位證法證明整數奇偶性命題"}
+{"paper_id": "ccu-111-dm_la", "qno": "6(b)", "points": 5, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "用反證法證明同一個整數奇偶性命題"}
+{"paper_id": "ccu-111-dm_la", "qno": "7", "points": 10, "format": "proof", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 2, "summary": "判斷以關聯矩陣表示的兩個圖是否同構"}
+{"paper_id": "ccu-111-dm_la", "qno": "8", "points": 10, "format": "proof", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "證明正有理數集合可數"}
+{"paper_id": "ccu-111-dm_la", "qno": "9(a)", "points": 2, "format": "short", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "寫出非齊次線性遞迴對應的齊次遞迴式"}
+{"paper_id": "ccu-111-dm_la", "qno": "9(b)", "points": 2, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "求對應齊次遞迴式的通解"}
+{"paper_id": "ccu-111-dm_la", "qno": "9(c)", "points": 2, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "求非齊次遞迴式的一個特解"}
+{"paper_id": "ccu-111-dm_la", "qno": "9(d)", "points": 2, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "寫出非齊次遞迴式的通解"}
+{"paper_id": "ccu-111-dm_la", "qno": "9(e)", "points": 2, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "代入初始條件求唯一解"}
+{"paper_id": "ccu-111-dm_la", "qno": "10(a)", "points": 5, "format": "short", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 2, "summary": "畫出所有五個頂點的非同構樹"}
+{"paper_id": "ccu-111-dm_la", "qno": "10(b)", "points": 5, "format": "short", "topics": ["dm.graph.tree"], "scope": "in", "difficulty": 2, "summary": "畫出所有四個頂點的非同構有根樹"}

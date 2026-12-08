@@ -1,0 +1,20 @@
+{"paper_id": "ncu-106-dm_la", "qno": "1", "points": 5, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷日常語句與含變數算式是否為命題"}
+{"paper_id": "ncu-106-dm_la", "qno": "2", "points": 5, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "判斷單射、雙射與反函數存在的關係"}
+{"paper_id": "ncu-106-dm_la", "qno": "3", "points": 5, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷兩個不可數集合的差集可能具有的基數"}
+{"paper_id": "ncu-106-dm_la", "qno": "4", "points": 5, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "找出指定組合在字典順序中的下一項"}
+{"paper_id": "ncu-106-dm_la", "qno": "5", "points": 5, "format": "mc_single", "topics": ["algo.dc.divide", "algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "分析分治式大整數乘法的時間複雜度"}
+{"paper_id": "ncu-106-dm_la", "qno": "6", "points": 5, "format": "mc_single", "topics": ["dm.set.relation", "dm.graph.connectivity"], "scope": "in", "difficulty": 2, "summary": "從關係矩陣判斷閉包與對應有向圖的連通性"}
+{"paper_id": "ncu-106-dm_la", "qno": "7", "points": 5, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "將含奇偶與整除述詞的量化命題轉為語句"}
+{"paper_id": "ncu-106-dm_la", "qno": "8", "points": 5, "format": "mc_single", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "分析合併成本提高時的合併排序時間遞迴式"}
+{"paper_id": "ncu-106-dm_la", "qno": "9", "points": 5, "format": "mc_single", "topics": ["dm.graph.path", "dm.graph.bipartite"], "scope": "in", "difficulty": 2, "summary": "比較不同圖類型的環、連通性、邊數和生成樹性質", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-106-dm_la", "qno": "10", "points": 5, "format": "mc_single", "topics": ["dm.logic.proof", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判別歸納、對角線、集合相等及同構的論證", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-106-dm_la", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "選出構成給定矩陣柱空間基底的向量"}
+{"paper_id": "ncu-106-dm_la", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 2, "summary": "判斷指定多項式是否為同組其他多項式的線性組合"}
+{"paper_id": "ncu-106-dm_la", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "判斷數組線性方程是否有解"}
+{"paper_id": "ncu-106-dm_la", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷初等運算、三角形式與求逆對行列式的影響"}
+{"paper_id": "ncu-106-dm_la", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "核對各線性變換在標準基底下的矩陣表示"}
+{"paper_id": "ncu-106-dm_la", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["la.eigen.eigen", "la.eigen.diag"], "scope": "in", "difficulty": 2, "summary": "判斷轉置與求逆對特徵向量及對角化的影響"}
+{"paper_id": "ncu-106-dm_la", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "判斷實矩陣的特徵值個數、特徵空間及複數特徵向量"}
+{"paper_id": "ncu-106-dm_la", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "判斷 QR 分解的兩個因子與正交性質", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-106-dm_la", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "判斷最小平方解的公式、唯一性與殘差正交性", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-106-dm_la", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["la.sym.spectral", "la.sym.definite"], "scope": "in", "difficulty": 2, "summary": "判斷共變異數矩陣的對稱性、半正定性與分解", "flags": ["ocr_garbled"]}

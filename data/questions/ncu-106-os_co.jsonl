@@ -1,0 +1,20 @@
+{"paper_id": "ncu-106-os_co", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["dm.algebra.algebra"], "scope": "in", "difficulty": 2, "summary": "化簡布林式並判斷所列等式是否成立", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-106-os_co", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "比較單週期與多週期的時脈關鍵路徑及功能單元重用"}
+{"paper_id": "ncu-106-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "辨識 MIPS 指令間的資料相依與前遞偵測條件", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-106-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["co.datapath.branch", "co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "判斷動態分支預測器與分支延遲槽如何運作"}
+{"paper_id": "ncu-106-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "辨認暫存器架構、對齊、間接定址與相對定址", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-106-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure", "os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "辨認手持裝置作業系統需要支援的功能", "flags": ["ocr_garbled", "ambiguous_topic"]}
+{"paper_id": "ncu-106-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure", "os.security.protect"], "scope": "in", "difficulty": 2, "summary": "判斷缺少硬體特權模式時的安全執行方式"}
+{"paper_id": "ncu-106-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "區分同一行程內執行緒共享及各自持有的狀態"}
+{"paper_id": "ncu-106-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "辨認可能造成飢餓的 CPU 排程策略"}
+{"paper_id": "ncu-106-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["os.process.thread", "co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "選擇序列 I/O 階段及多核心運算階段的執行緒數"}
+{"paper_id": "ncu-106-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["os.security.protect", "os.sched.multicore"], "scope": "in", "difficulty": 2, "summary": "判斷頁表權限、跨處理器遷移、髒位元與原子指令", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-106-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "辨認可更改的作業系統政策與實作機制"}
+{"paper_id": "ncu-106-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "判斷銀行家法的假設、最大需求與非安全狀態"}
+{"paper_id": "ncu-106-os_co", "qno": "14", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "用指令比例與時脈時間計算管線化加速比"}
+{"paper_id": "ncu-106-os_co", "qno": "15", "points": 5, "format": "mc_single", "topics": ["co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "找出布林函數的最小項並加總其索引"}
+{"paper_id": "ncu-106-os_co", "qno": "16", "points": 5, "format": "mc_single", "topics": ["co.logic.logic"], "scope": "in", "difficulty": 2, "summary": "化簡布林函數以計算必要質涵項數目"}
+{"paper_id": "ncu-106-os_co", "qno": "17", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由指令數、CPI 與時脈找出較慢電腦並計算 MIPS", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-106-os_co", "qno": "18", "points": 5, "format": "mc_single", "topics": ["co.memory.cache_hierarchy", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "算出新增第二級快取後含未命中成本的 CPI"}
+{"paper_id": "ncu-106-os_co", "qno": "19", "points": 5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "追蹤迴圈內反覆 fork 所建立的新行程數"}
+{"paper_id": "ncu-106-os_co", "qno": "20", "points": 5, "format": "mc_single", "topics": [], "scope": "network", "difficulty": 2, "summary": "由 IPv4 子網路前綴計算可用主機位址數", "flags": ["ocr_garbled"]}

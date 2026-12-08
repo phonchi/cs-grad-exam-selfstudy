@@ -1,0 +1,18 @@
+{"paper_id": "ntu-114-co_os", "qno": "1", "points": 5, "format": "mc_single", "topics": ["os.sync.cs", "os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "臨界區問題中記憶體屏障、原子指令、號誌與互斥鎖的敘述判斷"}
+{"paper_id": "ntu-114-co_os", "qno": "2", "points": 5, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "RAID 等級特性與鏡射磁碟平均資料遺失時間"}
+{"paper_id": "ntu-114-co_os", "qno": "3", "points": 3, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "fork 後父子行程各自修改全域變數的輸出"}
+{"paper_id": "ntu-114-co_os", "qno": "4", "points": 7, "format": "mc_single", "topics": ["os.memory.demand_paging", "os.memory.alloc"], "scope": "in", "difficulty": 3, "summary": "分頁位址位元數、反轉分頁表項數與有效存取時間加速比", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-114-co_os", "qno": "5", "points": 10, "format": "mc_single", "topics": ["os.memory.demand_paging", "os.memory.replacement"], "scope": "in", "difficulty": 3, "summary": "由位址序列求工作集最大值與自訂區域性置換法的缺頁次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-co_os", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "開檔時使用者空間、核心開檔表與目錄結構間的操作流程", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-114-co_os", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "五個同時到達行程以 RR 排程的平均等待時間", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-co_os", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 3, "summary": "週期性工作採 deadline-monotonic 的可排程性與最壞回應時間"}
+{"paper_id": "ntu-114-co_os", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["os.process.thread", "os.process.process"], "scope": "in", "difficulty": 1, "summary": "並行與平行、pthread_join、行程狀態轉換、位址繫結敘述判斷", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-114-co_os", "qno": "10", "points": 8, "format": "mc_multi", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 3, "summary": "由 x86-64 反組譯碼反推結構宣告與陣列大小", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-114-co_os", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "不同編譯器產生程式的 CPI、時脈與加速比計算"}
+{"paper_id": "ntu-114-co_os", "qno": "12", "points": 6, "format": "mc_multi", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "由各級延遲求管線與非管線的週期時間、指令延遲與元件使用率"}
+{"paper_id": "ntu-114-co_os", "qno": "13", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "有 load delay slot 的處理器執行指令序列後的暫存器值"}
+{"paper_id": "ntu-114-co_os", "qno": "14", "points": 4, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "由 tag store 位元數反推二路組相聯快取的資料容量"}
+{"paper_id": "ntu-114-co_os", "qno": "15", "points": 4, "format": "mc_single", "topics": ["co.memory.translation", "co.memory.cache"], "scope": "in", "difficulty": 3, "summary": "虛擬索引實體標籤快取中索引取自虛擬頁號的位元數"}
+{"paper_id": "ntu-114-co_os", "qno": "16", "points": 4, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.isa.asm"], "scope": "in", "difficulty": 3, "summary": "依浮點指令延遲計算 RISC-V 迴圈的總週期數"}
+{"paper_id": "ntu-114-co_os", "qno": "17", "points": 8, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.isa.asm"], "scope": "in", "difficulty": 3, "summary": "以暫存器搬移取代記憶體重載後迴圈的總週期數"}
+{"paper_id": "ntu-114-co_os", "qno": "18", "points": 6, "format": "mc_single", "topics": ["co.datapath.ilp", "co.io.multicore"], "scope": "in", "difficulty": 3, "summary": "雙核超純量亂序執行兩執行緒的週期數與浪費的發射槽"}

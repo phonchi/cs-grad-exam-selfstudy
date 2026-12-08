@@ -1,0 +1,20 @@
+{"paper_id": "ncu-107-dm_la", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "辨認以真值表、重言式及等價律驗證命題等價的方法"}
+{"paper_id": "ncu-107-dm_la", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷可數集合的冪集與差集可能具有的基數"}
+{"paper_id": "ncu-107-dm_la", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["dm.count.basic", "dm.count.special"], "scope": "in", "difficulty": 2, "summary": "判斷函數、整數解、位元串、分箱及分牌的計數式"}
+{"paper_id": "ncu-107-dm_la", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "判斷偽圖、輪圖、超立方體及無向圖度數的性質"}
+{"paper_id": "ncu-107-dm_la", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "由 Hasse 圖判斷全序、自反性、最小上界與格", "flags": ["ocr_figure"]}
+{"paper_id": "ncu-107-dm_la", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["dm.set.relation", "dm.set.set"], "scope": "in", "difficulty": 2, "summary": "判斷等價關係、單射、歸納法、圖同構與漸近上界敘述", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-107-dm_la", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 2, "summary": "從分治程式建立時間遞迴式並求漸近界", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-dm_la", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["dm.set.set", "dm.set.relation"], "scope": "in", "difficulty": 2, "summary": "計算有限集合間的函數、單射和二元關係數目"}
+{"paper_id": "ncu-107-dm_la", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "用量詞與述詞形式化每個人都有一位前輩朋友", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-dm_la", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["dm.count.genfunc"], "scope": "in", "difficulty": 2, "summary": "以生成函數解有重根的線性遞迴"}
+{"paper_id": "ncu-107-dm_la", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷線性獨立與唯一解、換基矩陣及可逆性的關係"}
+{"paper_id": "ncu-107-dm_la", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["la.eigen.diag", "la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "判斷可對角化矩陣的特徵值運算、相似及分解唯一性"}
+{"paper_id": "ncu-107-dm_la", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["la.ortho.ls", "la.space.space"], "scope": "in", "difficulty": 2, "summary": "判斷子空間和正交補的基底、維度與合成性質"}
+{"paper_id": "ncu-107-dm_la", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "判斷譜分解中的矩陣類型、特徵值與正交向量性質"}
+{"paper_id": "ncu-107-dm_la", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 2, "summary": "計算奇異值分解並檢查左右奇異向量矩陣的元素"}
+{"paper_id": "ncu-107-dm_la", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "追蹤 Gauss–Jordan 消去法的樞紐和解向量位置", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-107-dm_la", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "判斷旋轉、平移、多項式映射與指數映射是否線性"}
+{"paper_id": "ncu-107-dm_la", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "找出使參數矩陣的行列式為零的參數"}
+{"paper_id": "ncu-107-dm_la", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["la.space.rank"], "scope": "in", "difficulty": 2, "summary": "找出構成齊次線性系統解空間基底的向量"}
+{"paper_id": "ncu-107-dm_la", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "追蹤 LU 分解以判斷迴圈範圍及缺漏的矩陣元素"}

@@ -1,0 +1,35 @@
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "1(1)", "points": 3, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "應用鴿籠原理求指定區間內至少選幾個整數才能保證出現各位數字互異者"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "1(2)", "points": 3, "format": "short", "topics": ["dm.set.relation"], "scope": "in", "difficulty": 1, "summary": "判斷定義在整數偶數對集合上的二元關係是否具反對稱性"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "1(3)", "points": 3, "format": "short", "topics": ["ds.linear.stack"], "scope": "in", "difficulty": 1, "summary": "將給定的後序算術運算式改寫為中序表示"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "1(4)", "points": 3, "format": "calc", "topics": ["algo.dc.divide", "algo.analysis.asymp"], "scope": "in", "difficulty": 2, "summary": "以 Strassen 演算法為副程式分析長方形矩陣相乘的時間複雜度"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "1(5)", "points": 3, "format": "short", "topics": ["algo.analysis.lowerbound"], "scope": "in", "difficulty": 3, "summary": "由問題歸約與時間下界判斷目標問題是否具相同漸近下界"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "2(1)", "points": 3, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "利用主定理求第一個分治遞迴式的 Big-O 解"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "2(2)", "points": 3, "format": "calc", "topics": ["algo.analysis.recurrence"], "scope": "in", "difficulty": 1, "summary": "利用主定理求第二個含根號項分治遞迴式的 Big-O 解"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "3(1)", "points": 2, "format": "tf", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "判斷權重最小的邊是否必存在於每棵最小生成樹中"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "3(2)", "points": 2, "format": "tf", "topics": ["algo.graph.mst"], "scope": "in", "difficulty": 2, "summary": "判斷邊權重不全相異時連通圖是否必有多棵最小生成樹"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "3(3)", "points": 2, "format": "tf", "topics": ["ds.tree.redblack", "ds.tree.multiway"], "scope": "in", "difficulty": 2, "summary": "判斷每棵紅黑樹是否對應唯一一棵 (2,4) 樹"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "3(4)", "points": 2, "format": "tf", "topics": ["ds.tree.redblack"], "scope": "in", "difficulty": 2, "summary": "判斷紅黑樹中外部節點的兄弟節點必為外部節點或紅色的敘述"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "4(1)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 1, "summary": "判斷矩陣鏈乘動態規劃填表順序的敘述"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "4(2)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣鏈乘中指定子問題最少純量乘法次數是否正確"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "4(3)", "points": 2, "format": "tf", "topics": ["algo.dp.interval"], "scope": "in", "difficulty": 2, "summary": "判斷矩陣鏈乘最佳分割點是否來自指定兩子問題"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(1)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "繪製給定位元序列的歸零（RZ）編碼波形"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(2)", "points": 4, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明路由協定與被路由協定的差異並各舉兩個實例"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "5(3)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 2, "summary": "說明 SNMP 中 GetNext Request 服務的意義與適用情境"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(1)", "points": 4, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "指出 HTTPS 所採用的安全協定並舉出至少三項功能"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(2)", "points": 3, "format": "calc", "topics": [], "scope": "network", "difficulty": 2, "summary": "依給定生成多項式與資料串計算 CRC 傳送碼字"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "6(3)", "points": 3, "format": "short", "topics": [], "scope": "network", "difficulty": 1, "summary": "說明虛擬私人網路的意義並列舉三種常見實作方式"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "7(1)", "points": 2, "format": "tf", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "判斷多執行緒程式是否總能比單執行緒提供更佳效能並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "7(2)", "points": 2, "format": "tf", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "判斷共享記憶體 IPC 通常比訊息傳遞快的敘述並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "8(1)", "points": 2, "format": "tf", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷純分頁維護位址轉譯結構的記憶體開銷是否小於純分段並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "8(2)", "points": 2, "format": "tf", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷純分頁是否會發生外部碎裂並說明理由"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "8(3)", "points": 2, "format": "tf", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "判斷檔案系統連續配置是否會遭遇內部碎裂問題並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "9(1)", "points": 3, "format": "short", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "說明中斷的概念與主要用途"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "9(2)", "points": 2, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "說明為何在多處理器系統中不適合以中斷實作同步原語"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(1)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 1, "summary": "判斷公開金鑰加密是否比對稱加密更安全並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(2)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷公鑰加密的金鑰分發是否比對稱加密金鑰分發中心簡單並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "10(3)", "points": 2, "format": "tf", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷公鑰加密金鑰分發難易度的重複子題並說明"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "11", "points": 4, "format": "short", "topics": [], "scope": "security", "difficulty": 1, "summary": "說明資訊安全中不可否認性的概念及提供該服務的可能機制"}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "12(1)", "points": 2, "format": "code", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "指出給定 MIPS 函式呼叫程式碼違反哪些呼叫慣例", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "12(2)", "points": 4, "format": "code", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "依 MIPS 呼叫慣例修正並重寫該組語函式程式碼", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "12(3)", "points": 4, "format": "code", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "將修正後的 MIPS 組合語言函式反組譯為等價的 C 程式碼", "flags": ["ocr_figure"]}
+{"paper_id": "ntut-108-ds_algo_dm_os_co", "qno": "13", "points": 10, "format": "fill", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "依五級管線資料路徑圖補齊各指令在 EX、MEM、WB 階段的控制訊號表", "flags": ["ocr_figure", "ocr_garbled"]}

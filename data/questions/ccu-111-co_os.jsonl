@@ -1,0 +1,28 @@
+{"paper_id": "ccu-111-co_os", "qno": "1(1)", "points": 2, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "應用程式不直接使用硬體上鎖指令的可能原因"}
+{"paper_id": "ccu-111-co_os", "qno": "1(2)", "points": 2, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "共享記憶體 IPC 的主要缺點"}
+{"paper_id": "ccu-111-co_os", "qno": "1(3)", "points": 2, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "UNIX exec 系統呼叫的作用"}
+{"paper_id": "ccu-111-co_os", "qno": "1(4)", "points": 2, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "核心層級執行緒程式庫的優點判斷"}
+{"paper_id": "ccu-111-co_os", "qno": "1(5)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "位址繫結可以發生的時間點"}
+{"paper_id": "ccu-111-co_os", "qno": "1(6)", "points": 2, "format": "mc_single", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 1, "summary": "為減少分頁造成的多次記憶體存取而加入的硬體"}
+{"paper_id": "ccu-111-co_os", "qno": "1(7)", "points": 2, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "虛擬記憶體下頁表 valid bit 意義的改變"}
+{"paper_id": "ccu-111-co_os", "qno": "1(8)", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "單層分頁系統中頁表的數量"}
+{"paper_id": "ccu-111-co_os", "qno": "1(9)", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "日誌式檔案系統的功能"}
+{"paper_id": "ccu-111-co_os", "qno": "1(10)", "points": 2, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "訊息簽章能達成的安全性質"}
+{"paper_id": "ccu-111-co_os", "qno": "1(11)", "points": 2, "format": "mc_single", "topics": ["os.security.virtualization"], "scope": "in", "difficulty": 1, "summary": "同一機器同時執行多個作業系統的技術"}
+{"paper_id": "ccu-111-co_os", "qno": "1(12)", "points": 2, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "哪個機制不是為了提升磁碟系統效能"}
+{"paper_id": "ccu-111-co_os", "qno": "1(13)", "points": 2, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "開機後常駐記憶體的作業系統部分名稱"}
+{"paper_id": "ccu-111-co_os", "qno": "1(14)", "points": 2, "format": "mc_single", "topics": ["os.storage.io", "co.io.io"], "scope": "in", "difficulty": 1, "summary": "程式指示裝置控制器做 I/O 時需傳遞的參數"}
+{"paper_id": "ccu-111-co_os", "qno": "1(15)", "points": 2, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "各層快取能提升效能的基本原理（區域性）"}
+{"paper_id": "ccu-111-co_os", "qno": "2(1)", "points": 5, "format": "short", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "動態載入與動態連結的差異"}
+{"paper_id": "ccu-111-co_os", "qno": "2(2)", "points": 5, "format": "short", "topics": ["os.sched.multicore"], "scope": "in", "difficulty": 1, "summary": "處理器親和性的目的"}
+{"paper_id": "ccu-111-co_os", "qno": "2(3)", "points": 5, "format": "short", "topics": ["os.sync.semaphore", "os.sched.rt"], "scope": "in", "difficulty": 1, "summary": "優先權反轉的概念"}
+{"paper_id": "ccu-111-co_os", "qno": "2(4)", "points": 5, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "應用程式為何不用自旋鎖以及替代做法"}
+{"paper_id": "ccu-111-co_os", "qno": "3(1)", "points": 5, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "寫出 CPU 效能方程式"}
+{"paper_id": "ccu-111-co_os", "qno": "3(2)", "points": 5, "format": "short", "topics": ["co.perf.metrics", "co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "新增乘加合一指令對效能方程式各參數的影響"}
+{"paper_id": "ccu-111-co_os", "qno": "4(1)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 1, "summary": "管線危障的定義"}
+{"paper_id": "ccu-111-co_os", "qno": "4(2)", "points": 5, "format": "short", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 3, "summary": "把解碼階段拆成兩級後會多出哪些危障並舉指令序列"}
+{"paper_id": "ccu-111-co_os", "qno": "5(1)", "points": 5, "format": "short", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 1, "summary": "分支歷史表的定義"}
+{"paper_id": "ccu-111-co_os", "qno": "5(2)", "points": 5, "format": "short", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "舉例說明 2-bit 預測器為何優於 1-bit"}
+{"paper_id": "ccu-111-co_os", "qno": "6(1)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "單字區塊的直接映射快取失誤次數與 3C 類型"}
+{"paper_id": "ccu-111-co_os", "qno": "6(2)", "points": 5, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "區塊改為多字後重算失誤次數與 3C 類型"}
+{"paper_id": "ccu-111-co_os", "qno": "7", "points": 10, "format": "short", "topics": ["co.misc.other"], "scope": "in", "difficulty": 2, "summary": "列舉自研 SoC 取代外購 CPU 的技術理由〔缺：處理器設計趨勢〕", "flags": ["gap"]}

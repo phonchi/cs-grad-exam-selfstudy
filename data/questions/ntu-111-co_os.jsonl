@@ -1,0 +1,19 @@
+{"paper_id": "ntu-111-co_os", "qno": "1", "points": 5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "依分頁表將邏輯位址轉換為實體位址", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-111-co_os", "qno": "2", "points": 5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由邏輯位址寬度與頁大小求頁內位移位元數與頁表大小"}
+{"paper_id": "ntu-111-co_os", "qno": "3", "points": 5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "以獨占建立旗標開檔失敗時核心資料結構的操作順序", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-111-co_os", "qno": "4", "points": 5, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由指令數與執行時間求兩種編譯結果的平均 CPI"}
+{"paper_id": "ntu-111-co_os", "qno": "5", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "無 forwarding 的五級管線中指令完成的週期", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-111-co_os", "qno": "6", "points": 5, "format": "mc_single", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "由 RISC-V 組合語言的呼叫慣例反推對應 C 程式"}
+{"paper_id": "ntu-111-co_os", "qno": "7", "points": 5, "format": "mc_single", "topics": ["co.io.multicore", "os.sync.cs"], "scope": "in", "difficulty": 3, "summary": "兩核心並行執行讀改寫指令後共享記憶體的可能值", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-111-co_os", "qno": "8", "points": 4, "format": "mc_multi", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "wait、殭屍行程、孤兒行程與串級終止的敘述判斷"}
+{"paper_id": "ntu-111-co_os", "qno": "9", "points": 4, "format": "mc_multi", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "隱式執行緒、執行緒池、並行與 Pthread 取消的敘述判斷"}
+{"paper_id": "ntu-111-co_os", "qno": "10", "points": 4, "format": "mc_multi", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 2, "summary": "週期性行程採 rate-monotonic 排程的最壞回復時間"}
+{"paper_id": "ntu-111-co_os", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["os.memory.demand_paging", "os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "虛擬記憶體的特性敘述判斷"}
+{"paper_id": "ntu-111-co_os", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "檔案系統一致性語意（UNIX、session）的敘述判斷"}
+{"paper_id": "ntu-111-co_os", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["os.sync.cs", "os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "progress、bounded waiting、死結與飢餓之間的蘊含關係", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-111-co_os", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "給定頁大小與快取容量，哪些關聯度可做成 VIPT 快取"}
+{"paper_id": "ntu-111-co_os", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "依各類指令 CPI 與數量判斷多種最佳化的加速效果"}
+{"paper_id": "ntu-111-co_os", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.security.protect"], "scope": "in", "difficulty": 2, "summary": "Intel SGX 可信執行環境的保護範圍與限制", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-111-co_os", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "RISC-V 暫存器數量改變對指令欄位與程式大小的影響"}
+{"paper_id": "ntu-111-co_os", "qno": "18", "points": 8, "format": "mc_multi", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 3, "summary": "n 個行程搶占式排程的最小平均回復時間多項式係數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-111-co_os", "qno": "19", "points": 10, "format": "mc_multi", "topics": ["co.io.multicore", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "big.LITTLE、Amdahl 加速與區塊大小對快取失誤的敘述判斷", "flags": ["ambiguous_topic"]}

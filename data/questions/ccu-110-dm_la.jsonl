@@ -1,0 +1,26 @@
+{"paper_id": "ccu-110-dm_la", "qno": "1(a)", "points": 3, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "由矩陣的簡化列梯形式求零空間的基底"}
+{"paper_id": "ccu-110-dm_la", "qno": "1(b)", "points": 3, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "由矩陣的簡化列梯形式求列空間的基底"}
+{"paper_id": "ccu-110-dm_la", "qno": "1(c)", "points": 3, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "由矩陣與簡化列梯形式求行空間的基底"}
+{"paper_id": "ccu-110-dm_la", "qno": "1(d)", "points": 3, "format": "calc", "topics": ["la.space.rank"], "scope": "in", "difficulty": 1, "summary": "由簡化列梯形式求矩陣的秩與零度"}
+{"paper_id": "ccu-110-dm_la", "qno": "2(a)", "points": 4, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "從生成向量集合中選出構成子空間基底的子集"}
+{"paper_id": "ccu-110-dm_la", "qno": "2(b)", "points": 4, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "將子空間的基底擴充為三維實數空間的基底"}
+{"paper_id": "ccu-110-dm_la", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "求給定兩向量所生成平面的單範正交基底"}
+{"paper_id": "ccu-110-dm_la", "qno": "3(b)", "points": 5, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "以正交投影求平面上距離指定點最近的點"}
+{"paper_id": "ccu-110-dm_la", "qno": "4(a)", "points": 3, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "補齊第三個向量使其構成三維單範正交基底並討論選擇數"}
+{"paper_id": "ccu-110-dm_la", "qno": "4(b)", "points": 3, "format": "calc", "topics": ["la.space.transform", "la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "寫出線性變換相對於指定單範正交基底的矩陣表示"}
+{"paper_id": "ccu-110-dm_la", "qno": "4(c)", "points": 4, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "利用基底變換矩陣乘積表示線性變換的標準矩陣"}
+{"paper_id": "ccu-110-dm_la", "qno": "5(a)", "points": 5, "format": "short", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 1, "summary": "說明 QR 分解的意義及其存在條件"}
+{"paper_id": "ccu-110-dm_la", "qno": "5(b)", "points": 5, "format": "short", "topics": ["la.sym.svd"], "scope": "in", "difficulty": 1, "summary": "說明奇異值分解（SVD）的意義及其存在條件"}
+{"paper_id": "ccu-110-dm_la", "qno": "6(a)", "points": 2, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷實數論域中全稱與存在量詞述詞公式的真偽"}
+{"paper_id": "ccu-110-dm_la", "qno": "6(b)", "points": 2, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷實數論域中平方等式存在量詞命題的真偽"}
+{"paper_id": "ccu-110-dm_la", "qno": "6(c)", "points": 2, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷實數論域中全稱不等式命題的真偽"}
+{"paper_id": "ccu-110-dm_la", "qno": "6(d)", "points": 2, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷實數論域中絕對值全稱命題的真偽"}
+{"paper_id": "ccu-110-dm_la", "qno": "6(e)", "points": 2, "format": "tf", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "判斷實數論域中聯立線性方程存在量詞命題的真偽"}
+{"paper_id": "ccu-110-dm_la", "qno": "7(a)", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求給定整數對指定模數的乘法模反元素"}
+{"paper_id": "ccu-110-dm_la", "qno": "7(b)", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "利用模反元素求解一次線性同餘方程式"}
+{"paper_id": "ccu-110-dm_la", "qno": "8", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "以鴿籠原理求至少選幾個正整數才能保證出現多組固定和數對"}
+{"paper_id": "ccu-110-dm_la", "qno": "9(a)", "points": 5, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立不含連續兩個零的二元字串計數遞迴關係"}
+{"paper_id": "ccu-110-dm_la", "qno": "9(b)", "points": 2, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "求不含連續兩個零的二元字串遞迴關係之初始條件"}
+{"paper_id": "ccu-110-dm_la", "qno": "9(c)", "points": 3, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 1, "summary": "以遞迴關係計算特定長度不含連續兩個零的二元字串數量"}
+{"paper_id": "ccu-110-dm_la", "qno": "10(a)", "points": 5, "format": "calc", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 1, "summary": "已知簡單圖與其補圖的邊數求頂點數"}
+{"paper_id": "ccu-110-dm_la", "qno": "10(b)", "points": 5, "format": "calc", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 1, "summary": "由簡單圖的頂點數與邊數表示其補圖的邊數"}

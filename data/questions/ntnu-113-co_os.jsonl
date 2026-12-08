@@ -1,0 +1,15 @@
+{"paper_id": "ntnu-113-co_os", "qno": "1(a)", "points": 11, "format": "short", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "畫行程狀態圖並說明行程從提交到結束的狀態轉移"}
+{"paper_id": "ntnu-113-co_os", "qno": "1(b)", "points": 4, "format": "short", "topics": ["os.process.process", "os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "用行程狀態圖說明短程與長程排程器的職責差異"}
+{"paper_id": "ntnu-113-co_os", "qno": "2(a)", "points": 4, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "說明什麼是臨界區"}
+{"paper_id": "ntnu-113-co_os", "qno": "2(b)", "points": 2, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "說明什麼是忙碌等待"}
+{"paper_id": "ntnu-113-co_os", "qno": "2(c)", "points": 4, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "說明忙碌等待的優缺點"}
+{"paper_id": "ntnu-113-co_os", "qno": "2(d)", "points": 5, "format": "short", "topics": ["os.sync.semaphore", "os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "說明如何避免忙碌等待"}
+{"paper_id": "ntnu-113-co_os", "qno": "3", "points": 10, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "給定 TLB 命中率與存取時間，求有效記憶體存取時間"}
+{"paper_id": "ntnu-113-co_os", "qno": "4(a)", "points": 3, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由實體位址位元數與頁大小求最多頁框數"}
+{"paper_id": "ntnu-113-co_os", "qno": "4(b)", "points": 3, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由虛擬位址位元數與頁大小求行程最多頁數"}
+{"paper_id": "ntnu-113-co_os", "qno": "4(c)", "points": 4, "format": "calc", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "由頁表項大小推算多層分頁需要幾層"}
+{"paper_id": "ntnu-113-co_os", "qno": "5", "points": 10, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "由快取容量與位址欄位切分求集合關聯度"}
+{"paper_id": "ntnu-113-co_os", "qno": "6", "points": 10, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "無 forwarding 的五級管線執行指令序列，求總週期數"}
+{"paper_id": "ntnu-113-co_os", "qno": "7", "points": 10, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由時脈頻率與 CPI 比較三個處理器每秒執行的指令數"}
+{"paper_id": "ntnu-113-co_os", "qno": "8", "points": 10, "format": "calc", "topics": ["co.isa.asm"], "scope": "in", "difficulty": 2, "summary": "追蹤 MIPS 迴圈，以 N 表示執行的指令總數"}
+{"paper_id": "ntnu-113-co_os", "qno": "9", "points": 10, "format": "calc", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 2, "summary": "計算 beq 分支成立時的 PC 相對目標位址"}

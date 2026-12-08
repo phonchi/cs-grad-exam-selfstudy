@@ -1,0 +1,15 @@
+{"paper_id": "ccu-108-dm_la", "qno": "1a", "points": 5, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "求給定基底到標準基底的基底變換轉移矩陣"}
+{"paper_id": "ccu-108-dm_la", "qno": "1b", "points": 5, "format": "calc", "topics": ["la.space.transform", "la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "求標準基底到給定基底的基底變換轉移矩陣"}
+{"paper_id": "ccu-108-dm_la", "qno": "1c", "points": 5, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "利用轉移矩陣求向量相對於指定基底的座標向量"}
+{"paper_id": "ccu-108-dm_la", "qno": "2a", "points": 5, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "求向量沿指定方向的正交投影分量"}
+{"paper_id": "ccu-108-dm_la", "qno": "2b", "points": 5, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "求向量正交於指定方向的垂直分量"}
+{"paper_id": "ccu-108-dm_la", "qno": "3", "points": 8, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "以最小平方法擬合三組資料點的最佳直線"}
+{"paper_id": "ccu-108-dm_la", "qno": "4", "points": 7, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "由指定特徵值與正交特徵向量反求三階對稱矩陣"}
+{"paper_id": "ccu-108-dm_la", "qno": "5a", "points": 6, "format": "calc", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "求給定一維子空間之正交補空間的單範正交基底"}
+{"paper_id": "ccu-108-dm_la", "qno": "5b", "points": 4, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求向量在正交補空間上的正交投影"}
+{"paper_id": "ccu-108-dm_la", "qno": "6", "points": 7, "format": "tf", "topics": ["dm.set.set"], "scope": "in", "difficulty": 1, "summary": "判斷七題關於空集合屬於與包含關係的敘述真偽"}
+{"paper_id": "ccu-108-dm_la", "qno": "7", "points": 8, "format": "short", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "以邏輯推理求解泥額頭謎題中兩位孩童兩次同時作答的結果"}
+{"paper_id": "ccu-108-dm_la", "qno": "8", "points": 10, "format": "proof", "topics": ["dm.logic.proof", "dm.number.number"], "scope": "in", "difficulty": 2, "summary": "證明取石頭遊戲中先手必勝的策略"}
+{"paper_id": "ccu-108-dm_la", "qno": "9", "points": 10, "format": "calc", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "以鴿籠原理求從奇數集合至少選幾個數才能保證多組固定和數對"}
+{"paper_id": "ccu-108-dm_la", "qno": "10", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "以特徵方程式求解具重根的二階齊次線性遞迴關係"}
+{"paper_id": "ccu-108-dm_la", "qno": "11", "points": 5, "format": "calc", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 1, "summary": "由簡單圖與其補圖的邊數求圖的頂點數"}

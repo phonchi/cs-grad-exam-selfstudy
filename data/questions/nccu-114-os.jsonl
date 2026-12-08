@@ -1,0 +1,40 @@
+{"paper_id": "nccu-114-os", "qno": "1", "points": 2.5, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "存放所有中斷服務常式位址的資料結構"}
+{"paper_id": "nccu-114-os", "qno": "2", "points": 2.5, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "服務裝置並清除中斷的元件"}
+{"paper_id": "nccu-114-os", "qno": "3", "points": 2.5, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "微核心採用的通訊方式"}
+{"paper_id": "nccu-114-os", "qno": "4", "points": 2.5, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "行程失敗時 OS 留下供除錯器分析的記錄名稱"}
+{"paper_id": "nccu-114-os", "qno": "5", "points": 2.5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "執行中的行程遇到中斷時轉換到的狀態"}
+{"paper_id": "nccu-114-os", "qno": "6", "points": 2.5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "把新程式載入行程記憶體空間的系統呼叫"}
+{"paper_id": "nccu-114-os", "qno": "7", "points": 2.5, "format": "mc_single", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "分散式系統中較容易實作的 IPC 機制"}
+{"paper_id": "nccu-114-os", "qno": "8", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認哪一項不是多核心程式設計的挑戰"}
+{"paper_id": "nccu-114-os", "qno": "9", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認把多個使用者執行緒對應到較少核心執行緒的模型"}
+{"paper_id": "nccu-114-os", "qno": "10", "points": 2.5, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "辨認同步訊號的例子"}
+{"paper_id": "nccu-114-os", "qno": "11", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "dispatch latency 包含的時間區段"}
+{"paper_id": "nccu-114-os", "qno": "12", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "哪種排程演算法會有護航效應"}
+{"paper_id": "nccu-114-os", "qno": "13", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "優先權排程的主要問題"}
+{"paper_id": "nccu-114-os", "qno": "14", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "用 SRTF 排程計算四個行程的平均等待時間"}
+{"paper_id": "nccu-114-os", "qno": "15", "points": 2.5, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "辨認符合描述的 CPU 排程演算法", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-os", "qno": "16", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "臨界區問題中保證由行程共同決定誰下一個進入的條件"}
+{"paper_id": "nccu-114-os", "qno": "17", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "無死結、進展與有限等待三條件之間的蘊涵關係"}
+{"paper_id": "nccu-114-os", "qno": "18", "points": 2.5, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "Peterson 解法中行程間共享的變數"}
+{"paper_id": "nccu-114-os", "qno": "19", "points": 2.5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 2, "summary": "哲學家用餐問題的監視器解法中哲學家何時開始用餐"}
+{"paper_id": "nccu-114-os", "qno": "20", "points": 2.5, "format": "mc_single", "topics": ["os.sync.semaphore"], "scope": "in", "difficulty": 1, "summary": "判斷計數號誌、二元號誌與 spinlock 的敘述"}
+{"paper_id": "nccu-114-os", "qno": "21", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 2, "summary": "死結與飢餓之間的蘊涵關係"}
+{"paper_id": "nccu-114-os", "qno": "22", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "辨認死結必要條件中的不可搶占"}
+{"paper_id": "nccu-114-os", "qno": "23", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "資源配置圖中請求邊與配置邊的定義"}
+{"paper_id": "nccu-114-os", "qno": "24", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "行程釋放資源時資源配置圖的變化"}
+{"paper_id": "nccu-114-os", "qno": "25", "points": 2.5, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "死結偵測演算法發現死結的時間點"}
+{"paper_id": "nccu-114-os", "qno": "26", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "判斷基底暫存器與界限暫存器的作用"}
+{"paper_id": "nccu-114-os", "qno": "27", "points": 2.5, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "由邏輯位址與分頁大小求頁號"}
+{"paper_id": "nccu-114-os", "qno": "28", "points": 2.5, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "用 FIFO 置換追蹤參考串後三個頁框的最終內容"}
+{"paper_id": "nccu-114-os", "qno": "29", "points": 2.5, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "記憶體壓縮作為分頁替代方案的適用情況"}
+{"paper_id": "nccu-114-os", "qno": "30", "points": 2.5, "format": "mc_single", "topics": ["co.perf.metrics", "os.process.thread"], "scope": "in", "difficulty": 2, "summary": "用 Amdahl 定律求部分可平行程式在多核心上的加速比"}
+{"paper_id": "nccu-114-os", "qno": "31", "points": 2.5, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "用 C-SCAN 磁碟排程求請求的服務順序"}
+{"paper_id": "nccu-114-os", "qno": "32", "points": 2.5, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "建立 RAID 0+1 所需的最少磁碟數"}
+{"paper_id": "nccu-114-os", "qno": "33", "points": 2.5, "format": "mc_single", "topics": ["os.storage.ssd"], "scope": "in", "difficulty": 2, "summary": "Flash Translation Layer 的功能"}
+{"paper_id": "nccu-114-os", "qno": "34", "points": 2.5, "format": "mc_single", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "比較 NAS 與雲端儲存的存取方式與斷線行為"}
+{"paper_id": "nccu-114-os", "qno": "35", "points": 2.5, "format": "mc_single", "topics": ["os.storage.io", "co.io.io"], "scope": "in", "difficulty": 1, "summary": "輪詢式 I/O 在何種情況下效率不佳", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-os", "qno": "36", "points": 2.5, "format": "mc_single", "topics": ["co.io.io"], "scope": "in", "difficulty": 2, "summary": "判斷 DMA 式 I/O 中 cycle stealing 與中斷的敘述"}
+{"paper_id": "nccu-114-os", "qno": "37", "points": 2.5, "format": "mc_single", "topics": ["os.security.protect"], "scope": "in", "difficulty": 1, "summary": "解讀 chmod 八進位權限設定後各類使用者的權限", "flags": ["ocr_garbled"]}
+{"paper_id": "nccu-114-os", "qno": "38", "points": 2.5, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "掛載檔案系統的意義"}
+{"paper_id": "nccu-114-os", "qno": "39", "points": 2.5, "format": "mc_single", "topics": [], "scope": "security", "difficulty": 1, "summary": "辨認哪個不是對稱式金鑰加密演算法"}
+{"paper_id": "nccu-114-os", "qno": "40", "points": 2.5, "format": "mc_single", "topics": [], "scope": "network", "difficulty": 1, "summary": "SSH、FTP、Telnet、DNS 對應的連接埠號"}

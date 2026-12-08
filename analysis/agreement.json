@@ -1,0 +1,164 @@
+[
+ {
+  "who": "sol",
+  "at": "2026-12-07T23:11:46",
+  "papers": 6,
+  "rows_orig": 133,
+  "rows_retag": 133,
+  "rows_matched": 131,
+  "unit_agree": 0.976,
+  "unit_kappa": 0.974,
+  "topic_agree": 0.959,
+  "topic_kappa": 0.958,
+  "scope_agree": 0.992,
+  "per_paper": {
+   "ccu-109-dm_la": {
+    "rows_orig": 19,
+    "rows_retag": 19,
+    "matched": 19,
+    "unit_agree": 1.0
+   },
+   "nsysu-109-os_ds": {
+    "rows_orig": 17,
+    "rows_retag": 17,
+    "matched": 17,
+    "unit_agree": 1.0
+   },
+   "nsysu-110-os_ds": {
+    "rows_orig": 18,
+    "rows_retag": 18,
+    "matched": 18,
+    "unit_agree": 1.0
+   },
+   "ntnu-107-dm_la": {
+    "rows_orig": 20,
+    "rows_retag": 20,
+    "matched": 20,
+    "unit_agree": 0.9
+   },
+   "ntnu-110-ds_algo": {
+    "rows_orig": 26,
+    "rows_retag": 26,
+    "matched": 24,
+    "unit_agree": 0.958
+   },
+   "ntut-107-ds_algo_os_co": {
+    "rows_orig": 33,
+    "rows_retag": 33,
+    "matched": 33,
+    "unit_agree": 1.0
+   }
+  },
+  "top_unit_confusions": [
+   [
+    "dm.logic → la.eigen",
+    1
+   ],
+   [
+    "dm.count → ds.basic",
+    1
+   ],
+   [
+    "algo.dc → ds.sort",
+    1
+   ]
+  ]
+ },
+ {
+  "who": "neon",
+  "at": "2026-12-07T23:16:02",
+  "papers": 10,
+  "rows_orig": 211,
+  "rows_retag": 211,
+  "rows_matched": 201,
+  "unit_agree": 0.966,
+  "unit_kappa": 0.964,
+  "topic_agree": 0.96,
+  "topic_kappa": 0.959,
+  "scope_agree": 1.0,
+  "per_paper": {
+   "ccu-112-co_os": {
+    "rows_orig": 20,
+    "rows_retag": 20,
+    "matched": 20,
+    "unit_agree": 1.0
+   },
+   "ccu-115-co_os": {
+    "rows_orig": 7,
+    "rows_retag": 7,
+    "matched": 7,
+    "unit_agree": 1.0
+   },
+   "ccu-115-ds_algo": {
+    "rows_orig": 25,
+    "rows_retag": 25,
+    "matched": 25,
+    "unit_agree": 0.929
+   },
+   "nccu-114-os": {
+    "rows_orig": 40,
+    "rows_retag": 40,
+    "matched": 40,
+    "unit_agree": 0.974
+   },
+   "ncu-112-dm_la": {
+    "rows_orig": 20,
+    "rows_retag": 20,
+    "matched": 20,
+    "unit_agree": 0.9
+   },
+   "ncu-112-ds_algo": {
+    "rows_orig": 15,
+    "rows_retag": 15,
+    "matched": 5,
+    "unit_agree": 1.0
+   },
+   "ntnu-114-dm_la": {
+    "rows_orig": 15,
+    "rows_retag": 15,
+    "matched": 15,
+    "unit_agree": 0.867
+   },
+   "ntu-114-co_os": {
+    "rows_orig": 18,
+    "rows_retag": 18,
+    "matched": 18,
+    "unit_agree": 1.0
+   },
+   "ntu-114-dm_la": {
+    "rows_orig": 11,
+    "rows_retag": 11,
+    "matched": 11,
+    "unit_agree": 1.0
+   },
+   "ntut-111-ds_algo_os_co": {
+    "rows_orig": 40,
+    "rows_retag": 40,
+    "matched": 40,
+    "unit_agree": 1.0
+   }
+  },
+  "top_unit_confusions": [
+   [
+    "dm.set → dm.count",
+    2
+   ],
+   [
+    "algo.graph → ds.graph",
+    1
+   ],
+   [
+    "os.storage → co.io",
+    1
+   ],
+   [
+    "dm.set → dm.logic",
+    1
+   ],
+   [
+    "dm.set → dm.graph",
+    1
+   ]
+  ]
+ }
+]

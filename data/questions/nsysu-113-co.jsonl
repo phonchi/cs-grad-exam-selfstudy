@@ -1,0 +1,17 @@
+{"paper_id": "nsysu-113-co", "qno": "1.1", "points": 4, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 1, "summary": "用 Amdahl 定律求部分可平行程式在多處理器上的加速比"}
+{"paper_id": "nsysu-113-co", "qno": "1.2", "points": 4, "format": "calc", "topics": ["co.perf.metrics", "co.io.multicore"], "scope": "in", "difficulty": 2, "summary": "計入隨處理器數加倍而增加的通訊成本後的加速比"}
+{"paper_id": "nsysu-113-co", "qno": "2.1", "points": 4, "format": "calc", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "由時脈與 SIMD 單元數求 GPU 的尖峰浮點運算吞吐量"}
+{"paper_id": "nsysu-113-co", "qno": "2.2", "points": 4, "format": "short", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "判斷該吞吐量在記憶體頻寬限制下能否維持"}
+{"paper_id": "nsysu-113-co", "qno": "3.1", "points": 4, "format": "calc", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "由各級延遲求非管線與管線處理器的時脈週期"}
+{"paper_id": "nsysu-113-co", "qno": "3.2", "points": 4, "format": "calc", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "求個別指令在非管線與管線處理器的總延遲"}
+{"paper_id": "nsysu-113-co", "qno": "3.3", "points": 6, "format": "calc", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "求數道指令在非管線與管線處理器的總執行時間"}
+{"paper_id": "nsysu-113-co", "qno": "3.4", "points": 4, "format": "calc", "topics": ["co.datapath.pipeline", "co.datapath.single"], "scope": "in", "difficulty": 2, "summary": "由指令比例求資料記憶體與暫存器寫入埠的使用率"}
+{"paper_id": "nsysu-113-co", "qno": "4.1", "points": 5, "format": "calc", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "always-taken 預測器因誤判增加的 CPI"}
+{"paper_id": "nsysu-113-co", "qno": "4.2", "points": 5, "format": "calc", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "2-bit 預測器因誤判增加的 CPI"}
+{"paper_id": "nsysu-113-co", "qno": "4.3", "points": 5, "format": "calc", "topics": ["co.datapath.branch", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "把一半分支改成 ALU 指令後的加速比"}
+{"paper_id": "nsysu-113-co", "qno": "5.1", "points": 9, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "直接映射快取下逐筆求 tag、index 與命中或失誤", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-113-co", "qno": "5.2", "points": 6, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "求直接映射快取含 tag 與 valid 所需的總位元數"}
+{"paper_id": "nsysu-113-co", "qno": "6.1", "points": 8, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "比較直接映射與二路關聯快取的平均記憶體存取時間"}
+{"paper_id": "nsysu-113-co", "qno": "6.2", "points": 8, "format": "calc", "topics": ["co.memory.cache", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "比較兩種快取組織下的 CPU 時間"}
+{"paper_id": "nsysu-113-co", "qno": "7.1", "points": 8, "format": "calc", "topics": ["os.memory.alloc", "co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "單層頁表所需的 PTE 數與儲存頁表的實體記憶體量", "flags": ["ocr_garbled"]}
+{"paper_id": "nsysu-113-co", "qno": "7.2", "points": 12, "format": "calc", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "依位址串流更新全關聯 LRU TLB 與頁表並判斷命中或缺頁", "flags": ["ocr_garbled"]}

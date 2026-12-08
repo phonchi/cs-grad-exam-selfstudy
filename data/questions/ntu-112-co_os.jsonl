@@ -1,0 +1,17 @@
+{"paper_id": "ntu-112-co_os", "qno": "Q1", "points": 2, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "雙層迴圈存取浮點陣列在小快取下的平均失誤率"}
+{"paper_id": "ntu-112-co_os", "qno": "Q2", "points": 2, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "計算函式的算術密度（運算數對記憶體傳輸位元組比）"}
+{"paper_id": "ntu-112-co_os", "qno": "Q3", "points": 2, "format": "mc_single", "topics": ["co.perf.metrics", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "輸入資料已在快取時函式的算術密度"}
+{"paper_id": "ntu-112-co_os", "qno": "Q4", "points": 2, "format": "mc_single", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 3, "summary": "依 roofline 模型估計函式在指定處理器上的執行時間", "flags": ["ocr_figure"]}
+{"paper_id": "ntu-112-co_os", "qno": "Q5", "points": 2, "format": "mc_single", "topics": ["co.perf.metrics", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "記憶體受限工作負載最有效的效能改善方法"}
+{"paper_id": "ntu-112-co_os", "qno": "Q6", "points": 6, "format": "mc_single", "topics": ["co.io.coherence"], "scope": "in", "difficulty": 3, "summary": "store buffer 與 TSO 記憶體模型下兩執行緒可能的暫存器結果"}
+{"paper_id": "ntu-112-co_os", "qno": "Q7", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "無 forwarding 與危障偵測時需插入的 NOP 數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-112-co_os", "qno": "Q8", "points": 5, "format": "mc_single", "topics": ["co.isa.isa", "co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "ISA 設計與快取組態改變對效能影響的敘述判斷"}
+{"paper_id": "ntu-112-co_os", "qno": "Q9", "points": 8, "format": "mc_multi", "topics": ["co.memory.translation", "os.security.virtualization"], "scope": "in", "difficulty": 3, "summary": "巢狀分頁表兩階段位址轉譯所需的記憶體存取次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-112-co_os", "qno": "Q10", "points": 8, "format": "mc_multi", "topics": ["co.io.multicore", "os.sync.cs"], "scope": "in", "difficulty": 3, "summary": "三個處理器並行讀寫同一記憶體位置後可能的最終值", "flags": ["ambiguous_topic"]}
+{"paper_id": "ntu-112-co_os", "qno": "Q11", "points": 8, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "依四路組相聯快取內容判斷位址讀取命中與回傳值"}
+{"paper_id": "ntu-112-co_os", "qno": "Q12", "points": 5, "format": "mc_multi", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "連續、鏈結、索引配置與 FAT、空閒串列的特性判斷"}
+{"paper_id": "ntu-112-co_os", "qno": "Q13", "points": 5, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 2, "summary": "fork 炸彈、訊息鑑別碼的保證範圍與緩衝區溢位攻擊"}
+{"paper_id": "ntu-112-co_os", "qno": "Q14", "points": 10, "format": "mc_multi", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "兩層分頁下哪些參數組合能讓外層頁表放進一頁", "flags": ["ocr_garbled"]}
+{"paper_id": "ntu-112-co_os", "qno": "Q15", "points": 10, "format": "mc_multi", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 3, "summary": "已知下一頁參考機率時最佳置換的期望缺頁次數"}
+{"paper_id": "ntu-112-co_os", "qno": "Q16", "points": 10, "format": "mc_multi", "topics": ["os.sched.rt"], "scope": "in", "difficulty": 3, "summary": "允許部分期限失誤的週期性工作在動態優先權下的可排程條件"}
+{"paper_id": "ntu-112-co_os", "qno": "Q17", "points": 10, "format": "mc_multi", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 3, "summary": "由 Available、Max、Allocation 計算安全序列總數"}

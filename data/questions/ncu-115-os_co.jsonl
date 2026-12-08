@@ -1,0 +1,20 @@
+{"paper_id": "ncu-115-os_co", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["co.isa.isa"], "scope": "in", "difficulty": 1, "summary": "判斷 RISC 與 CISC 的指令格式、定址模式與暫存器特性"}
+{"paper_id": "ncu-115-os_co", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "比較單週期與多週期實作的時脈、CPI 與控制單元"}
+{"paper_id": "ncu-115-os_co", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "分析五級管線相鄰指令的資料危障、forwarding 與 stall"}
+{"paper_id": "ncu-115-os_co", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["co.datapath.branch"], "scope": "in", "difficulty": 2, "summary": "判斷靜態與動態分支預測、BTB、延遲分支的敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["co.datapath.exception"], "scope": "in", "difficulty": 1, "summary": "判斷管線處理器中精確例外、flush 與 EPC 的敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "6", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "判斷 TLB miss、大分頁、巢狀分頁走訪與 VIPT 的敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "7", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache_hierarchy"], "scope": "in", "difficulty": 3, "summary": "判斷多級快取的包容性、互斥性、寫入策略與 NUCA"}
+{"paper_id": "ncu-115-os_co", "qno": "8", "points": 5, "format": "mc_multi", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 3, "summary": "判斷 GPU SIMT 架構下控制分歧與記憶體分歧的處理方式"}
+{"paper_id": "ncu-115-os_co", "qno": "9", "points": 5, "format": "mc_multi", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "判斷時間區域性與空間區域性及快取如何利用它們"}
+{"paper_id": "ncu-115-os_co", "qno": "10", "points": 5, "format": "mc_multi", "topics": ["co.io.gpu"], "scope": "in", "difficulty": 2, "summary": "比較 GPU 與 CPU 記憶體子系統在延遲與吞吐量上的設計取向"}
+{"paper_id": "ncu-115-os_co", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["os.intro.boot"], "scope": "in", "difficulty": 1, "summary": "判斷 BIOS/UEFI、bootloader 與核心初始化的開機流程敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["os.process.process"], "scope": "in", "difficulty": 1, "summary": "判斷五狀態行程模型中合法的狀態轉換"}
+{"paper_id": "ncu-115-os_co", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation", "os.sched.multicore"], "scope": "in", "difficulty": 2, "summary": "判斷大分頁、NUMA 感知、容器等支援 AI 工作負載的 OS 功能", "flags": ["ambiguous_topic"]}
+{"paper_id": "ncu-115-os_co", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["os.storage.ssd"], "scope": "in", "difficulty": 2, "summary": "判斷 SSD 的 FTL、TRIM、寫入放大與磨耗平均敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["os.storage.io", "co.io.io"], "scope": "in", "difficulty": 1, "summary": "判斷 DMA、中斷驅動 I/O、阻塞 I/O 與核心 I/O 子系統敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["os.process.thread", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "判斷核心執行緒阻塞、執行緒切換與行程共享實體頁的敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "17", "points": 5, "format": "mc_multi", "topics": [], "scope": "security", "difficulty": 2, "summary": "判斷機密性與完整性、非對稱加密、旁通道攻擊等資安敘述"}
+{"paper_id": "ncu-115-os_co", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["co.memory.translation"], "scope": "in", "difficulty": 2, "summary": "判斷行程切換時 TLB 失效、TLB miss 意義與效能影響"}
+{"paper_id": "ncu-115-os_co", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["os.sync.semaphore", "os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "比較 spinlock 與號誌，判斷中斷處理常式中的同步選擇"}
+{"paper_id": "ncu-115-os_co", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["co.io.io", "os.storage.io"], "scope": "in", "difficulty": 2, "summary": "判斷 GPU 與 OS 在排程、DMA、中斷與驅動程式上的分工"}

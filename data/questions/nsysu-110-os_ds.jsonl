@@ -1,0 +1,18 @@
+{"paper_id": "nsysu-110-os_ds", "qno": "1", "points": 10, "format": "code", "topics": ["os.process.process"], "scope": "in", "difficulty": 2, "summary": "追蹤以 pipe、fork、dup 與 execl 進行行程通訊的 C 程式輸出"}
+{"paper_id": "nsysu-110-os_ds", "qno": "2(a)", "points": 2, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 FCFS 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-110-os_ds", "qno": "2(b)", "points": 2, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 LOOK 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-110-os_ds", "qno": "2(c)", "points": 2, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 C-LOOK 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-110-os_ds", "qno": "2(d)", "points": 2, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 SCAN 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-110-os_ds", "qno": "2(e)", "points": 2, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "計算 C-SCAN 磁碟排程演算法的磁頭總移動柱面數"}
+{"paper_id": "nsysu-110-os_ds", "qno": "3", "points": 10, "format": "calc", "topics": ["co.memory.translation", "os.memory.alloc"], "scope": "in", "difficulty": 2, "summary": "給定 TLB 與分頁表存取延遲求達到目標平均額外負擔所需的 TLB 命中率"}
+{"paper_id": "nsysu-110-os_ds", "qno": "4(a)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "求 UNIX i-node 檔案系統允許的最小檔案大小"}
+{"paper_id": "nsysu-110-os_ds", "qno": "4(b)", "points": 5, "format": "calc", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 2, "summary": "計算含直接與四級間接指標之 UNIX i-node 檔案系統的最大檔案大小"}
+{"paper_id": "nsysu-110-os_ds", "qno": "5(a)", "points": 5, "format": "calc", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "計算以行優先走訪列主序二維陣列於 LRU 替換下產生的缺頁次數"}
+{"paper_id": "nsysu-110-os_ds", "qno": "5(b)", "points": 5, "format": "calc", "topics": ["os.memory.replacement", "os.memory.demand_paging"], "scope": "in", "difficulty": 2, "summary": "計算以列優先走訪列主序二維陣列於 LRU 替換下產生的缺頁次數"}
+{"paper_id": "nsysu-110-os_ds", "qno": "6(a)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C 語言二補數負號位元及運算與右移後的輸出結果"}
+{"paper_id": "nsysu-110-os_ds", "qno": "6(b)", "points": 5, "format": "code", "topics": [], "scope": "programming", "difficulty": 1, "summary": "追蹤 C 語言連續互斥或（XOR）運算的輸出結果"}
+{"paper_id": "nsysu-110-os_ds", "qno": "7", "points": 10, "format": "calc", "topics": ["ds.tree.binary"], "scope": "in", "difficulty": 2, "summary": "由二元樹的前序與中序走訪序列重建樹並求後序走訪序列"}
+{"paper_id": "nsysu-110-os_ds", "qno": "8", "points": 15, "format": "calc", "topics": ["ds.hash.open_addressing"], "scope": "in", "difficulty": 2, "summary": "以線性步長重雜湊函數依序插入鍵值並寫出最終雜湊表內容"}
+{"paper_id": "nsysu-110-os_ds", "qno": "9(a)", "points": 5, "format": "short", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 1, "summary": "寫出 AVL 二元搜尋樹的定義"}
+{"paper_id": "nsysu-110-os_ds", "qno": "9(b)", "points": 5, "format": "calc", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "依序插入五個鍵值並繪出執行旋轉平衡後的 AVL 樹"}
+{"paper_id": "nsysu-110-os_ds", "qno": "9(c)", "points": 5, "format": "calc", "topics": ["ds.tree.avl"], "scope": "in", "difficulty": 2, "summary": "於既有 AVL 樹再插入新鍵值並繪出雙旋轉平衡後的結果"}

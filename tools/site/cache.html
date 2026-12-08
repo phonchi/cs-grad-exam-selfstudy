@@ -1,0 +1,15 @@
+<div class="viz-panel" id="cache">
+  <h4>快取映射與位址切分</h4>
+  <p class="muted small">以位元組定址，快取初始為空。位址可用十進位或 0x 開頭的十六進位輸入。集合滿時採最近最少使用（LRU）替換。</p>
+  <form class="sim-form">
+    <label>映射方式<select name="mode"><option value="direct">直接映射</option><option value="set">集合關聯</option></select></label>
+    <label>關聯度（路數）<input type="number" name="ways" min="1" max="1024" value="2" disabled></label>
+    <label>位址寬度（位元）<input type="number" name="bits" min="1" max="64" value="8" required></label>
+    <label>快取容量（位元組）<input type="number" name="capacity" min="1" max="1048576" value="16" required></label>
+    <label>區塊大小（位元組）<input type="number" name="block" min="1" max="1048576" value="4" required></label>
+    <label class="full">位址串<textarea name="addresses" rows="2" spellcheck="false" required>0x00 0x01 0x10 0x00 0x08 0x10</textarea></label>
+    <div class="controls-bar"><button class="btn btn-step" type="submit">計算快取命中</button></div>
+  </form>
+  <p class="sim-errors" role="alert"></p>
+  <div class="sim-results"></div>
+</div>

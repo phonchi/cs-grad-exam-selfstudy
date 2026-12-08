@@ -1,0 +1,20 @@
+{"paper_id": "ncu-115-dm_la", "qno": "1", "points": 5, "format": "mc_multi", "topics": ["la.det.det"], "scope": "in", "difficulty": 1, "summary": "判斷行列式性質敘述的真偽（純量倍、秩、三角矩陣）"}
+{"paper_id": "ncu-115-dm_la", "qno": "2", "points": 5, "format": "mc_multi", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷基底、生成集與線性獨立相關敘述的真偽"}
+{"paper_id": "ncu-115-dm_la", "qno": "3", "points": 5, "format": "mc_multi", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "判斷線性變換單射、滿射與矩陣表示敘述的真偽"}
+{"paper_id": "ncu-115-dm_la", "qno": "4", "points": 5, "format": "mc_multi", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷內積空間中正交性與畢氏定理敘述的真偽"}
+{"paper_id": "ncu-115-dm_la", "qno": "5", "points": 5, "format": "mc_multi", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "判斷 Hermitian 矩陣特徵值與么正對角化性質"}
+{"paper_id": "ncu-115-dm_la", "qno": "6", "points": 5, "format": "mc_single", "topics": ["la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "求二階矩陣高次冪的指定元素再取餘數"}
+{"paper_id": "ncu-115-dm_la", "qno": "7", "points": 5, "format": "mc_single", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "對四階矩陣做 QR 分解並計算 R 非零元素乘積"}
+{"paper_id": "ncu-115-dm_la", "qno": "8", "points": 5, "format": "mc_single", "topics": ["la.det.det"], "scope": "in", "difficulty": 2, "summary": "計算五階矩陣的行列式再取餘數"}
+{"paper_id": "ncu-115-dm_la", "qno": "9", "points": 5, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "將向量投影到矩陣的行空間並計算結果"}
+{"paper_id": "ncu-115-dm_la", "qno": "10", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "在兩組有序基底之間轉換座標向量"}
+{"paper_id": "ncu-115-dm_la", "qno": "11", "points": 5, "format": "mc_multi", "topics": ["algo.analysis.recurrence", "algo.dc.divide"], "scope": "in", "difficulty": 2, "summary": "由分治演算法描述列出遞迴式並判斷其複雜度"}
+{"paper_id": "ncu-115-dm_la", "qno": "12", "points": 5, "format": "mc_multi", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 2, "summary": "把含整除與同餘述詞的量化敘述翻成正確的文字解讀", "flags": ["ocr_garbled"]}
+{"paper_id": "ncu-115-dm_la", "qno": "13", "points": 5, "format": "mc_multi", "topics": ["dm.count.genfunc", "dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "用生成函數解二階線性遞迴關係"}
+{"paper_id": "ncu-115-dm_la", "qno": "14", "points": 5, "format": "mc_multi", "topics": ["dm.misc.other"], "scope": "in", "difficulty": 1, "summary": "判斷集合論與數學基礎發展史相關敘述〔缺：數學史與數學基礎〕", "flags": ["gap"]}
+{"paper_id": "ncu-115-dm_la", "qno": "15", "points": 5, "format": "mc_multi", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "由合成函數為滿射推論各定義域與對應域的基數關係"}
+{"paper_id": "ncu-115-dm_la", "qno": "16", "points": 5, "format": "mc_multi", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "為男生不相鄰的排隊方式數建立遞迴並對應費氏數列"}
+{"paper_id": "ncu-115-dm_la", "qno": "17", "points": 5, "format": "mc_multi", "topics": ["dm.graph.path", "dm.graph.connectivity"], "scope": "in", "difficulty": 2, "summary": "判斷 Hamilton 圖與割點、連通度之間的關係"}
+{"paper_id": "ncu-115-dm_la", "qno": "18", "points": 5, "format": "mc_multi", "topics": ["dm.graph.path"], "scope": "in", "difficulty": 1, "summary": "判斷環、輪、完全圖、超立方體等是否有 Euler 迴路"}
+{"paper_id": "ncu-115-dm_la", "qno": "19", "points": 5, "format": "mc_multi", "topics": ["dm.graph.bipartite"], "scope": "in", "difficulty": 1, "summary": "判斷二分圖的奇環、平面性與 Hamilton 環性質"}
+{"paper_id": "ncu-115-dm_la", "qno": "20", "points": 5, "format": "mc_multi", "topics": ["dm.graph.planar"], "scope": "in", "difficulty": 2, "summary": "判斷平面圖邊數上界、Kuratowski 定理與四色定理", "flags": ["ocr_garbled"]}

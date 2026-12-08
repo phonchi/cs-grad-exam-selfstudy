@@ -1,0 +1,19 @@
+{"paper_id": "ntnu-108-co_os", "qno": "1(a)", "points": 4, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "將第一個十進位整數轉為無號八位元二進位表示"}
+{"paper_id": "ntnu-108-co_os", "qno": "1(b)", "points": 4, "format": "calc", "topics": ["co.arith.int"], "scope": "in", "difficulty": 1, "summary": "將第二個十進位整數轉為無號八位元二進位表示"}
+{"paper_id": "ntnu-108-co_os", "qno": "2(a)", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由時脈週期時間換算處理器時脈頻率"}
+{"paper_id": "ntnu-108-co_os", "qno": "2(b)", "points": 5, "format": "calc", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "由指令數、週期時間與執行時間求平均 CPI"}
+{"paper_id": "ntnu-108-co_os", "qno": "3(a)", "points": 5, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "計算執行給定 RISC 指令序列時的指令記憶體存取次數"}
+{"paper_id": "ntnu-108-co_os", "qno": "3(b)", "points": 5, "format": "calc", "topics": ["co.datapath.single"], "scope": "in", "difficulty": 1, "summary": "計算執行給定 RISC 指令序列時的資料記憶體存取次數"}
+{"paper_id": "ntnu-108-co_os", "qno": "3(c)", "points": 4, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由指令記憶體存取次數與失誤次數計算失誤率"}
+{"paper_id": "ntnu-108-co_os", "qno": "3(d)", "points": 4, "format": "calc", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 1, "summary": "由資料記憶體存取次數與失誤次數計算失誤率"}
+{"paper_id": "ntnu-108-co_os", "qno": "4(a)", "points": 7, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "在具前遞的五級管線上求算術指令序列的執行週期數"}
+{"paper_id": "ntnu-108-co_os", "qno": "4(b)", "points": 7, "format": "calc", "topics": ["co.datapath.pipeline"], "scope": "in", "difficulty": 2, "summary": "在具前遞與危障偵測的五級管線上求含 load-use 序列的週期數"}
+{"paper_id": "ntnu-108-co_os", "qno": "5", "points": 10, "format": "short", "topics": ["co.perf.metrics"], "scope": "in", "difficulty": 1, "summary": "依循序比例與核心數寫出 Amdahl 定律的最大加速比"}
+{"paper_id": "ntnu-108-co_os", "qno": "6(a)", "points": 5, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 1, "summary": "給定頁面參考串與頁框數，求 FIFO 頁面置換的缺頁次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-108-co_os", "qno": "6(b)", "points": 5, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定頁面參考串與頁框數，求 LRU 頁面置換的缺頁次數", "flags": ["ocr_garbled"]}
+{"paper_id": "ntnu-108-co_os", "qno": "7(a)", "points": 5, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 1, "summary": "給定磁柱請求序列，求 FCFS 磁碟排程的磁頭總移動距離"}
+{"paper_id": "ntnu-108-co_os", "qno": "7(b)", "points": 5, "format": "calc", "topics": ["os.storage.disk"], "scope": "in", "difficulty": 2, "summary": "給定磁柱請求序列，求 SSTF 磁碟排程的磁頭總移動距離"}
+{"paper_id": "ntnu-108-co_os", "qno": "8(a)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 1, "summary": "給定行程到達與執行時間，求 FCFS 排程的平均等待時間"}
+{"paper_id": "ntnu-108-co_os", "qno": "8(b)", "points": 5, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "給定行程到達與執行時間，求輪詢排程的平均等待時間"}
+{"paper_id": "ntnu-108-co_os", "qno": "9(a)", "points": 5, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "定義同步問題中的臨界區"}
+{"paper_id": "ntnu-108-co_os", "qno": "9(b)", "points": 5, "format": "short", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 1, "summary": "列舉解決臨界區問題必須滿足的三項條件"}

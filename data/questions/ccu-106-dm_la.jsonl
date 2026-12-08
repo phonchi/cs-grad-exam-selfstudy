@@ -1,0 +1,17 @@
+{"paper_id": "ccu-106-dm_la", "qno": "1", "points": 10, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "求三維向量沿指定方向的投影分量及正交於該方向的垂直分量"}
+{"paper_id": "ccu-106-dm_la", "qno": "2a", "points": 5, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷三組三維向量是否能生成整個三維實數空間"}
+{"paper_id": "ccu-106-dm_la", "qno": "2b", "points": 5, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷另一組三個三維向量是否線性獨立並生成三維空間"}
+{"paper_id": "ccu-106-dm_la", "qno": "2c", "points": 5, "format": "calc", "topics": ["la.space.space"], "scope": "in", "difficulty": 1, "summary": "判斷四個三維向量是否能生成三維實數空間"}
+{"paper_id": "ccu-106-dm_la", "qno": "3", "points": 5, "format": "calc", "topics": ["la.eigen.eigen", "la.eigen.power"], "scope": "in", "difficulty": 2, "summary": "以特徵向量的線性組合計算矩陣高次方乘上向量"}
+{"paper_id": "ccu-106-dm_la", "qno": "4a", "points": 5, "format": "calc", "topics": ["la.system.matrix"], "scope": "in", "difficulty": 2, "summary": "求三階方陣的 LU 分解"}
+{"paper_id": "ccu-106-dm_la", "qno": "4b", "points": 5, "format": "calc", "topics": ["la.system.matrix", "la.system.elim"], "scope": "in", "difficulty": 2, "summary": "利用 LU 分解透過前代與回代求解三元線性方程組"}
+{"paper_id": "ccu-106-dm_la", "qno": "5a", "points": 5, "format": "calc", "topics": ["la.ortho.gs"], "scope": "in", "difficulty": 2, "summary": "以 Gram-Schmidt 正交化求二維子空間的單範正交基底"}
+{"paper_id": "ccu-106-dm_la", "qno": "5b", "points": 5, "format": "calc", "topics": ["la.ortho.gs", "la.ortho.inner"], "scope": "in", "difficulty": 2, "summary": "將二維單範正交基底擴充為三維實數空間的單範正交基底"}
+{"paper_id": "ccu-106-dm_la", "qno": "6a", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "求給定整數對指定模數的乘法模反元素"}
+{"paper_id": "ccu-106-dm_la", "qno": "6b", "points": 5, "format": "calc", "topics": ["dm.number.number"], "scope": "in", "difficulty": 1, "summary": "利用模反元素求解一次線性同餘方程式"}
+{"paper_id": "ccu-106-dm_la", "qno": "7", "points": 10, "format": "calc", "topics": ["dm.count.recurrence"], "scope": "in", "difficulty": 2, "summary": "建立長度為 n 且含偶數個 1 之二元字串數量的遞迴關係"}
+{"paper_id": "ccu-106-dm_la", "qno": "8", "points": 5, "format": "calc", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "以握手定理求給定度數與邊數之正則簡單圖的頂點數"}
+{"paper_id": "ccu-106-dm_la", "qno": "9a", "points": 5, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "以反證逆否法（contraposition）證明數論蘊含命題"}
+{"paper_id": "ccu-106-dm_la", "qno": "9b", "points": 5, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "以歸謬法（contradiction）證明同一數論蘊含命題"}
+{"paper_id": "ccu-106-dm_la", "qno": "10", "points": 5, "format": "short", "topics": ["dm.graph.isomorphism"], "scope": "in", "difficulty": 2, "summary": "由兩圖的關聯矩陣判斷兩無向圖是否同構並說明理由"}
+{"paper_id": "ccu-106-dm_la", "qno": "11", "points": 10, "format": "proof", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "證明正有理數集合為可數集合"}

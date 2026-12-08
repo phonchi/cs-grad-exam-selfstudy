@@ -1,0 +1,15 @@
+{"paper_id": "ntnu-114-dm_la", "qno": "1(a)", "points": 3, "format": "short", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "求矩陣後面接上零行後的最簡列梯形式"}
+{"paper_id": "ntnu-114-dm_la", "qno": "1(b)", "points": 3, "format": "short", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "求只取矩陣前幾行所成矩陣的最簡列梯形式"}
+{"paper_id": "ntnu-114-dm_la", "qno": "1(c)", "points": 3, "format": "short", "topics": ["la.system.elim"], "scope": "in", "difficulty": 2, "summary": "求矩陣與其純量倍並排後的最簡列梯形式"}
+{"paper_id": "ntnu-114-dm_la", "qno": "2(a)", "points": 4, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "由特徵空間維度列出所有可能的特徵多項式"}
+{"paper_id": "ntnu-114-dm_la", "qno": "2(b)", "points": 5, "format": "calc", "topics": ["la.eigen.eigen"], "scope": "in", "difficulty": 2, "summary": "由另一特徵空間的維度列出所有可能的特徵多項式"}
+{"paper_id": "ntnu-114-dm_la", "qno": "3", "points": 10, "format": "calc", "topics": ["la.space.transform"], "scope": "in", "difficulty": 3, "summary": "新基底為舊基底向量的後綴和，求向量的新座標"}
+{"paper_id": "ntnu-114-dm_la", "qno": "4(a)", "points": 8, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求列空間所成子空間的正交投影矩陣"}
+{"paper_id": "ntnu-114-dm_la", "qno": "4(b)", "points": 4, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求子空間中最接近給定向量的向量"}
+{"paper_id": "ntnu-114-dm_la", "qno": "5", "points": 10, "format": "calc", "topics": ["la.sym.spectral"], "scope": "in", "difficulty": 2, "summary": "由特徵值與正交單位特徵向量還原矩陣"}
+{"paper_id": "ntnu-114-dm_la", "qno": "6", "points": 5, "format": "fill", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 1, "summary": "三正則圖中用握手定理求頂點數與邊數的比值"}
+{"paper_id": "ntnu-114-dm_la", "qno": "7", "points": 15, "format": "fill", "topics": ["dm.graph.basic"], "scope": "in", "difficulty": 3, "summary": "列出五頂點連通簡單圖恰有三種度數的所有度數序列"}
+{"paper_id": "ntnu-114-dm_la", "qno": "8", "points": 10, "format": "fill", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "求線性丟番圖方程式中第二小的正整數解"}
+{"paper_id": "ntnu-114-dm_la", "qno": "9(a)", "points": 5, "format": "fill", "topics": ["dm.set.relation", "dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算單一元素集合上對稱且自反、對稱但非自反的關係數"}
+{"paper_id": "ntnu-114-dm_la", "qno": "9(b)", "points": 10, "format": "fill", "topics": ["dm.set.relation", "dm.count.recurrence"], "scope": "in", "difficulty": 3, "summary": "推導對稱非自反關係個數所滿足的遞迴式係數"}
+{"paper_id": "ntnu-114-dm_la", "qno": "9(c)", "points": 5, "format": "fill", "topics": ["dm.set.relation", "dm.count.basic"], "scope": "in", "difficulty": 2, "summary": "求對稱但非自反之二元關係個數的封閉公式"}
