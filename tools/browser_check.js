@@ -349,7 +349,7 @@ async function checkReview(page, base, width) {
   const overview = page.locator('#wrong-overview');
   assert.equal(await page.locator('#quiz-status').textContent(), '錯題本 · 4 題');
   assert.equal(await overview.locator('summary').textContent(), '資料結構 · 4 題');
-  assert.equal(await page.locator('#wrong-help').isVisible(), true);
+  assert.equal(await page.locator('.quiz-help').isVisible(), true);
   assert.equal(await current(), migrated);
   assert.equal(await previous.isDisabled(), true);
   assert.deepEqual(Object.fromEntries(new URL(page.url()).searchParams), { q: migrated, mode: 'wrong' });
@@ -388,7 +388,7 @@ async function checkReview(page, base, width) {
 
   await page.getByRole('button', { name: '跨科混題' }).click();
   assert.equal(await previous.isDisabled(), true);
-  assert.equal(await page.locator('#wrong-help').isHidden(), true);
+  assert.equal(await page.locator('.quiz-help').isVisible(), true);
   assert.equal(new URL(page.url()).searchParams.has('mode'), false);
   await page.goto(`${base}/index.html`);
   assert.equal(await redo.textContent(), '重做錯題（3）');
@@ -461,6 +461,28 @@ async function checkReviewTabs(page, base, width, errors) {
     assert.equal(await page.evaluate(() => history.length), historyLength);
     await checkLayout(page, `跨分頁移除後的錯題本空狀態 ${width}`);
     await capture(page, 'quiz-review-empty', width);
+
+    const queued = 'ds.tree.heap-1';
+    await page.evaluate(ids => localStorage.setItem('cs-grad-exam:review-v2', JSON.stringify(
+      Object.fromEntries(ids.map((id, index) => [id, { added: index }])),
+    )), [quizId, standby, queued]);
+    await page.goto(quizURL(quizId));
+    await editor.goto(`${base}/ds.html#q-${standby}`);
+    const { previous, next } = quizControls(page);
+    await next.click();
+    assert.equal(await current(), standby);
+    await previous.click();
+    assert.equal(await current(), quizId);
+    await editor.locator(`[id="q-${standby}"]`).getByRole('button', { name: '略過混題' }).click();
+    await page.getByText('錯題本 · 2 題', { exact: true }).waitFor();
+    await next.click();
+    assert.equal(await current(), standby, '手動下一題仍可回看略過題');
+    await previous.click();
+    assert.equal(await current(), quizId);
+    await familiar.click();
+    await page.waitForURL(quizURL(queued));
+    assert.equal(await current(), queued, '遠端移除當前錯題應自動跳過歷史中的略過題');
+    await editor.evaluate(() => localStorage.setItem('cs-grad-exam:review-v2', '{}'));
   } finally {
     await editor.close();
   }
@@ -490,6 +512,13 @@ async function checkReviewWithoutStorage(editor, base, width, errors) {
     await wrong.click();
     await feedback.waitFor();
     assert.equal(await page.locator('#wrong-count').textContent(), '1');
+    const original = await page.evaluate(id => HC.review(id), quizId);
+    await page.getByRole('button', { name: '略過混題', exact: true }).click();
+    await page.getByText('已略過混題 · 此瀏覽器目前無法保存', { exact: true }).waitFor();
+    assert.equal(await page.locator('#wrong-count').textContent(), '0');
+    await page.getByRole('button', { name: '復原', exact: true }).click();
+    await feedback.waitFor();
+    assert.deepEqual(await page.evaluate(id => HC.review(id), quizId), original);
     await checkLayout(page, `localStorage 封鎖時的題卡 ${width}`);
     await capture(page, 'quiz-storage-blocked', width);
 
@@ -527,13 +556,354 @@ async function checkReviewWithoutStorage(editor, base, width, errors) {
     await page.evaluate(() => { window.allowStorageWrites = true; });
     await wrong.click();
     await page.getByText('在錯題本中', { exact: true }).waitFor();
-    assert.equal(await page.evaluate(id => Boolean(HC.review(id)), quizId), false);
+    assert.deepEqual(await page.evaluate(id => HC.review(id), quizId), original,
+      '成功寫入一題後，另一題的暫存與加入時間應留在本頁');
     assert.deepEqual(await editor.evaluate(() => Object.keys(
       JSON.parse(localStorage.getItem('cs-grad-exam:review-v2')),
     )), [second]);
   } finally {
     await page.close();
   }
+}
+
+async function checkSkipRecoveryWithoutWrites(editor, base, errors) {
+  const original = { [quizId]: { added: +fixedTime - 1000 } };
+  const reviewKey = 'cs-grad-exam:review-v2';
+  await editor.evaluate(({ reviewKey, original }) => {
+    localStorage.setItem(reviewKey, JSON.stringify(original));
+  }, { reviewKey, original });
+  const page = await editor.context().newPage();
+  try {
+    page.setDefaultTimeout(10000);
+    listenForErrors(page, errors);
+    await page.clock.setFixedTime(fixedTime);
+    await page.addInitScript(key => {
+      const { setItem } = Storage.prototype;
+      Storage.prototype.setItem = function (name, value) {
+        if (this === localStorage && name === key && !window.allowReviewWrites) {
+          throw new DOMException('Review write blocked by test', 'QuotaExceededError');
+        }
+        return setItem.call(this, name, value);
+      };
+    }, reviewKey);
+    const persisted = () => editor.evaluate(key => JSON.parse(localStorage.getItem(key)), reviewKey);
+    await page.goto(`${base}/quiz.html`);
+    await page.locator('#quiz-subject').selectOption('ds');
+    await page.locator('#quiz-school').selectOption('ncu');
+    const { current, next, reveal } = quizControls(page);
+    const mark = name => page.locator('.quiz-box').getByRole('button', { name, exact: true });
+    const skipped = page.getByText('已略過混題 · 此瀏覽器目前無法保存', { exact: true });
+    const list = page.locator('#skipped-overview');
+    const count = value => page.getByText(`符合條件 ${value} 題`, { exact: true });
+    await count(2).waitFor();
+    const first = await current();
+    await reveal.click();
+    await mark('略過混題').click();
+    await skipped.waitFor();
+    await next.click();
+    const second = await current();
+    assert.notEqual(second, first);
+    await reveal.click();
+    await mark('略過混題').click();
+    await skipped.waitFor();
+    await count(0).waitFor();
+    assert.deepEqual(await persisted(), original);
+    await next.click();
+    await page.locator('.empty-quiz').waitFor();
+    await list.locator('summary').click();
+    await list.locator(`[data-question="${first}"]`).getByRole('button', { name: '恢復抽題' }).click();
+    await count(1).waitFor();
+    assert.equal(await current(), first);
+    assert.equal(await list.locator('summary').textContent(), '已略過 1 題');
+    page.once('dialog', dialog => dialog.accept());
+    await list.getByRole('button', { name: '全部恢復' }).click();
+    await count(2).waitFor();
+    assert.equal(await list.locator('summary').textContent(), '已略過 0 題');
+    await next.click();
+    assert.equal(await current(), second);
+    assert.deepEqual(await persisted(), original);
+
+    await reveal.click();
+    await mark('答錯').click();
+    await page.getByText('在錯題本中 · 此瀏覽器目前無法保存', { exact: true }).waitFor();
+    const localWrong = () => page.evaluate(id => HC.review(id), second);
+    assert.deepEqual(await localWrong(), { added: +fixedTime });
+    assert.deepEqual(await persisted(), original);
+    await page.clock.setFixedTime(new Date(+fixedTime + 1000));
+    await page.evaluate(() => { window.allowReviewWrites = true; });
+    await mark('略過混題').click();
+    await page.getByText('已略過混題', { exact: true }).waitFor();
+    assert.deepEqual(await persisted(), { ...original, [second]: { skipped: +fixedTime + 1000 } });
+    await mark('復原').click();
+    await page.getByText('在錯題本中', { exact: true }).waitFor();
+    assert.deepEqual(await localWrong(), { added: +fixedTime });
+    assert.equal(await page.locator('#wrong-count').textContent(), '2');
+    assert.deepEqual(await persisted(), original);
+
+    await editor.evaluate(key => localStorage.setItem(key, '{}'), reviewKey);
+    await page.waitForFunction(id => !HC.review(id), quizId);
+    assert.deepEqual(await localWrong(), { added: +fixedTime });
+    assert.deepEqual(await persisted(), {});
+
+    const oldSkip = { skipped: +fixedTime - 2000 };
+    const both = { [first]: { added: +fixedTime - 3000 }, [second]: oldSkip };
+    await editor.evaluate(({ reviewKey, both }) => {
+      localStorage.setItem(reviewKey, JSON.stringify(both));
+    }, { reviewKey, both });
+    await page.goto(`${base}/quiz.html?q=${first}`);
+    await page.locator('#quiz-subject').selectOption('ds');
+    await page.locator('#quiz-school').selectOption('ncu');
+    assert.equal(await current(), first);
+    await reveal.click();
+    await mark('略過混題').click();
+    await skipped.waitFor();
+    await count(0).waitFor();
+    assert.deepEqual(await persisted(), both);
+    await page.evaluate(() => { window.allowReviewWrites = true; });
+    await list.locator('summary').click();
+    page.once('dialog', dialog => dialog.accept());
+    await list.getByRole('button', { name: '全部恢復' }).click();
+    await count(2).waitFor();
+    assert.equal(await list.locator('summary').textContent(), '已略過 0 題');
+    assert.equal(await page.locator('#wrong-count').textContent(), '0');
+    assert.deepEqual(await persisted(), {});
+
+    await editor.evaluate(({ reviewKey, second, oldSkip }) => {
+      localStorage.setItem(reviewKey, JSON.stringify({ [second]: oldSkip }));
+    }, { reviewKey, second, oldSkip });
+    await page.goto(`${base}/quiz.html?q=${second}`);
+    const total = await page.evaluate(() => pageData.questions.length);
+    const familiar = page.getByText('已熟 · 此瀏覽器目前無法保存', { exact: true });
+    await count(total - 1).waitFor();
+    await reveal.click();
+    await mark('已熟').click();
+    await familiar.waitFor();
+    await count(total).waitFor();
+    await mark('略過混題').click();
+    await skipped.waitFor();
+    await count(total - 1).waitFor();
+    assert.deepEqual(await persisted(), { [second]: oldSkip });
+
+    await mark('已熟').click();
+    await familiar.waitFor();
+    await page.evaluate(() => { window.allowReviewWrites = true; });
+    await mark('略過混題').click();
+    await page.getByText('已略過混題', { exact: true }).waitFor();
+    await count(total - 1).waitFor();
+    assert.deepEqual(await persisted(), { [second]: { skipped: +fixedTime + 1000 } });
+    await mark('復原').click();
+    await count(total).waitFor();
+    assert.equal(await list.locator('summary').textContent(), '已略過 0 題');
+    assert.deepEqual(await persisted(), { [second]: oldSkip });
+  } finally {
+    await editor.clock.setFixedTime(fixedTime);
+    await page.close();
+  }
+}
+
+async function checkSkipMarks(page, base, width, errors) {
+  const other = 'ds.sort.compare-2';
+  const oldest = +fixedTime - 3600000;
+  const quiz = `${base}/quiz.html`;
+  const direct = (id, wrong = false) => `${quiz}?q=${id}${wrong ? '&mode=wrong' : ''}`;
+  const reviewKey = 'cs-grad-exam:review-v2';
+  await page.evaluate(({ reviewKey, quizId, other, oldest }) => {
+    localStorage.setItem(reviewKey, JSON.stringify({
+      [quizId]: { added: oldest }, [other]: { streak: 1, due: oldest + 1000 },
+    }));
+  }, { reviewKey, quizId, other, oldest });
+  const state = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), reviewKey);
+  await page.goto(direct(quizId, true));
+  const { current, previous, next, reveal } = quizControls(page);
+  const explanation = page.locator('#quiz-explanation');
+  const marks = page.locator('.quiz-box .review-actions');
+  const status = marks.getByRole('status');
+  const undo = marks.getByRole('button', { name: '復原', exact: true });
+  const summary = page.locator('#skipped-overview > summary');
+  const wrongCount = page.locator('#wrong-count');
+
+  async function mark(label, result, count) {
+    await marks.getByRole('button', { name: label, exact: true }).click();
+    await status.getByText(result, { exact: true }).waitFor();
+    assert.equal(await current(), quizId);
+    assert.equal(await explanation.isVisible(), true);
+    assert.equal(await wrongCount.textContent(), String(count));
+    for (const [button, active] of [['答錯', '在錯題本中'], ['略過混題', '已略過混題']]) {
+      assert.equal(await marks.getByRole('button', { name: button, exact: true }).getAttribute('aria-pressed'),
+        String(result === active));
+    }
+  }
+
+  await reveal.click();
+  assert.equal(await status.textContent(), '在錯題本中');
+  assert.equal(await page.locator('.quiz-help li').count(), 3);
+  assert.equal(await page.getByText('錯題與略過紀錄只存在這台裝置的瀏覽器。').isVisible(), true);
+  await mark('略過混題', '已略過混題', 1);
+  assert.deepEqual((await state())[quizId], { skipped: +fixedTime });
+  assert.deepEqual((await state())[other], { added: oldest + 1000 });
+  assert.equal(await summary.textContent(), '已略過 1 題');
+  assert.equal(await page.locator('#quiz-status').textContent(), '錯題本 · 1 題');
+  await checkLayout(page, `略過目前錯題並顯示復原 ${width}`);
+  await capture(page, 'quiz-skip-undo', width);
+  await undo.click();
+  await status.getByText('在錯題本中', { exact: true }).waitFor();
+  assert.deepEqual((await state())[quizId], { added: oldest });
+  assert.equal(await wrongCount.textContent(), '2');
+  assert.equal(await current(), quizId);
+  assert.equal(await explanation.isVisible(), true);
+
+  await mark('略過混題', '已略過混題', 1);
+  await mark('答錯', '在錯題本中', 2);
+  assert.deepEqual((await state())[quizId], { added: +fixedTime });
+  assert.equal(await undo.isHidden(), true);
+  await mark('已熟', '已熟', 1);
+  await mark('答錯', '在錯題本中', 2);
+  await mark('已熟', '已熟', 1);
+  await mark('略過混題', '已略過混題', 1);
+  await mark('已熟', '已熟', 1);
+  assert.equal((await state())[quizId], undefined);
+  await mark('略過混題', '已略過混題', 1);
+  await undo.click();
+  await status.getByText('已恢復抽題', { exact: true }).waitFor();
+  assert.equal((await state())[quizId], undefined);
+  assert.equal(await wrongCount.textContent(), '1');
+  await mark('略過混題', '已略過混題', 1);
+
+  await next.click();
+  assert.equal(await current(), other);
+  await previous.click();
+  assert.equal(await current(), quizId);
+  await next.click();
+  assert.equal(await current(), other);
+  await next.click();
+  assert.equal(await current(), other, '從錯題本抽新題時仍須排除略過題');
+  await page.goto(`${base}/index.html`);
+  assert.equal(await page.locator('#redo-wrong').textContent(), '重做錯題（1）');
+  await page.goto(direct(quizId, true));
+  assert.equal(page.url(), direct(quizId));
+  assert.equal(await current(), quizId);
+  await reveal.click();
+  assert.equal(await status.textContent(), '已略過混題');
+  await mark('已熟', '已熟', 1);
+  await page.goto(direct(quizId, true));
+  assert.equal(page.url(), direct(quizId));
+  assert.equal(await current(), quizId);
+
+  const editor = await page.context().newPage();
+  try {
+    editor.setDefaultTimeout(10000);
+    listenForErrors(editor, errors);
+    await editor.clock.setFixedTime(fixedTime);
+    await page.goto(direct(other, true));
+    await reveal.click();
+    await editor.goto(`${base}/ds.html#q-${other}`);
+    const article = editor.locator(`[id="q-${other}"]`);
+    const button = name => article.getByRole('button', { name, exact: true });
+    await button('略過混題').click();
+    await status.getByText('已略過混題', { exact: true }).waitFor();
+    assert.equal(await current(), other);
+    assert.equal(await explanation.isVisible(), true);
+    assert.equal(await button('復原').isVisible(), true);
+    assert.equal(await article.getByRole('status').textContent(), '已略過混題');
+    assert.equal(await page.locator('#quiz-status').textContent(), '錯題本 · 0 題');
+    await next.click();
+    await page.getByText('錯題本目前是空的。', { exact: true }).waitFor();
+    await previous.click();
+    assert.equal(await current(), other);
+    await button('已熟').click();
+    await summary.getByText('已略過 0 題', { exact: true }).waitFor();
+    assert.equal(await article.getByRole('status').textContent(), '已熟');
+    assert.equal(await button('略過混題').getAttribute('aria-pressed'), 'false');
+    assert.equal((await state())[other], undefined);
+  } finally {
+    await editor.close();
+  }
+}
+
+async function checkMixedSkip(page, base, width, errors) {
+  const quiz = `${base}/quiz.html`;
+  await page.goto(quiz);
+  await page.evaluate(() => { Math.random = () => 0; });
+  await page.locator('#quiz-subject').selectOption('ds');
+  await page.locator('#quiz-school').selectOption('ncu');
+  const matches = await page.evaluate(() => pageData.questions.filter(q => q.subject === 'ds' && q.school === 'ncu')
+    .map(q => q.id));
+  assert.equal(matches.length, 2, '混題略過測試需要剛好兩題');
+  const [first, second] = matches;
+  const { current, previous, next, reveal } = quizControls(page);
+  const status = page.locator('#quiz-status');
+  const skip = page.getByRole('button', { name: '略過混題', exact: true });
+  const list = page.locator('#skipped-overview');
+  const summary = list.locator('summary');
+  assert.equal(await current(), first);
+  assert.equal(await status.textContent(), '符合條件 2 題');
+
+  const editor = await page.context().newPage();
+  try {
+    editor.setDefaultTimeout(10000);
+    listenForErrors(editor, errors);
+    await editor.goto(`${quiz}?q=${second}`);
+    await quizControls(editor).reveal.click();
+    await editor.getByRole('button', { name: '略過混題', exact: true }).click();
+    await status.getByText('符合條件 1 題', { exact: true }).waitFor();
+    await next.click();
+    assert.equal(await current(), first, '另一分頁略過佇列中的題目後，新抽題應跳過它');
+  } finally {
+    await editor.close();
+  }
+
+  await reveal.click();
+  await skip.click();
+  await status.getByText('符合條件 0 題', { exact: true }).waitFor();
+  assert.equal(await current(), first);
+  assert.equal(await page.locator('#quiz-explanation').isVisible(), true);
+  await next.click();
+  const empty = page.locator('.empty-quiz');
+  assert.match(await empty.textContent(), /符合篩選條件的題目都已略過/);
+  await empty.getByRole('link', { name: '已略過清單' }).click();
+  assert.equal(await list.evaluate(details => details.open), true);
+  assert.equal(await summary.textContent(), '已略過 2 題');
+  await checkLayout(page, `混題空狀態與展開略過清單 ${width}`);
+  await capture(page, 'quiz-skip-list', width);
+
+  const row = id => list.locator(`[data-question="${id}"]`);
+  assert.equal(await row(second).getByRole('link').getAttribute('href'), `quiz.html?q=${second}`);
+  await row(second).getByRole('button', { name: '恢復抽題', exact: true }).click();
+  await status.getByText('符合條件 1 題', { exact: true }).waitFor();
+  assert.equal(await current(), second);
+  assert.equal(await summary.textContent(), '已略過 1 題');
+  assert.equal(await row(second).count(), 0);
+  assert.equal(await row(first).count(), 1);
+  await reveal.click();
+  await skip.click();
+  await summary.getByText('已略過 2 題', { exact: true }).waitFor();
+
+  const restoreAll = list.getByRole('button', { name: '全部恢復', exact: true });
+  let confirmation;
+  page.once('dialog', dialog => {
+    confirmation = [dialog.type(), dialog.message()];
+    return dialog.dismiss();
+  });
+  await restoreAll.click();
+  assert.deepEqual(confirmation, ['confirm', '要恢復所有已略過的題目嗎？']);
+  assert.equal(await summary.textContent(), '已略過 2 題');
+  page.once('dialog', dialog => dialog.accept());
+  await restoreAll.click();
+  await summary.getByText('已略過 0 題', { exact: true }).waitFor();
+  assert.equal(await status.textContent(), '符合條件 2 題');
+  assert.equal(await list.getByRole('button', { name: '恢復抽題', exact: true }).count(), 0);
+  assert.equal(await current(), second);
+  assert.equal(await page.locator('#quiz-explanation').isVisible(), true);
+  assert.equal(await page.locator('#wrong-count').textContent(), '0');
+
+  await skip.click();
+  await status.getByText('符合條件 1 題', { exact: true }).waitFor();
+  await previous.click();
+  assert.equal(await current(), first);
+  await next.click();
+  assert.equal(await current(), second, '下一題應能先回到歷史中已略過的題目');
+  await next.click();
+  assert.equal(await current(), first, '用完瀏覽歷史後，新抽題應再次排除略過題');
 }
 
 async function checkQuizRefill(page, base) {
@@ -756,13 +1126,16 @@ async function checkViewport(browser, base, width) {
     await checkReview(page, base, width);
     await checkReviewTabs(page, base, width, errors);
     await checkReviewWithoutStorage(page, base, width, errors);
+    await checkSkipRecoveryWithoutWrites(page, base, errors);
+    await checkSkipMarks(page, base, width, errors);
+    await checkMixedSkip(page, base, width, errors);
     await checkQuizRefill(page, base);
     await checkScheduler(page, base, width);
     await checkReplacement(page, base, width);
     await checkCache(page, base, width);
     await checkNewSimulators(page, base, width);
     assert.deepEqual(errors, [], `${width}px 操作時出現 console errors`);
-    console.log(`  ${width}px 互動通過：衝刺、個人化、歷年索引、鍵盤分頁、自測歷史、概念連結、錯題本跨分頁與重填、MathJax、七個模擬器`);
+    console.log(`  ${width}px 互動通過：衝刺、個人化、歷年索引、鍵盤分頁、自測歷史、概念連結、錯題本跨分頁與重填、略過混題與復原、MathJax、七個模擬器`);
   } finally {
     await context.close();
   }

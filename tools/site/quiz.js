@@ -7,6 +7,10 @@
   const school = byId('quiz-school');
   const must = byId('quiz-must');
   const overview = byId('wrong-overview');
+  const skippedOverview = byId('skipped-overview');
+  const skippedSummary = skippedOverview.querySelector('summary');
+  const skippedList = byId('skipped-questions');
+  const restoreAll = byId('restore-all');
   const query = new URLSearchParams(location.search);
   let reviewing = query.get('mode') === 'wrong';
   let queue = [];
@@ -14,7 +18,7 @@
   const visits = [];
   let cursor = -1;
   let previous;
-  let keepFamiliar = false;
+  let keepRemoved = false;
 
   subject.append(new Option('全部科目', ''));
   school.append(new Option('全部學校', ''), new Option('我的學校', 'targets'));
@@ -33,6 +37,10 @@
       .sort((a, b) => HC.review(a.id).added - HC.review(b.id).added);
   }
 
+  function mixedEligible(question) {
+    return eligible(question) && !HC.skipped(question.id);
+  }
+
   function reviewQueue(wrong) {
     return wrong.filter(question => eligible(question) && !drawn.has(question.id)).reverse();
   }
@@ -42,7 +50,7 @@
     if (reviewing) {
       queue = reviewQueue(wrongQuestions());
     } else {
-      queue = questions.filter(eligible);
+      queue = questions.filter(mixedEligible);
       for (let i = queue.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [queue[i], queue[j]] = [queue[j], queue[i]];
@@ -59,15 +67,46 @@
     return link;
   }
 
+  async function restoreSkipped(id) {
+    const stored = await HC.restoreSkipped(id);
+    byId('skipped-feedback').textContent = stored ? '' : '此瀏覽器目前無法保存';
+    skippedSummary.focus();
+  }
+
+  restoreAll.addEventListener('click', () => {
+    if (confirm('要恢復所有已略過的題目嗎？')) restoreSkipped();
+  });
+
+  function updateSkippedList() {
+    const skipped = questions.filter(question => HC.skipped(question.id));
+    if (skipped.length === skippedList.children.length
+        && skipped.every((question, index) => question.id === skippedList.children[index].dataset.question)) return;
+    skippedSummary.textContent = `已略過 ${skipped.length} 題`;
+    restoreAll.hidden = !skipped.length;
+    byId('skipped-empty').hidden = Boolean(skipped.length);
+    skippedList.replaceChildren(...skipped.map(question => {
+      const item = el('li');
+      item.dataset.question = question.id;
+      const link = el('a', question.title);
+      link.href = `quiz.html?${new URLSearchParams({ q: question.id })}`;
+      const details = el('span', `${subjects[question.subject]} · ${question.credit}`, 'small muted');
+      const restore = el('button', '恢復抽題', 'btn');
+      restore.type = 'button';
+      restore.addEventListener('click', () => restoreSkipped(question.id));
+      item.append(link, details, restore);
+      return item;
+    }));
+  }
+
   function updateStatus(wrong = wrongQuestions()) {
     byId('wrong-count').textContent = HC.wrongCount();
     mixedMode.setAttribute('aria-pressed', String(!reviewing));
     wrongMode.setAttribute('aria-pressed', String(reviewing));
     byId('quiz-status').textContent = reviewing
       ? `錯題本 · ${wrong.length} 題`
-      : `符合條件 ${questions.filter(eligible).length} 題`;
+      : `符合條件 ${questions.filter(mixedEligible).length} 題`;
+    updateSkippedList();
     overview.hidden = !reviewing;
-    byId('wrong-help').hidden = !reviewing;
     overview.replaceChildren();
     if (!reviewing) return;
     for (const [id, label] of Object.entries(subjects)) {
@@ -92,15 +131,16 @@
     }
   }
 
-  function historyIndex(step) {
+  function historyIndex(step, includeSkipped = true) {
     for (let index = cursor + step; index >= 0 && index < visits.length; index += step) {
-      if (!reviewing || HC.review(visits[index].id)) return index;
+      const { id } = visits[index];
+      if (!reviewing || HC.review(id) || (includeSkipped && HC.skipped(id))) return index;
     }
     return -1;
   }
 
-  function navigate(step, focus = true) {
-    const index = historyIndex(step);
+  function navigate(step, { focus = true, includeSkipped = true } = {}) {
+    const index = historyIndex(step, includeSkipped);
     if (index !== -1) {
       cursor = index;
       render(focus);
@@ -110,7 +150,7 @@
   }
 
   function render(focus = false) {
-    keepFamiliar = false;
+    keepRemoved = false;
     window.MathJax?.typesetClear?.([root]);
     root.replaceChildren();
     const question = visits[cursor];
@@ -126,7 +166,14 @@
     previous.addEventListener('click', () => navigate(-1));
     if (!question) {
       const message = reviewing && HC.wrongCount() === 0 ? '錯題本目前是空的。' : '沒有符合條件的題目。';
-      root.append(el('p', message, 'info-card empty-quiz'));
+      const empty = el('p', message, 'info-card empty-quiz');
+      if (!reviewing && questions.some(eligible)) {
+        const link = el('a', '已略過清單');
+        link.href = '#skipped-overview';
+        link.addEventListener('click', () => { skippedOverview.open = true; });
+        empty.replaceChildren('符合篩選條件的題目都已略過，可到「', link, '」恢復抽題。');
+      }
+      root.append(empty);
       if (!previous.disabled) root.append(previous);
       return;
     }
@@ -198,6 +245,7 @@
   }
 
   function draw(focus = false) {
+    if (!reviewing) queue = queue.filter(mixedEligible);
     if (!queue.length) refill();
     if (queue.length) {
       visit(queue.pop(), focus);
@@ -228,19 +276,24 @@
   document.addEventListener('reviewchange', event => {
     const wrong = wrongQuestions();
     updateStatus(wrong);
-    if (!reviewing) return;
-    queue = reviewQueue(wrong);
     const current = visits[cursor];
-    if (current && event.detail?.id === current.id) keepFamiliar = event.detail.correct;
-    if (!current || (event.detail?.remote && !keepFamiliar && !HC.review(current.id))) {
-      navigate(1, false);
+    if (!reviewing) {
+      if (!current) draw();
+      return;
+    }
+    queue = reviewQueue(wrong);
+    if (current && (event.detail?.ids?.includes(current.id) || HC.review(current.id))) {
+      keepRemoved = !HC.review(current.id);
+    }
+    if (!current || (event.detail?.remote && !keepRemoved && !HC.review(current.id) && !HC.skipped(current.id))) {
+      navigate(1, { focus: false, includeSkipped: false });
     } else {
       previous.disabled = historyIndex(-1) === -1;
     }
   });
+  const requested = questions.find(question => question.id === query.get('q'));
+  if (requested && !HC.review(requested.id)) reviewing = false;
   updateStatus();
-  const requested = questions.find(question => question.id === query.get('q')
-    && (!reviewing || HC.review(question.id)));
   if (requested) {
     refill();
     visit(requested, false);

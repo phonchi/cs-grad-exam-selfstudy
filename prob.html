@@ -308,10 +308,18 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .history-results li p { font-weight: 600; margin-bottom: .2rem; }
 .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
 .controls-bar .review-actions { margin-top: 0; }
+.review-feedback { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
 .wrong-group li { margin-bottom: .4rem; }
 .wrong-group li > span { margin: 0 .5rem; }
 .wrong-empty { display: inline-block; margin-right: .85rem; }
+.quiz-help { margin-bottom: .75rem; }
+.quiz-help ul { margin: .65rem 0 .35rem; padding-left: 1.25rem; }
+.quiz-help p { margin: 0; }
+#skipped-overview { margin-top: 1rem; }
+.skipped-content { padding: .55rem 1rem; }
+.skipped-questions { list-style: none; margin: 0; padding: 0; }
+.skipped-questions li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .4rem; }
 .papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
 .pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
 .pipeline-table td { font-family: var(--mono); }
@@ -917,6 +925,7 @@ function writeLocal(key, value) {
 
 const readFailed = Symbol('localStorage read failed');
 const unsavedReview = new Map();
+const isSkipped = entry => Number.isFinite(entry?.skipped);
 
 function readReview() {
   const saved = readLocal(reviewKey, {}, readFailed);
@@ -925,7 +934,7 @@ function readReview() {
   const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
   const now = Date.now();
   for (const [id, entry] of Object.entries(review)) {
-    if (!Number.isFinite(entry?.added)) {
+    if (!isSkipped(entry) && !Number.isFinite(entry?.added)) {
       // Older review-v2 entries recorded the scheduled time as `due`.
       review[id] = { added: Number.isFinite(entry?.due) ? entry.due : now };
     }
@@ -936,11 +945,31 @@ function readReview() {
   return review;
 }
 
-let review = readReview() ?? Object.create(null);
+let storedReview = readReview() ?? Object.create(null);
 let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
 let last = readLocal(lastKey, null);
-HC.review = id => review[id] || null;
-HC.wrongCount = () => Object.keys(review).length;
+
+function reviewEntry(id) {
+  return unsavedReview.has(id) ? unsavedReview.get(id) : storedReview[id] ?? null;
+}
+
+function reviewIds() {
+  return [...new Set([...Object.keys(storedReview), ...unsavedReview.keys()])];
+}
+
+function refreshStoredReview() {
+  const latest = readReview();
+  if (latest === null) return false;
+  storedReview = latest;
+  return true;
+}
+
+HC.review = id => {
+  const entry = reviewEntry(id);
+  return isSkipped(entry) ? null : entry;
+};
+HC.skipped = id => isSkipped(reviewEntry(id));
+HC.wrongCount = () => reviewIds().filter(id => HC.review(id)).length;
 HC.note = id => notes[id] || '';
 HC.saveNote = (id, value) => {
   notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
@@ -951,73 +980,120 @@ HC.remember = (href, label) => {
   last = { href, label };
   writeLocal(lastKey, last);
 };
-HC.markAnswer = (id, correct) => {
+function saveReviewEntry(id, { entry, saved = entry }, canRead) {
+  const next = Object.assign(Object.create(null), storedReview);
+  if (saved) next[id] = saved;
+  else delete next[id];
+  if (!canRead || !writeLocal(reviewKey, next)) {
+    unsavedReview.set(id, entry);
+    return false;
+  }
+  storedReview = next;
+  unsavedReview.delete(id);
+  // Undo can restore a page-only value over the restored saved value.
+  if (entry?.added !== saved?.added || entry?.skipped !== saved?.skipped) unsavedReview.set(id, entry);
+  try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+  return true;
+}
+
+function updateReview(id, change) {
   const update = () => {
-    const mark = entries => {
-      if (correct) delete entries[id];
-      else entries[id] ??= { added: Date.now() };
-    };
-    const latest = readReview();
-    if (latest !== null) mark(latest);
-    const stored = latest !== null && writeLocal(reviewKey, latest);
-    if (stored) {
-      review = latest;
-      unsavedReview.clear();
-      try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
-    } else {
-      const oldEntry = review[id];
-      mark(review);
-      if (review[id] !== oldEntry) unsavedReview.set(id, review[id] ?? null);
+    if (id === undefined) refreshStoredReview();
+    const targets = id === undefined ? reviewIds().filter(HC.skipped) : [id];
+    const ids = [];
+    let stored = true;
+    for (const target of targets) {
+      const canRead = refreshStoredReview();
+      const next = change({
+        entry: reviewEntry(target),
+        saved: storedReview[target] ?? null,
+        pending: unsavedReview.has(target),
+      });
+      if (!next) continue;
+      if (!saveReviewEntry(target, next, canRead)) stored = false;
+      ids.push(target);
     }
-    document.dispatchEvent(new CustomEvent('reviewchange', { detail: { id, correct } }));
+    document.dispatchEvent(new CustomEvent('reviewchange', { detail: { ids } }));
     return stored;
   };
   // Serialize cross-tab updates where the browser provides Web Locks.
   return navigator.locks ? navigator.locks.request(reviewKey, update).catch(() => update()) : update();
-};
+}
 
+HC.restoreSkipped = id => updateReview(id, ({ entry }) => isSkipped(entry) ? { entry: null } : null);
+
+const reviewControls = new WeakMap();
+const reviewWarning = '此瀏覽器目前無法保存';
 HC.reviewButtons = (root, id) => {
   const wrong = el('button', '答錯', 'btn');
   const correct = el('button', '已熟', 'btn');
+  const skip = el('button', '略過混題', 'btn');
+  const feedbackRow = el('span', undefined, 'review-feedback');
   const status = el('span', '', 'small muted');
+  const undoButton = el('button', '復原', 'btn');
+  let undo = null;
+  let state;
   status.setAttribute('role', 'status');
   root.dataset.reviewId = id;
-  root.replaceChildren(wrong, correct, status);
-  for (const [button, success] of [[wrong, false], [correct, true]]) {
-    button.type = 'button';
-    button.addEventListener('click', async () => {
-      const stored = await HC.markAnswer(id, success);
-      if (success) status.textContent = '已熟';
-      if (!stored) status.textContent += ' · 此瀏覽器目前無法保存';
-    });
-  }
-  updateReviewButtons(root);
-};
+  feedbackRow.append(status, undoButton);
+  root.replaceChildren(wrong, correct, skip, feedbackRow);
+  for (const button of [wrong, correct, skip, undoButton]) button.type = 'button';
 
-function updateReviewButtons(root, keepStatus = false) {
-  const id = root.dataset.reviewId;
-  const entry = review[id];
-  const wrong = root.querySelector('button');
-  const pressed = String(Boolean(entry));
-  if (keepStatus && wrong.getAttribute('aria-pressed') === pressed) return;
-  wrong.setAttribute('aria-pressed', pressed);
-  root.querySelector('[role="status"]').textContent = entry ? '在錯題本中' : '';
-}
+  const feedback = (label, stored) => {
+    status.textContent = stored ? label : [label, reviewWarning].filter(Boolean).join(' · ');
+  };
+  const sync = () => {
+    if (undo && reviewEntry(id)?.skipped !== undo.mark.skipped) undo = null;
+    undoButton.hidden = !undo;
+    const label = HC.skipped(id) ? '已略過混題' : HC.review(id) ? '在錯題本中' : '';
+    if (state === label) return;
+    state = label;
+    wrong.setAttribute('aria-pressed', String(Boolean(HC.review(id))));
+    skip.setAttribute('aria-pressed', String(HC.skipped(id)));
+    feedback(state, true);
+  };
+  wrong.addEventListener('click', async () => {
+    const stored = await updateReview(id, ({ entry }) => ({
+      entry: !entry || isSkipped(entry) ? { added: Date.now() } : entry,
+    }));
+    feedback(state, stored);
+  });
+  correct.addEventListener('click', async () => {
+    const stored = await updateReview(id, () => ({ entry: null }));
+    feedback(state || '已熟', stored);
+  });
+  skip.addEventListener('click', async () => {
+    let transition;
+    const stored = await updateReview(id, previous => {
+      if (isSkipped(previous.entry)) return null;
+      const mark = { skipped: Date.now() };
+      transition = { previous, mark };
+      return { entry: mark };
+    });
+    if (transition && reviewEntry(id) === transition.mark) undo = transition;
+    sync();
+    if (transition) feedback(state, stored);
+  });
+  undoButton.addEventListener('click', async () => {
+    const { previous, mark } = undo;
+    const stored = await updateReview(id, ({ entry, saved, pending }) => entry?.skipped === mark.skipped
+      ? { entry: previous.entry, saved: pending ? saved : previous.saved }
+      : null);
+    sync();
+    feedback(state || '已恢復抽題', stored);
+    skip.focus();
+  });
+  reviewControls.set(root, sync);
+  sync();
+};
 document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
-document.addEventListener('reviewchange', event => {
-  document.querySelectorAll('[data-review-id]').forEach(root => updateReviewButtons(root, event.detail?.remote));
+document.addEventListener('reviewchange', () => {
+  document.querySelectorAll('[data-review-id]').forEach(root => reviewControls.get(root)?.());
 });
 window.addEventListener('storage', event => {
   if (event.key === schoolKey || event.key === null) readSchools();
   if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
-    const latest = readReview();
-    if (latest !== null) {
-      review = Object.assign(Object.create(null), latest);
-      // Pending marks affect this tab's display only.
-      for (const [id, entry] of unsavedReview) {
-        if (entry) review[id] = entry;
-        else delete review[id];
-      }
+    if (refreshStoredReview()) {
       document.dispatchEvent(new CustomEvent('reviewchange', { detail: { remote: true } }));
     }
   }

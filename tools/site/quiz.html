@@ -8,9 +8,25 @@
     <label>學校 <select id="quiz-school"></select></label>
     <label><input type="checkbox" id="quiz-must">只看必考考點</label>
   </div>
+  <div class="quiz-help small muted">
+    <ul>
+      <li><strong>答錯</strong>：加入錯題本，跨科混題仍會抽到。</li>
+      <li><strong>已熟</strong>：移出錯題本，跨科混題仍會抽到。</li>
+      <li><strong>略過混題</strong>：移出錯題本，跨科混題不再抽到，可在下方「已略過」清單恢復。</li>
+    </ul>
+    <p>錯題與略過紀錄只存在這台裝置的瀏覽器。</p>
+  </div>
   <p id="quiz-status" class="muted" aria-live="polite"></p>
-  <p id="wrong-help" class="small muted" hidden>按「答錯」加入錯題本，按「已熟」就移出。</p>
   <div id="wrong-overview" hidden></div>
   <div id="quiz-question"></div>
+  <details id="skipped-overview" class="reading">
+    <summary>已略過 0 題</summary>
+    <div class="skipped-content">
+      <ul id="skipped-questions" class="skipped-questions"></ul>
+      <p id="skipped-empty" class="small muted">目前沒有略過的題目。</p>
+      <button type="button" class="btn" id="restore-all" hidden>全部恢復</button>
+      <span id="skipped-feedback" class="small muted" role="status"></span>
+    </div>
+  </details>
   <noscript><p>自測需要 JavaScript。可在各科頁面查看代表題與詳解。</p></noscript>
 </section>

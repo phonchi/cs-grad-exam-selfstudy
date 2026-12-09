@@ -300,10 +300,18 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .history-results li p { font-weight: 600; margin-bottom: .2rem; }
 .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
 .controls-bar .review-actions { margin-top: 0; }
+.review-feedback { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
 .wrong-group li { margin-bottom: .4rem; }
 .wrong-group li > span { margin: 0 .5rem; }
 .wrong-empty { display: inline-block; margin-right: .85rem; }
+.quiz-help { margin-bottom: .75rem; }
+.quiz-help ul { margin: .65rem 0 .35rem; padding-left: 1.25rem; }
+.quiz-help p { margin: 0; }
+#skipped-overview { margin-top: 1rem; }
+.skipped-content { padding: .55rem 1rem; }
+.skipped-questions { list-style: none; margin: 0; padding: 0; }
+.skipped-questions li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .4rem; }
 .papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
 .pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
 .pipeline-table td { font-family: var(--mono); }
