@@ -580,9 +580,15 @@ const notesKey = 'cs-grad-exam:notes-v2';
 const lastKey = 'cs-grad-exam:last-study';
 const dayMs = 86400000;
 
-function readLocal(key, fallback) {
+function readLocal(key, fallback, onReadError = fallback) {
+  let raw;
   try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    raw = localStorage.getItem(key);
+  } catch {
+    return onReadError;
+  }
+  try {
+    return JSON.parse(raw) ?? fallback;
   } catch {
     return fallback;
   }
@@ -597,27 +603,32 @@ function writeLocal(key, value) {
   }
 }
 
-function readReview(fallback = {}) {
-  const saved = readLocal(reviewKey, fallback);
+const readFailed = Symbol('localStorage read failed');
+const unsavedReview = new Map();
+
+function readReview() {
+  const saved = readLocal(reviewKey, {}, readFailed);
+  const legacy = readLocal(legacyKey, [], readFailed);
+  if (saved === readFailed || legacy === readFailed) return null;
   const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
-  const legacy = HC.saved(legacyKey);
-  if (legacy.size) {
-    for (const id of legacy) {
-      if (!Object.hasOwn(review, id)) review[id] = { streak: 0, due: Date.now() };
+  const now = Date.now();
+  for (const [id, entry] of Object.entries(review)) {
+    if (!Number.isFinite(entry?.added)) {
+      // Older review-v2 entries recorded the scheduled time as `due`.
+      review[id] = { added: Number.isFinite(entry?.due) ? entry.due : now };
     }
-    if (writeLocal(reviewKey, review)) {
-      try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
-    }
+  }
+  for (const id of Array.isArray(legacy) ? legacy : []) {
+    if (!Object.hasOwn(review, id)) review[id] = { added: now };
   }
   return review;
 }
 
-let review = readReview();
+let review = readReview() ?? Object.create(null);
 let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
 let last = readLocal(lastKey, null);
 HC.review = id => review[id] || null;
 HC.wrongCount = () => Object.keys(review).length;
-HC.isDue = id => Boolean(review[id] && review[id].due <= Date.now());
 HC.note = id => notes[id] || '';
 HC.saveNote = (id, value) => {
   notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
@@ -629,25 +640,30 @@ HC.remember = (href, label) => {
   writeLocal(lastKey, last);
 };
 HC.markAnswer = (id, correct) => {
-  review = readReview(review);
-  if (correct) {
-    if (review[id]) {
-      const streak = review[id].streak + 1;
-      const interval = [null, 3, 7][streak];
-      if (interval) review[id] = { streak, due: Date.now() + dayMs * interval };
-      else delete review[id];
+  const update = () => {
+    const mark = entries => {
+      if (correct) delete entries[id];
+      else entries[id] ??= { added: Date.now() };
+    };
+    const latest = readReview();
+    if (latest !== null) mark(latest);
+    const stored = latest !== null && writeLocal(reviewKey, latest);
+    if (stored) {
+      review = latest;
+      unsavedReview.clear();
+      try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+    } else {
+      const oldEntry = review[id];
+      mark(review);
+      if (review[id] !== oldEntry) unsavedReview.set(id, review[id] ?? null);
     }
-  } else {
-    review[id] = { streak: 0, due: Date.now() + dayMs };
-  }
-  const stored = writeLocal(reviewKey, review);
-  document.dispatchEvent(new Event('reviewchange'));
-  return stored;
+    document.dispatchEvent(new CustomEvent('reviewchange', { detail: { id, correct } }));
+    return stored;
+  };
+  // Serialize cross-tab updates where the browser provides Web Locks.
+  return navigator.locks ? navigator.locks.request(reviewKey, update).catch(() => update()) : update();
 };
 
-const dueFormat = new Intl.DateTimeFormat('zh-TW', {
-  timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-});
 HC.reviewButtons = (root, id) => {
   const wrong = el('button', '答錯', 'btn');
   const correct = el('button', '已熟', 'btn');
@@ -657,32 +673,41 @@ HC.reviewButtons = (root, id) => {
   root.replaceChildren(wrong, correct, status);
   for (const [button, success] of [[wrong, false], [correct, true]]) {
     button.type = 'button';
-    button.addEventListener('click', () => {
-      const stored = HC.markAnswer(id, success);
+    button.addEventListener('click', async () => {
+      const stored = await HC.markAnswer(id, success);
+      if (success) status.textContent = '已熟';
       if (!stored) status.textContent += ' · 此瀏覽器目前無法保存';
-      if (success && !review[id]) status.textContent = stored ? '已熟' : '已熟 · 此瀏覽器目前無法保存';
-      correct.disabled = success; // Each attempt can advance the schedule once.
     });
   }
   updateReviewButtons(root);
 };
 
-function updateReviewButtons(root) {
+function updateReviewButtons(root, keepStatus = false) {
   const id = root.dataset.reviewId;
   const entry = review[id];
-  root.querySelector('button').setAttribute('aria-pressed', String(Boolean(entry)));
-  root.querySelector('[role="status"]').textContent = entry
-    ? (HC.isDue(id) ? '錯題本 · 已到期' : `錯題本 · ${dueFormat.format(entry.due)} 到期`) : '';
+  const wrong = root.querySelector('button');
+  const pressed = String(Boolean(entry));
+  if (keepStatus && wrong.getAttribute('aria-pressed') === pressed) return;
+  wrong.setAttribute('aria-pressed', pressed);
+  root.querySelector('[role="status"]').textContent = entry ? '在錯題本中' : '';
 }
 document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
-document.addEventListener('reviewchange', () => {
-  document.querySelectorAll('[data-review-id]').forEach(updateReviewButtons);
+document.addEventListener('reviewchange', event => {
+  document.querySelectorAll('[data-review-id]').forEach(root => updateReviewButtons(root, event.detail?.remote));
 });
 window.addEventListener('storage', event => {
   if (event.key === schoolKey || event.key === null) readSchools();
   if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
-    review = readReview();
-    document.dispatchEvent(new Event('reviewchange'));
+    const latest = readReview();
+    if (latest !== null) {
+      review = Object.assign(Object.create(null), latest);
+      // Pending marks affect this tab's display only.
+      for (const [id, entry] of unsavedReview) {
+        if (entry) review[id] = entry;
+        else delete review[id];
+      }
+      document.dispatchEvent(new CustomEvent('reviewchange', { detail: { remote: true } }));
+    }
   }
   if (event.key === lastKey) {
     last = readLocal(lastKey, null);

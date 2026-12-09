@@ -303,7 +303,15 @@ def card_tabs(topic_id, concept, practice):
     return '<div class="topic-tabs" role="tablist" aria-label="考點內容">' + "".join(tabs) + '</div>' + "".join(panels)
 
 
-def topic_card(topic, schools, solutions):
+def read_concept(topic_id):
+    path = ROOT / f"content/concepts/{topic_id}.md"
+    if not path.is_file():
+        return {}
+    _, text = front_matter(public_text(path.read_text(encoding="utf-8")))
+    return sections(text, 2)
+
+
+def topic_card(topic, schools, solutions, concept):
     tid = topic["id"]
     recent, early = topic["recent_rate"], topic["early_rate"]
     delta = round(recent - early, 4) if recent is not None and early is not None else 0
@@ -321,11 +329,6 @@ def topic_card(topic, schools, solutions):
     stats = (f'<span class="topic-detail">{escape(topic["unit_name"])} · 配分占比 {pct(topic["points_share"])}</span> '
              + trend + '<span class="topic-schools">' + "".join(cells) + '</span>')
 
-    concept_path = ROOT / f"content/concepts/{tid}.md"
-    concept = {}
-    if concept_path.is_file():
-        _, text = front_matter(public_text(concept_path.read_text(encoding="utf-8")))
-        concept = sections(text, 2)
     practice = "".join(solution_card(item) for item in solutions)
     heading = f'<span class="topic-name">{escape(public_text(topic["name"]))}</span>'
     counts = f'<span class="selected-hits">所選學校命中 {topic["hits"]}/{topic["slots"]}</span>'
@@ -345,11 +348,11 @@ def select_options(choices):
     return "".join(f'<option value="{escape(str(key))}">{escape(str(name))}</option>' for key, name in choices)
 
 
-def subject_page(subject, name, topics, schools, solutions, index, papers, direction):
+def subject_page(subject, name, topics, schools, solutions, concepts, index, papers, direction):
     units = dict.fromkeys((t["unit"], t["unit_name"]) for t in topics)
     tiers = []
     for tier, label in TIER.items():
-        cards = [topic_card(t, schools, solutions[t["id"]]) for t in topics if t["tier"] == tier]
+        cards = [topic_card(t, schools, solutions[t["id"]], concepts[t["id"]]) for t in topics if t["tier"] == tier]
         if not cards:
             continue
         count = f'<span class="tier-count">{len(cards)}</span>'
@@ -465,9 +468,12 @@ def main():
         by_topic[solution["topic"]].append(solution)
     topics = sorted((t for t in summary["topics"] if t["subject"] in subjects),
                     key=lambda t: (-t["appear_rate"], -t["points_share"], t["id"]))
+    concepts = {t["id"]: read_concept(t["id"]) for t in topics}
     topic_tiers = {t["id"]: t["tier"] for t in topics}
     for solution in solutions:
-        solution["tier"] = topic_tiers[solution["topic"]]
+        topic_id = solution["topic"]
+        solution["tier"] = topic_tiers[topic_id]
+        solution["hasConcept"] = bool(concepts[topic_id])
 
     school_subjects = defaultdict(set)
     for topic in topics:
@@ -523,7 +529,8 @@ def main():
     save("index", "資工所考古題衝刺站", "", [], body, data, asset("home.js"))
     for subject, name in subjects.items():
         subject_topics = [t for t in topics if t["subject"] == subject]
-        body, data = subject_page(subject, name, subject_topics, schools, by_topic, history, papers, direction["一"])
+        body, data = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
+                                  direction["一"])
         script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", [],
              body, data, script)

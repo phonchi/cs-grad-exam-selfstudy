@@ -10,7 +10,11 @@
   const query = new URLSearchParams(location.search);
   let reviewing = query.get('mode') === 'wrong';
   let queue = [];
-  let current;
+  const drawn = new Set();
+  const visits = [];
+  let cursor = -1;
+  let previous;
+  let keepFamiliar = false;
 
   subject.append(new Option('全部科目', ''));
   school.append(new Option('全部學校', ''), new Option('我的學校', 'targets'));
@@ -24,42 +28,51 @@
       && (!must.checked || question.tier === 'must');
   }
 
+  function wrongQuestions() {
+    return questions.filter(question => HC.review(question.id))
+      .sort((a, b) => HC.review(a.id).added - HC.review(b.id).added);
+  }
+
+  function reviewQueue(wrong) {
+    return wrong.filter(question => eligible(question) && !drawn.has(question.id)).reverse();
+  }
+
   function refill() {
-    queue = questions.filter(question => eligible(question) && (!reviewing || HC.review(question.id)));
-    for (let i = queue.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [queue[i], queue[j]] = [queue[j], queue[i]];
-    }
+    drawn.clear();
     if (reviewing) {
-      queue.sort((a, b) => HC.review(b.id).due - HC.review(a.id).due);
+      queue = reviewQueue(wrongQuestions());
+    } else {
+      queue = questions.filter(eligible);
+      for (let i = queue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [queue[i], queue[j]] = [queue[j], queue[i]];
+      }
     }
-    if (queue.length > 1 && queue.at(-1).id === current?.id
-        && (!reviewing || HC.isDue(queue.at(-2).id) === HC.isDue(current.id))) {
+    if (queue.length > 1 && queue.at(-1) === visits[cursor]) {
       [queue[queue.length - 2], queue[queue.length - 1]] = [queue.at(-1), queue.at(-2)];
     }
   }
 
-  function topicLink(question) {
+  function topicLink(question, suffix = '') {
     const link = el('a', question.title);
-    link.href = `${question.subject}.html#${question.topic}`;
+    link.href = `${question.subject}.html#${question.topic}${suffix}`;
     return link;
   }
 
-  function updateStatus() {
-    const wrong = questions.filter(question => HC.review(question.id));
-    const due = wrong.filter(question => HC.isDue(question.id));
+  function updateStatus(wrong = wrongQuestions()) {
     byId('wrong-count').textContent = HC.wrongCount();
     mixedMode.setAttribute('aria-pressed', String(!reviewing));
     wrongMode.setAttribute('aria-pressed', String(reviewing));
     byId('quiz-status').textContent = reviewing
-      ? `錯題本 · ${wrong.length} 題 · ${due.length} 題到期`
+      ? `錯題本 · ${wrong.length} 題`
       : `符合條件 ${questions.filter(eligible).length} 題`;
     overview.hidden = !reviewing;
+    byId('wrong-help').hidden = !reviewing;
     overview.replaceChildren();
     if (!reviewing) return;
     for (const [id, label] of Object.entries(subjects)) {
       const matches = wrong.filter(question => question.subject === id);
-      const heading = `${label} · ${matches.length} 題 · ${matches.filter(question => HC.isDue(question.id)).length} 題到期`;
+      const heading = `${label} · ${matches.length} 題`;
       if (!matches.length) {
         overview.append(el('p', heading, 'wrong-empty small muted'));
         continue;
@@ -71,7 +84,7 @@
         const item = el('li');
         const practice = el('button', '重做這題', 'btn');
         practice.type = 'button';
-        practice.addEventListener('click', () => draw(true, question.id));
+        practice.addEventListener('click', () => visit(question, true));
         item.append(topicLink(question), el('span', question.credit, 'small muted'), practice);
         list.append(item);
       }
@@ -79,15 +92,44 @@
     }
   }
 
+  function historyIndex(step) {
+    for (let index = cursor + step; index >= 0 && index < visits.length; index += step) {
+      if (!reviewing || HC.review(visits[index].id)) return index;
+    }
+    return -1;
+  }
+
+  function navigate(step, focus = true) {
+    const index = historyIndex(step);
+    if (index !== -1) {
+      cursor = index;
+      render(focus);
+    } else if (step === 1) {
+      draw(focus);
+    }
+  }
+
   function render(focus = false) {
+    keepFamiliar = false;
     window.MathJax?.typesetClear?.([root]);
     root.replaceChildren();
-    if (!current) {
+    const question = visits[cursor];
+    const params = new URLSearchParams();
+    if (question) params.set('q', question.id);
+    if (reviewing) params.set('mode', 'wrong');
+    const href = `quiz.html${params.size ? '?' + params : ''}`;
+    history.replaceState(history.state, '', href);
+
+    previous = el('button', '上一題', 'btn');
+    previous.type = 'button';
+    previous.disabled = historyIndex(-1) === -1;
+    previous.addEventListener('click', () => navigate(-1));
+    if (!question) {
       const message = reviewing && HC.wrongCount() === 0 ? '錯題本目前是空的。' : '沒有符合條件的題目。';
       root.append(el('p', message, 'info-card empty-quiz'));
+      if (!previous.disabled) root.append(previous);
       return;
     }
-    const question = current;
     const card = el('article', undefined, 'quiz-box');
     card.dataset.quizId = question.id;
     const title = el('h2', question.title, 'quiz-title');
@@ -111,7 +153,7 @@
     reveal.setAttribute('aria-controls', 'quiz-explanation');
     const next = el('button', '下一題', 'btn');
     next.type = 'button';
-    next.addEventListener('click', () => draw(true));
+    next.addEventListener('click', () => navigate(1));
     const marks = el('div', undefined, 'review-actions');
     marks.hidden = true;
     HC.reviewButtons(marks, question.id);
@@ -127,32 +169,48 @@
       if (open) {
         if (explanation.classList.contains('lazy-math')) {
           explanation.innerHTML = question.solution;
+          if (question.hasConcept) {
+            const related = el('p', '相關概念：');
+            related.append(topicLink(question, '-concept'));
+            explanation.append(related);
+          }
           explanation.classList.remove('lazy-math');
         }
         HC.retype(explanation);
       }
     });
 
-    controls.append(reveal, next, marks);
+    controls.append(reveal, previous, next, marks);
     card.append(subjectName, title, credit, prompt, answerLabel, controls, explanation);
     root.append(card);
     HC.retype(prompt);
-    const params = new URLSearchParams({ q: question.id });
-    if (reviewing) params.set('mode', 'wrong');
-    HC.remember(`quiz.html?${params}`, question.title);
+    HC.remember(href, question.title);
     if (focus) title.focus();
   }
 
-  function draw(focus = false, id = '') {
-    if (!queue.length) refill();
-    const requested = id && questions.find(question => question.id === id && (!reviewing || HC.review(id)));
-    current = requested || queue.pop();
-    if (requested) queue = queue.filter(question => question !== requested);
+  function visit(question, focus) {
+    visits.splice(cursor + 1);
+    visits.push(question);
+    cursor = visits.length - 1;
+    if (reviewing) drawn.add(question.id);
+    queue = queue.filter(candidate => candidate !== question);
     render(focus);
+  }
+
+  function draw(focus = false) {
+    if (!queue.length) refill();
+    if (queue.length) {
+      visit(queue.pop(), focus);
+    } else {
+      cursor = visits.length;
+      render(focus);
+    }
   }
 
   function refresh() {
     queue = [];
+    visits.length = 0;
+    cursor = -1;
     updateStatus();
     draw();
   }
@@ -167,10 +225,24 @@
   document.addEventListener('schoolschange', () => {
     if (school.value === 'targets') refresh();
   });
-  document.addEventListener('reviewchange', () => {
-    if (reviewing) queue = [];
-    updateStatus();
+  document.addEventListener('reviewchange', event => {
+    const wrong = wrongQuestions();
+    updateStatus(wrong);
+    if (!reviewing) return;
+    queue = reviewQueue(wrong);
+    const current = visits[cursor];
+    if (current && event.detail?.id === current.id) keepFamiliar = event.detail.correct;
+    if (!current || (event.detail?.remote && !keepFamiliar && !HC.review(current.id))) {
+      navigate(1, false);
+    } else {
+      previous.disabled = historyIndex(-1) === -1;
+    }
   });
   updateStatus();
-  draw(false, query.get('q'));
+  const requested = questions.find(question => question.id === query.get('q')
+    && (!reviewing || HC.review(question.id)));
+  if (requested) {
+    refill();
+    visit(requested, false);
+  } else draw();
 })();
