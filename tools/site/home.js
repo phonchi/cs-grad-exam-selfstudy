@@ -43,105 +43,50 @@
     byId('redo-wrong').textContent = `重做錯題（${HC.wrongCount()}）`;
   }
 
-  const key = 'cs-grad-exam:sprint-v2';
-  const done = HC.saved(key);
-  const deadline = Date.parse(pageData.deadline);
-  const parts = new Intl.DateTimeFormat('en', {
+  const firstExam = Date.parse(pageData.deadline);
+  const taipeiDate = new Intl.DateTimeFormat('en', {
     timeZone: 'Asia/Taipei', year: 'numeric', month: 'numeric', day: 'numeric',
-  }).formatToParts(new Date());
-  const local = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
-  const today = Date.UTC(local.year, local.month - 1, local.day);
-  const remaining = Math.max(0, Math.round((deadline - today) / dayMs));
-  byId('days-left').textContent = remaining;
-  const blocks = pageData.schedule;
-  // Keep the v1 eight-week plan on fixed dates so the current week advances with the calendar.
-  const weeks = Math.max(1, blocks.length - 1);
-  const weeksLeft = Math.min(weeks, Math.ceil(remaining / 7));
-  const current = weeks - weeksLeft;
-  const tail = Math.min(2, Math.max(0, weeks - 1));
-  const head = blocks.length - tail;
-  const format = new Intl.DateTimeFormat('zh-TW', { timeZone: 'UTC', month: 'numeric', day: 'numeric' });
+  });
+  const examDates = [...document.querySelectorAll('#exam-timeline time')];
+  const examSchools = [...document.querySelectorAll('[data-exam-school]')];
 
-  function taskText(task, prefix) {
-    const text = el('span');
-    task.parts.forEach(([label, href]) => {
-      if (!href) {
-        text.append(label);
-        return;
-      }
-      const link = el('a', label);
-      link.href = href;
-      text.append(link);
-    });
-    if (prefix) text.id = prefix;
-    return text;
+  function renderExamDates() {
+    const parts = taipeiDate.formatToParts(new Date());
+    const local = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
+    const today = Date.UTC(local.year, local.month - 1, local.day);
+    const remaining = (firstExam - today) / dayMs;
+    byId('days-left').textContent = Math.max(0, remaining);
+    byId('countdown-label').textContent = remaining > 0 ? '距本站首場筆試'
+      : remaining === 0 ? '本站首場筆試在今天' : '本站首場筆試已舉行';
+
+    for (const exam of examDates) {
+      const examDay = Date.parse(exam.dateTime);
+      exam.closest('li').classList.toggle('exam-past', examDay < today);
+      if (examDay === today) exam.setAttribute('aria-current', 'date');
+      else exam.removeAttribute('aria-current');
+    }
   }
 
-  function renderWeek() {
-    const root = byId('sprint-weeks');
-    const status = byId('sprint-status');
-    root.replaceChildren();
+  function markExamSchools() {
     const selected = HC.selectedSchools();
-    if (!weeksLeft) {
-      status.textContent = '已到衝刺終點。可重做錯題，複習必考考點。';
-      return;
+    const limited = selected.length < Object.keys(pageData.schools).length;
+    for (const link of examSchools) {
+      const marked = limited && selected.includes(link.dataset.examSchool);
+      link.classList.toggle('exam-selected', marked);
+      if (marked) link.setAttribute('aria-describedby', 'exam-target-label');
+      else link.removeAttribute('aria-describedby');
     }
-    const tasks = [];
-    const titles = [];
-    blocks.forEach((block, index) => {
-      const week = index < head ? Math.floor(index * (weeks - tail) / head) : weeks - tail + index - head;
-      if (week !== current) return;
-      titles.push(block.title.replace(/^第\s*\d+\s*週(之後)?[：:]\s*/, ''));
-      block.items.forEach((task, i) => {
-        if (!task.subject || pageData.offered[task.subject]?.some(school => selected.includes(school))) {
-          tasks.push({ ...task, id: `b${index}-${i}` });
-        }
-      });
-    });
-
-    const end = deadline - (weeksLeft - 1) * 7 * dayMs;
-    const card = el('article');
-    card.append(el('p', `第 ${current + 1} 週 · ${format.format(end - 7 * dayMs)}–${format.format(end - dayMs)}`, 'dates'),
-      el('p', titles.join('、'), 'week-focus'));
-    const list = el('ul');
-    const progress = (stored = true) => {
-      const completed = tasks.filter(task => done.has(task.id)).length;
-      status.textContent = `已完成 ${completed}／${tasks.length} 項` + (stored ? '' : ' · 此瀏覽器目前無法保存');
-    };
-    for (const task of tasks) {
-      const row = el('li');
-      const input = el('input');
-      const label = taskText(task, `task-${task.id}`);
-      input.type = 'checkbox';
-      input.setAttribute('aria-labelledby', label.id);
-      input.checked = done.has(task.id);
-      input.addEventListener('change', () => {
-        if (input.checked) done.add(task.id);
-        else done.delete(task.id);
-        progress(HC.save(key, done));
-      });
-      row.append(input, label);
-      list.append(row);
-    }
-    if (tasks.length) card.append(list);
-    else card.append(el('p', '本週可練習目標學校的考古題。', 'muted'));
-    root.append(card);
-    progress();
   }
 
-  byId('weekly-guide').hidden = !pageData.fixed.length;
-  for (const task of pageData.fixed) {
-    const item = el('li');
-    item.append(taskText(task));
-    byId('weekly-fixed').append(item);
-  }
   document.addEventListener('schoolschange', () => {
     renderTopics();
-    renderWeek();
+    markExamSchools();
   });
+  window.addEventListener('pageshow', renderExamDates);
   document.addEventListener('reviewchange', renderShortcuts);
   document.addEventListener('laststudychange', renderShortcuts);
   renderTopics();
   renderShortcuts();
-  renderWeek();
+  renderExamDates();
+  markExamSchools();
 })();

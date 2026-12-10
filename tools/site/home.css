@@ -1,0 +1,106 @@
+.sprint-grid { grid-template-columns: minmax(15rem, 3fr) minmax(0, 8fr); }
+.sprint-today { display: grid; align-content: center; min-width: 0; }
+.countdown-label, .countdown-date { font-size: .9rem; }
+.countdown-label { margin-bottom: .24rem; }
+.countdown-date { margin: 0; }
+.countdown { margin-bottom: .35rem; }
+.sprint-recommendations { margin-top: 1rem; }
+.sprint-recommendations h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .35rem; }
+.sprint-recommendations .section-head { align-items: baseline; }
+.sprint-recommendations .sprint-actions { margin: .15rem 0 .4rem; }
+.sprint-recommendations .sprint-actions .btn-step { background: var(--accent2); color: var(--card); }
+.sprint-recommendations .sprint-actions .btn + .btn { background: var(--card); color: var(--accent2); border-color: var(--card-border); }
+.sprint-recommendations .today-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem 1.7rem; }
+
+.exam-card { min-width: 0; padding: clamp(.85rem, 2.5vw, 1.35rem); }
+.exam-card h2 { color: var(--accent2); margin-bottom: .25rem; }
+.exam-subtitle, .exam-note { color: var(--muted); font-size: .85rem; }
+.exam-subtitle { margin-bottom: 1.4rem; }
+.exam-note { margin: 1rem 0 0; }
+.exam-track {
+  --rail: 3.2rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--exam-columns);
+  align-items: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.exam-track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: var(--rail);
+  border-top: 1px solid var(--card-border);
+}
+.exam-event, .exam-gap { grid-column: var(--exam-column); grid-row: 1; position: relative; min-width: 0; }
+.exam-event { display: grid; grid-template-rows: 2.8rem .8rem auto; justify-items: center; align-items: center; }
+.exam-event time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .22rem;
+  color: var(--ink);
+  font: 700 clamp(.9rem, 1.7vw, 1.22rem)/1 var(--mono);
+  white-space: nowrap;
+}
+.exam-event time small { color: var(--muted); font: 500 .72rem/1 var(--sans); }
+.exam-dot {
+  width: .56rem;
+  height: .56rem;
+  border: 1px solid var(--accent2);
+  border-radius: 50%;
+  background: var(--card);
+}
+.exam-first time, .exam-event time[aria-current] { color: var(--accent); }
+.exam-first .exam-dot, .exam-event:has(time[aria-current]) .exam-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.exam-event:has(time[aria-current]) .exam-dot { outline: 1px solid var(--accent); outline-offset: 3px; }
+.exam-past time, .exam-past .exam-schools a { color: var(--muted); }
+.exam-past .exam-dot { border-color: var(--muted); background: var(--card); }
+.exam-schools { display: grid; justify-items: center; gap: .2rem; padding-top: .36rem; }
+.exam-schools a { padding: .16rem .22rem; font-weight: 700; font-size: .88rem; white-space: nowrap; }
+.exam-schools .exam-selected {
+  border-radius: 4px;
+  background: var(--accent2);
+  color: var(--card);
+  text-decoration: none;
+}
+.exam-gap {
+  display: grid;
+  justify-items: center;
+  min-height: calc(var(--rail) + .5rem);
+  background: var(--card);
+  color: var(--muted);
+  font: 500 .72rem/1.35 var(--sans);
+  text-align: center;
+}
+.exam-gap span { align-self: start; padding-top: 1.2rem; }
+.exam-gap::before {
+  content: '';
+  position: absolute;
+  inset-inline: .1rem;
+  top: var(--rail);
+  border-top: 1px dashed var(--muted);
+}
+
+@media (max-width: 960px) {
+  .sprint-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .sprint-recommendations .today-topics { grid-template-columns: minmax(0, 1fr); }
+  .exam-track { display: block; }
+  .exam-track::before { inset: 1.3rem auto 1.3rem .58rem; border-top: 0; border-left: 1px solid var(--card-border); }
+  .exam-event { grid-template: auto / 1.17rem 4.8rem minmax(0, 1fr); justify-items: start; gap: .65rem; min-height: 2.65rem; }
+  .exam-event time { grid-column: 2; grid-row: 1; flex-direction: row; gap: .15rem; font-size: 1rem; }
+  .exam-dot { grid-column: 1; grid-row: 1; justify-self: center; }
+  .exam-schools { grid-column: 3; grid-row: 1; justify-items: start; padding-top: 0; }
+  .exam-schools a { display: inline-flex; align-items: center; min-height: 2.15rem; }
+  .exam-gap { min-height: 1.9rem; justify-items: start; text-align: start; }
+  .exam-gap span { padding: .38rem 0 .38rem 1.85rem; }
+  .exam-gap::before { inset: 0 auto 0 .58rem; border-top: 0; border-left: 1px dashed var(--muted); }
+  .exam-subtitle { margin-bottom: .7rem; }
+}

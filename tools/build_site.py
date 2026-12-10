@@ -2,12 +2,12 @@
 """Build the standalone pages for the graduate entrance exam study site."""
 
 from collections import defaultdict
+from datetime import date
 from html import escape
 import json
 import re
 from pathlib import Path
 from string import Template
-from urllib.parse import urlsplit
 import sys
 
 sys.dont_write_bytecode = True
@@ -167,43 +167,6 @@ def direction_data():
     return {title.split("、", 1)[0]: body for title, body in sections(direction, 2).items()}
 
 
-SCHEDULE_LINK = re.compile(r"\[([^\]]+)\]\(([^\s)]+)\)")
-
-
-def schedule_from(text, subjects):
-    names = {name: subject for subject, name in subjects.items()}
-    local_pages = {f"{key}.html" for key in (*subjects, "index", "schools", "quiz", "sources")}
-
-    def item(text):
-        text = re.sub(r"\*\*|`", "", text)
-        subject = names.get(re.split("[：:]", text, maxsplit=1)[0])
-        fallback = f"{subject}.html" if subject else (
-            "sources.html" if "卷" in text or "考古題" in text else "quiz.html?mode=wrong"
-        )
-        parts = []
-        position = 0
-        for match in SCHEDULE_LINK.finditer(text):
-            if match.start() > position:
-                parts.append([text[position:match.start()], ""])
-            label, href = match.groups()
-            url = urlsplit(href)
-            local = not url.scheme and not url.netloc and url.path.removeprefix("./") in local_pages
-            parts.append([label, href if local else web_url(href) or fallback])
-            position = match.end()
-        if position < len(text):
-            parts.append([text[position:], fallback if not parts else ""])
-        return {"parts": parts, "subject": subject}
-
-    blocks, fixed = [], []
-    for title, body in sections(text, 3).items():
-        items = [item(line[2:]) for line in body.splitlines() if line.startswith("- ")]
-        if title.startswith("第"):
-            blocks.append({"title": title, "items": items})
-        else:
-            fixed.extend(items)
-    return blocks, fixed
-
-
 def ranking_data(topic):
     return {
         "id": topic["id"], "name": public_text(topic["name"]), "subject": topic["subject"],
@@ -212,26 +175,78 @@ def ranking_data(topic):
     }
 
 
-def home_page(direction, subjects, topics, params):
-    schedule, fixed = schedule_from(direction["四"], subjects)
+def exam_timeline(schools, schedule):
+    by_day = defaultdict(list)
+    for school, entry in schedule.items():
+        exam = date.fromisoformat(entry["date"])
+        url = web_url(entry["source"])
+        if not url:
+            raise ValueError(f"{school} 筆試缺少簡章或節次連結")
+        name = escape(schools[school])
+        label = escape(entry.get("source_label", "筆試時程"))
+        by_day[exam].append(f'<a href="{escape(url)}" data-exam-school="{school}" '
+                            f'aria-label="{name}{label}">{name}</a>')
+
+    dates = sorted(by_day)
+    first, last = dates[0], dates[-1]
+    gap, before_gap = max((((b - a).days, a) for a, b in zip(dates, dates[1:])), default=(0, first))
+    if gap >= 7:
+        left = (before_gap - first).days + 1
+        right = (last - before_gap).days - gap + 1
+        columns = f"repeat({left}, minmax(0, 1fr)) minmax(3.35rem, 1.45fr) repeat({right}, minmax(0, 1fr))"
+    else:
+        columns = f"repeat({(last - first).days + 1}, minmax(0, 1fr))"
+
+    steps = []
+    for exam in dates:
+        column = (exam - first).days + 1
+        if gap >= 7 and exam > before_gap:
+            column -= gap - 2
+        weekday = "一二三四五六日"[exam.weekday()]
+        classes = 'exam-event exam-first' if exam == first else 'exam-event'
+        steps.append(f'<li class="{classes}" style="--exam-column:{column}">'
+                     f'<time datetime="{exam.isoformat()}">{exam.month}/{exam.day}<small>（{weekday}）</small></time>'
+                     f'<span class="exam-dot" aria-hidden="true"></span>'
+                     f'<div class="exam-schools">{"".join(by_day[exam])}</div></li>')
+        if gap >= 7 and exam == before_gap:
+            steps.append(f'<li class="exam-gap" style="--exam-column:{column + 1}"><span>相隔 {gap} 天</span></li>')
+    return f'<ol class="exam-track" style="--exam-columns:{columns}">{"".join(steps)}</ol>', first
+
+
+def home_page(direction, schools, topics, params):
+    admissions = load("data/exam_schedule.json")
+    school_exams = admissions["schools"]
+    if school_exams.keys() != schools.keys():
+        raise ValueError("筆試行程與網站校別不符")
+    timeline, first_exam = exam_timeline(schools, school_exams)
+    first_schools = "、".join(escape(schools[school]) for school, row in school_exams.items()
+                            if row["date"] == first_exam.isoformat())
+    first_weekday = "一二三四五六日"[first_exam.weekday()]
     return f'''
 <section id="sprint" aria-label="衝刺面板">
   <div class="sprint-grid">
     <div class="sprint-today">
-      <div class="countdown"><strong id="days-left">—</strong><span>天<br>距 2027 年 2 月 1 日</span></div>
+      <p id="countdown-label" class="countdown-label">距本站首場筆試</p>
+      <div class="countdown"><strong id="days-left">—</strong><span>天</span></div>
+      <p class="countdown-date"><time datetime="{first_exam.isoformat()}">{first_exam.year}/{first_exam.month}/{first_exam.day}（{first_weekday}）</time> · {first_schools}</p>
+    </div>
+    <div class="exam-card info-card" id="exam-timeline">
+      <h2>{admissions['academic_year']} 學年度筆試時間軸</h2>
+      <p class="exam-subtitle">本站八校資工碩士班一般生主要組別</p>
+      {timeline}
+      <span id="exam-target-label" hidden>已選為我的學校</span>
+      <p class="exam-note">點校名查看筆試時程。場次異動以各校公告為準。</p>
+    </div>
+  </div>
+  <div class="sprint-recommendations">
+    <div class="section-head">
       <h2>今天先做的 3 個考點</h2>
-      <ol id="today-topics" class="today-topics"></ol>
       <div class="controls-bar sprint-actions">
         <a class="btn btn-step" id="redo-wrong" href="quiz.html?mode=wrong">重做錯題（0）</a>
         <a class="btn" id="resume-study" href="quiz.html">繼續上次</a>
       </div>
     </div>
-    <div class="week-card info-card">
-      <h2>本週任務</h2>
-      <div id="sprint-weeks" class="week-grid"></div>
-      <p id="sprint-status" class="small muted" aria-live="polite"></p>
-      <details id="weekly-guide" class="weekly-guide"><summary>每週固定要做的事</summary><ul id="weekly-fixed"></ul></details>
-    </div>
+    <ol id="today-topics" class="today-topics"></ol>
   </div>
 </section>
 <section id="top-topics">
@@ -249,7 +264,7 @@ def home_page(direction, subjects, topics, params):
   </details>
 </section>''', {
         "topics": [ranking_data(t) for t in topics], "mustRate": params["tier_must"],
-        "deadline": "2027-02-01", "schedule": schedule, "fixed": fixed,
+        "deadline": first_exam.isoformat(),
     }
 
 
@@ -516,12 +531,13 @@ def main():
                          "".join(nav_link(key, short[key], page) for key in entries) + '</div>')
         toc = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in anchors)
         toc = f'<nav class="toc" aria-label="本頁導覽">{toc}</nav>' if toc else ""
+        page_css = "home.css" if page == "index" else "concept_visuals.css" if page in subjects else None
         html = page_template.substitute(
             title=escape(title), doc_title=escape(title if page == "index" else f"{title}｜資工所考古題衝刺站"),
             subtitle=f'<p>{escape(subtitle)}</p>' if subtitle else "", page=page, nav=tabs, toc=toc,
             school_choices="".join(f'<label><input type="checkbox" value="{key}">{escape(name)}</label>'
                                    for key, name in schools.items()),
-            css=css + ("\n" + asset("concept_visuals.css") if page in subjects else ""), body=body, data=embedded({
+            css=css + ("\n" + asset(page_css) if page_css else ""), body=body, data=embedded({
                 "schools": schools, "subjects": subjects, "short": short, "offered": offered, **data,
             }), script=common + "\n" + script,
         )
@@ -530,7 +546,7 @@ def main():
         temporary.replace(ROOT / temporary.name)
 
     TMP.mkdir(parents=True, exist_ok=True)
-    body, data = home_page(direction, subjects, topics, params)
+    body, data = home_page(direction, schools, topics, params)
     # 各校各科的總配分占比：首頁「今天先做」依此加權，讓分數少的加考科目不會因考點少而排到最前面
     data["subjectShare"] = {school: summary["schools"][school]["subject_points_share"] for school in schools}
     save("index", "資工所考古題衝刺站", "", [], body, data, asset("home.js"))
