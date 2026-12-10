@@ -4,6 +4,7 @@ topic: algo.graph.traversal
 
 ## 核心觀念
 
+- 在有向圖 $G=(V,E)$ 中，$V$ 是頂點集合，$E$ 是邊集合；寫 $u\to v$ 表示方向從 $u$ 到 $v$。若這是工作的先後限制，$v$ 的入度就是指向 $v$ 的邊數。
 - 拓樸排序（topological sort）是有向圖頂點的線性排列，使得每條有向邊 $(u, v)$ 中 $u$ 皆排在 $v$ 之前；有向圖存在拓樸排序若且唯若該圖為有向無環圖（Directed Acyclic Graph，DAG），可用深度優先搜尋（Depth-First Search，DFS）完成時間由大到小輸出，或用 Kahn 演算法（反覆移除入度為 $0$ 的頂點）於 $O(|V|+|E|)$ 時間求得（$|V|$ 為頂點數，$|E|$ 為邊數）。
 - 強連通元件（Strongly Connected Component，SCC）是有向圖中的極大頂點子集合，使得集合內任意兩點皆互相可達；將每個 SCC 縮為單一頂點所形成的縮點圖（component graph）必為有向無環圖，可用 Kosaraju（兩次 DFS）或 Tarjan（單次 DFS）演算法在 $O(|V|+|E|)$ 時間求得。
 - 在連通無向圖中，移除某頂點（及其關聯邊）會使連通元件數增加者稱為**關節點（articulation point / cut vertex）**；移除某邊會使連通元件數增加者稱為**橋（bridge / cut edge）**；至少三個頂點且去掉任一頂點後仍連通的圖稱為雙連通圖。求雙連通元件（Biconnected Component，BCC）時，常用區塊慣例另外把單獨一條橋視為一個區塊。

@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -410,7 +545,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p><strong>由中間結果辨認排序演算法</strong>　先看前 $k$ 個元素是否已成局部遞增且後方未動（插入排序）；再看最左或最右 $k$ 個元素是否已是全域極值且固定不動（選擇排序或泡沫排序）；若陣列呈現長度為 $2, 4, 8, \dots$ 的相鄰有序子段則為由下而上合併排序；若某元素左側皆小於等於它且右側皆大於等於它則常為快速排序的基準值定位。</p></li>
 <li><p><strong>追蹤快速排序第一次分割</strong>　先確認題目採用哪種基準值選法（最左、最右或三數取中）與分割方式（Lomuto 或 Hoare 雙指標），逐步標記左右指標移動與交換條件（注意 $&lt;$ 與 $\le$ 的停頓規則）。Lomuto 要標出基準值最後位置，Hoare 要標出分割邊界。</p></li>
-<li><p><strong>按限制選排序</strong>　要求最壞 $O(n\log n)$ 且穩定時選標準合併排序，要求最壞 $O(n\log n)$ 且額外空間 $O(1)$ 時選堆積排序。若輸入逆序對數 $I=O(n)$，插入排序可在線性時間完成。</p></li>
+<li><p><strong>按限制選排序</strong>　要求最壞 $O(n\log n)$ 且穩定時選標準合併排序，要求最壞 $O(n\log n)$ 且額外空間 $O(1)$ 時選堆積排序。$n$ 是元素數，$I$ 是左側鍵值大於右側鍵值的位置對數。若 $I=O(n)$，插入排序可在線性時間完成。</p></li>
 <li><p><strong>已排序序列的合併變形（如對稱差、交集、聯集）</strong>　使用雙指標 $i, j$ 同步掃描長度分別為 $n_1,n_2$ 的兩個相異鍵有序陣列 $A,B$，每次比較 $A[i]$ 與 $B[j]$：較小者依題意決定是否輸出並前進該指標，相等時按交集、聯集或對稱差規則輸出並同時前進，直到任一陣列走完再處理剩餘元素，總時間為 $O(n_1 + n_2)$。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -424,10 +559,11 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>比較式排序（comparison sort）只透過兩兩元素比較決定相對順序，任何演算法在最壞情況下皆需 $\Omega(n \log n)$ 次比較，其中 $n$ 為待排序元素個數。</p></li>
 <li><p>穩定排序（stable sort）保證鍵值相同的元素在排序後維持原本的相對次序；不穩定排序可能因長距離交換而打亂相同鍵值的相對次序。</p></li>
 <li><p>原地排序通常指僅用 $O(1)$ 額外空間。標準陣列快速排序的分割本身原地，遞迴堆疊另計。標準陣列合併排序需要 $O(n)$ 輔助陣列。</p></li>
-<li><p>插入排序（insertion sort）對幾乎已排序的輸入具適應性，一般陣列實作的執行時間為 $\Theta(n + I)$（$I$ 為逆序對個數），最佳情況達 $O(n)$；加上旗標優化的泡沫排序（bubble sort）在已排序時亦可於第一回合結束而達 $O(n)$。</p></li>
+<li><p>插入排序（insertion sort）對幾乎已排序的輸入具適應性，一般陣列實作的執行時間為 $\Theta(n + I)$（$I$ 為逆序對個數，亦即左邊鍵值大於右邊鍵值的位置對數），最佳情況達 $O(n)$；加上旗標優化的泡沫排序（bubble sort）在已排序時亦可於第一回合結束而達 $O(n)$。</p></li>
 <li><p>快速排序（quicksort）先分割，再對分割出的區間遞迴。每輪分割若極端不平衡，最壞時間為 $\Theta(n^2)$。對互異鍵均勻隨機選基準值時，期望時間為 $\Theta(n\log n)$。</p></li>
 <li><p>謝爾排序（Shell sort）藉由遞減間隔（gap）對子序列做插入排序來大幅消除逆序對，最終間隔為 $1$ 時完成排序；其時間複雜度取決於間隔序列的選擇。</p></li>
 </ul>
+<figure class="concept-figure"><h5>同鍵資料的排序順序</h5><div class="concept-trace"><div class="controls-bar trace-controls" hidden><button type="button" class="btn" data-trace-previous>上一步</button><button type="button" class="btn btn-step" data-trace-next>下一步</button><button type="button" class="btn" data-trace-reset>重設</button></div><p class="trace-status" role="status" hidden></p><div class="trace-step" data-trace-step="1"><p class="trace-description">鍵值 2 出現兩次，原本 2a 排在 2b 前。</p><div class="concept-pair"><div><strong>插入排序</strong><ol class="concept-tiles"><li>2a</li><li>2b</li><li>1</li></ol></div><div><strong>選擇排序</strong><ol class="concept-tiles"><li>2a</li><li>2b</li><li>1</li></ol></div></div></div><div class="trace-step" data-trace-step="2"><p class="trace-description">插入 2b 時保留相等鍵的順序。選擇排序將最小的 1 與首項 2a 交換。</p><div class="concept-pair"><div><strong>插入排序</strong><ol class="concept-tiles"><li>2a</li><li class="active">2b</li><li>1</li></ol></div><div><strong>選擇排序</strong><ol class="concept-tiles"><li class="active">1</li><li>2b</li><li class="active">2a</li></ol></div></div></div><div class="trace-step" data-trace-step="3"><p class="trace-description">插入 1 時把兩個 2 向右移。選擇排序在剩餘區間取第一個最小值 2b。</p><div class="concept-pair"><div><strong>插入排序</strong><ol class="concept-tiles"><li class="active">1</li><li>2a</li><li>2b</li></ol></div><div><strong>選擇排序</strong><ol class="concept-tiles"><li>1</li><li class="active">2b</li><li>2a</li></ol></div></div></div></div><figcaption>a、b 標出原資料的身分。這裡的插入排序只移動嚴格大於待插入鍵的資料；選擇排序把找到的最小值與區間首項交換。檢查排序後兩個 2 的相對順序。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>比較式排序下界：對互異鍵，以二元比較決策樹區分 $n!$ 種排列，葉節點數至少為 $n!$，樹高至少為 $\lceil \log_2(n!) \rceil = \Omega(n \log n)$。</p></li>
@@ -437,7 +573,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>合併兩個長度分別為 $n_1$ 與 $n_2$ 的非空已排序序列，在合併時一端耗盡後直接複製其餘元素，需時 $\Theta(n_1 + n_2)$；最少比較次數為 $\min(n_1, n_2)$，最壞比較次數為 $n_1 + n_2 - 1$。</p></li>
 <li><p>相鄰交換版插入排序與泡沫排序的交換次數皆等於輸入陣列的逆序對個數 $I$，範圍為 $0 \le I \le \frac{n(n-1)}{2}$。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="ds.sort.compare-history" role="tabpanel" aria-labelledby="ds.sort.compare-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.sort.compare-practice" role="tabpanel" aria-labelledby="ds.sort.compare-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>對陣列 <code>[2a, 2b, 1]</code> 依鍵值由小到大排序。<code>2a</code> 與 <code>2b</code> 的鍵值都是 <code>2</code>，字母只用來辨認原位置。比較標準陣列插入排序與使用交換的選擇排序。</p>
+<ol start="1">
+<li><p><strong>辨認題型。</strong> 要判斷穩定性，除了檢查鍵值順序，也要追蹤兩筆鍵值 <code>2</code> 的相對位置。</p></li>
+<li><p><strong>逐回合追蹤。</strong> 插入排序先比較 <code>2b</code> 與 <code>2a</code>。只移動大於待插入鍵值的元素，因此這一輪不移動。下一輪將兩筆 <code>2</code> 依序往右移，再把 <code>1</code> 放在最前，得到 <code>[1, 2a, 2b]</code>。選擇排序第一輪找到最小值 <code>1</code>，與首項 <code>2a</code> 交換，得到 <code>[1, 2b, 2a]</code>。第二輪選取未排序區段中第一筆最小鍵值 <code>2b</code>，順序維持。</p></li>
+<li><p><strong>檢查答案。</strong> 兩個結果的鍵值都由小到大排列為 <code>[1, 2, 2]</code>。插入排序保留 <code>2a</code> 在 <code>2b</code> 之前，因為每輪只會越過嚴格較大的鍵。選擇排序的第一個交換已顛倒兩筆 <code>2</code>，這個輸入便是該實作不穩定的反例。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="ds.sort.compare-history" role="tabpanel" aria-labelledby="ds.sort.compare-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.sort.compare-practice" role="tabpanel" aria-labelledby="ds.sort.compare-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-ds.sort.compare-1" data-solution-id="ds.sort.compare-1">
   <h4>比較式排序（插入、選擇、泡沫、合併、快速、堆積、Shell）與穩定性</h4>
   <p class="provenance">中興 114 學年 · 題號 II-2 · 5 分 · <a href="https://histud.nchu.edu.tw:8082/ShowPdf/資料結構與演算法-甲組">原卷</a></p>
@@ -541,7 +684,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>$d$ 元堆積的插入和刪除極值的差別在：增加分支度 $d\ge 2$ 會降低樹高 $\log_d n$，使上浮（插入與減鍵）變快為 $O(1+\log_d n)$；但下沉（刪除極值）每層必須在 $d$ 個子節點中找極值，故時間為 $O(d(1+\log_d n))$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="ds.tree.heap-concept" role="tabpanel" aria-labelledby="ds.tree.heap-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p>二元堆積（binary heap）是滿足堆積順序性質的完全二元樹（complete binary tree）：在最大堆積（max-heap）中每個節點的鍵值大於等於其子節點，最小堆積（min-heap）則小於等於其子節點。</p></li>
+<li><p>二元堆積（binary heap）同時滿足形狀和鍵值的限制。形狀為完全二元樹（complete binary tree），最後一層由左到右填入，其餘各層填滿。最大堆積（max-heap）的每個節點的鍵值大於等於其子節點，最小堆積（min-heap）則小於等於其子節點。</p></li>
 <li><p>完全二元樹適合直接以陣列儲存而無須指標；對含 $n\ge1$ 個元素的堆積，其高度以邊數計為 $\lfloor \log_2 n \rfloor$（以層數計則為 $\lfloor \log_2 n \rfloor+1$），因此插入（上浮，percolate up）與刪除極值（下沉，heapify）的最壞時間皆為 $O(\log n)$。</p></li>
 <li><p>由下而上建堆（bottom-up build-heap）對所有非葉節點（索引由 $\lfloor n/2 \rfloor$ 遞減至 $1$）呼叫下沉程序，因多數節點靠近葉層、下沉高度極低，總時間為 $O(n)$，優於逐一插入建堆的 $O(n \log n)$。</p></li>
 <li><p>堆積僅保證父子之間的大小關係，不保證兄弟節點間或跨子樹的大小次序，因此在堆積中搜尋任意指定鍵值需線性掃描 $O(n)$。</p></li>
@@ -549,15 +692,22 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>陣列索引關係（1-based 索引，元素個數為 $n$）：節點 $i$ 的父節點為 $\lfloor i/2 \rfloor$，左子節點為 $2i$（存在條件為 $2i \le n$），右子節點為 $2i+1$（存在條件為 $2i+1 \le n$）；葉節點索引範圍為 $\lfloor n/2 \rfloor + 1$ 至 $n$。若為 0-based 索引，則父節點為 $\lfloor (i-1)/2 \rfloor$，左子節點為 $2i+1$，右子節點為 $2i+2$。</p></li>
-<li><p>由下而上建堆時間上界（高度以邊數計，葉節點高度為 $0$，樹高 $h = \lfloor \log_2 n \rfloor$，高度為 $k$ 的節點至多 $\lceil n / 2^{k+1} \rceil$ 個）： $$T(n) \le \sum_{k=0}^{h} \left\lceil \frac{n}{2^{k+1}} \right\rceil \cdot O(k) = O\left(n \sum_{k=0}^{\infty} \frac{k}{2^k}\right) = O(n)$$</p></li>
-<li><p>各種堆積操作時間複雜度比較表（各列採最小堆積。$n$ 為操作涉及的總元素數，減鍵已知節點位置。費氏堆積標記 $\dagger$ 者為均攤時間）：</p></li>
+<li><p>陣列索引關係（由 $1$ 起算，元素個數為 $n$）：索引 $i$ 的節點之父節點索引為 $\lfloor i/2 \rfloor$（根沒有父節點），左子節點索引為 $2i$（存在條件為 $2i \le n$），右子節點索引為 $2i+1$（存在條件為 $2i+1 \le n$）。葉節點索引範圍為 $\lfloor n/2 \rfloor + 1$ 至 $n$。若索引由 $0$ 起算，父節點索引為 $\lfloor (i-1)/2 \rfloor$，左、右子節點索引分別為 $2i+1$、$2i+2$。</p></li>
+<li><p>由下而上建堆的工作量。從 $1$ 起算，索引 $i$ 的節點有第 $k$ 層後代若且唯若最左側的後代索引 $2^ki$ 不超過 $n$。因此能下沉至少 $k$ 層的節點有 $\lfloor n/2^k\rfloor$ 個。令 $D(n)$ 為所有下沉操作共走過的層數，每個節點在第 $k$ 層最多貢獻一次： $$D(n)\le \sum_{k=1}^{\infty}\left\lfloor\frac{n}{2^k}\right\rfloor\le n\sum_{k=1}^{\infty}\frac1{2^k}=n.$$ 每次檢查下一層需常數時間，初次啟動下沉的節點也至多有 $n$ 個，所以總時間為 $O(n)$。</p></li>
+<li><p>各種堆積操作時間複雜度比較表。各列採最小堆積，$n$ 為操作涉及的總元素數，$d$ 元堆積允許每個節點至多有 $d\ge 2$ 個子節點，減鍵時已知節點位置。費氏堆積標記 $\dagger$ 者為均攤時間。</p></li>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">堆積種類</th><th scope="col">查極值</th><th scope="col">插入</th><th scope="col">刪除極值</th><th scope="col">減鍵（Decrease-Key）</th><th scope="col">合併</th></tr></thead><tbody><tr><td>二元堆積</td><td>$O(1)$</td><td>$O(\log n)$</td><td>$O(\log n)$</td><td>$O(\log n)$</td><td>$O(n)$</td></tr><tr><td>$d$ 元堆積（$d$-heap）</td><td>$O(1)$</td><td>$O(1+\log_d n)$</td><td>$O(d(1+\log_d n))$</td><td>$O(1+\log_d n)$</td><td>$O(n)$</td></tr><tr><td>左偏樹</td><td>$O(1)$</td><td>$O(\log n)$</td><td>$O(\log n)$</td><td>上浮最壞 $O(n)$</td><td>$O(\log n)$</td></tr><tr><td>二項式堆積</td><td>$O(\log n)$（或記指標 $O(1)$）</td><td>均攤 $O(1)$／最壞 $O(\log n)$</td><td>$O(\log n)$</td><td>$O(\log n)$</td><td>$O(\log n)$</td></tr><tr><td>費氏堆積</td><td>$O(1)$</td><td>$O(1)^\dagger$</td><td>$O(\log n)^\dagger$</td><td>$O(1)^\dagger$</td><td>$O(1)^\dagger$</td></tr></tbody></table></div>
 <ul>
 <li><p>左偏樹性質：定義空路徑長度 $s(x)$為節點 $x$ 到最近外部空節點的最短邊數，滿足 $s(\text{left}) \ge s(\text{right})$；含 $n$ 個節點的左偏樹其最右路徑長度至多為 $\lfloor \log_2(n+1) \rfloor$。</p></li>
 <li><p>二項式樹 $B_k$ 的性質：共有 $2^k$ 個節點、高度為 $k$、深度 $d$ 處有 $\binom{k}{d}$ 個節點、根節點分支度為 $k$ 且其子樹由左至右依序為 $B_{k-1}, \dots, B_0$；含 $n$ 個節點的二項式堆積所包含的 $B_k$ 對應 $n$ 的二進位表示中為 $1$ 的位元。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="ds.tree.heap-history" role="tabpanel" aria-labelledby="ds.tree.heap-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.tree.heap-practice" role="tabpanel" aria-labelledby="ds.tree.heap-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>把陣列 <code>[2, 6, 4, 9, 5]</code> 由下而上建成最大堆積，再刪除堆頂。陣列索引從 $1$ 起算。</p>
+<ol start="1">
+<li><p><strong>辨認題型。</strong> 最後一個非葉節點的索引是 $\lfloor5/2\rfloor=2$，先從索引 $2$ 下沉，再處理索引 $1$。需要交換時選較大的子節點。</p></li>
+<li><p><strong>建堆。</strong> 索引 $2$ 的 <code>6</code> 與子節點中較大的 <code>9</code> 交換，得 <code>[2, 9, 4, 6, 5]</code>。索引 $1$ 的 <code>2</code> 先與 <code>9</code> 交換，再與 <code>6</code> 交換，得 <code>[9, 6, 4, 2, 5]</code>。</p></li>
+<li><p><strong>刪除與檢查。</strong> 移除 <code>9</code>，以尾端 <code>5</code> 補根，暫得 <code>[5, 6, 4, 2]</code>。<code>5</code> 與較大的子節點 <code>6</code> 交換，得 <code>[6, 5, 4, 2]</code>。根 <code>6</code> 大於兩個子節點 <code>5</code> 與 <code>4</code>，<code>5</code> 也大於子節點 <code>2</code>。剩下四個鍵全部保留，最大堆積條件成立。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="ds.tree.heap-history" role="tabpanel" aria-labelledby="ds.tree.heap-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.tree.heap-practice" role="tabpanel" aria-labelledby="ds.tree.heap-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-ds.tree.heap-1" data-solution-id="ds.tree.heap-1">
   <h4>堆積與優先佇列（含 min-max、d-heap、leftist、binomial、Fibonacci heap）</h4>
   <p class="provenance">臺師大 115 學年 · 題號 4 · 10 分 · <a href="https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B">原卷</a></p>
@@ -696,7 +846,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>中序轉後序／前序（手算快速法）</strong>　先依優先權與結合性把中序式加上完整括號；轉後序時將每個運算子移至其所屬右括號位置並去掉所有括號，轉前序時則移至其所屬左括號位置並去掉所有括號。若題目要求「逐步展示堆疊狀態」或求「堆疊最大深度」，必須嚴格依 Shunting-Yard 演算法列表追蹤每次讀入符號後的堆疊內容與輸出。</p></li>
 <li><p><strong>計算後序或前序運算式的值</strong>　後序式由左至右掃描，遇數字推入、遇運算子彈出兩數（後彈出者放左、先彈出者放右）計算後推回；前序式則由<strong>右至左</strong>掃描，遇運算子先彈出者為左運算元、後彈出者為右運算元。</p></li>
 <li><p><strong>判斷序列能否由堆疊產生</strong>　對輸出序列中的每個元素 $x_i$，檢查所有排在 $x_i$ 之後且數值小於 $x_i$ 的元素是否呈嚴格遞減；只要出現任一對 $j &lt; k$（皆大於 $i$）滿足 $x_j &lt; x_k &lt; x_i$（即「大→小→中」的 312 模式），就不可能由堆疊產生。也可逐項模擬目標輸出。堆疊頂端等於下一項時彈出，否則依序推入尚未讀取的輸入。若輸入用完且頂端仍不符，則無法產生。</p></li>
-<li><p><strong>計算合法或不可能的堆疊輸出個數</strong>　$n$ 個元素的全部排列數為 $n!$，合法數為 $C_n$，不可能的輸出序列數為 $n! - C_n$；若固定第一個輸出為 $k$，代表 $1, \dots, k-1$ 已在堆疊內，可從此狀態遞迴枚舉，分別嘗試推入下一個數或彈出堆疊頂端，數出能完成的序列。</p></li>
+<li><p><strong>計算合法或不可能的堆疊輸出個數</strong>　$n$ 個元素的全部排列數為 $n!$，合法數為卡塔蘭數 $C_n=\binom{2n}{n}/(n+1)$，不可能的輸出序列數為 $n! - C_n$；若固定第一個輸出為 $k$，代表 $1, \dots, k-1$ 已在堆疊內，可從此狀態遞迴枚舉，分別嘗試推入下一個數或彈出堆疊頂端，數出能完成的序列。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
@@ -715,8 +865,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>$n$ 個相異元素依序進入堆疊可產生的合法輸出排列數（卡塔蘭數 $C_n$）： $$C_n = \frac{1}{n+1}\binom{2n}{n}, \quad C_0=1,\; C_1=1,\; C_2=2,\; C_3=5,\; C_4=14,\; C_5=42$$</p></li>
-<li><p>堆疊可產生序列的充要禁用樣式（312 模式）：輸入為 $1, 2, \dots, n$ 時，合法輸出序列中不存在三個索引 $i &lt; j &lt; k$ 滿足 $x_j &lt; x_k &lt; x_i$（亦即輸出 $x_i$ 後，所有比 $x_i$ 小且尚未輸出的元素必已在堆疊中，因此後續只能依嚴格遞減順序輸出；例如 $1, 2, 3$ 無法產生 <code>3, 1, 2</code>）。</p></li>
-<li><p>常見運算子優先順序（高至低）與結合性：</p>
+<li><p>堆疊可產生序列的充要禁用樣式（312 模式）：輸入為 $1, 2, \dots, n$，令 $x_i$ 為輸出的第 $i$ 項（由 $1$ 起算）。合法輸出序列中不存在三個索引 $i &lt; j &lt; k$ 滿足 $x_j &lt; x_k &lt; x_i$（亦即輸出 $x_i$ 後，所有比 $x_i$ 小且尚未輸出的元素必已在堆疊中，因此後續只能依嚴格遞減順序輸出；例如 $1, 2, 3$ 無法產生 <code>3, 1, 2</code>）。</p></li>
+<li><p>常見二元運算子優先順序（高至低）與結合性。此處以 <code>^</code> 表示冪次。C/C++ 的 <code>^</code> 則是位元互斥或，應使用該語言的優先順序與結合性。</p>
 <ul>
 <li><p>括號 <code>()</code> 最高；其次冪次 <code>^</code>（<strong>右結合</strong>（例如 <code>a^b^c</code> 解析為 $a^{(b^c)}$））；其次乘除 <code>*</code>、<code>/</code>、<code>%</code>（左結合）；最低加減 <code>+</code>、<code>-</code>（左結合）。</p></li>
 </ul></li>
@@ -725,7 +875,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>運算元直接輸出；左括號 <code>(</code> 直接推入堆疊；右括號 <code>)</code> 不斷彈出並輸出直到遇見 <code>(</code>（將 <code>(</code> 丟棄）。</p></li>
 <li><p>遇到運算子 $op$：若為左結合，不斷彈出堆疊頂端所有優先權<strong>大於或等於</strong> $op$ 的運算子並輸出；若為右結合，只彈出優先權<strong>嚴格大於</strong> $op$ 的運算子，最後將 $op$ 推入堆疊。掃描完畢後清空堆疊。</p></li>
 </ul></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="ds.linear.stack-history" role="tabpanel" aria-labelledby="ds.linear.stack-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.linear.stack-practice" role="tabpanel" aria-labelledby="ds.linear.stack-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>將中序式 <code>8 - 6 / (2 + 1)</code> 轉成後序式，再用堆疊求值。</p>
+<ol start="1">
+<li><p><strong>辨認題型。</strong> 中序轉後序時，數字直接輸出，運算子暫存在堆疊。以下堆疊由左至右為底到頂。</p></li>
+<li><p><strong>追蹤轉換。</strong> 讀完 <code>8 - 6 /</code>，輸出為 <code>8 6</code>，堆疊為 <code>- /</code>。讀完 <code>(2 + 1</code>，輸出為 <code>8 6 2 1</code>，堆疊為 <code>- / ( +</code>。讀到右括號時輸出 <code>+</code> 並移除左括號。掃描結束，再依序彈出 <code>/</code> 和 <code>-</code>，得到 <code>8 6 2 1 + / -</code>。</p></li>
+<li><p><strong>求值與檢查。</strong> 推入四個數字後，<code>+</code> 彈出右側 <code>1</code> 和左側 <code>2</code>，將 <code>3</code> 推回。<code>/</code> 再算 <code>6 / 3 = 2</code>，最後 <code>-</code> 算 <code>8 - 2 = 6</code>。堆疊恰剩一個值 <code>6</code>，直接按原式的運算順序算也得到 <code>6</code>。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="ds.linear.stack-history" role="tabpanel" aria-labelledby="ds.linear.stack-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.linear.stack-practice" role="tabpanel" aria-labelledby="ds.linear.stack-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-ds.linear.stack-1" data-solution-id="ds.linear.stack-1">
   <h4>堆疊與運算式轉換（中序／前序／後序）</h4>
   <p class="provenance">中山 111 學年 · 題號 2 · 10 分 · <a href="https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf">原卷</a></p>
@@ -814,7 +971,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>由中序與前序（或後序）重建二元樹並求另一走訪</strong>　從前序的第一個元素（或後序的最後一個元素）找出樹根；在中序序列中定位該樹根，將中序切為左子樹（長度 $L$）與右子樹（長度 $R$）；依相同長度 $L$、$R$ 切分前序（或後序），遞迴重建整棵樹後再輸出目標走訪（前序、後序或層序）。</p></li>
 <li><p><strong>運算式樹與走訪關係</strong>　中序運算式加完整括號後，最外層最後執行的運算子為根，左右分別建子樹；對運算式樹做前序得前序式、中序加括號得中序式、後序得後序式（用遞迴求值時，先算左右子樹再套用根運算子）。</p></li>
 <li><p><strong>判斷前序是否可能為後序之反序</strong>　對非空且鍵值互異的二元樹，前序為「根→左→右」，後序反序為「根→右→左」；兩者相等若且唯若每個節點至多只有一個子節點（即樹退化為單一鏈條／斜曲樹，且只有 $1$ 個葉節點）。</p></li>
-<li><p><strong>帶空標記的序列化與反序列化</strong>　序列化用前序走訪輸出節點值，遇空指標輸出特殊符號（如 <code>#</code>）；反序列化依序讀取串流，遇 <code>#</code> 回傳空指標，否則建立節點並遞迴建立左子樹再建立右子樹，時間與空間皆為 $O(n)$。</p></li>
+<li><p><strong>帶空標記的序列化與反序列化</strong>　序列化用前序走訪輸出節點值，遇空指標輸出與節點鍵值不同的標記（如 <code>#</code>）；反序列化依序讀取串流，遇 <code>#</code> 回傳空指標，否則建立節點並遞迴建立左子樹再建立右子樹。$n$ 個節點共有 $n+1$ 個空子指標，故輸出的詞元數為 $2n+1$，時間與空間皆為 $O(n)$。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
@@ -832,14 +989,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>設 $n$ 為節點總數，$n_0, n_1, n_2$ 分別為分支度（子節點數）為 $0, 1, 2$ 的節點數： $$n_0 = n_2 + 1$$ 此式對任意非空二元樹皆成立（真二元樹／strict binary tree 中 $n_1 = 0$，故葉節點數恰比內部節點數多 $1$，且總節點數必為奇數）。</p></li>
+<li><p>設 $n$ 為節點總數，$n_0, n_1, n_2$ 分別為分支度（子節點數）為 $0, 1, 2$ 的節點數： $$n_0 = n_2 + 1$$ 此式對任意非空二元樹皆成立。以每個父節點的子節點數來數邊，總數是 $n_1+2n_2$。另一方面，每個非根節點都接一條父邊，總數是 $n-1=n_0+n_1+n_2-1$。兩式相等即得結論。真二元樹（strict binary tree）另有 $n_1=0$，所以葉節點比內部節點多 $1$，總節點數為奇數。</p></li>
 <li><p>樹高與層數公式（以下用總層數 $h$，單節點樹的高度為 $1$。若用邊數高度 $H$，則 $h=H+1$）：</p>
 <ul>
 <li><p>第 $i$ 層（$i \ge 1$）最多有 $2^{i-1}$ 個節點；$h$ 層二元樹最多有 $2^h - 1$ 個節點，最少有 $h$ 個節點。</p></li>
 <li><p>含 $n\ge 1$ 個節點的完全二元樹（complete binary tree）有 $\lfloor \log_2 n \rfloor + 1$ 層，葉節點數為 $\lceil n/2 \rceil$；一般 $n$ 節點二元樹最多可有 $\lceil n/2 \rceil$ 個葉節點（更精確地，若允許內部節點只有 $1$ 子節點，最大葉節點數仍受 $n_0 = n_2 + 1$ 與 $n_0 + n_2 \le n$ 限制，故 $2n_0 - 1 \le n \implies n_0 \le \lfloor (n+1)/2 \rfloor = \lceil n/2 \rceil$）。</p></li>
 </ul></li>
 <li><p>$n$ 個節點可構成的結構相異二元樹總數（亦等於給定中序序列下可能的二元樹總數）為卡塔蘭數（Catalan number）： $$C_n = \frac{1}{n+1}\binom{2n}{n}$$</p></li>
-<li><p>完全二元樹的陣列索引（1-based）：節點 $i$ 之左子為 $2i$、右子為 $2i+1$、父節點為 $\lfloor i/2 \rfloor$；若 0-based 則左子為 $2i+1$、右子為 $2i+2$、父節點為 $\lfloor (i-1)/2 \rfloor$。</p></li>
+<li><p>完全二元樹的陣列索引（由 $1$ 起算）：索引 $i$ 的節點之左子為 $2i$、右子為 $2i+1$、父節點為 $\lfloor i/2 \rfloor$。若由 $0$ 起算，則左子為 $2i+1$、右子為 $2i+2$、父節點為 $\lfloor (i-1)/2 \rfloor$。根沒有父節點，超出有效索引範圍的子節點也不存在。</p></li>
 <li><p>DFS 與 BFS 的最壞空間複雜度：DFS 空間為 $O(h)$，在斜曲樹（skewed tree）時最壞為 $O(n)$、平衡樹為 $O(\log n)$；BFS 空間為最大層寬 $O(w)$，在完滿二元樹（perfect binary tree）底層達 $\Theta(n)$、斜曲樹為 $O(1)$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="ds.tree.binary-history" role="tabpanel" aria-labelledby="ds.tree.binary-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.tree.binary-practice" role="tabpanel" aria-labelledby="ds.tree.binary-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-ds.tree.binary-1" data-solution-id="ds.tree.binary-1">
@@ -941,7 +1098,7 @@ ReadNode():
 <ul>
 <li><p><strong>由插入序列建樹並刪除節點後求走訪</strong>　依序從根比較大小插入新葉節點；刪除雙子節點時嚴格依照題目指定的前驅或後繼替換（注意替換節點若還有單一子節點，必須接回其父節點），最後依題目要求輸出前序或後序序列。</p></li>
 <li><p><strong>判斷搜尋目標與路徑是否相容</strong>　設目標為 $k$，從根開始維護允許區間 $(L,U)$，初值 $(-\infty,+\infty)$。每讀一個節點鍵值 $v$，檢查 $L&lt;v&lt;U$。若 $k&lt;v$，令 $U=v$，若 $k&gt;v$，令 $L=v$。若 $k=v$，搜尋當場結束。完整的失敗搜尋還應確認最後一個節點往目標方向的指標為空。</p></li>
-<li><p><strong>由前序或後序重建</strong>　用一個全域序列游標與區間 $(L,U)$。下一鍵若不在區間或已無資料，回傳空子樹且不移動游標。否則取該鍵 $v$ 為根並推進游標。前序由前往後讀，依序建 $(L,v)$、$(v,U)$。後序由後往前讀，先建右子樹。最後確認所有鍵皆已讀完，時間為 $O(n)$。</p></li>
+<li><p><strong>由前序或後序重建</strong>　對互異鍵值，用一個共用的讀取位置和允許區間 $(L,U)$（$L,U$ 分別為下、上界，初值為 $-\infty,+\infty$）。下一鍵若不在區間或已無資料，回傳空子樹且不移動讀取位置。否則取該鍵 $v$ 為根。前序由前往後讀，依序建 $(L,v)$、$(v,U)$。後序由後往前讀，先建右子樹。最後確認 $n$ 個鍵皆已讀完，時間為 $O(n)$。</p></li>
 <li><p><strong>判斷哪些插入序列可建出同一棵 BST</strong>　同一棵 BST 的合法插入序列，必須保證<strong>任意父節點皆早於其所有子孫出現</strong>，而不同子樹間的節點相對順序可任意交錯；檢查選項時逐一確認每個父節點都排在其子節點之前。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -954,16 +1111,16 @@ ReadNode():
 <ul>
 <li><p>二元搜尋樹（Binary Search Tree，BST）是滿足排序性質的二元樹：對任意節點 $x$，其左子樹所有節點的鍵值皆小於 $x$ 的鍵值，右子樹所有節點的鍵值皆大於 $x$ 的鍵值（假設鍵值互異；若允許重複則依題目約定歸左或歸右）。</p></li>
 <li><p>對二元搜尋樹進行中序走訪（inorder traversal）在鍵值互異時依鍵值嚴格遞增順序輸出所有元素；因此只要給定前序或後序走訪序列，排序後即得中序序列，進而可<strong>唯一重建</strong>整棵二元搜尋樹。</p></li>
-<li><p>搜尋、插入、刪除、找最小／最大值與找中序前驅／後繼的時間複雜度皆為 $O(h)$（$h$ 為樹高）：平衡時 $h = O(\log n)$，但若依遞增或遞減順序插入 $n$ 個鍵值，樹會退化為斜曲樹（$h = n - 1$），單次操作退化為 $O(n)$。</p></li>
+<li><p>搜尋、插入、刪除、找最小／最大值與找中序前驅／後繼的時間上界皆為 $O(h+1)$，其中 $h$ 是以邊數計的樹高，且找前驅／後繼時可沿父指標往上走。平衡時 $h = O(\log n)$，但由空樹依遞增或遞減順序插入 $n$ 個鍵值，樹會退化為斜曲樹（$h = n - 1$），單次操作退化為 $O(n)$。</p></li>
 <li><p>刪除節點依子節點數分為三種情況：無子節點直接刪除；僅有一子節點則以該子節點頂替；有兩個子節點時，以<strong>左子樹最大值（中序前驅）</strong>或<strong>右子樹最小值（中序後繼）</strong>取代其鍵值，再刪除該取代節點（取代節點必至多只有一個子節點）。</p></li>
 <li><p>二元搜尋樹天然支援有序輸出、範圍查詢與前驅、後繼查詢。要在 $O(h+1)$ 時間查第 $k$ 小，可在每個節點維護子樹大小。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>操作複雜度與遞迴式（$n$ 為節點數，$h$ 為樹高）：</p>
+<li><p>操作複雜度與遞迴式（$n$ 為節點數，$h$ 為由根到最深節點的邊數）：</p>
 <ul>
-<li><p>搜尋、插入、刪除、找極值、找前驅／後繼：平均（隨機插入）$O(\log n)$，最壞 $O(n)$，一般表為 $O(h)$。</p></li>
-<li><p>樹排序（依序插入建樹再中序走訪）：平均 $O(n \log n)$（鍵值互異且插入順序均勻隨機），最壞 $O(n^2)$（對應 $T(n) = T(n-1) + O(n)$）。</p></li>
+<li><p>搜尋、插入、刪除、找極值、找前驅／後繼：單次時間上界為 $O(h+1)$，最壞 $O(n)$。若從空樹按相異鍵值的均勻隨機排列建樹，單次操作的期望時間為 $O(\log n)$。</p></li>
+<li><p>樹排序（依序插入建樹再中序走訪）：平均 $O(n \log n)$（鍵值互異且插入順序均勻隨機），最壞 $O(n^2)$。例如遞增輸入的建樹時間 $T(n)$ 滿足 $T(n) = T(n-1) + \Theta(n)$。</p></li>
 </ul></li>
 <li><p>搜尋路徑合法性條件：沿根節點搜尋目標鍵值 $k$ 所經過的節點序列 $v_1, v_2, \dots, v_m$ 必須滿足區間縮小不變量：每當 $v_i &gt; k$ 而向左走，後續所有節點皆必須 $&lt; v_i$；每當 $v_i &lt; k$ 而向右走，後續所有節點皆必須 $&gt; v_i$。</p></li>
 <li><p>中序後繼（successor）定位規則：</p>
@@ -1100,7 +1257,7 @@ ReadNode():
 <li><p><strong>反轉單向鏈結串列程式填空與追蹤</strong>　先將 <code>prev</code> 設為空指標、<code>curr</code> 設為頭指標，再重複四步驟：<code>next = curr-&gt;next;</code>、<code>curr-&gt;next = prev;</code>、<code>prev = curr;</code>、<code>curr = next;</code>，迴圈結束條件為 <code>curr == NULL</code>，最後務必回傳 <code>prev</code> 作為新的 <code>head</code>（常見填空缺漏就是最後的 <code>head = prev</code> 或備份 <code>next</code>）。</p></li>
 <li><p><strong>合併兩條已排序鏈結串列</strong>　建立一個虛擬頭節點（dummy head）並設尾指標 <code>tail = &amp;dummy</code>；當兩串列皆非空時，將鍵值較小者接到 <code>tail-&gt;next</code> 並同步推進該串列與 <code>tail</code>；迴圈結束後直接將剩餘非空串列接到 <code>tail-&gt;next</code>，回傳 <code>dummy.next</code>，兩串列長度若為 $n_1,n_2$，重接原節點需 $O(n_1+n_2)$ 時間與 $O(1)$ 額外空間。</p></li>
 <li><p><strong>環狀鏈結串列頭尾插刪與邊界條件</strong>　作答程式碼時務必檢查三個邊界情況——空串列（<code>tail == NULL</code>）、僅單一節點（<code>tail-&gt;next == tail</code>）與一般多節點情況；在表尾插入新節點 <code>x</code>（僅存 <code>tail</code>）時，非空時先執行表頭插入（<code>x-&gt;next = tail-&gt;next; tail-&gt;next = x;</code>），再令 <code>tail = x;</code>。空串列則令 <code>x-&gt;next = x;</code>，再令 <code>tail = x;</code>。</p></li>
-<li><p><strong>判斷某操作是否為 $O(1)$ 或分析複雜度</strong>　檢視題目給定的結構條件（單向／雙向／環狀、有無 <code>tail</code>、是否已排序、給的是值還是節點指標），對照是否需要從頭線性掃描以尋找前驅或中間節點即可快速作答。</p></li>
+<li><p><strong>判斷某操作是否為 $O(1)$ 或分析複雜度</strong>　檢視題目給定的結構條件（單向／雙向／環狀、有無尾指標 <code>tail</code>、是否已排序、給的是值還是節點指標），確認是否得從頭掃描以尋找前驅或中間節點。空串列插入首節點時，已維護的頭、尾指標都要更新。將雙向串列反轉後，舊尾是新頭，舊頭是新尾。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
@@ -1110,7 +1267,7 @@ ReadNode():
 <li><p>鏈結串列的「已知節點指標刪除」和「給定值刪除」的差別在：給定值刪除無論單雙向都必須先花 $O(n)$ 搜尋該節點；只有在已直接持有目標節點指標時，雙向串列才能靠 <code>p-&gt;prev-&gt;next = p-&gt;next</code> 與 <code>p-&gt;next-&gt;prev = p-&gt;prev</code> 做到 $O(1)$ 刪除。若目標位於頭端或尾端，改更新對應的外部指標。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="ds.linear.linkedlist-concept" role="tabpanel" aria-labelledby="ds.linear.linkedlist-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p>鏈結串列（linked list）由節點組成，每個節點包含資料欄與指向相鄰節點的指標，元素在記憶體中不需連續配置，因此不支援 $O(1)$ 隨機存取，搜尋特定元素（即使串列已排序）皆需 $O(n)$ 時間（$n$ 為節點個數）。</p></li>
+<li><p>鏈結串列（linked list）由節點組成，每個節點包含資料欄與指向相鄰節點的指標，元素在記憶體中不需連續配置，因此不支援 $O(1)$ 隨機存取。搜尋特定元素的最壞時間為 $O(n)$，已排序也一樣（$n$ 為節點個數）。</p></li>
 <li><p>單向鏈結串列（singly linked list）每個節點僅有指向後繼的 <code>next</code> 指標，無法直接退回前驅節點；雙向鏈結串列（doubly linked list）多了指向前驅的 <code>prev</code> 指標，雖增加指標空間與更新次數，可在 $O(1)$ 時間找前驅或刪除已知節點。完整反向走訪仍須 $O(n)$ 時間。</p></li>
 <li><p>環狀鏈結串列（circular linked list）將尾節點的 <code>next</code> 指回頭節點；若僅保留一個外部指標指向<strong>尾節點</strong> <code>tail</code>（而非頭節點 <code>head</code>），則 <code>tail-&gt;next</code> 即為頭節點，可在 $O(1)$ 時間做表頭插刪與表尾插入。若兩條環狀串列皆有尾指標，也可在 $O(1)$ 交換兩個尾節點的後繼來拼接。</p></li>
 <li><p>單向鏈結串列的原地反轉（in-place reversal）透過三個指標（<code>prev</code>、<code>curr</code>、<code>next</code>）單趟掃描將每個節點的 <code>next</code> 反轉指向 <code>prev</code>，僅需 $O(n)$ 時間與 $O(1)$ 額外空間；若採標準遞迴反轉或遞迴反向列印則需 $O(n)$ 呼叫堆疊空間。</p></li>
@@ -1124,7 +1281,7 @@ ReadNode():
 <ul>
 <li><p>雙向鏈結串列在兩相鄰節點間插入新節點需修改 $4$ 個指標（新節點的 <code>prev</code>/<code>next</code> 各 $1$ 個、前驅的 <code>next</code> 與後繼的 <code>prev</code> 各 $1$ 個）；刪除中間節點需修改 $2$ 個指標。</p></li>
 <li><p>已排序鏈結串列無法做 $O(\log n)$ 二分搜尋的論證：每次往中間前進需沿 <code>next</code> 走 $n/2, n/4, \dots$ 步，光移動指標的總步數即為 $\frac{n}{2} + \frac{n}{4} + \cdots = \Theta(n)$。</p></li>
-<li><p>偵測環狀（Floyd 龜兔演算法）：設慢指標每次走 $1$ 步、快指標每次走 $2$ 步；若串列有環兩者必在環內相遇，時間 $O(n)$、額外空間 $O(1)$。</p></li>
+<li><p>偵測環狀（Floyd 龜兔演算法）：快慢指標從頭節點出發，慢指標每次走 $1$ 步、快指標每次走 $2$ 步。快指標或其後繼為空時判定無環。若有環，兩者進入環後的相對位置每輪差一格，終會相遇。時間 $O(n)$、額外空間 $O(1)$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="ds.linear.linkedlist-history" role="tabpanel" aria-labelledby="ds.linear.linkedlist-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.linear.linkedlist-practice" role="tabpanel" aria-labelledby="ds.linear.linkedlist-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-ds.linear.linkedlist-1" data-solution-id="ds.linear.linkedlist-1">
   <h4>鏈結串列（單向、雙向、環狀）操作</h4>
@@ -1240,7 +1397,7 @@ struct Node* mergeSortedLists(struct Node* list1, struct Node* list2) {
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="ds.basic.recursion-quick-tab" role="tab" aria-selected="true" aria-controls="ds.basic.recursion-quick" tabindex="0">速查</button><button type="button" class="btn" id="ds.basic.recursion-concept-tab" role="tab" aria-selected="false" aria-controls="ds.basic.recursion-concept" tabindex="-1">概念</button><button type="button" class="btn" id="ds.basic.recursion-history-tab" role="tab" aria-selected="false" aria-controls="ds.basic.recursion-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="ds.basic.recursion-practice-tab" role="tab" aria-selected="false" aria-controls="ds.basic.recursion-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="ds.basic.recursion-quick" role="tabpanel" aria-labelledby="ds.basic.recursion-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
 <li><p><strong>追蹤共享資料</strong>　逐層記錄區域變數與尚待完成的運算，另記全域、靜態及指標所指物件的值。依程式語言保證的求值順序展開與回傳。若運算元求值順序未指定，先把遞迴呼叫與共享資料的讀取拆成各自陳述式，確定執行順序後再追蹤。</p></li>
-<li><p><strong>追蹤阿克曼函數或巢狀遞迴</strong>　先確認題目給的定義是否與標準 Ackermann 完全一致（注意部分考題會微調基底條件如 $n+1$ 或 $n+2$）；確認一致後直接套用速算式 $A(1,n)=n+2$、$A(2,n)=2n+3$、$A(3,n)=2^{n+3}-3$，若是巢狀表達式（如 $f(f(x))$）則採由內而外先求內層值，或先算 $n=0,1,2,3$ 找出閉合規律。</p></li>
+<li><p><strong>追蹤阿克曼函數或巢狀遞迴</strong>　先確認題目給的定義是否與標準 Ackermann 完全一致（注意部分考題會微調基底條件如 $n+1$ 或 $n+2$）；確認一致後，令 $A(m,n)$ 為標準阿克曼函數在非負整數輸入 $m,n$ 上的值，再套用速算式 $A(1,n)=n+2$、$A(2,n)=2n+3$、$A(3,n)=2^{n+3}-3$，若是巢狀表達式（如 $f(f(x))$）則採由內而外先求內層值，或先算 $n=0,1,2,3$ 找出閉合規律。</p></li>
 <li><p><strong>追蹤列印型與回溯型遞迴（如轉二進位、分治找極值、排列生成）</strong>　畫出完整遞迴呼叫樹，標記每個節點「進入時印什麼（前序）」與「離開時印什麼（後序）」；對含 <code>swap</code> 的排列回溯程式，每往下走一層就記錄當前陣列狀態，回溯時切記執行還原 <code>swap</code> 再進入下一個迴圈迭代。</p></li>
 <li><p><strong>判斷遞迴是否終止</strong>　先檢查基底條件是否寫在遞迴呼叫之前；再檢查參數步進方向與奇偶性／正負號（例如 <code>n == 0</code> 為終止條件卻傳入負數或以 <code>n - 2</code> 遞減卻傳入奇數時，會直接跳過基底條件造成無窮遞迴）。</p></li>
 </ul>
@@ -1255,12 +1412,12 @@ struct Node* mergeSortedLists(struct Node* list1, struct Node* list2) {
 <li><p>遞迴（recursion）是函式直接或間接呼叫自身。要證明某範圍內的輸入皆會終止，可找出停止遞迴的條件，並證明每次呼叫都讓某個自然數度量下降，最後抵達基底情況。</p></li>
 <li><p>在一般未做尾呼叫最佳化的實作中，每次遞迴呼叫會在執行期呼叫堆疊（call stack）上建立獨立的活動紀錄（activation record / stack frame），各自保存該層的區域變數、參數與回傳位址；回傳時依後進先出順序逐層彈出並恢復外層狀態。</p></li>
 <li><p>傳值時各層有各自的參數副本。指標即使採傳值，數層的指標仍可能指向同一物件。參考參數是否共享也取決於各層綁定的物件。函式內的同一個靜態區域變數則跨呼叫保留。</p></li>
-<li><p>尾遞迴（tail recursion）是指遞迴呼叫為函式最後一步動作且回傳後無須再做任何運算，編譯器可透過尾呼叫最佳化將其轉為迴圈而只用 $O(1)$ 堆疊空間；非尾遞迴（如回溯排列或分治雙分支）則需保留掛起的運算，堆疊空間與最大遞迴深度成正比。</p></li>
+<li><p>尾遞迴（tail recursion）是指遞迴呼叫為函式最後一步動作且回傳後無須再做任何運算，編譯器可透過尾呼叫最佳化將其轉為迴圈而只用 $O(1)$ 堆疊空間；非尾遞迴（如回溯排列或分治雙分支）通常需保留掛起的運算。若每層活動紀錄的大小固定，堆疊空間與同時未完成的最大呼叫層數成正比。</p></li>
 <li><p>雙重／巢狀遞迴（如阿克曼函數 Ackermann function）與多重分支遞迴（如河內塔、費氏數列）的呼叫次數可能呈指數甚至超指數成長，手動追蹤時應善用遞迴呼叫樹與小輸入的通式歸納。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>三柱河內塔（Tower of Hanoi）將同柱上的 $n$ 個圓盤移到另一柱的最少步數 $T(n)$： $$T(0) = 0, \quad T(n) = 2T(n-1) + 1 \implies T(n) = 2^n - 1$$</p></li>
+<li><p>三柱河內塔（Tower of Hanoi）將同柱上的 $n$ 個圓盤移到另一柱的最少步數 $T(n)$（$n$ 為非負整數）。要移動最大的圓盤，先把上方 $n-1$ 個小圓盤搬到暫存柱，移動最大圓盤一次，再把小圓盤搬到目的柱。故對 $n\ge 1$： $$T(0) = 0, \quad T(n) = 2T(n-1) + 1 \implies T(n) = 2^n - 1$$</p></li>
 <li><p>阿克曼函數（Ackermann function）標準定義（$m, n \ge 0$ 為非負整數）： $$A(m, n) = \begin{cases} n + 1 &amp; \text{if } m = 0 \\ A(m-1, 1) &amp; \text{if } m &gt; 0 \text{ and } n = 0 \\ A(m-1, A(m, n-1)) &amp; \text{if } m &gt; 0 \text{ and } n &gt; 0 \end{cases}$$</p>
 <ul>
 <li><p>必背展開速算式：</p>
@@ -1271,7 +1428,7 @@ struct Node* mergeSortedLists(struct Node* list1, struct Node* list2) {
 <li><p>$A(3, n) = 2^{n+3} - 3$（例如 $A(3, 1) = 13$，$A(3, 2) = 29$，$A(3, 3) = 61$）</p></li>
 </ul></li>
 </ul></li>
-<li><p>常見程式輸出順序規律：每次進入函式便列印時，輸出順序是呼叫樹的前序；在遞迴呼叫<strong>之後</strong>列印會依完成順序輸出。若每層只呼叫下一層一次，完成順序就是進入順序的反向。例如正整數轉二進位可先呼叫 <code>f(n/2)</code>，回來再印 <code>n % 2</code>。</p></li>
+<li><p>常見程式輸出順序規律：每次進入函式便列印時，輸出順序是呼叫樹的前序；在遞迴呼叫<strong>之後</strong>列印會依完成順序輸出。若每層只呼叫下一層一次，完成順序就是進入順序的反向。例如令 <code>f(n)</code> 印出正整數 <code>n</code> 的二進位：<code>n &gt;= 2</code> 時先以整數除法呼叫 <code>f(n/2)</code>，回來再印 <code>n % 2</code>。<code>n=1</code> 時直接印 <code>1</code>。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="ds.basic.recursion-history" role="tabpanel" aria-labelledby="ds.basic.recursion-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="ds.basic.recursion-practice" role="tabpanel" aria-labelledby="ds.basic.recursion-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-ds.basic.recursion-1" data-solution-id="ds.basic.recursion-1">
   <h4>遞迴與遞迴程式追蹤</h4>
@@ -1368,7 +1525,8 @@ Q(a, b) &amp;= Q(a - b, b) + 1 \\
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="ds.hash.open_addressing-quick-tab" role="tab" aria-selected="true" aria-controls="ds.hash.open_addressing-quick" tabindex="0">速查</button><button type="button" class="btn" id="ds.hash.open_addressing-concept-tab" role="tab" aria-selected="false" aria-controls="ds.hash.open_addressing-concept" tabindex="-1">概念</button><button type="button" class="btn" id="ds.hash.open_addressing-history-tab" role="tab" aria-selected="false" aria-controls="ds.hash.open_addressing-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="ds.hash.open_addressing-practice-tab" role="tab" aria-selected="false" aria-controls="ds.hash.open_addressing-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="ds.hash.open_addressing-quick" role="tabpanel" aria-labelledby="ds.hash.open_addressing-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>模擬線性／平方／雙重雜湊依序插入</strong>　先寫出每個鍵的 $h_1(k)$（與雙重雜湊的 $h_2(k)$），注意索引從 $0$ 到 $m-1$ 且記得取 $\bmod m$；遇到佔用就依序代 $i = 1, 2, \dots$ 直到遇見空槽，若題目問「搜尋不存在鍵值的探查次數」，別忘記最後檢查到<strong>第一個空槽</strong>的那一次也算 $1$ 次探查。</p></li>
+<li><p><strong>模擬線性／平方／雙重雜湊依序插入</strong>　對鍵 $k$ 算出初始雜湊值 $h_1(k)$（雙重雜湊另算步長 $h_2(k)$）。以表長 $m$ 取餘數，依序代入探查索引 $i=0,\ldots,m-1$。遇到真空槽時可確認鍵不存在。允許刪除時先記下第一個墓碑，確認鍵不存在後優先使用該槽。耗盡 $m$ 次而仍無可用槽時回報插入失敗。搜尋遇到第一個真空槽時，該次探查也計入。</p></li>
+<li><p><strong>平方探查遇到重複槽位</strong>　以表長 $m=9$、初始槽 $0$ 為例，$i=0,\ldots,8$ 的平方偏移為 $0,1,4,0,7,7,0,4,1$。雖在 $i=3$ 再度遇到 $0$，$i=4$ 仍會抵達先前未查過的槽 $7$。因此先完成指定的探查範圍，勿在第一次遇到重複槽位時停止。</p></li>
 <li><p><strong>由最終雜湊表反推可能的插入順序</strong>　假設從空表只做插入。對表中每個在槽位 $p$ 的鍵 $k$，列出從 $h_1(k)$ 沿探查序列走到 $p$ 之間所有經過的槽位（不含 $p$ 本身）；若途中有空槽則表不可能由純插入形成，否則途經槽位上的鍵必定早於 $k$ 插入，依此畫出有向先後關係（拓樸排序）即可判斷哪些順序合法。</p></li>
 <li><p><strong>判斷雙重雜湊步長是否探查失敗</strong>　檢查 $\gcd(h_2(k), m)$ 是否等於 $1$；若 $h_2(k) \equiv 0 \pmod m$ 則永遠停在原地，若 $\gcd(h_2(k), m) = g &gt; 1$ 則只會循環造訪 $m/g$ 個槽位，若這 $m/g$ 個槽位均不可用，其他槽位即使空著也無法插入。</p></li>
 <li><p><strong>線性探查刪除後需搬移的鍵</strong>　標出被刪槽位 $d$，往後逐格檢查，遇原有空槽或掃完其餘槽位時停止；對每格 $j$ 上的鍵 $k$，算出原始位置 $r = h_1(k)$，若沿環狀方向從 $r$ 到 $j$ 會經過 $d$，就把 $k$ 搬到 $d$ 並更新 $d \leftarrow j$，繼續檢查下一格。</p></li>
@@ -1384,18 +1542,18 @@ Q(a, b) &amp;= Q(a - b, b) + 1 \\
 <li><p>開放定址（open addressing）是將所有鍵值直接儲存在雜湊表（hash table）陣列槽位內的碰撞處理方法，當目標槽位已被佔用時，依預定的探查序列（probe sequence）在表內尋找下一個空槽，因此負載因子（load factor）$\alpha = n/m$ 必定滿足 $\alpha \le 1$（$n$ 為鍵值個數，$m$ 為表長）。</p></li>
 <li><p>線性探查（linear probing）每次依固定步長（通常為 $1$）往後尋找，實作簡單且具良好快取區域性，但會產生嚴重的一次聚集（primary clustering）：連續被佔用的槽位越長，新鍵落入並延長該區塊的機率越高。</p></li>
 <li><p>平方探查（quadratic probing）以二次多項式遞增探查偏移量，消除了一次聚集，但具有相同初始雜湊值的鍵仍會沿相同探查路徑碰撞，稱為二次聚集（secondary clustering）；此外若參數與表長搭配不當，即使表未滿也可能找不到空槽。</p></li>
-<li><p>雙重雜湊（double hashing）使用第二個雜湊函數 $h_2(k)$ 作為每個鍵專屬的探查步長，可減少聚集，但初始槽與步長同時相等的鍵仍有相同探查序列（uniform hashing）。</p></li>
+<li><p>雙重雜湊（double hashing）使用第二個雜湊函數 $h_2(k)$ 決定鍵 $k$ 的探查步長。初始槽與步長都相同的鍵仍會走過同一個探查序列。</p></li>
 <li><p>開放定址的刪除操作不可直接將槽位清為空（EMPTY），否則會中斷其他曾在此處碰撞而往後探查的鍵之搜尋鏈；標準做法是標記為墓碑（DELETED / tombstone），搜尋遇墓碑繼續往下探查，插入遇墓碑可覆寫；在線性探查中亦可透過將後續受影響元素前移補洞來完成刪除。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>設 $m$ 為雜湊表長度、$k$ 為鍵，$h_1(k)$ 為主雜湊函數，$i = 0, 1, \dots, m-1$ 為探查次數索引：</p>
+<li><p>設 $m$ 為雜湊表長度、$k$ 為鍵，$h_1(k)$ 為主雜湊函數值，$h(k,i)$ 為第 $i+1$ 次探查的槽位（$i$ 由 $0$ 到 $m-1$），$\bmod m$ 取 $0$ 到 $m-1$ 之間的餘數。$c,c_1,c_2$ 為各探查方法選定的整數常數。</p>
 <ul>
 <li><p>線性探查：$h(k, i) = (h_1(k) + c \cdot i) \bmod m$（常見 $c = 1$）。</p></li>
 <li><p>平方探查：$h(k, i) = (h_1(k) + c_1 i + c_2 i^2) \bmod m$（常見 $h(k, i) = (h_1(k) + i^2) \bmod m$）。若 $m$ 為奇質數、表中無墓碑且 $h(k,i) = (h_1(k) + i^2) \bmod m$，當 $\alpha &lt; 0.5$（空槽多於表長的一半）時保證前 $\lceil m/2 \rceil$ 次探查兩兩相異而必能找到空槽。</p></li>
 <li><p>雙重雜湊：$h(k, i) = (h_1(k) + i \cdot h_2(k)) \bmod m$。</p></li>
 </ul></li>
-<li><p>雙重雜湊走遍全部 $m$ 個槽位的充要條件：對任意鍵 $k$，步長 $h_2(k)$ 必須與表長 $m$ 互質，即 $$\gcd(h_2(k), m) = 1 \qquad (m\ge 2)$$ 實務上常選 $m$ 為質數並令 $h_2(k) = R - (k \bmod R)$（$R &lt; m$ 為質數），或選 $m = 2^p$ 且令 $h_2(k)$ 恆為奇數。</p></li>
+<li><p>雙重雜湊走遍全部 $m$ 個槽位的充要條件：對任意鍵 $k$，步長 $h_2(k)$ 必須與表長 $m$ 互質，即 $$\gcd(h_2(k), m) = 1 \qquad (m\ge 2)$$ 其中 $\gcd$ 為最大公因數。整數鍵常搭配質數表長 $m$，取 $h_2(k) = R - (k \bmod R)$（$R &lt; m$ 為質數），或取整數 $p\ge 1$ 並設 $m = 2^p$，令 $h_2(k)$ 恆為奇數。</p></li>
 <li><p>無刪除、每個鍵的探查序列為獨立均勻的槽位排列時，開放定址的期望探查次數上界（設 $0 &lt; \alpha = n/m &lt; 1$，成功搜尋對已存鍵均勻取樣）：</p>
 <ul>
 <li><p>不成功搜尋（或插入）：至多 $\frac{1}{1-\alpha}$。</p></li>
@@ -1465,8 +1623,8 @@ Q(a, b) &amp;= Q(a - b, b) + 1 \\
 <ul>
 <li><p><strong>由圖或相鄰矩陣／相鄰串列求 BFS 與 DFS 走訪序列及生成樹</strong>　先確認鄰居挑選規則（通常為字母序或小編號優先）。BFS 維護佇列，每次從佇列前端取頂點，將所有未標記鄰居依序標記並加入佇列、同時把該邊加入 BFS 樹；DFS 從當前頂點立刻挑最小未訪鄰居深入（記下發現次序與樹邊），走到無未訪鄰居才回溯。</p></li>
 <li><p><strong>數出有向圖 DFS 的樹邊與回邊數量</strong>　按規定順序模擬 DFS 並標記每個頂點的狀態（白＝未訪、灰＝在遞迴堆疊中、黑＝已完成）；走遍每個頂點的所有出邊，連向白點者計為樹邊並遞迴進入，連向灰點者計為回邊，連向黑點者依發現時間比較判為前向邊或交叉邊。</p></li>
-<li><p><strong>判定起點能否到達所有頂點或求棋盤連通區塊（如圍棋氣數）</strong>　從起點執行一次 BFS 或 DFS，統計拜訪到的頂點總數是否等於 $|V|$（時間 $O(|V|+|E|)$）；在網格／棋盤題中，將相鄰四方向視為邊，把同色棋子作為走訪節點、遇見相鄰空點時加入去重集合計數即可求得氣數。</p></li>
-<li><p><strong>求連通元件數與最少補邊數</strong>　在相鄰矩陣或相鄰串列上重複從未訪頂點做 BFS／DFS 記錄元件數 $c$；無向圖至少需加 $c - 1$ 條邊（將 $c$ 個元件串成一棵樹）才能使全圖連通。</p></li>
+<li><p><strong>判定起點能否到達所有頂點或求棋盤連通區塊（如圍棋氣數）</strong>　從起點執行一次 BFS 或 DFS，統計拜訪到的頂點總數是否等於頂點數 $\lvert V\rvert$。以相鄰串列表示時，全圖走訪的時間上界為 $O(\lvert V\rvert+\lvert E\rvert)$，其中 $\lvert E\rvert$ 為邊數；在網格／棋盤題中，將相鄰四方向視為邊，把同色棋子作為走訪節點、遇見相鄰空點時加入去重集合計數即可求得氣數。</p></li>
+<li><p><strong>求連通元件數與最少補邊數</strong>　在相鄰矩陣或相鄰串列上重複從未訪頂點做 BFS／DFS 記錄元件數 $c$；非空無向圖至少需加 $c - 1$ 條跨元件的邊（將 $c$ 個元件串成一棵樹）才能使全圖連通。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
@@ -1476,12 +1634,13 @@ Q(a, b) &amp;= Q(a - b, b) + 1 \\
 <li><p>單次走訪可達性（reachability）和全圖走訪的差別在：從單一起點 $s$ 執行一次 BFS 或 DFS 僅會探索 $s$ 所在的連通元件（或 $s$ 可達的有向子圖）；欲分類全圖所有邊或求連通元件總數，外層需再加一層迴圈，對每個尚未拜訪的頂點重新啟動走訪。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="ds.graph.traversal-concept" role="tabpanel" aria-labelledby="ds.graph.traversal-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p>廣度優先搜尋（Breadth-First Search，BFS）使用佇列（queue）由起點逐層向外擴展，依距離起點的邊數由小到大拜訪所有可達頂點；在無權重圖（或所有邊權皆為同一正常數）中，BFS 樹所記錄的路徑即為單源最短路徑。</p></li>
+<li><p>廣度優先搜尋（Breadth-First Search，BFS）使用佇列（queue）由起點逐層向外擴展。起點距離為 $0$，每個新鄰居在第一次加入佇列時便記為已發現，距離設為當前頂點距離加 $1$，並記下當前頂點為前驅。頂點依最短距離的邊數由小到大被取出；在無權重圖（或所有邊權皆為同一正常數）中，BFS 樹所記錄的路徑即為單源最短路徑。</p></li>
 <li><p>深度優先搜尋（Depth-First Search，DFS）使用遞迴呼叫堆疊或顯式堆疊（stack）沿未拜訪鄰居不斷深入，直到無路可走再回溯；DFS 對二元樹的走訪對應前序走訪（若記錄離開順序則對應後序走訪）。</p></li>
-<li><p>無論 BFS 或 DFS，只要確保每個頂點只展開一次並檢查其所有相鄰邊，完整走訪以相鄰串列（adjacency list）表示的圖時，時間複雜度為 $O(|V| + |E|)$，以相鄰矩陣（adjacency matrix）表示圖時則因每頂點須掃描整列而為 $O(|V|^2)$，其中 $|V|$ 為頂點數、$|E|$ 為邊數。</p></li>
+<li><p>無論 BFS 或 DFS，只要確保每個頂點只展開一次並檢查其所有相鄰邊，完整走訪以相鄰串列（adjacency list）表示的圖時，時間複雜度為 $O(|V| + |E|)$，以相鄰矩陣（adjacency matrix）表示圖時則因每頂點須掃描整列而為 $O(|V|^2)$，其中 $V$ 為頂點集合、$E$ 為邊集合，$\lvert V\rvert$ 與 $\lvert E\rvert$ 分別為其大小。</p></li>
 <li><p>無向圖的連通元件（connected component）是極大連通子圖（maximal connected subgraph）；對未拜訪頂點反覆啟動 BFS 或 DFS，啟動的次數即等於連通元件個數 $c$。非空無向圖要連成一個元件，最少須補 $c-1$ 條邊。</p></li>
-<li><p>對有向圖進行 DFS 時，所有邊依時間戳記（發現時間 $d[u]$ 與完成時間 $f[u]$）可完整分為四類：樹邊（tree edge）、回邊（back edge，指向祖先）、前向邊（forward edge，指向後代的非樹邊）與交叉邊（cross edge）；無向圖的 DFS 僅會出現樹邊與回邊，絕無前向邊與交叉邊。</p></li>
+<li><p>對有向圖進行 DFS 時，所有邊依時間戳記（在 DFS 的事件計數器上，$d[u]$ 是頂點 $u$ 剛被發現的時間戳記，$f[u]$ 是完成其所有出邊檢查並離開時的時間戳記）可完整分為四類：樹邊（tree edge）、回邊（back edge，指向祖先）、前向邊（forward edge，指向後代的非樹邊）與交叉邊（cross edge）；無向圖的 DFS 將每條無向邊視為一條邊分類，只有樹邊與回邊。</p></li>
 </ul>
+<figure class="concept-figure"><h5>廣度優先搜尋的佇列</h5><div class="concept-trace"><div class="controls-bar trace-controls" hidden><button type="button" class="btn" data-trace-previous>上一步</button><button type="button" class="btn btn-step" data-trace-next>下一步</button><button type="button" class="btn" data-trace-reset>重設</button></div><p class="trace-status" role="status" hidden></p><div class="trace-step" data-trace-step="1"><p class="trace-description">將起點 A 入列，距離設為 0。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node active" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node " style="left:28.61%;top:50.00%">B</span><span class="drawing-label node " style="left:71.39%;top:50.00%">C</span><span class="drawing-label node " style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> A　<strong>已展開</strong> 無</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>—／—</dd></div><div><dt>C</dt><dd>—／—</dd></div><div><dt>D</dt><dd>—／—</dd></div></dl></div><div class="trace-step" data-trace-step="2"><p class="trace-description">取出並展開 A，依序加入 B、C。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node active" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node queued" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node " style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> B → C　<strong>已展開</strong> A</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>—／—</dd></div></dl></div><div class="trace-step" data-trace-step="3"><p class="trace-description">取出並展開 B，依序加入 D。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node visited" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node active" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node queued" style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> C → D　<strong>已展開</strong> A、B</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>2／B</dd></div></dl></div><div class="trace-step" data-trace-step="4"><p class="trace-description">取出並展開 C，沒有發現新頂點。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node visited" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node visited" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node active" style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> D　<strong>已展開</strong> A、B、C</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>2／B</dd></div></dl></div><div class="trace-step" data-trace-step="5"><p class="trace-description">取出並展開 D，沒有發現新頂點。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node visited" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node visited" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node visited" style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> 空　<strong>已展開</strong> A、B、C、D</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>2／B</dd></div></dl></div></div><figcaption>以 A 為起點，鄰點依字母排序。藍色是佇列首端，淺底是其餘已排隊頂點；外框標出已展開頂點。第一次入列時就記下距離與前驅，所以從 C 再看到 D 時會跳過。圖中的距離以邊數計算。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>BFS 與 DFS 性質比較表（深度優先搜尋採遞迴或每格記錄下一鄰居的堆疊，設 $|V|$ 為頂點數，$|E|$ 為邊數）：</p></li>
@@ -1489,7 +1648,7 @@ Q(a, b) &amp;= Q(a - b, b) + 1 \\
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">項目</th><th scope="col">廣度優先搜尋（BFS）</th><th scope="col">深度優先搜尋（DFS）</th></tr></thead><tbody><tr><td>輔助資料結構</td><td>佇列（先進先出）</td><td>堆疊（後進先出）或遞迴</td></tr><tr><td>時間複雜度（相鄰串列／矩陣）</td><td>$O(\lvert V\rvert+\lvert E\rvert)$／$O(\lvert V\rvert^2)$</td><td>$O(\lvert V\rvert+\lvert E\rvert)$／$O(\lvert V\rvert^2)$</td></tr><tr><td>額外空間複雜度</td><td>$O(\lvert V\rvert)$</td><td>$O(\lvert V\rvert)$</td></tr><tr><td>生成樹邊數（連通圖）</td><td>$\lvert V\rvert - 1$</td><td>$\lvert V\rvert - 1$</td></tr><tr><td>無權圖最短路徑</td><td>保證求得</td><td>不保證</td></tr><tr><td>連通元件個數 $c$ 最少補邊數</td><td>$c - 1$</td><td>$c - 1$</td></tr></tbody></table></div>
 <ul>
 <li><p>有向圖 BFS 距離性質：令 $d[v]$ 為起點 $s$ 到 $v$ 的 BFS 最短距離（邊數），則對任意有向邊 $(u, v) \in E$（若 $u$ 可達），必滿足三角不等式 $$d[v] \le d[u] + 1$$ 若為無向圖，則可達區域中任意邊 $\{u, v\}$ 的兩端層數差至多為 $1$，即 $|d[u] - d[v]| \le 1$（同層邊代表必存在奇數長度的環）。</p></li>
-<li><p>有向圖 DFS 邊分類判定（括號定理）：對邊 $(u, v)$，當探索到 $v$ 時：</p>
+<li><p>有向圖 DFS 邊分類判定（括號定理）：對邊 $(u, v)$，當從 $u$ 檢查這條邊時：</p>
 <ul>
 <li><p>$v$ 尚未發現（白色）：<strong>樹邊</strong>。</p></li>
 <li><p>$v$ 已發現但未完成（灰色，若 $u\ne v$ 則 $d[v] &lt; d[u] &lt; f[u] &lt; f[v]$）：<strong>回邊</strong>（有向圖含環若且唯若 DFS 存在回邊）。</p></li>
@@ -1624,7 +1783,7 @@ Output: 依深度優先順序走訪所有由 s 可達的頂點
 <ul>
 <li><p><strong>依序插入鍵值模擬紅黑樹（並求紅節點鍵值和或最終樹形）</strong>　空樹插第一個鍵著黑；後續每個新鍵依 BST 規則插入並著紅；若父為黑直接結束；若父為紅則看叔父顏色——叔父紅就「父叔改黑、祖改紅、指標移到祖父重檢（若到根則根改黑）」，叔父黑（含 NIL 視為黑）就看父節點和新節點是否在同側。同側在祖父單旋，異側先在父親旋轉再在祖父旋轉。新的子樹根改黑，原祖父改紅。</p></li>
 <li><p><strong>判斷一棵樹是否為合法紅黑樹或構造非 AVL 的紅黑樹</strong>　查鍵值是否符合二元搜尋樹順序，確認根與 NIL 為黑色，各內部節點已著色。再逐節點確認無紅紅相鄰及左右路徑的黑高一致；欲構造合法紅黑樹但非 AVL 樹的最小例子，可取 $6$ 個內部節點：根為黑、左子為黑（高 $1$）、右子為紅並接兩個黑子節點、其中一個黑子節點再接一個紅葉節點（右子樹高 $3$），各路徑黑高皆相同但根節點左右高度差為 $2 &gt; 1$。</p></li>
-<li><p><strong>由節點數或黑高估高度</strong>　以根的黑高 $b$ 寫出最少內部節點數 $2^b-1$，用紅節點不可相鄰得到 $h\le 2b$。若題目要找精確極值，再畫出候選最長路徑，逐層補齊另一側的黑高並驗算總節點數。</p></li>
+<li><p><strong>由節點數或黑高估高度</strong>　設根的黑高為 $b$（往下數黑節點，排除根、計入外部空節點 NIL），樹高 $h$ 以根到最遠 NIL 的邊數計。最少內部節點數為 $2^b-1$，用紅節點不可相鄰得到 $h\le 2b$。若題目要找精確極值，再畫出候選最長路徑，逐層補齊另一側的黑高並驗算總節點數。</p></li>
 <li><p><strong>比較紅黑樹與雜湊表</strong>　回答紅黑樹的優點時聚焦於三點——最壞情況保證 $O(\log n)$（雜湊表最壞 $O(n)$）、維持鍵值有序故支援範圍查詢／前驅後繼／排序輸出、不需隨負載因子重新雜湊（rehash）配置大塊連續記憶體。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -1638,7 +1797,7 @@ Output: 依深度優先順序走訪所有由 s 可達的頂點
 <li><p>紅黑樹（red-black tree）是透過節點著色維持近似平衡的自平衡二元搜尋樹（Binary Search Tree，BST），定義為滿足五條紅黑性質的二元搜尋樹：(1) 每個節點非紅即黑；(2) 根節點必為黑色；(3) 每個外部空節點（NIL）皆為黑色；(4) 紅節點的兩個子節點必為黑色（不存在相鄰的紅－紅父子節點）；(5) 從任一節點到其所有後代 NIL 節點的任何簡單路徑上，所含黑節點數皆相同（稱為黑高 black-height）。</p></li>
 <li><p>由紅黑性質保證從根到最深 NIL 的路徑長度不超過到最淺 NIL 的路徑長度的兩倍，因此樹高必為 $O(\log n)$，搜尋、插入與刪除的最壞時間複雜度皆為 $O(\log n)$（$n$ 為內部節點數）。</p></li>
 <li><p>插入新鍵時一律先將新節點著為<strong>紅色</strong>（避免破壞所有路徑黑高一致的性質），再依叔父節點（uncle）顏色修正可能出現的紅－紅違規：叔父為紅則重新著色並將問題上推兩層至祖父；叔父為黑則進行至多 $2$ 次旋轉（單旋或雙旋）並變色即可立即結束。</p></li>
-<li><p>紅黑樹與 $(2, 4)$ 樹（即 2-3-4 樹）具結構對應關係：將紅黑樹中每個紅節點往上併入其黑色父節點，即得到<strong>唯一</strong>一棵 $(2, 4)$ 樹；反之，給定一棵 $(2, 4)$ 樹時，3-節點（含 $2$ 個鍵）可選擇左鍵為紅或右鍵為紅，故可能對應<strong>多棵</strong>不同的紅黑樹。</p></li>
+<li><p>紅黑樹與 $(2,4)$ 樹（即 2-3-4 樹，內部節點可有 $2$、$3$ 或 $4$ 個子節點）具結構對應關係。將每個紅節點往上併入其黑色父節點，即得到唯一一棵 $(2,4)$ 樹。反向展開時，3-節點含 $2$ 個鍵，可讓較小鍵成為紅色左子，或讓較大鍵成為紅色右子，因此可能有多棵對應的紅黑樹。</p></li>
 <li><p>紅黑樹的子樹未必直接符合「根為黑色」的紅黑樹定義（因該子樹根可能為紅色），但在將子樹根強制改黑或檢視其餘性質時仍保有合法黑高與無雙紅結構；若單純問「紅黑樹的任意子樹是否必為紅黑樹」，答案為否（根可能為紅）。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
@@ -1648,7 +1807,7 @@ Output: 依深度優先順序走訪所有由 s 可達的頂點
 <li><p>以 $x$ 為根的子樹至少包含 $2^{bh(x)} - 1$ 個內部節點。</p></li>
 <li><p>由於路徑上紅節點不可相鄰，根節點黑高 $bh(\text{root}) \ge h / 2$，故 $n \ge 2^{h/2} - 1$，導出紅黑樹高度上界： $$h \le 2 \log_2(n + 1)$$</p></li>
 </ul></li>
-<li><p>紅黑樹插入修正總結（設新節點為 $z$ 著紅，父為 $p$ 亦紅，祖父為 $g$ 必黑，叔父為 $u$）：</p></li>
+<li><p>紅黑樹插入修正總結。設 $z$ 為目前要檢查的紅節點（起初是新插入的節點），$p$ 為其紅色父節點，$g$ 為黑色祖父；$u$ 是 $p$ 的兄弟節點，若無則視為黑色的 NIL。</p></li>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">情況</th><th scope="col">條件</th><th scope="col">操作</th><th scope="col">是否可能繼續向上傳播</th></tr></thead><tbody><tr><td>情況一</td><td>叔父 $u$ 為紅色</td><td>$p, u$ 改黑，$g$ 改紅，令 $z \leftarrow g$ 繼續檢查（根最後強制改黑）</td><td>是（至多 $O(\log n)$ 次變色）</td></tr><tr><td>情況二</td><td>叔父 $u$ 為黑色，且 $z$ 位於外側（同側）</td><td>對 $g$ 做單旋轉，並將旋轉後的新子樹根（$p$）改黑、原 $g$ 改紅</td><td>否（立刻完成）</td></tr><tr><td>情況三</td><td>叔父 $u$ 為黑色，且 $z$ 位於內側（折線）</td><td>先對 $p$ 單旋轉轉為外側型態，再對 $g$ 單旋轉，並將新子樹根（$z$）改黑、原 $g$ 改紅</td><td>否（立刻完成）</td></tr></tbody></table></div>
 <ul>
@@ -1817,7 +1976,7 @@ Output: 依深度優先順序走訪所有由 s 可達的頂點
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="ds.tree.avl-quick-tab" role="tab" aria-selected="true" aria-controls="ds.tree.avl-quick" tabindex="0">速查</button><button type="button" class="btn" id="ds.tree.avl-concept-tab" role="tab" aria-selected="false" aria-controls="ds.tree.avl-concept" tabindex="-1">概念</button><button type="button" class="btn" id="ds.tree.avl-history-tab" role="tab" aria-selected="false" aria-controls="ds.tree.avl-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="ds.tree.avl-practice-tab" role="tab" aria-selected="false" aria-controls="ds.tree.avl-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="ds.tree.avl-quick" role="tabpanel" aria-labelledby="ds.tree.avl-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>依序插入鍵值並畫出 AVL 樹（或求陣列表示／後序走訪）</strong>　每插入一個鍵就從新葉節點往上回溯更新各祖先高度並算 $BF$；停在<strong>第一個</strong> $|BF|=2$ 的節點，看往下兩步往左或往右判出 LL/RR/LR/RL；速記「三節點重構法」：取出涉入的 $A, B, C$ 三節點依鍵值排序 $x &lt; y &lt; z$，一律令中間值 $y$ 為新子樹根、$x$ 為左子、$z$ 為右子，再將原本附掛在三者上的四棵子樹由小到大依序掛到 $x$ 左、$x$ 右、$z$ 左、$z$ 右。</p></li>
+<li><p><strong>依序插入鍵值並畫出 AVL 樹（或求陣列表示／後序走訪）</strong>　從新葉節點往上更新祖先高度。平衡因子 $BF=h_L-h_R$，其中 $h_L,h_R$ 為左右子樹高度。停在第一個 $\lvert BF\rvert=2$ 的節點，沿插入路徑往下看兩步，判別左左（LL）、右右（RR）、左右（LR）或右左（RL）。將這三級節點的鍵依序排成 $x&lt;y&lt;z$，令 $y$ 為新根、$x$ 為左子、$z$ 為右子，四棵子樹按鍵值由小到大接到 $x$ 左、$x$ 右、$z$ 左、$z$ 右。例如依序插入 $30,10,20$ 時，$30$ 的左子為 $10$，$20$ 落在 $10$ 的右側，故先對 $10$ 左旋再對 $30$ 右旋，得到根 $20$、左子 $10$、右子 $30$。</p></li>
 <li><p><strong>模擬 AVL 樹刪除並重平衡</strong>　先按 BST 規則刪除（雙子節點用題目指定的中序前驅或後繼替換），從實際被移除節點的父節點開始一路檢查到根；每遇 $|BF|=2$ 就看較高子節點 $B$ 的 $BF$ 符號決定單旋（同號或 $0$）或雙旋（異號），若子樹高度仍低於刪除前，繼續向上檢查。高度恢復時即可停止。</p></li>
 <li><p><strong>求給定節點數 $n$ 的可能高度範圍</strong>　先用單節點高 $1$ 的層數定義計算。最小高度由完滿樹上限 $2^h - 1 \ge n$ 求得，最大高度由最少節點數表 $N(h) = F_{h+2} - 1 \le n$（$1, 2, 4, 7, 12, 20, 33, 54, \dots$）查出滿足不等式的最大整數 $h$。若題目採邊數，將兩個答案各減 $1$。</p></li>
 <li><p><strong>辨認圖形是否為合法 AVL 樹</strong>　先由底向上標出每個節點的高度並核對所有節點 $|h_L - h_R| \le 1$；再快速做一次中序走訪確認數值是否嚴格遞增，兩關都通過才是合法 AVL 樹。</p></li>
@@ -1836,14 +1995,15 @@ Output: 依深度優先順序走訪所有由 s 可達的頂點
 <li><p>刪除節點時先依一般 BST 規則刪除，再由被刪節點的父節點一路向上檢查平衡因子並執行旋轉；與插入不同，刪除旋轉後該子樹高度可能減少 $1$，進而造成上層祖先相繼失衡，因此<strong>刪除最多可能需要 $O(\log n)$ 次旋轉</strong>。</p></li>
 <li><p>固定高度下具有最少節點數的 AVL 樹稱為費氏樹（Fibonacci tree），其左右子樹高度相差 $1$ 且自身亦為最少節點 AVL 樹，藉此可推得 AVL 樹高度的精確上界與給定節點數的可能高度範圍。</p></li>
 </ul>
+<figure class="concept-figure"><h5>AVL 左右雙旋轉</h5><div class="concept-trace"><div class="controls-bar trace-controls" hidden><button type="button" class="btn" data-trace-previous>上一步</button><button type="button" class="btn btn-step" data-trace-next>下一步</button><button type="button" class="btn" data-trace-reset>重設</button></div><p class="trace-status" role="status" hidden></p><div class="trace-step" data-trace-step="1"><p class="trace-description">插入 20 後，30 的左子樹較高 2 層，左子節點 10 又向右偏。</p><div class="concept-drawing" role="img" aria-label="插入 20 後，30 的左子樹較高 2 層，左子節點 10 又向右偏。"><span class="drawing-line " style="left:55.23%;top:18.14%;width:23.17%;transform:rotate(149.22deg)"></span><span class="drawing-line " style="left:34.25%;top:51.54%;width:14.58%;transform:rotate(55.91deg)"></span><span class="drawing-label node active" style="left:58.33%;top:14.44%">30</span><span class="drawing-label node " style="left:32.22%;top:45.56%">10</span><span class="drawing-label node " style="left:44.44%;top:81.67%">20</span></div><p class="trace-readout">中序順序 <strong>10 → 20 → 30</strong></p></div><div class="trace-step" data-trace-step="2"><p class="trace-description">先對左子節點 10 左旋，20 接替 10，10 成為 20 的左子節點。</p><div class="concept-drawing" role="img" aria-label="先對左子節點 10 左旋，20 接替 10，10 成為 20 的左子節點。"><span class="drawing-line " style="left:59.96%;top:18.96%;width:17.68%;transform:rotate(141.34deg)"></span><span class="drawing-line " style="left:40.65%;top:50.40%;width:19.72%;transform:rotate(137.92deg)"></span><span class="drawing-label node " style="left:62.78%;top:14.44%">30</span><span class="drawing-label node active" style="left:43.33%;top:45.56%">20</span><span class="drawing-label node " style="left:23.33%;top:81.67%">10</span></div><p class="trace-readout">中序順序 <strong>10 → 20 → 30</strong></p></div><div class="trace-step" data-trace-step="3"><p class="trace-description">再對 30 右旋，20 成為根，左右子節點分別是 10 與 30。</p><div class="concept-drawing" role="img" aria-label="再對 30 右旋，20 成為根，左右子節點分別是 10 與 30。"><span class="drawing-line " style="left:47.33%;top:35.42%;width:22.86%;transform:rotate(137.62deg)"></span><span class="drawing-line " style="left:52.67%;top:35.42%;width:22.86%;transform:rotate(42.38deg)"></span><span class="drawing-label node active" style="left:50.00%;top:30.56%">20</span><span class="drawing-label node " style="left:27.78%;top:71.11%">10</span><span class="drawing-label node " style="left:72.22%;top:71.11%">30</span></div><p class="trace-readout">中序順序 <strong>10 → 20 → 30</strong></p></div></div><figcaption>依序插入 30、10、20。每一步都可沿左子樹、根、右子樹讀出圖下的中序順序。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>高度為 $h$ 的 AVL 樹最少節點數 $N(h)$ 遞迴式（此處定義空樹高度為 $0$、單節點樹高度為 $1$，亦即 $h$ 代表層數）： $$N(0) = 0, \quad N(1) = 1, \quad N(2) = 2, \quad N(h) = N(h-1) + N(h-2) + 1 = F_{h+2} - 1$$ 其中 $F_k$ 為費氏數列（$F_1=1, F_2=1, F_3=2, F_4=3, F_5=5, F_6=8, F_7=13, \dots$）；因此前幾層最少節點數依序為 $N(1)=1, N(2)=2, N(3)=4, N(4)=7, N(5)=12, N(6)=20, N(7)=33$。</p>
+<li><p>高度為 $h$ 的 AVL 樹最少節點數 $N(h)$ 遞迴式（此處定義空樹高度為 $0$、單節點樹高度為 $1$，亦即 $h$ 代表層數）： $$N(0)=0,\quad N(1)=1,\quad N(h)=1+N(h-1)+N(h-2)\quad (h\ge 2).$$ 最少節點的結構含一個根及高度 $h-1$、$h-2$ 的兩棵最小子樹。令 $F_k$ 為從 $F_1=F_2=1$ 起算的費氏數列，$N(h)+1$ 滿足同一遞迴式且初值為 $F_2,F_3$，所以 $N(h)=F_{h+2}-1$。前幾層最少節點數為 $1,2,4,7,12,20,33$。</p>
 <ul>
 <li><p>若題目定義單節點樹高度為 $0$（邊數定義，空樹高度 $-1$），則高度 $h&#x27;$ 的最少節點數為 $N&#x27;(h&#x27;) = F_{h&#x27;+3} - 1$（即 $N&#x27;(0)=1, N&#x27;(1)=2, N&#x27;(2)=4, N&#x27;(3)=7, N&#x27;(4)=12$）。</p></li>
 </ul></li>
 <li><p>採層數時，$n\ge 1$ 個節點的最小高度為 $\lfloor\log_2 n\rfloor+1$，最大高度是滿足 $N(h)\le n$ 的最大整數 $h$。採邊數時，兩個結果各減 $1$。</p></li>
-<li><p>AVL 樹四種旋轉整理（以最低失衡節點 $A$ 及其較高子節點 $B$、關鍵孫節點 $C$ 標記）：</p></li>
+<li><p>AVL 樹四種旋轉整理。$A$ 是沿更新路徑向上找到的最低失衡節點，$B$ 是 $A$ 較高的子節點。$C$ 指失衡型態第二步所走的子節點，例如 LR 的 $C$ 是 $B$ 的右子。LL、RR 單旋時，$B$ 靠外的子樹留在原側。</p></li>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">型態</th><th scope="col">失衡特徵</th><th scope="col">旋轉操作</th><th scope="col">旋轉後新子樹根</th></tr></thead><tbody><tr><td>LL</td><td>$BF(A)=+2,\; BF(B) \ge 0$</td><td>對 $A$ 做右單旋（Right Rotate）</td><td>$B$（左 $C$、右 $A$）</td></tr><tr><td>RR</td><td>$BF(A)=-2,\; BF(B) \le 0$</td><td>對 $A$ 做左單旋（Left Rotate）</td><td>$B$（左 $A$、右 $C$）</td></tr><tr><td>LR</td><td>$BF(A)=+2,\; BF(B) = -1$</td><td>先對 $B$ 左旋，再對 $A$ 右旋</td><td>$C$（左 $B$、右 $A$）</td></tr><tr><td>RL</td><td>$BF(A)=-2,\; BF(B) = +1$</td><td>先對 $B$ 右旋，再對 $A$ 左旋</td><td>$C$（左 $A$、右 $B$）</td></tr></tbody></table></div>
 <ul>
@@ -2711,6 +2871,36 @@ function el(tag, value, className) {
   });
   updateRanking();
   followLink();
+})();
+
+(() => {
+  for (const trace of document.querySelectorAll('.concept-trace')) {
+    const controls = trace.querySelector('.trace-controls');
+    const previous = controls.querySelector('[data-trace-previous]');
+    const next = controls.querySelector('[data-trace-next]');
+    const status = trace.querySelector('.trace-status');
+    const steps = [...trace.querySelectorAll('.trace-step')];
+    let current = 0;
+
+    function show(index) {
+      if (index < 0 || index >= steps.length) return;
+      steps[current].hidden = true;
+      current = index;
+      steps[current].hidden = false;
+      const description = steps[current].querySelector('.trace-description').textContent;
+      status.textContent = `第 ${current + 1}／${steps.length} 步。${description}`;
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.setAttribute('aria-disabled', String(current === steps.length - 1));
+    }
+
+    for (const step of steps) step.hidden = true;
+    trace.classList.add('is-stepped');
+    show(0);
+    controls.hidden = status.hidden = false;
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    controls.querySelector('[data-trace-reset]').addEventListener('click', () => show(0));
+  }
 })();
 </script>
 </body>

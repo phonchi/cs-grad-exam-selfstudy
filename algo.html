@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -423,12 +558,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>最短路徑樹和最小生成樹的差別在：最短路徑樹是從單一源點 $s$ 出發使 $s$ 到每點距離最小（有向或無向皆定義），總邊權未必最小；最小生成樹則是使整棵樹的總邊權最小，樹上兩點路徑未必是最短路徑。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.graph.sssp-concept" role="tabpanel" aria-labelledby="algo.graph.sssp-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>在 $G=(V,E)$ 中，$V$ 為頂點集合，$E$ 為邊集合。$w(u,v)$ 是邊權，$d[v]$ 是目前找到的距離估計；尚未找到從源點到 $v$ 的路時，記作 $+\infty$。</p></li>
 <li><p>單源最短路徑（Single-Source Shortest Paths，SSSP）問題是在帶權重圖 $G=(V, E)$ 上，求從指定源點 $s \in V$ 到所有其餘頂點的最短路徑權重 $\delta(s, v)$；所有演算法皆基於鬆弛（relaxation）操作與三角不等式 $\delta(s, v) \le \delta(s, u) + w(u, v)$，其中 $w(u, v)$ 為邊 $(u, v)$ 之權重。</p></li>
 <li><p>最短路徑具有最佳子結構（optimal substructure）：若 $p = \langle v_0, v_1, \dots, v_k \rangle$ 為 $v_0$ 到 $v_k$ 的最短路徑，則其中任一子路徑亦為對應端點間的最短路徑；但若圖中存在從源點 $s$ 可達的負權環（negative-weight cycle），則經該環可達的所有頂點皆無定義的最短路徑（距離為 $-\infty$）。</p></li>
 <li><p>Dijkstra 演算法採貪婪策略，每次從尚未確定距離的頂點中選出當前估計距離 $d[u]$ 最小者並鬆弛其所有出邊；僅在<strong>所有邊權重非負</strong>（$w(u, v) \ge 0$）時保證正確，因為已選出的頂點距離不會再被後續邊降低。</p></li>
 <li><p>Bellman-Ford 演算法允許負權邊並能偵測從源點可達的負權環：因無負環的最短簡單路徑至多包含 $|V| - 1$ 條邊，執行 $|V| - 1$ 回合全邊鬆弛即可收斂；第 $|V|$ 回合若仍有邊可鬆弛，代表存在從 $s$ 可達的負權環。</p></li>
 <li><p>有向無環圖（Directed Acyclic Graph，DAG）即使含負權邊也不可能存在負權環，只需先做一次拓樸排序（topological sort），再依拓樸順序對每個頂點的出邊做一次鬆弛，即可在線性時間 $O(|V| + |E|)$ 內求出單源最短路徑。</p></li>
 </ul>
+<p class="concept-simulator"><a class="btn" href="#dijkstra">在 Dijkstra 模擬器逐步追蹤距離</a></p>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>邊 $(u, v)$ 的鬆弛操作：起點的估計距離設 $0$，其他點設 $+\infty$。若 $d[u]$ 有限且 $d[u]+w(u,v)&lt;d[v]$，則更新 $d[v] \leftarrow d[u] + w(u, v)$ 且記錄前驅 $\pi[v] \leftarrow u$。</p></li>
@@ -441,7 +578,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>同乘正數 $c &gt; 0$</strong>：任意路徑總權重皆同乘 $c$，最短路徑集合不變。</p></li>
 <li><p><strong>同加常數 $c &gt; 0$</strong>：含 $k$ 條邊的路徑總權重增加 $k \cdot c$，邊數較多的路徑懲罰較重，因此可能改變最短路徑（不可藉此消除負權邊後再跑 Dijkstra）。</p></li>
 </ul></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="algo.graph.sssp-history" role="tabpanel" aria-labelledby="algo.graph.sssp-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="algo.graph.sssp-practice" role="tabpanel" aria-labelledby="algo.graph.sssp-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　有向圖只有三條邊：$s\to a$ 權重 2、$s\to b$ 權重 5、$a\to b$ 權重 1。求從 $s$ 出發到各點的最短距離。邊權皆非負，可用 Dijkstra。</p></li>
+<li><p><strong>列式與推導</strong>　從 $(d[s],d[a],d[b])=(0,\infty,\infty)$ 開始。確定 $s$ 後更新成 $(0,2,5)$；下一個確定 $a$，經 $a$ 到 $b$ 的成本 $2+1=3&lt;5$，把 $d[b]$ 改成 3、前驅設為 $a$。</p></li>
+<li><p><strong>答案檢查</strong>　最後確定 $b$，三點距離依序為 $0,2,3$。到 $b$ 僅有直達與經 $a$ 兩條路，較小成本為 3。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="algo.graph.sssp-history" role="tabpanel" aria-labelledby="algo.graph.sssp-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="algo.graph.sssp-practice" role="tabpanel" aria-labelledby="algo.graph.sssp-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-algo.graph.sssp-1" data-solution-id="algo.graph.sssp-1">
   <h4>單源最短路徑（Dijkstra、Bellman-Ford、DAG）</h4>
   <p class="provenance">臺大 107 學年 · 題號 VI(b)(2) · 10 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf">原卷</a></p>
@@ -586,23 +729,31 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>遞迴樹「每層總和」和「葉層截斷」的差別在：不等分遞迴（如 $T(n/3) + T(2n/3) + n$）的遞迴樹左右深度不同，最淺葉深度約 $\log_3 n$，最深葉深度約 $\log_{3/2} n$；前 $\Theta(\log n)$ 層尚未抵達任何葉子，每層總成本為 $\Theta(n)$ 給出下界 $\Omega(n \log n)$，每層和不超過 $n$ 且最多 $\log_{3/2} n$ 層給出上界 $O(n \log n)$，合起來即得 $\Theta(n \log n)$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.analysis.recurrence-concept" role="tabpanel" aria-labelledby="algo.analysis.recurrence-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$T(n)$ 記規模為 $n$ 的一次呼叫所需的總成本。若每次分成 $a$ 個規模縮為原來 $1/b$ 的子問題，且 $f$ 表示該次呼叫的非遞迴成本，則展開遞迴樹時，根為第 $0$ 層，第 $i$ 層有 $a^i$ 個規模 $n/b^i$ 的子問題；整層的非遞迴成本為 $a^i f(n/b^i)$。</p></li>
 <li><p>分治演算法的執行時間通常表為遞迴式 $T(n) = a T(n/b) + f(n)$（$a \ge 1, b &gt; 1$），代表將規模 $n$ 的問題切分為 $a$ 個規模 $n/b$ 的子問題，並花費 $f(n)$ 時間進行分割與合併；求解遞迴式常見四大方法為主定理（Master Theorem）、遞迴樹法（recursion tree）、代換法（substitution method）與 Akra-Bazzi 定理。</p></li>
 <li><p>主定理的核心直覺是比較「葉節點總數造成的成本 $n^{\log_b a}$」與「根節點合併成本 $f(n)$」誰呈<strong>多項式等級</strong>主導：葉節點主導時由葉層決定，兩者同階（或相差對數次方）時各層貢獻累積乘上 $\log n$，根節點主導（且滿足規律性條件）時由根層決定。</p></li>
 <li><p>當遞迴式不符主定理格式（例如不等分子問題 $T(n) = T(n/3) + T(2n/3) + n$、根號縮減 $T(n) = 2T(\sqrt{n}) + \log n$、減法遞迴 $T(n) = T(n-1) + T(n-2) + c$，或落入主定理的空隙），應改用遞迴樹猜測漸近界、變數代換轉化，或在符合假設的不等分遞迴式中套用 Akra–Bazzi 定理。</p></li>
 <li><p>使用代換法做歸納證明時，歸納假設必須嚴格維持相同的常數 $c$，不可在展開後留下未消去的低階正項（如證明 $T(n) \le cn$ 卻推得 $T(n) \le cn + 1$）；常見修正技巧是從猜測上界<strong>減去一個低階項</strong>（例如改證 $T(n) \le cn - d$）。</p></li>
 </ul>
+<figure class="concept-figure"><h5>每一層花多少成本？</h5><div class="concept-drawing" role="img" aria-label="根節點成本 n，第二層兩個 n/2，第三層四個 n/4。每層成本皆為 n。"><span class="drawing-line " style="left:50.00%;top:15.00%;width:29.90%;transform:rotate(144.83deg)"></span><span class="drawing-line " style="left:50.00%;top:15.00%;width:29.90%;transform:rotate(35.17deg)"></span><span class="drawing-line " style="left:25.56%;top:49.44%;width:21.44%;transform:rotate(126.57deg)"></span><span class="drawing-line " style="left:25.56%;top:49.44%;width:21.44%;transform:rotate(53.43deg)"></span><span class="drawing-line " style="left:74.44%;top:49.44%;width:21.44%;transform:rotate(126.57deg)"></span><span class="drawing-line " style="left:74.44%;top:49.44%;width:21.44%;transform:rotate(53.43deg)"></span><span class="drawing-label node" style="left:50.00%;top:15.00%">n</span><span class="drawing-label node" style="left:25.56%;top:49.44%">n/2</span><span class="drawing-label node" style="left:74.44%;top:49.44%">n/2</span><span class="drawing-label node" style="left:12.78%;top:83.89%">n/4</span><span class="drawing-label node" style="left:38.33%;top:83.89%">n/4</span><span class="drawing-label node" style="left:61.67%;top:83.89%">n/4</span><span class="drawing-label node" style="left:87.22%;top:83.89%">n/4</span></div><figcaption>對 T(n) = 2T(n/2) + n，假設 n 是 2 的次方、T(1) = 1，圖上標出每個子問題當下的成本。第 i 層有 2ⁱ 個節點，每個節點花 n/2ⁱ，合計 n。連同葉層共有 log₂ n + 1 層。例如 n = 8 時，4 層共花 32。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>主定理（Master Theorem，含對數延伸版）：針對 $T(n) = aT(n/b) + f(n)$（$a\ge1,b&gt;1$ 為常數，$f(n)\ge0$，基底成本為 $\Theta(1)$，臨界指數為 $\log_b a$）：</p>
 <ol start="1">
 <li><p><strong>Case 1（葉層主導）</strong>：若存在常數 $\varepsilon &gt; 0$ 使 $f(n) = O(n^{\log_b a - \varepsilon})$，則 $$T(n) = \Theta(n^{\log_b a})$$</p></li>
-<li><p><strong>Case 2（各層平衡，延伸版）</strong>：若存在常數 $k \ge 0$ 使 $f(n) = \Theta(n^{\log_b a} \log^k n)$，則 $$T(n) = \Theta(n^{\log_b a} \log^{k+1} n)$$ （若 $k = -1$ 即 $f(n) = \Theta(n^{\log_b a} / \log n)$，以遞迴樹求和可得 $\Theta(n^{\log_b a} \log\log n)$；若 $k &lt; -1$ 則收斂為 $\Theta(n^{\log_b a})$。）</p></li>
+<li><p><strong>Case 2（各層平衡，延伸版）</strong>：若存在常數 $k &gt; -1$ 使 $f(n) = \Theta(n^{\log_b a} \log^k n)$，則 $$T(n) = \Theta(n^{\log_b a} \log^{k+1} n)$$ （若 $k = -1$ 即 $f(n) = \Theta(n^{\log_b a} / \log n)$，以遞迴樹求和可得 $\Theta(n^{\log_b a} \log\log n)$；若 $k &lt; -1$ 則收斂為 $\Theta(n^{\log_b a})$。）</p></li>
 <li><p><strong>Case 3（根層主導）</strong>：若存在常數 $\varepsilon &gt; 0$ 使 $f(n) = \Omega(n^{\log_b a + \varepsilon})$，且滿足<strong>規律性條件（regularity condition）</strong>——存在常數 $0&lt;c&lt;1$，對所有足夠大的 $n$ 皆有 $a f(n/b) \le c f(n)$，則 $$T(n) = \Theta(f(n))$$</p></li>
 </ol></li>
 <li><p>Akra-Bazzi 定理（處理不等分遞迴式）：針對 $T(x) = g(x) + \sum_{i=1}^{k} a_i T(b_i x + h_i(x))$（其中 $a_i &gt; 0$，$0 &lt; b_i &lt; 1$，$|h_i(x)| = O(x / \log^2 x)$，且基底成本為正有界，$g$ 非負、可微且導數成長至多為多項式），先找出唯一實數 $p$ 滿足 $\sum_{i=1}^{k} a_i b_i^p = 1$，則： $$T(x) = \Theta\left(x^p \left(1 + \int_1^x \frac{g(u)}{u^{p+1}}\,du\right)\right)$$</p></li>
 <li><p>常見經典遞迴式速查表：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">遞迴式</th><th scope="col">緊漸近解</th><th scope="col">求解技巧</th></tr></thead><tbody><tr><td>$T(n) = 2T(n/2) + \Theta(n)$</td><td>$\Theta(n \log n)$</td><td>主定理 Case 2（$k=0$）</td></tr><tr><td>$T(n) = 2T(n/2) + \Theta(n \log n)$</td><td>$\Theta(n \log^2 n)$</td><td>主定理 Case 2（$k=1$）</td></tr><tr><td>$T(n) = 2T(n/2) + \Theta(n / \log n)$</td><td>$\Theta(n \log\log n)$</td><td>遞迴樹求和（調和級數）</td></tr><tr><td>$T(n) = T(n/3) + T(2n/3) + \Theta(n)$</td><td>$\Theta(n \log n)$</td><td>遞迴樹（每層和 $n$）或 Akra-Bazzi（$p=1$）</td></tr><tr><td>$T(n) = 2T(\sqrt{n}) + \Theta(\log n)$</td><td>$\Theta(\log n \log\log n)$</td><td>令 $m = \log_2 n$，化為 $S(m) = 2S(m/2) + \Theta(m)$</td></tr><tr><td>$T(n) = T(n-1) + T(n-2) + \Theta(1)$</td><td>$\Theta(\phi^n)$，$\phi=\frac{1+\sqrt{5}}{2}$</td><td>費氏特徵方程式</td></tr></tbody></table></div></div><div class="markdown topic-panel lazy-math" id="algo.analysis.recurrence-history" role="tabpanel" aria-labelledby="algo.analysis.recurrence-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="algo.analysis.recurrence-practice" role="tabpanel" aria-labelledby="algo.analysis.recurrence-practice-tab" tabindex="0" hidden>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">遞迴式</th><th scope="col">緊漸近解</th><th scope="col">求解技巧</th></tr></thead><tbody><tr><td>$T(n) = 2T(n/2) + \Theta(n)$</td><td>$\Theta(n \log n)$</td><td>主定理 Case 2（$k=0$）</td></tr><tr><td>$T(n) = 2T(n/2) + \Theta(n \log n)$</td><td>$\Theta(n \log^2 n)$</td><td>主定理 Case 2（$k=1$）</td></tr><tr><td>$T(n) = 2T(n/2) + \Theta(n / \log n)$</td><td>$\Theta(n \log\log n)$</td><td>遞迴樹求和（調和級數）</td></tr><tr><td>$T(n) = T(n/3) + T(2n/3) + \Theta(n)$</td><td>$\Theta(n \log n)$</td><td>遞迴樹（每層和 $n$）或 Akra-Bazzi（$p=1$）</td></tr><tr><td>$T(n) = 2T(\sqrt{n}) + \Theta(\log n)$</td><td>$\Theta(\log n \log\log n)$</td><td>令 $m = \log_2 n$，化為 $S(m) = 2S(m/2) + \Theta(m)$</td></tr><tr><td>$T(n) = T(n-1) + T(n-2) + \Theta(1)$</td><td>$\Theta(\phi^n)$，$\phi=\frac{1+\sqrt{5}}{2}$</td><td>費氏特徵方程式</td></tr></tbody></table></div>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　設 $n=2^m$，$m$ 為非負整數，$T(1)=1$。求 $T(n)=2T(n/2)+n/\sqrt{\log_2 n}$（$n\ge2$）的緊界。根成本比 $n$ 少一個對數因子，可直接展開遞迴樹。</p></li>
+<li><p><strong>列式與推導</strong>　規模為 $2^j$ 的一層有 $n/2^j$ 個節點（$1\le j\le m$），每個節點花 $2^j/\sqrt{j}$，整層合計 $n/\sqrt j$。另加 $n$ 個葉節點，得 $T(n)=n+n\sum_{j=1}^m j^{-1/2}$。</p></li>
+<li><p><strong>答案檢查</strong>　和式至少為 $m/\sqrt m$，至多為 $1+\int_1^m x^{-1/2}dx=2\sqrt m-1$。代回 $m=\log_2 n$ 得 $\Theta(n\sqrt{\log_2 n})$。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="algo.analysis.recurrence-history" role="tabpanel" aria-labelledby="algo.analysis.recurrence-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="algo.analysis.recurrence-practice" role="tabpanel" aria-labelledby="algo.analysis.recurrence-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-algo.analysis.recurrence-1" data-solution-id="algo.analysis.recurrence-1">
   <h4>遞迴式求解（主定理、代換法、遞迴樹）</h4>
   <p class="provenance">中正 110 學年 · 題號 7 · 4 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/176/610635178.zip">原卷</a></p>
@@ -709,6 +860,7 @@ T(n) &amp;= 2T\!\left(\frac{n}{2}\right) + c_2 n \\
 <li><p>歐拉迴路（Euler circuit）和漢米爾頓迴路（Hamiltonian cycle）複雜度的差別在：歐拉迴路要求每條<strong>邊</strong>走一次，只需檢查連通與度數即為 $\mathbf{P}$；漢米爾頓迴路要求每個<strong>頂點</strong>走一次，為經典 NP 完全問題。同樣地，2-SAT 在 $\mathbf{P}$，3-SAT 為 NPC；2-著色（二分圖）在 $\mathbf{P}$，3-著色為 NPC。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.np.npc-concept" role="tabpanel" aria-labelledby="algo.np.npc-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>時間界中的輸入長度是編碼所用的位元數。例如正整數 $N$ 的二進位表示需要 $\lfloor\log_2 N\rfloor+1$ 位；做 $N$ 步可能已對位元長度呈指數成長。</p></li>
 <li><p>複雜度類別主要針對<strong>決策問題（decision problem，答案為 Yes／No）</strong>定義：多項式時間（Polynomial Time，$\mathbf{P}$）是存在確定性圖靈機在輸入長度的多項式時間內可解的決策問題集合；非確定性多項式時間（Nondeterministic Polynomial Time，$\mathbf{NP}$）是存在多項式時間<strong>驗證器（verifier）</strong>，使輸入為 Yes 若且唯若存在一份多項式長度且可通過驗證的憑證的決策問題集合，顯然 $\mathbf{P} \subseteq \mathbf{NP}$。</p></li>
 <li><p>多項式時間歸約（polynomial-time Karp reduction）記為 $A \le_P B$，指存在多項式時間可計算函數 $f$，使對任意輸入 $x$ 皆有 $x \in A \iff f(x) \in B$；直覺上代表「$A$ 不比 $B$ 難」（或「$B$ 至少跟 $A$ 一樣難」）。</p></li>
 <li><p><strong>非確定性多項式時間困難（NP-hard，亦稱 NP 難）</strong>問題 $H$ 滿足：對所有 $L \in \mathbf{NP}$ 皆有 $L \le_P H$；NP 難問題<strong>不必屬於 $\mathbf{NP}$</strong>（例如停機問題既不可判定，也是 NP 難）。<strong>NP 完全（NP-Complete，NPC）</strong>問題則是同時滿足 (1) 屬於 $\mathbf{NP}$ 且 (2) 為 NP 難的決策問題，代表 $\mathbf{NP}$ 中最難的一群問題。</p></li>
@@ -727,7 +879,13 @@ T(n) &amp;= 2T\!\left(\frac{n}{2}\right) + c_2 n \\
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">類別</th><th scope="col">經典代表問題</th></tr></thead><tbody><tr><td>$\mathbf{P}$</td><td>最短路徑（無負環）、最小生成樹、最大流／最小割、二分圖判定、二分圖最大匹配、歐拉迴路（Euler circuit）、二文字子句布林可滿足性（2-SAT）、線性規劃、質數判定</td></tr><tr><td>NPC</td><td>三文字子句布林可滿足性（3-SAT）、團（Clique）、獨立集（Independent Set）、頂點覆蓋（Vertex Cover）、集合覆蓋（Set Cover）、精確覆蓋（Exact Cover）、漢米爾頓迴路／路徑（Hamiltonian Cycle/Path）、旅行推銷員問題決策版、固定 $k\ge3$ 的圖 $k$-著色、子集和（Subset Sum）、分割問題（Partition）、0/1 背包決策版、最長簡單路徑決策版</td></tr><tr><td>NP 難但非 $\mathbf{NP}$</td><td>停機問題（Halting Problem，不可判定）</td></tr></tbody></table></div>
 <ul>
 <li><p>$\mathbf{coNP}$ 與歸約性質：$\mathbf{coNP}$ 為補問題屬於 $\mathbf{NP}$ 的集合；若存在某個 NP 完全問題屬於 $\mathbf{coNP}$，則 $\mathbf{NP} = \mathbf{coNP}$。若 $A \le_P B$ 且轉換時間為 $O(n^k)$、解 $B$ 時間為 $T_B(m)$，則解 $A$ 的總時間為 $O(n^k) + T_B(O(n^k))$（線性歸約且輸出大小 $O(n)$ 時，解 $A$ 時間為 $O(n) + T_B(O(n))$）。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="algo.np.npc-history" role="tabpanel" aria-labelledby="algo.np.npc-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="algo.np.npc-practice" role="tabpanel" aria-labelledby="algo.np.npc-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　已知 CLIQUE 為 NP 完全問題。證明 INDEPENDENT SET（簡單無向圖是否有至少 $k$ 個兩兩不相鄰的頂點）也是 NP 完全。需要同時證明可驗證性與 NP 困難性。</p></li>
+<li><p><strong>列式與推導</strong>　證書是 $k$ 個相異頂點，檢查每一對之間都沒有邊即可在多項式時間驗證。將 CLIQUE 實例 $(G,k)$ 轉成 $(\overline G,k)$。$\overline G$ 保留 $G$ 的頂點集合 $V$，對每對相異頂點互換有邊與無邊。使用相鄰矩陣逐對建構，共需 $O(\lvert V\rvert^2)$ 時間。</p></li>
+<li><p><strong>答案檢查</strong>　同一組頂點在 $G$ 中兩兩相鄰，當且僅當在 $\overline G$ 中兩兩不相鄰。故 Yes 與 No 皆被保留，得到由 CLIQUE 到目標問題的多項式歸約；配合證書可知目標問題是 NP 完全。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="algo.np.npc-history" role="tabpanel" aria-labelledby="algo.np.npc-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="algo.np.npc-practice" role="tabpanel" aria-labelledby="algo.np.npc-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-algo.np.npc-1" data-solution-id="algo.np.npc-1">
   <h4>P、NP、NP 完全、歸約</h4>
   <p class="provenance">臺大 109 學年 · 題號 15(b) · 10 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf">原卷</a></p>
@@ -848,12 +1006,14 @@ T(n) &amp;= 2T\!\left(\frac{n}{2}\right) + c_2 n \\
 <li><p>AOV 網路和 AOE 網路的差別在：AOV 以頂點代表活動、有向邊代表先後限制，核心問題是求拓樸排序與判環；AOE 以頂點代表事件、帶權有向邊代表活動與工期，核心問題是求關鍵路徑（最長路徑）與各活動寬裕時間。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.graph.traversal-concept" role="tabpanel" aria-labelledby="algo.graph.traversal-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>在有向圖 $G=(V,E)$ 中，$V$ 是頂點集合，$E$ 是邊集合；寫 $u\to v$ 表示方向從 $u$ 到 $v$。若這是工作的先後限制，$v$ 的入度就是指向 $v$ 的邊數。</p></li>
 <li><p>拓樸排序（topological sort）是有向圖頂點的線性排列，使得每條有向邊 $(u, v)$ 中 $u$ 皆排在 $v$ 之前；有向圖存在拓樸排序若且唯若該圖為有向無環圖（Directed Acyclic Graph，DAG），可用深度優先搜尋（Depth-First Search，DFS）完成時間由大到小輸出，或用 Kahn 演算法（反覆移除入度為 $0$ 的頂點）於 $O(|V|+|E|)$ 時間求得（$|V|$ 為頂點數，$|E|$ 為邊數）。</p></li>
 <li><p>強連通元件（Strongly Connected Component，SCC）是有向圖中的極大頂點子集合，使得集合內任意兩點皆互相可達；將每個 SCC 縮為單一頂點所形成的縮點圖（component graph）必為有向無環圖，可用 Kosaraju（兩次 DFS）或 Tarjan（單次 DFS）演算法在 $O(|V|+|E|)$ 時間求得。</p></li>
 <li><p>在連通無向圖中，移除某頂點（及其關聯邊）會使連通元件數增加者稱為<strong>關節點（articulation point / cut vertex）</strong>；移除某邊會使連通元件數增加者稱為<strong>橋（bridge / cut edge）</strong>；至少三個頂點且去掉任一頂點後仍連通的圖稱為雙連通圖。求雙連通元件（Biconnected Component，BCC）時，常用區塊慣例另外把單獨一條橋視為一個區塊。</p></li>
 <li><p>無向圖為二分圖（bipartite graph）若且唯若圖中不含奇數長度的環，可利用廣度優先搜尋（Breadth-First Search，BFS）或 DFS 進行雙色著色（2-coloring）在 $O(|V|+|E|)$ 時間判定。</p></li>
 <li><p>專案管理中的活動在頂點網路（Activity on Vertex，AOV）對應拓樸排序，活動在邊網路（Activity on Edge，AOE）則對應 DAG 的最長路徑（關鍵路徑，critical path），用以計算專案最短完工時間與不可延誤的關鍵活動。</p></li>
 </ul>
+<figure class="concept-figure"><h5>廣度優先搜尋的佇列</h5><div class="concept-trace"><div class="controls-bar trace-controls" hidden><button type="button" class="btn" data-trace-previous>上一步</button><button type="button" class="btn btn-step" data-trace-next>下一步</button><button type="button" class="btn" data-trace-reset>重設</button></div><p class="trace-status" role="status" hidden></p><div class="trace-step" data-trace-step="1"><p class="trace-description">將起點 A 入列，距離設為 0。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node active" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node " style="left:28.61%;top:50.00%">B</span><span class="drawing-label node " style="left:71.39%;top:50.00%">C</span><span class="drawing-label node " style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> A　<strong>已展開</strong> 無</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>—／—</dd></div><div><dt>C</dt><dd>—／—</dd></div><div><dt>D</dt><dd>—／—</dd></div></dl></div><div class="trace-step" data-trace-step="2"><p class="trace-description">取出並展開 A，依序加入 B、C。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node active" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node queued" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node " style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> B → C　<strong>已展開</strong> A</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>—／—</dd></div></dl></div><div class="trace-step" data-trace-step="3"><p class="trace-description">取出並展開 B，依序加入 D。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node visited" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node active" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node queued" style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> C → D　<strong>已展開</strong> A、B</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>2／B</dd></div></dl></div><div class="trace-step" data-trace-step="4"><p class="trace-description">取出並展開 C，沒有發現新頂點。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node visited" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node visited" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node active" style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> D　<strong>已展開</strong> A、B、C</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>2／B</dd></div></dl></div><div class="trace-step" data-trace-step="5"><p class="trace-description">取出並展開 D，沒有發現新頂點。</p><div class="concept-drawing" role="img" aria-label="有向邊 A 到 B、A 到 C、B 到 D、C 到 D。下方列出目前的搜尋狀態。"><span class="drawing-line arrow" style="left:46.32%;top:21.48%;width:18.02%;transform:rotate(141.16deg)"></span><span class="drawing-line arrow" style="left:53.68%;top:21.48%;width:18.02%;transform:rotate(38.84deg)"></span><span class="drawing-line arrow" style="left:32.31%;top:55.86%;width:17.84%;transform:rotate(38.39deg)"></span><span class="drawing-line arrow" style="left:67.69%;top:55.86%;width:17.84%;transform:rotate(141.61deg)"></span><span class="drawing-label node visited" style="left:50.00%;top:15.56%">A</span><span class="drawing-label node visited" style="left:28.61%;top:50.00%">B</span><span class="drawing-label node visited" style="left:71.39%;top:50.00%">C</span><span class="drawing-label node visited" style="left:50.00%;top:83.89%">D</span></div><p class="trace-readout"><strong>佇列</strong> 空　<strong>已展開</strong> A、B、C、D</p><p class="trace-readout">各頂點的距離／前驅</p><dl class="concept-values"><div><dt>A</dt><dd>0／—</dd></div><div><dt>B</dt><dd>1／A</dd></div><div><dt>C</dt><dd>1／A</dd></div><div><dt>D</dt><dd>2／B</dd></div></dl></div></div><figcaption>以 A 為起點，鄰點依字母排序。藍色是佇列首端，淺底是其餘已排隊頂點；外框標出已展開頂點。第一次入列時就記下距離與前驅，所以從 C 再看到 D 時會跳過。圖中的距離以邊數計算。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>DFS 發現編號 <code>dfn[u]</code> 與最低可達祖先 <code>low[u]</code>（用於簡單無向圖。$u$ 是當前頂點，$v$ 是樹子節點，$w$ 是回邊指向的祖先）： $$\text{low}[u] = \min\Big(\{\text{dfn}[u]\} \cup \{\text{low}[v] \mid (u, v)\text{ 為樹邊}\} \cup \{\text{dfn}[w] \mid (u, w)\text{ 為非父節點之回邊}\}\Big)$$</p>
@@ -1046,6 +1206,7 @@ Function DFS-Color(G, u, color)
 <li><p>最小生成樹上的路徑和單源最短路徑的差別在：MST 最佳化的是「整張樹的邊權總和」，而非「起點到各點的累積路徑和」；例如起點 $s$ 連 $a$ 權重 $3$、$a$ 連 $b$ 權重 $3$、$s$ 連 $b$ 權重 $5$，MST 會選 $(s,a)$ 與 $(a,b)$（總權 $6$），但 $s$ 到 $b$ 在 MST 上的距離是 $6$，大於最短路徑 $5$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.graph.mst-concept" role="tabpanel" aria-labelledby="algo.graph.mst-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>在 $G=(V,E)$ 中，$V$ 是頂點集合，$E$ 是無向邊集合；$|V|$、$|E|$ 表示各集合的元素數。生成樹的總權重是所選邊權的和，每條無向邊只計一次。</p></li>
 <li><p>給定連通無向加權圖 $G = (V, E)$，最小生成樹（Minimum Spanning Tree，MST）是包含全部 $|V|$ 個頂點、恰有 $|V| - 1$ 條邊且總權重最小的無環連通子圖；生成樹允許負權邊，且所有邊權同加任一常數或同乘正數皆不改變 MST 的集合。</p></li>
 <li><p>MST 的正確性建立在兩大核心定理上：<strong>切割性質（cut property）</strong>指出對任意頂點分割 $(S, V \setminus S)$，跨越該切割的最小權重邊（light edge）必屬於某棵 MST（若嚴格唯一最小，則必屬於<strong>所有</strong> MST）；<strong>環性質（cycle property）</strong>指出對任意簡單環，環上嚴格最重的邊絕不會出現在任何 MST 中。</p></li>
 <li><p>若圖中<strong>所有邊權重互異</strong>，則 MST 必為<strong>唯一</strong>；但反之不成立——即使圖中存在相同權重的邊，MST 仍可能唯一。</p></li>
@@ -1151,16 +1312,18 @@ Function DFS-Color(G, u, color)
 <ul>
 <li><p>「$f(n) = O(g(n))$」和「$2^{f(n)} = O(2^{g(n)})$」的差別在：常數倍在線性尺度的 $O$ 中可吸收，但放到指數上就會變成次方（乘方倍）；取反例 $f(n) = 2n, g(n) = n$，顯然 $f = O(g)$，但 $2^{2n}/2^n = 2^n \to \infty$，故 $2^{f(n)} \neq O(2^{g(n)})$。</p></li>
 <li><p>「$f(n) = O(f(n)^2)$」是否恆成立和輸入值範圍的差別在：若 $f(n)$ 為漸近有正下界（如演算法步數 $f(n) \ge 1$），則 $f(n) \le f(n)^2$ 成立；但對一般正實函數（例如 $f(n) = 1/n \to 0$），$f(n)^2 = 1/n^2$ 反而遠小於 $f(n)$，此時 $f(n) \neq O(f(n)^2)$。</p></li>
-<li><p>「$f = O(h)$ 且 $g = O(h)$」和「$f = \Theta(g)$」的差別在：$O$ 只是上界而非等號；例如 $n = O(n^2)$ 且 $n^2 = O(n^2)$，但 $n$ 與 $n^2$ 完全不同階，故不可由兩者同為 $O(h)$ 推得 $f = O(g)$ 或 $f = \Theta(g)$。</p></li>
+<li><p>「$f = O(h)$ 且 $g = O(h)$」和「$f = \Theta(g)$」的差別在：$O$ 只是上界而非等號；取 $f(n)=n^2$、$g(n)=n$、$h(n)=n^2$，兩者都屬於 $O(h)$，但 $f(n)/g(n)=n\to\infty$，所以無法推出 $f=O(g)$ 或 $f=\Theta(g)$。</p></li>
 <li><p>「任意兩函數必可比較（三分律）」和實際漸近關係的差別在：實數具全序，但漸近符號不具三分律；例如 $f(n) = n$ 與 $g(n)$ 在偶數 $n$ 時取 $n^2$、奇數 $n$ 時取 $1$，既非 $f = O(g)$ 也非 $f = \Omega(g)$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.analysis.asymp-concept" role="tabpanel" aria-labelledby="algo.analysis.asymp-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$n$ 是輸入規模，例如陣列元素個數。若 $f(n)$ 表示步數、$g(n)$ 表示用來比較的成長函數，兩者要使用同一個 $n$。要判定最壞時間的緊界，須同時證明最壞時間的上界與下界。</p></li>
 <li><p>漸近符號（asymptotic notation）用來刻畫非負函數 $f(n)$ 在輸入規模 $n \to \infty$ 時的成長率，忽略低階項與常數係數：$O$ 表示漸近上界（$\le$）、$\Omega$ 表示漸近下界（$\ge$）、$\Theta$ 表示漸近緊界（$=$）、$o$ 表示嚴格上界（$&lt;$）、$\omega$ 表示嚴格下界（$&gt;$）。</p></li>
 <li><p>嚴謹形式定義（對正函數 $f(n), g(n)$）：$f(n) = O(g(n))$ 指存在正常數 $c &gt; 0$ 與 $n_0 &gt; 0$ 使所有 $n \ge n_0$ 皆滿足 $0 \le f(n) \le c g(n)$；$f(n) = \Theta(g(n))$ 等價於同時滿足 $f(n) = O(g(n))$ 與 $f(n) = \Omega(g(n))$，後者表示 $f(n)\ge cg(n)$ 對所有足夠大的 $n$ 成立。$f=o(g)$ 表示 $f(n)/g(n)\to0$，$f=\omega(g)$ 表示比值趨近 $+\infty$。</p></li>
 <li><p>比較兩函數成長率時，常用極限判別法（搭配羅必達法則或取對數）觀察 $\lim_{n \to \infty} \frac{f(n)}{g(n)}$；但需注意極限不存在時（如振盪函數 $2 + \sin n$），仍可用定義判斷 $O, \Omega, \Theta$。</p></li>
 <li><p>分析一般程式或巢狀迴圈時間複雜度時，須逐層列出控制變數的迭代範圍與遞增方式（線性遞增 $i \leftarrow i+1$、倍增 $i \leftarrow 2i$ 對應 $\log n$、從固定 $i\ge2$ 開始平方遞增 $i \leftarrow i^2$ 對應 $\log\log n$），再以求和公式收斂主導項。</p></li>
 <li><p>漸近符號不具備任意函數複合的保序性：雖然 $f = O(g)$ 蘊含 $f + h = O(g + h)$（$h$ 最終非負） 與 $\log f = O(\log g)$（在 $g(n) \ge 2$ 且 $f(n) \ge 1$ 條件下），但<strong>取指數不保證成立</strong>（例如 $2n = O(n)$，然而 $2^{2n} = 4^n \neq O(2^n)$）。</p></li>
 </ul>
+<figure class="concept-figure"><h5>操作次數的交叉點</h5><div class="concept-drawing" role="img" aria-label="橫軸是輸入規模 n，縱軸是操作次數。兩條線在 n 等於 4 時同為 16。"><span class="drawing-line arrow" style="left:11.67%;top:81.11%;width:78.61%;transform:rotate(0.00deg)"></span><span class="drawing-line arrow" style="left:11.67%;top:81.11%;width:30.56%;transform:rotate(-90.00deg)"></span><span class="drawing-line series-linear" style="left:11.67%;top:81.11%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-linear" style="left:21.11%;top:77.33%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-linear" style="left:30.56%;top:73.56%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-linear" style="left:40.00%;top:69.78%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-linear" style="left:49.44%;top:66.00%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-linear" style="left:58.89%;top:62.22%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-linear" style="left:68.33%;top:58.44%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-linear" style="left:77.78%;top:54.67%;width:9.63%;transform:rotate(-11.31deg)"></span><span class="drawing-line series-square" style="left:11.67%;top:81.11%;width:9.46%;transform:rotate(-2.86deg)"></span><span class="drawing-line series-square" style="left:21.11%;top:80.17%;width:9.55%;transform:rotate(-8.53deg)"></span><span class="drawing-line series-square" style="left:30.56%;top:77.33%;width:9.74%;transform:rotate(-14.04deg)"></span><span class="drawing-line series-square" style="left:40.00%;top:72.61%;width:10.01%;transform:rotate(-19.29deg)"></span><span class="drawing-line series-square" style="left:49.44%;top:66.00%;width:10.36%;transform:rotate(-24.23deg)"></span><span class="drawing-line series-square" style="left:58.89%;top:57.50%;width:10.78%;transform:rotate(-28.81deg)"></span><span class="drawing-line series-square" style="left:68.33%;top:47.11%;width:11.26%;transform:rotate(-33.02deg)"></span><span class="drawing-line series-square" style="left:77.78%;top:34.83%;width:11.81%;transform:rotate(-36.87deg)"></span><span class="drawing-label axis-label origin" style="left:11.67%;top:81.11%">0</span><span class="drawing-label axis-label" style="left:91.67%;top:83.89%">n</span><span class="drawing-label axis-label" style="left:14.72%;top:12.22%">操作次數</span><span class="drawing-label plot-point" style="left:49.44%;top:66.00%"></span><span class="drawing-label axis-label" style="left:55.00%;top:74.44%">(4, 16)</span></div><div class="concept-legend"><span class="series-linear">4n</span><span class="series-square">n²</span></div><figcaption>n 是輸入規模，兩條線畫的是實際次數。n = 2 時，4n = 8、n² = 4；n = 4 時兩者相等；n = 8 時，4n = 32、n² = 64。對正整數 n，將 n² 與 4n 同除以 n 就能找出交叉點。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>下式中 $0&lt;\varepsilon&lt;1$、$k&gt;1$、$q&gt;2$、$c&gt;1$ 皆為常數，$f\prec g$ 表示 $f=o(g)$。 $$1 \prec \log\log n \prec \log n \prec (\log n)^k \prec n^\varepsilon \prec n \prec n \log n \prec n^2 \prec n^q \prec c^n \prec n! \prec n^n$$</p></li>
@@ -1283,6 +1446,7 @@ Function DFS-Color(G, u, color)
 <li><p>二元霍夫曼和 $d$ 元霍夫曼（$d \ge 3$）建樹的差別在：二元霍夫曼（$d=2$）因 $d-1 = 1$ 永遠整除 $n-1$，從不需補虛節點；三元以上（$d \ge 3$）若忘記在最開始補 $0$ 權重虛節點，會導致最後一次合併（根節點處）分支不滿而拉高平均碼長，違反最佳性。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.greedy.greedy-concept" role="tabpanel" aria-labelledby="algo.greedy.greedy-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>做活動選擇時，把開始時間 $s_i$、結束時間 $f_i$ 寫成半開區間 $[s_i,f_i)$。因此上個活動在時間 $t$ 結束，下個活動可以在同一個 $t$ 開始。</p></li>
 <li><p>貪婪演算法（greedy algorithm）在每一步決策中都直接做出當下看起來最佳的局部選擇，而不回溯重新考慮先前的決策；其正確性必須同時滿足兩大條件：<strong>貪婪選擇性質（greedy-choice property）</strong>（存在一個全域最佳解包含該貪婪選擇）與<strong>最佳子結構（optimal substructure）</strong>（做出該選擇後剩餘子問題的最佳解結合該選擇即為原問題最佳解）。</p></li>
 <li><p>證明貪婪演算法正確性最常用的標準方法是<strong>交換論證（exchange argument）</strong>：任取一個全域最佳解 $O$，若 $O$ 未使用貪婪步驟所選的元素，證明可將 $O$ 中的某個元素替換成貪婪選擇而不違反限制且不使目標值變差，再透過數學歸納法完成證明。</p></li>
 <li><p>活動選擇問題（activity selection）最大化互不重疊的活動個數時，應依<strong>最早結束時間（earliest finish time）</strong>由小到大排序並貪婪選取，時間為 $O(n \log n)$（$n$ 為活動數，若已依結束時間排序則為 $O(n)$），因為越早結束留給後續活動的可用時間最多。</p></li>
@@ -1426,6 +1590,7 @@ Function DFS-Color(G, u, color)
 <li><p>選擇 Floyd-Warshall 和 Johnson 演算法效率的差別在：當圖為稀疏圖（如 $|E| = O(|V|)$ 或 $|E| = o(|V|^2 / \log |V|)$）時，Johnson（二元堆積 $O(|V|(|V|+|E|)\log |V|)$、費氏堆積 $O(|V|^2 \log |V| + |V||E|)$）漸近快於 Floyd-Warshall 的 $\Theta(|V|^3)$；當圖為稠密圖（$|E| = \Theta(|V|^2)$）時，Floyd-Warshall 的 $\Theta(|V|^3)$ 與費氏堆積版 Johnson 的時間上界同階。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.graph.apsp-concept" role="tabpanel" aria-labelledby="algo.graph.apsp-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>在 $G=(V,E)$ 中，$V$ 是頂點集合，$E$ 是邊集合。頂點編號為 $1,\ldots,n$，其中 $n=|V|$。若 $i$ 無法到達 $j$，距離記為 $+\infty$；允許從 $i$ 到自身走零條邊，這條路的權重為 $0$。</p></li>
 <li><p>全點對最短路徑（All-Pairs Shortest Paths，APSP）問題要求在帶權重有向圖 $G = (V, E)$ 上，求每一對頂點 $(i, j)$ 之間的最短路徑距離 $\delta(i, j)$ 與對應路徑；兩大經典演算法為動態規劃導向的 Floyd-Warshall 演算法與適合稀疏圖的 Johnson 演算法。</p></li>
 <li><p>Floyd-Warshall 演算法定義子問題 $d_{ij}^{(k)}$ 為「從 $i$ 到 $j$ 且所有中繼頂點（不含端點 $i, j$）僅限取自集合 $\{1, 2, \dots, k\}$ 的最短走法權重」；時間複雜度恆為 $\Theta(|V|^3)$，允許負權邊但不允許負權環，且可直接原地更新單一二維矩陣使空間複雜度降至 $\Theta(|V|^2)$。</p></li>
 <li><p>Johnson 演算法結合 Bellman-Ford 與 Dijkstra 來高效處理含負權邊的<strong>稀疏圖</strong>：先新增一個虛擬源點 $s$ 連向所有原頂點（邊權皆為 $0$），執行一次 Bellman-Ford 偵測負環並求得各點勢能值 $h(v) = \delta(s, v)$；再透過勢能函數將每條邊重賦權為非負值，最後對每個頂點各執行一次 Dijkstra，還原真實最短距離。</p></li>
@@ -1599,6 +1764,7 @@ Function DFS-Color(G, u, color)
 <li><p>樹上「最大獨立集」和「最小頂點覆蓋」DP 轉移式的差別在：獨立集規定「相鄰兩點不可同時選」，所以選 $u$ 時子節點強制不選、不選 $u$ 時子節點可自由取 $\max$；頂點覆蓋規定「每條邊至少選一端」，所以不選 $u$ 時子節點強制全選、選 $u$ 時子節點可自由取 $\min$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.dp.design-concept" role="tabpanel" aria-labelledby="algo.dp.design-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>設計狀態時先寫明每個索引的範圍。例如以 $D[i,j]$ 表示前 $i$ 與前 $j$ 個字元的最長共同子序列長度，索引 $0$ 表示空前綴，所以 $D[0,j]=D[i,0]=0$。</p></li>
 <li><p>動態規劃（Dynamic Programming，DP）透過將問題拆解為較小的子問題、記錄並重複利用子問題的解來避免指數級重複計算；適用動態規劃的兩大核心性質為<strong>最佳子結構（optimal substructure）</strong>（在狀態保留必要限制後，可由適當子問題的最佳解組成全域最佳解）與<strong>重疊子問題（overlapping subproblems）</strong>（相同子問題在遞迴展開中會反覆出現）。</p></li>
 <li><p>實作動態規劃有兩種等價途徑：<strong>由上而下記憶化（top-down memoization）</strong>保留遞迴結構並在查表命中時直接回傳，僅計算實際需要的子問題；<strong>由下而上填表（bottom-up tabulation）</strong>依子問題相依有向無環圖（Directed Acyclic Graph，DAG）的拓樸順序迭代填表，省去遞迴呼叫堆疊開銷並常可壓縮空間複雜度。</p></li>
 <li><p>並非所有最佳化問題都具備最佳子結構：例如無權或正權圖上的<strong>最長簡單路徑（longest simple path）</strong>問題，因兩段子路徑不能共用頂點（子問題彼此不獨立），拆分後的子路徑未必是對應端點間的最長簡單路徑，故僅用兩端點當狀態無法套用這項轉移。加入已走訪頂點集合仍可設計指數時間的動態規劃。</p></li>
@@ -1763,6 +1929,7 @@ Procedure Reconstruct(u, take_u, I)
 <li><p>分治找「過半數元素（出現超過 $n/2$ 次）」和「普通眾數」的差別在：若整個陣列存在過半數元素 $x$，則 $x$ 必定至少在左半部或右半部其中一側也佔過半數（否則兩邊合計不超過 $\lfloor n/2 \rfloor$）；因此合併階段只需把左右兩半各自回傳的候選值於 $O(n)$ 內掃描驗證出現次數即可，總時間 $T(n) = 2T(n/2) + O(n) = O(n \log n)$；但普通眾數不具此性質。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.dc.divide-concept" role="tabpanel" aria-labelledby="algo.dc.divide-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>寫遞迴式時只計實際求解的子問題。例如二分搜尋比較中央鍵之後只進入一半，對規模 $n$ 的已排序陣列，其最壞時間滿足 $T(n)=T(\lfloor n/2\rfloor)+\Theta(1)$。</p></li>
 <li><p>分治法（divide and conquer）透過三個階段遞迴解決問題：<strong>分割（divide）</strong>將原問題切分為若干規模較小的同型子問題、<strong>征服（conquer）</strong>遞迴求解各子問題（規模足夠小時直接解基底條件）、<strong>合併（combine）</strong>將子問題的解組合成原問題的解。</p></li>
 <li><p>合併排序（merge sort）將計算量放在合併階段（分割僅 $O(1)$ 算中點，征服遞迴兩半，合併以雙指標花 $\Theta(n)$ 合併兩有序陣列）；快速排序（quick sort）則將計算量放在分割階段（分割花 $\Theta(n)$ 使兩段分別只含不大於及不小於基準值的元素，征服遞迴兩半，合併僅 $O(1)$）。</p></li>
 <li><p>合併排序與快速排序優於 $O(n^2)$ 暴力排序的本質原因在於<strong>利用傳遞性省去冗餘比較</strong>：合併排序合併兩段已排序子陣列時，較小段當前元素若小於另一段首元素，即自動小於另一段全部剩餘元素；快速排序分割後，左半部所有元素皆小於基準值且右半部皆大於基準值，左右兩半之間此後再也不必互相比較。</p></li>
@@ -1905,6 +2072,7 @@ Output: 子陣列 A[p..r] 依由小到大排序後的陣列 A
 <li><p>最小割（minimum $s$-$t$ cut）和最大割（maximum cut）複雜度的差別在：最小割可透過最大流最小割定理在多項式時間（如 $O(|V||E|^2)$）內求得，屬於多項式時間類別（$\mathbf{P}$）；一般圖的最大割決策版問「是否存在至少達門檻的割」，屬於非確定性多項式時間完全（Nondeterministic Polynomial Time Complete，NP-complete）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="algo.graph.flow-concept" role="tabpanel" aria-labelledby="algo.graph.flow-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$G=(V,E)$ 的 $V$ 是頂點集合，$E$ 是有向邊集合；$(u,v)$ 從 $u$ 指向 $v$。容量與流量採相同單位。流值在源點以「總流出減總流入」計算，即使有邊指向源點也適用。</p></li>
 <li><p>流網路（flow network）是一個帶非負容量 $c(u, v) \ge 0$ 的有向圖 $G = (V, E)$，含指定源點（source）$s$ 與匯點（sink）$t$；合法流（feasible flow）函數 $f: V \times V \to \mathbb{R}$ （無邊處容量與流量皆設 $0$）須滿足兩大限制：<strong>容量限制</strong>（對所有 $(u, v)$ 皆有 $0 \le f(u, v) \le c(u, v)$）與<strong>流量守恆</strong>（除 $s, t$ 外每個頂點的總流入等於總流出）。</p></li>
 <li><p>殘餘網路（residual network）$G_f$ 記錄在當前流 $f$ 下各邊剩餘的可調整空間：每條原邊 $(u, v)$ 若 $f(u, v) &lt; c(u, v)$ 則保留正向殘餘邊，殘餘容量為 $c_f(u, v) = c(u, v) - f(u, v)$；若 $f(u, v) &gt; 0$ 則新增反向殘餘邊 $(v, u)$，殘餘容量為 $c_f(v, u) = f(u, v)$，代表可撤回先前分配的流量。若同方向重疊，保留各原邊對應的殘餘邊，或把同方向容量加總。</p></li>
 <li><p>Ford-Fulkerson 方法反覆在殘餘網路 $G_f$ 中尋找從 $s$ 到 $t$ 的簡單路徑 $p$（<strong>增廣路徑</strong>），沿該路徑將流量增加其瓶頸殘餘容量 $\Delta = \min_{(u,v) \in p} c_f(u, v)$，若 $G_f$ 中再也找不到增廣路徑，當前流即為最大流。</p></li>
@@ -3324,6 +3492,36 @@ function el(tag, value, className) {
   });
   setup('replacement', runReplacement);
   setup('cache', runCache, fields => { fields.ways.disabled = fields.mode.value === 'direct'; });
+})();
+
+(() => {
+  for (const trace of document.querySelectorAll('.concept-trace')) {
+    const controls = trace.querySelector('.trace-controls');
+    const previous = controls.querySelector('[data-trace-previous]');
+    const next = controls.querySelector('[data-trace-next]');
+    const status = trace.querySelector('.trace-status');
+    const steps = [...trace.querySelectorAll('.trace-step')];
+    let current = 0;
+
+    function show(index) {
+      if (index < 0 || index >= steps.length) return;
+      steps[current].hidden = true;
+      current = index;
+      steps[current].hidden = false;
+      const description = steps[current].querySelector('.trace-description').textContent;
+      status.textContent = `第 ${current + 1}／${steps.length} 步。${description}`;
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.setAttribute('aria-disabled', String(current === steps.length - 1));
+    }
+
+    for (const step of steps) step.hidden = true;
+    trace.classList.add('is-stepped');
+    show(0);
+    controls.hidden = status.hidden = false;
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    controls.querySelector('[data-trace-reset]').addEventListener('click', () => show(0));
+  }
 })();
 </script>
 </body>

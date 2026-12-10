@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -412,7 +547,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.internet.addressing-quick-tab" role="tab" aria-selected="true" aria-controls="net.internet.addressing-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.internet.addressing-concept-tab" role="tab" aria-selected="false" aria-controls="net.internet.addressing-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.internet.addressing-history-tab" role="tab" aria-selected="false" aria-controls="net.internet.addressing-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.internet.addressing-practice-tab" role="tab" aria-selected="false" aria-controls="net.internet.addressing-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-quick" role="tabpanel" aria-labelledby="net.internet.addressing-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>切割 <code>/16</code> 或 <code>/24</code> 網段為 $K$ 個等大子網路（求遮罩、前綴、各子網位址與廣播位址）</strong>　依序四步：(1) 算借位元 $s = \lceil \log_2 K \rceil$ 與新前綴 $p_1 = p_0 + s$；(2) 算跨距 $2^{8 - b}$ 與遮罩值 $256 - 2^{8 - b}$；(3) 從原網路位址起每次加跨距列出各子網路的網路位址，再將「下一個子網位址減 $1$」即得當前子網廣播位址；(4) 用 $2^{32 - p_1} - 2$ 核對單一子網可用主機數，切記網路位址與廣播位址皆不可指派給主機。</p></li>
+<li><p><strong>切割 <code>/16</code> 或 <code>/24</code> 網段為 $K$ 個等大子網路（求遮罩、前綴、各子網位址與廣播位址）</strong>　令 $p_0$ 為原前綴長度、$K$ 為需要的子網數。先借 $s=\lceil\log_2 K\rceil$ 位（向上取整），新前綴 $p_1=p_0+s$。令 $h=32-p_1$ 為主機位元數，把位址視為 32 位元無號數，從原網路位址起每次加 $2^h$ 列出子網起點。各區塊最後一個位址是起點加 $2^h-1$。一般子網（$h\ge 2$）的遮罩前 $p_1$ 位全為 $1$，起點和末點作為網路與廣播位址，剩下 $2^h-2$ 個可用位址。</p></li>
 <li><p><strong>判斷 IPv6 特性是非／複選題</strong>　迅速核對五項標準答案：位址 $128$ 位元（$4$ 倍）、固定標頭 $40$ 位元組（$2$ 倍）、無廣播位址、禁止路由器分段、無標頭校驗和且現行標準（RFC 8200／RFC 8504）不強制 IPsec。</p></li>
 <li><p><strong>由 IPv6 LLA 反推 $48$ 位元 MAC 位址</strong>　先確認介面識別碼確實以修改版 EUI-64 生成，再補全後 $64$ 位元的省略零，確認中間是否為 <code>ff:fe</code>，刪去 <code>ff:fe</code> 後將第一個位元組與 <code>0x02</code> 做 XOR 得原始 MAC 位址。</p></li>
 <li><p><strong>判斷何種網路設備會遞減 TTL 與基本位元長度題</strong>　牢記 IPv4 位址 $32$ 位元、IPv6 位址 $128$ 位元；第三層轉送才遞減 TTL。交換器執行第二層橋接時不會遞減 TTL。</p></li>
@@ -425,9 +560,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>「EUI-64 反推 MAC 時忘記反轉 U/L 位元」</strong>：直接把 <code>ff:fe</code> 拿掉還不夠，必須將首個位元組的第二低位元（<code>0x02</code>）再反轉一次，才會還原網卡原先用於生成修改版 EUI-64 的 MAC 位址。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-concept" role="tabpanel" aria-labelledby="net.internet.addressing-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p><strong>網際網路協定第四版（Internet Protocol version 4，IPv4）位址與無類別網域間路由（Classless Inter-Domain Routing，CIDR）</strong>：IPv4 位址長 <strong>$32$ 位元</strong>（$4$ 個八位元組，以點分十進位表示）。CIDR 以 <code>a.b.c.d/x</code> 表示，前 $x$ 位元為網路前綴（subnet prefix），後 $32 - x$ 位元為主機識別碼（host ID）；路由器轉送封包時依<strong>最長前綴匹配（longest prefix matching）</strong>選擇路由表項目。</p></li>
-<li><p><strong>子網路切割（subnetting）</strong>：欲從前綴長度為 $p_0$ 的區塊取得至少 $K$ 個等大的子網路，可向主機部分借用 $s = \lceil \log_2 K \rceil$ 個位元，產生 $2^s$ 個子網路。整個區塊恰好切為 $K$ 個等大區塊時，$K$ 須為 2 的冪。新前綴長度為 $p_1 = p_0 + s$，每個子網路剩餘 $h = 32 - p_1$ 個主機位元。一般多重存取子網路保留兩個特殊位址：主機位元全為 <code>0</code> 的<strong>網路位址（network address）</strong>，以及主機位元全為 <code>1</code> 的<strong>廣播位址（broadcast address）</strong>。</p></li>
-<li><p><strong>存活時間（Time-to-Live，TTL）與轉送設備</strong>：IPv4 標頭的 TTL 欄位（IPv6 中改稱 Hop Limit）用於防止路由迴圈。每次第三層轉送至少將 IPv4 TTL 減 $1$，IPv6 Hop Limit 每跳恰減 $1$。耗盡時丟棄封包，通常回報 ICMP Time Exceeded；第一層設備（集線器 hub、中繼器 repeater）與第二層設備（交換器 switch、橋接器 bridge）不解析網路層標頭，<strong>不會遞減 TTL</strong>。</p></li>
+<li><p><strong>網際網路協定第四版（Internet Protocol version 4，IPv4）位址與無類別網域間路由（Classless Inter-Domain Routing，CIDR）</strong>：IPv4 位址長 <strong>$32$ 位元</strong>（$4$ 個八位元組，以點分十進位表示）。CIDR 以 <code>a.b.c.d/x</code> 表示，四個十進位欄位各介於 $0$ 和 $255$，$x$ 為前綴長度，介於 $0$ 和 $32$。前 $x$ 位元為網路前綴（subnet prefix），後 $32 - x$ 位元為主機識別碼（host ID）；路由器轉送封包時依<strong>最長前綴匹配（longest prefix matching）</strong>選擇路由表項目。</p></li>
+<li><p><strong>子網路切割（subnetting）</strong>：欲從前綴長度為 $p_0$ 的區塊取得至少 $K$ 個等大的子網路，可向主機部分借用 $s = \lceil \log_2 K \rceil$ 個位元，$\lceil \cdot \rceil$ 表示向上取整，且須滿足 $1\le K\le 2^{32-p_0}$。借位後產生 $2^s$ 個子網路。整個區塊恰好切為 $K$ 個等大區塊時，$K$ 須為 2 的冪。新前綴長度為 $p_1 = p_0 + s$，每個子網路剩餘 $h = 32 - p_1$ 個主機位元。一般多重存取子網路保留兩個特殊位址：主機位元全為 <code>0</code> 的<strong>網路位址（network address）</strong>，以及主機位元全為 <code>1</code> 的<strong>廣播位址（broadcast address）</strong>。</p></li>
+<li><p><strong>存活時間（Time-to-Live，TTL）與轉送設備</strong>：IPv4 標頭的 TTL 欄位（IPv6 中改稱 Hop Limit）用於防止路由迴圈。每次第三層轉送至少將 IPv4 TTL 減 $1$，IPv6 Hop Limit 每跳恰減 $1$。耗盡時丟棄封包，通常回報網際網路控制訊息協定（Internet Control Message Protocol，ICMP）的逾時訊息（Time Exceeded）；第一層設備（集線器 hub、中繼器 repeater）與第二層設備（交換器 switch、橋接器 bridge）不解析網路層標頭，<strong>不會遞減 TTL</strong>。</p></li>
 <li><p><strong>網際網路協定第六版（Internet Protocol version 6，IPv6）設計重點（Kurose &amp; Ross 第 4 章）</strong>：</p>
 <ul>
 <li><p>IPv6 位址長 <strong>$128$ 位元</strong>（以 $8$ 組 $16$ 位元十六進位表示，支援前導零省略與最多一次 <code>::</code> 連續零壓縮）。</p></li>
@@ -437,6 +572,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul></li>
 <li><p><strong>IPv6 鏈路本地位址（Link-Local Address，LLA）與 EUI-64（Extended Unique Identifier-64）介面識別碼</strong>：LLA 位於 <code>FE80::/10</code>。若介面識別碼是由 $48$ 位元媒體存取控制（Media Access Control，MAC）位址以修改版 EUI-64 生成，轉換方式為——於 MAC 位址前 $24$ 位元與後 $24$ 位元之間插入 <code>FF:FE</code>，並將第一個位元組的次低位元（Universal/Local 位元，遮罩 <code>0x02</code>）反轉。</p></li>
 </ul>
+<p class="concept-simulator"><a class="btn" href="#subnet">在子網模擬器練習等長切割</a></p>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>IPv4 子網路切割核心公式（設原前綴長度 $p_0$、欲取得至少 $K$ 個等大子網路、借位元數 $s = \lceil \log_2 K \rceil$、新前綴長度 $p_1 = p_0 + s$、主機位元數 $h = 32 - p_1$）：</p>
@@ -444,7 +580,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>新子網路個數：$2^s$</p></li>
 <li><p>每個子網路總位址數：$2^h$；<strong>可用主機位址數</strong>：$2^h - 2$（限 $h\ge2$ 的一般子網路。點對點連線可用 <code>/31</code> 的兩個位址，<code>/32</code> 則代表單一位址）</p></li>
 <li><p>全部 $2^s$ 個子網路加總的可用主機位址總數：$2^s (2^h - 2) = 2^{32 - p_0} - 2^{s + 1}$</p></li>
-<li><p>落在前綴邊界的八位元組（octet）之子網路遮罩值與跨距（block size，令該八位元組內有 $b$ 個網路位元，$1 \le b \le 8$）： $$\text{遮罩值} = 256 - 2^{8 - b}, \qquad \text{跨距} = 2^{8 - b}$$</p></li>
+<li><p>當前綴長度大於零，包含最後一個網路位元的八位元組（octet）之子網路遮罩值與跨距（令該組的前 $b$ 位是網路位元，$1\le b\le 8$）。跨距以該八位元組為單位，超過 $255$ 時要進位。直接把 IPv4 位址當成 32 位元無號數時，兩個相鄰子網路的起始位址差為 $2^h$： $$\text{遮罩值} = 256 - 2^{8 - b}, \qquad \text{跨距} = 2^{8 - b}$$</p></li>
 </ul></li>
 <li><p>IPv4 與 IPv6 關鍵規格比較表：</p></li>
 </ul>
@@ -456,7 +592,15 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>移除正中央的 <code>ff:fe</code>：<code>02:88:cc:12:34:56</code>。</p></li>
 <li><p>將第一個位元組與 <code>0x02</code> 做互斥或（XOR）反轉 U/L 位元：<code>0x02 ^ 0x02 = 0x00</code> $\implies$ MAC 位址為 <code>00:88:cc:12:34:56</code>。</p></li>
 </ol></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-history" role="tabpanel" aria-labelledby="net.internet.addressing-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-practice" role="tabpanel" aria-labelledby="net.internet.addressing-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>將 <code>192.0.2.0/24</code> 切成四個相同大小的一般子網路，求遮罩、四個子網路的網路位址、廣播位址與可用主機範圍。</p>
+<ol start="1">
+<li><p><strong>決定前綴。</strong> 原前綴為 $24$，要切出 $4=2^2$ 個等大區塊，從主機位元借兩位，得到 <code>/26</code>。最後一個八位元組的遮罩是二進位 <code>11000000</code>，整個遮罩為 <code>255.255.255.192</code>。</p></li>
+<li><p><strong>算出各段界線。</strong> 每段有 $2^{32-26}=64$ 個位址，最後一組的起點依序為 $0,64,128,192$。末點比同一段的起點多 $63$。</p></li>
+</ol>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">網路位址</th><th scope="col">廣播位址</th><th scope="col">可用主機位址範圍</th></tr></thead><tbody><tr><td><code>192.0.2.0/26</code></td><td><code>192.0.2.63</code></td><td><code>192.0.2.1</code> 至 <code>192.0.2.62</code></td></tr><tr><td><code>192.0.2.64/26</code></td><td><code>192.0.2.127</code></td><td><code>192.0.2.65</code> 至 <code>192.0.2.126</code></td></tr><tr><td><code>192.0.2.128/26</code></td><td><code>192.0.2.191</code></td><td><code>192.0.2.129</code> 至 <code>192.0.2.190</code></td></tr><tr><td><code>192.0.2.192/26</code></td><td><code>192.0.2.255</code></td><td><code>192.0.2.193</code> 至 <code>192.0.2.254</code></td></tr></tbody></table></div>
+<p><strong>檢查。</strong> 四段相連、互不重疊，涵蓋 $4\times64=256$ 個位址，等於原 <code>/24</code> 的大小。各段扣掉網路與廣播位址後，有 $64-2=62$ 個可用主機位址。</p></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-history" role="tabpanel" aria-labelledby="net.internet.addressing-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.internet.addressing-practice" role="tabpanel" aria-labelledby="net.internet.addressing-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-net.internet.addressing-1" data-solution-id="net.internet.addressing-1">
   <h4>IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）</h4>
   <p class="provenance">北科 115 學年 · 題號 9 · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/4382/115CI01.pdf">原卷</a></p>
@@ -559,24 +703,24 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.application.protocols-quick-tab" role="tab" aria-selected="true" aria-controls="net.application.protocols-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.application.protocols-concept-tab" role="tab" aria-selected="false" aria-controls="net.application.protocols-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.application.protocols-history-tab" role="tab" aria-selected="false" aria-controls="net.application.protocols-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.application.protocols-practice-tab" role="tab" aria-selected="false" aria-controls="net.application.protocols-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-quick" role="tabpanel" aria-labelledby="net.application.protocols-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>對應四大應用服務（電郵、網頁、檔案傳輸、網路管理）的標準協定</strong>　直接對應：電郵寫 <strong>SMTP</strong>（並補上收信 <strong>POP3 / IMAP</strong>）、網頁寫 <strong>HTTP / HTTPS</strong>、檔案傳輸寫 <strong>FTP</strong>（可補充 TFTP / SFTP）、網路管理寫 <strong>SNMP</strong>。</p></li>
+<li><p><strong>對應四大應用服務（電郵、網頁、檔案傳輸、網路管理）的標準協定</strong>　直接對應：電郵寫 <strong>SMTP</strong>（並補上收信 <strong>POP3 / IMAP</strong>）、網頁寫 <strong>HTTP / HTTPS</strong>、檔案傳輸寫 <strong>FTP</strong>（可補充簡易檔案傳輸協定 TFTP 或 SSH 檔案傳輸協定 SFTP）、網路管理寫 <strong>SNMP</strong>。</p></li>
 <li><p><strong>簡答 DNS 與 ARP 各自功能</strong>　DNS 必寫「將網域名稱（hostname）對應至 IP 位址，為分散式階層資料庫」；ARP 必寫「將同一區域網路內已知之 IP 位址解析為對應的 MAC 硬體位址」。</p></li>
 <li><p><strong>複選判斷現代網路與標準組織敘述（Web 3.0、SDN、DNS、IETF）</strong>　逐一檢查四個關鍵字：Web 3.0 $\to$ 去中心化（正確）；SDN $\to$ 邏輯集中式（稱去中心化即錯誤）；DNS $\to$ 分散式階層資料庫（正確）；IETF $\to$ 制訂網際網路協定標準（正確）。</p></li>
-<li><p><strong>解釋 SNMP <code>GetNextRequest</code> 意義與適用情境</strong>　答題須涵蓋兩點：(1) 回傳指定 OID 之後依字典序排列的下一個 MIB 物件及其數值；(2) 適用於遍歷未知列數或動態索引的 MIB 表格（例如路由器轉發表、介面統計表），讓管理站連續發出 <code>GetNextRequest</code> 完成整個表格掃描。</p></li>
+<li><p><strong>解釋 SNMP <code>GetNextRequest</code> 意義與適用情境</strong>　答題須涵蓋兩點：(1) 回傳指定物件識別碼（OID）之後依字典序排列的下一個可存取管理資訊庫（MIB）物件實例及其值；(2) 適用於遍歷未知列數或動態索引的 MIB 表格（例如路由器轉發表、介面統計表），讓管理站連續發出 <code>GetNextRequest</code> 完成整個表格掃描。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
 <li><p><strong>「DNS（應用層）」與「位址解析協定（Address Resolution Protocol，ARP，鏈路層／網路層介面）」的功能差別</strong>：DNS 將<strong>主機網域名稱</strong>解析為 <strong>IP 位址</strong>（跨越全球網際網路）；ARP 則是將同一區域網路內的 <strong>IPv4 位址</strong>解析為<strong>媒體存取控制（MAC）位址</strong>（僅限單一廣播網域）。</p></li>
 <li><p><strong>「SMTP」與「SNMP」的差別</strong>：僅一字之差——<strong>SMTP</strong>（Simple <strong>Mail</strong> Transfer Protocol）負責電子郵件傳送；<strong>SNMP</strong>（Simple <strong>Network Management</strong> Protocol）負責網路設備管理與監控。</p></li>
-<li><p><strong>「SDN 控制平面」與「傳統路由／Web 3.0」的集中／去中心化差別</strong>：SDN 的核心是<strong>邏輯上集中式</strong>控制平面，<strong>不是</strong>去中心化；傳統逐路由器控制（如 OSPF、BGP）由各路由器各自交換資訊並計算路由。</p></li>
+<li><p><strong>「SDN 控制平面」與「傳統路由／Web 3.0」的集中／去中心化差別</strong>：SDN 的核心是<strong>邏輯上集中式</strong>控制平面，<strong>不是</strong>去中心化；傳統逐路由器控制（如開放式最短路徑優先協定 OSPF、邊界閘道協定 BGP）由各路由器各自交換資訊並計算路由。</p></li>
 <li><p><strong>「SNMP <code>GetRequest</code>」與「<code>GetNextRequest</code>」的差別</strong>：<code>GetRequest</code> 須明確知道目標物件的精確 OID 才能讀取該值；<code>GetNextRequest</code> 會回傳指定 OID 在字典序中的<strong>下一個</strong>可存取的物件實例，因此無須預先知道資料表鍵值或大小即可逐筆遍歷整個 MIB 表格。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-concept" role="tabpanel" aria-labelledby="net.application.protocols-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p><strong>應用層協定與架構（Kurose &amp; Ross 第 2 章）</strong>：應用層協定定義執行於不同端系統（end systems）上之應用程式行程交換訊息的格式、語意與規則；許多網際網路協定標準由<strong>網際網路工程任務組（Internet Engineering Task Force，IETF）</strong>制訂，以 RFC（Request for Comments）發布。RFC 也涵蓋資訊性、實驗性等類別。</p></li>
-<li><p><strong>網域名稱系統（Domain Name System，DNS）</strong>：DNS 是一個<strong>分散式且階層式（distributed, hierarchical）的資料庫</strong>（分為根伺服器 root、頂級網域伺服器 TLD、權威伺服器 authoritative，另搭配本地 DNS 伺服器與快取），核心功能是將人類易讀的主機名稱（hostname）解析對應為網際網路協定（Internet Protocol，IP）位址，同時亦支援主機別名（CNAME）、郵件伺服器對應（MX）與負載分配。傳統 DNS 使用 UDP 或 TCP 的連接埠 53。一般查詢常用 UDP，也可直接用 TCP；若收到截斷回覆，可改用 TCP 重試。完整區域傳送使用 TCP。</p></li>
+<li><p><strong>網域名稱系統（Domain Name System，DNS）</strong>：DNS 是一個<strong>分散式且階層式（distributed, hierarchical）的資料庫</strong>（分為根伺服器 root、頂級網域（Top-Level Domain，TLD）伺服器、權威伺服器 authoritative，另搭配本地 DNS 伺服器與快取），核心功能是將人類易讀的主機名稱（hostname）解析對應為網際網路協定（Internet Protocol，IP）位址，同時亦支援主機別名記錄（Canonical Name，CNAME）、郵件交換記錄（Mail Exchange，MX）與負載分配。傳統 DNS 可透過使用者資料報協定（User Datagram Protocol，UDP）或傳輸控制協定（Transmission Control Protocol，TCP）的連接埠 53。一般查詢常用 UDP，也可直接用 TCP；若收到截斷回覆，可改用 TCP 重試。完整區域傳送使用 TCP。</p></li>
 <li><p><strong>全球資訊網與電子郵件協定</strong>：</p>
 <ul>
-<li><p><strong>超文本傳輸協定（Hypertext Transfer Protocol，HTTP）</strong>為無狀態（stateless）的請求／回應協定，明文 HTTP 預設使用連接埠 80；經傳輸層安全協定（Transport Layer Security，TLS）保護的 HTTPS 預設使用 443。HTTP/1.1 與 HTTP/2 通常使用 TCP，HTTP/3 使用 QUIC（UDP）。</p></li>
+<li><p><strong>超文本傳輸協定（Hypertext Transfer Protocol，HTTP）</strong>為無狀態（stateless）的請求／回應協定，明文 HTTP 預設使用連接埠 80；經傳輸層安全協定（Transport Layer Security，TLS）保護的 HTTPS 預設使用 443。HTTP/1.1 與 HTTP/2 通常使用 TCP，HTTP/3 使用建構於 UDP 上的傳輸協定 QUIC。</p></li>
 <li><p>電子郵件採分工架構：<strong>簡易郵件傳輸協定（Simple Mail Transfer Protocol，SMTP）</strong>為推送（push）協定，負責將郵件由寄件端傳送至郵件伺服器及於伺服器間轉寄（伺服器間轉寄 TCP 25，郵件提交 TCP 587）；<strong>郵局協定第三版（Post Office Protocol version 3，POP3，TCP 110）</strong>與<strong>網際網路訊息存取協定（Internet Message Access Protocol，IMAP，TCP 143）</strong>則為拉取（pull）存取協定，供收件者從伺服器讀取信件（IMAP 支援伺服器端資料夾同步）。</p></li>
 </ul></li>
 <li><p><strong>檔案傳輸與網路管理協定</strong>：</p>
@@ -590,7 +734,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>網際網路常見應用層協定速查表（依 Kurose &amp; Ross）：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">應用服務</th><th scope="col">標準協定</th><th scope="col">傳輸層協定</th><th scope="col">熟知連接埠</th><th scope="col">關鍵特性</th></tr></thead><tbody><tr><td>網頁服務</td><td>HTTP / HTTPS</td><td>TCP（HTTP/3 用 UDP/QUIC）</td><td>80 / 443</td><td>無狀態、拉取協定；HTTP 明文、HTTPS 經 TLS 加密</td></tr><tr><td>電子郵件（寄送）</td><td>SMTP</td><td>TCP</td><td>25（提交 587）</td><td>推送協定，伺服器間轉寄</td></tr><tr><td>電子郵件（收信）</td><td>POP3 / IMAP</td><td>TCP</td><td>110 / 143</td><td>拉取／存取協定；IMAP 支援多裝置雲端同步</td></tr><tr><td>檔案傳輸</td><td>FTP、TFTP</td><td>TCP（TFTP 用 UDP）</td><td>FTP 控制 21、主動資料來源預設 20；TFTP 初始請求 69</td><td>頻外雙連線、具狀態（stateful）</td></tr><tr><td>網域名稱解析</td><td>DNS</td><td>UDP 或 TCP</td><td>53</td><td>分散式階層資料庫、主機名稱與位址解析</td></tr><tr><td>網路管理</td><td>SNMP</td><td>UDP</td><td>161（查詢）、162（Trap）</td><td>讀寫 MIB；<code>GetNextRequest</code> 用於循序走訪表格</td></tr><tr><td>動態位址配置</td><td>DHCP（Dynamic Host Configuration Protocol）</td><td>UDP</td><td>67（伺服）、68（用戶）</td><td>自動配發 IP、子網遮罩、預設閘道與 DNS 伺服器位址</td></tr><tr><td>遠端安全登入</td><td>SSH（Secure Shell）</td><td>TCP</td><td>22</td><td>加密遠端連線（取代明文 Telnet TCP 23）</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">應用服務</th><th scope="col">標準協定</th><th scope="col">傳輸層協定</th><th scope="col">熟知連接埠</th><th scope="col">關鍵特性</th></tr></thead><tbody><tr><td>網頁服務</td><td>HTTP / HTTPS</td><td>TCP（HTTP/3 用 UDP/QUIC）</td><td>80 / 443</td><td>無狀態、拉取協定；HTTP 明文、HTTPS 經 TLS 加密</td></tr><tr><td>電子郵件（寄送）</td><td>SMTP</td><td>TCP</td><td>25（提交 587）</td><td>推送協定，伺服器間轉寄</td></tr><tr><td>電子郵件（收信）</td><td>POP3 / IMAP</td><td>TCP</td><td>110 / 143</td><td>拉取／存取協定；IMAP 支援多裝置雲端同步</td></tr><tr><td>檔案傳輸</td><td>FTP</td><td>TCP</td><td>控制 21，主動資料來源預設 20</td><td>控制和資料使用不同連線</td></tr><tr><td>簡易檔案傳輸</td><td>TFTP（Trivial File Transfer Protocol）</td><td>UDP</td><td>初始請求 69</td><td>後續封包使用傳輸雙方選定的連接埠</td></tr><tr><td>網域名稱解析</td><td>DNS</td><td>UDP 或 TCP</td><td>53</td><td>分散式階層資料庫、主機名稱與位址解析</td></tr><tr><td>網路管理</td><td>SNMP</td><td>UDP</td><td>161（查詢）、162（Trap）</td><td>讀寫 MIB；<code>GetNextRequest</code> 用於循序走訪表格</td></tr><tr><td>動態位址配置</td><td>DHCP（Dynamic Host Configuration Protocol）</td><td>UDP</td><td>67（伺服）、68（用戶）</td><td>自動配發 IP、子網遮罩、預設閘道與 DNS 伺服器位址</td></tr><tr><td>遠端安全登入</td><td>SSH（Secure Shell）</td><td>TCP</td><td>22</td><td>加密遠端連線（取代明文 Telnet TCP 23）</td></tr></tbody></table></div>
 <ul>
 <li><p>DNS 查詢模式比較：<strong>遞迴查詢（recursive query）</strong>由被詢問伺服器負責一路查到底再回傳最終答案（通常用於主機向本地 DNS 查詢）；<strong>迭代查詢（iterative query）</strong>由被詢問伺服器直接回覆下一層參考伺服器位址，由查詢端逐層詢問（通常用於本地 DNS 依序向 Root $\to$ TLD $\to$ Authoritative 查詢）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-history" role="tabpanel" aria-labelledby="net.application.protocols-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.application.protocols-practice" role="tabpanel" aria-labelledby="net.application.protocols-practice-tab" tabindex="0" hidden>
@@ -689,14 +833,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.basic.performance-quick-tab" role="tab" aria-selected="true" aria-controls="net.basic.performance-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.basic.performance-concept-tab" role="tab" aria-selected="false" aria-controls="net.basic.performance-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.basic.performance-history-tab" role="tab" aria-selected="false" aria-controls="net.basic.performance-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.basic.performance-practice-tab" role="tab" aria-selected="false" aria-controls="net.basic.performance-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-quick" role="tabpanel" aria-labelledby="net.basic.performance-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>符號題：以 $d, p, L, R$ 表示傳播延遲、傳輸時間與端對端延遲</strong>　先對照題目給定的變數名稱（傳播速度可能是 $s$、$p$ 或 $v$），直接寫出 $d_{\text{prop}} = d/p$、$d_{\text{trans}} = L/R$，端對端總延遲（單跳、忽略排隊與處理）為 $L/R + d/p$，並用因次檢查確認單位皆為秒。</p></li>
-<li><p><strong>數值計算題：大檔案經高速鏈路傳輸（含複選判斷）</strong>　第一步將檔案大小化為 bits（注意大寫 B 乘 $8$）；第二步將速率化為 bps、將傳播延遲由毫秒（ms）化為秒（$1\ \text{ms} = 10^{-3}\ \text{s}$，切勿錯算成 $0.1\ \text{s}$）；第三步分別算 $d_{\text{trans}} = L/R$ 與 $d_{\text{total}} = d_{\text{trans}} + d_{\text{prop}}$；第四步檢驗「頻寬加倍」或「檔案減半」敘述時，記得 $d_{\text{prop}}$ 永遠不受 $L$ 與 $R$ 影響。</p></li>
+<li><p><strong>符號題：以 $d, p, L, R$ 表示傳播延遲、傳輸時間與端對端延遲</strong>　先辨認距離 $d$（公尺）、傳播速度 $p$（公尺／秒）、封包大小 $L$（位元）與鏈路速率 $R$（位元／秒），並依題目調整符號，直接寫出 $d_{\text{prop}} = d/p$、$d_{\text{trans}} = L/R$，端對端總延遲（單跳、忽略排隊與處理）為 $L/R + d/p$，並用因次檢查確認單位皆為秒。</p></li>
+<li><p><strong>數值計算題：大檔案經高速鏈路傳輸（含複選判斷）</strong>　第一步將檔案大小化為 bits（注意大寫 B 乘 $8$）；第二步將速率化為 bps、將傳播延遲由毫秒（ms）化為秒（$1\ \text{ms} = 10^{-3}\ \text{s}$，切勿錯算成 $0.1\ \text{s}$）；第三步在單跳、忽略處理與排隊時，將傳輸延遲 $d_{\text{trans}}=L/R$ 與傳播延遲 $d_{\text{prop}}$ 相加得總延遲 $d_{\text{total}}$。第四步比較頻寬加倍或檔案減半的情況，其餘條件固定時，只有傳輸延遲會減半。</p></li>
 <li><p><strong>名詞解釋：offered load 與 throughput</strong>　分別寫清定義與單位，並補上「受限於瓶頸鏈路容量與網路壅塞，throughput 恆不大於網路最大容量，且在過載時可能低於 offered load」的關鍵關係。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
 <li><p><strong>「傳輸延遲（$L/R$）」與「傳播延遲（$d/s$）」的依賴變數</strong>：傳輸延遲只看封包大小 $L$ 與頻寬 $R$，<strong>與距離 $d$、纜線長度及位元錯誤率（Bit Error Rate，BER）無關</strong>；傳播延遲只看距離 $d$ 與訊號波速 $s$，<strong>與封包大小 $L$ 及頻寬 $R$ 無關</strong>。因此若檔案大小減半，傳輸延遲減半，但傳播延遲完全不變。</p></li>
-<li><p><strong>「頻寬加倍時總傳輸時間的變化」</strong>：若傳輸速率 $R$ 加倍，只有 $d_{\text{trans}} = L/R$ 減半，$d_{\text{prop}}$ <strong>保持不變</strong>！因此總時間不會精確減半（例如原為 $240\ \text{s} + 0.015\ \text{s} = 240.015\ \text{s}$，頻寬加倍後為 $120 + 0.015 = 120.015\ \text{s}$，而非 $120.0075\ \text{s}$）。</p></li>
+<li><p><strong>「頻寬加倍時總傳輸時間的變化」</strong>：在單一鏈路上忽略處理與排隊延遲，且封包大小、鏈路距離與傳播速度固定時，傳輸速率加倍只會使傳輸延遲減半。總延遲變成 $L/(2R)+d_{\text{prop}}$，比原總延遲的一半多 $d_{\text{prop}}/2$。例如 $240.015$ 秒會變成 $120.015$ 秒。若題目也忽略傳播延遲，總延遲才會恰好減半。</p></li>
 <li><p><strong>「位元（b / bit）」與「位元組（B / Byte）」的換算</strong>：<code>12 GB</code> 是大寫 B（位元組），<code>400 Mbps</code> 是小寫 b（位元／秒），兩者相除前一定要將 GB 乘以 $8$ 轉成 bits（$12 \times 8 \times 10^9 = 9.6 \times 10^{10}$ bits），漏乘 $8$ 會差八倍。</p></li>
 <li><p><strong>「提供負載（offered load）」與「吞吐量（throughput）」的差別</strong>：提供負載是「想送多少」，吞吐量是「真正成功送到多少」。輕載且無遺失時吞吐量可接近提供負載；但當提供負載超過網路容量引發嚴重碰撞或壅塞時，吞吐量會飽和甚至下降（壅塞崩潰）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-concept" role="tabpanel" aria-labelledby="net.basic.performance-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
@@ -709,14 +853,15 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>傳播延遲（propagation delay，$d_{\text{prop}}$）</strong>：訊號電磁波或光脈衝在物理媒介上從鏈路一端行進至另一端所需的時間，僅由鏈路物理長度與媒介波速決定。</p></li>
 </ol></li>
 <li><p><strong>儲存並轉送（store-and-forward）</strong>：採儲存並轉送的交換設備必須完整接收整個封包的最後一個位元後，才能開始將封包的第一個位元傳送到下一條鏈路。</p></li>
-<li><p><strong>流量強度（traffic intensity）與排隊崩潰</strong>：設封包長度 $L$ 位元、平均到達速率 $a$ 封包／秒、鏈路頻寬 $R$ bps，則流量強度定義為 $La / R$；在常見隨機到達、無限佇列模型中，當負載逼近 $1$ 時，平均排隊延遲急升，部分模型中會趨近無限。有限緩衝區在流量過高或突發時可能滿載並丟棄封包。</p></li>
+<li><p><strong>流量強度（traffic intensity）與排隊崩潰</strong>：設封包長度 $L$ 位元、平均到達速率 $a$ 封包／秒、鏈路傳輸速率 $R$（bits per second，bps，位元／秒），則流量強度定義為 $La / R$；在常見隨機到達、無限佇列模型中，當負載逼近 $1$ 時，平均排隊延遲急升，部分模型中會趨近無限。有限緩衝區在流量過高或突發時可能滿載並丟棄封包。</p></li>
 <li><p><strong>提供負載（offered load）與吞吐量（throughput）</strong>：</p>
 <ul>
 <li><p><strong>提供負載（offered load）</strong>：來源端（使用者或應用程式）單位時間內試圖送入網路的總資料量（或正規化為鏈路容量的比例）。</p></li>
 <li><p><strong>吞吐量（throughput）</strong>：單位時間內接收端<strong>實際成功接收</strong>的資料速率（單位常為 bps）。在多跳路徑中，無干擾下的端對端吞吐量受限於整條路徑中速率最小的<strong>瓶頸鏈路（bottleneck link）</strong>。</p></li>
 </ul></li>
-<li><p><strong>位元組與位元、十進位與二進位前綴單位換算</strong>：在電腦網路計量（Kurose &amp; Ross 慣例）中，傳輸速率 $R$ 採十進位 SI 前綴（$1\ \text{Kbps} = 10^3\ \text{bps}$、$1\ \text{Mbps} = 10^6\ \text{bps}$、$1\ \text{Gbps} = 10^9\ \text{bps}$），檔案大小若以位元組（Bytes，B）給出，務必先乘以 $8$ 換算成位元（bits）（$1\ \text{Byte} = 8\ \text{bits}$；SI 制下 $1\ \text{GB} = 10^9\ \text{Bytes} = 8 \times 10^9\ \text{bits}$）。</p></li>
+<li><p><strong>位元組與位元、十進位與二進位前綴單位換算</strong>：在電腦網路計量（Kurose &amp; Ross 慣例）中，傳輸速率 $R$ 採國際單位制（International System of Units，SI）的十進位前綴（$1\ \text{Kbps} = 10^3\ \text{bps}$、$1\ \text{Mbps} = 10^6\ \text{bps}$、$1\ \text{Gbps} = 10^9\ \text{bps}$），檔案大小若以位元組（Bytes，B）給出，務必先乘以 $8$ 換算成位元（bits）（$1\ \text{Byte} = 8\ \text{bits}$；SI 制下 $1\ \text{GB} = 10^9\ \text{Bytes} = 8 \times 10^9\ \text{bits}$）。</p></li>
 </ul>
+<figure class="concept-figure"><h5>把 10 ms 拆成兩種延遲</h5><div class="concept-timeline"><strong>6 Mbit/s</strong><div class="concept-time-track"><span style="--duration:2">2</span><span style="--duration:8">8</span></div><b>10 ms</b></div><div class="concept-timeline"><strong>12 Mbit/s</strong><div class="concept-time-track"><span style="--duration:1">1</span><span style="--duration:8">8</span></div><b>9 ms</b></div><div class="concept-legend"><span class="series-linear">傳輸延遲</span><span class="series-square">傳播延遲</span></div><figcaption>封包有 12,000 bit，鏈路傳播需 8 ms，忽略排隊與處理。原速率送完所有位元需 2 ms，加倍後需 1 ms。末位元仍要走完同一段鏈路，因此總延遲由 10 ms 降到 9 ms。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>單一鏈路延遲公式（設封包大小 $L$ bits、鏈路速率 $R$ bps、鏈路距離 $d$ m、訊號傳播速度 $s$（或 $p$）m/s）：</p>
@@ -725,13 +870,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>傳播延遲（propagation delay）</strong>： $$d_{\text{prop}} = \frac{d}{s}\ \text{（秒）}$$</p></li>
 <li><p><strong>單一鏈路端對端總延遲</strong>（忽略處理與排隊延遲）： $$d_{\text{end-to-end}} = d_{\text{trans}} + d_{\text{prop}} = \frac{L}{R} + \frac{d}{s}$$</p></li>
 </ul></li>
-<li><p><strong>多跳儲存轉送端對端延遲</strong>：若從來源到目的經過 $N$ 條速率皆為 $R$ 的鏈路（中間有 $N - 1$ 台路由器），忽略處理與排隊延遲：</p>
+<li><p><strong>多跳儲存轉送端對端延遲</strong>：若從來源到目的經過 $N$ 條速率皆為 $R$ 的鏈路（中間有 $N - 1$ 台路由器），令 $d_{\text{prop},i}$ 為第 $i$ 條鏈路的傳播延遲，$L$ 為每個封包的位元數。假設各跳採儲存並轉送，沒有額外排隊或處理延遲：</p>
 <ul>
 <li><p>傳送單一封包：$d_{\text{total}} = N \cdot \dfrac{L}{R} + \sum_{i=1}^{N} d_{\text{prop}, i}$</p></li>
 <li><p>以管線化（pipelining）連續傳送 $P$ 個大小皆為 $L$ 的封包：$d_{\text{total}} = (N + P - 1) \cdot \dfrac{L}{R} + \sum_{i=1}^{N} d_{\text{prop}, i}$</p></li>
 </ul></li>
 <li><p><strong>多跳端對端吞吐量</strong>（假設各鏈路速率為 $R_1, R_2, \dots, R_N$ 且來源持續供給、各鏈路可達標示速率，忽略協定開銷、遺失及其他競爭流量）： $$\text{Throughput} = \min(R_1, R_2, \dots, R_N)$$</p></li>
-<li><p><strong>頻寬延遲乘積（Bandwidth-Delay Product，BDP）</strong>：鏈路在任一瞬間最多能「在線路上飛行中（in flight）」的位元數為 $R \times d_{\text{prop}}$ 位元。</p></li>
+<li><p><strong>頻寬延遲乘積（Bandwidth-Delay Product，BDP）</strong>：傳送端以 $R$ 位元／秒持續送入單向鏈路時，傳播時間 $d_{\text{prop}}$ 內可送出的資料量為 $R \times d_{\text{prop}}$ 位元。若題目改問端到端尚未確認的資料量，需依題意使用往返時間。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-history" role="tabpanel" aria-labelledby="net.basic.performance-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.basic.performance-practice" role="tabpanel" aria-labelledby="net.basic.performance-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-net.basic.performance-1" data-solution-id="net.basic.performance-1">
   <h4>傳輸與傳播延遲、頻寬與吞吐量</h4>
@@ -787,10 +932,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p><strong>傳輸層的角色（Kurose &amp; Ross 第 3 章）</strong>：傳輸層在運行於不同端系統的<strong>應用程式行程（processes）之間</strong>提供邏輯通訊，並以連接埠號（port number）實現<strong>多工（multiplexing）與解多工（demultiplexing）</strong>。</p></li>
 <li><p><strong>使用者資料報協定（User Datagram Protocol，UDP）</strong>：極簡、無連線（connectionless）的傳輸層協定，提供多工／解多工，並支援以校驗和（checksum）偵測錯誤。UDP 標頭僅固定 $8$ 位元組，無連線建立延遲、無連線狀態、無流量與壅塞控制，適合對延遲敏感或可容忍少量遺失的應用（如 DNS、SNMP、即時影音）。未與遠端配對的 UDP 通訊端通常依<strong>二元組</strong> <code>(目的 IP, 目的連接埠)</code> 進行解多工。</p></li>
-<li><p><strong>傳輸控制協定（Transmission Control Protocol，TCP）</strong>：連線導向（connection-oriented）、全雙工（full-duplex）、點對點（point-to-point）的<strong>可靠位元組串流（reliable byte stream）</strong>協定。TCP 透過序號（sequence number）、累計確認（cumulative ACK）、逾時重傳、快速重傳（經典 Reno 以三個重複 ACK 為觸發條件）、接收視窗（<code>rwnd</code>）流量控制與壅塞視窗（<code>cwnd</code>）壅塞控制，提供可靠、依序且受控的資料傳輸。已建立的 TCP 連線以<strong>四元組</strong> <code>(來源 IP, 來源連接埠, 目的 IP, 目的連接埠)</code> 進行解多工。</p></li>
+<li><p><strong>傳輸控制協定（Transmission Control Protocol，TCP）</strong>：連線導向（connection-oriented）、全雙工（full-duplex）、點對點（point-to-point）的<strong>可靠位元組串流（reliable byte stream）</strong>協定。TCP 透過序號（sequence number）、累計確認（cumulative acknowledgment，ACK，確認號代表下一個期望收到的位元組序號）、逾時重傳、快速重傳（經典 Reno 的快速重傳由三個重複 ACK 觸發）、接收視窗（<code>rwnd</code>）流量控制與壅塞視窗（<code>cwnd</code>）壅塞控制，提供可靠、依序且受控的資料傳輸。已建立的 TCP 連線以<strong>四元組</strong> <code>(來源 IP, 來源連接埠, 目的 IP, 目的連接埠)</code> 進行解多工。</p></li>
 <li><p><strong>TCP 與 UDP 皆「不」提供的服務</strong>：因為底層網際網路協定（IP）是盡力而為（best-effort）模型，無論 TCP 或 UDP <strong>皆無法提供頻寬（吞吐量）保證、延遲（時序）保證或內建加密安全性</strong>。</p></li>
 <li><p><strong>連接埠號（Port Number）與分配範圍</strong>：連接埠號為 $16$ 位元無號整數（$0 \sim 65{,}535$）。$0 \sim 1023$ 為<strong>熟知連接埠（Well-Known Ports）</strong>，保留給標準伺服器服務（如 FTP 21、SSH 22、Telnet 23、SMTP 25、DNS 53、HTTP 80、HTTPS 443）；依網際網路號碼分配局（IANA）分類，$1024 \sim 49{,}151$ 為使用者埠，$49{,}152 \sim 65{,}535$ 為動態／私有埠。暫時來源埠的實際候選範圍由作業系統設定。</p></li>
-<li><p><strong>TCP 三向交握（Three-Way Handshake）</strong>：</p>
+<li><p><strong>TCP 三向交握（Three-Way Handshake）</strong>。$x$ 和 $y$ 分別是用戶端與伺服器的初始序號。<code>seq</code> 是序號欄，<code>ack</code> 是確認號欄，<code>SYN</code> 表示同步序號，<code>ACK</code> 旗標表示確認號有效。<code>SYN</code> 消耗一個序號，純確認本身不消耗序號。</p>
 <ol start="1">
 <li><p>用戶端送出 <code>SYN=1, seq=x</code>；</p></li>
 <li><p>伺服器配置緩衝區並回傳 <code>SYN=1, ACK=1, seq=y, ack=x+1</code>；</p></li>
@@ -802,15 +947,15 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>TCP 與 UDP 核心服務特性比較表（依 Kurose &amp; Ross 第 2、3 章）：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">服務項目／特性</th><th scope="col">UDP</th><th scope="col">TCP</th></tr></thead><tbody><tr><td>連線導向（connection-oriented）</td><td>否（無交握）</td><td><strong>是</strong>（三向交握建立；正常關閉會分別關閉兩個方向，FIN 與 ACK 可合併）</td></tr><tr><td>可靠資料傳輸（reliable data transfer）</td><td>否</td><td><strong>是</strong>（序號、ACK、重傳）</td></tr><tr><td>流量控制（flow control）</td><td>否</td><td><strong>是</strong>（接收視窗 <code>rwnd</code>）</td></tr><tr><td>壅塞控制（congestion control）</td><td>否</td><td><strong>是</strong>（壅塞視窗 <code>cwnd</code>）</td></tr><tr><td>頻寬保證（bandwidth guarantee）</td><td><strong>否</strong></td><td><strong>否</strong></td></tr><tr><td>延遲保證（delay guarantee）</td><td><strong>否</strong></td><td><strong>否</strong></td></tr><tr><td>解多工識別依據</td><td>未配對遠端的通訊端通常看目的 IP、目的埠</td><td>四元組（來源／目的 IP 與埠）</td></tr><tr><td>標頭基本大小</td><td>固定 $8$ 位元組</td><td>$20$ 位元組（不含選項）</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">服務項目／特性</th><th scope="col">UDP</th><th scope="col">TCP</th></tr></thead><tbody><tr><td>連線導向（connection-oriented）</td><td>否（無交握）</td><td><strong>是</strong>（三向交握建立；正常關閉會分別關閉兩個方向，FIN 結束旗標與 ACK 確認旗標可合併）</td></tr><tr><td>可靠資料傳輸（reliable data transfer）</td><td>否</td><td><strong>是</strong>（序號、ACK、重傳）</td></tr><tr><td>流量控制（flow control）</td><td>否</td><td><strong>是</strong>（接收視窗 <code>rwnd</code>）</td></tr><tr><td>壅塞控制（congestion control）</td><td>否</td><td><strong>是</strong>（壅塞視窗 <code>cwnd</code>）</td></tr><tr><td>頻寬保證（bandwidth guarantee）</td><td><strong>否</strong></td><td><strong>否</strong></td></tr><tr><td>延遲保證（delay guarantee）</td><td><strong>否</strong></td><td><strong>否</strong></td></tr><tr><td>解多工識別依據</td><td>未配對遠端的通訊端通常看目的 IP、目的埠</td><td>四元組（來源／目的 IP 與埠）</td></tr><tr><td>標頭基本大小</td><td>固定 $8$ 位元組</td><td>$20$ 位元組（不含選項）</td></tr></tbody></table></div>
 <ul>
 <li><p><strong>TCP 流量控制與壅塞控制核心限制</strong>：</p>
 <ul>
-<li><p>簡化傳送模型中，新的資料傳送量受 $\min(\text{cwnd},\text{rwnd})$ 限制，須扣除已送出且尚未確認的資料量。若已達上限，須等到有可用視窗再送新資料。</p></li>
-<li><p>經典 TCP Reno 壅塞控制狀態轉換（設最大區段大小為 $\text{MSS}$、慢啟動門檻為 $\text{ssthresh}$）：</p>
+<li><p>簡化傳送模型中，令 <code>cwnd</code> 為傳送端的壅塞視窗，<code>rwnd</code> 為接收端通告的接收視窗，<code>FlightSize</code> 為已送出但尚未累計確認的位元組數，可再送的新資料量至多為 $\max(0,\min(\text{cwnd},\text{rwnd})-\text{FlightSize})$ 位元組。</p></li>
+<li><p>經典 TCP Reno 壅塞控制狀態轉換（設傳送端的最大區段資料大小（Sender Maximum Segment Size）為 $\text{MSS}$，慢啟動門檻為 $\text{ssthresh}$，往返時間（Round-Trip Time）為 $\text{RTT}$）：</p>
 <ul>
 <li><p><strong>慢啟動（Slow Start）</strong>：每個確認新資料的 ACK 可增加至多 $1\ \text{MSS}$；每段均確認且有資料可送的理想情況下，每個 RTT 約加倍。<code>cwnd</code> 大於 <code>ssthresh</code> 時採壅塞避免，兩者相等時可採任一模式。</p></li>
-<li><p><strong>壅塞避免（Congestion Avoidance）</strong>：每輪 RTT 約增加 $1\ \text{MSS}$（AIMD 的加法遞增）。</p></li>
+<li><p><strong>壅塞避免（Congestion Avoidance）</strong>：每輪 RTT 約增加 $1\ \text{MSS}$（加法遞增、乘法遞減機制 Additive Increase, Multiplicative Decrease，AIMD 的加法遞增階段）。</p></li>
 <li><p><strong>逾時（Timeout）</strong>：以 <code>max(FlightSize / 2, 2 MSS)</code> 為新門檻的上限，<code>cwnd</code> 重置為 $1\ \text{MSS}$，重回慢啟動。</p></li>
 <li><p><strong>收到 $3$ 個重複 ACK（3 duplicate ACKs）</strong>：TCP Reno 以 <code>max(FlightSize / 2, 2 MSS)</code> 為新門檻的上限，<code>cwnd = ssthresh + 3 MSS</code> 並進入快速回復（Fast Recovery）；TCP Tahoe 則直接把 <code>cwnd</code> 歸 $1\ \text{MSS}$。</p></li>
 </ul></li>
@@ -892,7 +1037,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.link.ethernet-quick-tab" role="tab" aria-selected="true" aria-controls="net.link.ethernet-quick" tabindex="0">速查</button><button type="button" class="btn" id="net.link.ethernet-concept-tab" role="tab" aria-selected="false" aria-controls="net.link.ethernet-concept" tabindex="-1">概念</button><button type="button" class="btn" id="net.link.ethernet-history-tab" role="tab" aria-selected="false" aria-controls="net.link.ethernet-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.link.ethernet-practice-tab" role="tab" aria-selected="false" aria-controls="net.link.ethernet-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.link.ethernet-quick" role="tabpanel" aria-labelledby="net.link.ethernet-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>簡答乙太網路 MAC 位址位元長度與 ARP 功能</strong>　MAC 位址長度固定為 <strong>$48$ 位元（$6$ 位元組）</strong>；ARP 功能為「在同一區域網路內，將已知的 IP 位址解析對應成目標介面的 MAC 位址」。</p></li>
+<li><p><strong>簡答乙太網路 MAC 位址位元長度與 ARP 功能</strong>　MAC 位址長度固定為 <strong>$48$ 位元（$6$ 位元組）</strong>；位址解析協定（ARP）在同一鏈路上將下一跳的已知 IPv4 位址解析為目標介面的 MAC 位址。</p></li>
 <li><p><strong>複選判斷混合網路協定敘述（BGP、HTTP/TLS、ARP、ARP 欺騙）</strong>　逐項快篩：BGP 是自治系統間路由協定，iBGP 在自治系統內散布 BGP 路由；明文 HTTP 本身未採用 TLS（HTTPS 才採 TLS）；ARP 首次解析通常廣播請求；ARP 欺騙即把合法 IP 對應至錯誤／攻擊者的 MAC 位址（正確）。</p></li>
 <li><p><strong>辨識跨子網路封包封裝變化與協定配對（ARP、DNS、IPsec、ICMP）</strong>　牢記口訣「<strong>一般 IP 轉送保留來源與目的 IP 位址，下一段乙太網路使用該鏈路的 MAC 位址</strong>」；配對協定用途時區分：DNS（網域 $\to$ IP）、ARP（IP $\to$ MAC）、ICMP（錯誤回報與診斷）、IPsec（網路層安全加密與鑑別）。</p></li>
 </ul>
@@ -904,10 +1049,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>「HTTP」與「HTTPS」的加密歸屬</strong>：明文超文本傳輸協定（HTTP）本身不加密；將 HTTP 運行於傳輸層安全協定（Transport Layer Security，TLS）之上進行加密的是 <strong>HTTPS</strong>。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="net.link.ethernet-concept" role="tabpanel" aria-labelledby="net.link.ethernet-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p><strong>媒體存取控制（Media Access Control，MAC）位址與乙太網路（Ethernet）</strong>：乙太網路介面使用 <strong>$48$ 位元（$6$ 位元組）</strong>實體 MAC 位址（例如 <code>1A:2F:BB:76:09:AD</code>），可為全球管理或本地管理，屬於平面（flat）結構、不隨主機搬遷至不同子網路而改變（相對於階層式且隨位置改變的 IP 位址）。乙太網路廣播位址為全 <code>1</code> 的 <code>FF:FF:FF:FF:FF:FF</code>。</p></li>
+<li><p><strong>媒體存取控制（Media Access Control，MAC）位址與乙太網路（Ethernet）</strong>：乙太網路介面使用 <strong>$48$ 位元（$6$ 位元組）</strong>實體 MAC 位址（例如 <code>1A:2F:BB:76:09:AD</code>），可為全球管理或本地管理，屬於平面（flat）結構、不隨主機搬遷至不同子網路而改變（相對於由子網路前綴決定位置的網際網路協定（Internet Protocol，IP）位址）。乙太網路廣播位址為全 <code>1</code> 的 <code>FF:FF:FF:FF:FF:FF</code>。</p></li>
 <li><p><strong>位址解析協定（Address Resolution Protocol，ARP，Kurose &amp; Ross 第 6 章）</strong>：ARP 負責將<strong>同一子網路（廣播網域）內</strong>的 $32$ 位元 IPv4 位址解析為對應的 $48$ 位元 MAC 位址。</p>
 <ul>
-<li><p>使用 ARP 的主機與路由器通常維護一張暫存的 <strong>ARP 表（ARP table）</strong>，記錄 <code>&lt;IP 位址, MAC 位址, 存活時間 TTL&gt;</code>，快取期限依實作及設定而異。</p></li>
+<li><p>使用 ARP 的主機與路由器通常維護一張暫存的 <strong>ARP 表（ARP table）</strong>，記錄 <code>&lt;IP 位址, MAC 位址, 快取存活時間（Time to Live，TTL）&gt;</code>，快取期限依實作及設定而異。</p></li>
 <li><p>當找不到目的 IP 對應的 MAC 位址時，發送端送出一個<strong>ARP 請求（ARP query/request）</strong>，封裝在目的 MAC 為 <code>FF:FF:FF:FF:FF:FF</code> 的<strong>廣播訊框</strong>中；區域網路內所有節點皆會收到，通常由擁有目標位址的介面以<strong>單播（unicast）</strong>回傳 <strong>ARP 回覆（ARP reply）</strong>。</p></li>
 </ul></li>
 <li><p><strong>跨網路（跨子網路）封包傳送規則</strong>：當主機 A 要傳送封包給<strong>不同子網路</strong>的主機 B 時，假設沿途沒有網路位址轉換且使用乙太網路，封包內<strong>網路層的來源／目的 IP 位址全程維持不變（始終是 A 與 B 的 IP）</strong>，但<strong>資料鏈路層的來源／目的 MAC 位址每一跳都會替換</strong>：</p>
@@ -915,14 +1060,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>主機 A 透過 ARP 取得<strong>路由表選出的下一跳介面的 MAC 位址</strong>，將訊框目的 MAC 設為路由器介面 MAC（而非遠端主機 B 的 MAC！）。</p></li>
 <li><p>路由器收到後拆開鏈路層訊框，查轉發表決定下一跳，並重新封裝新的鏈路層訊框（來源 MAC 改為路由器輸出介面 MAC、目的 MAC 改為下一跳路由器或最終主機 B 的 MAC）。</p></li>
 </ol></li>
-<li><p><strong>乙太網路交換器（Ethernet Switch）</strong>：運作於資料鏈路層（Layer 2），具<strong>自學習（self-learning）</strong>功能——依據進來訊框的<strong>來源 MAC 位址</strong>自動建立與更新交換表（switch table），並依據<strong>目的 MAC 位址</strong>選擇性轉送（若查無目的 MAC 則向同一 VLAN 中其他具轉送資格的埠泛洪（flooding））；交換器隔離碰撞網域（collision domain），每個 VLAN 對應一個廣播網域（broadcast domain）。</p></li>
-<li><p><strong>ARP 欺騙攻擊（ARP Spoofing / ARP Cache Poisoning）</strong>：由於 ARP 訊息缺乏身分鑑別，攻擊者可在區域網路內發送偽造的 ARP 回覆，將某個合法 IP 位址（例如預設閘道或受害主機）關聯到<strong>攻擊者的 MAC 位址</strong>，使原本送往該 IPv4 位址的流量被導向錯誤的介面，藉此發動中間人攻擊（Man-in-the-Middle，MitM）或阻斷服務。</p></li>
+<li><p><strong>乙太網路交換器（Ethernet Switch）</strong>：運作於資料鏈路層（Layer 2），具<strong>自學習（self-learning）</strong>功能——依據進來訊框的<strong>來源 MAC 位址</strong>自動建立與更新交換表（switch table），並依據<strong>目的 MAC 位址</strong>選擇性轉送（若查無目的 MAC 則向同一虛擬區域網路（Virtual Local Area Network，VLAN）中除進入埠外具轉送資格的埠泛洪（flooding））；交換器隔離碰撞網域（collision domain），每個 VLAN 對應一個廣播網域（broadcast domain）。</p></li>
+<li><p><strong>ARP 欺騙攻擊（ARP Spoofing / ARP Cache Poisoning）</strong>：ARP 訊息缺乏身分鑑別。若快取內的 IP 與 MAC 綁定遭竄改，後續訊框可能被導向錯誤介面，造成流量遭攔截或連線中斷。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>鏈路層與網路層定址對照表：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">比較項目</th><th scope="col">MAC 位址（鏈路層）</th><th scope="col">IPv4 位址（網路層）</th></tr></thead><tbody><tr><td>長度</td><td><strong>$48$ 位元（$6$ 位元組）</strong></td><td><strong>$32$ 位元（$4$ 位元組）</strong></td></tr><tr><td>結構</td><td>平面（flat），可攜式（隨網卡走）</td><td>階層式（hierarchical），隨所屬子網路改變</td></tr><tr><td>廣播位址</td><td><code>FF:FF:FF:FF:FF:FF</code></td><td>該子網路主機部全 <code>1</code>（或受限廣播 <code>255.255.255.255</code>）</td></tr><tr><td>跨路由器轉送時</td><td>路由器於下一段乙太網路重新封裝</td><td>來源與目的 IP <strong>維持不變</strong>（不計 NAT）</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">比較項目</th><th scope="col">MAC 位址（鏈路層）</th><th scope="col">IPv4 位址（網路層）</th></tr></thead><tbody><tr><td>長度</td><td><strong>$48$ 位元（$6$ 位元組）</strong></td><td><strong>$32$ 位元（$4$ 位元組）</strong></td></tr><tr><td>結構</td><td>平面（flat），可攜式（隨網卡走）</td><td>階層式（hierarchical），隨所屬子網路改變</td></tr><tr><td>廣播位址</td><td><code>FF:FF:FF:FF:FF:FF</code></td><td>該子網路主機部全 <code>1</code>（或受限廣播 <code>255.255.255.255</code>）</td></tr><tr><td>跨路由器轉送時</td><td>路由器於下一段乙太網路重新封裝</td><td>來源與目的 IP <strong>維持不變</strong>（假設未經網路位址轉換，Network Address Translation，NAT）</td></tr></tbody></table></div>
 <ul>
 <li><p>ARP 請求與回覆封包特徵對照：</p></li>
 </ul>
@@ -930,7 +1075,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>相關易同時入題之核心協定辨識：</p>
 <ul>
-<li><p><strong>邊界閘道協定（Border Gateway Protocol，BGP）</strong>：<strong>自治系統間（inter-AS）</strong>路由協定。iBGP 也在自治系統內散布 BGP 路由，內部閘道協定另有 OSPF、RIP 等。</p></li>
+<li><p><strong>邊界閘道協定（Border Gateway Protocol，BGP）</strong>：<strong>自治系統（Autonomous System，AS）間</strong>路由協定。內部 BGP（internal BGP，iBGP）在同一自治系統內散布 BGP 路由。</p></li>
 <li><p><strong>網際網路控制訊息協定（Internet Control Message Protocol，ICMP）</strong>：網路層錯誤回報與診斷協定（如 <code>ping</code>、<code>traceroute</code>）。</p></li>
 <li><p><strong>網際網路協定安全性（Internet Protocol Security，IPsec）</strong>：網路層加密與鑑別協定套件。</p></li>
 </ul></li>

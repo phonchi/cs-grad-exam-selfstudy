@@ -4,6 +4,7 @@ topic: dm.count.genfunc
 
 ## 核心觀念
 
+- $[x^n]G(x)$ 表示取出 $G(x)$ 中 $x^n$ 的係數。此處 $x$ 用來記錄大小；例如 $(1+x)(1+x^2)$ 中 $x^3$ 的係數為 $1$，來自一次選 $x$ 與一次選 $x^2$。
 - **普通生成函數（Ordinary Generating Function，OGF）**將數列 $\{a_n\}_{n=0}^\infty$ 編碼為形式冪級數 $G(x) = \sum_{n=0}^{\infty} a_n x^n$，最適合處理**組合選擇（不計排列順序）**、整數方程式有上界／奇偶限制的解數、整數分割（integer partition）與常係數線性遞迴求解。
 - **指數生成函數（Exponential Generating Function，EGF）**定義為 $E(x) = \sum_{n=0}^{\infty} a_n \frac{x^n}{n!}$，因兩個 EGF 相乘時 $\frac{x^i}{i!} \cdot \frac{x^j}{j!} = \binom{i+j}{i}\frac{x^{i+j}}{(i+j)!}$ 自動帶入二項式交錯排列係數，最適合處理**含重複元素的排列（計順序，如旗號排列、隨機 $k$ 進位序列各字元奇偶次數限制）**。
 - 兩數列 $\{a_n\}, \{b_n\}$ 的**摺積（convolution）** $c_n = \sum_{k=0}^{n} a_k b_{n-k}$ 恰好對應兩普通生成函數的乘積 $C(x) = A(x) B(x)$；三個數列摺積 $d_n = \sum_{i+j+k=n} a_i b_j c_k$ 則對應 $A(x)B(x)C(x)$ 的 $[x^n]$ 係數，其中 $[x^n]$ 表取 $x^n$ 係數，$A,B,C$ 各對應數列 $a,b,c$。

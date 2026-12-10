@@ -1099,6 +1099,79 @@ function listenForErrors(page, errors) {
   });
 }
 
+async function checkConceptVisuals(page, base, width) {
+  const figures = [
+    'ds.sort.compare', 'ds.tree.avl', 'ds.graph.traversal', 'algo.graph.traversal',
+    'algo.analysis.asymp', 'algo.analysis.recurrence', 'co.datapath.pipeline', 'co.memory.cache',
+    'os.process.process', 'dm.set.relation', 'la.ortho.ls', 'prog.memory.pointers',
+    'net.basic.performance', 'sec.crypto.publickey', 'prob.event.conditional',
+  ];
+  const simulatorLinks = new Map([
+    ['algo.graph.sssp', 'dijkstra'], ['co.datapath.pipeline', 'pipeline'], ['co.memory.cache', 'cache'],
+    ['os.memory.alloc', 'paging'], ['os.sched.sched', 'scheduler'], ['os.memory.replacement', 'replacement'],
+    ['net.internet.addressing', 'subnet'],
+  ]);
+
+  for (const id of new Set([...figures, ...simulatorLinks.keys()])) {
+    await page.goto(`${base}/${id.split('.')[0]}.html#${id}-concept`);
+    const panel = page.locator(`[id="${id}-concept"]`);
+    await panel.waitFor({ state: 'visible' });
+    await page.evaluate(() => HC.mathQueue);
+    assert.equal(await panel.locator('mjx-merror').count(), 0, id);
+    const figure = panel.locator('.concept-figure');
+    if (figures.includes(id)) await figure.waitFor({ state: 'visible' });
+
+    const trace = figure.locator('.concept-trace');
+    if (await trace.count()) {
+      const previous = trace.getByRole('button', { name: '上一步' });
+      const next = trace.getByRole('button', { name: '下一步' });
+      const reset = trace.getByRole('button', { name: '重設' });
+      const status = trace.getByRole('status');
+      const frame = trace.locator('.trace-step:visible');
+      assert.equal(await previous.getAttribute('aria-disabled'), 'true');
+      const length = await trace.locator('.trace-step').count();
+      for (let i = 1; i <= length; i++) {
+        if (i > 1) await next.press('Space');
+        assert.equal(await frame.count(), 1);
+        assert.match(await status.textContent(), new RegExp(`第 ${i}／${length} 步`));
+        if (id === 'ds.tree.avl') assert.match(await frame.textContent(), /10 → 20 → 30/);
+        if (id.endsWith('graph.traversal')) {
+          const expected = ['A', 'B → C', 'C → D', 'D', '空'][i - 1];
+          assert.match(await frame.textContent(), new RegExp(`佇列\\s+${expected}\\s+已展開`));
+          if (i >= 3) assert.equal(await frame.locator('.concept-values dd').last().textContent(), '2／B');
+        }
+      }
+      assert.equal(await next.getAttribute('aria-disabled'), 'true');
+      if (id === 'ds.sort.compare') {
+        const sequences = frame.locator('.concept-tiles');
+        assert.deepEqual(await sequences.first().locator('li').allTextContents(), ['1', '2a', '2b']);
+        assert.deepEqual(await sequences.last().locator('li').allTextContents(), ['1', '2b', '2a']);
+      }
+      if (id === 'ds.tree.avl') await frame.getByRole('img', { name: /20 成為根/ }).waitFor();
+      await previous.press('Space');
+      assert.match(await status.textContent(), new RegExp(`第 ${length - 1}／${length} 步`));
+      await reset.press('Space');
+      assert.match(await status.textContent(), /^第 1／/);
+    }
+
+    await checkLayout(page, `${id} 概念圖解 ${width}`);
+    if (screenshots && figures.includes(id)) {
+      const directory = process.env.SITE_SCREENSHOT_DIR || path.join(root, 'work/v2/sol/screenshots');
+      await fs.mkdir(directory, { recursive: true });
+      await figure.screenshot({ path: path.join(directory, `concept-${id}-${width}.png`) });
+    }
+    const target = simulatorLinks.get(id);
+    if (target) {
+      const link = panel.locator('.concept-simulator a');
+      assert.equal(await link.getAttribute('href'), `#${target}`);
+      await link.click();
+      assert.equal(new URL(page.url()).hash, `#${target}`);
+      await page.locator(`#${target}`).waitFor({ state: 'visible' });
+    }
+  }
+  console.log(`  ${width}px 概念圖解通過：十科、15 張圖、7 個模擬器入口`);
+}
+
 async function checkViewport(browser, base, width) {
   const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 820 } });
   try {
@@ -1134,6 +1207,7 @@ async function checkViewport(browser, base, width) {
     await checkReplacement(page, base, width);
     await checkCache(page, base, width);
     await checkNewSimulators(page, base, width);
+    await checkConceptVisuals(page, base, width);
     assert.deepEqual(errors, [], `${width}px 操作時出現 console errors`);
     console.log(`  ${width}px 互動通過：衝刺、個人化、歷年索引、鍵盤分頁、自測歷史、概念連結、錯題本跨分頁與重填、略過混題與復原、MathJax、七個模擬器`);
   } finally {

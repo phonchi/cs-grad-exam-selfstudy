@@ -4,6 +4,7 @@ topic: dm.set.set
 
 ## 核心觀念
 
+- $|A|$ 表示集合 $A$ 的元素個數。列舉元素時忽略排列順序與重複出現，例如 $\{1,1,2\}=\{2,1\}$，其元素個數為 $2$。
 - 集合基本關係嚴格區分**屬於（$\in$，元素對集合）**與**包含／子集（$\subseteq$，集合對集合）**：對任意集合 $A$，空集合 $\emptyset$ 恆滿足 $\emptyset \subseteq A$（也是任意集合的子集），但 $\emptyset \in A$ 僅當 $\emptyset$ 明確作為元素列於 $A$ 之中；集合 $A$ 的**冪集合（power set）** $\mathcal{P}(A)$ 是 $A$ 的所有子集合構成的集合，基數為 $|\mathcal{P}(A)| = 2^{|A|}$，故恆有 $\emptyset \in \mathcal{P}(A)$、$\emptyset \subseteq \mathcal{P}(A)$ 與 $A \in \mathcal{P}(A)$。
 - 函數 $f: A \to B$（定義域 domain $A$、對應域 codomain $B$）要求定義域中**每個元素**都恰對應到唯一的輸出（若非每個元素皆有定義則僅為部分函數 partial function，非全函數 total function）；函數分類為：**單射／一對一（injective / one-to-one）**（$f(x_1)=f(x_2) \implies x_1=x_2$）、**滿射／映成（surjective / onto）**（值域等於整個對應域 $B$）、**雙射（bijective）**（同時單射且滿射，存在反函數 $f^{-1}$）。
 - 合成函數 $g \circ f: A \to C$（先做 $f: A \to B$ 再做 $g: B \to C$）的結構推論極為常考：若 $g \circ f$ 為**單射**，則內層 $f$ **必為單射**（$g$ 未必）；若 $g \circ f$ 為**滿射**，則外層 $g$ **必為滿射**（$f$ 未必，若集合有限，必得 $|A| \ge |C|$ 與 $|B| \ge |C|$）。

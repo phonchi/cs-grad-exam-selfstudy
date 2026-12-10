@@ -4,6 +4,7 @@ topic: la.system.elim
 
 ## 核心觀念
 
+- 對 $m$ 條方程、$n$ 個未知數的系統，係數矩陣 $A$ 是 $m\times n$，右端向量 $\mathbf b$ 有 $m$ 個分量。增廣矩陣 $[A\mid\mathbf b]$ 有 $n+1$ 行（column），最後一行記錄每條方程的右端值。
 - **高斯消去法（Gaussian elimination）**透過三種可逆的基本列（row）運算（交換兩列、單列乘非零純量、一列加另一列倍數）將增廣矩陣 $[A \mid \mathbf{b}]$ 化為**列梯形式（Row Echelon Form，REF）**，進一步將每個主元（pivot）化為 $1$ 且其上方元素全消為 $0$ 即得**唯一的簡化列梯形式（Reduced Row Echelon Form，RREF）**。兩矩陣稱為**列等價（row equivalent）**若其中一個可經有限次基本列運算化為另一個（等價於兩者具有完全相同的 RREF）。
 - **Rouché–Capelli 定理（線性系統解的存在與唯一性判定）**　對實數域上的 $m\times n$ 系統 $A\mathbf{x} = \mathbf{b}$，令 $r = \operatorname{rank}(A)$、$r' = \operatorname{rank}([A \mid \mathbf{b}])$——(1) **$r < r'$（增廣矩陣出現 `[0 0 ... 0 | c]` 且 $c \neq 0$）**：**無解（不相容，inconsistent）**，等價於 $\mathbf b\notin\mathcal C(A)$（$\mathcal C(A)$ 是行空間，行指 column）；(2) **$r = r' = n$（無自由變數）**：**唯一解**；(3) **$r = r' < n$（含 $n - r$ 個自由變數）**：**無窮多解**。
 - 相容的線性系統 $A\mathbf{x}=\mathbf b$ 的通解都具有**特解加齊次通解**結構：$\mathbf{x} = \mathbf{x}_p + c_1 \mathbf{s}_1 + \dots + c_{n-r} \mathbf{s}_{n-r}$，其中 $\mathbf{x}_p$ 為任一特解，$\{\mathbf{s}_j\}$ 為齊次系統 $A\mathbf{x} = \mathbf{0}$ 的基底（特殊解）；特別地，齊次系統 $A\mathbf{x} = \mathbf{0}$ 永遠至少有零解，存在**非零解**的充要條件是 $\operatorname{rank}(A) < n$（方陣時等價於 $\det(A) = 0$）。

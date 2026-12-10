@@ -4,6 +4,7 @@ topic: la.eigen.eigen
 
 ## 核心觀念
 
+- $I$ 表示與方陣 $A$ 同階的單位矩陣。等式 $A\mathbf v=\lambda\mathbf v$ 可移項為 $(A-\lambda I)\mathbf v=\mathbf 0$；尋找非零解時，左邊的矩陣必須不可逆。
 - 對 $n \times n$ 方陣 $A$，若存在**非零向量** $\mathbf{v} \neq \mathbf{0}$ 與純量 $\lambda$ 滿足 $A\mathbf{v} = \lambda \mathbf{v}$，則稱 $\lambda$ 為 $A$ 的**特徵值（eigenvalue）**、$\mathbf{v}$ 為對應於 $\lambda$ 的**特徵向量（eigenvector）**；求特徵值即解**特徵方程式** $\det(A - \lambda I) = 0$，對應的特徵空間（eigenspace）為 $E_\lambda=\mathcal N(A-\lambda I)$，$\mathcal N$ 表零空間，$I$ 是單位矩陣。
 - 每個特徵值 $\lambda$ 具有兩個重數：**代數重數（Algebraic Multiplicity，AM）**是 $\lambda$ 在特徵多項式中的重根次數；**幾何重數（Geometric Multiplicity，GM）**是特徵空間維度 $\dim \mathcal{N}(A - \lambda I) = n - \operatorname{rank}(A - \lambda I)$；兩者恆滿足 **$1 \le \text{GM}(\lambda) \le \text{AM}(\lambda)$**。
 - **相異特徵值對應的特徵向量必線性獨立**　若 $\lambda_1, \dots, \lambda_k$ 兩兩相異，從各自特徵空間任取的非零特徵向量集合必為線性獨立（故 $n \times n$ 矩陣至多有 $n$ 個相異特徵值）；特別地，若 $A$ 有 $n$ 個相異特徵值，則 $A$ 必可對角化（但反之不成立，重根矩陣如 $I$ 仍可對角化）。
@@ -32,6 +33,12 @@ topic: la.eigen.eigen
   - **分塊上／下三角矩陣** $M = \begin{bmatrix} A & B \\ 0 & D \end{bmatrix}$ 的特徵多項式為 $\det(M - \lambda I) = \det(A - \lambda I)\det(D - \lambda I)$，故其特徵值集合即為對角分塊 $A$ 與 $D$ 各自特徵值的**聯集（重數相加）**！
 - **秩與非零特徵值個數的關係**　一般方陣僅保證「非零特徵值個數（計重數）$\le \operatorname{rank}(A)$」（因為冪零矩陣如 $\begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ 秩為 $1$ 卻所有特徵值皆為 $0$！）；若 $A$ 可對角化，則有「$\operatorname{rank}(A) =$ 非零特徵值個數（計重數）」。更一般地，只要 $0$ 的代數重數等於其幾何重數，等式即成立（若 $0$ 並非特徵值，兩種重數都視為 $0$）。
 - 零列或兩列相同矩陣：$A$ 含全零列（或任兩列成比例）$\implies \det(A) = 0 \implies \lambda = 0$ 必為特徵值。
+
+### 完整例題
+
+1. **辨認題型**　求 $A=\begin{bmatrix}2&1\\0&3\end{bmatrix}$ 的特徵值及各自的一個特徵向量。先解特徵方程，再對每個根解齊次方程。
+2. **列式與推導**　$\det(A-\lambda I)=(2-\lambda)(3-\lambda)$，故根為 2 與 3。當 $\lambda=2$，$(A-2I)(x,y)^T=0$ 給 $y=0$，可取 $(1,0)^T$；當 $\lambda=3$ 時給 $y=x$，可取 $(1,1)^T$。
+3. **答案檢查**　直接乘回：$A(1,0)^T=(2,0)^T$，$A(1,1)^T=(3,3)^T$。特徵向量都非零，各自對應的倍率為 2 與 3。
 
 ## 易混淆
 

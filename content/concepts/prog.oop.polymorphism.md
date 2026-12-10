@@ -4,7 +4,7 @@ topic: prog.oop.polymorphism
 
 ## 核心觀念
 
-- **靜態型別（static type）與動態型別（dynamic type）**：對基底類別指標 `Base *p = new Derived;` 或參考 `Base &r = d;` 而言，`p` 宣告為 `Base*`、`r` 宣告為 `Base&`。物件運算式 `*p` 與 `r` 的靜態型別為 `Base`，其所指涉物件的動態型別為 `Derived`。**名稱查找（name lookup）**與**存取權限檢查**一律在編譯期依**靜態型別**完成。
+- **靜態型別（static type）與動態型別（dynamic type）**：令 `Derived` 公開繼承 `Base`，`d` 是 `Derived` 物件。對 `Base *p = &d;` 和 `Base &r = d;`，物件運算式 `*p` 與 `r` 的靜態型別為 `Base`，其所指涉物件的動態型別為 `Derived`。**名稱查找（name lookup）**與**存取權限檢查**在編譯期依靜態型別完成。
 - **靜態繫結（static binding）與動態繫結（dynamic binding）**：
   - 呼叫**非虛擬函式（non-virtual）**時採靜態繫結，編譯期即固定呼叫靜態型別的版本。
   - 呼叫**虛擬函式（virtual function）**時，通常依物件動態型別選擇最終覆寫函式。像 `p->Base::f()` 的明確限定呼叫會直接使用 `Base::f()`。建構及解構期間，虛擬呼叫只能分派到當前建構或解構階段的類別。虛擬函式表（vtable）是常見實作方式。
@@ -15,7 +15,7 @@ topic: prog.oop.polymorphism
 
 ## 必背公式與結論
 
-- 呼叫情境與繫結行為速查表（設 `class Derived : public Base`）：
+- 呼叫情境與繫結行為速查表。設 `class Derived : public Base`、`d` 為一個 `Derived` 物件，資料表中不同列的呼叫與函式宣告分別獨立。
 
 | 呼叫載體 | 基底函式性質 | 衍生類別實作 | 實際呼叫版本 | 原因 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -26,7 +26,7 @@ topic: prog.oop.polymorphism
 | `Base *p = &d; p->g();` | `Base` 無 `g()` | `Derived` 新增 `g()` | **編譯錯誤** | 名稱查找只看靜態型別 `Base` |
 | 基底非虛擬 `f1()` 內呼叫 `f2()` | `f2()` 為 `virtual` | 覆寫 `f2()` | **`Derived::f2()`** | 內部 `this->f2()` 依動態型別分派 |
 
-- **名稱遮蔽（name hiding）規則**：若衍生類別宣告了與基底類別**同名**的函式（例如基底有 `virtual void f(int)` 與 `virtual void f(double)`，衍生僅定義 `void f(int)`），則透過**衍生類別物件或指標**呼叫 `dp->f(3.14)` 時，基底的 `f(double)` 會被名稱遮蔽，編譯器會將 `3.14` 隱含轉型為 `int` 而呼叫 `Derived::f(int)`；若要解除遮蔽須在衍生類別寫 `using Base::f;`。反之，透過**基底指標或參考**呼叫 `bp->f(3.14)` 時，名稱查找在 `Base` 中進行，會找到 `Base::f(double)`。
+- **名稱遮蔽（name hiding）規則**：假設基底有 `virtual void f(int)` 與 `virtual void f(double)`，衍生僅覆寫 `void f(int)`。令 `dp` 為指向 `d` 的 `Derived*`，呼叫 `dp->f(3.14)` 時，基底的 `f(double)` 被遮蔽，`3.14` 轉成 `int` 後呼叫 `Derived::f(int)`。在衍生類別加入 `using Base::f;` 可讓基底的多載參與選擇。若改用指向同一物件的 `Base* bp` 呼叫 `bp->f(3.14)`，先從 `Base` 的多載選出 `f(double)`，此函式沒有被覆寫，因此執行 `Base::f(double)`。
 
 ## 易混淆
 

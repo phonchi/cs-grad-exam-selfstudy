@@ -4,6 +4,7 @@ topic: la.space.space
 
 ## 核心觀念
 
+- $\operatorname{span}\{v_1,\ldots,v_k\}$ 是所有線性組合 $\sum_{i=1}^k c_i v_i$ 的集合；係數 $c_i$ 可在指定的純量域中任取。全取零係數，就得到零向量。
 - 向量空間 $V$ 的非空子集 $W \subseteq V$ 構成**子空間（subspace）**的充要條件為對向量加法與純量乘法皆封閉（等價於同時滿足：(1) **包含零向量 $\mathbf{0} \in W$**；(2) 對所有 $\mathbf{u}, \mathbf{v} \in W$ 與純量 $c$，有 $c\mathbf{u} + \mathbf{v} \in W$）。兩個子空間的**交集 $W_1 \cap W_2$ 必為子空間**，但兩子空間的聯集 $W_1 \cup W_2$ 一般**不是**子空間（僅當其中一方包含另一方時才是）。
 - 向量集合 $S = \{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ 稱為**線性獨立（linearly independent）**若向量方程 $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$ 僅有全零解 $c_1 = \dots = c_k = 0$；否則稱為線性相依（linearly dependent）。所有線性組合構成的集合稱為**生成空間（span）** $\operatorname{span}(S)$。
 - 集合 $\mathcal{B}$ 是向量空間 $V$ 的**基底（basis）**若且唯若 $\mathcal{B}$ 同時滿足**(1) 線性獨立**且**(2) 生成整個 $V$**；等價地，基底是「極大線性獨立集合」也是「極小生成集合」，且 $V$ 中每個向量皆可**唯一**寫成基底的線性組合（係數構成該向量的**座標向量 $[\mathbf{v}]_{\mathcal{B}}$**）。

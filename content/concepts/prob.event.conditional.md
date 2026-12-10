@@ -4,6 +4,7 @@ topic: prob.event.conditional
 
 ## 核心觀念
 
+- 讀 $P(A\mid B)$ 時，先看豎線右側：$B$ 是已知發生的事件；左側的 $A$ 是在這個條件下要計算機率的事件。$A^c$ 表示「$A$ 沒有發生」。
 - **條件機率（Conditional Probability）**：設 $A, B$ 為樣本空間 $\Omega$ 中的兩事件且 $P(B) > 0$，在已知事件 $B$ 發生的條件下，事件 $A$ 發生的機率定義為將樣本空間縮減至 $B$ 後 $A \cap B$ 所佔的比例：
   $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
 - **乘法公式（Multiplication Rule）與鏈鎖法則（Chain Rule）**：由條件機率定義移項立得 $P(A \cap B) = P(A \mid B)P(B) = P(B \mid A)P(A)$，此等式直接連結「正向條件機率 $P(A \mid B)$」與「反向條件機率 $P(B \mid A)$」。雙向等式要求 $P(A),P(B)>0$。對多個事件，若各條件事件的機率皆為正，可推廣為 $P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1)P(A_2 \mid A_1) \cdots P(A_n \mid A_1 \cap \dots \cap A_{n-1})$。
@@ -24,6 +25,12 @@ topic: prob.event.conditional
   - 陽性者**確實患病**機率：$P(I \mid T) = \dfrac{P(T \mid I)P(I)}{P(T \mid I)P(I) + P(T \mid I^c)P(I^c)}$。
   - 陽性者**實際未患病**機率：$P(I^c \mid T) = 1 - P(I \mid T) = \dfrac{P(T \mid I^c)P(I^c)}{P(T \mid I)P(I) + P(T \mid I^c)P(I^c)}$。
 - **條件機率下的補事件性質**：在固定條件 $B$ 下，條件機率仍滿足機率公理，故 $P(A^c \mid B) = 1 - P(A \mid B)$（但注意 $P(A \mid B^c)$ 與 $1 - P(A \mid B)$ 一般**不相等**！）。
+
+### 完整例題
+
+1. **辨認題型**　設 $A$ 表某類產品，$B$ 表檢測陽性。已知 $P(A)=0.20$、$P(B\mid A)=0.80$、$P(B\mid A^c)=0.10$，求一件陽性產品屬於 $A$ 的機率。題目給出正向條件機率，所求方向相反。
+2. **列式與推導**　分兩條互斥途徑：$P(A\cap B)=0.20\cdot0.80=0.16$，$P(A^c\cap B)=0.80\cdot0.10=0.08$。因此 $P(B)=0.16+0.08=0.24$，貝氏公式給 $P(A\mid B)=0.16/0.24=2/3$。
+3. **答案檢查**　按上述比例換成每 100 件的期望數，陽性共 24 件，其中 16 件屬於 $A$，比例同為 $16/24=2/3$。
 
 ## 易混淆
 

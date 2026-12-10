@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -408,8 +543,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.datapath.pipeline-quick-tab" role="tab" aria-selected="true" aria-controls="co.datapath.pipeline-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.datapath.pipeline-concept-tab" role="tab" aria-selected="false" aria-controls="co.datapath.pipeline-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.datapath.pipeline-history-tab" role="tab" aria-selected="false" aria-controls="co.datapath.pipeline-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.datapath.pipeline-practice-tab" role="tab" aria-selected="false" aria-controls="co.datapath.pipeline-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.datapath.pipeline-quick" role="tabpanel" aria-labelledby="co.datapath.pipeline-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>畫管線時序圖並算總週期數（含前遞與停頓）</strong>　列橫軸為週期 $1, 2, 3, \dots$，縱軸為指令序列；先確認題目條件（幾級管線、是否支援前半寫後半讀、有無前遞、分支在哪一級判定、浮點功能單元延遲幾拍）；每道指令標出 RAW 相依來源的產生級與消耗級，若「產生時間晚於消耗時間」就在消耗級前插入所需數量的 stall（或由編譯器重排無關指令消除），以最後一道指令完成題目所計階段的週期作為總週期數。</p></li>
-<li><p><strong>評估加入前遞但時脈週期變長是否划算</strong>　先算舊架構時間 $T_{\text{old}} = I_{\text{old}} \cdot \text{CPI}_{\text{old}} \cdot t_{\text{old}}$ 與新架構時間 $T_{\text{new}} = I_{\text{new}} \cdot \text{CPI}_{\text{new}} \cdot t_{\text{new}}$（注意移除 NOP 會減少指令數 $I$ 或減少停頓 CPI），取比值 $T_{\text{old}} / T_{\text{new}}$ 得加速比，令其 $&gt; 1$ 即可反解損益平衡的最小 NOP 比例。</p></li>
+<li><p><strong>畫管線時序圖並算總週期數（含前遞與停頓）</strong>　列橫軸為週期 $1, 2, 3, \dots$，縱軸為指令序列；先確認題目條件（幾級管線、是否支援前半寫後半讀、有無前遞、分支在哪一級判定、浮點功能單元延遲幾拍）；每道指令標出寫後讀（RAW）相依的產生級與使用級，並檢查前遞路徑是否把結果送到使用級，若「產生時間晚於消耗時間」就在消耗級前插入所需數量的 stall（或由編譯器重排無關指令消除），以最後一道指令完成題目所計階段的週期作為總週期數。</p></li>
+<li><p><strong>評估加入前遞但時脈週期變長是否划算</strong>　先算舊架構時間 $T_{\text{old}} = I_{\text{old}} \cdot \text{CPI}_{\text{old}} \cdot t_{\text{old}}$ 與新架構時間 $T_{\text{new}} = I_{\text{new}} \cdot \text{CPI}_{\text{new}} \cdot t_{\text{new}}$（$I$ 為動態執行指令數、$\text{CPI}$ 為平均每指令週期數、$t$ 為每週期時間。移除程式本身的空操作（NOP）會減少 $I$，減少硬體插入的停頓則改變 CPI），取比值 $T_{\text{old}} / T_{\text{new}}$ 得加速比，令其 $&gt; 1$ 即可反解損益平衡的最小 NOP 比例。</p></li>
 <li><p><strong>由各級元件延遲算非管線與管線週期、延遲與使用率</strong>　非管線週期為關鍵路徑各級延遲總和；管線週期為<strong>最慢單一級延遲</strong>（加上管線暫存器延遲）；某元件（如資料記憶體或暫存器寫入埠）使用率則數出該元件忙碌的週期數，再除以總週期。若每次操作佔一拍，忙碌週期數等於實際使用次數。</p></li>
 <li><p><strong>多週期浮點迴圈排程</strong>　畫出每道指令的起始與資料就緒週期（如 <code>fld</code> 延遲 $L_1$、<code>fadd.d</code> 延遲 $L_2$），檢查迴圈迭代間與迭代內的 RAW 停頓；透過<strong>迴圈展開（loop unrolling）</strong>與指令交錯重排，將獨立迭代的載入與運算填滿等待空檔以壓低每迭代週期數。</p></li>
 </ul>
@@ -423,20 +558,29 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>管線化（pipelining）將單一指令的執行拆分為多個階段並重疊執行多道指令，藉此提升指令吞吐量（throughput）；典型五級管線包含擷取（Instruction Fetch，IF）、解碼（Instruction Decode，ID）、執行（Execute，EX）、記憶體存取（Memory Access，MEM）與寫回（Write Back，WB）。管線化<strong>不會縮短</strong>單一指令的執行延遲（latency），甚至因管線暫存器開銷與階段不均衡而略微增加單指令延遲。</p></li>
 <li><p><strong>結構危障（structural hazard）</strong>發生在兩道指令於同一週期爭用同一硬體資源（例如指令與資料共用單一記憶體埠，導致 IF 與 MEM 衝突）；解法為複製硬體資源（如分離指令快取與資料快取）或插入停頓週期（stall / bubble）。</p></li>
-<li><p><strong>資料危障（data hazard）</strong>源於指令間的真資料相依（寫後讀，Read-After-Write，RAW），即後指令在 ID 階段讀取暫存器時，前指令尚未在 WB 階段寫回新值；解法包含硬體<strong>前遞（forwarding / bypassing）</strong>（將 EX/MEM 或 MEM/WB 暫存器結果直接送回算術邏輯單元（Arithmetic Logic Unit，ALU）輸入端）、插入停頓（空操作（No Operation，NOP））以及編譯器指令排程（code scheduling）。</p></li>
+<li><p><strong>資料危障（data hazard）</strong>源於指令間的真資料相依（寫後讀，Read-After-Write，RAW），即後指令在 ID 階段讀取暫存器時，前指令尚未在 WB 階段寫回新值；解法包含硬體<strong>前遞（forwarding / bypassing）</strong>（將保存相鄰兩級間資料的管線暫存器（EX/MEM 或 MEM/WB）中的可用結果直接送回算術邏輯單元（Arithmetic Logic Unit，ALU）輸入端）、插入停頓（空操作（No Operation，NOP））以及編譯器指令排程（code scheduling）。</p></li>
 <li><p><strong>載入使用危障（load-use hazard）</strong>指 <code>lw</code>（載入）指令後緊接一道需要在執行級就使用其結果的指令；由於載入資料要到 MEM 階段結束才讀出，卻要在下一道指令的 EX 階段開頭使用，時序上往回倒流，因此<strong>光靠前遞無法完全消除</strong>，在五級管線中至少必須插入 $1$ 個停頓週期（再搭配 MEM/WB 到 EX 的前遞），或由編譯器塞入一道無關指令填補空檔。</p></li>
 <li><p><strong>控制危障（control hazard）</strong>發生於條件分支或跳躍指令尚未決定下一個程式計數器（Program Counter，PC）值前就須擷取後續指令；常見緩解技術包括將分支判定提前至 ID 階段、靜態或動態分支預測、猜錯時沖刷（flush）錯誤路徑指令，以及延遲分支槽（branch delay slot）。</p></li>
 </ul>
+<figure class="concept-figure"><h5>緊接載入的加法何時能執行？</h5><table class="concept-grid"><thead><tr><th scope="col">指令／時脈</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row">載入 lw</th><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td>—</td><td>—</td></tr><tr><th scope="row">加法 add</th><td>—</td><td>IF</td><td>ID</td><td><strong class="trace-hold">等</strong></td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table><figcaption>在具轉送（forwarding）的典型五級管線中，IF 取指、ID 解碼、EX 執行、MEM 存取記憶體、WB 寫回。add 需要 lw 載入的值。值到第 4 拍 MEM 結束才可用，第 4 拍的 EX 留一拍空泡，第 5 拍再把資料轉送給 add 的 EX。</figcaption></figure><p class="concept-simulator"><a class="btn" href="#pipeline">在管線模擬器比較轉送開關</a></p>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>$k$ 級管線執行 $N\ge1$ 道指令的總週期數與理想加速比（設各階段延遲為 $t_1, \dots, t_k$，管線暫存器開銷為 $t_{\text{reg}}$）： $$\text{管線時脈週期 } T_{\text{pipe}} = \max_{1 \le i \le k}(t_i) + t_{\text{reg}}, \qquad \text{總週期數} = k + (N - 1) + \text{總停頓數}$$ $$\text{單指令延遲} = k \cdot T_{\text{pipe}} \ge \sum_{i=1}^{k} t_i = T_{\text{non-pipe}}$$ 當 $N \to \infty$ 且無危障、各級均衡且 $t_{\text{reg}} = 0$ 時，吞吐量加速比趨近於 $k$。</p></li>
+<li><p>$k$ 級、每拍最多發射一道指令的管線，執行 $N\ge1$ 道指令的總週期數與理想加速比。假設每級一拍，從空管線開始，並等最後一道指令完成。第 $i$ 級延遲為 $t_i$，$t_{\text{reg}}$ 為每級的管線暫存器開銷。總停頓數只計不重疊的額外週期： $$\text{管線時脈週期 } T_{\text{pipe}} = \max_{1 \le i \le k}(t_i) + t_{\text{reg}}, \qquad \text{總週期數} = k + (N - 1) + \text{總停頓數}$$ $$\text{單指令延遲} = k \cdot T_{\text{pipe}} \ge \sum_{i=1}^{k} t_i = T_{\text{non-pipe}}$$ 當 $N \to \infty$ 且無危障、各級均衡且 $t_{\text{reg}} = 0$ 時，吞吐量加速比趨近於 $k$。</p></li>
 <li><p>五級管線（假設暫存器檔支援前半週期寫入、後半週期讀取）常見資料危障停頓數比較：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">相依情境</th><th scope="col">無前遞（需 stall 數）</th><th scope="col">有前遞（需 stall 數）</th><th scope="col">前遞來源</th></tr></thead><tbody><tr><td>ALU 指令後緊接相依 ALU 指令（間隔 $0$）</td><td>$2$</td><td>$0$</td><td>EX/MEM $\to$ EX</td></tr><tr><td>ALU 指令後隔 $1$ 道指令相依（間隔 $1$）</td><td>$1$</td><td>$0$</td><td>MEM/WB $\to$ EX</td></tr><tr><td>ALU 指令後隔 $2$ 道指令相依（間隔 $2$）</td><td>$0$（同週期先寫後讀）</td><td>$0$</td><td>暫存器檔內部前遞</td></tr><tr><td><code>lw</code> 後緊接使用該暫存器的 ALU 指令（load-use）</td><td>$2$</td><td><strong>$1$</strong></td><td>MEM/WB $\to$ EX（stall $1$ 拍後）</td></tr><tr><td><code>lw</code> 後緊接 <code>sw</code> 存該暫存器值（值於 MEM 才用）</td><td>$2$</td><td>$1$（前遞只送到 EX，危障偵測單元照 load-use 停頓 $1$ 拍）；若題目明說有 MEM/WB $\to$ MEM 前遞則 $0$</td><td>MEM/WB $\to$ EX（stall $1$ 拍後）</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">相依情境</th><th scope="col">無前遞（需 stall 數）</th><th scope="col">有前遞（需 stall 數）</th><th scope="col">前遞來源</th></tr></thead><tbody><tr><td>ALU 指令後緊接相依 ALU 指令（間隔 $0$）</td><td>$2$</td><td>$0$</td><td>EX/MEM $\to$ EX</td></tr><tr><td>ALU 指令後隔 $1$ 道指令相依（間隔 $1$）</td><td>$1$</td><td>$0$</td><td>MEM/WB $\to$ EX</td></tr><tr><td>ALU 指令後隔 $2$ 道指令相依（間隔 $2$）</td><td>$0$（同週期先寫後讀）</td><td>$0$</td><td>暫存器檔內部前遞</td></tr><tr><td><code>lw</code> 後緊接使用該暫存器的 ALU 指令（load-use）</td><td>$2$</td><td><strong>$1$</strong></td><td>MEM/WB $\to$ EX（stall $1$ 拍後）</td></tr><tr><td><code>lw</code> 後緊接 <code>sw</code> 存該暫存器值（值於 MEM 才用）</td><td>$2$</td><td>$1$（假設在 EX 級接收的前遞值可留給 MEM 級作寫入資料，且危障偵測單元照載入使用危障停頓 $1$ 拍）；若題目明說有 MEM/WB $\to$ MEM 前遞則 $0$</td><td>MEM/WB $\to$ EX（stall $1$ 拍後）</td></tr></tbody></table></div>
 <ul>
 <li><p>單一記憶體埠結構危障：若 $N$ 道指令中有 $f_m$ 比例為記憶體讀寫（load/store），若每次資料存取都與原可進行的指令擷取衝突，且這些停頓不與其他停頓重疊，平均每指令週期數（Cycles Per Instruction，CPI）約增加 $f_m$（例如全為記憶體指令時週期數約翻倍）。</p></li>
 <li><p>加入前遞的損益平衡判斷：設原本指令總數為 $I$，空操作占比為 $p$、週期時間為 $T_0$，加入前遞後移除所有 NOP（指令數變為 $(1-p)I$）但週期時間變長為 $T_1$。若基礎 CPI 相同且忽略管線填充與排空，則加速條件為 $(1 - p) T_1 &lt; T_0 \iff p &gt; 1 - \frac{T_0}{T_1}$。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="co.datapath.pipeline-history" role="tabpanel" aria-labelledby="co.datapath.pipeline-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.datapath.pipeline-practice" role="tabpanel" aria-labelledby="co.datapath.pipeline-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>五級管線依序執行 <code>lw $t0, 0($s0)</code>、<code>add $t1, $t0, $s1</code>、<code>sub $t2, $t1, $s2</code>。每級一拍，指令與資料記憶體可同時使用，有 EX/MEM 與 MEM/WB 到 EX 的前遞。求所需停頓數及最後寫回的週期。</p>
+<ol start="1">
+<li><p><code>lw</code> 在第 4 拍結尾才從記憶體讀到 <code>$t0</code>。若 <code>add</code> 照原時程進 EX，會在第 4 拍開始就需要它，因此第 4 拍讓 <code>add</code> 留在 ID，EX 插入一個空檔。</p></li>
+<li><p>第 5 拍將 MEM/WB 裡的載入值前遞到 <code>add</code> 的 EX。<code>add</code> 的結果該拍結尾已就緒，第 6 拍可從 EX/MEM 前遞給 <code>sub</code>，這組相依不用再停。</p></li>
+</ol>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">指令</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><td><code>lw</code></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td>—</td><td>—</td><td>—</td></tr><tr><td><code>add</code></td><td>—</td><td>IF</td><td>ID</td><td>ID 保留</td><td>EX</td><td>MEM</td><td>WB</td><td>—</td></tr><tr><td><code>sub</code></td><td>—</td><td>—</td><td>IF</td><td>IF 保留</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td></tr></tbody></table></div>
+<p><strong>檢查。</strong> 無停頓時最後寫回為 $5+(3-1)=7$ 拍，加上唯一一次停頓得到 <strong>$8$ 拍</strong>，與時序表一致。</p></div><div class="markdown topic-panel lazy-math" id="co.datapath.pipeline-history" role="tabpanel" aria-labelledby="co.datapath.pipeline-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.datapath.pipeline-practice" role="tabpanel" aria-labelledby="co.datapath.pipeline-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-co.datapath.pipeline-1" data-solution-id="co.datapath.pipeline-1">
   <h4>管線化與危障（資料、控制、結構）、forwarding、stall</h4>
   <p class="provenance">中正 110 學年 · 題號 8 · 8 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/176/610635178.zip">原卷</a></p>
@@ -511,7 +655,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.memory.cache-quick-tab" role="tab" aria-selected="true" aria-controls="co.memory.cache-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.memory.cache-concept-tab" role="tab" aria-selected="false" aria-controls="co.memory.cache-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.memory.cache-history-tab" role="tab" aria-selected="false" aria-controls="co.memory.cache-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.memory.cache-practice-tab" role="tab" aria-selected="false" aria-controls="co.memory.cache-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.memory.cache-quick" role="tabpanel" aria-labelledby="co.memory.cache-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>算位址切分與快取總位元數（或由 tag store 反推資料容量）</strong>　先統一單位（<strong>位元組 byte vs 位元 bit</strong>，以及 <strong>字組寬度依題目而定</strong>），算出區塊大小 $B$（位元組）與集合數 $S = C / (B \cdot k)$；切出 $\text{offset} = \log_2 B$、$\text{index} = \log_2 S$、$\text{tag} = A - \text{index} - \text{offset}$；注意題目是否要求加上 valid bit（$1$ 位元）或 dirty bit（write-back 加 $1$ 位元）。反推資料容量時，設 $C = 2^x$ 代入 $\text{tag\_store} = \frac{C}{B} \cdot (A - \log_2\frac{C}{Bk} - \log_2 B)$ 試算 $x$ 即可精確解出。</p></li>
+<li><p><strong>算位址切分與快取總位元數（或由 tag store 反推資料容量）</strong>　令 $A$ 為位址寬度（位元），$C$ 為資料容量（位元組），$k$ 為每集合路數。用區塊大小 $B$（位元組）算集合數 $S=C/(Bk)$，偏移與索引各占 $\log_2 B$ 與 $\log_2 S$ 位元，標籤用剩餘的位元。算總儲存量時，按題目計入有效位元（valid bit）及回寫策略使用的髒位元（dirty bit）。</p>
+<ul>
+<li><p>若要從<strong>標籤本身的總位元數</strong>反推資料容量，而且題目限制 $C$ 是 $2$ 的冪，可將 $C=2^x$ 代入 $\text{tag\_store} = \frac{C}{B} \cdot (A - \log_2\frac{C}{Bk} - \log_2 B)$，再試算整數 $x$。</p></li>
+</ul></li>
 <li><p><strong>逐筆模擬位址存取串流（命中／失誤、3C 分類與 LRU 替換）</strong>　先將每筆位址除以 $B$ 取整數商作為區塊號（注意若給的是字組位址，需看區塊含幾個字組）；再對集合數 $S$ 取餘數得集合索引、取商得標籤；列表追蹤每個集合的槽位與 LRU 順序；首次見到的區塊失誤記強制失誤，再見卻不在快取中時比對同容量全關聯是否已被擠出以區分容量或衝突失誤。</p></li>
 <li><p><strong>計算 AMAT、寫穿額外成本與總 CPI</strong>　將存取時間（ns）乘上時脈頻率（GHz）換算成時脈週期（cycles）；若為 write-through 且未隱藏寫入緩衝延遲，讀取失誤與寫入皆依題目給的讀寫比例分開加權：$\text{AMAT} = T_{\text{hit}} + f_{\text{read}} \cdot MR_r \cdot P_r + f_{\text{write}} \cdot P_w$。$T_{\rm hit}$ 是查詢時間，$f_{\rm read},f_{\rm write}$ 是讀寫占比，$MR_r$ 是讀取失誤率，$P_r$ 是讀取失誤懲罰，$P_w$ 是每次寫入平均額外等待。此式假設寫入失誤不需另外讀入區塊。</p></li>
 <li><p><strong>直接映射快取雙陣列抖動（thrashing）分析</strong>　若兩個陣列 <code>A[i]</code> 與 <code>B[i]</code> 的起始位址差恰好是直接映射快取容量 $C$ 的整數倍，則 <code>A[i]</code> 與 <code>B[i]</code> 在兩陣列不重疊且元素寬度相同的前提下，會對應相同集合的不同標籤。若每次交替都驅逐對方下一步需要的區塊，便可能每筆失誤。區塊第一次被存取時仍屬強制失誤；解法為提高關聯度（至少 $2$-路）或在陣列間加入填充（padding）錯開索引。</p></li>
@@ -525,11 +672,12 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul></div><div class="markdown topic-panel lazy-math" id="co.memory.cache-concept" role="tabpanel" aria-labelledby="co.memory.cache-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p>快取（cache）利用程式存取的<strong>時間區域性（temporal locality，剛存取的資料近期可能再用）</strong>與<strong>空間區域性（spatial locality，剛存取位址附近的資料近期可能被用）</strong>，以高速小容量的靜態隨機存取記憶體（Static Random-Access Memory，SRAM）暫存主記憶體區塊（block / cache line），縮短平均記憶體存取時間（Average Memory Access Time，AMAT）。</p></li>
-<li><p>快取映射方式分為三種：<strong>直接映射（direct-mapped）</strong>每個主記憶體區塊僅對應單一固定快取列，硬體簡單命中快但衝突失誤高；<strong>$k$-路集合關聯（$k$-way set-associative）</strong>每個區塊對應固定集合內的任一 $k$ 槽位；<strong>全關聯（fully associative）</strong>區塊可放任意槽位，無衝突失誤但平行比對所有標籤（tag）成本極高。提高關聯度可降低衝突失誤，但過高會增加多工器與比較器延遲、拉長命中時間並耗電，最終反而損害效能。</p></li>
+<li><p>快取映射方式分為三種：<strong>直接映射（direct-mapped）</strong>每個主記憶體區塊僅對應單一固定快取列，查詢只比對一個標籤，但多個常用區塊映射到同一列時容易互相驅逐；<strong>$k$-路集合關聯（$k$-way set-associative）</strong>每個區塊對應固定集合內的任一 $k$ 槽位；<strong>全關聯（fully associative）</strong>區塊可放任意槽位，無衝突失誤但平行比對所有標籤（tag）成本極高。提高關聯度可降低衝突失誤，但過高會增加多工器與比較器延遲、拉長命中時間並耗電，最終反而損害效能。</p></li>
 <li><p>快取失誤分為 <strong>強制、容量、衝突失誤（Compulsory, Capacity, Conflict，3C）模型</strong>：<strong>強制失誤（compulsory / cold miss）</strong>為區塊首次被存取；<strong>容量失誤（capacity miss）</strong>因快取總容量裝不下工作集（在同容量全關聯快取下仍會發生的失誤）；<strong>衝突失誤（conflict / collision miss）</strong>因有限關聯度導致不同區塊映射到同一集合而互相驅逐（在全關聯下可避免）。</p></li>
 <li><p>快取寫入策略分為寫入命中（write hit）與寫入失誤（write miss）兩維度：寫入命中採<strong>寫穿（write-through，每次寫入也傳給下一層，流量較大，常配寫入緩衝區 write buffer）</strong>或<strong>寫回（write-back，修改快取資料並設變更位元，區塊被驅逐時才寫回下層）</strong>；寫入失誤採<strong>寫入配置（write-allocate，先載入區塊再寫，常配 write-back）</strong>或<strong>不配置（no-write-allocate，直接寫下層不載入，常配 write-through）</strong>。</p></li>
 <li><p>集合關聯或全關聯快取在集合滿載時須以替換策略決定驅逐對象，常見為最近最少使用（Least Recently Used，LRU）、先進先出（First-In, First-Out，FIFO）或隨機替換（random）；若擴充主記憶體需要更寬的實體位址，而集合數和區塊大小不變，標籤位元數便增加，但快取的資料容量本身無須跟著調整。</p></li>
 </ul>
+<figure class="concept-figure"><h5>兩個位址是否在同一區塊？</h5><table class="concept-grid"><thead><tr><th scope="col">位址欄位</th><th scope="col">標籤</th><th scope="col">索引</th><th scope="col">區塊內位移</th></tr></thead><tbody><tr><th scope="row">0x2D</th><td>0010</td><td>11</td><td>01</td></tr><tr><th scope="row">0x2C</th><td>0010</td><td>11</td><td>00</td></tr></tbody></table><figcaption>位元組定址，位址 8 位元，4 條快取列採直接對映，每個區塊 4 B。因此索引和位移各 2 位元，標籤占剩餘 4 位元。若快取初始為空，先讀 0x2D 會未命中，緊接著讀 0x2C 會命中同一區塊的另一個位元組。</figcaption></figure><p class="concept-simulator"><a class="btn" href="#cache">在快取模擬器切分位址並檢查命中</a></p>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>實體位址切分（設位址寬度 $A$ 位元，位元組定址，快取資料容量 $C$ 位元組，區塊大小 $B$ 位元組，關聯度 $k$ 路，且區塊大小與集合數皆為 $2$ 的冪）：</p>
@@ -537,7 +685,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>區塊數 $= C / B$；集合數 $S = \frac{C}{B \cdot k}$。</p></li>
 <li><p><strong>區塊偏移（block offset）位元數</strong>：$o = \log_2 B$。</p></li>
 <li><p><strong>集合索引（index）位元數</strong>：$s = \log_2 S = \log_2\left(\frac{C}{B \cdot k}\right)$（全關聯時 $S = 1 \implies s = 0$）。</p></li>
-<li><p><strong>標籤（tag）位元數</strong>：$t = A - s - o$。</p></li>
+<li><p><strong>標籤（tag）位元數</strong>：$t = A - s - o$。把位址由高位到低位分成「標籤、集合索引、區塊偏移」。對位元組位址 $x$，令區塊號 $q=\lfloor x/B\rfloor$，集合索引是 $q\bmod S$，標籤是 $\lfloor q/S\rfloor$，偏移是 $x\bmod B$。索引與偏移都從 $0$ 起算。</p></li>
 </ul></li>
 <li><p>快取總儲存位元數（含額外狀態位元）：</p>
 <ul>
@@ -547,10 +695,18 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>平均記憶體存取時間（AMAT）與效能計算：</p>
 <ul>
 <li><p>單級快取：$\text{AMAT} = T_{\text{hit}} + MR \times T_{\text{miss penalty}}$（$MR$ 為失誤率。$T_{\text{hit}}$ 為查詢時間，$T_{\text{miss penalty}}$ 為失誤後的額外時間）。</p></li>
-<li><p>兩級快取（第一級 L1 與第二級 L2）。假設只有 L1 失誤才查 L2，且 $T_{\text{miss,L2}}$ 是 L2 失誤的額外時間。設 $MR_1$ 為 L1 失誤率，$MR_{2,\text{local}}$ 為 L2 區域失誤率。 $$\text{AMAT} = T_{\text{hit,L1}} + MR_1 \times \left(T_{\text{hit,L2}} + MR_{2,\text{local}} \times T_{\text{miss,L2}}\right)$$</p></li>
+<li><p>兩級快取（第一級 L1 與第二級 L2）。假設只有 L1 失誤才查 L2，且 $T_{\text{miss,L2}}$ 是 L2 失誤的額外時間。設 $MR_1$ 為 L1 失誤率，$MR_{2,\text{local}}$ 為 L2 區域失誤率，即查到 L2 的存取中有多少比例失誤。$T_{\text{hit,L1}}$ 與 $T_{\text{hit,L2}}$ 是各自的查詢時間，須與失誤時間使用同一時間單位。 $$\text{AMAT} = T_{\text{hit,L1}} + MR_1 \times \left(T_{\text{hit,L2}} + MR_{2,\text{local}} \times T_{\text{miss,L2}}\right)$$</p></li>
 <li><p>含記憶體停頓的總每指令時脈週期數（Cycles Per Instruction，CPI）： $$\text{CPI}_{\text{total}} = \text{CPI}_{\text{base}} + MR_I \cdot P_I + f_{\text{mem}} \cdot MR_D \cdot P_D$$ $\text{CPI}_{\rm base}$ 是未計快取失誤時的平均 CPI。假設每指令擷取一次，每個載入或儲存存取一次資料快取，且各停頓不重疊。$MR_I, MR_D$ 分別為指令與資料快取失誤率，$f_{\text{mem}}$ 為載入／儲存指令比例，$P_I, P_D$ 為對應失誤懲罰（以時脈週期計）。</p></li>
 </ul></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="co.memory.cache-history" role="tabpanel" aria-labelledby="co.memory.cache-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.memory.cache-practice" role="tabpanel" aria-labelledby="co.memory.cache-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>快取初始為空，採直接映射，資料容量 $16$ 位元組，每區塊 $4$ 位元組，實體位址 $8$ 位元、以位元組定址。依序讀取 <code>0x04</code>、<code>0x06</code>、<code>0x14</code>、<code>0x04</code>，求位址欄位與命中情形。</p>
+<ol start="1">
+<li><p><strong>切欄位。</strong> $16/4=4$ 個集合，每集合 $1$ 路。偏移和集合索引各需 $\log_2 4=2$ 位，標籤用剩下的 $8-2-2=4$ 位。</p></li>
+<li><p><strong>看索引，再驗證標籤。</strong> 每筆先用 $\lfloor x/4\rfloor$ 求區塊號，其中 $x$ 是位元組位址，再將區塊號除以 $4$，用餘數選集合、用商比標籤。</p></li>
+</ol>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">位址</th><th scope="col">區塊號</th><th scope="col">集合索引</th><th scope="col">標籤</th><th scope="col">區塊偏移</th><th scope="col">判定</th></tr></thead><tbody><tr><td><code>0x04</code></td><td>1</td><td>1</td><td>0</td><td>0</td><td>失誤，載入區塊 1</td></tr><tr><td><code>0x06</code></td><td>1</td><td>1</td><td>0</td><td>2</td><td>命中，同區塊的另一個位元組</td></tr><tr><td><code>0x14</code></td><td>5</td><td>1</td><td>1</td><td>0</td><td>失誤，在集合 1 取代區塊 1</td></tr><tr><td><code>0x04</code></td><td>1</td><td>1</td><td>0</td><td>0</td><td>失誤，標籤已改為 1</td></tr></tbody></table></div>
+<p><strong>檢查。</strong> 四筆存取皆落在集合 $1$，但只有第二筆在存取前已有正確標籤。命中率是 <strong>$1/4$</strong>。</p></div><div class="markdown topic-panel lazy-math" id="co.memory.cache-history" role="tabpanel" aria-labelledby="co.memory.cache-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.memory.cache-practice" role="tabpanel" aria-labelledby="co.memory.cache-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-co.memory.cache-1" data-solution-id="co.memory.cache-1">
   <h4>快取基本（映射方式、位址切分、命中率、AMAT、寫入策略、替換）</h4>
   <p class="provenance">臺大 110 學年 · 題號 6(a) · 5 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/396.pdf">原卷</a></p>
@@ -621,7 +777,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p><strong>由指令組合與各類 CPI 求平均 CPI、執行時間與改善後加速比</strong>　先算出原平均 $\text{CPI}_{\text{old}} = \sum p_i \cdot \text{CPI}_i$（$p_i$ 為各類指令占比）；改善某類指令（如 Load）的 CPI 為新值後直接重算 $\text{CPI}_{\text{new}}$；若 IC 與時脈不變，整體加速比就是 $\text{CPI}_{\text{old}} / \text{CPI}_{\text{new}}$；若題目反問「要達目標加速比 $S$，Load 的 CPI 需降到多少」，令 $\text{CPI}_{\text{new}} = \text{CPI}_{\text{old}} / S$ 解線性方程式即可（若解出負數或低於硬體下限代表不可能達成）。</p></li>
 <li><p><strong>管線加深或更換編譯器後的時脈需求計算</strong>　寫出 $\frac{IC_1 \cdot \text{CPI}_1}{f_1} = \frac{IC_2 \cdot \text{CPI}_2}{f_2}$（或加上目標加速比倍數），直接代數消去共同項求解所需新時脈頻率 $f_2$，切記核對 GHz 與 MHz 單位換算。</p></li>
-<li><p><strong>Amdahl 定律正算與反推（求最大核心效益或容許循序比例）</strong>　正算直接代 $S = \frac{1}{(1-f) + f/s}$；反推「$p&gt;1$ 核要達目標加速比 $S_{\text{target}}$ 最多容許多少循序比例 $x = 1 - f$」時，改寫公式為 $S_{\text{target}} = \frac{1}{x + (1-x)/p}$，移項得 $x \le \frac{1/S_{\text{target}} - 1/p}{1 - 1/p}$。</p></li>
+<li><p><strong>Amdahl 定律正算與反推（求最大核心效益或容許循序比例）</strong>　正算直接代 $S = \frac{1}{(1-f) + f/s}$；反推「$p&gt;1$ 核要達至少達到目標加速比 $S_{\text{target}}$ 最多容許多少循序比例 $x = 1 - f$」時，改寫公式為 $S_{\text{target}} = \frac{1}{x + (1-x)/p}$，移項得 $x\le \frac{1/S_{\text{target}}-1/p}{1-1/p}$。若 $S_{\text{target}}&gt;p$，此模型下無法達成。</p></li>
 <li><p><strong>異質多核（大小核）平均功耗計算</strong>　分別算出程式在大核執行時間 $T_{\text{big}}$ 與小核執行時間 $T_{\text{little}}$（注意兩者是否串行執行還是並行重疊），再算總能量 $E = P_{\text{big}} T_{\text{big}} + P_{\text{little}} T_{\text{little}}$（含待機功耗若有指定），除以總完工時間 $T_{\text{total}}$ 即得平均功耗。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -640,15 +796,22 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>CPU 效能核心公式（$IC_i$ 是第 $i$ 類指令數，$\mathrm{CPI}_i$ 是該類平均週期數。令 $IC$ 為動態執行指令數，$T_c$ 為時脈週期時間，$f_{\text{clk}} = 1/T_c$ 為時脈頻率）： $$\text{CPU Time} = IC \times \text{CPI} \times T_c = \frac{IC \times \text{CPI}}{f_{\text{clk}}}$$ $$\text{平均 CPI} = \sum_{i} \left(\frac{IC_i}{IC}\right) \times \text{CPI}_i = \frac{\text{總時脈週期數}}{IC}, \qquad \text{IPC} = \frac{1}{\text{CPI}}$$ $$\text{MIPS} = \frac{IC}{\text{CPU Time} \times 10^6} = \frac{f_{\text{clk}}}{\text{CPI} \times 10^6}$$</p></li>
+<li><p>CPU 效能核心公式（$IC_i$ 是第 $i$ 類指令數，$\mathrm{CPI}_i$ 是該類平均週期數。令 $IC$ 為動態執行指令數，$T_c$ 為時脈週期時間（秒／週期），$f_{\text{clk}}=1/T_c$ 為時脈頻率（Hz，即週期／秒））： $$\text{CPU Time} = IC \times \text{CPI} \times T_c = \frac{IC \times \text{CPI}}{f_{\text{clk}}}$$ $$\text{平均 CPI} = \sum_{i} \left(\frac{IC_i}{IC}\right) \times \text{CPI}_i = \frac{\text{總時脈週期數}}{IC}, \qquad \text{IPC} = \frac{1}{\text{CPI}}$$ $$\text{MIPS} = \frac{IC}{\text{CPU Time} \times 10^6} = \frac{f_{\text{clk}}}{\text{CPI} \times 10^6}$$</p></li>
 <li><p>每週期指令數（Instructions Per Cycle，IPC）與平均 CPI 互為倒數，須取同一區間的指令數與週期數。</p></li>
 <li><p>加速比（Speedup）定義： $$\text{Speedup} = \frac{\text{Performance}_{\text{new}}}{\text{Performance}_{\text{old}}} = \frac{\text{Time}_{\text{old}}}{\text{Time}_{\text{new}}}$$</p></li>
-<li><p><strong>Amdahl 定律</strong>（$f\in[0,1)$ 是原始可改良時間比例，$s&gt;0$ 是該部分的加速倍數）： $$T_{\text{new}} = T_{\text{old}} \left[(1 - f) + \frac{f}{s}\right] \implies \text{Speedup} = \frac{1}{(1 - f) + \frac{f}{s}} \le \frac{1}{1 - f}$$</p>
+<li><p><strong>Amdahl 定律</strong>（$f\in[0,1]$ 是原始時間中可改良的比例，$s&gt;0$ 是該部分的加速倍數，$T_{\text{old}},T_{\text{new}}$ 是同一工作的原始與改善後總時間）： $$T_{\text{new}} = T_{\text{old}} \left[(1 - f) + \frac{f}{s}\right] \implies \text{Speedup} = \frac{1}{(1 - f) + \frac{f}{s}}$$ 若 $f&lt;1$，整體加速比上限為 $1/(1-f)$。$f=1$ 時，整體加速比為 $s$。</p>
 <ul>
 <li><p>多核心平行化（$p$ 核心，可平行時間比例 $f$）：忽略平行化開銷且完美分攤時，理想加速比為 $\frac{1}{(1 - f) + f / p}$。</p></li>
 </ul></li>
 <li><p>動態功耗（dynamic power）與異質大小核平均功耗： $$P_{\text{dynamic}} = \alpha C V^2 f_{\text{clk}}$$ （其中 $\alpha$ 為活動因子、$C$ 為負載電容、$V$ 為供應電壓、$f_{\text{clk}}$ 為頻率）；大小核在各段以功率 $P_i$ 執行 $T_i$ 時間，耗能加總為 $\sum_i P_iT_i$。平均功耗分母是實際經過時間。各段串接且無空檔時，才等於 $\sum_i T_i$。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="co.perf.metrics-history" role="tabpanel" aria-labelledby="co.perf.metrics-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.perf.metrics-practice" role="tabpanel" aria-labelledby="co.perf.metrics-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>某程式執行 $10^6$ 道指令，時脈為 $2$ GHz。其中 $60\%$ 的運算指令每道用 $1$ 週期，$40\%$ 的記憶體指令每道用 $3$ 週期。改良將後者平均週期減半，頻率和指令數都不變。求改善前後執行時間與整體加速比。</p>
+<ol start="1">
+<li><p><strong>先算原始週期數。</strong> 平均每道指令週期為 $0.6(1)+0.4(3)=1.8$。總共 $1.8\times 10^6$ 週期，除以 $2\times10^9$ 週期／秒，得 $0.9$ 毫秒。</p></li>
+<li><p><strong>更換改良部分的成本。</strong> 記憶體類的平均週期降為 $1.5$，新平均為 $0.6(1)+0.4(1.5)=1.2$。同法求得 $0.6$ 毫秒，整體加速 <strong>$0.9/0.6=1.5$ 倍</strong>。</p></li>
+<li><p><strong>以 Amdahl 定律檢查。</strong> 改良前記憶體類占總週期的 $0.4(3)/1.8=2/3$。把這部分加速兩倍，總時間比例為 $(1-2/3)+(2/3)/2=2/3$，加速比仍是 $3/2$。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="co.perf.metrics-history" role="tabpanel" aria-labelledby="co.perf.metrics-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.perf.metrics-practice" role="tabpanel" aria-labelledby="co.perf.metrics-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-co.perf.metrics-1" data-solution-id="co.perf.metrics-1">
   <h4>效能指標（CPI、MIPS、執行時間）與 Amdahl 定律</h4>
   <p class="provenance">中興 106 學年 · 題號 3-3 · 5 分 · 未提供公開連結</p>
@@ -708,9 +871,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.memory.translation-quick-tab" role="tab" aria-selected="true" aria-controls="co.memory.translation-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.memory.translation-concept-tab" role="tab" aria-selected="false" aria-controls="co.memory.translation-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.memory.translation-history-tab" role="tab" aria-selected="false" aria-controls="co.memory.translation-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.memory.translation-practice-tab" role="tab" aria-selected="false" aria-controls="co.memory.translation-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.memory.translation-quick" role="tabpanel" aria-labelledby="co.memory.translation-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>計算 EAT 或反推目標 EAT 所需的最低 TLB 命中率</strong>　列出命中耗時 $T_{\text{hit}}$ 與失誤耗時 $T_{\text{miss}}$（特別留意頁表層數 $L$ 與題目是否規定 TLB 命中與失誤皆含 $t_{\text{TLB}}$），代 $\text{EAT} = h \cdot T_{\text{hit}} + (1 - h) \cdot T_{\text{miss}} \le \text{EAT}_{\text{target}}$ 解出 $h$。</p></li>
+<li><p><strong>計算 EAT 或反推目標 EAT 所需的最低 TLB 命中率</strong>　以 $h$ 表示轉譯後備緩衝區（TLB）命中率，EAT 表有效記憶體存取時間。列出命中耗時 $T_{\text{hit}}$ 與失誤耗時 $T_{\text{miss}}$（特別留意頁表層數 $L$ 與題目是否規定 TLB 命中與失誤皆含 $t_{\text{TLB}}$），代 $\text{EAT} = h \cdot T_{\text{hit}} + (1 - h) \cdot T_{\text{miss}} \le \text{EAT}_{\text{target}}$ 解出 $h$。</p></li>
 <li><p><strong>依記憶體傾印手算多層分頁表走訪（兩層或三層）</strong>　先把虛擬位址轉二進位並依各層索引位元數由高到低切段（如 <code>L1_idx | L2_idx | L3_idx | offset</code>）；從頁表基底暫存器開始，每層計算 $\text{PTE 位址} = \text{當前層表基底} + \text{idx} \times \text{PTE 位元組數}$，到記憶體讀出該 PTE 取出下一層頁表基底（清掉低位旗標位元），直到最後一層取出 PPN 並接上原始 <code>offset</code> 即得實體位址。</p></li>
-<li><p><strong>模擬全關聯最近最少使用（Least Recently Used，LRU）TLB 與分頁表存取串流</strong>　將每筆虛擬位址右移 <code>offset</code> 位元得 VPN；先查 TLB，命中則更新 LRU 並直接讀出 PPN；TLB 失誤則查分頁表——若有效位元為 $1$ 則為 TLB 失誤但頁命中，將該 <code>(VPN, PPN)</code> 依 LRU 填入 TLB；若項目不可用，先由作業系統判斷原因。可處理的缺頁在映射建立後重試，無效存取依系統規則回報。</p></li>
+<li><p><strong>模擬全關聯最近最少使用（Least Recently Used，LRU）TLB 與分頁表存取串流</strong>　令 $p$ 為頁內偏移的欄位寬度，將每筆虛擬位址右移 $p$ 位元得虛擬頁號（VPN）；先查 TLB，命中則更新 LRU 並直接讀出 PPN；TLB 失誤則查分頁表——若有效位元為 $1$ 則為 TLB 失誤但頁命中，將該 <code>(VPN, PPN)</code> 依 LRU 填入 TLB；若項目不可用，先由作業系統判斷原因。可處理的缺頁在映射建立後重試，無效存取依系統規則回報。</p></li>
 <li><p><strong>寫出 TLB 運作與 VIPT 位元切分</strong>　TLB 運作五步驟依序為：(1) 中央處理器（Central Processing Unit，CPU）送虛擬位址至 MMU；(2) 以 VPN（與 ASID）平行比對 TLB；(3) 若命中直接輸出 PPN 並接上 offset；(4) 若失誤則硬體或作業系統走訪分頁表取得 PTE（若無效則觸發缺頁例外）；(5) 將新 PTE 寫回 TLB 並重試存取。VIPT 借用 VPN 位元數直接算 $\max(0, \text{index bits} + \text{block offset bits} - \text{page offset bits})$。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -722,7 +885,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul></div><div class="markdown topic-panel lazy-math" id="co.memory.translation-concept" role="tabpanel" aria-labelledby="co.memory.translation-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p>記憶體管理單元（Memory Management Unit，MMU）負責在每次記憶體存取時將程式產生的<strong>虛擬位址（virtual address）</strong>轉譯為<strong>實體位址（physical address）</strong>：保留低位的頁內偏移（page offset）不變，僅將高位的虛擬頁號（Virtual Page Number，VPN）經分頁表（page table）查出對應的實體頁框號（Physical Page Number，PPN）並檢查存取權限與有效位元。</p></li>
-<li><p>由於分頁表本身存放於主記憶體，若每層都須存取主記憶體且查到最後一層，走完 $L$ 層分頁表需額外 $L$ 次存取；為此硬體在 MMU 內加入專快取分頁表項目（Page Table Entry，PTE）的高速全關聯或集合關聯快取，稱為<strong>轉譯後備緩衝區（Translation Lookaside Buffer，TLB）</strong>。TLB 的涵蓋範圍（TLB reach）定義為「TLB 項目數 $\times$ 單頁大小」，改用大分頁（huge page / superpage）可在相同項目數下擴大涵蓋範圍，且可能提早結束頁表走訪或減少 TLB 失誤。</p></li>
+<li><p>由於分頁表本身存放於主記憶體，若每層都須存取主記憶體且查到最後一層，走完 $L$ 層分頁表需額外 $L$ 次存取；為此硬體在 MMU 內加入專快取分頁表項目（Page Table Entry，PTE）的高速全關聯或集合關聯快取，稱為<strong>轉譯後備緩衝區（Translation Lookaside Buffer，TLB）</strong>。TLB 的涵蓋範圍（TLB reach）定義為「可同時保有的有效 TLB 項目數 $\times$ 單頁大小（各項映射不同且等大的頁時）」，改用大分頁（huge page / superpage）可在相同項目數下擴大涵蓋範圍，且可能提早結束頁表走訪或減少 TLB 失誤。</p></li>
 <li><p>行程切換（context switch）時不同行程的虛擬位址空間各自獨立，若 TLB 未標記歸屬行程時，切換位址空間時須使可能誤用的轉譯失效；在每個 TLB 項目中加入<strong>位址空間識別碼（Address Space Identifier，ASID）</strong>，即可讓多行程的轉譯項目共存於 TLB 中，命中時比對 VPN 與 ASID。重新使用識別碼前，須使同識別碼的過期轉譯失效。</p></li>
 <li><p><strong>虛擬索引實體標籤（Virtually Indexed, Physically Tagged，VIPT）</strong>快取讓「用虛擬位址低位算快取 index」與「查 TLB 轉出實體位址中對應的標籤」<strong>平行進行</strong>，隱藏位址轉譯延遲；若要完全避免同義字問題（aliasing，兩個虛擬位址映射到同一個實體位址卻掉進不同快取集合），一個充分條件是快取單路大小 $\le$ 頁大小，即 <code>index</code> 與 <code>offset</code> 位元完全落在頁內偏移範圍內（不需借用 VPN 位元）。</p></li>
 <li><p>現代作業系統為每個行程各維護獨立的分頁表（除非採用全系統共用單一表的反轉分頁表 inverted page table）；在硬體虛擬化環境中，客體虛擬位址（Guest Virtual Address，GVA）須先經客體分頁表轉為客體實體位址（Guest Physical Address，GPA），再經主機的巢狀分頁表（nested page table）轉為主機實體位址（Host Physical Address，HPA），造成嚴重的二維頁表走訪（2D page table walk）延遲。</p></li>
@@ -734,10 +897,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>頁內偏移（offset）$= p$ 位元；$\text{VPN} = V - p$ 位元；$\text{PPN} = P - p$ 位元。</p></li>
 <li><p>單頁可容納 PTE 數 $= 2^p / e$，若各層用單頁大小且每項大小為 $2$ 的冪，則每滿一層使用的索引位元數為 $k = \log_2(2^p / e) = p - \log_2 e$。</p></li>
-<li><p>在上述索引切法中，頂層可只用剩餘索引位元。支援全部虛擬位址所需分頁表層數 $L = \lceil (V - p) / k \rceil$。</p></li>
-<li><p>若集合關聯 TLB 以 VPN 低位索引 $S$ 個集合，$S$ 為 $2$ 的冪，則 $\text{TLB index} = \log_2 S$ 位元，$\text{TLB tag} = \text{VPN} - \text{TLB index}$ 位元。</p></li>
+<li><p>在每個內層以 $k&gt;0$ 位索引、虛擬位址有至少一個頁號位元的切法中，頂層可只用剩餘索引位元。支援全部虛擬位址所需分頁表層數 $L = \lceil (V - p) / k \rceil$。</p></li>
+<li><p>若集合關聯 TLB 以 VPN 低位索引 $S$ 個集合，$S$ 為 $2$ 的冪，則 $\text{TLB index} = \log_2 S$ 位元，TLB 的頁號標籤為 VPN 剩餘的 $(V-p)-\log_2 S$ 個高位。ASID 如有使用另比對。</p></li>
 </ul></li>
-<li><p>VIPT 快取無同義字（無需從 VPN 借位元）條件： $$\text{index bits} + \text{offset bits} \le \log_2(\text{Page Size}) \iff \frac{\text{Cache Size}}{\text{Associativity}} \le \text{Page Size}$$ 若快取單路大小大於頁大小，則從 VPN 借來當快取 index 的位元數為 $\log_2\left(\frac{\text{Cache Size}}{\text{Associativity} \cdot \text{Page Size}}\right)$。</p></li>
+<li><p>VIPT 快取避免同義字進入不同集合的充分條件（區塊大小與集合數為 $2$ 的冪，快取容量只計資料位元組，關聯度是每集合的路數）： $$\text{index bits} + \text{offset bits} \le \log_2(\text{Page Size}) \iff \frac{\text{Cache Size}}{\text{Associativity}} \le \text{Page Size}$$ 若快取單路大小大於頁大小，則從 VPN 借來當快取 index 的位元數為 $\log_2\left(\frac{\text{Cache Size}}{\text{Associativity} \cdot \text{Page Size}}\right)$。</p></li>
 <li><p>虛擬化二維巢狀頁表走訪最壞記憶體存取次數（客體頁表 $g$ 層、主機頁表 $h$ 層。假設各層均需讀取，沒有快取命中，也不計更新存取及髒位元）：</p>
 <ul>
 <li><p>走訪客體頁表每一層本身各需做一次完整主機頁表轉譯（$h$ 次存取）加上讀該客體 PTE（$1$ 次），最後解析出的最終客體資料頁址仍須再做一次完整主機頁表轉譯（$h$ 次）加上實際讀取資料（$1$ 次），總計共需 <strong>$(g + 1)(h + 1)$ 次記憶體存取</strong>（光位址轉譯不含最後資料讀取為 $gh + g + h$ 次；例如 $g = 4, h = 4$ 時轉譯需 $24$ 次、連同讀資料共 $25$ 次）。</p></li>
@@ -837,7 +1000,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.isa.isa-quick-tab" role="tab" aria-selected="true" aria-controls="co.isa.isa-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.isa.isa-concept-tab" role="tab" aria-selected="false" aria-controls="co.isa.isa-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.isa.isa-history-tab" role="tab" aria-selected="false" aria-controls="co.isa.isa-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.isa.isa-practice-tab" role="tab" aria-selected="false" aria-controls="co.isa.isa-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.isa.isa-quick" role="tabpanel" aria-labelledby="co.isa.isa-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
 <li><p><strong>將 MIPS 組合指令編成 32 位元機器碼（如 <code>add</code>, <code>sw</code>, <code>beq</code>）</strong>　(1) 先判別格式（R / I / J）；(2) 填上操作碼 <code>op</code> 與 R 型 <code>funct</code>（依題目附表）；(3) <strong>務必核對暫存器欄位順序</strong>——R 型寫成 <code>add rd, rs, rt</code> 但機器碼欄位順序是 <code>rs | rt | rd</code>，I 型 <code>sw rt, imm(rs)</code> 的機器碼欄位是 <code>rs | rt | imm</code>（<code>rs</code> 是基底暫存器，<code>rt</code> 是來源／目的暫存器）；(4) 轉二進位拼滿 32 位元再每 4 位元轉十六進位。</p></li>
-<li><p><strong>計算 MIPS <code>beq</code> 目標位址或反向求偏移值</strong>　正向套用 $\text{Target} = (\text{PC} + 4) + \text{imm} \times 4$；反向求 <code>imm</code> 時算 $\text{imm} = (\text{Target} - (\text{PC} + 4)) / 4$，先確認商為整數且在 $[-32768,32767]$ 內，再編成 $16$ 位元二補數。</p></li>
+<li><p><strong>計算 MIPS <code>beq</code> 目標位址或反向求偏移值</strong>　令 $\text{PC}$ 為該指令的位元組位址，$\text{imm}$ 為欄位以二補數解讀的有號字組偏移。正向套用 $\text{Target}=(\text{PC}+4)+4\text{imm}$；反向求 <code>imm</code> 時算 $\text{imm} = (\text{Target} - (\text{PC} + 4)) / 4$，先確認商為整數且在 $[-32768,32767]$ 內，再編成 $16$ 位元二補數。</p></li>
 <li><p><strong>比較 RISC 與 CISC 及 ISA 改變對效能的影響</strong>　牢記五項 RISC 特徵（固定長度指令、load-store、大量暫存器、簡單定址模式、硬線控制利於管線化）；分析 ISA 改動時從效能方程式 $\text{Time} = IC \times \text{CPI} \times T_c$（$IC$ 是動態指令數，每指令時脈週期數（Cycles Per Instruction，CPI）取平均，$T_c$ 是時脈週期時間）三項逐一檢查（例如加入複雜指令可能降 $IC$ 卻拉長 $T_c$ 或升 $\text{CPI}$）。</p></li>
 <li><p><strong>由自訂指令格式推算最多暫存器數與常數範圍</strong>　若指令寬 $W$ 位元、操作碼佔 $o$ 位元（最多 $2^o$ 種操作）、兩個暫存器各佔 $r$ 位元（最多 $2^r$ 個暫存器），若其他位元全給立即欄，立即值寬度為 $k=W-o-2r$。若 $k&gt;0$，無號範圍 $0 \sim 2^k-1$，二補數有號範圍 $-2^{k-1} \sim 2^{k-1}-1$。</p></li>
 </ul>
@@ -857,20 +1020,20 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>MIPS（教科書版本，全名為無互鎖管線階段微處理器，Microprocessor without Interlocked Pipeline Stages）的 32 位元指令格式（共 32 個暫存器，每個暫存器欄位佔 $5$ 位元）：</p>
+<li><p>MIPS（教科書版本，全名為無互鎖管線階段微處理器，Microprocessor without Interlocked Pipeline Stages）的 32 位元指令格式（共 $32$ 個暫存器，每個暫存器欄位佔 $5$ 位元。<code>op</code> 是操作碼，<code>rs</code> 與 <code>rt</code> 常作來源；<code>rt</code> 也可作 I 型指令目的，<code>rd</code> 是 R 型運算目的，<code>shamt</code> 是移位量，<code>funct</code> 是功能碼）：</p>
 <ul>
 <li><p><strong>R 型（暫存器運算，如 <code>add</code>, <code>sub</code>, <code>sll</code>, <code>jr</code>）</strong>：<code>op(6) | rs(5) | rt(5) | rd(5) | shamt(5) | funct(6)</code>（列出的基本 R 型指令 <code>op</code> 為 <code>0</code>；移位指令使用 <code>shamt</code> 與 <code>rt</code> 寫入 <code>rd</code>；<code>jr</code> 跳至 <code>rs</code> 內位址）。</p></li>
 <li><p><strong>I 型（立即值、載入儲存、條件分支，如 <code>addi</code>, <code>lw</code>, <code>sw</code>, <code>beq</code>）</strong>：<code>op(6) | rs(5) | rt(5) | immediate(16)</code>（16 位元有號立即值範圍 $-2^{15}$ 至 $2^{15}-1$，即 $-32768$ 至 $32767$；邏輯立即指令如 <code>andi</code>/<code>ori</code> 採零擴展 $0$ 至 $65535$）。</p></li>
 <li><p><strong>J 型（無條件跳躍，<code>j</code>, <code>jal</code>）</strong>：<code>op(6) | address(26)</code>。</p></li>
 </ul></li>
-<li><p>MIPS 分支與跳躍目標位址計算公式（指令皆為 4 位元組字組對齊，故低 2 位元必為 <code>00</code>）：</p>
+<li><p>MIPS 分支與跳躍目標位址計算公式（以目前指令的位元組位址為 $\text{PC}$，編號由最低位 $0$ 起算。指令為四位元組對齊，低兩位為 <code>00</code>。$\text{SignExt}$ 是符號擴展，$\ll$ 表左移，$\mathbin{\|}$ 表位元串接，下標 $31..28$ 表第 $31$ 位到第 $28$ 位）：</p>
 <ul>
 <li><p><strong>PC 相對定址（<code>beq</code>, <code>bne</code>）</strong>： $$\text{Target} = (\text{PC} + 4) + (\text{SignExt}(\text{imm}_{16}) \ll 2)$$ 可跳躍範圍為相對於 $\text{PC}+4$ 往前 $2^{15}$ 道指令（$-2^{17}$ 位元組）至往後 $2^{15}-1$ 道指令（$+2^{17}-4$ 位元組）。</p></li>
 <li><p><strong>偽直接定址（Pseudo-direct，<code>j</code>, <code>jal</code>）</strong>： $$\text{Target} = (\text{PC} + 4)_{31..28} \mathbin{\|} \text{addr}_{25..0} \mathbin{\|} \text{00}_2$$ 可跳躍至包含 $\text{PC}+4$ 的 $256\text{ MiB}$（$2^{28}$ 位元組）區段內任意字組對齊位址。</p></li>
 </ul></li>
 <li><p>RISC-V 的 32 位元基礎整數指令集（RV32I）與 MIPS 關鍵差異：</p>
 <ul>
-<li><p>RISC-V 條件分支（B-type）的偏移量是相對於<strong>當前 <code>PC</code></strong>（而非 <code>PC + 4</code>），且偏移為 12 位元乘以 $2$（支援 16 位元壓縮指令半字組對齊），符號位位於第 $31$ 位。RV32I 的 <code>jal</code> 用當前 PC 加以半字組為單位的有號偏移，<code>jalr</code> 將基底暫存器與符號擴展後的立即值相加，再清除最低位。未支援壓縮指令時，指令目標需 $4$ 位元組對齊。</p></li>
+<li><p>RISC-V 條件分支（B-type）的偏移量是相對於<strong>當前 <code>PC</code></strong>（而非 <code>PC + 4</code>），將編碼中分散的 $12$ 個立即值位元重組為有號數後，再乘以 $2$ 得到位元組偏移（支援 16 位元壓縮指令半字組對齊），符號位位於第 $31$ 位。RV32I 的 <code>jal</code> 用當前 PC 加以半字組為單位的有號偏移，<code>jalr</code> 將基底暫存器與符號擴展後的立即值相加，再清除最低位。未支援壓縮指令時，指令目標需 $4$ 位元組對齊。</p></li>
 </ul></li>
 <li><p>定址容量計算：若記憶體總容量為 $M$ 位元組、每字組為 $W$ 位元組，則定址單一位元組需 $\lceil \log_2 M \rceil$ 位元，定址單一字組需 $\lceil \log_2 (M / W) \rceil$ 位元。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="co.isa.isa-history" role="tabpanel" aria-labelledby="co.isa.isa-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.isa.isa-practice" role="tabpanel" aria-labelledby="co.isa.isa-practice-tab" tabindex="0" hidden>
@@ -969,24 +1132,24 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.arith.int-quick-tab" role="tab" aria-selected="true" aria-controls="co.arith.int-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.arith.int-concept-tab" role="tab" aria-selected="false" aria-controls="co.arith.int-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.arith.int-history-tab" role="tab" aria-selected="false" aria-controls="co.arith.int-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.arith.int-practice-tab" role="tab" aria-selected="false" aria-controls="co.arith.int-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.arith.int-quick" role="tabpanel" aria-labelledby="co.arith.int-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>二補數／無號數／十六進位快速互轉</strong>　十六進位與二進位以每 $4$ 位元一組直接對應；二補數轉十進位時先看最高位——若為 <code>0</code> 直接算正數；若為 <code>1</code>（負數），最快法是「保留最右邊的 <code>1</code> 及其右側全部 <code>0</code> 不變，把該 <code>1</code> 左側全部位元反轉」得正數絕對值再加負號（或直接用公式 $-2^{n-1} + \text{其餘正位權和}$ 雙重驗算）。</p></li>
+<li><p><strong>二補數／無號數／十六進位快速互轉</strong>　十六進位與二進位以每 $4$ 位元一組直接對應；二補數轉十進位時先看最高位——若為 <code>0</code> 直接算正數；若為 <code>1</code>（負數，設總寬為 $n$ 位元），可用取二補數的捷徑是「保留最右邊的 <code>1</code> 及其右側全部 <code>0</code> 不變，把該 <code>1</code> 左側全部位元反轉」得正數絕對值再加負號（或直接用公式 $-2^{n-1} + \text{其餘正位權和}$ 雙重驗算）。</p></li>
 <li><p><strong>符號大小（sign-magnitude）加減法運算</strong>　先拆出兩數的符號位與絕對值（大小部分），依據實際運算轉換為「同號相加」或「異號大減小」；結果符號取絕對值較大者之符號，大小部分則直接進行無號加減（若大小進位超出 $n-1$ 位即溢位）。</p></li>
-<li><p><strong>設計可控加減法器或精簡 ALU</strong>　四位元可控加減法器以 $4$ 顆全加器串聯，控制線 <code>Sub</code> 連至最低位 $C_0$ 及 $4$ 顆 XOR 閘的共同輸入端（另一輸入為 $B_0 \dots B_3$）；若題目要求最精簡 ALU 支援特定指令集（如 <code>add, sub, and, or, slt</code>），先列出每道指令所需的邏輯閘與多工器輸入（<code>slt</code> 利用減法的結果符號位配合溢位修正送至第 $0$ 位元 <code>Less</code>）。</p></li>
+<li><p><strong>設計可控加減法器或精簡 ALU</strong>　四位元可控加減法器以 $4$ 顆全加器串聯，控制線 <code>Sub</code>（$0$ 代表加、$1$ 代表減）連到最低位的進位輸入 $C_0$，同時連到 $4$ 顆互斥或（XOR）閘的一側（另一輸入為 $B_0 \dots B_3$）；若題目要求最精簡 ALU 支援特定指令集（如 <code>add, sub, and, or, slt</code>），先列出每道指令所需的邏輯閘與多工器輸入（<code>slt</code> 利用減法的結果符號位配合溢位修正送至第 $0$ 位元 <code>Less</code>）。</p></li>
 <li><p><strong>比較 MIPS <code>add</code> 與 <code>addu</code></strong>　先做 $32$ 位元加法並保留低 $32$ 位，兩指令的候選結果相同；唯一差異在於有號溢位（$C_{31} \oplus C_{32} = 1$）發生時，<code>add</code> 會觸發溢位例外（trap）且不寫回目的暫存器，而 <code>addu</code> 直接忽略溢位照常寫回結果。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
 <li><p>無號溢位和有號（二補數）溢位判定條件的差別在：無號加法只看最高位輸出進位 $C_{\text{out}} = 1$ 即溢位；二補數加法不能只看 $C_{\text{out}}$（例如 $(-1) + (-1) = -2$ 會有 $C_{\text{out}} = 1$ 卻完全沒溢位），必須看 $C_{\text{in}} \oplus C_{\text{out}} = 1$（或兩同號數相加結果異號）。</p></li>
 <li><p>邏輯右移（<code>srl</code>）和算術右移（<code>sra</code>），以及右移和有號除法的差別在：邏輯右移高位補 <code>0</code>，算術右移高位複製符號位（對正數等價除以 $2$ 向下取整）；但對<strong>負奇數</strong>而言，算術右移是向 $-\infty$ 取整（例如 $-5 \gg 1 = -3$），而 C 語言整數除法是向 $0$ 截斷（$-5 / 2 = -2$），兩者結果不同！</p></li>
-<li><p>符號擴展（sign extension）和零擴展（zero extension）的差別在：將短位元有號二補數擴展至長位元時須複製原符號位（如 8 位元 <code>1111_1110</code> $=-2$ 擴展為 16 位元 <code>1111_1111_1111_1110</code>）以保持數值不變；零擴展一律高位補 <code>0</code>，可保持無號值。MIPS 的 <code>andi</code>、<code>ori</code> 也採用零擴展，但其他指令集未必如此。</p></li>
+<li><p>符號擴展（sign extension）和零擴展（zero extension）的差別在：將短位元有號二補數擴展至長位元時須複製原符號位（如 8 位元 <code>1111_1110</code> $=-2$ 擴展為 16 位元 <code>1111_1111_1111_1110</code>）以保持數值不變。零擴展一律高位補 <code>0</code>，可保持無號值。MIPS 的 <code>andi</code>、<code>ori</code> 也採用零擴展，但其他指令集未必如此。</p></li>
 <li><p>乘除法共用硬體中「乘數」和「商數」的暫存器位置與移位方向的差別在：最佳化乘法硬體將<strong>乘數</strong>放在 $64$ 位元積暫存器的<strong>右半部（低位）</strong>並逐拍<strong>右移</strong>；最佳化除法硬體則逐拍<strong>左移</strong>餘數暫存器，將新算出的<strong>商數位元</strong>逐一從<strong>最右端（低位）</strong>移入，最終左半部為餘數（若該實作最後多移了一位，才按資料路徑復位修正）、右半部為商數。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="co.arith.int-concept" role="tabpanel" aria-labelledby="co.arith.int-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p>電腦處理有號整數普遍採用<strong>二補數（two&#x27;s complement）</strong>表示法：以 $n\ge1$ 個位元表示時，最高有效位元的權重為 $-2^{n-1}$，其餘位元為正權重；相較於符號大小（sign-magnitude）與一補數（one&#x27;s complement），二補數僅有<strong>唯一一個零</strong>（<code>00...0</code>），且加減法可共用同一顆無號加法器硬體，無需額外處理循環進位（end-around carry）。</p></li>
 <li><p>$n$ 位元二補數的表示範圍為 $[-2^{n-1}, 2^{n-1}-1]$，負數比正數多一個（$-2^{n-1}$，位元樣式為 <code>100...0</code>）：原因在於 $2^n$ 種位元樣式中 <code>00...0</code> 佔去非負區間的一個位置，使最高位為 $0$ 者可表 $0$ 至 $2^{n-1}-1$，而最高位為 $1$ 者全數用來表示負數 $-2^{n-1}$ 至 $-1$；注意對 $-2^{n-1}$ 取負號（按位反轉加 $1$）會溢位並得到其自身。</p></li>
 <li><p><strong>溢位（overflow）</strong>發生於運算真實結果超出該格式可表示範圍：在二補數加法中，<strong>異號兩數相加絕不會溢位</strong>；同號兩數相加時，若結果符號與兩運算元相反即發生溢位，硬體上等價於最高位元的「輸入進位 $C_{\text{in}}$」與「輸出進位 $C_{\text{out}}$」不相等（$C_{\text{in}} \oplus C_{\text{out}} = 1$）。無互鎖管線階段微處理器（Microprocessor without Interlocked Pipeline Stages，MIPS）的整數指令提供觸發溢位例外的 <code>add</code>/<code>sub</code> 與不觸發例外的 <code>addu</code>/<code>subu</code>，兩者計算同一個低 $32$ 位元結果，但有號溢位時 <code>add</code>、<code>sub</code> 觸發例外而不寫回。</p></li>
-<li><p>$n$ 位元波紋進位加法器（ripple-carry adder）由 $n$ 顆全加器（full adder）串接而成；在 $B$ 的每個位元前端接上互斥或閘（Exclusive OR，XOR）並連至控制訊號 <code>Sub</code>（同時接進最低位全加器的 $C_0$），當 <code>Sub = 0</code> 時算 $A + B$，當 <code>Sub = 1</code> 時對 $B$ 按位取反並加 $1$，即可用同一組加法器完成 $A - B = A + \overline{B} + 1$。</p></li>
-<li><p>硬體乘法與除法可共用一組 $64$ 位元（對 $32$ 位元運算元）移位暫存器與單一 $32$ 位元算術邏輯單元（Arithmetic Logic Unit，ALU）：基本無號乘法將乘數放於積暫存器右半部並逐拍<strong>右移</strong>（配合判斷最低位加被乘數）；無號恢復／非恢復除法將被除數放在合併餘數與商的暫存器低半部並逐拍<strong>左移</strong>（每拍減除數判餘數正負，再把新商位元從最右端移入）；Booth 演算法則透過掃描乘數相鄰兩位元 <code>(bit_i, bit_{i-1})</code> 識別連續 <code>1</code> 的起點與終點，直接支援二補數有號乘法。</p></li>
+<li><p>$n$ 位元波紋進位加法器（ripple-carry adder）由 $n$ 顆全加器（full adder）串接而成；令 $A,B$ 為兩個 $n$ 位元運算元。在 $B$ 的每個位元前端接上互斥或閘（Exclusive OR，XOR）並連至控制訊號 <code>Sub</code>（同時接進最低位全加器的 $C_0$），當 <code>Sub = 0</code> 時算 $A + B$，當 <code>Sub = 1</code> 時對 $B$ 按位取反並加 $1$，即可用同一組加法器完成 $A - B = A + \overline{B} + 1$。</p></li>
+<li><p>硬體乘法與除法可共用一組 $64$ 位元（對 $32$ 位元運算元）移位暫存器與單一 $32$ 位元算術邏輯單元（Arithmetic Logic Unit，ALU）：基本無號乘法將乘數放於積暫存器右半部並逐拍<strong>右移</strong>（配合判斷最低位加被乘數）；無號恢復／非恢復除法將被除數放在合併餘數與商的暫存器低半部並逐拍<strong>左移</strong>（每拍減除數判餘數正負，再把新商位元從最右端移入）；Booth 演算法則透過掃描乘數相鄰兩位元 $(b_i,b_{i-1})$（$b_0$ 為最低位） 識別連續 <code>1</code> 的起點與終點，直接支援二補數有號乘法。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
@@ -997,7 +1160,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>一補數</strong>：$[-(2^{n-1}-1), 2^{n-1}-1]$（含 $+0$ 與 $-0$）。</p></li>
 <li><p><strong>符號大小</strong>：$[-(2^{n-1}-1), 2^{n-1}-1]$（含 $+0$ 與 $-0$）。</p></li>
 </ul></li>
-<li><p>一位元全加器（full adder，輸入 $A, B, C_{\text{in}}$）邏輯式（$+$ 表布林或、並列相乘表布林且、$\oplus$ 表互斥或）： $$\text{Sum} = A \oplus B \oplus C_{\text{in}}, \qquad C_{\text{out}} = (A \cdot B) + (C_{\text{in}} \cdot (A \oplus B)) = AB + AC_{\text{in}} + BC_{\text{in}}$$</p></li>
+<li><p>一位元全加器（full adder，輸入 $A,B$ 為兩運算元的各一位，$C_{\text{in}}$ 為進位輸入，$\text{Sum}$ 與 $C_{\text{out}}$ 是輸出的和位元與進位）邏輯式（$+$ 表布林或、並列相乘表布林且、$\oplus$ 表互斥或）： $$\text{Sum} = A \oplus B \oplus C_{\text{in}}, \qquad C_{\text{out}} = (A \cdot B) + (C_{\text{in}} \cdot (A \oplus B)) = AB + AC_{\text{in}} + BC_{\text{in}}$$</p></li>
 <li><p>溢位判定表（二補數加減法）：</p></li>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">運算</th><th scope="col">運算元符號條件</th><th scope="col">溢位充要條件</th></tr></thead><tbody><tr><td>$A + B$</td><td>$A \ge 0, B \ge 0$</td><td>截成 $n$ 位後結果 $&lt; 0$（符號位由 $0$ 變 $1$）</td></tr><tr><td>$A + B$</td><td>$A &lt; 0, B &lt; 0$</td><td>截成 $n$ 位後結果 $\ge 0$（符號位由 $1$ 變 $0$）</td></tr><tr><td>$A - B$</td><td>$A \ge 0, B &lt; 0$</td><td>截成 $n$ 位後結果 $&lt; 0$</td></tr><tr><td>$A - B$</td><td>$A &lt; 0, B \ge 0$</td><td>截成 $n$ 位後結果 $\ge 0$</td></tr><tr><td>硬體進位判別（$A \pm B$ 轉加法後）</td><td>任意</td><td>$C_{n-1} \oplus C_n = 1$（最低位進位輸入記作 $C_0$，$C_{n-1},C_n$ 分別是最高位的進位入與出）</td></tr></tbody></table></div>
@@ -1111,7 +1274,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>靜態分支預測（static branch prediction）在編譯或固定規則下決定方向（例如永遠預測不跳 always not-taken、永遠預測跳 always taken，或「往回跳預測跳、往前跳預測不跳」以契合迴圈特性）；動態分支預測則在執行期以硬體表追蹤歷史行為。</p></li>
 <li><p>分支歷史表（Branch History Table，BHT）可用分支指令位址索引飽和計數器，也有設計用分支結果的歷史來索引模式歷史表（Pattern History Table，PHT）。$1$ 位元預測器使用上次方向。$2$ 位元飽和計數器有強不跳、弱不跳、弱跳、強跳四態。只有在強狀態開始時，才需要連續兩次相反結果才會翻轉方向。</p></li>
 <li><p><strong>分支目標緩衝區（Branch Target Buffer，BTB）</strong>是一種以分支指令的程式計數器（Program Counter，PC）為索引的快取，於指令擷取階段（Instruction Fetch，IF）即平行查出已預測為跳躍的分支之目標位址，使預測命中且目標正確時達成<strong>零週期分支懲罰</strong>（無須等到指令解碼（Instruction Decode，ID）或執行（Execute，EX）階段才算出目標）。</p></li>
-<li><p>更進階的<strong>相關分支預測器（correlating / two-level predictor，如 $(m, n)$ 預測器與 gshare）</strong>結合最近 $m$ 個全域分支結果（全域歷史暫存器（Global History Register，GHR））與當前分支 PC，利用不同分支間的邏輯相關性進一步提高準確率；競賽預測器（tournament predictor）則動態挑選區域預測器與全域預測器表現較佳者。</p></li>
+<li><p>更進階的<strong>相關分支預測器（correlating / two-level predictor，如 $(m, n)$ 預測器與 gshare）</strong>結合最近 $m$ 個全域分支結果（全域歷史暫存器（Global History Register，GHR））與當前分支 PC，以分支位址及歷史選出一個 $n$ 位元飽和計數器。gshare 以分支位址的選定位元與全域歷史做互斥或來取索引。利用不同分支間的關聯，有時可提高準確率。競賽預測器（tournament predictor）則動態挑選區域預測器與全域預測器表現較佳者。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
@@ -1129,7 +1292,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>單路徑猜測執行：若每道分支誤判率 $(1-p)$ 浪費 $k$ 道指令，期望總擷取指令數 $= N + N_b (1 - p) k$（其中 $N_b$ 為分支數）。</p></li>
 <li><p>雙路徑執行（在一個分支同時擷取兩條路徑，直到該分支解析為止）：若正確路徑的指令已備妥，可以縮短重取延遲。若所有未解析分支都展開兩路，指令流數可能成倍增加；搭配信心估計器（confidence estimator）僅對低信心分支啟用雙路徑，可兼顧降低誤判與控制額外擷取量。</p></li>
 </ul></li>
-<li><p>巢狀迴圈誤判比較（外層執行 $M\ge1$ 次，內層每輪執行 $K\ge2$ 次，內層回跳分支序列為 $T^{K-1} N$ 重複 $M$ 次，假設初始皆已處於強跳／跳）：</p>
+<li><p>巢狀迴圈誤判比較（外層執行 $M\ge1$ 次，內層每輪執行 $K\ge2$ 次，每次內層執行期間，回跳分支先連續跳 $K-1$ 次（T），離開時不跳一次（N），整組重複 $M$ 次，假設初始皆已處於強跳／跳）：</p>
 <ul>
 <li><p>1 位元預測器：每次內層離開誤判 $1$ 次（切為 N），下輪重進內層第一次又誤判 $1$ 次（切回 T），第一輪錯 $1$ 次，其餘每輪錯 $2$ 次，合計 $2M-1$ 次，準確率 $1-(2M-1)/(MK)$。</p></li>
 <li><p>2 位元預測器：離開時由強跳 <code>11</code> 退至弱跳 <code>10</code>（誤判 $1$ 次），下輪重進內層預測仍為跳而立刻命中並回 <code>11</code>，每輪僅誤判 <strong>$1$ 次</strong>（準確率 $\frac{K-1}{K}$）。</p></li>
@@ -1251,7 +1414,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul>
 <h4>易混淆</h4>
 <ul>
-<li><p>MIPS（教科書版本）不考慮延遲槽，<code>jal</code> 把 $\text{PC}+4$（程式計數器（Program Counter，PC）加 4）存入 <code>$ra</code>，32 位元 RISC-V 的 <code>jal</code> 也一樣。只有題目明說採用分支延遲槽時，返回位址才是 $\text{PC}+8$。<code>jr $ra</code> 依保存的位址返回。巢狀呼叫如果覆寫尚需使用的返回位址，函式就會返回錯誤位置。</p></li>
+<li><p>MIPS（教科書版本）不考慮延遲槽，<code>jal</code> 把 $\text{PC}+4$（程式計數器（Program Counter，PC）加 4）存入 <code>$ra</code>，32 位元 RISC-V 的 <code>jal</code> 也一樣。傳統具分支延遲槽的 MIPS 中，連結位址為 $\text{PC}+8$。考題依題目採用的資料路徑與延遲槽規則判斷。<code>jr $ra</code> 依保存的位址返回。巢狀呼叫如果覆寫尚需使用的返回位址，函式就會返回錯誤位置。</p></li>
 <li><p><code>lw $t0, 4($s0)</code> 和 <code>sw $t0, 4($s0)</code> 資料流向的差別在：<code>lw</code> 是從記憶體位址 <code>$s0 + 4</code> 讀出寫入暫存器 <code>$t0</code>（左邊是目的）；<code>sw</code> 是把暫存器 <code>$t0</code> 的值寫入記憶體位址 <code>$s0 + 4</code>（右邊才是目的位址，最容易看反）。</p></li>
 <li><p><code>slt $t0, $s1, $s2</code> 搭配 <code>beq $t0, $zero, L</code> 和 <code>bne $t0, $zero, L</code> 的差別在：<code>slt</code> 在 <code>$s1 &lt; $s2</code> 時設 <code>$t0 = 1</code>，否則設 <code>0</code>；因此 <code>beq $t0, $zero, L</code> 代表「若 <code>$s1 &gt;= $s2</code> 則跳至 <code>L</code>」（常用於 <code>for (i = 0; i &lt; n; i++)</code> 跳出迴圈），而 <code>bne $t0, $zero, L</code> 代表「若 <code>$s1 &lt; $s2</code> 則跳至 <code>L</code>」。</p></li>
 <li><p>MIPS 的 <code>addi</code> 與 <code>andi</code>、<code>ori</code> 使用不同擴展方式。<code>addi $t0, $t1, -1</code> 會把 16 位元 <code>0xFFFF</code> 符號擴展為 32 位元 <code>0xFFFFFFFF</code>（即 $-1$）；但 <code>andi $t0, $t1, 0xFFFF</code> 會零擴展為 <code>0x0000FFFF</code>，清除高 $16$ 位元。RISC-V 的 <code>andi</code>、<code>ori</code> 對 $12$ 位元立即值做符號擴展。</p></li>
@@ -1259,7 +1422,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>組合語言把控制流程、陣列存取與函式呼叫寫成暫存器及記憶體操作。以下採 MIPS（教科書版本，全名為無互鎖管線階段微處理器，Microprocessor without Interlocked Pipeline Stages），以及第五代精簡指令集（RISC-V）的 32 位元基礎指令。兩者各有 $32$ 個整數暫存器，MIPS 的 <code>$zero</code> 和 RISC-V 的 <code>x0</code> 恆為 $0$。</p></li>
 <li><p>呼叫慣例規定哪些暫存器的值要跨函式呼叫保留。呼叫端保存暫存器由呼叫端在需要其舊值時保存。被呼叫端若使用被呼叫端保存暫存器，須在返回前還原。再次呼叫別的函式時會改寫返回位址暫存器，若之後還要依原位址返回，須先保存，常見做法是存入堆疊。</p></li>
-<li><p>堆疊（stack）在記憶體中由<strong>高記憶體位址往低記憶體位址成長</strong>，因此配置大小為 $4k$ 位元組且已符合對齊要求的堆疊框架（stack frame）時須先將 <code>$sp</code> 減去 $4k$（<code>addi $sp, $sp, -4k</code>），釋放時再加回 $4k$；陣列則由<strong>低位址往高位址連續排列</strong>，對元素大小為 $4$ 位元組的陣列存取 <code>A[i]</code> 必須將索引 <code>i</code> 乘以 $4$（左移 $2$ 位元 <code>sll</code>）再加上基底位址。</p></li>
+<li><p>堆疊（stack）在記憶體中由<strong>高記憶體位址往低記憶體位址成長</strong>，因此配置大小為 $4k$ 位元組（$k$ 為字組數）且已符合呼叫慣例的對齊要求的堆疊框架（stack frame）時須先將堆疊指標 <code>$sp</code> 減去 $4k$（<code>addi $sp, $sp, -4k</code>），釋放時再加回 $4k$；陣列則由<strong>低位址往高位址連續排列</strong>，對元素大小為 $4$ 位元組的陣列存取 <code>A[i]</code> 必須將從 $0$ 起算的索引 <code>i</code> 乘以 $4$（左移 $2$ 位元 <code>sll</code>）再加上基底位址。</p></li>
 <li><p>條件分支在組合語言中通常以<strong>反向條件跳出</strong>的方式翻譯高階 <code>if</code> 或迴圈：例如 C 語言的 <code>if (a == b)</code> 內部區塊緊接在後，分支指令會寫成 <code>bne $a, $b, ELSE</code>（不相等才跳過 <code>then</code> 區塊）；<code>for</code> 與 <code>while</code> 迴圈則常用 <code>slt</code> 搭配 <code>beq</code>/<code>bne</code> 檢查終止條件。</p></li>
 <li><p>位元移位與遮罩指令是常見追蹤重點：<code>sll</code>（邏輯左移 $k$ 位相當於乘 $2^k$ 後保留暫存器寬度內的位元）、<code>srl</code>（邏輯右移高位補 <code>0</code>）、<code>sra</code>（算術右移高位補符號位）、<code>andi</code>（在 MIPS 對立即值零擴展，常用來測試奇偶 <code>andi $t0, $a0, 1</code>）與 <code>ori</code>（設定特定位元，亦常搭配 <code>lui</code> 組合 32 位元大常數）。</p></li>
 </ul>
@@ -1271,14 +1434,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>陣列元素位址計算公式（元素型態寬度為 $S$ 位元組，依題目給定的型態大小）：</p>
 <ul>
-<li><p>一維陣列 <code>A[i]</code> 位址 $= \text{Base}(A) + i \times S$（當 $S=4$ 時 <code>sll $t0, $s0, 2</code> 再 <code>add $t0, $t0, $base</code>）。</p></li>
+<li><p>一維陣列 <code>A[i]</code>（<code>Base(A)</code> 為第 $0$ 個元素的位址，$i$ 為從 $0$ 起算的索引）位址 $= \text{Base}(A) + i \times S$（當 $S=4$ 時 <code>sll $t0, $s0, 2</code> 再 <code>add $t0, $t0, $base</code>）。</p></li>
 <li><p>指標遞增迴圈（<code>p++</code>）每次位址直接加 $S$（例如 $S=4$ 時用 <code>addiu $s0, $s0, 4</code> 更新指標），可省去每輪乘法／移位。</p></li>
 </ul></li>
 <li><p>遞迴函式簡化堆疊框架範例（以保存 <code>$ra</code> 與 <code>$a0</code> 各 4 位元組為例，採 MIPS（教科書版本），不考慮延遲槽）：</p>
 <ol start="1">
 <li><p>序幕（prologue）：<code>addi $sp, $sp, -8</code> $\to$ <code>sw $ra, 4($sp)</code> $\to$ <code>sw $a0, 0($sp)</code>。</p></li>
 <li><p>基底條件檢查：符合則設 <code>$v0</code>、還原 <code>$sp</code>（<code>addi $sp, $sp, 8</code>）並 <code>jr $ra</code>。</p></li>
-<li><p>遞迴呼叫：更新 <code>$a0</code> 後執行 <code>jal func</code>，硬體把下一道指令的位址 $\text{PC}+4$ 存入 <code>$ra</code>。</p></li>
+<li><p>遞迴呼叫：更新 <code>$a0</code> 後執行 <code>jal func</code>，硬體把程式計數器（Program Counter，PC）加上指令長度 $4$ 位元組後的返回位址存入 <code>$ra</code>。</p></li>
 <li><p>尾聲（epilogue）：<code>lw $a0, 0($sp)</code> $\to$ <code>lw $ra, 4($sp)</code> $\to$ <code>addi $sp, $sp, 8</code> $\to$ 合併運算結果至 <code>$v0</code> $\to$ <code>jr $ra</code>。</p></li>
 </ol></li>
 <li><p>迴圈總執行指令數估算：若每次完整迭代含條件檢查共 $B$ 道指令、迴圈執行 $N$ 次、離開迴圈那次的條件檢查多執行 $C$ 道指令、迴圈外前後共 $A$ 道指令，則總動態執行指令數為 $A + B \cdot N + C$（切勿漏算最後一次條件不成立跳出迴圈所執行的比較與分支指令！）。</p></li>
@@ -1365,9 +1528,9 @@ exit:</code></pre></div>
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.datapath.single-quick-tab" role="tab" aria-selected="true" aria-controls="co.datapath.single-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.datapath.single-concept-tab" role="tab" aria-selected="false" aria-controls="co.datapath.single-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.datapath.single-history-tab" role="tab" aria-selected="false" aria-controls="co.datapath.single-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.datapath.single-practice-tab" role="tab" aria-selected="false" aria-controls="co.datapath.single-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.datapath.single-quick" role="tabpanel" aria-labelledby="co.datapath.single-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>由元件延遲計算單週期最短時脈週期（如只支援 <code>add/sw/beq</code> 或僅支援 <code>beq</code>）</strong>　先確認題目指定的指令子集；針對子集中每一道指令，沿資料路徑圖把從 PC 出發到狀態更新的所有串聯元件延遲逐一相加（遇平行分支如 <code>PC+4</code> 與 <code>RegRead</code> 取 $\max$，只在題目明示忽略時才把未給延遲視為 $0$）；取所有支援指令的最大值即為最短時脈週期。</p></li>
+<li><p><strong>由元件延遲計算單週期最短時脈週期（如只支援 <code>add/sw/beq</code> 或僅支援 <code>beq</code>）</strong>　先確認題目指定的指令子集。針對子集中每一道指令，沿資料路徑圖把從程式計數器（PC）出發到狀態更新的所有串聯元件延遲逐一相加（遇平行分支如 <code>PC+4</code> 與 <code>RegRead</code> 取 $\max$，只在題目明示忽略時才把未給延遲視為 $0$）；取所有支援指令的最大值即為最短時脈週期。</p></li>
 <li><p><strong>解碼 MIPS 32 位元二進位機器碼並填寫暫存器檔埠值與控制訊號</strong>　先切出最高 $6$ 位元的操作碼，再依指令格式切分其餘欄位；看高 6 位元 <code>op</code> 決定指令（<code>000000</code> 查低 6 位元 <code>funct</code>）；直接填出暫存器檔輸入——<code>Read Reg 1 = rs</code>、<code>Read Reg 2 = rt</code>、<code>Write Reg = (RegDst ? rd : rt)</code>、<code>Write Data</code> 由執行結果算出，並依指令查真值表填出 <code>RegWrite</code>、<code>ALUSrc</code>、<code>MemtoReg</code>、<code>MemRead</code>、<code>MemWrite</code>、<code>Branch</code>。</p></li>
-<li><p><strong>求單週期關鍵控制訊號及其最大允許延遲</strong>　先寫下題目的時脈預算 $T_{\text{total}}$。若要使控制不增加週期，可先用純資料路徑的關鍵時間當預算；對每個控制訊號算出「訊號抵達後還剩下多少串聯資料路徑延遲 $T_{\text{after}}$」，則該訊號的允許產生時間上限為 $T_{\text{total}} - t_{\text{IM}} - T_{\text{after}}$；上限最小者即為最關鍵控制訊號（例如 <code>add</code> 通常為 <code>ALUOp</code> 或 <code>ALUSrc</code>，因為它必須在進入 ALU 前備妥）。</p></li>
+<li><p><strong>求單週期關鍵控制訊號及其最大允許延遲</strong>　先寫下題目的時脈預算 $T_{\text{total}}$。若要使控制不增加週期，可先用純資料路徑的關鍵時間當預算。令 $t_{\text{IM}}$ 為操作碼從指令記憶體讀出的時間，控制邏輯在取得操作碼後開始運作；對每個控制訊號算出「訊號抵達後還剩下多少串聯資料路徑延遲 $T_{\text{after}}$」，則該訊號的允許產生時間上限為 $T_{\text{total}} - t_{\text{IM}} - T_{\text{after}}$；上限最小者即為最關鍵控制訊號（例如 <code>add</code> 通常為 <code>ALUOp</code> 或 <code>ALUSrc</code>，因為它必須在進入 ALU 前備妥）。</p></li>
 <li><p><strong>計算資料路徑元件與控制訊號使用率</strong>　對某元件（如資料記憶體、符號擴展單元、暫存器寫入埠）或某控制訊號（如 <code>Branch=1</code>、<code>MemRead=1</code>），找出指令組成中所有<strong>真正用到該元件（或該訊號為 1）</strong>的指令類型，將它們的指令比例直接相加即可。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -1396,7 +1559,7 @@ exit:</code></pre></div>
 <li><p><strong><code>lw</code>（通常最慢）</strong>：$t_{\text{IM}} + t_{\text{RF,read}} + t_{\text{ALU}} + t_{\text{DM}} + t_{\text{RF,write}}$。</p></li>
 <li><p><strong><code>sw</code></strong>：$t_{\text{IM}} + t_{\text{RF,read}} + t_{\text{ALU}} + t_{\text{DM}}$（不寫回暫存器）。</p></li>
 <li><p><strong>分支 <code>beq</code></strong>：目標位址路徑先各算 $\text{PC}+4$ 和位移的到達時間，取較遲者再加目標加法器延遲。另算讀暫存器加比較的時間，與目標位址、循序位址及分支控制的到達時間取最大，再加最後選擇下一個 PC 的多工器延遲。</p></li>
-<li><p>單週期時脈週期時間 $= \max_{\text{支援指令}} (\text{該指令總延遲})$；多週期時脈週期時間 $=\max(\text{各步驟的關鍵路徑延遲})$（另加暫存器開銷若有給定）。</p></li>
+<li><p>在上述硬體假設下，單週期時脈週期時間 $= \max_{\text{支援指令}} (\text{該指令總延遲})$；多週期時脈週期時間 $=\max(\text{各步驟的關鍵路徑延遲})$（另加暫存器開銷若有給定）。</p></li>
 </ul></li>
 <li><p>單週期 vs. 多週期比較總表：</p></li>
 </ul>
@@ -1482,7 +1645,7 @@ SW   R7, 32(R10)    ; MEM[R10 + 32] &lt;- R7</code></pre>
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.datapath.ilp-quick-tab" role="tab" aria-selected="true" aria-controls="co.datapath.ilp-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.datapath.ilp-concept-tab" role="tab" aria-selected="false" aria-controls="co.datapath.ilp-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.datapath.ilp-history-tab" role="tab" aria-selected="false" aria-controls="co.datapath.ilp-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.datapath.ilp-practice-tab" role="tab" aria-selected="false" aria-controls="co.datapath.ilp-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.datapath.ilp-quick" role="tabpanel" aria-labelledby="co.datapath.ilp-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>計算 $W$-發射超純量在各類停頓下的平均 IPC</strong>　先確認題目給的停頓是「每道指令平均停頓週期」還是「每百道指令的停頓週期數」；算出執行 $100$ 道指令的總週期數 $= \lceil100/W\rceil + \text{總停頓週期}$。若給的是整段執行中總共空了 $U$ 個發射槽（含尾端空槽），可直接算 $T=(100+U)/W$，最後以 $\text{IPC} = \text{總指令數} / \text{總週期數}$ 求值。</p></li>
+<li><p><strong>計算 $W$-發射超純量在各類停頓下的平均 IPC（每週期指令數）</strong>　先確認題目給的停頓是「每道指令平均停頓週期」還是「每百道指令的停頓週期數」；算出執行 $100$ 道指令的若不計填充與排空，且總停頓以整拍計、其餘週期均滿載（尾端除外），則總週期數 $=\lceil100/W\rceil+\text{總停頓週期}$。若給的是整段執行中總共空了 $U$ 個發射槽（含尾端空槽），可直接算 $T=(100+U)/W$，最後以 $\text{IPC} = \text{總指令數} / \text{總週期數}$ 求值。</p></li>
 <li><p><strong>追蹤超純量亂序執行與計算浪費發射槽數</strong>　先列出所有指令的 RAW 相依鏈與各操作延遲（如 <code>load</code> 需幾拍、乘法需幾拍）；依每週期最多發射 $W$ 道指令且不違反 RAW 與功能單元上限的規則填入執行表；統計總週期數 $T$，總浪費發射槽數即為 $W \cdot T - \text{總發射指令數}$。</p></li>
 <li><p><strong>二維卷積／點積平行化的最短關鍵路徑與資源受限最少週期</strong>　設卷積核有 $K$ 個乘加項（如 $3 \times 3$ 核為 $9$ 次乘法與 $8$ 次加法）：無限資源時，$9$ 次乘法可同拍開始，結果以深度 $\lceil \log_2 9 \rceil = 4$ 的平衡二元加法樹加總，故最短關鍵路徑為 $L_{\text{mul}} + 4 L_{\text{add}}$；若受限於單顆乘法器與單顆加法器，先列出啟動間隔和結果延遲，再排出可行時序。以相依鏈及資源下界夾住可行時序，才能確認其是否最短。</p></li>
 <li><p><strong>比較 VLIW、超純量與陣列處理器優缺點</strong>　答「VLIW 為何比超純量簡單」必寫省去硬體相依偵測／保留站／動態排程電路與較低功耗；答「超純量為何可比 VLIW 快」必寫能動態適應快取失誤與執行期記憶體相依、且不須插入靜態空操作（No Operation，NOP）浪費程式碼空間；答「陣列處理器與 VLIW 差異」必寫陣列處理器所有通道執行同一操作（硬體更簡）而 VLIW 各槽可同時執行不同類型指令（更有彈性）。</p></li>
@@ -1499,7 +1662,7 @@ SW   R7, 32(R10)    ; MEM[R10 + 32] &lt;- R7</code></pre>
 <li><p>亂序執行（out-of-order execution）期間會遇到三種資料相依：<strong>真資料相依（寫後讀，Read-After-Write，RAW）</strong>不可消除，必須等待數值產生；<strong>名稱相依（name dependence）</strong>包含<strong>反相依（讀後寫，Write-After-Read，WAR）</strong>與<strong>輸出相依（寫後寫，Write-After-Write，WAW）</strong>，僅因重用同一個架構暫存器名稱引起，並無真實資料流，可透過硬體<strong>暫存器重新命名（register renaming）</strong>完全消除。</p></li>
 <li><p><strong>Tomasulo 動態排程演算法</strong>利用<strong>保留站（reservation station）</strong>與共同資料匯流排（Common Data Bus，CDB）實現暫存器重新命名與亂序執行：保留站預先抓取已就緒運算元、對尚未就緒者改存產生該值的保留站編號（tag），藉此消除 WAR 與 WAW 危障，運算元皆就緒且功能單元可用時，即可送入執行。</p></li>
 <li><p>為在亂序執行與猜測執行（speculative execution）下仍維持<strong>精確例外（precise exception）</strong>與正確分支回復，現代超純量處理器引入<strong>重排序緩衝區（Reorder Buffer，ROB）</strong>：指令依序發射（in-order issue）、亂序執行（out-of-order execute），結果先寫入 ROB 而非架構暫存器，最後必須嚴格依原始程式順序<strong>依序提交（in-order commit）</strong>；分支猜錯時清除更年輕的指令、恢復重新命名狀態，再從正確位址擷取。同步例外則等出錯指令到提交端，讓較舊指令完成提交，並禁止出錯及較年輕指令提交。</p></li>
-<li><p><strong>靜態排程（VLIW）與動態排程（超純量）的權衡</strong>　VLIW 由編譯器把獨立指令打包成長指令字，硬體無須複雜的相依檢查與保留站電路，可減少排程邏輯的功耗及面積；但 靜態排程難以事先隱藏執行期不可預測的事件（如快取失誤、記憶體相依與動態分支），某些實作將發射槽等設計寫入指令格式，會影響跨處理器相容性。單指令多資料（Single Instruction, Multiple Data，SIMD）讓所有處理單元共用同一控制流執行相同操作，比同寬度 VLIW 更簡單，但缺乏執行異質獨立指令的彈性。</p></li>
+<li><p><strong>靜態排程（VLIW）與動態排程（超純量）的權衡</strong>　VLIW 由編譯器把獨立指令打包成長指令字，硬體無須複雜的相依檢查與保留站電路，可減少排程邏輯的功耗及面積；但 靜態排程難以事先隱藏執行期不可預測的事件（如快取失誤、記憶體相依與動態分支），某些實作將發射槽等設計寫入指令格式，會影響跨處理器相容性。單指令多資料（Single Instruction, Multiple Data，SIMD）在多條資料通道執行同一指令，適合規則的資料平行工作。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
@@ -1509,7 +1672,7 @@ SW   R7, 32(R10)    ; MEM[R10 + 32] &lt;- R7</code></pre>
 <ul>
 <li><p>超純量、VLIW 與陣列處理器（SIMD）比較表：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">架構</th><th scope="col">排程決定者</th><th scope="col">指令流控制</th><th scope="col">硬體複雜度</th><th scope="col">面對動態快取失誤能力</th></tr></thead><tbody><tr><td>動態超純量（Superscalar）</td><td>硬體（執行期）</td><td>動態相依檢查、ROB、保留站</td><td>最高</td><td>最佳（亂序隱藏延遲）</td></tr><tr><td>超長指令字（VLIW）</td><td>編譯器（編譯期）</td><td>單一長指令字含多組異質操作</td><td>中（無相依檢查電路）</td><td>較差（易整束停頓）</td></tr><tr><td>陣列／向量處理器（SIMD）</td><td>編譯器／向量指令</td><td>單一指令同步驅動多資料通道</td><td>最低（單一控制單元）</td><td>僅適合規則資料平行</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">架構</th><th scope="col">排程決定者</th><th scope="col">指令流控制</th><th scope="col">硬體複雜度</th><th scope="col">面對動態快取失誤能力</th></tr></thead><tbody><tr><td>動態超純量（Superscalar）</td><td>硬體（執行期）</td><td>動態相依檢查、ROB、保留站</td><td>需實作亂序排程與依序提交</td><td>可執行就緒的獨立指令以隱藏延遲</td></tr><tr><td>超長指令字（VLIW）</td><td>編譯器（編譯期）</td><td>單一長指令字含多組異質操作</td><td>編譯器事先檢查相依，減少硬體排程</td><td>隨執行期事件調整的彈性較小</td></tr><tr><td>陣列／向量處理器（SIMD）</td><td>編譯器／向量指令</td><td>單一指令同步驅動多資料通道</td><td>多資料通道共用指令控制</td><td>取決於載入方式、快取與硬體對遮罩的支援</td></tr></tbody></table></div>
 <ul>
 <li><p>超純量吞吐量與停頓計算（每指令時脈週期數稱 Cycles Per Instruction（CPI）。設發射寬度為 $W$，即每週期最多發射 $W$ 道指令，在發射與提交皆達該寬度、每拍滿載時，理想 $\text{CPI}=1/W$、理想 $\text{IPC}=W$）：</p>
 <ul>
@@ -1517,7 +1680,7 @@ SW   R7, 32(R10)    ; MEM[R10 + 32] &lt;- R7</code></pre>
 </ul></li>
 <li><p>迴圈平行計算的最短週期下界（有資料相依關鍵路徑與功能單元數量雙重限制）：</p>
 <ul>
-<li><p><strong>關鍵路徑延遲下界</strong>：$T_{\text{crit}} =$ 相依有向無環圖（Directed Acyclic Graph，DAG）從輸入到最終輸出最長加權路徑的延遲總和（若乘法與加法延遲分別為 $L_{\mathrm{mul}}$、$L_{\mathrm{add}}$，$K$ 個乘積用平衡二元加法樹加總需 $L_{\text{mul}} + \lceil \log_2 K \rceil \cdot L_{\text{add}}$）。</p></li>
+<li><p><strong>關鍵路徑延遲下界</strong>：$T_{\text{crit}} =$ 相依有向無環圖（Directed Acyclic Graph，DAG）從輸入到最終輸出最長加權路徑的延遲總和（若乘法與加法延遲分別為 $L_{\mathrm{mul}}$、$L_{\mathrm{add}}$，$K\ge 1$ 個獨立乘積都能同時啟動，並以平衡二元加法樹加總時需 $L_{\text{mul}} + \lceil \log_2 K \rceil \cdot L_{\text{add}}$）。</p></li>
 <li><p><strong>資源吞吐量下界</strong>：若有 $N_m$ 次乘法、$U_m$ 顆完全管線化乘法器（每拍可接受 $1$ 次新乘法），以及 $N_a$ 次加法、$U_a$ 顆同樣每拍可接受一次操作的加法器，則至少需 $\max\left(\lceil N_m / U_m \rceil,\; \lceil N_a / U_a \rceil\right)$ 個可發射操作的週期。實際最短時間還須檢查相依性和末次操作完成時間。</p></li>
 </ul></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="co.datapath.ilp-history" role="tabpanel" aria-labelledby="co.datapath.ilp-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="co.datapath.ilp-practice" role="tabpanel" aria-labelledby="co.datapath.ilp-practice-tab" tabindex="0" hidden>
@@ -1635,20 +1798,20 @@ SW   R7, 32(R10)    ; MEM[R10 + 32] &lt;- R7</code></pre>
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="co.arith.float-quick-tab" role="tab" aria-selected="true" aria-controls="co.arith.float-quick" tabindex="0">速查</button><button type="button" class="btn" id="co.arith.float-concept-tab" role="tab" aria-selected="false" aria-controls="co.arith.float-concept" tabindex="-1">概念</button><button type="button" class="btn" id="co.arith.float-history-tab" role="tab" aria-selected="false" aria-controls="co.arith.float-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="co.arith.float-practice-tab" role="tab" aria-selected="false" aria-controls="co.arith.float-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="co.arith.float-quick" role="tabpanel" aria-labelledby="co.arith.float-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>把十進位數編為浮點位元串</strong>　先取符號與絕對值，轉成二進位。正規範圍內，將絕對值改寫成 $(1+F)2^E$ 並填入偏移指數。若數值小於最小正規數，以 $2^{1-B-f}$ 為單位求最接近的次正規尾數。兩情況都按指定規則捨入，並檢查尾數進位是否改變指數或造成溢位。最後拼符號、指數和尾數，若要十六進位則每四位分一組。</p></li>
+<li><p><strong>把十進位數編為浮點位元串</strong>　令 $S$ 為符號位、$e$ 為指數欄寬、$f$ 為小數欄寬、$B=2^{e-1}-1$ 為偏移量，亦記作 $\text{Bias}$。取絕對值轉成二進位；正規範圍內，改寫成 $(1+F)2^E$，其中 $E$ 是實際指數，$F$ 是有效數的小數部。指數欄填 $E+B$，小數欄用 $f$ 位表示 $F$。若數值小於最小正規數，以 $2^{1-B-f}$ 為單位求最接近的次正規尾數。兩情況都按指定規則捨入，並檢查尾數進位是否改變指數或造成溢位。最後拼符號、指數和尾數，若要十六進位則每四位分一組。</p></li>
 <li><p><strong>將十六進位或二進位浮點位元串解碼為十進位</strong>　先將十六進位展開成完整位元串，切出 <code>S</code>、$e$ 位指數、$f$ 位尾數；先檢查指數是否全 <code>0</code>（零或次正規，用 $(-1)^S F\,2^{1-B}$）或全 <code>1</code>（$\pm\infty$ 或 NaN）；否則為正規數，直接計算 $(-1)^S \times (1 + F) \times 2^{E_{\text{field}} - \text{Bias}}$。</p></li>
 <li><p><strong>比較兩種自訂浮點格式或求最大／最小數值</strong>　立刻套用 $\text{Bias} = 2^{e-1}-1$，寫出最小正次正規數 $2^{1-\text{Bias}-f}$、最小正正規數 $2^{1-\text{Bias}}$、最大正正規數 $(2 - 2^{-f}) \cdot 2^{2^e - 2 - \text{Bias}}$，切忌忘記指數最大合法正規值是 $2^e - 2$（因全 <code>1</code> 即 $2^e - 1$ 保留給 $\infty$ 與 NaN）。</p></li>
-<li><p><strong>分析神經網路模型參數與浮點儲存量</strong>　先依各層尺寸加總所有權重（如全連接層 $d_{\text{in}} \times d_{\text{out}}$）與偏置（$d_{\text{out}}$）個數 $N_{\text{param}}$，再乘上每參數佔用位元組數（單精度 $4$、半精度 $2$、雙精度 $8$ 位元組），最後依題目單位換算成十進位的千位元組（kB）、百萬位元組（MB）或二進位的千位元組（KiB）、百萬位元組（MiB）。</p></li>
+<li><p><strong>分析神經網路模型參數與浮點儲存量</strong>　先依各層尺寸加總所有權重（如全連接層輸入維度 $d_{\text{in}}$、輸出維度 $d_{\text{out}}$ 時，每個輸出連到每個輸入，故有 $d_{\text{in}}d_{\text{out}}$ 個權重）與偏置（$d_{\text{out}}$）個數 $N_{\text{param}}$，再乘上每參數佔用位元組數（單精度 $4$、半精度 $2$、雙精度 $8$ 位元組），最後依題目單位換算成十進位的千位元組（kB）、百萬位元組（MB）或二進位的千位元組（KiB）、百萬位元組（MiB）。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
 <li><p>「次正規數的指數公式 $1 - \text{Bias}$」和「直接代 $0 - \text{Bias}$」的差別在：單精度次正規數（$E_{\text{field}} = 0$）的實際指數是 <strong>$1 - 127 = -126$</strong>（與最小正規數相同，只是隱含整數位從 <code>1.</code> 變成 <code>0.</code>），而非 $-127$！這樣最大次正規數 $(1 - 2^{-23}) \times 2^{-126}$ 與最小正規數 $1.0 \times 2^{-126}$ 之間才能平滑無縫銜接（間距同為 $2^{-149}$）。</p></li>
 <li><p>「調整格式中指數與尾數位元配比（如半精度與 Brain Floating Point 16（BF16））」對範圍與精度的差別在：增加指數位元數 $e$ 會大幅擴張<strong>動態表示範圍（range）</strong>，但減少尾數位元數 $f$ 會降低<strong>有效位數精度（precision）</strong>；反之增加 $f$ 減少 $e$ 則提高精度但縮小可表示的最大／最小範圍。</p></li>
-<li><p>「固定位寬的模加法」和「浮點數加法」的差別在：浮點數在每次加法後都必須進行有限尾數的正規化與捨入，例如取可表示的 $x=2^{100}$，在單精度向最近偶數捨入下，$(x+(-x))+1=1$，但 $x+((-x)+1)=0$（後者中 $1$ 加上 $-10^{20}$ 時因指數相差過大被完全捨棄）。</p></li>
+<li><p>「固定位寬的模加法」和「浮點數加法」的差別在：浮點數在每次加法後都必須進行有限尾數的正規化與捨入，例如取可表示的 $x=2^{100}$，在單精度向最近偶數捨入下，$(x+(-x))+1=1$，但 $x+((-x)+1)=0$（後者中 $1$ 加上 $-2^{100}$ 時因指數相差過大被完全捨棄）。</p></li>
 <li><p>單精度「零」的表示和「$+0 / -0$」的差別在：IEEE 754 中指數與尾數皆全為 <code>0</code> 時，符號位為 <code>0</code> 是 $+0$（<code>0x00000000</code>）、符號位為 <code>1</code> 是 $-0$（<code>0x80000000</code>），兩者在數值比較時相等（<code>+0 == -0</code>），但符號位元不同。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="co.arith.float-concept" role="tabpanel" aria-labelledby="co.arith.float-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p>電氣電子工程師學會（Institute of Electrical and Electronics Engineers，IEEE）的 754 浮點數標準以科學記號格式 $(-1)^S \times M \times 2^E$ 表示有限的浮點值，將位元切分為三欄：<strong>符號位元（Sign，$S$）</strong>、<strong>偏移指數（Biased Exponent，$E_{\text{field}}$）</strong>與<strong>尾數小數部（fraction，數值記為 $F$）</strong>；正規數（normalized number）隱含最高位 <code>1.</code>（即有效數 $M=1+F$），省下 $1$ 位元空間以提升精度。</p></li>
+<li><p>電氣電子工程師學會（Institute of Electrical and Electronics Engineers，IEEE）的 754 浮點數標準以科學記號格式 $(-1)^S \times M \times 2^E$ 表示有限的浮點值，將位元切分為三欄：<strong>符號位元（Sign，$S$）</strong>、<strong>偏移指數（Biased Exponent，$E_{\text{field}}$，以無號整數解讀）</strong>與<strong>尾數小數部（fraction，數值記為 $F$）</strong>；正規數（normalized number）隱含最高位 <code>1.</code>（即有效數 $M=1+F$），省下 $1$ 位元空間以提升精度。</p></li>
 <li><p>指數欄位採用<strong>偏移表示法（biased notation，正規數的實際指數 $E=E_{\text{field}}-\text{Bias}$，其中 $\text{Bias}$ 是偏移量）</strong>而非二補數，最核心目的是讓符號位為 $0$（下述非數除外）的編碼，其數值順序與無號整數位元順序一致，硬體只需用普通無號整數比較器即可直接比大小與排序，且全 <code>0</code> 恰好保留給零與次正規數。</p></li>
 <li><p>IEEE 754 定義了四類特殊保留編碼：指數全 <code>0</code> 且尾數全 <code>0</code> 表示<strong>帶號零（$\pm 0$）</strong>；指數全 <code>0</code> 且尾數非 <code>0</code> 表示<strong>次正規數（subnormal / denormalized number，隱含位改為 <code>0.</code> 且指數固定為 $1 - \text{Bias}$）</strong>，用以實現漸進下溢（gradual underflow）；指數全 <code>1</code> 且尾數全 <code>0</code> 表示<strong>無窮大（$\pm \infty$）</strong>；指數全 <code>1</code> 且尾數非 <code>0</code> 表示<strong>非數（Not a Number，NaN）</strong>。</p></li>
 <li><p>往較大方向的相鄰有限正浮點數間距（Unit in the Last Place，ULP）<strong>並非固定</strong>，而是隨指數大小呈 $2$ 的冪次倍數增長：指數越大（數值離 $0$ 越遠），相鄰可表示浮點數間的間距越寬（絕對間距增大。正規數的相對間距維持同階，次正規數則有固定的絕對間距）。</p></li>
@@ -1660,7 +1823,7 @@ SW   R7, 32(R10)    ; MEM[R10 + 32] &lt;- R7</code></pre>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">格式</th><th scope="col">總位元</th><th scope="col">符號位元數</th><th scope="col">$e$</th><th scope="col">$f$</th><th scope="col">$\text{Bias}$</th><th scope="col">實際指數範圍（正規）</th><th scope="col">最大正規正數</th><th scope="col">最小正規正數</th><th scope="col">最小正次正規數</th></tr></thead><tbody><tr><td>半精度（binary16）</td><td>16</td><td>1</td><td>5</td><td>10</td><td>$15$</td><td>$-14 \sim +15$</td><td>$(2 - 2^{-10}) \times 2^{15} = 65504$</td><td>$2^{-14}$</td><td>$2^{-24}$</td></tr><tr><td>單精度（binary32）</td><td>32</td><td>1</td><td>8</td><td>23</td><td>$127$</td><td>$-126 \sim +127$</td><td>$(2 - 2^{-23}) \times 2^{127} \approx 3.4 \times 10^{38}$</td><td>$2^{-126}$</td><td>$2^{-149}$</td></tr><tr><td>雙精度（binary64）</td><td>64</td><td>1</td><td>11</td><td>52</td><td>$1023$</td><td>$-1022 \sim +1023$</td><td>$(2 - 2^{-52}) \times 2^{1023} \approx 1.8 \times 10^{308}$</td><td>$2^{-1022}$</td><td>$2^{-1074}$</td></tr></tbody></table></div>
 <ul>
-<li><p>採 IEEE 編碼慣例時，令 $b_{-i}$ 為小數欄第 $i$ 位元、$B=2^{e-1}-1$ 為偏移量數值公式：</p>
+<li><p>採 IEEE 編碼慣例時，令 $b_{-i}$ 為從左往右數第 $i$ 個小數位元（$i=1,\dots,f$），$F=\sum_{i=1}^{f} b_{-i}2^{-i}$，$B=2^{e-1}-1$ 是偏移量。依指數欄的無號值 $E_{\text{field}}$ 選用公式：</p>
 <ul>
 <li><p><strong>正規數（$1 \le E_{\text{field}} \le 2^e - 2$）</strong>： $$(-1)^S \times \left(1 + \sum_{i=1}^{f} b_{-i} 2^{-i}\right) \times 2^{E_{\text{field}} - B}$$</p></li>
 <li><p><strong>次正規數（$E_{\text{field}} = 0,\; F \neq 0$）</strong>： $$(-1)^S \times \left(0 + \sum_{i=1}^{f} b_{-i} 2^{-i}\right) \times 2^{1 - B}$$ 最小正次正規數為 $2^{-f} \times 2^{1-B} = 2^{1 - B - f}$；最小正規正數為 $2^{1-B}$；最大正規正數為 $(2 - 2^{-f}) \times 2^{2^e - 2 - B}$。</p></li>

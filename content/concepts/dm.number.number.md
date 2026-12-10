@@ -4,6 +4,7 @@ topic: dm.number.number
 
 ## 核心觀念
 
+- $a\bmod b$ 表示整數 $a$ 除以正整數 $b$ 的非負餘數 $r$，亦即 $a=qb+r$ 且 $0\le r<b$。反覆相除會停止，因為每個非零的新餘數都比前一個除數小。
 - **歐幾里得演算法（輾轉相除法）**對正整數 $a,b$ 使用 $\gcd(a,b) = \gcd(b, a \bmod b)$ 在 $O(1+\log(\min(a,b)))$ 次除法內求最大公因數（Greatest Common Divisor，GCD）；**貝祖等式（Bézout's identity）**保證存在整數 $x, y$ 使 $ax + by = \gcd(a, b)$，可透過**擴展歐幾里得演算法（Extended Euclidean Algorithm）**同時求出 $(x, y)$。
 - 整數 $a$ 在模 $n\ge2$ 下存在**乘法反元素（modular inverse）**（即 $ax \equiv 1 \pmod n$ 有解）的充要條件是 $\gcd(a, n) = 1$；此時擴展歐幾里得法解出 $ax + ny = 1$ 中的 $x \bmod n$ 即為唯一模反元素。更一般地，線性同餘式 $ax \equiv b \pmod n$ 有解若且唯若 $d = \gcd(a, n) \mid b$，且在模 $n$ 下恰有 $d$ 個相異解。
 - **歐拉函數（Euler's totient function）** $\phi(n)$ 定義為 $\{1, 2, \dots, n\}$ 中與 $n$ 互質的整數個數；**歐拉定理**指出若 $\gcd(a, n) = 1$，則 $a^{\phi(n)} \equiv 1 \pmod n$；當 $n = p$ 為質數時退化為**費馬小定理（Fermat's Little Theorem）**：若 $p \nmid a$，則 $a^{p-1} \equiv 1 \pmod p$（且對任意整數皆有 $a^p \equiv a \pmod p$）。
@@ -21,6 +22,12 @@ topic: dm.number.number
 - **二元線性丟番圖方程式** $ax + by = c$（$a,b$ 不全為 $0$，$d=\gcd(a,b)>0$ 且 $d\mid c$）：先以擴展歐幾里得法求一組特解 $(x_0, y_0)$，則所有整數通解為（$t \in \mathbb{Z}$）：
   $$x = x_0 + \frac{b}{d}\,t, \qquad y = y_0 - \frac{a}{d}\,t$$
 - **快速冪演算法（repeated squaring）**　計算 $a^e \bmod n$ 時將非負整數指數 $e$ 展開成二進位，反覆平方取模，僅需 $O(1+\log(e+1))$ 次模乘法。
+
+### 完整例題
+
+1. **辨認題型**　求 $35$ 在模 $26$ 下的乘法反元素。先求最大公因數，再用貝祖等式求係數。
+2. **列式與推導**　輾轉相除得 $35=26+9$、$26=2(9)+8$、$9=8+1$。回代得 $1=9-8=3(9)-26=3(35)-4(26)$。
+3. **答案檢查**　最大公因數為 1，所以反元素存在；答案是 $3\bmod 26$。乘回去得 $35\cdot3=105=4\cdot26+1$。
 
 ## 易混淆
 

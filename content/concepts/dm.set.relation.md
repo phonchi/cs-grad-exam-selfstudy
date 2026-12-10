@@ -4,6 +4,7 @@ topic: dm.set.relation
 
 ## 核心觀念
 
+- 寫 $aRb$ 就是說有序對 $(a,b)$ 屬於關係 $R$。在 Hasse 圖中，從 $a$ 沿線一路往上到達 $b$ 才表示 $a$ 嚴格小於 $b$；兩者之間若沒有任何 $c$ 同時嚴格大於 $a$ 且嚴格小於 $b$，才畫直接連線。
 - 集合 $A$ 到 $B$ 的二元關係（binary relation）是笛卡兒積 $A \times B$ 的任意子集合。若 $A,B$ 有限，共有 $2^{|A||B|}$ 個；集合 $A$ 上的二元關係 $R\subseteq A\times A$ 可依五大基本性質分類：**自反（reflexive，對所有 $a$ 有 $(a,a)\in R$）**、**反自反（irreflexive，對所有 $a$ 皆 $(a,a)\notin R$）**、**對稱（symmetric，$(a,b)\in R \implies (b,a)\in R$）**、**反對稱（antisymmetric，$(a,b)\in R \land (b,a)\in R \implies a=b$）**與**遞移（transitive，$(a,b)\in R \land (b,c)\in R \implies (a,c)\in R$）**。
 - **等價關係（equivalence relation）**必須同時滿足**自反、對稱、遞移**，其將集合 $A$ 唯一劃分為若干兩兩互斥的等價類（equivalence classes，即集合分割 partition），$n$ 元素集合上的等價關係總數為貝爾數（Bell number）$B_n$。
 - **偏序關係（partial order）**必須同時滿足**自反、反對稱、遞移**，配對 $(A, \preceq)$ 稱為偏序集（poset）；對有限偏序集，將偏序關係移除所有自環（自反邊）與可由遞移推得的跳躍邊後，由下往上畫出的有向無環簡化圖稱為 **Hasse 圖（Hasse diagram）**。
@@ -31,6 +32,12 @@ topic: dm.set.relation
   - **極大元（maximal）**：沒有任何其他元素嚴格大於它（Hasse 圖最頂端無上連邊的點，可有多個）；**最大元（greatest）**：大於等於所有其他元素（若存在必唯一）。
   - **極小元（minimal）**與**最小元（least）**同理對稱。
   - 若 $S$ 是全體正整數，或是某個正整數 $N$ 的全體正因數 $D_N$，整除偏序中 $a,b$ 的最小上界為最小公倍數 $\operatorname{lcm}(a,b)$、最大下界為最大公因數 $\gcd(a,b)$。在後一種情況下，則 $(D_N, \mid)$ 必為一個格（且若 $N$ 無平方因數則為布林代數）。
+
+### 完整例題
+
+1. **辨認題型**　在 $\{1,2,3,6\}$ 上以整除為偏序，畫出 Hasse 圖並求 2、3 的最小上界。此處 $a\mid b$ 表示 $b$ 是 $a$ 的整數倍。
+2. **列式與推導**　互異元素間的整除關係為 $1\mid2,1\mid3,1\mid6,2\mid6,3\mid6$。$1\mid6$ 可經過 2 或 3 得到，故圖底放 1，中層放 2、3，頂端放 6，從底到中、從中到頂各畫兩條線。
+3. **答案檢查**　2、3 的共同上界只有 6，所以最小上界是 6。循線向上仍能從 1 到 6，核對可知刪去直接連線後保留了整除關係。
 
 ## 易混淆
 

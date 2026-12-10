@@ -13,6 +13,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / "site"))
 from site_markup import front_matter, markdown, solution_sections, web_url
+from concept_visuals import render_visual
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -292,9 +293,15 @@ def card_tabs(topic_id, concept, practice):
             f'aria-selected="{str(selected).lower()}" aria-controls="{prefix}" '
             f'tabindex="{0 if selected else -1}">{label}</button>'
         )
-        content = practice if key == "practice" else history if key == "history" else markdown(
-            "\n\n".join(f"## {h}\n\n{concept[h]}" for h in headings if h in concept), heading_shift=2,
-        )
+        if key == "practice":
+            content = practice
+        elif key == "history":
+            content = history
+        else:
+            blocks = [markdown(f"## {h}\n\n{concept[h]}", heading_shift=2) for h in headings if h in concept]
+            if key == "concept":
+                blocks.insert(1, render_visual(topic_id))
+            content = "\n".join(filter(None, blocks))
         hidden = "" if selected else " hidden"
         panels.append(
             f'<div class="markdown topic-panel lazy-math" id="{prefix}" role="tabpanel" '
@@ -514,7 +521,7 @@ def main():
             subtitle=f'<p>{escape(subtitle)}</p>' if subtitle else "", page=page, nav=tabs, toc=toc,
             school_choices="".join(f'<label><input type="checkbox" value="{key}">{escape(name)}</label>'
                                    for key, name in schools.items()),
-            css=css, body=body, data=embedded({
+            css=css + ("\n" + asset("concept_visuals.css") if page in subjects else ""), body=body, data=embedded({
                 "schools": schools, "subjects": subjects, "short": short, "offered": offered, **data,
             }), script=common + "\n" + script,
         )
@@ -532,6 +539,8 @@ def main():
         body, data = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
                                   direction["一"])
         script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
+        if subject in {"ds", "algo"}:
+            script += "\n" + asset("concept_visuals.js")
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", [],
              body, data, script)
     body, data = schools_page(subjects, schools, slots, periods, direction["三"])

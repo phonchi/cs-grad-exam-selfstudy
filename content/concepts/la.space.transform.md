@@ -4,6 +4,7 @@ topic: la.space.transform
 
 ## 核心觀念
 
+- 在 $T:V\to W$ 中，$V$ 是定義域，$W$ 是陪域；值域是所有實際可寫為 $T(v)$ 的向量所成的集合，可能只是 $W$ 的一部分。
 - 函數 $T: V \to W$ 稱為**線性變換（linear transformation）**若且唯若對所有向量 $\mathbf{u}, \mathbf{v} \in V$ 與純量 $c$ 皆保持加法與純量乘法：$T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})$ 且 $T(c\mathbf{u}) = cT(\mathbf{u})$（等價於 $T(c\mathbf{u} + \mathbf{v}) = cT(\mathbf{u}) + T(\mathbf{v})$，且必然滿足 $T(\mathbf{0}_V) = \mathbf{0}_W$）。
 - 線性變換完全由一組基底的像唯一決定：給定 $V$ 的有序基底 $\mathcal{B} = \{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ 與 $W$ 的有序基底 $\mathcal{C} = \{\mathbf{w}_1, \dots, \mathbf{w}_m\}$，$T$ 相對於 $\mathcal{B}, \mathcal{C}$ 的**矩陣表示（matrix representation）** $[T]_{\mathcal{B}}^{\mathcal{C}}$ 是一個 $m \times n$ 矩陣，其第 $j$ **行（column）**為 $T(\mathbf{v}_j)$ 在基底 $\mathcal{C}$ 下的座標向量 $[T(\mathbf{v}_j)]_{\mathcal{C}}$，滿足 $[T(\mathbf{v})]_{\mathcal{C}} = [T]_{\mathcal{B}}^{\mathcal{C}} [\mathbf{v}]_{\mathcal{B}}$。
 - **核空間（kernel）** $\ker(T) = \{\mathbf{v} \in V \mid T(\mathbf{v}) = \mathbf{0}_W\}$ 與**值域（range）** $R(T) = \{T(\mathbf{v}) \mid \mathbf{v} \in V\}$ 分別對應矩陣表示的零空間與行空間。以下取有限維空間，兩者滿足維度定理 $\dim \ker(T) + \dim R(T) = \dim V$；線性變換 $T$ 為**一對一（單射）**若且唯若 **$\ker(T) = \{\mathbf{0}_V\}$**；$T$ 為**映成（滿射）**若且唯若 $\dim R(T) = \dim W$；當 $\dim V = \dim W < \infty$ 時，單射、滿射與可逆（雙射）三者互為充要條件，且可逆線性變換必為雙射，因而不會把兩個不相交集合（如兩不相交球體）映成重疊。
@@ -28,6 +29,12 @@ topic: la.space.transform
     $$R_z(\psi) = \begin{bmatrix}\cos\psi & -\sin\psi & 0 \\ \sin\psi & \cos\psi & 0 \\ 0 & 0 & 1\end{bmatrix},\; R_y(\theta) = \begin{bmatrix}\cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta\end{bmatrix},\; R_x(\phi) = \begin{bmatrix}1 & 0 & 0 \\ 0 & \cos\phi & -\sin\phi \\ 0 & \sin\phi & \cos\phi\end{bmatrix}$$
     （特別留意 $R_y(\theta)$ 的 $\sin\theta$ 符號在右上角為正、左下角為負，由右手定則 $\mathbf{e}_y\times\mathbf{e}_x=-\mathbf{e}_z$ 決定，$\mathbf{e}_x,\mathbf{e}_y,\mathbf{e}_z$ 為三條座標軸的正向單位向量！）
 - 單射與滿射的維度限制（$T: V \to W$）：$T$ 單射 $\implies \dim V \le \dim W$；$T$ 滿射 $\implies \dim V \ge \dim W$。
+
+### 完整例題
+
+1. **辨認題型**　令 $T:\mathbb R^3\to\mathbb R^2$，$T(x,y,z)=(x+z,y)$，判斷單射與滿射。這是線性變換，先找映到零的向量，再檢查每個目標向量有沒有原像。
+2. **列式與推導**　令 $T(x,y,z)=(0,0)$ 得 $x=-z,y=0$，所以零空間為 $\operatorname{span}\{(-1,0,1)\}$。對任意 $(a,b)\in\mathbb R^2$，取 $(x,y,z)=(a,b,0)$ 即映到 $(a,b)$。
+3. **答案檢查**　因此是滿射，但非單射：$(0,0,0)$ 與 $(-1,0,1)$ 映到相同輸出。秩 2 加零度 1 等於定義域維度 3。
 
 ## 易混淆
 

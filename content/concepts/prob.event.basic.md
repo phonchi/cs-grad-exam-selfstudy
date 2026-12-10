@@ -4,6 +4,7 @@ topic: prob.event.basic
 
 ## 核心觀念
 
+- 用 $P(A)$ 記事件 $A$ 的機率，$A^c$ 表示樣本空間中所有不在 $A$ 的結果。只在有限且各基本結果等可能時，才可直接以「有利結果數除以所有結果數」求機率。
 - **樣本空間（Sample Space，$\Omega$）、事件（Event）與機率公理（Kolmogorov Axioms）**：
   - 樣本空間 $\Omega$ 是隨機試驗所有可能基本結果（outcomes）的集合；事件 $A$ 是樣本空間中可賦予機率的子集合。
   - 機率測度 $P$ 須滿足三條公理：(1) 非負性：$P(A) \ge 0$；(2) 正規化：$P(\Omega) = 1$；(3) 可數可加性：若事件 $A_1, A_2, \dots$ 兩兩互斥，則 $P\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i)$。

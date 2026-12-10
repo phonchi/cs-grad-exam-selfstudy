@@ -4,7 +4,7 @@ topic: sec.crypto.symmetric
 
 ## 核心觀念
 
-- **對稱式加密（Symmetric / Secret-Key Cryptography，Stallings 第 2–6 章）**：加密與解密使用**同一把共享秘密金鑰 $K$**（$C = E(K, P),\ P = D(K, C)$）。其最大優勢為**運算速度極快、計算成本低**，適合加密大量資料（例如網際網路協定安全性 IPsec 的 ESP 酬載加密、TLS 紀錄層加密與磁碟加密）；主要挑戰在於事前的**安全金鑰配送（key distribution）**與大規模使用者下的金鑰數量管理（若 $N$ 人之間每一對各預先共用一把獨立金鑰，共需 $\binom{N}{2} = \frac{N(N-1)}{2}$ 把）。
+- **對稱式加密（Symmetric / Secret-Key Cryptography，Stallings 第 2–6 章）**：加密與解密使用同一把共享秘密金鑰 $K$。$P$ 是明文，$C$ 是密文，$E$ 和 $D$ 分別是加密與解密運算，因此 $C=E(K,P)$、$P=D(K,C)$。對稱式加密適合處理大量資料，常用於傳輸層安全協定（TLS）的紀錄層及磁碟加密。若 $N$ 人中的每一對都預先共用一把獨立金鑰，便有 $\binom{N}{2}=N(N-1)/2$ 把金鑰需要安全配送及管理。
 - **柯克霍夫原則（Kerckhoffs's Principle）**：一個現代密碼系統的安全性**在演算法公開時仍應維持安全，讓金鑰保密性成為主要依據**（反對「隱匿即安全 security through obscurity」）。公開演算法能讓全球密碼學界長期檢視弱點（如 AES 經公開徵選與審查），反而更加安全可靠。
 - **古典密碼兩大基本技術**：
   1. **替換密碼（Substitution Cipher）**：保留字元位置不變，將明文字元替換為其他字元（例如**凱撒密碼 Caesar Cipher**、單表替換、Playfair、Vigenère）。現代密碼常結合非線性替換與多輪混合以達成混淆（confusion）。
@@ -12,14 +12,14 @@ topic: sec.crypto.symmetric
 - **現代對稱區塊密碼（Block Cipher）與串流密碼（Stream Cipher）**：
   - **資料加密標準（Data Encryption Standard，DES）**：區塊 $64$ 位元、有效金鑰僅 **$56$ 位元**（已不安全，易被暴力破解）；**3DES（Triple DES）**以三階段套用 DES 延長壽命。
   - **進階加密標準（Advanced Encryption Standard，AES）**：區塊大小固定為 **$128$ 位元**，支援三種標準金鑰長度——**$128$ 位元（10 回合）、$192$ 位元（12 回合）、$256$ 位元（14 回合）**，為現行主流對稱加密標準（採替換－置換網路 SPN 結構，而非 Feistel 結構）。
-  - **區塊密碼工作模式（Modes of Operation）**：ECB（電子密碼本，同一金鑰下，相同明文塊產生相同密文塊，不隱藏模式）、CBC（密碼塊鏈結，需初始向量 IV，加密無法平行）、CTR（計數器模式，轉為串流加密、加解密可平行，同一金鑰下計數器區塊不可重複）、GCM（Galois/Counter Mode，是具關聯資料的驗證加密，AEAD；同一金鑰下須遵守 nonce 不重複的要求）。
+  - **區塊密碼工作模式（Modes of Operation）**：電子密碼本（Electronic Codebook，ECB）使用同一金鑰時，等值明文區塊會產生等值密文，因而洩露重複模式。密文區塊鏈結（Cipher Block Chaining，CBC）需使用初始化向量（Initialization Vector，IV），每塊加密須等前一塊。計數器模式（Counter Mode，CTR）以區塊密碼產生金鑰流，可平行運算，同一金鑰下不得重用計數器區塊。Galois/Counter Mode（GCM）支援具關聯資料的驗證加密（Authenticated Encryption with Associated Data，AEAD），同時保護明文機密性並驗證資料完整性。同一金鑰下使用的 nonce 是每次加密都須不同的值。
 
 ## 必背公式與結論
 
-- **凱撒密碼（Caesar Cipher）加解密公式**（將英文字母 `A`–`Z` 對應至整數 $0 \sim 25$，位移金鑰為 $k \in \{0, \dots, 25\}$）：
+- **凱撒密碼（Caesar Cipher）加解密公式。** 將 `A`–`Z` 對應到 $0$–$25$，$P,C$ 分別為明文字母、密文字母的編碼值，$k\in\{0,\ldots,25\}$ 是位移金鑰。$\bmod 26$ 取 $0$–$25$ 的餘數。
   - 加密：$C = E(k, P) = (P + k) \bmod 26$
   - 解密：$P = D(k, C) = (C - k) \bmod 26$
-- **分塊移位／置換密碼（Transposition Cipher）加密公式**（區塊大小 $m$、集合 $\{1, \dots, m\}$ 上的置換 $\sigma$；明文移除空白後不足補填充字元如 `X`）：
+- **分塊移位／置換密碼（Transposition Cipher）加密公式。** 區塊大小為 $m$，$p_i$ 和 $c_i$ 分別是明文區塊和密文區塊的第 $i$ 個字元，位置由 $1$ 起算。$\sigma$ 是集合 $\{1,\ldots,m\}$ 上的位置置換。須先依題目約定處理空白以及末塊的填充字元。
   - 一種定義（Rosen 第八版 §4.6 的公式）：每個區塊 $p_1 p_2 \dots p_m$ 加密為
     $$c_1 c_2 \dots c_m = p_{\sigma(1)} p_{\sigma(2)} \dots p_{\sigma(m)}$$
     解密則套用反置換 $\sigma^{-1}$：$p_i = c_{\sigma^{-1}(i)}$。
@@ -43,7 +43,7 @@ topic: sec.crypto.symmetric
 
 ## 考前速查
 
-- **凱撒密碼手算加解密**　先寫出字母與數字對照表（`A=0, B=1, ..., Z=25`），加密做 $(P + k) \bmod 26$，解密做 $(C - k) \bmod 26$（結果取 $0$ 至 $25$ 的餘數），最後檢查還原結果是否為有意義英文單字。
+- **凱撒密碼手算加解密**　先寫出字母與數字對照表（`A=0, B=1, ..., Z=25`）。把明文、密文字母的編碼記為 $P,C$，位移金鑰記為 $k$。加密算 $(P+k)\bmod 26$，解密算 $(C-k)\bmod 26$，結果一律取 $0$ 到 $25$ 的餘數。將結果代回反向運算，核對是否還原輸入。
 - **分塊移位密碼加密（如給定區塊大小 $5$ 與 $\sigma$）**　第一步先去除明文空白並數總字母數；第二步切分長度為 $m$ 的區塊，末塊不足處補題目指定字元（如 `X`）；第三步依置換 $\sigma$ 逐塊重排並列出區塊對照表；第四步用 $\sigma^{-1}$ 反向還原驗算。
 - **快速記憶題：AES 金鑰長度、對稱演算法辨認與計算成本比較**　AES 金鑰長度固定背 **$128$、$192$、$256$ 位元**（區塊固定 $128$ 位元）；辨認「何者不是對稱演算法」時直接找 RSA、Diffie-Hellman、ElGamal、DSA、ECC（或雜湊函式 SHA-256／MD5，雜湊根本不是加密！）。
 - **是非辨析：演算法細節應否保密**　直接答 **False**，並援引**柯克霍夫原則（Kerckhoffs's Principle）**說明「安全應來自金鑰保密而非演算法隱匿，公開演算法有助於廣泛同儕審查與標準化」。

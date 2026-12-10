@@ -4,6 +4,7 @@ topic: la.sym.spectral
 
 ## 核心觀念
 
+- $A^T$ 交換矩陣的列與行，$\overline A$ 將各元素取複共軛，$A^*=\overline A^T$ 合併這兩個運算。因此 Hermitian 矩陣的每個對角元素必為實數。
 - 實方陣 $A$ 稱為**實對稱（real symmetric）**若 $A^T = A$；複矩陣 $A$ 稱為**埃爾米特（Hermitian / 自伴 self-adjoint）**若共軛轉置等於自身 $A^* = \overline{A}^T = A$（實對稱是 Hermitian 的特例）。任意實方陣皆可唯一拆為對稱部 $\frac{A+A^T}{2}$ 與反對稱部 $\frac{A-A^T}{2}$（故 $A - A^T$ 恆反對稱，而 $A + A^T$、$A^T A$ 與 $AA^T$ 恆對稱）。
 - **實譜定理（Real Spectral Theorem）**指出 $n \times n$ 實矩陣 $A$ 可**正交對角化**（存在正交矩陣 $Q$ 使 $A = Q \Lambda Q^T$，其中 $Q^TQ=I$、$\Lambda$ 為實對角矩陣）若且唯若 **$A$ 為實對稱矩陣**；實對稱矩陣必然具備三大核心性質：(1) **所有特徵值皆為實數**；(2) **相異特徵值對應的特徵向量彼此正交**；(3) 對每個特徵值恆有 幾何重數等於代數重數，故一定存在一組由特徵向量組成的**單範正交基底（orthonormal basis）**。
 - **複譜定理（Complex Spectral Theorem）**　$n \times n$ 複矩陣 $A$ 可**么正對角化（unitarily diagonalizable，$A = U \Lambda U^*$，$U^* U = I$）**若且唯若 $A$ 為**正規矩陣（normal matrix，滿足 $A^* A = A A^*$）**；特別地，Hermitian 矩陣（$A^* = A$）屬於正規矩陣，不僅可么正對角化，其所有特徵值皆必為**實數**且相異特徵空間正交。

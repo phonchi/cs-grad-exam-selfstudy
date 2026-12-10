@@ -4,6 +4,7 @@ topic: algo.analysis.recurrence
 
 ## 核心觀念
 
+- $T(n)$ 記規模為 $n$ 的一次呼叫所需的總成本。若每次分成 $a$ 個規模縮為原來 $1/b$ 的子問題，且 $f$ 表示該次呼叫的非遞迴成本，則展開遞迴樹時，根為第 $0$ 層，第 $i$ 層有 $a^i$ 個規模 $n/b^i$ 的子問題；整層的非遞迴成本為 $a^i f(n/b^i)$。
 - 分治演算法的執行時間通常表為遞迴式 $T(n) = a T(n/b) + f(n)$（$a \ge 1, b > 1$），代表將規模 $n$ 的問題切分為 $a$ 個規模 $n/b$ 的子問題，並花費 $f(n)$ 時間進行分割與合併；求解遞迴式常見四大方法為主定理（Master Theorem）、遞迴樹法（recursion tree）、代換法（substitution method）與 Akra-Bazzi 定理。
 - 主定理的核心直覺是比較「葉節點總數造成的成本 $n^{\log_b a}$」與「根節點合併成本 $f(n)$」誰呈**多項式等級**主導：葉節點主導時由葉層決定，兩者同階（或相差對數次方）時各層貢獻累積乘上 $\log n$，根節點主導（且滿足規律性條件）時由根層決定。
 - 當遞迴式不符主定理格式（例如不等分子問題 $T(n) = T(n/3) + T(2n/3) + n$、根號縮減 $T(n) = 2T(\sqrt{n}) + \log n$、減法遞迴 $T(n) = T(n-1) + T(n-2) + c$，或落入主定理的空隙），應改用遞迴樹猜測漸近界、變數代換轉化，或在符合假設的不等分遞迴式中套用 Akra–Bazzi 定理。
@@ -14,7 +15,7 @@ topic: algo.analysis.recurrence
 - 主定理（Master Theorem，含對數延伸版）：針對 $T(n) = aT(n/b) + f(n)$（$a\ge1,b>1$ 為常數，$f(n)\ge0$，基底成本為 $\Theta(1)$，臨界指數為 $\log_b a$）：
   1. **Case 1（葉層主導）**：若存在常數 $\varepsilon > 0$ 使 $f(n) = O(n^{\log_b a - \varepsilon})$，則
      $$T(n) = \Theta(n^{\log_b a})$$
-  2. **Case 2（各層平衡，延伸版）**：若存在常數 $k \ge 0$ 使 $f(n) = \Theta(n^{\log_b a} \log^k n)$，則
+  2. **Case 2（各層平衡，延伸版）**：若存在常數 $k > -1$ 使 $f(n) = \Theta(n^{\log_b a} \log^k n)$，則
      $$T(n) = \Theta(n^{\log_b a} \log^{k+1} n)$$
      （若 $k = -1$ 即 $f(n) = \Theta(n^{\log_b a} / \log n)$，以遞迴樹求和可得 $\Theta(n^{\log_b a} \log\log n)$；若 $k < -1$ 則收斂為 $\Theta(n^{\log_b a})$。）
   3. **Case 3（根層主導）**：若存在常數 $\varepsilon > 0$ 使 $f(n) = \Omega(n^{\log_b a + \varepsilon})$，且滿足**規律性條件（regularity condition）**——存在常數 $0<c<1$，對所有足夠大的 $n$ 皆有 $a f(n/b) \le c f(n)$，則
@@ -31,6 +32,12 @@ topic: algo.analysis.recurrence
 | $T(n) = T(n/3) + T(2n/3) + \Theta(n)$ | $\Theta(n \log n)$ | 遞迴樹（每層和 $n$）或 Akra-Bazzi（$p=1$） |
 | $T(n) = 2T(\sqrt{n}) + \Theta(\log n)$ | $\Theta(\log n \log\log n)$ | 令 $m = \log_2 n$，化為 $S(m) = 2S(m/2) + \Theta(m)$ |
 | $T(n) = T(n-1) + T(n-2) + \Theta(1)$ | $\Theta(\phi^n)$，$\phi=\frac{1+\sqrt{5}}{2}$ | 費氏特徵方程式 |
+
+### 完整例題
+
+1. **辨認題型**　設 $n=2^m$，$m$ 為非負整數，$T(1)=1$。求 $T(n)=2T(n/2)+n/\sqrt{\log_2 n}$（$n\ge2$）的緊界。根成本比 $n$ 少一個對數因子，可直接展開遞迴樹。
+2. **列式與推導**　規模為 $2^j$ 的一層有 $n/2^j$ 個節點（$1\le j\le m$），每個節點花 $2^j/\sqrt{j}$，整層合計 $n/\sqrt j$。另加 $n$ 個葉節點，得 $T(n)=n+n\sum_{j=1}^m j^{-1/2}$。
+3. **答案檢查**　和式至少為 $m/\sqrt m$，至多為 $1+\int_1^m x^{-1/2}dx=2\sqrt m-1$。代回 $m=\log_2 n$ 得 $\Theta(n\sqrt{\log_2 n})$。
 
 ## 易混淆
 

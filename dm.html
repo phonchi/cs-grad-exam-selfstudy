@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -421,6 +556,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>方格路徑「僅向右／向上」和「可向右／向上／斜右上」的差別在：僅向右 $a$ 步與向上 $b$ 步的路徑數為 $\binom{a+b}{a}$；若允許走斜向（每次同時 $x+1, y+1$），應按斜向步數 $d$（$0 \le d \le \min(a, b)$）分類加總：$\sum_{d=0}^{\min(a,b)} \frac{(a + b - d)!}{(a-d)!(b-d)! d!}$（稱 Delannoy 數）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.count.basic-concept" role="tabpanel" aria-labelledby="dm.count.basic-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$\binom{n}{r}$ 記從 $n$ 個相異物件中選 $r$ 個的選法數，選取順序不影響結果，且每件物件最多選一次。例如選甲再選乙，與選乙再選甲是同一組。</p></li>
 <li><p>計數問題建立在<strong>加法原理</strong>（互斥情況數相加）與<strong>乘法原理</strong>（在每種前序選擇下，後續各步驟的可選數固定時相乘）之上，搭配排列、組合與重複組合處理有序／無序與可否重複的選取；處理「特定元素互不相鄰」問題時採用<strong>插空法</strong>，處理「變數有上下界」的不定方程非負整數解時採用<strong>變數平移（先扣除下界）搭配重複組合（星條法，stars and bars）</strong>，若含上界則輔以排容原理或生成函數。</p></li>
 <li><p><strong>鴿籠原理（pigeonhole principle）</strong>指出將 $N$ 隻鴿子放入 $k\ge1$ 個鴿籠時，至少有一個鴿籠內含至少 $\lceil N / k \rceil$ 隻鴿子（<strong>廣義鴿籠原理</strong>）；欲保證某類別至少達到 $r$ 個元素，最少需取 $k(r - 1) + 1$ 個元素。</p></li>
 <li><p><strong>拉姆齊定理（Ramsey&#x27;s theorem）</strong>是鴿籠原理的經典應用：假設認識關係對稱，在任意 $6$ 人的聚會中，必存在 $3$ 人互相認識或 $3$ 人互不認識（即 $R(3, 3) = 6$），證明關鍵為選定 $1$ 人 $v$，對其餘 $5$ 人分「認識」與「不認識」兩類，由鴿籠原理必有一類至少 $3$ 人，再檢視這 $3$ 人內部是否有連邊。</p></li>
@@ -443,7 +579,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>廣義鴿籠下界</strong>：$k$ 個鴿籠欲保證至少有一籠 $\ge r$ 個，最少需取 $N = k(r - 1) + 1$；從互異整數中不放回取數時，將和為定值的所有相異數配成 $p$ 組，其餘 $s$ 個數落單。若 $1\le r\le p$，欲保證取出 $r$ 組完整配對，最壞先取光落單數與每對各 $1$ 個，再多取 $r$ 個即可湊出 $r$ 對，即 $N = s + p + r$。</p></li>
 </ul></li>
 <li><p><strong>三層巢狀迴圈計數技巧</strong>　形如 <code>for i=1..n, for j=1..i, for k=1..j</code> 的內層執行總次數等價於從 $\{1, \dots, n\}$ 可重複選取 $3$ 個數排序成 $k \le j \le i$，直接等於 $H(n, 3) = \binom{n + 2}{3}$；若為嚴格不等式 $1 \le k &lt; j &lt; i \le n$ 則直接等於 $\binom{n}{3}$。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="dm.count.basic-history" role="tabpanel" aria-labelledby="dm.count.basic-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.count.basic-practice" role="tabpanel" aria-labelledby="dm.count.basic-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　甲、乙、丙、丁、戊五人中任選三人，甲乙不得同時入選。有多少組？不計選出次序，可從所有三人組扣掉違規者。</p></li>
+<li><p><strong>列式與推導</strong>　所有三人組有 $\binom53=10$ 組。若甲乙都在，第三人只可從丙丁戊任選一人，違規組數為 $\binom31=3$。</p></li>
+<li><p><strong>答案檢查</strong>　合法組數是 $10-3=7$。按甲乙入選人數另算，零人入選有 1 組，恰一人入選有 $2\binom32=6$ 組，共 7 組。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="dm.count.basic-history" role="tabpanel" aria-labelledby="dm.count.basic-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.count.basic-practice" role="tabpanel" aria-labelledby="dm.count.basic-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-dm.count.basic-1" data-solution-id="dm.count.basic-1">
   <h4>基本計數、排列組合、鴿籠原理</h4>
   <p class="provenance">中興 113 學年 · 題號 4 · 5 分 · 未提供公開連結</p>
@@ -509,6 +651,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>帶平方項的非線性遞迴（如 $a_n^2 - 5a_{n-1}^2 + 6a_{n-2}^2 = f(n)$）和直接套特徵根的差別在：不可直接對 $a_n$ 寫特徵根，應先令 $b_n = a_n^2$ 化為標準線性遞迴求得 $b_n$，最後檢查 $b_n\ge0$ 並按題目條件選擇平方根的符號（切勿忘記初始條件 $b_0 = a_0^2, b_1 = a_1^2$ 也要同步平方！）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.count.recurrence-concept" role="tabpanel" aria-labelledby="dm.count.recurrence-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$a_n$ 是數列在索引 $n$ 的值；$n$ 從哪個整數開始，由題目給的初始條件決定。遞迴式只能在其指定的範圍使用，例如二階式從 $n=2$ 起才能代入 $a_{n-2}$（數列從 $0$ 起算時）。</p></li>
 <li><p>$k$ 階常係數線性遞迴關係形如 $a_n + c_1 a_{n-1} + \dots + c_k a_{n-k} = f(n)$（$n\ge k$，$c_k\ne0$）：當 $f(n)$ 恆為 $0$ 時稱為<strong>齊次（homogeneous）</strong>，否則稱為<strong>非齊次（non-homogeneous）</strong>；非齊次線性遞迴的通解等於「對應齊次方程的通解 $a_n^{(h)}$」加上「原方程的任一組特解 $a_n^{(p)}$」，最後才利用初始條件 $a_0, \dots, a_{k-1}$ 解出齊次解中的所有待定常數。</p></li>
 <li><p>求解常係數齊次線性遞迴的核心是<strong>特徵方程式（characteristic equation）</strong> $r^k + c_1 r^{k-1} + \dots + c_k = 0$：若 $r_i$ 為 $m$ 重特徵根，則對應的線性獨立齊次解貢獻為 $(A_0 + A_1 n + \dots + A_{m-1} n^{m-1}) r_i^n$；當係數為實數且有單根的共軛根對 $r = \rho e^{\pm i\theta}$，可保留複數指數形式或寫為實數三角形式 $\rho^n (A \cos n\theta + B \sin n\theta)$。</p></li>
 <li><p>求解非齊次項 $f(n) = P_d(n) \cdot s^n$（$P_d$ 為 $d$ 次多項式，$s\ne0$）的<strong>特解猜測法（undetermined coefficients）</strong>：設 $s$ 在齊次特徵方程式中的重數為 $m$（若 $s$ 不是特徵根則 $m = 0$），則特解必設為 $a_n^{(p)} = n^m (B_d n^d + \dots + B_1 n + B_0) s^n$；特別注意常數項 $f(n) = c$ 實質上對應 $s = 1$，若 $r = 1$ 是特徵根就必須乘上 $n^m$！</p></li>
@@ -529,7 +672,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>長度 $n$ 排滿兩種耗時工作</strong>（$c_1$ 種耗時 $1$、$c_2$ 種耗時 $2$）：$a_n = c_1 a_{n-1} + c_2 a_{n-2}$（$a_0 = 1, a_1 = c_1$）。</p></li>
 <li><p><strong>Josephus 問題（$n$ 人圍圈從編號 $1$ 開始每數到第 $2$ 人淘汰，從淘汰者的下一人重新數，最後倖存者編號 $J(n)$，1-based）</strong>： $$J(1) = 1, \quad J(2k) = 2J(k) - 1, \quad J(2k + 1) = 2J(k) + 1$$ 閉合解：對 $n\ge1$，寫 $n = 2^m + \ell$（$0 \le \ell &lt; 2^m$），則 $J(n) = 2\ell + 1$（等價將 $n$ 的二進位最高位 <code>1</code> 循環移到最右端）。</p></li>
 </ul></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="dm.count.recurrence-history" role="tabpanel" aria-labelledby="dm.count.recurrence-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.count.recurrence-practice" role="tabpanel" aria-labelledby="dm.count.recurrence-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　給 $a_0=1,a_1=3$，且 $a_n=3a_{n-1}-2a_{n-2}$（$n\ge2$），求閉式。這是二階齊次常係數遞迴。</p></li>
+<li><p><strong>列式與推導</strong>　設試解為 $r^n$ 得 $r^2-3r+2=(r-1)(r-2)=0$。通解為 $a_n=C+D2^n$。代入初值，$C+D=1$、$C+2D=3$，故 $D=2,C=-1$。</p></li>
+<li><p><strong>答案檢查</strong>　答案 $a_n=2^{n+1}-1$。用第三項驗算：遞迴給 $3(3)-2(1)=7$，閉式給 $2^3-1=7$。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="dm.count.recurrence-history" role="tabpanel" aria-labelledby="dm.count.recurrence-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.count.recurrence-practice" role="tabpanel" aria-labelledby="dm.count.recurrence-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-dm.count.recurrence-1" data-solution-id="dm.count.recurrence-1">
   <h4>遞迴關係求解</h4>
   <p class="provenance">中興 111 學年 · 題號 I-C2 · 5 分 · <a href="https://histud.nchu.edu.tw:8082/ShowPdf/甲組-基礎數學A">原卷</a></p>
@@ -607,6 +756,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>證明「兩線性式互質（如 $\gcd(21n+4, 14n+3) = 1$）」和「帶入特例」的差別在：帶入幾個 $n$ 值無法證明對所有 $n$ 成立；正確法是找常數倍線性組合直接消去變數 $n$——例如 $3(14n+3) - 2(21n+4) = 1$，由任何公因數 $d$ 必整除 $1$ 立刻得證 $\gcd = 1$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.number.number-concept" role="tabpanel" aria-labelledby="dm.number.number-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$a\bmod b$ 表示整數 $a$ 除以正整數 $b$ 的非負餘數 $r$，亦即 $a=qb+r$ 且 $0\le r&lt;b$。反覆相除會停止，因為每個非零的新餘數都比前一個除數小。</p></li>
 <li><p><strong>歐幾里得演算法（輾轉相除法）</strong>對正整數 $a,b$ 使用 $\gcd(a,b) = \gcd(b, a \bmod b)$ 在 $O(1+\log(\min(a,b)))$ 次除法內求最大公因數（Greatest Common Divisor，GCD）；<strong>貝祖等式（Bézout&#x27;s identity）</strong>保證存在整數 $x, y$ 使 $ax + by = \gcd(a, b)$，可透過<strong>擴展歐幾里得演算法（Extended Euclidean Algorithm）</strong>同時求出 $(x, y)$。</p></li>
 <li><p>整數 $a$ 在模 $n\ge2$ 下存在<strong>乘法反元素（modular inverse）</strong>（即 $ax \equiv 1 \pmod n$ 有解）的充要條件是 $\gcd(a, n) = 1$；此時擴展歐幾里得法解出 $ax + ny = 1$ 中的 $x \bmod n$ 即為唯一模反元素。更一般地，線性同餘式 $ax \equiv b \pmod n$ 有解若且唯若 $d = \gcd(a, n) \mid b$，且在模 $n$ 下恰有 $d$ 個相異解。</p></li>
 <li><p><strong>歐拉函數（Euler&#x27;s totient function）</strong> $\phi(n)$ 定義為 $\{1, 2, \dots, n\}$ 中與 $n$ 互質的整數個數；<strong>歐拉定理</strong>指出若 $\gcd(a, n) = 1$，則 $a^{\phi(n)} \equiv 1 \pmod n$；當 $n = p$ 為質數時退化為<strong>費馬小定理（Fermat&#x27;s Little Theorem）</strong>：若 $p \nmid a$，則 $a^{p-1} \equiv 1 \pmod p$（且對任意整數皆有 $a^p \equiv a \pmod p$）。</p></li>
@@ -623,7 +773,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>中國餘數定理（CRT）構造公式</strong>（$m_1, \dots, m_k$ 兩兩互質，令 $M = \prod m_i$，$M_i = M / m_i$，求 $y_i = M_i^{-1} \bmod m_i$）： $$x \equiv \sum_{i=1}^{k} a_i M_i y_i \pmod M$$</p></li>
 <li><p><strong>二元線性丟番圖方程式</strong> $ax + by = c$（$a,b$ 不全為 $0$，$d=\gcd(a,b)&gt;0$ 且 $d\mid c$）：先以擴展歐幾里得法求一組特解 $(x_0, y_0)$，則所有整數通解為（$t \in \mathbb{Z}$）： $$x = x_0 + \frac{b}{d}\,t, \qquad y = y_0 - \frac{a}{d}\,t$$</p></li>
 <li><p><strong>快速冪演算法（repeated squaring）</strong>　計算 $a^e \bmod n$ 時將非負整數指數 $e$ 展開成二進位，反覆平方取模，僅需 $O(1+\log(e+1))$ 次模乘法。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="dm.number.number-history" role="tabpanel" aria-labelledby="dm.number.number-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.number.number-practice" role="tabpanel" aria-labelledby="dm.number.number-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　求 $35$ 在模 $26$ 下的乘法反元素。先求最大公因數，再用貝祖等式求係數。</p></li>
+<li><p><strong>列式與推導</strong>　輾轉相除得 $35=26+9$、$26=2(9)+8$、$9=8+1$。回代得 $1=9-8=3(9)-26=3(35)-4(26)$。</p></li>
+<li><p><strong>答案檢查</strong>　最大公因數為 1，所以反元素存在；答案是 $3\bmod 26$。乘回去得 $35\cdot3=105=4\cdot26+1$。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="dm.number.number-history" role="tabpanel" aria-labelledby="dm.number.number-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.number.number-practice" role="tabpanel" aria-labelledby="dm.number.number-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-dm.number.number-1" data-solution-id="dm.number.number-1">
   <h4>整除、同餘、GCD、模反元素、中國餘數定理</h4>
   <p class="provenance">中興 112 學年 · 題號 9 · 10 分 · 未提供公開連結</p>
@@ -726,6 +882,7 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>量詞分配律「$\forall$ 對 $\land$、$\exists$ 對 $\lor$」和反向分配的差別在：$\forall x (P(x) \land Q(x)) \equiv \forall x P(x) \land \forall x Q(x)$ 與 $\exists x (P(x) \lor Q(x)) \equiv \exists x P(x) \lor \exists x Q(x)$ 皆恆成立；但 把 $\forall$ 分配到 $\lor$ 或將 $\exists$ 分配到 $\land$ 一般不等價（例如「所有整數都是偶數或奇數」為真，但「全為偶數或全為奇數」為假）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.logic.prop-concept" role="tabpanel" aria-labelledby="dm.logic.prop-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>命題變數 $p,q$ 的值各為真或假。真值表枚舉所有賦值；若有 $n$ 個可自由取值的命題變數，共有 $2^n$ 列。</p></li>
 <li><p><strong>命題邏輯（propositional logic）</strong>以基本邏輯連接詞（否定 $\neg$、合取 $\land$、析取 $\lor$、條件／蘊含 $\to$、雙條件 $\leftrightarrow$）組合命題變數；條件命題 $p \to q$ 僅在「前件 $p$ 為真且後件 $q$ 為假」時為假，邏輯等價於 $\neg p \lor q$ 及其<strong>逆否命題（contrapositive）</strong> $\neg q \to \neg p$。</p></li>
 <li><p><strong>恆真式（tautology）</strong>在所有真值賦值下皆為真；<strong>矛盾式（contradiction）</strong>皆為假；<strong>可滿足式（satisfiable）</strong>至少存在一組賦值使其為真。欲證明論證有效（$P_1 \land \dots \land P_k \models Q$），等價於證明 $(P_1 \land \dots \land P_k) \land \neg Q$ 為不可滿足（矛盾），這正是<strong>歸謬法（反證法）與消解法（resolution）</strong>的理論基礎。</p></li>
 <li><p><strong>述詞邏輯（predicate logic）</strong>引入全稱量詞 $\forall$（對所有）與存在量詞 $\exists$（存在至少一個），其真假嚴格取決於所指定的<strong>論域（domain of discourse）</strong>（如實數 $\mathbb{R}$、整數 $\mathbb{Z}$、正整數 $\mathbb{Z}^+$）；翻譯受限量詞常用下列形式：<strong>全稱量詞 $\forall x$ 搭配蘊含 $\to$</strong>（限制條件），<strong>存在量詞 $\exists x$ 搭配合取 $\land$</strong>（同時滿足兩性質）。</p></li>
@@ -756,7 +913,13 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p><strong>消解律（Resolution）</strong>：從子句 $(p \lor q)$ 與 $(\neg p \lor r)$ 推得 $(q \lor r)$；做命題消解反證時，先將所有前提與<strong>否定結論 $\neg C$</strong> 全數化為合取範式（Conjunctive Normal Form，CNF）子句集，反覆配對消去互補文字直到推導出<strong>空子句（$\square$ / 矛盾）</strong>即得證。</p></li>
 </ul></li>
 <li><p><strong>計算滿足賦值個數</strong>　含 $n$ 個命題變數共有 $2^n$ 組賦值；若公式為析取 $C_1 \lor C_2 \lor \dots$ 或其否定較簡單，利用排容原理或「總數 $2^n$ 減去使公式為<strong>假</strong>的賦值數」最不易遺漏（例如求 $A \to B$ 的滿足賦值數，直接扣掉 $A$ 為真且 $B$ 為假的賦值數）。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="dm.logic.prop-history" role="tabpanel" aria-labelledby="dm.logic.prop-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.logic.prop-practice" role="tabpanel" aria-labelledby="dm.logic.prop-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　求 $\neg(p\to q)$ 的析取或合取表示。這是命題等價題，可先消去蘊含符號。</p></li>
+<li><p><strong>列式與推導</strong>　由 $p\to q\equiv\neg p\lor q$ 與德摩根律，$\neg(p\to q)\equiv\neg(\neg p\lor q)\equiv p\land\neg q$。</p></li>
+<li><p><strong>答案檢查</strong>　答案為 $p\land\neg q$。按 $(p,q)$ 為（真,真）、（真,假）、（假,真）、（假,假）的順序，兩個式子的真值都是假、真、假、假。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="dm.logic.prop-history" role="tabpanel" aria-labelledby="dm.logic.prop-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.logic.prop-practice" role="tabpanel" aria-labelledby="dm.logic.prop-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-dm.logic.prop-1" data-solution-id="dm.logic.prop-1">
   <h4>命題邏輯與述詞邏輯</h4>
   <p class="provenance">中山 115 學年 · 題號 B2 · 10 分 · <a href="https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf">原卷</a></p>
@@ -831,12 +994,14 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>恰含 $k$ 個序對的對稱關係計數和一般關係計數的差別在：對稱關係中，每選一個非對角序對 $(a, b)$（$a \neq b$）必須連同 $(b, a)$ 一次佔掉 <strong>$2$ 個序對</strong>，而選對角線 $(a, a)$ 只佔 <strong>$1$ 個序對</strong>；因此欲湊出恰含 $k$ 個序對的對稱關係，必須依選取對角線元素個數 $d$（與 $k$ 同奇偶，且 $p = (k-d)/2$ 對非對角線）分類求和：$\sum_{d} \binom{n}{d} \binom{\binom{n}{2}}{(k-d)/2}$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.set.relation-concept" role="tabpanel" aria-labelledby="dm.set.relation-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>寫 $aRb$ 就是說有序對 $(a,b)$ 屬於關係 $R$。在 Hasse 圖中，從 $a$ 沿線一路往上到達 $b$ 才表示 $a$ 嚴格小於 $b$；兩者之間若沒有任何 $c$ 同時嚴格大於 $a$ 且嚴格小於 $b$，才畫直接連線。</p></li>
 <li><p>集合 $A$ 到 $B$ 的二元關係（binary relation）是笛卡兒積 $A \times B$ 的任意子集合。若 $A,B$ 有限，共有 $2^{|A||B|}$ 個；集合 $A$ 上的二元關係 $R\subseteq A\times A$ 可依五大基本性質分類：<strong>自反（reflexive，對所有 $a$ 有 $(a,a)\in R$）</strong>、<strong>反自反（irreflexive，對所有 $a$ 皆 $(a,a)\notin R$）</strong>、<strong>對稱（symmetric，$(a,b)\in R \implies (b,a)\in R$）</strong>、<strong>反對稱（antisymmetric，$(a,b)\in R \land (b,a)\in R \implies a=b$）</strong>與<strong>遞移（transitive，$(a,b)\in R \land (b,c)\in R \implies (a,c)\in R$）</strong>。</p></li>
 <li><p><strong>等價關係（equivalence relation）</strong>必須同時滿足<strong>自反、對稱、遞移</strong>，其將集合 $A$ 唯一劃分為若干兩兩互斥的等價類（equivalence classes，即集合分割 partition），$n$ 元素集合上的等價關係總數為貝爾數（Bell number）$B_n$。</p></li>
 <li><p><strong>偏序關係（partial order）</strong>必須同時滿足<strong>自反、反對稱、遞移</strong>，配對 $(A, \preceq)$ 稱為偏序集（poset）；對有限偏序集，將偏序關係移除所有自環（自反邊）與可由遞移推得的跳躍邊後，由下往上畫出的有向無環簡化圖稱為 <strong>Hasse 圖（Hasse diagram）</strong>。</p></li>
 <li><p>偏序集 $(A, \preceq)$ 若任意兩元素皆可比較（$a \preceq b$ 或 $b \preceq a$），稱為<strong>全序集（total order / chain）</strong>；若進一步每個非空子集皆有最小元素，稱為<strong>良序集（well-ordered set）</strong>（例如 $(\mathbb{N}, \le)$ 是良序，但 $(\mathbb{Z}, \le)$ 與 $(\mathbb{R}^+, \le)$ 皆非良序）。若偏序集中任意兩元素 $a, b$ 皆同時存在<strong>最小上界（Least Upper Bound，LUB），記為 $a\vee b$</strong>與<strong>最大下界（Greatest Lower Bound，GLB），記為 $a\wedge b$</strong>，則稱為<strong>格（lattice）</strong>。</p></li>
 <li><p>$R$ 的閉包是包含 $R$ 且具備指定性質的最小關係。令 $\Delta_A=\{(a,a):a\in A\}$，$R^{-1}$ 為反向關係，$R^k$ 表走 $k$ 步可達。自反閉包為 $R\cup\Delta_A$，對稱閉包為 $R\cup R^{-1}$，遞移閉包 $R^+=\bigcup_{k\ge1}R^k$，自反遞移閉包為 $R^+\cup\Delta_A$。若 $|A|=n&lt;\infty$，遞移閉包只須聯集到 $k=n$，亦可用 Warshall 演算法在 $O(n^3)$ 時間求出。</p></li>
 </ul>
+<figure class="concept-figure"><h5>從整除關係表畫出 Hasse 圖</h5><div class="concept-pair"><table class="concept-grid"><thead><tr><th scope="col">a \ b</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">1</th><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">2</th><td>—</td><td>✓</td><td>—</td><td>✓</td></tr><tr><th scope="row">3</th><td>—</td><td>—</td><td>✓</td><td>✓</td></tr><tr><th scope="row">6</th><td>—</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table><div class="concept-drawing" role="img" aria-label="1 連到 2 和 3；2 和 3 分別連到 6。由下往上讀取整除關係。"><span class="drawing-line " style="left:47.18%;top:78.82%;width:19.46%;transform:rotate(-141.34deg)"></span><span class="drawing-line " style="left:52.82%;top:78.82%;width:19.46%;transform:rotate(-38.66deg)"></span><span class="drawing-line " style="left:31.99%;top:45.49%;width:19.46%;transform:rotate(-38.66deg)"></span><span class="drawing-line " style="left:68.01%;top:45.49%;width:19.46%;transform:rotate(-141.34deg)"></span><span class="drawing-label node " style="left:50.00%;top:83.33%">1</span><span class="drawing-label node " style="left:29.17%;top:50.00%">2</span><span class="drawing-label node " style="left:70.83%;top:50.00%">3</span><span class="drawing-label node " style="left:50.00%;top:16.67%">6</span></div></div><figcaption>表格的 ✓ 表示列的 a 整除欄的 b。Hasse 圖只畫覆蓋關係，沿線向上仍可從 1 到 6，所以能讀出 1 整除 6。自己整除自己由偏序的反身性得知。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>$n$ 元素集合上各類二元關係個數公式（利用 $n \times n$ 關係矩陣 $M_R$：$n$ 個主對角線元素＋$\frac{n(n-1)}{2}$ 對非對角線配對）：</p></li>
@@ -853,7 +1018,13 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p><strong>極小元（minimal）</strong>與<strong>最小元（least）</strong>同理對稱。</p></li>
 <li><p>若 $S$ 是全體正整數，或是某個正整數 $N$ 的全體正因數 $D_N$，整除偏序中 $a,b$ 的最小上界為最小公倍數 $\operatorname{lcm}(a,b)$、最大下界為最大公因數 $\gcd(a,b)$。在後一種情況下，則 $(D_N, \mid)$ 必為一個格（且若 $N$ 無平方因數則為布林代數）。</p></li>
 </ul></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="dm.set.relation-history" role="tabpanel" aria-labelledby="dm.set.relation-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.set.relation-practice" role="tabpanel" aria-labelledby="dm.set.relation-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　在 $\{1,2,3,6\}$ 上以整除為偏序，畫出 Hasse 圖並求 2、3 的最小上界。此處 $a\mid b$ 表示 $b$ 是 $a$ 的整數倍。</p></li>
+<li><p><strong>列式與推導</strong>　互異元素間的整除關係為 $1\mid2,1\mid3,1\mid6,2\mid6,3\mid6$。$1\mid6$ 可經過 2 或 3 得到，故圖底放 1，中層放 2、3，頂端放 6，從底到中、從中到頂各畫兩條線。</p></li>
+<li><p><strong>答案檢查</strong>　2、3 的共同上界只有 6，所以最小上界是 6。循線向上仍能從 1 到 6，核對可知刪去直接連線後保留了整除關係。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="dm.set.relation-history" role="tabpanel" aria-labelledby="dm.set.relation-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="dm.set.relation-practice" role="tabpanel" aria-labelledby="dm.set.relation-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-dm.set.relation-1" data-solution-id="dm.set.relation-1">
   <h4>關係、等價關係、偏序、Hasse 圖、格</h4>
   <p class="provenance">中山 113 學年 · 題號 7(a) · 5 分 · <a href="https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf">原卷</a></p>
@@ -925,6 +1096,7 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>「有限長字串集合 $\Sigma^*$」和「無限長序列集合 $\Sigma^\omega$」可數性的差別在：字母表 $\Sigma$ 有限且非空（如 $\{0, 1\}$）時，所有<strong>有限長</strong>二進位字串可按長度 $0, 1, 2, \dots$ 逐一列舉，故 $\Sigma^*$ 為<strong>可數無限</strong>；但所有<strong>無限長</strong>二進位序列 $\{0, 1\}^\mathbb{N}$ 等勢於 $\mathcal{P}(\mathbb{N})$ 與 $[0, 1]$，為<strong>不可數</strong>。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.set.set-concept" role="tabpanel" aria-labelledby="dm.set.set-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$|A|$ 表示集合 $A$ 的元素個數。列舉元素時忽略排列順序與重複出現，例如 $\{1,1,2\}=\{2,1\}$，其元素個數為 $2$。</p></li>
 <li><p>集合基本關係嚴格區分<strong>屬於（$\in$，元素對集合）</strong>與<strong>包含／子集（$\subseteq$，集合對集合）</strong>：對任意集合 $A$，空集合 $\emptyset$ 恆滿足 $\emptyset \subseteq A$（也是任意集合的子集），但 $\emptyset \in A$ 僅當 $\emptyset$ 明確作為元素列於 $A$ 之中；集合 $A$ 的<strong>冪集合（power set）</strong> $\mathcal{P}(A)$ 是 $A$ 的所有子集合構成的集合，基數為 $|\mathcal{P}(A)| = 2^{|A|}$，故恆有 $\emptyset \in \mathcal{P}(A)$、$\emptyset \subseteq \mathcal{P}(A)$ 與 $A \in \mathcal{P}(A)$。</p></li>
 <li><p>函數 $f: A \to B$（定義域 domain $A$、對應域 codomain $B$）要求定義域中<strong>每個元素</strong>都恰對應到唯一的輸出（若非每個元素皆有定義則僅為部分函數 partial function，非全函數 total function）；函數分類為：<strong>單射／一對一（injective / one-to-one）</strong>（$f(x_1)=f(x_2) \implies x_1=x_2$）、<strong>滿射／映成（surjective / onto）</strong>（值域等於整個對應域 $B$）、<strong>雙射（bijective）</strong>（同時單射且滿射，存在反函數 $f^{-1}$）。</p></li>
 <li><p>合成函數 $g \circ f: A \to C$（先做 $f: A \to B$ 再做 $g: B \to C$）的結構推論極為常考：若 $g \circ f$ 為<strong>單射</strong>，則內層 $f$ <strong>必為單射</strong>（$g$ 未必）；若 $g \circ f$ 為<strong>滿射</strong>，則外層 $g$ <strong>必為滿射</strong>（$f$ 未必，若集合有限，必得 $|A| \ge |C|$ 與 $|B| \ge |C|$）。</p></li>
@@ -1046,6 +1218,7 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>部分分式分解中「重根」的寫法差別：若分母含 $(1 - rx)^2$，部分分式必須拆成 $\frac{A}{1 - rx} + \frac{B}{(1 - rx)^2}$（展開後對應 $A r^n + B (n+1) r^n$），不可漏掉一次項分母 $\frac{A}{1 - rx}$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.count.genfunc-concept" role="tabpanel" aria-labelledby="dm.count.genfunc-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$[x^n]G(x)$ 表示取出 $G(x)$ 中 $x^n$ 的係數。此處 $x$ 用來記錄大小；例如 $(1+x)(1+x^2)$ 中 $x^3$ 的係數為 $1$，來自一次選 $x$ 與一次選 $x^2$。</p></li>
 <li><p><strong>普通生成函數（Ordinary Generating Function，OGF）</strong>將數列 $\{a_n\}_{n=0}^\infty$ 編碼為形式冪級數 $G(x) = \sum_{n=0}^{\infty} a_n x^n$，最適合處理<strong>組合選擇（不計排列順序）</strong>、整數方程式有上界／奇偶限制的解數、整數分割（integer partition）與常係數線性遞迴求解。</p></li>
 <li><p><strong>指數生成函數（Exponential Generating Function，EGF）</strong>定義為 $E(x) = \sum_{n=0}^{\infty} a_n \frac{x^n}{n!}$，因兩個 EGF 相乘時 $\frac{x^i}{i!} \cdot \frac{x^j}{j!} = \binom{i+j}{i}\frac{x^{i+j}}{(i+j)!}$ 自動帶入二項式交錯排列係數，最適合處理<strong>含重複元素的排列（計順序，如旗號排列、隨機 $k$ 進位序列各字元奇偶次數限制）</strong>。</p></li>
 <li><p>兩數列 $\{a_n\}, \{b_n\}$ 的<strong>摺積（convolution）</strong> $c_n = \sum_{k=0}^{n} a_k b_{n-k}$ 恰好對應兩普通生成函數的乘積 $C(x) = A(x) B(x)$；三個數列摺積 $d_n = \sum_{i+j+k=n} a_i b_j c_k$ 則對應 $A(x)B(x)C(x)$ 的 $[x^n]$ 係數，其中 $[x^n]$ 表取 $x^n$ 係數，$A,B,C$ 各對應數列 $a,b,c$。</p></li>
@@ -1152,6 +1325,7 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>簡單圖「度數總和為偶數」和「可圖化（graphical）」的差別在：度數總和為偶數且最大度數 $\le n - 1$ 只是<strong>必要條件</strong>而非充分條件（例如 $(3, 3, 3, 1)$ 總和 $10$ 為偶數、最大度 $3 \le 3$，但第一個度 $3$ 連向其餘全部點後，另兩個度 $3$ 沒辦法再湊齊邊，經 Havel–Hakimi 化簡得 $(2, 2, 0) \to (1, -1)$ 失敗）；可用 Havel–Hakimi 演算法作完整判定。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.graph.basic-concept" role="tabpanel" aria-labelledby="dm.graph.basic-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>在 $G=(V,E)$ 中，$V$ 是頂點集合，$E$ 是邊集合，$|V|$、$|E|$ 分別是頂點數與邊數。握手定理把同一條無向邊在兩端各算一次。</p></li>
 <li><p>簡單無向圖（simple graph）$G = (V, E)$ 不含自環（self-loop）與平行邊（multiple edges）；頂點 $v$ 的<strong>度數（degree）</strong> $\deg(v)$ 為關聯於 $v$ 的邊數（若有自環則每個自環貢獻度數 $2$）。<strong>握手定理（Handshaking Lemma）</strong>指出任何無向圖所有頂點度數總和恆等於邊數的兩倍，推論為<strong>任何無向圖中奇數度數的頂點個數必為偶數</strong>。</p></li>
 <li><p>在有向圖（directed graph）中，頂點 $v$ 具有<strong>入度（in-degree）</strong> $\deg^-(v)$（指向 $v$ 的邊數）與<strong>出度（out-degree）</strong> $\deg^+(v)$（自 $v$ 出發的邊數），全圖恆滿足所有頂點入度總和等於出度總和且等於總邊數 $|E|$。</p></li>
 <li><p>簡單圖的<strong>度數序列（degree sequence）</strong>可用 <strong>Havel–Hakimi 演算法</strong>判定是否可圖化（graphical）：將序列由大到小排序，拔除首項 $d_1$ 並將緊接著的 $d_1$ 個數各減 $1$，反覆執行直到全為 $0$（合法）或出現負數／剩餘個數不足（非法）；另由鴿籠原理，任意至少 $2$ 個頂點的簡單圖中<strong>至少有兩個頂點度數相同</strong>（因可能度數為 $0 \sim n-1$，但 $0$ 與 $n-1$ 不可能同時出現，故實際最多僅 $n-1$ 種不同度數）。</p></li>
@@ -1274,6 +1448,7 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>證明「$\sqrt{p}$ 為無理數」與「$\sqrt{4}$」的差別在：反證法設 $\sqrt{p} = a/b$（$\gcd(a, b) = 1$）得 $a^2 = p b^2$，關鍵一步是「$p$ 為質數且 $p \mid a^2 \implies p \mid a$」，進而推得 $p \mid b$ 與互質矛盾；若 $p = 4$ 則 $4 \mid a^2$ 不能推出 $4 \mid a$，證明自然不成立。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.logic.proof-concept" role="tabpanel" aria-labelledby="dm.logic.proof-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>$P$、$Q$ 各表示一個可判定真假的命題，$\neg P$ 表示「$P$ 不成立」。要反駁「對每個 $x$，若 $P(x)$ 則 $Q(x)$」，須找出同時使 $P(x)$ 為真、$Q(x)$ 為假的一個 $x$。</p></li>
 <li><p>證明蘊含命題 $P \to Q$ 的三大基本方法：<strong>直接證法（direct proof）</strong>假設 $P$ 為真推導出 $Q$；<strong>對位證法／逆否證法（proof by contraposition）</strong>假設 $\neg Q$ 為真推導出 $\neg P$（利用 $P \to Q \equiv \neg Q \to \neg P$）；<strong>反證法／歸謬法（proof by contradiction）</strong>假設 $P \land \neg Q$（即否定整個命題）為真並推導出明顯矛盾（如奇數等於偶數、最簡分數分子分母仍有公因數）。</p></li>
 <li><p><strong>數學歸納法（mathematical induction）</strong>用於證明對所有整數 $n \ge b$ 成立的性質 $P(n)$，包含兩步驟：<strong>基礎步驟（basis step）</strong>驗證 $P(b)$ 為真，以及<strong>歸納步驟（inductive step）</strong>在歸納假設 $P(k)$ 為真下推得 $P(k+1)$ 為真。<strong>強數學歸納法（strong induction）</strong>在歸納步驟中假設對所有 $b \le j \le k$ 的 $P(j)$ 皆為真再推 $P(k+1)$（常需驗證多個基礎情形，例如同時依賴前兩項且從 $P(1)$ 開始時，須檢驗 $P(1)$ 與 $P(2)$）。</p></li>
 <li><p>一般數學歸納法、強數學歸納法與<strong>良序原理（well-ordering property，任何非空正整數子集必有最小元素）</strong>三者在邏輯上完全等價：以良序原理證明數學歸納法時，假設讓 $P(n)$ 為假的正整數集合 $S$ 非空，取 $S$ 的最小元素 $m$；因 $P(1)$ 成立故 $m &gt; 1$，於是 $m - 1 \notin S$ 即 $P(m-1)$ 為真，由歸納步驟推得 $P(m)$ 亦真，與 $m \in S$ 矛盾！</p></li>
@@ -1381,6 +1556,7 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>最小成本歐拉迴路（中國郵差問題）和旅行推銷員問題（TSP）的差別在：中國郵差問題目標是走遍每條<strong>邊</strong>（至少一次，透過配對奇度點補重複邊使全圖變偶度），有多項式時間最佳解；TSP 目標是拜訪每個<strong>頂點</strong>恰一次回到起點，屬於 NP 難問題。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.graph.path-concept" role="tabpanel" aria-labelledby="dm.graph.path-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>判定是否存在走完所有邊的路時，只看度數非零的頂點是否連成一塊。孤立頂點沒有必走的邊；若題目改問必經所有頂點的路徑，就必須把孤立頂點算進來。</p></li>
 <li><p><strong>歐拉迴路（Euler circuit）</strong>是經過圖中<strong>每一條邊恰一次</strong>並回到起點的封閉步行（允許重複經過頂點）；<strong>歐拉路徑（Euler path）</strong>是經過每條邊恰一次但起終點不同的開放步行。具備歐拉迴路的圖稱為歐拉圖（Eulerian graph），其存在性有完全精確的充要條件，可在線性時間 $O(|V|+|E|)$ 內判定並以 Hierholzer 演算法構造。</p></li>
 <li><p><strong>漢米爾頓迴路（Hamiltonian cycle / circuit）</strong>是經過圖中<strong>每一個頂點恰一次</strong>並回到起點的簡單環；<strong>漢米爾頓路徑（Hamiltonian path）</strong>是經過每個頂點恰一次的簡單路徑。判定一般圖是否有漢米爾頓迴路或路徑，皆為非確定性多項式時間完全（Nondeterministic Polynomial Time Complete，NP-complete）問題，考試常考充分條件（Dirac、Ore 定理）以及「如何證明某圖<strong>沒有</strong>漢米爾頓迴路」（利用割點、度數 $1$、度數 $2$ 強制選邊與二分圖兩部頂點數不等）。</p></li>
 <li><p>歐拉迴路的經典應用為<strong>中國郵差問題（Chinese Postman Problem，在連通無向圖、非負邊權下，求走遍每條邊至少一次並回到起點的最小成本閉合步行，可在多項式時間求解）</strong>；漢米爾頓迴路的加權最佳化版本則為<strong>旅行推銷員問題（Traveling Salesperson Problem，TSP，求恰走遍每個頂點一次並回到起點的最短權重迴路，為 NP 難）</strong>。</p></li>
@@ -1478,6 +1654,7 @@ x &amp;\equiv a_1 M_1 y_1 + a_2 M_2 y_2 + a_3 M_3 y_3 \pmod{1001} \\
 <li><p>輪圖 $W_n$ 著色數「$n$ 偶數為 $3$」和「$n$ 奇數為 $4$」的差別在：輪圖 $W_n$ 的外圈為 $C_n$，中心頂點連向全部外圈頂點故顏色不能與任何外圈相同；外圈 $C_n$ 當 $n$ 為偶數只需 $2$ 色（加上中心共 $3$ 色），當 $n$ 為奇數需 $3$ 色（加上中心共 $4$ 色）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="dm.graph.planar-concept" role="tabpanel" aria-labelledby="dm.graph.planar-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>以 $v,e,f$ 分別記頂點數、邊數與某次平面嵌入的面數，最外側無界的區域也算一個面。例如把三角形畫成閉合曲線，曲線內外各有一個面。</p></li>
 <li><p><strong>平面圖（planar graph）</strong>是可以在平面上繪製且<strong>任意兩條邊僅在端點相交、不互相跨越</strong>的圖；這樣畫出的特定嵌入稱為平面表示（planar representation），會將平面分割為若干<strong>區域／面（regions / faces）</strong>（務必計入最外圍的<strong>無界外部區域</strong>）。</p></li>
 <li><p><strong>歐拉公式（Euler&#x27;s Formula）</strong>指出任意<strong>連通</strong>平面圖皆滿足 $v - e + r = 2$（其中 $v = |V|$ 為頂點數，$e = |E|$ 為邊數，$r$ 為區域數）；由此導出兩條強大的非平面快速檢驗上界：簡單平面圖（$v \ge 3$）必滿足 $e \le 3v - 6$，且若<strong>不含三角形（長度 $3$ 的環，例如所有二分圖）</strong>則必滿足 $e \le 2v - 4$；此外任何非空簡單平面圖至少存在一個<strong>度數 $\le 5$ 的頂點</strong>。</p></li>
 <li><p><strong>Kuratowski 定理</strong>給出平面圖的充要條件：一個圖為非平面圖若且唯若它包含與 <strong>完全圖 $K_5$</strong> 或 <strong>完全二分圖 $K_{3,3}$</strong> <strong>同胚（homeomorphic，即透過在邊上插入或縮去度數為 $2$ 的頂點做細分 subdivision 可得）</strong>的子圖。等價地，<strong>Wagner 定理</strong>指出一個圖為非平面圖若且唯若它包含 $K_5$ 或 $K_{3, 3}$ 作為圖次（minor，允許刪點、刪邊與收縮邊）。</p></li>

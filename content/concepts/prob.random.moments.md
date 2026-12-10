@@ -4,6 +4,7 @@ topic: prob.random.moments
 
 ## 核心觀念
 
+- 隨機變數 $X$ 將每個試驗結果對應到一個數值。大寫 $X$ 表這個變數，小寫 $x$ 表它的一個可能取值；若 $X$ 的單位為秒，則 $E[X]$ 的單位也是秒，而變異數的單位是秒平方。
 - **期望值（Expected Value / Expectation，$E[X]$）**：隨機變數 $X$ 的機率加權平均。在期望值存在的條件下，離散型定義為 $E[X] = \sum_x x \, P(X = x)$；連續型定義為 $E[X] = \int_{-\infty}^{\infty} x \, f_X(x)\,dx$（其中 $f_X(x)$ 為機率密度函式，PDF）。
 - **期望值的線性性質（Linearity of Expectation）**：對期望值皆有限的隨機變數 $X_1, X_2, \dots, X_m$ 與常數 $a_1, \dots, a_m, b \in \mathbb{R}$，**無論各隨機變數彼此是否獨立**，皆恆成立：
   $$E\left[\sum_{i=1}^{m} a_i X_i + b\right] = \sum_{i=1}^{m} a_i E[X_i] + b$$

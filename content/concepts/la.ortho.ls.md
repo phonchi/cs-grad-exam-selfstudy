@@ -4,10 +4,11 @@ topic: la.ortho.ls
 
 ## 核心觀念
 
+- 上標 $T$ 表轉置，$I$ 是與投影矩陣同階的單位矩陣。把 $m\times n$ 矩陣 $A$ 的各行（column）依序寫成 $\mathbf a_1,\ldots,\mathbf a_n$，對係數向量 $\mathbf x=(x_1,\dots,x_n)^T$ 有 $A\mathbf x=\sum_{j=1}^n x_j\mathbf a_j$。所有可擬合的向量正好構成這些行向量張成的空間。
 - 給定子空間 $W \subseteq \mathbb{R}^m$ 與向量 $\mathbf{b} \in \mathbb{R}^m$，向量 $\mathbf{b}$ 可**唯一正交分解**為 $\mathbf{b} = \mathbf{p} + \mathbf{e}$，其中 $\mathbf{p} \in W$ 是 $\mathbf{b}$ 在 $W$ 上的**正交投影（orthogonal projection）**（即 $W$ 中距離 $\mathbf{b}$ 最近的唯一向量），而誤差向量 $\mathbf{e} = \mathbf{b} - \mathbf{p} \in W^\perp$（$W$ 的正交補空間）與 $W$ 中每個向量正交。
 - 對實矩陣 $A$（$m\times n$）及向量 $\mathbf b\in\mathbb R^m$，**最小平方法（least squares）**尋找 $\hat{\mathbf{x}}$ 最小化歐幾里得誤差平方 $\|\mathbf{b} - A\mathbf{x}\|^2$；幾何上等價於令 $A\hat{\mathbf{x}} = \mathbf{p}$ 為 $\mathbf{b}$ 在行空間（column space）$\mathcal C(A)$ 上的正交投影，故誤差向量 $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ 必落於左零空間 $\mathcal{C}(A)^\perp = \mathcal{N}(A^T)$，由此導出**正規方程式（normal equations）**：$A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。
 - 正規方程式 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$ **永遠至少有一組解**（相容）：當 $A$ 具有**滿行秩（full column rank，各行線性獨立）**時，$A^T A$ 為對稱正定且可逆，存在**唯一**最小平方解 $\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}$；當 $A$ 秩虧（rank-deficient，行線性相依）時有無窮多組最小平方解，其中唯一落在列空間 $\mathcal{C}(A^T)$（即與 $\mathcal{N}(A)$ 正交）者為**最小範數最小平方解（minimum-norm least-squares solution）** $\mathbf{x}^+ = A^+ \mathbf{b}$（$A^+$ 是 Moore–Penrose 偽反矩陣，$\mathcal N$ 表零空間）。
-- 正交投影矩陣 $P$（將任意向量投影至子空間 $W$）滿足兩條充要代數特徵：**對稱（$P^T = P$）**且**冪等（$P^2 = P$）**；投影至正交補空間 $W^\perp$ 的投影矩陣恰為 $I - P$；對子空間 $W$ 作**鏡射（reflection）**的線性算子矩陣為 $H = 2P - I$（或對超平面法向單位向量 $\mathbf{u}$ 寫成 Householder 矩陣 $I - 2\mathbf{u}\mathbf{u}^T$）。
+- 實方陣 $P$ 為投影至其值域 $\operatorname{im}(P)$ 的正交投影矩陣，有兩個充要條件：**對稱（$P^T = P$）**且**冪等（$P^2 = P$）**。若指定投影目標為 $W$，還要確認 $\operatorname{im}(P)=W$；投影至正交補空間 $W^\perp$ 的投影矩陣恰為 $I - P$；對子空間 $W$ 作**鏡射（reflection）**的線性算子矩陣為 $H = 2P - I$（或對超平面法向單位向量 $\mathbf{u}$ 寫成 Householder 矩陣 $I - 2\mathbf{u}\mathbf{u}^T$）。
 
 ## 必背公式與結論
 
@@ -25,6 +26,12 @@ topic: la.ortho.ls
   - **擬合直線 $y = c + d t$**：構造設計矩陣 $A = \begin{bmatrix} 1 & t_1 \\ \vdots & \vdots \\ 1 & t_m \end{bmatrix}$、$\mathbf{x} = \begin{bmatrix} c \\ d \end{bmatrix}$、$\mathbf{b} = \begin{bmatrix} y_1 \\ \vdots \\ y_m \end{bmatrix}$，解 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。
   - **擬合拋物線 $y = c_0 + c_1 t + c_2 t^2$**：$A$ 的第 $i$ 列改為 $[1,\; t_i,\; t_i^2]$，同解 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。
 - **秩虧系統求最小範數最小平方解 $\mathbf{x}^+$**　先解正規方程式 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$ 得任一最小平方解 $\hat{\mathbf{x}}_0$，再將 $\hat{\mathbf{x}}_0$ 正交投影至列空間 $\mathcal{C}(A^T)$（或消去零空間分量：令 $\mathbf{x}^+ = \hat{\mathbf{x}}_0 + \mathbf{z}$ 其中 $\mathbf{z} \in \mathcal{N}(A)$，要求 $\mathbf{x}^+ \perp \mathcal{N}(A)$；若 $r=\operatorname{rank}(A)>0$，亦可用只保留 $r$ 個正奇異值的精簡奇異值分解 $A=U_r\Sigma_rV_r^T$ 寫為 $\mathbf{x}^+ = V_r \Sigma_r^{-1} U_r^T \mathbf{b}$）。
+
+### 完整例題
+
+1. **辨認題型**　給 $A=(1,1)^T$、$\mathbf b=(3,1)^T$，求使 $\Vert\mathbf b-Ax\Vert^2$ 最小的實數 $x$、投影及殘差。因 $Ax=(x,x)^T$，所有擬合值都在直線 $y=x$ 上。
+2. **列式與推導**　正規方程為 $(A^TA)x=A^T\mathbf b$。左側係數是 $1^2+1^2=2$，右側是 $3+1=4$，故 $\hat x=2$。投影為 $A\hat x=(2,2)^T$，殘差為 $\mathbf b-A\hat x=(1,-1)^T$。
+3. **答案檢查**　殘差和 $A$ 的內積為 $1-1=0$；另將目標式展開，$(3-x)^2+(1-x)^2=2(x-2)^2+2$，確在 $x=2$ 唯一取到最小值 2。
 
 ## 易混淆
 

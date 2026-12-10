@@ -4,6 +4,7 @@ topic: la.space.rank
 
 ## 核心觀念
 
+- 把 $m\times n$ 矩陣 $A$ 視為映射 $\mathbb R^n\to\mathbb R^m$：輸入有 $n$ 個座標，輸出有 $m$ 個座標。$\mathcal N(A)$ 收集映到零的輸入，$\mathcal C(A)$ 收集所有可能的輸出。
 - 任意 $m\times n$ 實矩陣 $A$ 決定四個基本子空間（four fundamental subspaces）：**行空間（column space）** $\mathcal{C}(A) \subseteq \mathbb{R}^m$、**零空間（null space）** $\mathcal{N}(A) \subseteq \mathbb{R}^n$、**列空間（row space）** $\mathcal{C}(A^T) \subseteq \mathbb{R}^n$ 與**左零空間（left null space）** $\mathcal{N}(A^T) \subseteq \mathbb{R}^m$。
 - **秩（rank）** $r = \operatorname{rank}(A)$ 等於 $A$ 化為列梯形式（Row Echelon Form，REF）後的主元（pivot）個數；矩陣的**行秩恆等於列秩**，即 $\dim \mathcal{C}(A) = \dim \mathcal{C}(A^T) = r$，且等於 $A$ 化簡後非零列的個數。
 - **秩－零度定理（Rank-Nullity Theorem）**指出對任意 $m\times n$ 實矩陣 $A$（或有限維線性變換 $T: V \to W$），行空間維度（秩）與零空間維度（零度，nullity）之和恆等於行數 $n$（定義域維度）：$\operatorname{rank}(A) + \operatorname{nullity}(A) = n$，其中 $\operatorname{nullity}(A) = n - r$ 恰等於齊次系統 $A\mathbf{x} = \mathbf{0}$ 的**自由變數個數**。
@@ -27,6 +28,12 @@ topic: la.space.rank
     $$\mathcal{N}(A^T A) = \mathcal{N}(A), \qquad \operatorname{rank}(A^T A) = \operatorname{rank}(A A^T) = \operatorname{rank}(A)$$
   - **矩陣加法與分塊擴充**：$\operatorname{rank}(A + B) \le \operatorname{rank}(A) + \operatorname{rank}(B)$；並排矩陣 $\begin{bmatrix} A & B \end{bmatrix}$ 滿足 $\operatorname{rank}(A) \le \operatorname{rank}([A \mid B]) \le \operatorname{rank}(A) + \operatorname{rank}(B)$（若 $B$ 的行皆屬 $\mathcal{C}(A)$ 則秩不變，例如 $[A \mid cA]$ 與 $A$ 同秩）。
   - **寬矩陣（$m < n$，列少行多）**：必有 $r \le m < n$，因此 $\operatorname{nullity}(A) = n - r \ge n - m > 0$，齊次方程 $A\mathbf{x} = \mathbf{0}$ 必定存在**無窮多組非零解**。
+
+### 完整例題
+
+1. **辨認題型**　設 $A=\begin{bmatrix}1&2&3\\2&4&6\end{bmatrix}$，求秩與零空間基底。先消去相依的方程，再以自由變數描述齊次解。
+2. **列式與推導**　第二列減第一列的兩倍得零列，僅有一個主元，所以秩為 1。設 $x_2=s,x_3=t$，由 $x_1+2s+3t=0$ 得 $\mathbf x=s(-2,1,0)^T+t(-3,0,1)^T$。
+3. **答案檢查**　兩個係數向量乘上 $A$ 均得零，且第二、三座標證明它們線性獨立。因此它們是一組零空間基底，零度 $2$ 加秩 $1$ 等於未知數個數 $3$。
 
 ## 易混淆
 

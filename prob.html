@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -423,12 +558,14 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>「誤假設兩事件獨立而跳過條件機率」</strong>：只要 $P(A \mid B) \ne P(A)$，兩事件便不獨立，切忌套用 $P(A \cap B) = P(A)P(B)$；同樣地，若已知兩正機率事件互斥，它們必不獨立，且 $P(A \mid B) = 0$。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="prob.event.conditional-concept" role="tabpanel" aria-labelledby="prob.event.conditional-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>讀 $P(A\mid B)$ 時，先看豎線右側：$B$ 是已知發生的事件；左側的 $A$ 是在這個條件下要計算機率的事件。$A^c$ 表示「$A$ 沒有發生」。</p></li>
 <li><p><strong>條件機率（Conditional Probability）</strong>：設 $A, B$ 為樣本空間 $\Omega$ 中的兩事件且 $P(B) &gt; 0$，在已知事件 $B$ 發生的條件下，事件 $A$ 發生的機率定義為將樣本空間縮減至 $B$ 後 $A \cap B$ 所佔的比例： $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$</p></li>
 <li><p><strong>乘法公式（Multiplication Rule）與鏈鎖法則（Chain Rule）</strong>：由條件機率定義移項立得 $P(A \cap B) = P(A \mid B)P(B) = P(B \mid A)P(A)$，此等式直接連結「正向條件機率 $P(A \mid B)$」與「反向條件機率 $P(B \mid A)$」。雙向等式要求 $P(A),P(B)&gt;0$。對多個事件，若各條件事件的機率皆為正，可推廣為 $P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1)P(A_2 \mid A_1) \cdots P(A_n \mid A_1 \cap \dots \cap A_{n-1})$。</p></li>
 <li><p><strong>全機率公式（Law of Total Probability）</strong>：若事件 $B_1, B_2, \dots, B_k$ 構成樣本空間 $\Omega$ 的一組<strong>分割（partition）</strong>——亦即兩兩互斥（$B_i \cap B_j = \varnothing,\ i \ne j$）、聯集涵蓋全空間（$\bigcup_{i=1}^k B_i = \Omega$）且 $P(B_i) &gt; 0$——則任意事件 $A$ 的機率可按各原因加權展開。</p></li>
 <li><p><strong>貝氏定理（Bayes&#x27; Theorem）</strong>：結合先驗機率（prior probability，$P(B_i)$）與觀察到證據 $A$ 的似然度（likelihood，$P(A \mid B_i)$），在觀察到 $A$ 後計算事件 $B_j$ 的<strong>後驗機率（posterior probability，$P(B_j \mid A)$）</strong>。在醫學篩檢、垃圾郵件過濾（單純貝氏分類器）與多箱抽球問題中為核心工具。</p></li>
 <li><p><strong>互斥事件（Mutually Exclusive）的條件機率</strong>：若 $A$ 與 $B$ 互斥（$A \cap B = \varnothing$）且 $P(B) &gt; 0$，則 $P(A \cap B) = 0$，故 $P(A \mid B) = 0$（已知 $B$ 發生後，$A$ 絕不可能同時發生）。</p></li>
 </ul>
+<figure class="concept-figure"><h5>先沿分支相乘，再加總 B 的兩條路</h5><div class="concept-drawing" role="img" aria-label="起點分成 A，機率 0.20，以及 A 的補事件，機率 0.80。由 A 走到 B 的條件機率是 0.80，由 A 的補事件走到 B 的條件機率是 0.10。對應的 B 補事件條件機率分別是 0.20 和 0.90。"><span class="drawing-line arrow" style="left:15.83%;top:48.89%;width:13.16%;transform:rotate(-44.14deg)"></span><span class="drawing-line arrow" style="left:15.83%;top:51.11%;width:13.16%;transform:rotate(44.14deg)"></span><span class="drawing-line arrow" style="left:49.17%;top:27.22%;width:23.37%;transform:rotate(-18.00deg)"></span><span class="drawing-line arrow" style="left:49.17%;top:27.22%;width:22.91%;transform:rotate(14.04deg)"></span><span class="drawing-line arrow" style="left:49.17%;top:72.78%;width:22.84%;transform:rotate(-13.36deg)"></span><span class="drawing-line arrow" style="left:49.17%;top:72.78%;width:23.37%;transform:rotate(18.00deg)"></span><span class="drawing-label node" style="left:8.33%;top:50.00%">起點</span><span class="drawing-label node" style="left:36.67%;top:27.22%">A 0.20</span><span class="drawing-label node" style="left:36.67%;top:72.78%">Aᶜ 0.80</span><span class="drawing-label node" style="left:85.28%;top:12.78%">B 0.80</span><span class="drawing-label node" style="left:85.28%;top:38.33%">Bᶜ 0.20</span><span class="drawing-label node" style="left:85.28%;top:62.22%">B 0.10</span><span class="drawing-label node" style="left:85.28%;top:87.22%">Bᶜ 0.90</span></div><figcaption>A、B 是事件，上標 c 表補事件。第一層是 P(A) 或 P(Aᶜ)，第二層是在該列第一層事件已發生時的條件機率。B 的總機率為 0.16 + 0.08 = 0.24；已知 B 時，屬於 A 的比例是 0.16/0.24 = 2/3。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p><strong>基本條件機率與雙事件貝氏反推公式</strong>（$P(A) &gt; 0,\ P(B) &gt; 0$）： $$P(B \mid A) = \frac{P(A \cap B)}{P(A)} = \frac{P(A \mid B) P(B)}{P(A)}$$</p></li>
@@ -441,7 +578,13 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>陽性者<strong>實際未患病</strong>機率：$P(I^c \mid T) = 1 - P(I \mid T) = \dfrac{P(T \mid I^c)P(I^c)}{P(T \mid I)P(I) + P(T \mid I^c)P(I^c)}$。</p></li>
 </ul></li>
 <li><p><strong>條件機率下的補事件性質</strong>：在固定條件 $B$ 下，條件機率仍滿足機率公理，故 $P(A^c \mid B) = 1 - P(A \mid B)$（但注意 $P(A \mid B^c)$ 與 $1 - P(A \mid B)$ 一般<strong>不相等</strong>！）。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="prob.event.conditional-history" role="tabpanel" aria-labelledby="prob.event.conditional-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prob.event.conditional-practice" role="tabpanel" aria-labelledby="prob.event.conditional-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<ol start="1">
+<li><p><strong>辨認題型</strong>　設 $A$ 表某類產品，$B$ 表檢測陽性。已知 $P(A)=0.20$、$P(B\mid A)=0.80$、$P(B\mid A^c)=0.10$，求一件陽性產品屬於 $A$ 的機率。題目給出正向條件機率，所求方向相反。</p></li>
+<li><p><strong>列式與推導</strong>　分兩條互斥途徑：$P(A\cap B)=0.20\cdot0.80=0.16$，$P(A^c\cap B)=0.80\cdot0.10=0.08$。因此 $P(B)=0.16+0.08=0.24$，貝氏公式給 $P(A\mid B)=0.16/0.24=2/3$。</p></li>
+<li><p><strong>答案檢查</strong>　按上述比例換成每 100 件的期望數，陽性共 24 件，其中 16 件屬於 $A$，比例同為 $16/24=2/3$。</p></li>
+</ol></div><div class="markdown topic-panel lazy-math" id="prob.event.conditional-history" role="tabpanel" aria-labelledby="prob.event.conditional-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="prob.event.conditional-practice" role="tabpanel" aria-labelledby="prob.event.conditional-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-prob.event.conditional-1" data-solution-id="prob.event.conditional-1">
   <h4>條件機率、全機率公式與貝氏定理</h4>
   <p class="provenance">中興 111 學年 · 題號 I-C5 · 5 分 · <a href="https://histud.nchu.edu.tw:8082/ShowPdf/甲組-基礎數學A">原卷</a></p>
@@ -531,6 +674,7 @@ P(I^c \mid T) &amp;= \frac{P(T \mid I^c) P(I^c)}{P(T)} \\
 <li><p><strong>「不相關（$\text{Cov}(X, Y) = 0$）」與「互相獨立（Independent）」的差別</strong>：獨立必推得不相關（$\text{Cov}(X, Y) = 0$）；但反過來不成立（例如 $X \sim \text{Uniform}(-1, 1),\ Y = X^2$，有 $\text{Cov}(X, Y) = 0$ 卻完全相依）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="prob.random.moments-concept" role="tabpanel" aria-labelledby="prob.random.moments-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>隨機變數 $X$ 將每個試驗結果對應到一個數值。大寫 $X$ 表這個變數，小寫 $x$ 表它的一個可能取值；若 $X$ 的單位為秒，則 $E[X]$ 的單位也是秒，而變異數的單位是秒平方。</p></li>
 <li><p><strong>期望值（Expected Value / Expectation，$E[X]$）</strong>：隨機變數 $X$ 的機率加權平均。在期望值存在的條件下，離散型定義為 $E[X] = \sum_x x \, P(X = x)$；連續型定義為 $E[X] = \int_{-\infty}^{\infty} x \, f_X(x)\,dx$（其中 $f_X(x)$ 為機率密度函式，PDF）。</p></li>
 <li><p><strong>期望值的線性性質（Linearity of Expectation）</strong>：對期望值皆有限的隨機變數 $X_1, X_2, \dots, X_m$ 與常數 $a_1, \dots, a_m, b \in \mathbb{R}$，<strong>無論各隨機變數彼此是否獨立</strong>，皆恆成立： $$E\left[\sum_{i=1}^{m} a_i X_i + b\right] = \sum_{i=1}^{m} a_i E[X_i] + b$$ 此性質在複雜組合計數與隨機演算法分析中極為強大，因為它允許直接拆解相依事件的總期望值而無須計算聯合分布。</p></li>
 <li><p><strong>指示隨機變數（Indicator Random Variable）法</strong>：針對事件 $A$ 定義指示變數 $I_A = 1$（若 $A$ 發生）或 $0$（若 $A$ 不發生），其期望值恰好等於事件機率： $$E[I_A] = P(A)$$ 欲求某個計數型隨機變數 $W$（如隨機圖的邊數、隨機矩陣中可行格子數、排序演算法比較次數）的期望值時，將 $W$ 拆寫成多個指示變數之和 $W = \sum_i I_{A_i}$，再套用期望值線性性質即可迅速得到 $E[W] = \sum_i P(A_i)$。</p></li>
@@ -610,6 +754,7 @@ P(I^c \mid T) &amp;= \frac{P(T \mid I^c) P(I^c)}{P(T)} \\
 <li><p><strong>「兩兩獨立」與「共同獨立」的差別</strong>：擲兩枚公平硬幣，令 $A$ 為第一枚正面、$B$ 為第二枚正面、$C$ 為兩枚結果相同；此時 $A, B, C$ 兩兩獨立（各交集皆為 $\frac{1}{4}$），但 $P(A \cap B \cap C) = \frac{1}{4} \ne \frac{1}{8} = P(A)P(B)P(C)$，故並非共同獨立。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="prob.event.basic-concept" role="tabpanel" aria-labelledby="prob.event.basic-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
+<li><p>用 $P(A)$ 記事件 $A$ 的機率，$A^c$ 表示樣本空間中所有不在 $A$ 的結果。只在有限且各基本結果等可能時，才可直接以「有利結果數除以所有結果數」求機率。</p></li>
 <li><p><strong>樣本空間（Sample Space，$\Omega$）、事件（Event）與機率公理（Kolmogorov Axioms）</strong>：</p>
 <ul>
 <li><p>樣本空間 $\Omega$ 是隨機試驗所有可能基本結果（outcomes）的集合；事件 $A$ 是樣本空間中可賦予機率的子集合。</p></li>

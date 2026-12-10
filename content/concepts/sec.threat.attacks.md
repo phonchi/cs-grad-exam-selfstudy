@@ -8,8 +8,8 @@ topic: sec.threat.attacks
   - **被動式攻擊（Passive Attack）**：僅竊聽或監測傳輸但不改動系統資源或資料，分為**訊息內容洩漏（release of message contents）**與**流量分析（traffic analysis）**；難以偵測，防護重點在於**預防**（如加密與流量填充）。
   - **主動式攻擊（Active Attack）**：篡改資料流或偽造訊息，包含四大類——**偽冒（masquerade）**、**重送（replay）**、**訊息修改（modification of messages）**與**阻斷服務（Denial-of-Service，DoS）**；難以完全杜絕，防護重點在於**偵測與快速復原**並輔以鑑別機制。
 - **中間人攻擊（Man-in-the-Middle，MitM）**：攻擊者主動介入兩個合法通訊端之間，分別向兩端偽裝成對方，建立兩條獨立加密或明文通道（`Alice <-> Attacker <-> Bob`），在雙方毫無察覺下竊聽、竄改或注入訊息。未經身分驗證的金鑰交換（如純 Diffie-Hellman）極易遭受 MitM；根本防護是透過**公開金鑰基礎設施（Public Key Infrastructure，PKI）與數位憑證**驗證公開金鑰所綁定的身分。使用傳輸層安全協定（Transport Layer Security，TLS）時，須驗證伺服器身分；需要用戶端憑證時再採雙向驗證。
-- **重送攻擊（Replay Attack）與防護**：攻擊者攔截先前合法的認證或交易封包，稍後重新送出以冒充合法操作（例如重複扣款）。標準防護技術（Stallings）包含三種機制：**序號（sequence numbers）**、**時間戳記（timestamps，需可接受的時鐘誤差、有效視窗及視窗內的去重）**與**挑戰－回應式一次性隨機數（challenge-response nonce）**；應用層交易則另搭配交易**冪等鍵（idempotency key）**。
-- **分散式阻斷服務攻擊（Distributed Denial-of-Service，DDoS）**：攻擊流量來自多個來源，例如殭屍網路（botnet）或反射流量（如 TCP SYN flood、UDP flood、HTTP flood）耗盡頻寬或伺服器資源，破壞**可用性（Availability）**。防護包含內容傳遞網路（CDN）流量清洗、SYN cookies、速率限制（rate limiting）與網頁應用程式防火牆（Web Application Firewall，WAF）。
+- **重送攻擊（Replay Attack）與防護**：先前合法的請求再度到達時，若系統無法辨別是否已處理，可能重複扣款等。可將**序號（sequence number）**或**一次性挑戰值（nonce）**綁進要鑑別的訊息，讓接收者驗證並拒絕重複值。使用**時間戳記（timestamp）**時，還要設定允許的時間差並在有效視窗內去重。交易也可使用**冪等鍵（idempotency key）**，同一筆交易重試時回傳既有結果，避免再次執行。
+- **分散式阻斷服務攻擊（Distributed Denial-of-Service，DDoS）**：流量來自多個來源，可能耗盡對外頻寬、傳輸層連線資源或應用層處理能力，破壞可用性（Availability）。防護依受影響資源選擇，例如內容傳遞網路（Content Delivery Network，CDN）協助清洗大量流量，連線層減少未完成交握占用的狀態，應用層輔以速率限制和網頁應用程式防火牆（Web Application Firewall，WAF）。
 - **社交工程（Social Engineering）與惡意程式（Malware）分類**：
   - **網路釣魚（Phishing）**：屬於社交工程，利用人性心理（信任、好奇心、急迫感、恐懼）誘騙受害者交出憑證或開啟惡意附件，而非單純依賴技術漏洞；**多因子驗證（Multi-Factor Authentication，MFA）**可大幅降低密碼外洩後的帳號淪陷風險。
   - **惡意程式常見類型**：
@@ -19,7 +19,7 @@ topic: sec.threat.attacks
 
 ## 必背公式與結論
 
-- 常見攻擊類型、受損安全目標與標準防禦對照表：
+- 常見攻擊類型、受損安全目標與防護對照。競爭條件中的 TOCTOU（Time of Check to Time of Use）指資料在「檢查」與「使用」之間可能改變。HSTS（HTTP Strict Transport Security）是要求瀏覽器日後使用 HTTPS 的安全政策，其中 HTTPS 是透過 TLS 保護的 HTTP。動態 ARP 檢測會檢查位址解析協定（Address Resolution Protocol，ARP）的位址對應是否合法。
 
 | 攻擊類型 | 屬性 | 主要破壞之安全目標 | 核心防護措施 |
 | :--- | :---: | :--- | :--- |
@@ -27,7 +27,7 @@ topic: sec.threat.attacks
 | 重送攻擊（Replay） | 主動 | 鑑別性、完整性 | 一次性隨機數（nonce）、時間戳記、序號、交易冪等鍵 |
 | DoS / DDoS | 主動 | **可用性** | CDN 清洗、SYN cookies、WAF、速率限制、備援擴容 |
 | 利用競爭條件（Race Condition / TOCTOU） | 主動 | 完整性（超賣／重複核銷） | 資料庫原子更新、悲觀／樂觀鎖、交易隔離 |
-| 網路釣魚（Phishing） | 社交工程 | 機密性、鑑別性 | 安全意識教育、多因子驗證（MFA）、郵件驗證（SPF/DKIM/DMARC） |
+| 網路釣魚（Phishing） | 社交工程 | 機密性、鑑別性 | 安全意識教育、多因子驗證（MFA）、寄件網域鑑別與郵件政策 |
 | 隱形病毒（Stealth Virus） | 惡意程式 | 系統完整性 | 離線掃描、行為偵測、安全開機（Secure Boot） |
 | 邏輯炸彈（Logic Bomb） | 惡意程式 | 完整性、可用性 | 程式碼審查、最小權限原則、變更管理與稽核 |
 | 勒索軟體／蠕蟲（如 WannaCry） | 惡意程式 | 可用性、機密性 | 離線異地備份、及時修補軟體漏洞、網路分段 |
@@ -43,7 +43,7 @@ topic: sec.threat.attacks
 
 ## 考前速查
 
-- **簡答定義中間人攻擊（MitM）並繪製示意圖**　畫出 `Alice <===(K1)===> 攻擊者 <===(K2)===> Bob` 雙通道結構圖（不可只畫旁路偷聽），寫明攻擊者同時向兩端冒充對方、攔截解密再重加密轉發，並補上未鑑別 Diffie-Hellman 的風險與 PKI 憑證／TLS 防護。
-- **情境題：高並發線上購物交易的安全威脅與防護**　依層次條列五大威脅與一一對應之防禦：(1) DDoS 與搶購機器人（CDN、SYN cookies、WAF、速率限制、排隊與驗證）；(2) 重送攻擊（改變交易狀態的請求停用 TLS 0-RTT，另以應用層冪等鍵防止重複執行）；(3) MitM 與金額竄改（驗證 HTTPS 憑證、啟用 HSTS，伺服器端重算價格並驗證交易授權）；(4) 高並發競爭條件超賣（原子更新與鎖定）；(5) 注入與身分劫持（參數化查詢、輸出編碼、CSRF token）。
+- **辨識中間人攻擊（MitM）與鑑別防護**　檢查兩端是否驗證金鑰或憑證所綁定的身分。加密通道仍須確認另一端確實是預期對象。採用傳輸層安全協定（TLS）時，依用途驗證憑證信任鏈與預期的伺服器身分，必要時再鑑別用戶端。
+- **情境題：高並發線上購物交易的安全威脅與防護**　流量暴增時可使用上游流量清洗、速率限制與排隊。可重試的交易加上冪等鍵，改變交易狀態的請求避免使用 TLS 交握尚未完成的早期資料（0-RTT，Zero Round-Trip Time）。交易應驗證伺服器憑證，價格在伺服器端重算並驗證交易授權。防超賣使用原子更新或交易鎖定。以參數化查詢處理注入風險，以輸出編碼避免網站執行不可信內容。防跨站請求偽造（Cross-Site Request Forgery，CSRF）可驗證跨站請求偽造防護權杖。
 - **惡意程式名詞辨識（Stealth Virus、Logic Bomb、WannaCry）**　看到「修改系統偵測機制躲避偵測」填 **stealth virus**；看到「條件觸發潛伏惡意碼」填 **logic bomb**；看到 **WannaCry** 立即聯想 **ransomware（勒索軟體）** 結合 **worm（蠕蟲）**。
 - **複選判斷防重送技術、釣魚／社交工程、MFA 與 DDoS／DDNS**　防重送可用經驗證的一次性 nonce 或序號，或結合有效視窗與去重的時間戳記；釣魚屬利用人性心理的社交工程；MFA 結合至少兩種不同因子（所知、所有、生物特徵）；DDoS 與 DDNS 務必分清「攻擊」與「動態域名更新服務」。

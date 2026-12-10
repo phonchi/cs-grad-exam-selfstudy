@@ -4,6 +4,7 @@ topic: dm.logic.prop
 
 ## 核心觀念
 
+- 命題變數 $p,q$ 的值各為真或假。真值表枚舉所有賦值；若有 $n$ 個可自由取值的命題變數，共有 $2^n$ 列。
 - **命題邏輯（propositional logic）**以基本邏輯連接詞（否定 $\neg$、合取 $\land$、析取 $\lor$、條件／蘊含 $\to$、雙條件 $\leftrightarrow$）組合命題變數；條件命題 $p \to q$ 僅在「前件 $p$ 為真且後件 $q$ 為假」時為假，邏輯等價於 $\neg p \lor q$ 及其**逆否命題（contrapositive）** $\neg q \to \neg p$。
 - **恆真式（tautology）**在所有真值賦值下皆為真；**矛盾式（contradiction）**皆為假；**可滿足式（satisfiable）**至少存在一組賦值使其為真。欲證明論證有效（$P_1 \land \dots \land P_k \models Q$），等價於證明 $(P_1 \land \dots \land P_k) \land \neg Q$ 為不可滿足（矛盾），這正是**歸謬法（反證法）與消解法（resolution）**的理論基礎。
 - **述詞邏輯（predicate logic）**引入全稱量詞 $\forall$（對所有）與存在量詞 $\exists$（存在至少一個），其真假嚴格取決於所指定的**論域（domain of discourse）**（如實數 $\mathbb{R}$、整數 $\mathbb{Z}$、正整數 $\mathbb{Z}^+$）；翻譯受限量詞常用下列形式：**全稱量詞 $\forall x$ 搭配蘊含 $\to$**（限制條件），**存在量詞 $\exists x$ 搭配合取 $\land$**（同時滿足兩性質）。
@@ -29,6 +30,12 @@ topic: dm.logic.prop
   - 假言三段論：$p \to q,\; q \to r \vdash p \to r$；析取三段論：$p \lor q,\; \neg p \vdash q$。
   - **消解律（Resolution）**：從子句 $(p \lor q)$ 與 $(\neg p \lor r)$ 推得 $(q \lor r)$；做命題消解反證時，先將所有前提與**否定結論 $\neg C$** 全數化為合取範式（Conjunctive Normal Form，CNF）子句集，反覆配對消去互補文字直到推導出**空子句（$\square$ / 矛盾）**即得證。
 - **計算滿足賦值個數**　含 $n$ 個命題變數共有 $2^n$ 組賦值；若公式為析取 $C_1 \lor C_2 \lor \dots$ 或其否定較簡單，利用排容原理或「總數 $2^n$ 減去使公式為**假**的賦值數」最不易遺漏（例如求 $A \to B$ 的滿足賦值數，直接扣掉 $A$ 為真且 $B$ 為假的賦值數）。
+
+### 完整例題
+
+1. **辨認題型**　求 $\neg(p\to q)$ 的析取或合取表示。這是命題等價題，可先消去蘊含符號。
+2. **列式與推導**　由 $p\to q\equiv\neg p\lor q$ 與德摩根律，$\neg(p\to q)\equiv\neg(\neg p\lor q)\equiv p\land\neg q$。
+3. **答案檢查**　答案為 $p\land\neg q$。按 $(p,q)$ 為（真,真）、（真,假）、（假,真）、（假,假）的順序，兩個式子的真值都是假、真、假、假。
 
 ## 易混淆
 

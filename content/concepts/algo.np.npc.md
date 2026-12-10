@@ -4,6 +4,7 @@ topic: algo.np.npc
 
 ## 核心觀念
 
+- 時間界中的輸入長度是編碼所用的位元數。例如正整數 $N$ 的二進位表示需要 $\lfloor\log_2 N\rfloor+1$ 位；做 $N$ 步可能已對位元長度呈指數成長。
 - 複雜度類別主要針對**決策問題（decision problem，答案為 Yes／No）**定義：多項式時間（Polynomial Time，$\mathbf{P}$）是存在確定性圖靈機在輸入長度的多項式時間內可解的決策問題集合；非確定性多項式時間（Nondeterministic Polynomial Time，$\mathbf{NP}$）是存在多項式時間**驗證器（verifier）**，使輸入為 Yes 若且唯若存在一份多項式長度且可通過驗證的憑證的決策問題集合，顯然 $\mathbf{P} \subseteq \mathbf{NP}$。
 - 多項式時間歸約（polynomial-time Karp reduction）記為 $A \le_P B$，指存在多項式時間可計算函數 $f$，使對任意輸入 $x$ 皆有 $x \in A \iff f(x) \in B$；直覺上代表「$A$ 不比 $B$ 難」（或「$B$ 至少跟 $A$ 一樣難」）。
 - **非確定性多項式時間困難（NP-hard，亦稱 NP 難）**問題 $H$ 滿足：對所有 $L \in \mathbf{NP}$ 皆有 $L \le_P H$；NP 難問題**不必屬於 $\mathbf{NP}$**（例如停機問題既不可判定，也是 NP 難）。**NP 完全（NP-Complete，NPC）**問題則是同時滿足 (1) 屬於 $\mathbf{NP}$ 且 (2) 為 NP 難的決策問題，代表 $\mathbf{NP}$ 中最難的一群問題。
@@ -24,6 +25,12 @@ topic: algo.np.npc
 | NP 難但非 $\mathbf{NP}$ | 停機問題（Halting Problem，不可判定） |
 
 - $\mathbf{coNP}$ 與歸約性質：$\mathbf{coNP}$ 為補問題屬於 $\mathbf{NP}$ 的集合；若存在某個 NP 完全問題屬於 $\mathbf{coNP}$，則 $\mathbf{NP} = \mathbf{coNP}$。若 $A \le_P B$ 且轉換時間為 $O(n^k)$、解 $B$ 時間為 $T_B(m)$，則解 $A$ 的總時間為 $O(n^k) + T_B(O(n^k))$（線性歸約且輸出大小 $O(n)$ 時，解 $A$ 時間為 $O(n) + T_B(O(n))$）。
+
+### 完整例題
+
+1. **辨認題型**　已知 CLIQUE 為 NP 完全問題。證明 INDEPENDENT SET（簡單無向圖是否有至少 $k$ 個兩兩不相鄰的頂點）也是 NP 完全。需要同時證明可驗證性與 NP 困難性。
+2. **列式與推導**　證書是 $k$ 個相異頂點，檢查每一對之間都沒有邊即可在多項式時間驗證。將 CLIQUE 實例 $(G,k)$ 轉成 $(\overline G,k)$。$\overline G$ 保留 $G$ 的頂點集合 $V$，對每對相異頂點互換有邊與無邊。使用相鄰矩陣逐對建構，共需 $O(\lvert V\rvert^2)$ 時間。
+3. **答案檢查**　同一組頂點在 $G$ 中兩兩相鄰，當且僅當在 $\overline G$ 中兩兩不相鄰。故 Yes 與 No 皆被保留，得到由 CLIQUE 到目標問題的多項式歸約；配合證書可知目標問題是 NP 完全。
 
 ## 易混淆
 

@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -426,16 +561,17 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>公開金鑰密碼學（Public-Key Cryptography / 非對稱式加密，Stallings 第 9 章）</strong>：每個使用者擁有一對數學上相關的金鑰——對外公開的<strong>公開金鑰（public key，$PU$）</strong>與嚴格保密的<strong>私密金鑰（private key，$PR$）</strong>。公開金鑰加密的設計目標是讓任何人都能以公開金鑰加密，而只有持有對應私密金鑰的人能有效率地解密。RSA 是常見的陷門運算例子。</p></li>
 <li><p><strong>公開金鑰的兩大基本應用方向</strong>：</p>
 <ol start="1">
-<li><p><strong>確保機密性（Confidentiality）</strong>：傳送者以<strong>接收者的公開金鑰（$PU_B$）</strong>加密明文，僅持有對應<strong>私密金鑰（$PR_B$）</strong>的接收者能解密。</p></li>
+<li><p><strong>確保機密性（Confidentiality）</strong>：設 Alice 要傳送訊息給 Bob，下標 $B$ 代表 Bob。Alice 用經確認屬於 Bob 的公開金鑰 $PU_B$ 加密，Bob 用對應的私密金鑰 $PR_B$ 解密。</p></li>
 <li><p><strong>確保鑑別性、完整性與不可否認性（數位簽章，Digital Signature）</strong>：傳送者用自己的私密金鑰依簽章方案產生簽章。接收者用經驗證的傳送者公開金鑰、訊息與簽章執行驗證。私密金鑰若受到妥善保護，簽章可支援來源不可否認性。</p></li>
 </ol></li>
-<li><p><strong>RSA（Rivest–Shamir–Adleman）演算法與正確性基礎</strong>：RSA 是最具代表性的公開金鑰演算法，分解 RSA 模數足以推得私密金鑰。目前未證明一般 RSA 反演與分解模數等價。解密還原的正確性可用<strong>歐拉定理（Euler&#x27;s Theorem）</strong>（當 $\gcd(M, n) = 1$ 時 $M^{\phi(n)} \equiv 1 \pmod n$）與中國餘數定理（Chinese Remainder Theorem，CRT，處理 $\gcd(M, n) &gt; 1$ 之邊界情形）。</p></li>
+<li><p><strong>RSA（Rivest–Shamir–Adleman）演算法與正確性基礎</strong>：以整數 $M$ 表示訊息，並在模數 $n$ 下運算。$\gcd(M,n)$ 為最大公因數，$\phi(n)$ 為與 $n$ 互質的剩餘類個數。若 $\gcd(M,n)=1$，可用歐拉定理（Euler&#x27;s Theorem）得到 $M^{\phi(n)}\equiv 1\pmod n$。要涵蓋與 $n$ 不互質的訊息，則分別在兩個質因數的模數下驗證，再用中國餘數定理（Chinese Remainder Theorem，CRT）合併。</p></li>
 <li><p><strong>非對稱加密 vs 對稱加密的安全性與效能</strong>：</p>
 <ul>
 <li><p><strong>非對稱加密並非本質上比對稱加密更安全</strong>：密碼系統的強度取決於金鑰長度與抵抗密碼分析的能力（例如 128 位元進階加密標準 AES 的安全性約相當於 3072 位元 RSA）。</p></li>
 <li><p><strong>運算速度懸殊</strong>：常見非對稱方案的公開金鑰運算（如大整數模冪或橢圓曲線純量乘法）通常比大量資料的對稱式加密耗費更多運算，因此實務上<strong>不會</strong>以非對稱加密取代對稱加密，而是採<strong>混合式密碼系統（hybrid cryptosystem）</strong>——以對稱式金鑰加密大量資料本體，以非對稱式加密保護並交換對稱工作階段金鑰（session key）與執行數位簽章。</p></li>
 </ul></li>
 </ul>
+<figure class="concept-figure"><h5>加密與簽章各用誰的金鑰？</h5><table class="concept-grid"><thead><tr><th scope="col">目的</th><th scope="col">送出端使用的金鑰</th><th scope="col">收到端使用的金鑰</th></tr></thead><tbody><tr><th scope="row">加密保密</th><td>收件者的公鑰 → 加密</td><td>收件者的私鑰 → 解密</td></tr><tr><th scope="row">數位簽章</th><td>簽署者的私鑰 → 簽署</td><td>簽署者的公鑰 → 驗章</td></tr></tbody></table><figcaption>例如 Alice 傳資料給 Bob。要讓 Bob 解密，用 Bob 的加密公鑰；要讓 Bob 驗證 Alice 的簽章，用 Alice 的簽章私鑰簽署，並由 Bob 用 Alice 的簽章公鑰驗證。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p><strong>RSA 金鑰產生與加解密完整公式（Stallings 第 9 章）</strong>：</p>
@@ -443,8 +579,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>選取兩個相異大質數 $p, q$，計算模數與歐拉函數： $$n = p \cdot q, \qquad \phi(n) = (p - 1)(q - 1)$$</p></li>
 <li><p>選取公開指數 $e$，滿足 $1 &lt; e &lt; \phi(n)$ 且 $\gcd\big(e, \phi(n)\big) = 1$。</p></li>
 <li><p>以擴展歐幾里得演算法求私密指數 $d$（$e$ 在模 $\phi(n)$ 下的乘法反元素）： $$e \cdot d \equiv 1 \pmod{\phi(n)}$$</p></li>
-<li><p><strong>公開金鑰</strong> $PU = \{e, n\}$，<strong>私密金鑰</strong> $PR = \{d, n\}$（$p,q,\phi(n)$ 須保密，實作可將 $p,q$ 保存在私密金鑰中以加速運算）。</p></li>
-<li><p><strong>原始 RSA 運算</strong>（對整數代表值 $0\le M&lt;n$。實際加密應使用 RSA-OAEP 等完整方案）：</p>
+<li><p><strong>公開金鑰</strong>包含模數和公開指數 $(n,e)$，<strong>私密金鑰</strong>包含模數和私密指數 $(n,d)$。$p,q,d,\phi(n)$ 均須保護，實作可在私密金鑰中保存 $p,q$ 以加速運算。</p></li>
+<li><p><strong>原始 RSA 運算。</strong> $M$ 為明文代表值，$C$ 為密文代表值，兩者均為 $0$ 到 $n-1$ 的整數。實際加密應使用完整方案，例如使用最適非對稱加密填充（Optimal Asymmetric Encryption Padding，OAEP）的 RSAES-OAEP。</p>
 <ul>
 <li><p>加密：$C = M^e \bmod n$</p></li>
 <li><p>解密：$M = C^d \bmod n$</p></li>
@@ -454,7 +590,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>因 $ed \equiv 1 \pmod{\phi(n)}$，存在整數 $k \ge 1$ 使 $ed = k\phi(n) + 1$。</p></li>
 <li><p>若 $\gcd(M, n) = 1$：由歐拉定理 $M^{\phi(n)} \equiv 1 \pmod n$，得 $$C^d \equiv (M^e)^d = M^{ed} = M^{k\phi(n) + 1} = \big(M^{\phi(n)}\big)^k \cdot M \equiv 1^k \cdot M = M \pmod n$$</p></li>
-<li><p>若 $\gcd(M, n) &gt; 1$（例如 $p \mid M$ 且 $q \nmid M$）：分別在模 $p$（$M^{ed} \equiv 0 \equiv M \pmod p$）與模 $q$（由費馬小定理 $M^{q-1} \equiv 1 \pmod q$ 得 $M^{k(p-1)(q-1)+1} \equiv M \pmod q$）皆同餘，由中國餘數定理結合 $p \ne q$ 即得 $M^{ed} \equiv M \pmod{pq}$。</p></li>
+<li><p>若 $\gcd(M,n)&gt;1$，對 $r=p$ 和 $r=q$ 分別驗證。$r\mid M$ 表示 $r$ 整除 $M$，此時 $M^{ed}$ 與 $M$ 皆為 $0\bmod r$。若 $r\nmid M$，費馬小定理給出 $M^{r-1}\equiv 1\pmod r$。由於 $ed-1=k(p-1)(q-1)$ 是 $r-1$ 的倍數，仍有 $M^{ed}\equiv M\pmod r$。最後以中國餘數定理得到 $M^{ed}\equiv M\pmod{pq}$。這也涵蓋 $M=0$。</p></li>
 </ul></li>
 <li><p>常見非對稱與對稱演算法快速辨識：</p>
 <ul>
@@ -511,8 +647,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="sec.threat.attacks-quick-tab" role="tab" aria-selected="true" aria-controls="sec.threat.attacks-quick" tabindex="0">速查</button><button type="button" class="btn" id="sec.threat.attacks-concept-tab" role="tab" aria-selected="false" aria-controls="sec.threat.attacks-concept" tabindex="-1">概念</button><button type="button" class="btn" id="sec.threat.attacks-history-tab" role="tab" aria-selected="false" aria-controls="sec.threat.attacks-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="sec.threat.attacks-practice-tab" role="tab" aria-selected="false" aria-controls="sec.threat.attacks-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="sec.threat.attacks-quick" role="tabpanel" aria-labelledby="sec.threat.attacks-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>簡答定義中間人攻擊（MitM）並繪製示意圖</strong>　畫出 <code>Alice &lt;===(K1)===&gt; 攻擊者 &lt;===(K2)===&gt; Bob</code> 雙通道結構圖（不可只畫旁路偷聽），寫明攻擊者同時向兩端冒充對方、攔截解密再重加密轉發，並補上未鑑別 Diffie-Hellman 的風險與 PKI 憑證／TLS 防護。</p></li>
-<li><p><strong>情境題：高並發線上購物交易的安全威脅與防護</strong>　依層次條列五大威脅與一一對應之防禦：(1) DDoS 與搶購機器人（CDN、SYN cookies、WAF、速率限制、排隊與驗證）；(2) 重送攻擊（改變交易狀態的請求停用 TLS 0-RTT，另以應用層冪等鍵防止重複執行）；(3) MitM 與金額竄改（驗證 HTTPS 憑證、啟用 HSTS，伺服器端重算價格並驗證交易授權）；(4) 高並發競爭條件超賣（原子更新與鎖定）；(5) 注入與身分劫持（參數化查詢、輸出編碼、CSRF token）。</p></li>
+<li><p><strong>辨識中間人攻擊（MitM）與鑑別防護</strong>　檢查兩端是否驗證金鑰或憑證所綁定的身分。加密通道仍須確認另一端確實是預期對象。採用傳輸層安全協定（TLS）時，依用途驗證憑證信任鏈與預期的伺服器身分，必要時再鑑別用戶端。</p></li>
+<li><p><strong>情境題：高並發線上購物交易的安全威脅與防護</strong>　流量暴增時可使用上游流量清洗、速率限制與排隊。可重試的交易加上冪等鍵，改變交易狀態的請求避免使用 TLS 交握尚未完成的早期資料（0-RTT，Zero Round-Trip Time）。交易應驗證伺服器憑證，價格在伺服器端重算並驗證交易授權。防超賣使用原子更新或交易鎖定。以參數化查詢處理注入風險，以輸出編碼避免網站執行不可信內容。防跨站請求偽造（Cross-Site Request Forgery，CSRF）可驗證跨站請求偽造防護權杖。</p></li>
 <li><p><strong>惡意程式名詞辨識（Stealth Virus、Logic Bomb、WannaCry）</strong>　看到「修改系統偵測機制躲避偵測」填 <strong>stealth virus</strong>；看到「條件觸發潛伏惡意碼」填 <strong>logic bomb</strong>；看到 <strong>WannaCry</strong> 立即聯想 <strong>ransomware（勒索軟體）</strong> 結合 <strong>worm（蠕蟲）</strong>。</p></li>
 <li><p><strong>複選判斷防重送技術、釣魚／社交工程、MFA 與 DDoS／DDNS</strong>　防重送可用經驗證的一次性 nonce 或序號，或結合有效視窗與去重的時間戳記；釣魚屬利用人性心理的社交工程；MFA 結合至少兩種不同因子（所知、所有、生物特徵）；DDoS 與 DDNS 務必分清「攻擊」與「動態域名更新服務」。</p></li>
 </ul>
@@ -530,8 +666,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>主動式攻擊（Active Attack）</strong>：篡改資料流或偽造訊息，包含四大類——<strong>偽冒（masquerade）</strong>、<strong>重送（replay）</strong>、<strong>訊息修改（modification of messages）</strong>與<strong>阻斷服務（Denial-of-Service，DoS）</strong>；難以完全杜絕，防護重點在於<strong>偵測與快速復原</strong>並輔以鑑別機制。</p></li>
 </ul></li>
 <li><p><strong>中間人攻擊（Man-in-the-Middle，MitM）</strong>：攻擊者主動介入兩個合法通訊端之間，分別向兩端偽裝成對方，建立兩條獨立加密或明文通道（<code>Alice &lt;-&gt; Attacker &lt;-&gt; Bob</code>），在雙方毫無察覺下竊聽、竄改或注入訊息。未經身分驗證的金鑰交換（如純 Diffie-Hellman）極易遭受 MitM；根本防護是透過<strong>公開金鑰基礎設施（Public Key Infrastructure，PKI）與數位憑證</strong>驗證公開金鑰所綁定的身分。使用傳輸層安全協定（Transport Layer Security，TLS）時，須驗證伺服器身分；需要用戶端憑證時再採雙向驗證。</p></li>
-<li><p><strong>重送攻擊（Replay Attack）與防護</strong>：攻擊者攔截先前合法的認證或交易封包，稍後重新送出以冒充合法操作（例如重複扣款）。標準防護技術（Stallings）包含三種機制：<strong>序號（sequence numbers）</strong>、<strong>時間戳記（timestamps，需可接受的時鐘誤差、有效視窗及視窗內的去重）</strong>與<strong>挑戰－回應式一次性隨機數（challenge-response nonce）</strong>；應用層交易則另搭配交易<strong>冪等鍵（idempotency key）</strong>。</p></li>
-<li><p><strong>分散式阻斷服務攻擊（Distributed Denial-of-Service，DDoS）</strong>：攻擊流量來自多個來源，例如殭屍網路（botnet）或反射流量（如 TCP SYN flood、UDP flood、HTTP flood）耗盡頻寬或伺服器資源，破壞<strong>可用性（Availability）</strong>。防護包含內容傳遞網路（CDN）流量清洗、SYN cookies、速率限制（rate limiting）與網頁應用程式防火牆（Web Application Firewall，WAF）。</p></li>
+<li><p><strong>重送攻擊（Replay Attack）與防護</strong>：先前合法的請求再度到達時，若系統無法辨別是否已處理，可能重複扣款等。可將<strong>序號（sequence number）</strong>或<strong>一次性挑戰值（nonce）</strong>綁進要鑑別的訊息，讓接收者驗證並拒絕重複值。使用<strong>時間戳記（timestamp）</strong>時，還要設定允許的時間差並在有效視窗內去重。交易也可使用<strong>冪等鍵（idempotency key）</strong>，同一筆交易重試時回傳既有結果，避免再次執行。</p></li>
+<li><p><strong>分散式阻斷服務攻擊（Distributed Denial-of-Service，DDoS）</strong>：流量來自多個來源，可能耗盡對外頻寬、傳輸層連線資源或應用層處理能力，破壞可用性（Availability）。防護依受影響資源選擇，例如內容傳遞網路（Content Delivery Network，CDN）協助清洗大量流量，連線層減少未完成交握占用的狀態，應用層輔以速率限制和網頁應用程式防火牆（Web Application Firewall，WAF）。</p></li>
 <li><p><strong>社交工程（Social Engineering）與惡意程式（Malware）分類</strong>：</p>
 <ul>
 <li><p><strong>網路釣魚（Phishing）</strong>：屬於社交工程，利用人性心理（信任、好奇心、急迫感、恐懼）誘騙受害者交出憑證或開啟惡意附件，而非單純依賴技術漏洞；<strong>多因子驗證（Multi-Factor Authentication，MFA）</strong>可大幅降低密碼外洩後的帳號淪陷風險。</p></li>
@@ -545,9 +681,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>常見攻擊類型、受損安全目標與標準防禦對照表：</p></li>
+<li><p>常見攻擊類型、受損安全目標與防護對照。競爭條件中的 TOCTOU（Time of Check to Time of Use）指資料在「檢查」與「使用」之間可能改變。HSTS（HTTP Strict Transport Security）是要求瀏覽器日後使用 HTTPS 的安全政策，其中 HTTPS 是透過 TLS 保護的 HTTP。動態 ARP 檢測會檢查位址解析協定（Address Resolution Protocol，ARP）的位址對應是否合法。</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">攻擊類型</th><th scope="col">屬性</th><th scope="col">主要破壞之安全目標</th><th scope="col">核心防護措施</th></tr></thead><tbody><tr><td>中間人攻擊（MitM）</td><td>主動</td><td>機密性、完整性</td><td>PKI 數位憑證、TLS、HSTS、雙向鑑別、動態 ARP 檢測（區域網路防護）</td></tr><tr><td>重送攻擊（Replay）</td><td>主動</td><td>鑑別性、完整性</td><td>一次性隨機數（nonce）、時間戳記、序號、交易冪等鍵</td></tr><tr><td>DoS / DDoS</td><td>主動</td><td><strong>可用性</strong></td><td>CDN 清洗、SYN cookies、WAF、速率限制、備援擴容</td></tr><tr><td>利用競爭條件（Race Condition / TOCTOU）</td><td>主動</td><td>完整性（超賣／重複核銷）</td><td>資料庫原子更新、悲觀／樂觀鎖、交易隔離</td></tr><tr><td>網路釣魚（Phishing）</td><td>社交工程</td><td>機密性、鑑別性</td><td>安全意識教育、多因子驗證（MFA）、郵件驗證（SPF/DKIM/DMARC）</td></tr><tr><td>隱形病毒（Stealth Virus）</td><td>惡意程式</td><td>系統完整性</td><td>離線掃描、行為偵測、安全開機（Secure Boot）</td></tr><tr><td>邏輯炸彈（Logic Bomb）</td><td>惡意程式</td><td>完整性、可用性</td><td>程式碼審查、最小權限原則、變更管理與稽核</td></tr><tr><td>勒索軟體／蠕蟲（如 WannaCry）</td><td>惡意程式</td><td>可用性、機密性</td><td>離線異地備份、及時修補軟體漏洞、網路分段</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">攻擊類型</th><th scope="col">屬性</th><th scope="col">主要破壞之安全目標</th><th scope="col">核心防護措施</th></tr></thead><tbody><tr><td>中間人攻擊（MitM）</td><td>主動</td><td>機密性、完整性</td><td>PKI 數位憑證、TLS、HSTS、雙向鑑別、動態 ARP 檢測（區域網路防護）</td></tr><tr><td>重送攻擊（Replay）</td><td>主動</td><td>鑑別性、完整性</td><td>一次性隨機數（nonce）、時間戳記、序號、交易冪等鍵</td></tr><tr><td>DoS / DDoS</td><td>主動</td><td><strong>可用性</strong></td><td>CDN 清洗、SYN cookies、WAF、速率限制、備援擴容</td></tr><tr><td>利用競爭條件（Race Condition / TOCTOU）</td><td>主動</td><td>完整性（超賣／重複核銷）</td><td>資料庫原子更新、悲觀／樂觀鎖、交易隔離</td></tr><tr><td>網路釣魚（Phishing）</td><td>社交工程</td><td>機密性、鑑別性</td><td>安全意識教育、多因子驗證（MFA）、寄件網域鑑別與郵件政策</td></tr><tr><td>隱形病毒（Stealth Virus）</td><td>惡意程式</td><td>系統完整性</td><td>離線掃描、行為偵測、安全開機（Secure Boot）</td></tr><tr><td>邏輯炸彈（Logic Bomb）</td><td>惡意程式</td><td>完整性、可用性</td><td>程式碼審查、最小權限原則、變更管理與稽核</td></tr><tr><td>勒索軟體／蠕蟲（如 WannaCry）</td><td>惡意程式</td><td>可用性、機密性</td><td>離線異地備份、及時修補軟體漏洞、網路分段</td></tr></tbody></table></div>
 <ul>
 <li><p><strong>動態網域名稱系統（Dynamic DNS，DDNS）與 DDoS 辨識</strong>：兩者名稱縮寫近似但完全無關——<strong>DDoS</strong> 是分散式阻斷服務攻擊；<strong>DDNS</strong> 則是當主機的網際網路協定（IP）位址動態變動時，能自動即時更新網域名稱系統（DNS）紀錄以維持固定網域名稱指向最新 IP 的網路服務機制。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="sec.threat.attacks-history" role="tabpanel" aria-labelledby="sec.threat.attacks-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="sec.threat.attacks-practice" role="tabpanel" aria-labelledby="sec.threat.attacks-practice-tab" tabindex="0" hidden>
@@ -679,7 +815,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="sec.crypto.symmetric-quick-tab" role="tab" aria-selected="true" aria-controls="sec.crypto.symmetric-quick" tabindex="0">速查</button><button type="button" class="btn" id="sec.crypto.symmetric-concept-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.symmetric-concept" tabindex="-1">概念</button><button type="button" class="btn" id="sec.crypto.symmetric-history-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.symmetric-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="sec.crypto.symmetric-practice-tab" role="tab" aria-selected="false" aria-controls="sec.crypto.symmetric-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="sec.crypto.symmetric-quick" role="tabpanel" aria-labelledby="sec.crypto.symmetric-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>凱撒密碼手算加解密</strong>　先寫出字母與數字對照表（<code>A=0, B=1, ..., Z=25</code>），加密做 $(P + k) \bmod 26$，解密做 $(C - k) \bmod 26$（結果取 $0$ 至 $25$ 的餘數），最後檢查還原結果是否為有意義英文單字。</p></li>
+<li><p><strong>凱撒密碼手算加解密</strong>　先寫出字母與數字對照表（<code>A=0, B=1, ..., Z=25</code>）。把明文、密文字母的編碼記為 $P,C$，位移金鑰記為 $k$。加密算 $(P+k)\bmod 26$，解密算 $(C-k)\bmod 26$，結果一律取 $0$ 到 $25$ 的餘數。將結果代回反向運算，核對是否還原輸入。</p></li>
 <li><p><strong>分塊移位密碼加密（如給定區塊大小 $5$ 與 $\sigma$）</strong>　第一步先去除明文空白並數總字母數；第二步切分長度為 $m$ 的區塊，末塊不足處補題目指定字元（如 <code>X</code>）；第三步依置換 $\sigma$ 逐塊重排並列出區塊對照表；第四步用 $\sigma^{-1}$ 反向還原驗算。</p></li>
 <li><p><strong>快速記憶題：AES 金鑰長度、對稱演算法辨認與計算成本比較</strong>　AES 金鑰長度固定背 <strong>$128$、$192$、$256$ 位元</strong>（區塊固定 $128$ 位元）；辨認「何者不是對稱演算法」時直接找 RSA、Diffie-Hellman、ElGamal、DSA、ECC（或雜湊函式 SHA-256／MD5，雜湊根本不是加密！）。</p></li>
 <li><p><strong>是非辨析：演算法細節應否保密</strong>　直接答 <strong>False</strong>，並援引<strong>柯克霍夫原則（Kerckhoffs&#x27;s Principle）</strong>說明「安全應來自金鑰保密而非演算法隱匿，公開演算法有助於廣泛同儕審查與標準化」。</p></li>
@@ -692,7 +828,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>「IPsec 使用哪一類加密」</strong>：IPsec 的封裝安全酬載（Encapsulating Security Payload，ESP）對實際封包資料進行加密時採用<strong>對稱式加密</strong>（如 AES-CBC、AES-GCM）以維持高速轉送，金鑰管理可另外使用 IKE（Internet Key Exchange），例如以 Diffie-Hellman 協議金鑰。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="sec.crypto.symmetric-concept" role="tabpanel" aria-labelledby="sec.crypto.symmetric-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p><strong>對稱式加密（Symmetric / Secret-Key Cryptography，Stallings 第 2–6 章）</strong>：加密與解密使用<strong>同一把共享秘密金鑰 $K$</strong>（$C = E(K, P),\ P = D(K, C)$）。其最大優勢為<strong>運算速度極快、計算成本低</strong>，適合加密大量資料（例如網際網路協定安全性 IPsec 的 ESP 酬載加密、TLS 紀錄層加密與磁碟加密）；主要挑戰在於事前的<strong>安全金鑰配送（key distribution）</strong>與大規模使用者下的金鑰數量管理（若 $N$ 人之間每一對各預先共用一把獨立金鑰，共需 $\binom{N}{2} = \frac{N(N-1)}{2}$ 把）。</p></li>
+<li><p><strong>對稱式加密（Symmetric / Secret-Key Cryptography，Stallings 第 2–6 章）</strong>：加密與解密使用同一把共享秘密金鑰 $K$。$P$ 是明文，$C$ 是密文，$E$ 和 $D$ 分別是加密與解密運算，因此 $C=E(K,P)$、$P=D(K,C)$。對稱式加密適合處理大量資料，常用於傳輸層安全協定（TLS）的紀錄層及磁碟加密。若 $N$ 人中的每一對都預先共用一把獨立金鑰，便有 $\binom{N}{2}=N(N-1)/2$ 把金鑰需要安全配送及管理。</p></li>
 <li><p><strong>柯克霍夫原則（Kerckhoffs&#x27;s Principle）</strong>：一個現代密碼系統的安全性<strong>在演算法公開時仍應維持安全，讓金鑰保密性成為主要依據</strong>（反對「隱匿即安全 security through obscurity」）。公開演算法能讓全球密碼學界長期檢視弱點（如 AES 經公開徵選與審查），反而更加安全可靠。</p></li>
 <li><p><strong>古典密碼兩大基本技術</strong>：</p>
 <ol start="1">
@@ -703,17 +839,17 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p><strong>資料加密標準（Data Encryption Standard，DES）</strong>：區塊 $64$ 位元、有效金鑰僅 <strong>$56$ 位元</strong>（已不安全，易被暴力破解）；<strong>3DES（Triple DES）</strong>以三階段套用 DES 延長壽命。</p></li>
 <li><p><strong>進階加密標準（Advanced Encryption Standard，AES）</strong>：區塊大小固定為 <strong>$128$ 位元</strong>，支援三種標準金鑰長度——<strong>$128$ 位元（10 回合）、$192$ 位元（12 回合）、$256$ 位元（14 回合）</strong>，為現行主流對稱加密標準（採替換－置換網路 SPN 結構，而非 Feistel 結構）。</p></li>
-<li><p><strong>區塊密碼工作模式（Modes of Operation）</strong>：ECB（電子密碼本，同一金鑰下，相同明文塊產生相同密文塊，不隱藏模式）、CBC（密碼塊鏈結，需初始向量 IV，加密無法平行）、CTR（計數器模式，轉為串流加密、加解密可平行，同一金鑰下計數器區塊不可重複）、GCM（Galois/Counter Mode，是具關聯資料的驗證加密，AEAD；同一金鑰下須遵守 nonce 不重複的要求）。</p></li>
+<li><p><strong>區塊密碼工作模式（Modes of Operation）</strong>：電子密碼本（Electronic Codebook，ECB）使用同一金鑰時，等值明文區塊會產生等值密文，因而洩露重複模式。密文區塊鏈結（Cipher Block Chaining，CBC）需使用初始化向量（Initialization Vector，IV），每塊加密須等前一塊。計數器模式（Counter Mode，CTR）以區塊密碼產生金鑰流，可平行運算，同一金鑰下不得重用計數器區塊。Galois/Counter Mode（GCM）支援具關聯資料的驗證加密（Authenticated Encryption with Associated Data，AEAD），同時保護明文機密性並驗證資料完整性。同一金鑰下使用的 nonce 是每次加密都須不同的值。</p></li>
 </ul></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p><strong>凱撒密碼（Caesar Cipher）加解密公式</strong>（將英文字母 <code>A</code>–<code>Z</code> 對應至整數 $0 \sim 25$，位移金鑰為 $k \in \{0, \dots, 25\}$）：</p>
+<li><p><strong>凱撒密碼（Caesar Cipher）加解密公式。</strong> 將 <code>A</code>–<code>Z</code> 對應到 $0$–$25$，$P,C$ 分別為明文字母、密文字母的編碼值，$k\in\{0,\ldots,25\}$ 是位移金鑰。$\bmod 26$ 取 $0$–$25$ 的餘數。</p>
 <ul>
 <li><p>加密：$C = E(k, P) = (P + k) \bmod 26$</p></li>
 <li><p>解密：$P = D(k, C) = (C - k) \bmod 26$</p></li>
 </ul></li>
-<li><p><strong>分塊移位／置換密碼（Transposition Cipher）加密公式</strong>（區塊大小 $m$、集合 $\{1, \dots, m\}$ 上的置換 $\sigma$；明文移除空白後不足補填充字元如 <code>X</code>）：</p>
+<li><p><strong>分塊移位／置換密碼（Transposition Cipher）加密公式。</strong> 區塊大小為 $m$，$p_i$ 和 $c_i$ 分別是明文區塊和密文區塊的第 $i$ 個字元，位置由 $1$ 起算。$\sigma$ 是集合 $\{1,\ldots,m\}$ 上的位置置換。須先依題目約定處理空白以及末塊的填充字元。</p>
 <ul>
 <li><p>一種定義（Rosen 第八版 §4.6 的公式）：每個區塊 $p_1 p_2 \dots p_m$ 加密為 $$c_1 c_2 \dots c_m = p_{\sigma(1)} p_{\sigma(2)} \dots p_{\sigma(m)}$$ 解密則套用反置換 $\sigma^{-1}$：$p_i = c_{\sigma^{-1}(i)}$。</p></li>
 <li><p>（註：也有教材範例採用「原位置 $i$ 移至新位置 $\sigma(i)$」，即 $c_{\sigma(i)} = p_i$。須先約定使用的方向。）</p></li>
@@ -778,15 +914,15 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p><strong>「用 MAC（對稱金鑰）」與「用數位簽章（非對稱金鑰）」在不可否認性上的差別</strong>：對稱式的訊息鑑別碼（Message Authentication Code，MAC，如 HMAC）雖可提供<strong>資料完整性</strong>與<strong>雙邊來源鑑別</strong>，但因為傳送者與接收者<strong>共用同一把秘密金鑰 $K$</strong>，接收者自己也能偽造出合法的 MAC，因此 <strong>MAC 無法提供不可否認性</strong>；<strong>數位簽章</strong>在簽署金鑰受到妥善保護時，可提供第三方能驗證的來源證據。</p></li>
 <li><p><strong>「機密性（Confidentiality）」與「完整性（Integrity）」的差別</strong>：防止偷看是機密性，防止偷改是完整性。單靠無認證的加密（如純串流加密）雖可保密，卻無法保證密文位元未被攻擊者翻轉竄改。完整性可用受保護的基準摘要、MAC 或數位簽章驗證。若訊息與未受保護的摘要一起傳送，兩者可能同時被替換。</p></li>
-<li><p><strong>「傳輸層加密（如 TLS）防竊聽」與「防流量分析（Traffic Analysis）」的差別</strong>：TLS 加密應用層資料內容，可防止被動竊聽；但 IP／TCP 標頭、封包大小、傳送時序與通訊頻率仍外露，因此<strong>無法防止流量分析</strong>。</p></li>
+<li><p><strong>「傳輸層加密（如 TLS）防竊聽」與「防流量分析（Traffic Analysis）」的差別</strong>：TLS 加密應用層資料內容。以一般在傳輸控制協定（Transmission Control Protocol，TCP）上運行的 TLS 為例，網際網路協定（Internet Protocol，IP）與 TCP 標頭等資訊仍可見，封包大小與傳送時序仍可能用於流量分析。</p></li>
 <li><p><strong>公開金鑰密碼學中的簽章與加密</strong>用不同的演算法與驗證規則。簽章以傳送者的私密金鑰產生，以經確認的傳送者公開金鑰驗證。若要保護機密性，可用接收者的公開金鑰加密，再由接收者以私密金鑰解密。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="sec.basic.goals-concept" role="tabpanel" aria-labelledby="sec.basic.goals-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p><strong>資訊安全鐵三角（CIA Triad，Stallings 第 1 章）</strong>：</p>
+<li><p><strong>資訊安全鐵三角（CIA Triad，Stallings 第 1 章）</strong>：CIA 的三個字母分別代表機密性（Confidentiality）、完整性（Integrity）、可用性（Availability）。</p>
 <ol start="1">
 <li><p><strong>機密性（Confidentiality）</strong>：保護敏感資料不致洩漏給未授權的個人、實體或行程（包含<strong>資料機密性</strong>與<strong>隱私性</strong>）。未經授權讀取資料（unauthorized reading of data）即屬於破壞機密性（breach of confidentiality）。</p></li>
 <li><p><strong>完整性（Integrity）</strong>：確保資料與系統僅能依授權方式被修改，在儲存與傳輸過程中未遭未授權的竄改、插入、刪除或破壞（包含<strong>資料完整性</strong>與<strong>系統完整性</strong>）。</p></li>
-<li><p><strong>可用性（Availability）</strong>：確保系統與資料能及時、穩定地運作，授權使用者在需要時不會遭拒絕存取（對抗 DoS／DDoS、勒索軟體與硬體故障）。</p></li>
+<li><p><strong>可用性（Availability）</strong>：確保授權使用者需要時能及時使用系統及資料。阻斷服務（Denial of Service，DoS）、分散式阻斷服務（Distributed Denial of Service，DDoS）、勒索軟體及硬體故障都可能破壞這項目標。</p></li>
 </ol></li>
 <li><p><strong>延伸核心安全服務（Stallings / X.800 架構）</strong>：</p>
 <ul>
@@ -799,11 +935,11 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>五大資訊安全目標與對應實作機制總表（依 Stallings）：</p></li>
+<li><p>五大資訊安全目標與對應實作機制。TLS 是傳輸層安全協定（Transport Layer Security），PKI 是公開金鑰基礎設施（Public Key Infrastructure），CA 是憑證機構（Certificate Authority），MFA 是多因子驗證（Multi-Factor Authentication）。MAC 是訊息鑑別碼（Message Authentication Code），HMAC 是以雜湊函式為基礎的 MAC。</p></li>
 </ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">安全目標</th><th scope="col">核心定義</th><th scope="col">破壞舉例</th><th scope="col">代表性防護演算法與機制</th></tr></thead><tbody><tr><td><strong>機密性（Confidentiality）</strong></td><td>防止未授權<strong>讀取／揭露</strong></td><td>被動竊聽、封包嗅探、資料外洩</td><td>對稱加密（AES）、非對稱加密（RSA 公鑰加密）、TLS、存取控制</td></tr><tr><td><strong>完整性（Integrity）</strong></td><td>防止未授權<strong>竄改／破壞</strong></td><td>主動改包、中間人竄改、植入木馬</td><td>與可信雜湊摘要比對、訊息鑑別碼（HMAC）、數位簽章</td></tr><tr><td><strong>可用性（Availability）</strong></td><td>確保授權者<strong>及時可用</strong></td><td>DoS / DDoS、勒索軟體癱瘓、硬體損毀</td><td>備援容錯、負載平衡、異地備份復原、DDoS 清洗</td></tr><tr><td><strong>鑑別性（Authenticity）</strong></td><td>驗證實體或訊息來源真實身分</td><td>偽冒（Masquerade）、釣魚</td><td>數位簽章、MAC、數位憑證（PKI/CA）、多因子驗證（MFA）</td></tr><tr><td><strong>不可否認性（Non-repudiation）</strong></td><td>提供曾發送或接收的可驗證證據</td><td>簽約／下單後賴帳否認</td><td><strong>數位簽章（以傳送者的私密金鑰簽署）</strong>搭配受信任之 CA 數位憑證與可信時間戳記</td></tr></tbody></table></div>
 <ul>
-<li><p><strong>以數位簽章提供來源證據（以下以先雜湊的簽章方案為例）</strong>（Alice 傳送訊息 $M$ 給 Bob）：</p>
+<li><p><strong>以數位簽章提供來源證據。</strong> 以先雜湊的簽章方案為例，Alice 傳送訊息 $M$ 給 Bob。$PR_A$、$PU_A$ 分別是 Alice 的私密、公開金鑰，$\text{Cert}_A$ 是由 CA 簽發並綁定 Alice 身分與 $PU_A$ 的憑證。</p>
 <ol start="1">
 <li><p>Alice 使用公開的抗碰撞雜湊函式 $H$ 計算訊息摘要 $h = H(M)$。</p></li>
 <li><p>Alice 使用<strong>僅自己持有的私密金鑰 $PR_A$</strong> 對摘要簽署，產生簽章 $S = \text{Sign}(PR_A, h)$，將 $(M, S)$ 連同經 CA 簽發的公鑰憑證傳送給 Bob。</p></li>

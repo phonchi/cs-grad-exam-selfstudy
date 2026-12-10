@@ -4,6 +4,7 @@ topic: dm.logic.proof
 
 ## 核心觀念
 
+- $P$、$Q$ 各表示一個可判定真假的命題，$\neg P$ 表示「$P$ 不成立」。要反駁「對每個 $x$，若 $P(x)$ 則 $Q(x)$」，須找出同時使 $P(x)$ 為真、$Q(x)$ 為假的一個 $x$。
 - 證明蘊含命題 $P \to Q$ 的三大基本方法：**直接證法（direct proof）**假設 $P$ 為真推導出 $Q$；**對位證法／逆否證法（proof by contraposition）**假設 $\neg Q$ 為真推導出 $\neg P$（利用 $P \to Q \equiv \neg Q \to \neg P$）；**反證法／歸謬法（proof by contradiction）**假設 $P \land \neg Q$（即否定整個命題）為真並推導出明顯矛盾（如奇數等於偶數、最簡分數分子分母仍有公因數）。
 - **數學歸納法（mathematical induction）**用於證明對所有整數 $n \ge b$ 成立的性質 $P(n)$，包含兩步驟：**基礎步驟（basis step）**驗證 $P(b)$ 為真，以及**歸納步驟（inductive step）**在歸納假設 $P(k)$ 為真下推得 $P(k+1)$ 為真。**強數學歸納法（strong induction）**在歸納步驟中假設對所有 $b \le j \le k$ 的 $P(j)$ 皆為真再推 $P(k+1)$（常需驗證多個基礎情形，例如同時依賴前兩項且從 $P(1)$ 開始時，須檢驗 $P(1)$ 與 $P(2)$）。
 - 一般數學歸納法、強數學歸納法與**良序原理（well-ordering property，任何非空正整數子集必有最小元素）**三者在邏輯上完全等價：以良序原理證明數學歸納法時，假設讓 $P(n)$ 為假的正整數集合 $S$ 非空，取 $S$ 的最小元素 $m$；因 $P(1)$ 成立故 $m > 1$，於是 $m - 1 \notin S$ 即 $P(m-1)$ 為真，由歸納步驟推得 $P(m)$ 亦真，與 $m \in S$ 矛盾！

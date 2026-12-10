@@ -4,10 +4,10 @@ topic: sec.basic.goals
 
 ## 核心觀念
 
-- **資訊安全鐵三角（CIA Triad，Stallings 第 1 章）**：
+- **資訊安全鐵三角（CIA Triad，Stallings 第 1 章）**：CIA 的三個字母分別代表機密性（Confidentiality）、完整性（Integrity）、可用性（Availability）。
   1. **機密性（Confidentiality）**：保護敏感資料不致洩漏給未授權的個人、實體或行程（包含**資料機密性**與**隱私性**）。未經授權讀取資料（unauthorized reading of data）即屬於破壞機密性（breach of confidentiality）。
   2. **完整性（Integrity）**：確保資料與系統僅能依授權方式被修改，在儲存與傳輸過程中未遭未授權的竄改、插入、刪除或破壞（包含**資料完整性**與**系統完整性**）。
-  3. **可用性（Availability）**：確保系統與資料能及時、穩定地運作，授權使用者在需要時不會遭拒絕存取（對抗 DoS／DDoS、勒索軟體與硬體故障）。
+  3. **可用性（Availability）**：確保授權使用者需要時能及時使用系統及資料。阻斷服務（Denial of Service，DoS）、分散式阻斷服務（Distributed Denial of Service，DDoS）、勒索軟體及硬體故障都可能破壞這項目標。
 - **延伸核心安全服務（Stallings / X.800 架構）**：
   - **鑑別（Authentication）**是用來確認真實性（Authenticity）的程序，例如確認通訊實體的真實身分（實體鑑別）以及資料確實來自聲稱的來源（資料來源鑑別）。
   - **不可否認性（Non-repudiation）**：防止通訊任一方事後否認曾發送（來源不可否認性）或曾接收（目的不可否認性）特定訊息，並能向公正第三方提出可驗證之證據。
@@ -17,7 +17,7 @@ topic: sec.basic.goals
 
 ## 必背公式與結論
 
-- 五大資訊安全目標與對應實作機制總表（依 Stallings）：
+- 五大資訊安全目標與對應實作機制。TLS 是傳輸層安全協定（Transport Layer Security），PKI 是公開金鑰基礎設施（Public Key Infrastructure），CA 是憑證機構（Certificate Authority），MFA 是多因子驗證（Multi-Factor Authentication）。MAC 是訊息鑑別碼（Message Authentication Code），HMAC 是以雜湊函式為基礎的 MAC。
 
 | 安全目標 | 核心定義 | 破壞舉例 | 代表性防護演算法與機制 |
 | :--- | :--- | :--- | :--- |
@@ -27,7 +27,7 @@ topic: sec.basic.goals
 | **鑑別性（Authenticity）** | 驗證實體或訊息來源真實身分 | 偽冒（Masquerade）、釣魚 | 數位簽章、MAC、數位憑證（PKI/CA）、多因子驗證（MFA） |
 | **不可否認性（Non-repudiation）** | 提供曾發送或接收的可驗證證據 | 簽約／下單後賴帳否認 | **數位簽章（以傳送者的私密金鑰簽署）**搭配受信任之 CA 數位憑證與可信時間戳記 |
 
-- **以數位簽章提供來源證據（以下以先雜湊的簽章方案為例）**（Alice 傳送訊息 $M$ 給 Bob）：
+- **以數位簽章提供來源證據。** 以先雜湊的簽章方案為例，Alice 傳送訊息 $M$ 給 Bob。$PR_A$、$PU_A$ 分別是 Alice 的私密、公開金鑰，$\text{Cert}_A$ 是由 CA 簽發並綁定 Alice 身分與 $PU_A$ 的憑證。
   1. Alice 使用公開的抗碰撞雜湊函式 $H$ 計算訊息摘要 $h = H(M)$。
   2. Alice 使用**僅自己持有的私密金鑰 $PR_A$** 對摘要簽署，產生簽章 $S = \text{Sign}(PR_A, h)$，將 $(M, S)$ 連同經 CA 簽發的公鑰憑證傳送給 Bob。
   3. Bob 先驗證憑證的信任鏈與身分以確認 $PU_A$ 確實屬於 Alice，再以 $PU_A$ 驗證簽章 $S$ 是否與重新計算的 $H(M)$ 一致。
@@ -37,7 +37,7 @@ topic: sec.basic.goals
 
 - **「用 MAC（對稱金鑰）」與「用數位簽章（非對稱金鑰）」在不可否認性上的差別**：對稱式的訊息鑑別碼（Message Authentication Code，MAC，如 HMAC）雖可提供**資料完整性**與**雙邊來源鑑別**，但因為傳送者與接收者**共用同一把秘密金鑰 $K$**，接收者自己也能偽造出合法的 MAC，因此 **MAC 無法提供不可否認性**；**數位簽章**在簽署金鑰受到妥善保護時，可提供第三方能驗證的來源證據。
 - **「機密性（Confidentiality）」與「完整性（Integrity）」的差別**：防止偷看是機密性，防止偷改是完整性。單靠無認證的加密（如純串流加密）雖可保密，卻無法保證密文位元未被攻擊者翻轉竄改。完整性可用受保護的基準摘要、MAC 或數位簽章驗證。若訊息與未受保護的摘要一起傳送，兩者可能同時被替換。
-- **「傳輸層加密（如 TLS）防竊聽」與「防流量分析（Traffic Analysis）」的差別**：TLS 加密應用層資料內容，可防止被動竊聽；但 IP／TCP 標頭、封包大小、傳送時序與通訊頻率仍外露，因此**無法防止流量分析**。
+- **「傳輸層加密（如 TLS）防竊聽」與「防流量分析（Traffic Analysis）」的差別**：TLS 加密應用層資料內容。以一般在傳輸控制協定（Transmission Control Protocol，TCP）上運行的 TLS 為例，網際網路協定（Internet Protocol，IP）與 TCP 標頭等資訊仍可見，封包大小與傳送時序仍可能用於流量分析。
 - **公開金鑰密碼學中的簽章與加密**用不同的演算法與驗證規則。簽章以傳送者的私密金鑰產生，以經確認的傳送者公開金鑰驗證。若要保護機密性，可用接收者的公開金鑰加密，再由接收者以私密金鑰解密。
 
 ## 考前速查

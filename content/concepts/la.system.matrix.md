@@ -4,6 +4,7 @@ topic: la.system.matrix
 
 ## 核心觀念
 
+- 若 $A$ 是 $m\times n$ 矩陣、$B$ 是 $n\times p$ 矩陣，乘積 $AB$ 的大小為 $m\times p$；第 $i$ 列第 $j$ 行的元素是 $\sum_{k=1}^{n}a_{ik}b_{kj}$，內部索引 $k$ 跑過兩矩陣共用的維度。
 - 矩陣乘法滿足結合律與對加法的分配律，但**不滿足交換律**（一般 $AB \neq BA$）、**不滿足消去律**（$AB = AC$ 且 $A \neq 0$ 一般不能推得 $B=C$。若 $A$ 的零空間僅有零向量，即可消去），且**存在零因子**（$AB = 0$ 不代表 $A = 0$ 或 $B = 0$）。轉置與反矩陣對乘積皆採**穿脫鞋規則（順序反轉）**：$(AB)^T = B^T A^T$、當 $A,B$ 都是同階可逆方陣，$(AB)^{-1}=B^{-1}A^{-1}$。
 - **可逆矩陣定理（Invertible Matrix Theorem）**　對 $n \times n$ 方陣 $A$，以下條件全部等價——$A$ 可逆（非奇異）、$\det(A) \neq 0$、$\operatorname{rank}(A) = n$、$A$ 的簡化列梯形式（Reduced Row Echelon Form，RREF）為 $I_n$、$A\mathbf{x} = \mathbf{0}$ 僅有零解、對任意 $\mathbf{b}$ 系統 $A\mathbf{x} = \mathbf{b}$ 皆有唯一解、$0$ 不是 $A$ 的特徵值、存在左反矩陣 $BA = I$、存在右反矩陣 $AC = I$（方陣只要單側乘出 $I$ 即自動互為雙側反矩陣！）、$A$ 可寫為有限個基本矩陣（elementary matrices）之乘積。
 - **基本矩陣（elementary matrix）**是對單位矩陣 $I$ 執行一次基本列（row）運算所得的矩陣（左乘 $E$ 等價對 $A$ 做該列運算，右乘 $E$ 對各行（column）做對應運算。若 $E$ 是在單位矩陣的非對角位置 $(i,j)$ 填上 $c$ 所得，則右乘會把第 $i$ 行的 $c$ 倍加到第 $j$ 行）；所有基本矩陣皆可逆，且其反矩陣為對應的逆向列運算。

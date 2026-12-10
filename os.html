@@ -350,6 +350,141 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
+.topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
+
+.concept-figure {
+  max-width: 46rem;
+  margin: 1.15rem 0;
+  padding: clamp(.65rem, 2vw, 1.05rem);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: .91rem;
+}
+.concept-figure > h5 { margin: 0 0 .65rem; color: var(--accent2); }
+.concept-figure figcaption { margin-top: .75rem; color: var(--muted); }
+.concept-figure .controls-bar { margin: .25rem 0 .65rem; gap: .4rem; }
+.trace-controls [aria-disabled="true"] { color: var(--muted); background: var(--card); cursor: default; }
+.trace-status { min-height: 2.8em; margin: .3rem 0; }
+.concept-trace.is-stepped .trace-description { display: none; }
+.concept-trace:not(.is-stepped) .trace-step + .trace-step { border-top: 1px solid var(--card-border); padding-top: .65rem; }
+.trace-readout { margin: .3rem 0; }
+.concept-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; align-items: center; }
+.concept-pair > * { min-width: 0; }
+.concept-figure .concept-tiles { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; }
+.concept-tiles li, .concept-flow > div {
+  min-width: 2.2rem;
+  padding: .24rem .35rem;
+  border: 1px solid var(--card-border);
+  border-radius: 5px;
+  background: var(--card);
+  text-align: center;
+}
+.concept-tiles li { font-family: var(--mono); }
+.concept-tiles li.active, .drawing-label.node.active {
+  background: var(--accent2);
+  border-color: var(--accent2);
+  color: #fff;
+}
+.concept-drawing {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 2;
+  margin: .3rem auto;
+  border-radius: 6px;
+  background: var(--card);
+}
+.drawing-label, .drawing-line { position: absolute; }
+.drawing-label {
+  transform: translate(-50%, -50%);
+  font: 650 .77rem/1.25 var(--sans);
+  white-space: nowrap;
+}
+.drawing-label.node {
+  min-width: 1.75rem;
+  padding: .24rem .32rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  text-align: center;
+  background: var(--card);
+  font-family: var(--mono);
+}
+.drawing-label.node.queued {
+  background: color-mix(in srgb, var(--accent2) 12%, var(--card));
+  border-color: var(--accent2);
+}
+.drawing-label.node.visited { outline: 2px solid var(--accent3); outline-offset: 1px; }
+.drawing-label.plot-point { width: .42rem; height: .42rem; border-radius: 50%; background: var(--ink); }
+.drawing-label.origin { transform: translate(-115%, 15%); }
+.drawing-line {
+  transform-origin: left center;
+  height: 2px;
+  background: currentColor;
+  color: var(--muted);
+}
+.drawing-line.arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -.05rem;
+  width: .36rem;
+  height: .36rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.drawing-line.guide { height: 0; border-top: 1px dashed; }
+.series-linear { color: var(--accent2); }
+.series-square { color: var(--accent3); }
+.drawing-line.residual, .trace-hold { color: var(--accent); }
+.concept-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1rem;
+  margin-top: .45rem;
+  font-weight: 650;
+}
+.concept-legend span::before {
+  content: '';
+  display: inline-block;
+  width: .85rem;
+  height: .24rem;
+  margin-inline-end: .28rem;
+  background: currentColor;
+  vertical-align: .17em;
+}
+.concept-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; margin: 0; }
+.concept-values > div { background: var(--card); text-align: center; border-radius: 5px; }
+.concept-values dt { font-weight: 700; }
+.concept-values dd { margin: 0; font-family: var(--mono); }
+.concept-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: .88em; }
+.concept-grid :is(th, td) { padding: .28rem .23rem; border: 1px solid var(--card-border); background: var(--card); }
+.concept-grid thead th { color: var(--accent2); }
+.concept-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65rem; }
+.concept-flow > div { min-width: 5rem; padding: .35rem .55rem; }
+.concept-timeline {
+  display: grid;
+  grid-template-columns: minmax(4.55rem, auto) minmax(0, 1fr) minmax(2.7rem, auto);
+  align-items: center;
+  gap: .3rem;
+  margin-block: .4rem;
+  font: 650 .85rem/1.5 var(--mono);
+}
+.concept-time-track { display: flex; border-radius: 4px; overflow: hidden; background: var(--card); }
+.concept-time-track span { width: calc(var(--duration) * 10%); text-align: center; color: #fff; background: var(--accent2); }
+.concept-time-track span + span { background: var(--accent3); border-left: 1px solid var(--card); }
+.concept-simulator { margin-block: .65rem 1rem; }
+
+@media (max-width: 599px) {
+  .topic-panel[id$="-quick"] p { line-break: anywhere; }
+  .concept-pair:has(.concept-grid) { grid-template-columns: minmax(0, 1fr); }
+  .concept-grid :is(th, td) { padding-inline: .13rem; }
+  .drawing-label { font-size: .72rem; }
+  .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -408,7 +543,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="os.memory.alloc-quick-tab" role="tab" aria-selected="true" aria-controls="os.memory.alloc-quick" tabindex="0">速查</button><button type="button" class="btn" id="os.memory.alloc-concept-tab" role="tab" aria-selected="false" aria-controls="os.memory.alloc-concept" tabindex="-1">概念</button><button type="button" class="btn" id="os.memory.alloc-history-tab" role="tab" aria-selected="false" aria-controls="os.memory.alloc-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="os.memory.alloc-practice-tab" role="tab" aria-selected="false" aria-controls="os.memory.alloc-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="os.memory.alloc-quick" role="tabpanel" aria-labelledby="os.memory.alloc-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>由位址寬度與頁大小計算頁數、頁框數、頁號與單／多層頁表大小</strong>　先將容量與頁大小一律化成 $2$ 的冪次；頁內偏移 $= \log_2(\text{頁大小})$，頁號位元數 $= \text{虛擬位址寬} - \text{偏移}$，頁框號位元數 $= \text{實體位址寬} - \text{偏移}$；求某邏輯位址 $A$ 對應的頁號與偏移直接做 $p = \lfloor A / \text{頁大小} \rfloor$、$\mathrm{offset}=A\bmod\text{頁大小}$；若每個內層表恰佔一頁且項目數是 $2$ 的冪，內層索引長度取 $\log_2(\text{頁大小}/\text{PTE 大小})$。再依映射到的虛擬頁算需配置幾張各層表，並乘上表大小。</p></li>
+<li><p><strong>由位址寬度與頁大小計算頁數、頁框數、頁號與單／多層頁表大小</strong>　先將容量與頁大小一律化成 $2$ 的冪次；頁內偏移 $= \log_2(\text{頁大小})$，頁號位元數 $= \text{虛擬位址寬} - \text{偏移}$，頁框號位元數 $= \text{實體位址寬} - \text{偏移}$；求某邏輯位址 $A$ 對應的頁號與偏移直接做 $p = \lfloor A / \text{頁大小} \rfloor$、$\mathrm{offset}=A\bmod\text{頁大小}$；若每個內層表恰佔一頁且項目數是 $2$ 的冪，內層索引長度取 $\log_2(\text{頁大小}/\text{每筆頁表項目大小})$。再依映射到的虛擬頁算需配置幾張各層表，並乘上表大小。</p></li>
 <li><p><strong>算連續配置或分段的實體位址</strong>　先讀題目給定的基底 $b$ 與長度 $\ell$。連續配置直接以邏輯位址當偏移，分段先用段號查段表。檢查偏移 $x$ 是否滿足 $0\le x&lt;\ell$ 且存取符合權限，通過後算 $b+x$。</p></li>
 <li><p><strong>比較連續配置、純分頁與純分段的是非／申論題</strong>　從四個固定面向條列對比——(1) 位址轉譯硬體（base/limit vs. 分頁表 vs. 段表）；(2) 碎裂類型（外部 vs. 內部 vs. 外部）；(3) 記憶體共享與保護（困難 vs. 頁級保護位元＋共享頁 vs. 邏輯段級最自然）；(4) 空間彈性（連續需搬移緊縮 vs. 離散免緊縮）。</p></li>
 <li><p><strong>評估為何採用多層分頁表與大頁面的影響</strong>　多層分頁表理由是「避免把龐大的單層分頁表連續且完整地常駐主記憶體，僅為實際使用的虛擬區段配置內層頁表」，代價是 TLB 失誤時增加記憶體走訪次數；大頁面會縮減頁表大小、擴大 TLB 涵蓋量，但會加重內部碎裂。</p></li>
@@ -421,19 +556,20 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p>編譯／載入時期繫結和執行時期繫結的差別在：前兩者在程式開始執行前就已固定位址，邏輯位址與實體位址完全相同且程式執行期間不可在實體記憶體中搬移；只有執行時期繫結允許行程執行中被置換搬遷，且邏輯位址固定不變、實體位址隨搬遷變動。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.memory.alloc-concept" role="tabpanel" aria-labelledby="os.memory.alloc-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p>中央處理器（Central Processing Unit，CPU）產生的是<strong>邏輯位址（logical address，又稱虛擬位址）</strong>，記憶體單元實際看到的是<strong>實體位址（physical address）</strong>；位址繫結（address binding）分為編譯時期、載入時期與執行時期三種——僅在<strong>執行時期繫結</strong>下，邏輯位址與實體位址才會分離並於每次存取由記憶體管理單元（Memory Management Unit，MMU）動態轉譯。</p></li>
-<li><p><strong>連續記憶體配置（contiguous allocation）</strong>利用<strong>基底暫存器（base / relocation register）</strong>與<strong>界限暫存器（limit register）</strong>進行重定位與越界保護，動態配置採首次適合（first-fit）、最佳適合（best-fit）或最差適合（worst-fit），但會產生<strong>外部碎裂（external fragmentation）</strong>；夥伴系統（buddy system）將空間遞迴切成大小為 $2^k$ 的區塊（$k$ 為整數）以快速合併，但會產生內部碎裂。</p></li>
+<li><p>中央處理器（Central Processing Unit，CPU）產生的是<strong>邏輯位址（logical address，又稱虛擬位址）</strong>，記憶體單元實際看到的是<strong>實體位址（physical address）</strong>；位址繫結（address binding）分為編譯時期、載入時期與執行時期三種——在教科書的直接重定位模型中，編譯時或載入時便確定執行所用位址，執行時繫結則保留邏輯位址供程式使用，再於存取時由記憶體管理單元（Memory Management Unit，MMU）動態轉譯。</p></li>
+<li><p><strong>連續記憶體配置（contiguous allocation）</strong>利用<strong>基底暫存器（base / relocation register）</strong>與<strong>界限暫存器（limit register）</strong>進行重定位與越界保護。若界限暫存器存的是區段長度 $\ell$，先檢查偏移 $x$ 是否落在 $0\le x&lt;\ell$，合法時加上基底 $b$ 得到實體位址 $b+x$。動態配置採首次適合（first-fit）、最佳適合（best-fit）或最差適合（worst-fit），但會產生<strong>外部碎裂（external fragmentation）</strong>；夥伴系統（buddy system）將空間遞迴切成大小為 $2^k$ 的區塊（$k$ 為整數）以快速合併，但會產生內部碎裂。</p></li>
 <li><p><strong>純分頁（paging）</strong>將實體記憶體切為固定大小的<strong>頁框（frame）</strong>、邏輯空間切為同大小的<strong>頁面（page）</strong>，並以分頁表（page table）記錄頁號對頁框號的對應及保護位元（讀／寫／執行、有效／無效位元）；配置單一頁框時沒有外部碎裂。若一塊連續邏輯區域需進位到整頁，最後一頁可能產生內部碎裂（internal fragmentation），尾數均勻時才接近平均半頁，且易於透過分頁表共享唯讀程式碼。可重入（reentrant）另要求執行被中斷後再進入同一段程式仍能正確運作。</p></li>
 <li><p><strong>純分段（segmentation）</strong>依程式邏輯結構（程式碼、堆疊、堆積、資料段）切分為可變長度區段，每段以段表（segment table）記錄基底與長度，易於以邏輯單位做共享與保護，但因區段長度不等仍會產生<strong>外部碎裂</strong>（無內部碎裂）。</p></li>
 <li><p>針對大位址空間導致單層分頁表過於龐大的問題，有三種經典解法：<strong>多層（階層式）分頁表（hierarchical paging）</strong>僅配置實際用到的內層頁表；<strong>雜湊分頁表（hashed page table）</strong>適合稀疏的 64 位元空間；<strong>反轉分頁表（inverted page table）</strong>全系統只維護唯一一張依實體頁框索引的表，每筆項目記錄 <code>(行程識別碼（Process ID，PID）或位址空間識別碼（Address Space Identifier，ASID）, 頁號)</code>，大幅縮減頁表空間但搜尋需藉雜湊表加速且不易共享記憶體。</p></li>
 </ul>
+<p class="concept-simulator"><a class="btn" href="#paging">在分頁模擬器練習轉換位址</a></p>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>純分頁位址拆解（設邏輯位址寬 $m$ 位元、實體位址寬 $n$ 位元、頁面大小為 $2^d$ 位元組，每筆分頁表項目（Page Table Entry，PTE） 佔 $e$ 位元組）：</p>
+<li><p>純分頁位址拆解（設邏輯位址寬 $m$ 位元、實體位址寬 $n$ 位元、頁面大小為 $2^d$ 位元組，每筆分頁表項目（Page Table Entry，PTE）佔 $e$ 位元組，位址與頁號皆由 $0$ 起算）：</p>
 <ul>
 <li><p>邏輯頁號 $p = \lfloor \text{邏輯位址} / 2^d \rfloor$（佔 $m - d$ 位元，最大頁數／單層頁表項目數為 $2^{m-d}$）。</p></li>
-<li><p>頁內偏移 $offset = \text{邏輯位址} \bmod 2^d$（佔 $d$ 位元）。</p></li>
-<li><p>若整段實體位址空間都對應可用記憶體，頁框數為 $2^{n-d}$；單層分頁表總大小 $= 2^{m-d} \times e$ 位元組。</p></li>
+<li><p>頁內偏移 $offset = \text{邏輯位址} \bmod 2^d$（佔 $d$ 位元）。$\lfloor\cdot\rfloor$ 表示向下取整，$\bmod$ 取餘數。若第 $p$ 筆 PTE 給出的頁框號為 $f$ 且存取合法，則實體位址為 $f\cdot 2^d+\text{offset}$。</p></li>
+<li><p>若整段實體位址空間都對應可用記憶體，頁框數為 $2^{n-d}$；若單層分頁表為全部可能的邏輯頁配置表項，總大小 $=2^{m-d}\times e$ 位元組。</p></li>
 <li><p>硬體暫存器：<strong>頁表基底暫存器（Page Table Base Register，PTBR）</strong>存分頁表起始實體位址，<strong>頁表長度暫存器（Page Table Length Register，PTLR）</strong>可存分頁表項目數以檢查頁號是否越界；作業系統另以<strong>頁框表（frame table）</strong>記錄每個實體頁框是空閒或配置給哪個行程的哪一頁。</p></li>
 </ul></li>
 <li><p>記憶體配置策略比較表：</p></li>
@@ -442,7 +578,15 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <ul>
 <li><p>頁面大小（page size）取捨：映射相同位址範圍時，頁面越大，分頁表項目數越少（表越小）、TLB 涵蓋範圍越大、單次磁碟輸入輸出（Input/Output，I/O）傳輸效率高；但末頁<strong>內部碎裂增大</strong>，且缺頁時載入的無用資料量變多。</p></li>
 <li><p>滾出／滾入（roll out, roll in）是置換（swapping）的變形，主要用於<strong>優先權排程（priority-based scheduling）</strong>：當高優先權行程到達時將低優先權行程換出至磁碟，待高優先權完成後再換回。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="os.memory.alloc-history" role="tabpanel" aria-labelledby="os.memory.alloc-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.memory.alloc-practice" role="tabpanel" aria-labelledby="os.memory.alloc-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>某系統按位元組定址，邏輯位址寬 $16$ 位元，實體位址寬 $20$ 位元，頁大小 $4$ KiB（$1$ KiB 為 $1024$ 位元組）。單層分頁表起始實體位址為 <code>0x2000</code>，每筆 $4$ 位元組。當程式讀取邏輯位址 <code>0x3A5C</code> 時，該頁合法且對應頁框 <code>0x12</code>。求頁表項目位址及資料的實體位址。</p>
+<ol start="1">
+<li><p><strong>切頁號與偏移。</strong> $4$ KiB $=2^{12}$ 位元組，最低 $12$ 位元是偏移。因此頁號為 <code>0x3</code>，偏移為 <code>0xA5C</code>。</p></li>
+<li><p><strong>定位頁表項目。</strong> 頁號自 $0$ 起算，所以頁號 $3$ 對應索引 $3$，也就是從表首數起的第 $4$ 筆。位址為 <code>0x2000</code> 加 $3\times 4$ 位元組，即 <strong><code>0x200C</code></strong>。</p></li>
+<li><p><strong>換頁框，保留偏移。</strong> <code>0x12</code> 是頁框號，左移 $12$ 位元得到頁框起始位址 <code>0x12000</code>，再加 <code>0xA5C</code> 得 <strong><code>0x12A5C</code></strong>。</p></li>
+</ol>
+<p><strong>檢查。</strong> 結果的最低 $12$ 位元仍為 <code>0xA5C</code>，高位換成頁框號 <code>0x12</code>。$20-12=8$ 位元可容納該頁框號。</p></div><div class="markdown topic-panel lazy-math" id="os.memory.alloc-history" role="tabpanel" aria-labelledby="os.memory.alloc-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.memory.alloc-practice" role="tabpanel" aria-labelledby="os.memory.alloc-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-os.memory.alloc-1" data-solution-id="os.memory.alloc-1">
   <h4>連續配置、分段、分頁、分頁表結構</h4>
   <p class="provenance">政大 111 學年 · 題號 5 · 5 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf">原卷</a></p>
@@ -501,7 +645,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="os.sched.sched-quick-tab" role="tab" aria-selected="true" aria-controls="os.sched.sched-quick" tabindex="0">速查</button><button type="button" class="btn" id="os.sched.sched-concept-tab" role="tab" aria-selected="false" aria-controls="os.sched.sched-concept" tabindex="-1">概念</button><button type="button" class="btn" id="os.sched.sched-history-tab" role="tab" aria-selected="false" aria-controls="os.sched.sched-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="os.sched.sched-practice-tab" role="tab" aria-selected="false" aria-controls="os.sched.sched-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="os.sched.sched-quick" role="tabpanel" aria-labelledby="os.sched.sched-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
 <li><p><strong>手算 FCFS／SJF／SRTF／RR 平均等待時間與平均周轉時間（含不同到達時間與多段 CPU+I/O）</strong>　強烈建議先畫出精確的<strong>甘特圖（Gantt chart）</strong>並標上每次事件時間點；遇到 RR 務必特別注意「同一時間點，剛用完時間片被換下的行程」與「新到達（或剛完成 I/O）的行程」誰先入就緒佇列（通常依題目約定，若題目未指定，先寫明採用哪一種平手規則，作答時明確寫出平手規則）；畫完甘特圖後，對每個行程先累加就緒佇列中的等候區間，並用 $\text{Turnaround} = \text{Completion} - \text{Arrival}$ 與 $\text{Waiting} = \text{Turnaround} - \text{Total CPU} - \text{Total I/O}$ 驗算。第二式的 I/O 時間須含裝置排隊，且無其他狀態時間。</p></li>
-<li><p><strong>分析含 I/O 的兩段式 CPU burst（SRTF 或 RR）</strong>　同時維護「就緒佇列」與「I/O 完成時間清單」；若 I/O 不用排隊，行程結束第一段 CPU burst 時，計算其 I/O 結束時刻 $t_{\text{now}} + t_{\text{IO}}$，並在該時刻將其第二段 CPU burst 視為新到達事件放回就緒佇列（若是 SRTF，此刻須立刻與正在執行行程的剩餘時間比較決定是否搶占）。</p></li>
+<li><p><strong>分析含 I/O 的兩段式 CPU burst（SRTF 或 RR）</strong>　同時維護「就緒佇列」與「I/O 完成時間清單」；若 I/O 不用排隊，行程結束第一段 CPU burst 時，以 $t_{\text{now}}$ 表示發出 I/O 的時刻，$t_{\text{IO}}$ 表示裝置服務耗時，計算完成時刻 $t_{\text{now}}+t_{\text{IO}}$，並在該時刻將其第二段 CPU burst 視為新到達事件放回就緒佇列（若是 SRTF，此刻須立刻與正在執行行程的剩餘時間比較決定是否搶占）。</p></li>
 <li><p><strong>追蹤多層回饋佇列</strong>　先寫出每層時間片、總配額與升級規則，維護各層就緒佇列。每次選最高非空層的隊首，記錄它已耗用的配額，依規則處理降級、阻塞喚醒和定期升級。最後由時序圖核對各行程首次取得處理器的時間。</p></li>
 <li><p><strong>比較含切換成本的候選排程</strong>　從每個任務的到達時刻開始，逐一畫出可行順序，標出等待、執行與跨佇列切換。切換耗時為 $c$ 時，要把每次切換各加 $c$，取最後工作完成時刻最小的排法。若要證明全域最優，須涵蓋所有可能改善結果的候選順序。</p></li>
 </ul>
@@ -519,18 +663,28 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 <li><p><strong>互動式（interactive）系統</strong>最重視低<strong>回應時間（response time）</strong>（故常採 RR 或優先給 I/O 密集型行程高優先權）；讓 I/O 密集型（I/O-bound）行程優先執行可使其迅速發起下一輪 I/O 裝置作業，維持 CPU 與 I/O 裝置高度重疊並行；MLFQ 可在行程用完該層配額後降級，再藉定期升級減少飢餓。採累計配額時，主動讓出也不會重置配額。</p></li>
 <li><p><strong>優先權反轉（priority inversion）</strong>發生於高優先權行程等待低優先權行程持有的鎖，若低優先權行程又被中優先權行程搶占，可能使高優先權行程長期延遲；標準解法為<strong>優先權繼承協定（priority inheritance protocol）</strong>（持有鎖的低優先權行程暫時繼承等待者的最高優先權）。</p></li>
 </ul>
+<p class="concept-simulator"><a class="btn" href="#scheduler">在排程模擬器比較甘特圖與等待時間</a></p>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>三大時間評估指標定義（對每個行程 $P_i$）：</p>
+<li><p>三大時間評估指標定義（$P_i$ 表示第 $i$ 個行程，$\text{Arrival}_i$、$\text{First Start}_i$、$\text{Completion}_i$ 分別為到達、首次被排程執行與完成的時刻，各時刻與持續時間用同一單位）：</p>
 <ul>
 <li><p><strong>周轉時間（turnaround time）</strong>：行程從提交（到達）到完全結束的總時間 $$\text{Turnaround}_i = \text{Completion}_i - \text{Arrival}_i$$</p></li>
 <li><p><strong>等待時間（waiting time）</strong>：行程在<strong>就緒佇列</strong>中等待 CPU 的累計總時間。若就緒等待、執行及阻塞三種時間完整涵蓋周轉時間，可用下式。I/O 時間含排隊及裝置服務時間 $$\text{Waiting}_i = \text{Turnaround}_i - \text{Total CPU Burst}_i - \text{Total I/O Time}_i$$</p></li>
 <li><p><strong>回應時間（response time）</strong>：行程從提交到達至<strong>第一次</strong>取得 CPU 開始回應的時間 $$\text{Response}_i = \text{First Start}_i - \text{Arrival}_i$$</p></li>
 </ul></li>
-<li><p>下一次 CPU 爆發時間（CPU burst）預測的指數平均公式（$t_n$ 為第 $n$ 次實際長度，$\tau_n$ 為第 $n$ 次預測值，$\alpha \in [0, 1]$）： $$\tau_{n+1} = \alpha t_n + (1 - \alpha) \tau_n$$</p></li>
+<li><p>下一次 CPU 爆發時間（CPU burst）預測的指數平均公式（$t_n$ 為第 $n$ 次實際長度，$\tau_n$ 為第 $n$ 次預測值，$\alpha\in[0,1]$ 為給最新一次實測的權重，須由題目給定或先選初始預測值）： $$\tau_{n+1} = \alpha t_n + (1 - \alpha) \tau_n$$</p></li>
 <li><p>經典 CPU 排程比較。最佳性欄以單核心、每個工作一段已知運算時間且忽略搶占開銷為前提：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">演算法</th><th scope="col">搶占性</th><th scope="col">平均等待時間是否最佳</th><th scope="col">飢餓（Starvation）</th><th scope="col">典型問題／備註</th></tr></thead><tbody><tr><td>FCFS</td><td>非搶占</td><td>否</td><td>無</td><td><strong>護航效應（convoy effect）</strong>：短行程卡在長 CPU 行程後面</td></tr><tr><td>SJF</td><td>非搶占</td><td><strong>是</strong>（對給定的一組行程，平均等待時間最小；行程先後到達時，要搶占式的 SRTF 才保證最小）</td><td><strong>有</strong>（長工作可能永被短工作插隊）</td><td>需預知 CPU burst 長度</td></tr><tr><td>SRTF</td><td>搶占</td><td><strong>是</strong>（對任意到達時間皆最小化平均等待與平均周轉時間）</td><td><strong>有</strong></td><td>切換開銷較 SJF 高</td></tr><tr><td>RR（時間片 $q$）</td><td>搶占</td><td>否（平均周轉通常較長）</td><td>無</td><td>回應時間佳；$q \to \infty$ 退化為 FCFS，$q$ 過小上下文切換過重</td></tr><tr><td>優先權排程</td><td>皆可</td><td>否</td><td><strong>有</strong></td><td>以<strong>老化（aging）</strong>隨等待時間調升優先權解飢餓</td></tr></tbody></table></div></div><div class="markdown topic-panel lazy-math" id="os.sched.sched-history" role="tabpanel" aria-labelledby="os.sched.sched-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.sched.sched-practice" role="tabpanel" aria-labelledby="os.sched.sched-practice-tab" tabindex="0" hidden>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">演算法</th><th scope="col">搶占性</th><th scope="col">平均等待時間是否最佳</th><th scope="col">飢餓（Starvation）</th><th scope="col">典型問題／備註</th></tr></thead><tbody><tr><td>FCFS</td><td>非搶占</td><td>否</td><td>無</td><td><strong>護航效應（convoy effect）</strong>：短行程卡在長 CPU 行程後面</td></tr><tr><td>SJF</td><td>非搶占</td><td><strong>同時到達時是</strong>（相鄰兩個工作若長者先做，交換後可降低兩者總等待時間。有不同到達時刻時則無此保證）</td><td><strong>有</strong>（長工作可能永被短工作插隊）</td><td>需預知 CPU burst 長度</td></tr><tr><td>SRTF</td><td>搶占</td><td><strong>是</strong>（對任意到達時間皆最小化平均等待與平均周轉時間）</td><td><strong>有</strong></td><td>切換開銷較 SJF 高</td></tr><tr><td>RR（每次取得處理器的時間上限為 $q$）</td><td>搶占</td><td>否（平均周轉通常較長）</td><td>無</td><td>回應時間佳；$q \to \infty$ 退化為 FCFS，$q$ 過小上下文切換過重</td></tr><tr><td>優先權排程</td><td>皆可</td><td>否</td><td><strong>有</strong></td><td>以<strong>老化（aging）</strong>隨等待時間調升優先權解飢餓</td></tr></tbody></table></div>
+<h5>完整例題</h5>
+<p>單核心採輪流排程（RR），時間片為 $2$ 毫秒。行程 $A$、$B$、$C$ 分別在第 $0,2,3$ 毫秒到達，所需處理器時間分別為 $5,2,1$ 毫秒。忽略切換成本且無輸入輸出。若到達與時間片用完發生於同一時刻，先把新到達者加入隊尾，再放回被換下的行程。求各行程的周轉、等待與回應時間。</p>
+<ol start="1">
+<li><p>$A$ 在第 $0$ 到 $2$ 毫秒執行，剩下 $3$ 毫秒。在時刻 $2$ 就緒佇列依序是 $B,A$，因此 $B$ 在第 $2$ 到 $4$ 毫秒執行完畢，$C$ 於時刻 $3$ 加到 $A$ 後面。</p></li>
+<li><p>$A$ 在第 $4$ 到 $6$ 毫秒執行，剩下 $1$ 毫秒並回到 $C$ 後面。$C$ 在第 $6$ 到 $7$ 毫秒結束，最後 $A$ 在第 $7$ 到 $8$ 毫秒結束。</p></li>
+<li><p>周轉時間用「完成減到達」，等待時間用「周轉減實際執行」，回應時間用「首次開始減到達」。</p></li>
+</ol>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">行程</th><th scope="col">首次開始</th><th scope="col">完成</th><th scope="col">周轉時間</th><th scope="col">等待時間</th><th scope="col">回應時間</th></tr></thead><tbody><tr><td>$A$</td><td>0</td><td>8</td><td>8</td><td>3</td><td>0</td></tr><tr><td>$B$</td><td>2</td><td>4</td><td>2</td><td>0</td><td>0</td></tr><tr><td>$C$</td><td>6</td><td>7</td><td>4</td><td>3</td><td>3</td></tr></tbody></table></div>
+<p><strong>檢查。</strong> $A$ 的等待區間為第 $2$ 到 $4$ 與第 $6$ 到 $7$ 毫秒，合計 $3$。$C$ 從第 $3$ 等到第 $6$ 毫秒，也是 $3$。平均等待時間為 <strong>$2$ 毫秒</strong>，平均周轉時間為 <strong>$14/3$ 毫秒</strong>。</p></div><div class="markdown topic-panel lazy-math" id="os.sched.sched-history" role="tabpanel" aria-labelledby="os.sched.sched-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.sched.sched-practice" role="tabpanel" aria-labelledby="os.sched.sched-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-os.sched.sched-1" data-solution-id="os.sched.sched-1">
   <h4>排程演算法（FCFS、SJF、SRTF、RR、優先權、多層佇列）與計算</h4>
   <p class="provenance">臺大 108 學年 · 題號 8(a) · 5 分 · <a href="https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf">原卷</a></p>
@@ -587,29 +741,30 @@ $$</p>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="os.process.process-quick-tab" role="tab" aria-selected="true" aria-controls="os.process.process-quick" tabindex="0">速查</button><button type="button" class="btn" id="os.process.process-concept-tab" role="tab" aria-selected="false" aria-controls="os.process.process-concept" tabindex="-1">概念</button><button type="button" class="btn" id="os.process.process-history-tab" role="tab" aria-selected="false" aria-controls="os.process.process-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="os.process.process-practice-tab" role="tab" aria-selected="false" aria-controls="os.process.process-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="os.process.process-quick" role="tabpanel" aria-labelledby="os.process.process-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
 <li><p><strong>追蹤含 <code>for</code> 迴圈、<code>if</code>、<code>&amp;&amp;</code>/<code>||</code>、<code>exec</code> 與 <code>pthread_create</code> 的程式求行程／執行緒總數</strong>　從最初 $1$ 個主行程開始，逐行畫出樹狀分支圖，每條線標出當前迴圈索引 <code>i</code> 與回傳值（成功時父回傳正值，子回傳 $0$。失敗時父回傳 $-1$ 且無子行程）；若 <code>exec()</code> 成功，該節點標記「停止執行後續原碼」；遇到 <code>fork()</code> 前先看該行有幾個存活行程（若之前有 <code>pthread_create</code>，確認是否每個執行緒都會走到 <code>fork</code>）；最後清點整棵樹的總節點數（行程數）與各行程內的執行緒總數（看清題目問「總共幾個行程」還是「額外建立幾個子行程」）。</p></li>
-<li><p><strong>追蹤 <code>fork()</code> 後父子各自修改全域／區域變數與 <code>printf</code> 輸出</strong>　記住父子變數完全獨立，但需留意標準輸出緩衝區。若呼叫前緩衝區仍有未送出的內容，父子都保留一份，若兩者都清出緩衝就會印兩次；若父行程的輸出語句在成功等待該子行程結束之後，便會在它結束後執行，無 <code>wait()</code> 則父子交錯順序不定。</p></li>
+<li><p><strong>追蹤 <code>fork()</code> 後父子各自修改全域／區域變數與 <code>printf</code> 輸出</strong>　若變數位於一般私有映射，父子各自修改自己的資料，但需留意標準輸出緩衝區。若呼叫前緩衝區仍有未送出的內容，父子都保留一份，若兩者都清出緩衝就會印兩次；若父行程的輸出語句在成功等待該子行程結束之後，便會在它結束後執行，無 <code>wait()</code> 則父子交錯順序不定。</p></li>
 <li><p><strong>五狀態圖繪製與合法轉換判斷</strong>　核對基本五狀態模型的箭頭。此模型無直接 <code>Ready → Waiting</code> 或 <code>Waiting → Running</code> 轉換；遇中斷時另判斷排程器是否搶占。若被搶占，原行程回就緒佇列，否則可回到執行狀態。</p></li>
 <li><p><strong>行程記憶體區段與通訊名詞填空</strong>　存機器碼＝text section；存全域與靜態變數＝data section（與 BSS）；動態配置＝heap；函式呼叫與區域變數＝stack；載入新程式取代映像＝<code>exec()</code>；記憶體中行程數目＝多元程式度（degree of multiprogramming）。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
 <li><p>殭屍行程（zombie process）和孤兒行程（orphan process）的差別在：殭屍行程是<strong>子行程已經結束</strong>、但父行程還沒呼叫 <code>wait()</code> 讀取其結束狀態，因此子行程的 PCB 仍殘留在行程表中；孤兒行程是<strong>父行程已經結束</strong>、但子行程仍在執行中，會由系統指定的行程接管，結束時由接管者回收。</p></li>
-<li><p><code>fork()</code> 後修改全域變數（行程間）和執行緒間修改全域變數的差別在：<code>fork()</code> 產生的是獨立子行程，父子擁有各自獨立的虛擬位址空間（透過寫入時複製隔離），子行程修改全域變數<strong>絕不會</strong>影響父行程看到的值；同一行程內的多執行緒共享資料與堆積區段，修改全域變數須用適當同步確保可見性和操作順序。</p></li>
+<li><p><code>fork()</code> 後修改全域變數（行程間）和執行緒間修改全域變數的差別在：<code>fork()</code> 產生的是獨立子行程，父子擁有各自的虛擬位址空間。一般位在私有映射中的全域變數，由寫入時複製隔離。若該位址是刻意建立的共享映射，則依共享語意讀寫；同一行程內的多執行緒共享資料與堆積區段，修改全域變數須用適當同步確保可見性和操作順序。</p></li>
 <li><p>共享記憶體（shared memory）和訊息傳遞（message passing）效能與適用環境的差別在：建立與映射共享區需要作業系統支援，後續純記憶體讀寫極快，適合單機大量資料交換但同步複雜；訊息傳遞可能涉及系統呼叫及資料複製，也可用零拷貝等實作降低成本，最適合少量控制訊息與<strong>分散式系統</strong>。</p></li>
-<li><p><code>fork()</code> 搭配 <code>pthread_create()</code> 時子行程繼承執行緒的差別在：有些 UNIX 系統提供兩種 <code>fork()</code>，一種複製父行程的全部執行緒，另一種只複製呼叫 <code>fork()</code> 的那一個執行緒；若隨後立刻呼叫 <code>exec()</code>，只複製呼叫者即可，因為 <code>exec()</code> 會取代整個行程（含所有執行緒）。計算總行程數與總執行緒數的題目若未另外說明，依子行程<strong>只含呼叫 <code>fork()</code> 的那一個執行緒</strong>計算，並逐行畫樹分清 <code>fork</code> 與 <code>pthread_create</code> 的呼叫先後順序。</p></li>
+<li><p><code>fork()</code> 搭配 <code>pthread_create()</code> 時子行程繼承執行緒的差別在：依可攜式作業系統介面（Portable Operating System Interface，POSIX）的 <code>fork()</code>，子行程只包含發起呼叫的那一個執行緒。若題目描述其他系統或明訂複製全部執行緒，再依題意計數；若隨後立刻呼叫 <code>exec()</code>，只複製呼叫者即可，因為 <code>exec()</code> 會取代整個行程（含所有執行緒）。計算總行程數與總執行緒數的題目若未另外說明，依子行程<strong>只含呼叫 <code>fork()</code> 的那一個執行緒</strong>計算，並逐行畫樹分清 <code>fork</code> 與 <code>pthread_create</code> 的呼叫先後順序。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.process.process-concept" role="tabpanel" aria-labelledby="os.process.process-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p><strong>行程（process）</strong>是正在執行中的程式實例，其記憶體空間由低至高通常分為四個區段：<strong>程式碼區段（text section，存放可執行機器碼）</strong>、<strong>資料區段（data section，含已初始化全域與靜態變數，以及未明確初始化或初始化為零的靜態資料，常置於區塊起始符號區段（Block Started by Symbol，BSS））</strong>、<strong>堆積（heap，執行期動態配置並往高址成長）</strong>與<strong>堆疊（stack，存區域變數、函式參數與返回位址，由高址往低址成長）</strong>。</p></li>
+<li><p><strong>行程（process）</strong>是正在執行中的程式實例，以教材中的典型虛擬位址配置為例，其記憶體空間由低至高包含四個區段：<strong>程式碼區段（text section，存放可執行機器碼）</strong>、<strong>資料區段（data section，含已初始化全域與靜態變數，以及未明確初始化或初始化為零的靜態資料，常置於區塊起始符號區段（Block Started by Symbol，BSS））</strong>、<strong>堆積（heap，執行期動態配置並往高址成長）</strong>與<strong>堆疊（stack，存區域變數、函式參數與返回位址，由高址往低址成長）</strong>。</p></li>
 <li><p>作業系統以<strong>行程控制區塊（Process Control Block，PCB）</strong>代表每個行程，記錄行程狀態、程式計數器（Program Counter，PC）、中央處理器（Central Processing Unit，CPU）暫存器、排程資訊、記憶體管理（分頁表指標）、會計資訊與開啟檔案清單；系統記憶體中同時容納的行程總數稱為<strong>多元程式度（degree of multiprogramming）</strong>。</p></li>
 <li><p>經典<strong>五狀態行程模型</strong>包含：新建（New）、就緒（Ready）、執行（Running）、等待（Waiting / Blocked）與終止（Terminated）。<strong>長程排程器（long-term / job scheduler）</strong>控制由磁碟載入記憶體（New $\to$ Ready）以調節多元程式度；<strong>短程排程器（short-term / CPU scheduler）</strong>高頻挑選就緒行程上 CPU（Ready $\to$ Running）；<strong>中程排程器（medium-term scheduler）</strong>負責置換（swapping）暫時換出行程釋放記憶體。</p></li>
-<li><p>在 UNIX／Linux 中，<code>fork()</code> 複製父行程建立子行程（回傳 <code>0</code> 給子行程、回傳行程識別碼（Process ID，PID）給父行程；現代多採寫入時複製 copy-on-write，使父子擁有<strong>各自獨立</strong>的虛擬位址空間，一般私有資料的修改互不干擾。子行程繼承父行程已開啟的檔案）；<code>exec()</code> 系統呼叫則以全新的可執行程式取代當前行程的程式映像，行程識別碼不變（成功時不返回原程式）；若子行程已結束但父行程尚未呼叫 <code>wait()</code> 回收其結束狀態，該子行程成為<strong>殭屍行程（zombie process）</strong>（仍佔用行程表項目）；若父行程先結束而子行程仍在執行，子行程成為<strong>孤兒行程（orphan process）</strong>由系統指定的行程接管，例如可由 <code>init</code> 或指定的回收行程收養。</p></li>
+<li><p>在 UNIX／Linux 中，<code>fork()</code> 複製父行程建立子行程（回傳 <code>0</code> 給子行程、回傳行程識別碼（Process ID，PID）給父行程；現代多採寫入時複製（Copy-on-Write，COW），使父子擁有<strong>各自獨立</strong>的虛擬位址空間，一般私有資料的修改互不干擾。子行程繼承已開啟的檔案描述子，並和父行程指向同一份開檔狀態）；<code>exec()</code> 系統呼叫則以全新的可執行程式取代當前行程的程式映像，行程識別碼不變（成功時不返回原程式）；若子行程已結束但父行程尚未呼叫 <code>wait()</code> 回收其結束狀態，該子行程成為<strong>殭屍行程（zombie process）</strong>（仍佔用行程表項目）；若父行程先結束而子行程仍在執行，子行程成為<strong>孤兒行程（orphan process）</strong>由系統指定的行程接管，例如可由 <code>init</code> 或指定的回收行程收養。</p></li>
 <li><p><strong>行程間通訊（Interprocess Communication，IPC）</strong>有兩大基本模型：<strong>共享記憶體（shared memory）</strong>由作業系統協助建立一塊共享區段後，後續讀寫直接以記憶體速度進行而無須核心介入（快但須使用者自行處理同步）；<strong>訊息傳遞（message passing）</strong>使用傳送與接收介面交換訊息，不需共享位址空間，在<strong>分散式系統</strong>中遠比共享記憶體容易實作。</p></li>
 </ul>
+<figure class="concept-figure"><h5>就緒、執行與等待之間的轉移</h5><div class="concept-drawing" role="img" aria-label="分派 CPU 時由就緒進入執行，時間片用完則返回就緒。執行中若因 I/O 阻塞，則進入等待，等 I/O 完成再回就緒。"><span class="drawing-line arrow" style="left:27.78%;top:28.33%;width:41.67%;transform:rotate(0.00deg)"></span><span class="drawing-line arrow" style="left:70.00%;top:36.11%;width:41.67%;transform:rotate(180.00deg)"></span><span class="drawing-line arrow" style="left:77.22%;top:42.22%;width:13.33%;transform:rotate(90.00deg)"></span><span class="drawing-line arrow" style="left:70.00%;top:78.89%;width:46.69%;transform:rotate(-157.25deg)"></span><span class="drawing-label node" style="left:20.56%;top:32.22%">就緒</span><span class="drawing-label node" style="left:77.22%;top:32.22%">執行</span><span class="drawing-label node" style="left:77.22%;top:81.11%">等待</span><span class="drawing-label axis-label" style="left:49.44%;top:16.67%">分派 CPU</span><span class="drawing-label axis-label" style="left:49.44%;top:46.11%">時間片用完</span><span class="drawing-label axis-label" style="left:84.72%;top:56.67%">阻塞</span><span class="drawing-label axis-label" style="left:41.11%;top:68.89%">I/O 完成</span></div><figcaption>在單核心範例中，就緒行程可執行但正在等 CPU；等待行程須等事件完成，才能回就緒佇列等候分派。I/O 是輸入／輸出。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>連續 <code>fork()</code> 產生行程總數計算：</p>
 <ul>
-<li><p>無條件連續呼叫 $k$ 次 <code>fork()</code>（每次皆成功，且沒有 <code>exec</code> 或中途離開）：每次呼叫都使當前所有存活行程各分裂為 $2$ 個，最終行程總數為 <strong>$2^k$</strong>（新建子行程數為 $2^k - 1$）。</p></li>
+<li><p>無條件連續呼叫 $k$ 次 <code>fork()</code>（每次皆成功，且沒有 <code>exec</code> 或中途離開）：當前每個執行到該呼叫的行程各新增一個子行程，最終行程總數為 <strong>$2^k$</strong>（新建子行程數為 $2^k - 1$）。</p></li>
 <li><p>含條件判斷（如 <code>if (fork() == 0)</code> 或 <code>if (fork() &amp;&amp; fork())</code>、<code>fork() || fork()</code>）或 <code>exec()</code>：切勿盲目套 $2^k$，須畫出<strong>行程樹（process tree）</strong>；注意 C 語言短路求值（short-circuit）：<code>A &amp;&amp; B</code> 在 <code>A</code> 為 $0$（子行程）時不執行 <code>B</code>，<code>A || B</code> 在 <code>A</code> 為非 $0$（父行程）時不執行 <code>B</code>；而一旦行程呼叫 <code>exec()</code> 成功，該分支後方的程式碼與後續 <code>fork()</code> <strong>皆不再執行</strong>。</p></li>
 </ul></li>
 <li><p>基本五狀態模型的轉換：</p>
@@ -624,7 +779,15 @@ $$</p>
 <li><p>發生致命錯誤（如除零、非法記憶體存取 segmentation fault）或被系統訊號強制終止 $\to$ 進入<strong>終止狀態（terminated）</strong>。</p></li>
 </ol></li>
 <li><p>訊息傳遞的直接通訊（direct communication）與間接通訊（indirect communication）：直接通訊須明確指名收發雙方的行程名稱，常可用行程識別碼指定對方；間接通訊透過信箱（mailbox / port）收發（如 Mach 的 port 機制與 Android Binder 的跨行程物件代理），支援多對多與較佳解耦。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="os.process.process-history" role="tabpanel" aria-labelledby="os.process.process-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.process.process-practice" role="tabpanel" aria-labelledby="os.process.process-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>原行程 $P_0$ 執行 <code>if (fork() &amp;&amp; fork()) { fork(); }</code>。假設每次呼叫都成功，且所有行程都執行到這段程式的結尾。共產生多少行程？</p>
+<ol start="1">
+<li><p><strong>第一個 <code>fork()</code>。</strong> $P_0$ 建立 $P_1$，父行程取得正值，$P_1$ 取得 $0$。因為 <code>&amp;&amp;</code> 左側為假時會短路，$P_1$ 跳過右側與區塊。</p></li>
+<li><p><strong>第二個 <code>fork()</code>。</strong> 只有 $P_0$ 呼叫並建立 $P_2$。$P_2$ 在右側取得 $0$，因此也跳過區塊。$P_0$ 的兩側回傳值皆為真，可進入區塊。</p></li>
+<li><p><strong>區塊內的 <code>fork()</code>。</strong> 只有 $P_0$ 呼叫並建立 $P_3$。兩者都執行完區塊。</p></li>
+</ol>
+<p><strong>檢查。</strong> 三個呼叫位置各成功建立一個新子行程，且呼叫者都是 $P_0$。總計 <strong>三個新行程、四個行程（含原行程）</strong>。父子實際排程的先後順序不影響此數量。</p></div><div class="markdown topic-panel lazy-math" id="os.process.process-history" role="tabpanel" aria-labelledby="os.process.process-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.process.process-practice" role="tabpanel" aria-labelledby="os.process.process-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-os.process.process-1" data-solution-id="os.process.process-1">
   <h4>行程狀態、PCB、行程建立（fork）與 IPC</h4>
   <p class="provenance">中正 113 學年 · 題號 2 · 10 分 · <a href="https://cs.ccu.edu.tw/var/file/94/1094/img/345874530.zip">原卷</a></p>
@@ -742,9 +905,9 @@ fork();</code></pre>
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="os.memory.demand_paging-quick-tab" role="tab" aria-selected="true" aria-controls="os.memory.demand_paging-quick" tabindex="0">速查</button><button type="button" class="btn" id="os.memory.demand_paging-concept-tab" role="tab" aria-selected="false" aria-controls="os.memory.demand_paging-concept" tabindex="-1">概念</button><button type="button" class="btn" id="os.memory.demand_paging-history-tab" role="tab" aria-selected="false" aria-controls="os.memory.demand_paging-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="os.memory.demand_paging-practice-tab" role="tab" aria-selected="false" aria-controls="os.memory.demand_paging-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="os.memory.demand_paging-quick" role="tabpanel" aria-labelledby="os.memory.demand_paging-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>計算 EAT 或反推可容許的最大缺頁率 $p$</strong>　第一步把所有時間統一換算成<strong>奈秒（ns）</strong>（$1\text{ ms} = 10^6\text{ ns}$，$1\text{ }\mu\text{s} = 10^3\text{ ns}$）；若給髒頁比例 $d$，先算平均缺頁時間 $S = (1-d)S_{\text{clean}} + d S_{\text{dirty}}$；若題目要求「存取時間增加不超過 $x\%$」且 $S&gt;ma$，令 $\text{EAT} = (1-p)\cdot ma + p\cdot S \le (1 + x\%)\cdot ma$，整理得 $p \le \frac{x\% \cdot ma}{S - ma}$。若指的是單位時間完成的存取數下降不超過 $x\%$，上限時間改用 $ma/(1-x\%)$（$x&lt;100$）。</p></li>
+<li><p><strong>計算 EAT 或反推可容許的最大缺頁率 $p$</strong>　令 $ma$ 為正常存取時間，$p$ 為單次存取缺頁的機率，$S$ 為缺頁時含重試的總耗時。先把時間統一換算成<strong>奈秒（ns）</strong>（$1\text{ ms} = 10^6\text{ ns}$，$1\text{ }\mu\text{s} = 10^3\text{ ns}$）；若每次缺頁都須置換，且 $d$ 是其中髒犧牲頁的比例，先用乾淨與髒頁的總時間 $S_{\text{clean}},S_{\text{dirty}}$ 算平均缺頁時間 $S = (1-d)S_{\text{clean}} + d S_{\text{dirty}}$；若題目要求「存取時間增加不超過 $x\%$」且 $S&gt;ma$，令 $\text{EAT} = (1-p)\cdot ma + p\cdot S \le (1 + x\%)\cdot ma$，整理得 $p \le \frac{x\% \cdot ma}{S - ma}$。若指的是單位時間完成的存取數下降不超過 $x\%$，上限時間改用 $ma/(1-x\%)$（$x&lt;100$）。</p></li>
 <li><p><strong>由頁面參考串與視窗 $\Delta$ 求工作集大小（WSS）</strong>　在時間點 $t$，往回取包含當前在內的連續 $\Delta$ 筆參考（從 $\max(1,t-\Delta+1)$ 到 $t$，以 $1$ 起算），數出其中<strong>不重複的頁號個數</strong>即為當下的 $WSS(t)$；求整段序列的工作集最大值即取 $\max_t WSS(t)$。</p></li>
-<li><p><strong>解釋顛簸（thrashing）成因與防止方法</strong>　畫出「CPU 使用率 vs. 多元程式度」曲線——初期上升，超過臨界點後因頁框不足導致嚴重缺頁與磁碟輸入輸出（Input/Output，I/O）排隊，CPU 使用率斷崖式下跌；若此時系統誤以為 CPU 閒置而再放進更多行程會造成惡性循環。正解為降低多元程式度、採用工作集模型或 PFF 控制與區域置換。</p></li>
+<li><p><strong>解釋顛簸（thrashing）成因與防止方法</strong>　畫出「CPU 使用率 vs. 多元程式度」曲線——初期上升，超過臨界點後因頁框不足導致嚴重缺頁與磁碟輸入輸出（Input/Output，I/O）排隊，CPU 使用率斷崖式下跌；若此時系統誤以為 CPU 閒置而再放進更多行程會造成惡性循環。正解為降低多元程式度、採用工作集模型或缺頁頻率控制（PFF）調整頁框數，必要時搭配區域置換。</p></li>
 <li><p><strong>簡答名詞核對</strong>　頁面被修改過所設位元＝髒位元／修改位元（dirty bit / modify bit）；避免不必要寫回乾淨頁的機制即仰賴該位元；找空閒頁框時在背景先預先清理並保留空閒頁框池（free-frame pool），可避免缺頁當下同步等待磁碟寫回。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -756,7 +919,7 @@ fork();</code></pre>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.memory.demand_paging-concept" role="tabpanel" aria-labelledby="os.memory.demand_paging-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p><strong>虛擬記憶體（virtual memory）</strong>將程式的邏輯位址空間與有限的實體記憶體分離，允許程式大小超過實際實體記憶體容量、讓多個行程並存以提高多元程式度並簡化程式載入；其核心實作機制為<strong>需求分頁（demand paging）</strong>——程式存取尚未備妥的合法映射時觸發缺頁。核心可從檔案或置換空間載入資料，或依映射種類配置清零頁。</p></li>
-<li><p>分頁表項目（Page Table Entry，PTE）透過<strong>有效－無效位元（valid-invalid bit）</strong>標示該頁是否在記憶體中（<code>v</code>＝在記憶體且合法，<code>i</code>＝非法位址或合法但在磁碟置換空間）；存取到無效合法頁時，硬體觸發<strong>缺頁例外（page fault trap）</strong>，作業系統檢查合法性、尋找空閒頁框（若滿則呼叫頁面置換演算法挑犧牲頁，若犧牲頁的<strong>髒位元 dirty / modify bit</strong> 為 <code>1</code> 則先寫回磁碟）、備妥目標頁所需的內容、更新分頁表設為 <code>v</code>，最後重新啟動（restart）造成缺頁的指令。</p></li>
+<li><p>在以下的教材模型中，分頁表項目（Page Table Entry，PTE）透過<strong>有效－無效位元（valid-invalid bit）</strong>標示該頁是否在記憶體中（<code>v</code> 表示有可供轉譯的常駐頁，<code>i</code> 表示目前無可用的轉譯，可能是合法映射尚未備妥，也可能是無效位址）；存取到無效合法頁時，硬體觸發<strong>缺頁例外（page fault trap）</strong>，作業系統檢查合法性、尋找空閒頁框（若滿則呼叫頁面置換演算法挑犧牲頁，若犧牲頁的<strong>髒位元 dirty / modify bit</strong> 為 <code>1</code> 則先寫回磁碟）、備妥目標頁所需的內容、更新分頁表設為 <code>v</code>，最後重新啟動（restart）造成缺頁的指令。</p></li>
 <li><p><strong>寫入時複製（Copy-on-Write，COW）</strong>最佳化 <code>fork()</code> 建立子行程的成本：初期父子行程共享相同的實體頁框，並將原本可寫的私有映射暫設為<strong>唯讀（read-only）</strong>且設定 COW 旗標；只有當任一方試圖寫入該頁時才觸發保護例外，由作業系統若頁框仍被共享，才為寫入方配置新頁框並複製內容，之後恢復可寫，若子行程隨即呼叫 <code>exec()</code> 且此前未寫入共享頁，就省去複製那些頁面的成本。</p></li>
 <li><p>頁框配置策略分為固定配置（<strong>均等配置 equal allocation</strong> 忽略各行程大小差異，可能給小行程過多、給大行程太少；<strong>比例配置 proportional allocation</strong> 依行程總大小比例分配，忽略行程優先權與當下實際工作集需求）與動態配置；置換範圍分為<strong>全域置換（global replacement，可搶別的行程的頁框，吞吐量高但行程效能互相干擾）</strong>與<strong>區域置換（local replacement，僅置換自身頁框，可限制不同配置之間的頁框干擾，單一行程仍可能顛簸）</strong>。</p></li>
 <li><p><strong>顛簸（thrashing）</strong>是指系統分配給各行程的頁框總數不足以容納其活躍頁面（工作集），導致缺頁率飆升、系統幾乎全在磁碟分頁換入換出而中央處理器（Central Processing Unit，CPU）使用率驟降；解法包含採用<strong>工作集模型（working-set model）</strong>（以前 $\Delta$ 次參考內行程 $i$ 的相異頁面數估計工作集大小（Working-Set Size，WSS），記為 $WSS_i$，與可用頁框數 $m$ 比較，超過就暫停換出部分行程）、<strong>缺頁頻率控制（Page-Fault Frequency，PFF，設上下門檻動態增減頁框）</strong>或區域置換。</p></li>
@@ -770,14 +933,22 @@ fork();</code></pre>
 </ul></li>
 <li><p>缺頁處理順序：</p>
 <ol start="1">
-<li><p>檢查行程內部表格確認該記憶體存取是否合法（若非法位址則中止行程；若合法但不在記憶體則繼續）。</p></li>
+<li><p>檢查行程內部表格確認該記憶體存取是否合法（非法位址由系統回報存取錯誤。若是合法映射尚未備妥，則繼續）。</p></li>
 <li><p>尋找一個空閒實體頁框（若無則執行頁面置換，必要時將被修改的犧牲頁寫回磁碟）。</p></li>
 <li><p>依映射類型載入檔案或置換空間資料，或配置清零頁。</p></li>
 <li><p>頁面備妥後，更新行程內部表與分頁表（填入新頁框號並將 valid bit 改為 <code>v</code>）。</p></li>
 <li><p>重新啟動（restart）原本被缺頁例外中斷的那道機器指令。</p></li>
 </ol></li>
 <li><p>工作集模型（Working-Set Model）：設工作集視窗大小為 $\Delta$，行程 $i$ 在最近 $\Delta$ 次記憶體存取中所參考到的相異頁面數為 $WSS_i$；所有活躍行程總需求 $D = \sum_i WSS_i$，系統可用頁框總數為 $m$——當 <strong>$D &gt; m$</strong> 時，工作集配置模型預測目前頁框不足，可能發生顛簸，作業系統應暫停並換出部分行程以降低多元程式度。</p></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="os.memory.demand_paging-history" role="tabpanel" aria-labelledby="os.memory.demand_paging-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.memory.demand_paging-practice" role="tabpanel" aria-labelledby="os.memory.demand_paging-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>正常記憶體存取需 $100$ 奈秒。一次缺頁比正常存取多花 $5$ 毫秒，假設每次缺頁的額外成本相同。若平均存取時間最多比正常存取增加 $10\%$，求可容許的缺頁率 $p$。</p>
+<ol start="1">
+<li><p><strong>辨認額外成本。</strong> $5$ 毫秒 $=5{,}000{,}000$ 奈秒。發生缺頁時，總耗時應計 $100+5{,}000{,}000$ 奈秒。</p></li>
+<li><p><strong>依發生機率加權。</strong> 有效存取時間為 $(1-p)100+p(100+5{,}000{,}000)=100+5{,}000{,}000p$ 奈秒。上限是 $100(1+0.10)=110$ 奈秒。</p></li>
+<li><p><strong>解不等式。</strong> $5{,}000{,}000p\le 10$，得到 <strong>$p\le 2\times10^{-6}$</strong>，相當於平均每百萬次存取最多兩次缺頁。</p></li>
+</ol>
+<p><strong>檢查。</strong> 代回上限，平均增加 $(2\times 10^{-6})(5{,}000{,}000)=10$ 奈秒，符合題意。</p></div><div class="markdown topic-panel lazy-math" id="os.memory.demand_paging-history" role="tabpanel" aria-labelledby="os.memory.demand_paging-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.memory.demand_paging-practice" role="tabpanel" aria-labelledby="os.memory.demand_paging-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-os.memory.demand_paging-1" data-solution-id="os.memory.demand_paging-1">
   <h4>需求分頁、缺頁處理、有效存取時間、工作集與 thrashing</h4>
   <p class="provenance">政大 107 學年 · 題號 6(3) · 5 分 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf">原卷</a></p>
@@ -835,7 +1006,7 @@ fork();</code></pre>
 <ul>
 <li><p><strong>判斷多對一／一對一／多對多模型與 LWP 定義</strong>　題目問「多個使用者執行緒對應到較少核心執行緒」＝多對多模型；問「位於使用者執行緒庫與核心執行緒之間、看起來像虛擬處理器的中介結構」＝輕量級行程（LWP）；問「多對一模型的使用者執行緒能否在多核心平行」時答否，並指出核心僅感知單一執行實體且任一阻塞呼叫會讓全部映射到該核心執行緒的工作等候。</p></li>
 <li><p><strong>分辨同步訊號與非同步訊號</strong>　看到「除以零（division by zero）」、「非法記憶體位址（illegal memory access）」立刻判為<strong>同步訊號</strong>，遞送對象為<strong>觸發該事件的那個執行緒</strong>；看到「<code>Ctrl+C</code> 中斷鍵」、「外部 <code>kill</code> 指令」、「計時器過期」判為<strong>非同步訊號</strong>。</p></li>
-<li><p><strong>判斷同行程執行緒共享項目與隱式執行緒辨識</strong>　口訣「共程式、共全域、共堆積、共檔案；獨 PC、獨暫存器、獨堆疊」；看到執行緒池（thread pool）、OpenMP、GCD、Fork-Join、Java Executor 皆屬<strong>隱式執行緒</strong>（由編譯器與執行期管理，而非程式設計師手動呼叫 <code>pthread_create</code>）。</p></li>
+<li><p><strong>判斷同行程執行緒共享項目與隱式執行緒辨識</strong>　口訣「共程式、共全域、共堆積、共檔案，獨立的程式計數器（PC）、暫存器與堆疊」；看到執行緒池（thread pool）、OpenMP、GCD、Fork-Join、Java Executor 皆屬<strong>隱式執行緒</strong>（由編譯器與執行期管理，而非程式設計師手動呼叫 <code>pthread_create</code>）。</p></li>
 <li><p><strong>辨識多核心程式設計五大挑戰</strong>　五大標準挑戰為「識別可平行任務（dividing activities）」、「負載平衡（balance）」、「資料分割（data splitting）」、「資料相依同步（data dependency）」與「測試與除錯（testing and debugging）」；選項中若出現與多核心無關項目（如單純擴大磁碟容量）即為非挑戰項目。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -846,7 +1017,7 @@ fork();</code></pre>
 <li><p>行程切換和執行緒切換的差別在：兩者皆須保存與載入處理器暫存器與程式計數器；但跨行程切換還須切換記憶體位址空間（可改載入新的分頁表基底，可能造成 TLB 失誤與快取污染），同行程內的執行緒切換則維持同一位址空間，可以省去位址空間切換的成本。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.process.thread-concept" role="tabpanel" aria-labelledby="os.process.thread-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p><strong>執行緒（thread）</strong>是執行與排程的基本單位；同一行程內的多個執行緒<strong>共享</strong>程式碼區段（text）、資料區段（全域與靜態變數）、堆積（heap）以及開啟的檔案與訊號處置方式等作業系統資源，但每個執行緒<strong>各自獨立擁有</strong>執行緒識別碼（Thread ID，TID）、<strong>程式計數器（Program Counter，PC）</strong>、<strong>暫存器集合</strong>與<strong>專屬堆疊（stack，存放區域變數與函式呼叫鏈）</strong>。</p></li>
+<li><p><strong>執行緒（thread）</strong>是執行與排程的基本單位；同一行程內的多個執行緒<strong>共享</strong>程式碼區段（text）、資料區段（全域與靜態變數）、堆積（heap）以及開啟的檔案與訊號處置方式等作業系統資源，但每個執行緒<strong>各自獨立擁有</strong>執行緒識別碼（Thread ID，TID）、<strong>程式計數器（Program Counter，PC）</strong>、<strong>暫存器集合</strong>與<strong>專屬堆疊（stack，存放需要堆疊空間的區域變數、返回位址與呼叫框架。專屬堆疊指每條執行緒有自己的堆疊區塊，同一行程內仍共享整個位址空間）</strong>。</p></li>
 <li><p>因為同行程內的執行緒共享相同的虛擬位址空間與分頁表，執行緒建立與<strong>執行緒切換（thread switch）</strong>不須切換分頁表、也不必清空轉譯後備緩衝區（Translation Lookaside Buffer，TLB），因此上下文切換成本通常可低於跨位址空間的切換；多執行緒帶來四大好處：回應性（responsiveness）、資源共享、經濟性與多處理器可擴展性（scalability）。</p></li>
 <li><p><strong>並行（concurrency）</strong>是指系統支援多個工作在重疊時間區間內交替取得進展（即使在<strong>單核心</strong>上也能透過時間分片達成）；<strong>平行（parallelism）</strong>則是指系統在同一物理時刻真正同時執行多個工作（需要足夠的硬體執行資源，例如多核心）。平行分為<strong>資料平行（data parallelism，將相同操作同時施於不同資料子集）</strong>與<strong>工作平行（task parallelism，讓不同執行緒同時執行不同功能工作）</strong>。</p></li>
 <li><p>使用者執行緒（user threads）與核心執行緒（kernel threads）有三種映射模型：<strong>多對一（Many-to-One）</strong>將多個使用者執行緒映至單一核心執行緒，切換不須進入核心極快，但任一執行緒呼叫阻塞式系統呼叫會使所有映至該核心執行緒的執行緒暫時不能執行，且<strong>無法在多核心上平行執行</strong>；<strong>一對一（One-to-One，如 Linux、Windows）</strong>每個使用者執行緒對應一個核心執行緒，支援真正多核心平行與獨立阻塞，但建立開銷較大；<strong>多對多（Many-to-Many）</strong>將多個使用者執行緒多工到多個核心執行緒。某些系統以<strong>輕量級行程（Lightweight Process，LWP）</strong>作為使用者執行緒庫與核心執行緒之間的虛擬處理器介面。</p></li>
@@ -860,7 +1031,7 @@ fork();</code></pre>
 <ul>
 <li><p>三種多執行緒模型特性比較表：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">模型</th><th scope="col">多核心真正平行</th><th scope="col">單一執行緒阻塞系統呼叫影響</th><th scope="col">切換成本</th><th scope="col">代表系統／機制</th></tr></thead><tbody><tr><td>多對一（Many-to-One）</td><td><strong>否</strong>（核心只看到 1 個執行緒）</td><td><strong>整個行程全部阻塞</strong></td><td>最低（使用者空間切換）</td><td>早期 Solaris Green Threads</td></tr><tr><td>一對一（One-to-One）</td><td><strong>是</strong></td><td>僅該執行緒阻塞，其餘照常跑</td><td>較高（須經核心建立與排程）</td><td>Linux、Windows</td></tr><tr><td>多對多（Many-to-Many）</td><td><strong>是</strong>（受限於核心執行緒／LWP 數）</td><td>其他使用者執行緒可透過未阻塞的核心執行緒繼續執行</td><td>中（含雙層變體 two-level）</td><td>早期 Solaris（LWP 介面）</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">模型</th><th scope="col">多核心真正平行</th><th scope="col">單一執行緒阻塞系統呼叫影響</th><th scope="col">切換成本</th><th scope="col">代表系統／機制</th></tr></thead><tbody><tr><td>多對一（Many-to-One）</td><td><strong>否</strong>（核心只看到 1 個執行緒）</td><td>映射到該核心執行緒的工作皆須等待</td><td>可在使用者空間切換</td><td>早期 Solaris Green Threads</td></tr><tr><td>一對一（One-to-One）</td><td><strong>是</strong></td><td>僅該執行緒阻塞，其餘照常跑</td><td>較高（須經核心建立與排程）</td><td>Linux、Windows</td></tr><tr><td>多對多（Many-to-Many）</td><td><strong>是</strong>（同時受硬體核心與可執行的核心執行緒數限制）</td><td>其他使用者執行緒可透過未阻塞的核心執行緒繼續執行</td><td>中（含雙層變體 two-level）</td><td>早期 Solaris（LWP 介面）</td></tr></tbody></table></div>
 <ul>
 <li><p>多執行緒訊號（signal）遞送規則：</p>
 <ul>
@@ -869,10 +1040,17 @@ fork();</code></pre>
 </ul></li>
 <li><p>常見標準與應用程式介面（Application Programming Interface，API）考點：</p>
 <ul>
-<li><p><strong>Pthreads</strong> 屬於 可攜式作業系統介面（Portable Operating System Interface，POSIX） 標準（定義 API 規格而非特定實作）；<code>pthread_join()</code> 讓呼叫端等待指定執行緒結束並回收結果。</p></li>
+<li><p><strong>Pthreads</strong> 是可攜式作業系統介面（Portable Operating System Interface，POSIX）定義的執行緒介面（定義 API 規格而非特定實作）；<code>pthread_join()</code> 讓呼叫端等待指定執行緒結束並回收結果。</p></li>
 <li><p><strong>Java <code>Executor</code></strong> 將任務提交與執行解耦；<code>Runnable</code> 不回傳值也不拋出受檢例外，<code>Callable&lt;V&gt;</code> 可回傳泛型結果並由 <code>Future&lt;V&gt;</code> 非同步取得（呼叫 <code>future.get()</code> 在結果未就緒時會阻塞等待）。</p></li>
 </ul></li>
-</ul></div><div class="markdown topic-panel lazy-math" id="os.process.thread-history" role="tabpanel" aria-labelledby="os.process.thread-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.process.thread-practice" role="tabpanel" aria-labelledby="os.process.thread-practice-tab" tabindex="0" hidden>
+</ul>
+<h5>完整例題</h5>
+<p>一個行程有 $6$ 個可獨立執行的使用者執行緒，系統有 $4$ 個實體核心。假設只排程此行程，且每一實體核心同時只能執行一條核心執行緒。比較多對一、映射到 $2$ 條核心執行緒的多對多，以及一對一模型的最大同時執行數，再問其中一條核心執行緒因輸入輸出而阻塞時，其他工作仍可同時執行幾條。</p>
+<ol start="1">
+<li><p><strong>先數可執行的核心執行緒。</strong> 多對一有 $1$ 條，多對多有 $2$ 條，一對一有 $6$ 條。程式中的工作執行緒夠多，所以再與 $4$ 個實體核心取較小值，最大同時執行數依序是 <strong>$1,2,4$</strong>。</p></li>
+<li><p><strong>阻塞時重新取上限。</strong> 扣掉一條阻塞的核心執行緒，剩下 $0,1,5$ 條，再與 $4$ 取較小值，得到 <strong>$0,1,4$</strong>。</p></li>
+</ol>
+<p><strong>檢查。</strong> 一對一模型即使少了一條可排程的核心執行緒，剩下 $5$ 條仍足以填滿 $4$ 個核心。多對一的所有工作則共用唯一被阻塞的核心執行緒。</p></div><div class="markdown topic-panel lazy-math" id="os.process.thread-history" role="tabpanel" aria-labelledby="os.process.thread-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.process.thread-practice" role="tabpanel" aria-labelledby="os.process.thread-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-os.process.thread-1" data-solution-id="os.process.thread-1">
   <h4>執行緒與多執行緒模型</h4>
   <p class="provenance">北科 106 學年 · 題號 一-4 · 5 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3437/106CI01.pdf">原卷</a></p>
@@ -928,7 +1106,10 @@ fork();</code></pre>
 <ul>
 <li><p><strong>判斷是否需要特權</strong>　先看操作是否改變受保護的硬體狀態，例如改頁表基底或設定計時器。若使用者程式需請核心開檔或配置新的記憶體映射，追蹤其呼叫到系統呼叫介面。若函式只在使用者空間計算或存取自己的緩衝區，追蹤到函式回傳即可。</p></li>
 <li><p><strong>區分 UNIX／Linux、Windows、macOS（Darwin）架構</strong>　Linux 是具可載入核心模組（LKM）的<strong>單體核心</strong>；Windows 與 macOS（Darwin）皆為<strong>混合核心</strong>（Darwin 結合 Mach 微核心負責行程排程、行程間通訊與虛擬記憶體，加上 BSD 子系統負責 POSIX API／檔案系統／網路，並以核心擴充模組支援驅動）。</p></li>
-<li><p><strong>簡答核心保護三大硬體機制與中斷運作元件</strong>　問硬體保護答「雙模式（特權指令）、計時器中斷、記憶體保護（基底與界限暫存器，或記憶體管理單元）」；問存放 ISR 位址的結構答「中斷向量表（interrupt vector table）」；問服務裝置並清除中斷的元件答「中斷服務常式（ISR）」。</p></li>
+<li><p><strong>辨認核心保護機制與中斷元件</strong>　核心保護靠雙模式限制特權指令、靠計時器中斷取回控制權，並靠基底與界限暫存器或記憶體管理單元限制存取。</p>
+<ul>
+<li><p>中斷向量表存放各類中斷對應的入口資訊。中斷服務常式（Interrupt Service Routine，ISR）執行裝置所需的處理並清除中斷來源。</p></li>
+</ul></li>
 <li><p><strong>核對系統呼叫與核心概念名詞填空</strong>　使用者程式主動請求核心服務＝系統呼叫（system call）；UNIX <code>close()</code> 在 Windows 對應＝<code>CloseHandle()</code>；行程當機留下的記憶體檔案＝核心傾印（core dump）；微核心通訊方式＝訊息傳遞（message passing）。</p></li>
 </ul>
 <h4>易混淆</h4>
@@ -936,10 +1117,10 @@ fork();</code></pre>
 <li><p>系統呼叫（system call）和應用程式介面（API）的差別在：API 是使用者空間函式庫提供的程式介面，可能完全不觸發系統呼叫（如字串長度 <code>strlen</code>）、可能觸發一次系統呼叫，也可能把多次呼叫合併或拆分；系統呼叫則是真正切換至核心模式的底層介面。</p></li>
 <li><p>單體核心（monolithic kernel）和微核心（microkernel）通訊方式與效能的差別在：單體核心各子系統在同一核心位址空間以直接函式呼叫溝通，速度快但單一驅動程式崩潰可能導致整個核心當機；微核心將多數服務放使用者空間並透過<strong>訊息傳遞</strong>溝通，隔離性與擴充性佳但頻繁跨越模式邊界使效能開銷較高。</p></li>
 <li><p>中斷向量（interrupt vector）以編號索引和逐一輪詢裝置的差別在：中斷向量表是一個存放中斷處理入口資訊的表，硬體可用中斷控制器或架構提供的向量編號 在 $O(1)$ 時間定位對應的 ISR，避免核心逐一查詢所有周邊裝置是誰發出的中斷。</p></li>
-<li><p>非法記憶體存取的「立即結果」和「最終結果」的差別在：當使用者行程存取非法位址時，硬體的<strong>立即反應</strong>是觸發一個<strong>硬體陷阱（trap / exception）</strong>切換至核心模式交由作業系統接管；接著作業系統才在陷阱處理常式中決定<strong>最終處置</strong>（例如送出區段違例訊號 <code>SIGSEGV</code>，是否中止與傾印依處理方式和設定）。</p></li>
+<li><p>非法記憶體存取的「立即結果」和「最終結果」的差別在：當使用者行程存取非法位址時，硬體的<strong>立即反應</strong>是觸發一個<strong>硬體陷阱（trap / exception）</strong>切換至核心模式交由作業系統接管；接著作業系統才在陷阱處理常式中決定<strong>最終處置</strong>（例如送出區段違例訊號 <code>SIGSEGV</code>（segmentation violation），是否中止與傾印依處理方式和設定）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.intro.structure-concept" role="tabpanel" aria-labelledby="os.intro.structure-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p>現代作業系統透過硬體提供的<strong>雙模式運作（dual-mode operation）</strong>與<strong>模式位元（mode bit）</strong>區分<strong>使用者模式（user mode，模式位元為 <code>1</code>）</strong>與<strong>核心模式（kernel mode / supervisor mode，模式位元為 <code>0</code>）</strong>，防止使用者程式破壞核心或其他行程；管理系統特權狀態的指令（如管理受保護的輸入輸出（Input/Output，I/O）、切換模式位元、修改分頁表基底暫存器、開關中斷、設定計時器、停機 <code>halt</code>）皆設為<strong>特權指令（privileged instruction）</strong>，僅能在核心模式執行，在使用者模式嘗試執行將觸發硬體陷阱（trap）交由作業系統攔截。</p></li>
+<li><p>現代作業系統透過硬體提供的<strong>雙模式運作（dual-mode operation）</strong>與<strong>模式位元（mode bit）</strong>區分<strong>使用者模式（user mode）</strong>與<strong>核心模式（kernel mode / supervisor mode）</strong>。以下採教材的二元模式表示，以 <code>1</code> 代表使用者模式、<code>0</code> 代表核心模式，實際編碼及特權層級由指令集定義。這項機制用來防止使用者程式破壞核心或其他行程。管理系統特權狀態的指令（如管理受保護的輸入輸出（Input/Output，I/O）、切換模式位元、修改分頁表基底暫存器、開關中斷、設定計時器、停機 <code>halt</code>）皆設為<strong>特權指令（privileged instruction）</strong>，僅能在核心模式執行，在使用者模式嘗試執行將觸發硬體陷阱（trap）交由作業系統攔截。</p></li>
 <li><p>保護作業系統核心與硬體資源必須依賴三項核心硬體機制：<strong>雙模式＋特權指令</strong>（保護控制權與 I/O）、<strong>計時器中斷（timer interrupt）</strong>（防止使用者程式陷入無窮迴圈獨佔中央處理器（Central Processing Unit，CPU），確保作業系統定時奪回控制權）、以及<strong>記憶體保護（base/limit 暫存器或分頁表保護位元）</strong>（防止行程越界讀寫核心或他行程記憶體）。若硬體缺乏特權模式，作業系統僅能仰賴合作式多工、型別安全受管語言執行環境（如沙盒／直譯器）或軟體故障隔離來維持控制權。</p></li>
 <li><p><strong>系統呼叫（system call）</strong>是使用者空間向作業系統核心請求特權服務（如讀寫檔案、建立行程、配置底層記憶體、網路通訊）的程式化入口；應用程式通常透過高階<strong>應用程式介面（Application Programming Interface，API），例如可攜式作業系統介面（Portable Operating System Interface，POSIX）</strong>間接呼叫，API 函式庫再封裝並以受控指令進入核心，提升跨平台可攜性並簡化使用（並非所有 API 呼叫都對應系統呼叫，例如純計算函式 <code>abs()</code> 或命中使用者空間緩衝的讀寫就不涉及系統呼叫）。</p></li>
 <li><p><strong>中斷（interrupt）</strong>採事件驅動機制，讓 CPU 不必浪費時間輪詢（polling）慢速 I/O 裝置，大幅提升系統效率與回應性；硬體裝置完成任務後發出中斷訊號，CPU 暫停現行工作並以中斷編號索引<strong>中斷向量表（interrupt vector table）</strong>跳至對應的<strong>中斷服務常式（Interrupt Service Routine，ISR）</strong>，由 ISR 處理事件，之後可以恢復原行程或重新排程。</p></li>
@@ -956,7 +1137,7 @@ fork();</code></pre>
 <ul>
 <li><p><strong>POSIX 與 Windows 功能對照</strong>：<code>fork()</code> 建立呼叫行程的副本，<code>CreateProcess()</code> 建立執行指定程式的新行程。檔案操作可比較<code>open()</code> $\leftrightarrow$ <code>CreateFile()</code>、<code>read()</code>/<code>write()</code> $\leftrightarrow$ <code>ReadFile()</code>/<code>WriteFile()</code>、<code>close()</code> $\leftrightarrow$ <code>CloseHandle()</code>、<code>exit()</code> $\leftrightarrow$ <code>ExitProcess()</code>。</p></li>
 <li><p><strong>核心傾印（core dump）</strong>：行程發生致命錯誤失敗時，作業系統將其當下記憶體映像依設定寫入核心傾印檔案供除錯。</p></li>
-<li><p><strong>CPU 可直接存取的儲存元件</strong>：僅限暫存器、快取與主記憶體；磁碟、固態硬碟（Solid-State Drive，SSD）與磁帶等次級／三級儲存<strong>無法</strong>由 CPU 載入儲存指令直接定址，必須先透過 I/O 搬入主記憶體。</p></li>
+<li><p><strong>CPU 如何取得儲存資料</strong>。在一般教材模型中，載入與儲存指令使用記憶體位址。磁碟、固態硬碟（Solid-State Drive，SSD）與磁帶的檔案內容，要透過 I/O 傳輸到主記憶體後再由一般程式讀取。記憶體映射 I/O 可用載入與儲存指令存取控制器的暫存器，裝置內的資料區塊仍依控制器介面傳輸。</p></li>
 </ul></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.intro.structure-history" role="tabpanel" aria-labelledby="os.intro.structure-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.intro.structure-practice" role="tabpanel" aria-labelledby="os.intro.structure-practice-tab" tabindex="0" hidden>
 <article class="exercise" id="q-os.intro.structure-1" data-solution-id="os.intro.structure-1">
@@ -1026,15 +1207,15 @@ fork();</code></pre>
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="os.storage.fs-quick-tab" role="tab" aria-selected="true" aria-controls="os.storage.fs-quick" tabindex="0">速查</button><button type="button" class="btn" id="os.storage.fs-concept-tab" role="tab" aria-selected="false" aria-controls="os.storage.fs-concept" tabindex="-1">概念</button><button type="button" class="btn" id="os.storage.fs-history-tab" role="tab" aria-selected="false" aria-controls="os.storage.fs-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="os.storage.fs-practice-tab" role="tab" aria-selected="false" aria-controls="os.storage.fs-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="os.storage.fs-quick" role="tabpanel" aria-labelledby="os.storage.fs-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>計算多層 inode 讀取指定或連續邏輯區塊所需的實體區塊讀取數</strong>　先算單一索引塊指標數 $K = \lfloor B / p \rfloor$；定位起訖邏輯區塊分別落在直接、單層、雙層還是三層區間；數出「需要讀幾塊資料區塊」加上「涵蓋這些資料區塊共需要讀幾張<strong>不重複</strong>的各層索引區塊」（切記確認題目假設 inode 本身是否已在記憶體中，以及跨索引塊邊界時會多讀新的一張索引塊）。</p></li>
-<li><p><strong>比較各種配置方式對特定操作（如開頭／中間／尾端插刪、隨機讀）的區塊 I/O 數</strong>　連讀全部 $N$ 塊皆為 $O(N)$；開頭插 $1$ 塊在連續配置需搬移全部 $N$ 塊（讀 $N$ 寫 $N+1$），鏈結配置只改頭指標 $O(1)$；由 $1$ 起算，隨機讀第 $i$ 塊時，連續配置 $1$ 次、鏈結配置 $i$ 次、單層索引 $2$ 次（若索引塊不在記憶體）。</p></li>
-<li><p><strong>追蹤開檔與讀取</strong>　畫出目錄項、FCB（inode）、全系統開檔表、每行程開檔表的連線。每次 <code>open()</code> 在呼叫行程的每行程開檔表新增一項，並讓全系統開檔表對應項目的開啟計數加 $1$。讀寫後只更新該行程那一項的讀寫位置；若題目明說採 UNIX 實作，<code>dup()</code> 或 <code>fork()</code> 複製出的描述子會一起看到新的讀寫位置。</p></li>
+<li><p><strong>計算多層 inode 讀取指定或連續邏輯區塊所需的實體區塊讀取數</strong>　令 $B$ 是一個區塊的位元組數，$p$ 是一個指標的位元組數，單一索引塊可放 $K=\lfloor B/p\rfloor$ 個指標；定位起訖邏輯區塊分別落在直接、單層、雙層還是三層區間；數出「需要讀幾塊資料區塊」加上「涵蓋這些資料區塊共需要讀幾張<strong>不重複</strong>的各層索引區塊」（切記確認題目假設 inode 本身是否已在記憶體中，以及跨索引塊邊界時會多讀新的一張索引塊）。</p></li>
+<li><p><strong>比較各種配置方式對特定操作（如開頭／中間／尾端插刪、隨機讀）的區塊 I/O 數</strong>　設檔案有 $N$ 塊資料。連讀全部區塊皆為 $O(N)$。若開頭之前沒有空間，基本連續配置搬移整份檔案需讀 $N$ 塊、寫 $N+1$ 塊，鏈結配置只改頭指標 $O(1)$；由 $1$ 起算，隨機讀第 $i$ 塊時，連續配置 $1$ 次、鏈結配置 $i$ 次、單層索引 $2$ 次（若索引塊不在記憶體）。</p></li>
+<li><p><strong>追蹤開檔與讀取</strong>　在 UNIX 類系統中，目錄項用檔名找到 inode。每次 <code>open()</code> 新建一份開檔描述，<code>dup()</code> 或 <code>fork()</code> 則建立指向同一份描述的參照。畫出「檔案描述子 $\to$ 開檔描述 $\to$ inode」。讀寫位置隨開檔描述更新，再檢查哪些描述子指向它。</p></li>
 <li><p><strong>簡述 inode 的角色與鏈結／索引配置的實際案例</strong>　inode 一句話定義為「儲存單一檔案的中繼資料（權限、大小、擁有者、時間戳記）與磁碟資料區塊指標（不含檔名）的資料結構」；鏈結配置範例為採用 $32$ 位元表項的 FAT32，傳統索引配置可舉 UFS、ext2 或 ext3。採範圍配置的檔案則用起始位置和區段長度表示一段連續區塊。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
 <li><p>硬連結（hard link）和符號連結／軟連結（symbolic / soft link）的差別在：硬連結直接讓另一個目錄項指向<strong>同一個 inode 編號</strong>（增加連結計數，刪原檔不影響資料，但不可跨檔案系統且通常不可對目錄建硬連結以防成環）；符號連結是一個<strong>獨立新 inode 的小檔案</strong>，內容存的是目標路徑字串（可跨檔案系統、可指目錄，但原檔刪除後會變成懸空失效連結）。</p></li>
-<li><p>全系統開檔表和每行程開檔表的差別在：全系統開檔表儲存與行程無關的共享資訊（檔案在磁碟的位置、大小、開啟計數）；每行程開檔表儲存每個行程獨立的狀態（各自的讀寫位置、存取模式），因此兩個各自開啟同一檔的行程移動讀寫位置時不會互相影響。</p></li>
+<li><p>全系統開檔表和每行程開檔表的差別在：以 UNIX 類系統為例，逐次 <code>open()</code> 得到各自的開檔描述，因此兩個行程獨立開啟同一檔案時，移動各自的讀寫位置不會互相影響。只要兩個描述子指向同一份開檔描述（如經 <code>dup()</code> 複製），其中一個讀寫後，另一個也會看到更新的位置。檔案大小和磁碟位置則是 inode 的資訊。</p></li>
 <li><p>鏈結配置「純磁碟指標鏈結」和「FAT（檔案配置表）」的差別在：純鏈結把下一塊指標藏在每個資料區塊內，隨機讀第 $i$ 塊必須做 $i$ 次磁碟 I/O；FAT 把所有區塊的指標集中抽出來放進一張獨立表格（通常快取在記憶體中），隨機定位時只需在記憶體內走訪 FAT 鏈，最後對磁碟僅做 $1$ 次 I/O。</p></li>
 <li><p>空閒空間管理「位元向量（bitmap）」和「空閒鏈結串列（free list）」的差別在：位元向量每個區塊佔 $1$ 位元，易透過硬體位元運算快速找連續 $k$ 個空閒塊，但大磁碟需佔固定比例記憶體；空閒鏈結串列可把鏈結指標放在空閒塊內，因此不需另設與磁碟大小成比例的位元圖，但要找連續空閒塊效率差。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.storage.fs-concept" role="tabpanel" aria-labelledby="os.storage.fs-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
@@ -1047,9 +1228,9 @@ fork();</code></pre>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p>三種磁碟區塊配置方式比較表（假設未快取，檔案含 $N$ 個區塊，從 $1$ 起算欲讀第 $i$ 塊或於開頭／中間／結尾插入 $1$ 塊）：</p></li>
+<li><p>三種磁碟區塊配置方式比較表（假設目錄與開檔中繼資料已在記憶體，資料與索引區塊未快取。檔案含 $N$ 塊資料，由 $1$ 起算欲讀第 $i$ 塊或插入一塊。表中的區塊配置省略預配置與分段範圍等實作改良）：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">配置方式</th><th scope="col">外部碎裂</th><th scope="col">隨機存取第 $i$ 塊輸入輸出（Input/Output，I/O）數</th><th scope="col">檔案末尾追加</th><th scope="col">檔案開頭插入 1 塊</th><th scope="col">代表系統</th></tr></thead><tbody><tr><td>連續配置</td><td><strong>有</strong></td><td>$1$（最優）</td><td>若後方無空位需搬移</td><td>需搬移整個檔案</td><td>唯讀光碟的連續檔案範例</td></tr><tr><td>鏈結配置（無 FAT 常駐）</td><td>無</td><td>$i$（線性走訪，極差）</td><td>$O(1)$（記尾指標）</td><td>$O(1)$（改指標）</td><td>早年磁帶式／改進為 FAT</td></tr><tr><td>索引配置（單層／多層 inode）</td><td>無</td><td>$1 + \text{間接層數}$（極佳）</td><td>$O(1)$</td><td>陣列需重排指標</td><td>UNIX File System（UFS）、Linux ext2 與 ext3</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">配置方式</th><th scope="col">外部碎裂</th><th scope="col">隨機存取第 $i$ 塊輸入輸出（Input/Output，I/O）數</th><th scope="col">檔案末尾追加</th><th scope="col">檔案開頭插入 1 塊</th><th scope="col">代表系統</th></tr></thead><tbody><tr><td>連續配置</td><td><strong>有</strong></td><td>$1$（最優）</td><td>若後方無空位需搬移</td><td>開頭前一塊無空位時須搬移資料</td><td>唯讀光碟的連續檔案範例</td></tr><tr><td>鏈結配置（無 FAT 常駐）</td><td>無</td><td>$i$（線性走訪，極差）</td><td>$O(1)$（記尾指標）</td><td>$O(1)$（改指標）</td><td>早年磁帶式／改進為 FAT</td></tr><tr><td>索引配置（單層／多層 inode）</td><td>無</td><td>$1 + \text{間接層數}$（極佳）</td><td>$O(1)$</td><td>陣列需重排指標</td><td>UNIX File System（UFS）、Linux ext2 與 ext3</td></tr></tbody></table></div>
 <ul>
 <li><p>UNIX 多層索引（inode）最大檔案容量與讀取區塊數公式（設每區塊大小 $B$ 位元組、每個磁碟指標佔 $p$ 位元組，故單一間接區塊可存 $K=\lfloor B/p\rfloor$ 個指標；設 inode 含 $d$ 個直接指標、$1$ 個單層、$1$ 個雙層、$1$ 個三層間接指標）：</p>
 <ul>
@@ -1059,15 +1240,15 @@ fork();</code></pre>
 <li><p>$0 \le i &lt; d$：直接指標，只需讀 $1$ 塊資料。</p></li>
 <li><p>$d \le i &lt; d + K$：單層間接，讀 $1$ 塊索引 $+ 1$ 塊資料。</p></li>
 <li><p>$d + K \le i &lt; d + K + K^2$：雙層間接，讀 $2$ 塊索引 $+ 1$ 塊資料。</p></li>
-<li><p>其上：三層間接，讀 $3$ 塊索引 $+ 1$ 塊資料。</p></li>
+<li><p>$d+K+K^2\le i&lt;N_{\max}$：三層間接，讀 $3$ 塊索引 $+ 1$ 塊資料。</p></li>
 </ul></li>
 <li><p><strong>注意讀取連續邏輯區塊時</strong>：同一張間接索引區塊只需讀取一次即可取得其中多筆連續指標（不需每讀一塊資料就重讀同一索引塊），算連續讀多個邏輯區塊的實體磁碟讀取總數時須按實際跨過的<strong>相異索引區塊數</strong>加上資料區塊數計算！</p></li>
 </ul></li>
 <li><p>開檔（<code>open()</code>）流程與兩層開檔表：</p>
 <ol start="1">
 <li><p>使用者呼叫 <code>open(filename)</code> 進入核心；核心走訪目錄結構找到檔名對應的檔案控制區塊（File Control Block，FCB），在 UNIX 以 inode 表示。</p></li>
-<li><p>核心把該 FCB 複製進<strong>全系統開檔表（system-wide open-file table）</strong>，並記錄開啟計數（open count）。同一檔案被多個行程開啟時共用這一項，計數加 $1$；<code>close()</code> 使計數減 $1$，減到 $0$ 才移除該項。</p></li>
-<li><p>在該行程的<strong>每行程開檔表（per-process open-file table）</strong>新增一項，記錄目前讀寫位置（file pointer）與存取模式，並指向全系統開檔表的對應項目。<code>open()</code> 回傳這一項的索引，在 UNIX 稱為檔案描述子（file descriptor）。若題目明說採 UNIX 實作，<code>dup()</code> 或 <code>fork()</code> 複製出的描述子共用同一個讀寫位置。</p></li>
+<li><p>以 UNIX 類系統的開檔模型為例，每次成功的 <code>open()</code> 建立一份<strong>開檔描述（open file description）</strong>，存於全系統開檔表。該描述記錄讀寫位置與檔案狀態旗標，並關聯同一檔案的 inode。</p></li>
+<li><p>呼叫行程的<strong>檔案描述子表（file descriptor table）</strong>新增一個參照，指向該開檔描述。<code>open()</code> 回傳描述子表的索引，即檔案描述子。<code>dup()</code> 或 <code>fork()</code> 複製出的描述子仍指到同一份描述，讀寫位置共用。<code>close()</code> 移除一個描述子參照。</p></li>
 </ol></li>
 <li><p>檔案更新可見性語意：<strong>UNIX 語意</strong>（寫入立刻對所有開啟同一檔的使用者可見）；<strong>工作階段語意（session semantics，如 Andrew File System（AFS））</strong>（寫入對其他使用者不可見，直到檔案關閉 <code>close()</code> 後新開檔者才看到新內容）。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.storage.fs-history" role="tabpanel" aria-labelledby="os.storage.fs-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="os.storage.fs-practice" role="tabpanel" aria-labelledby="os.storage.fs-practice-tab" tabindex="0" hidden>
@@ -1168,7 +1349,7 @@ fork();</code></pre>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="os.deadlock.deadlock-quick-tab" role="tab" aria-selected="true" aria-controls="os.deadlock.deadlock-quick" tabindex="0">速查</button><button type="button" class="btn" id="os.deadlock.deadlock-concept-tab" role="tab" aria-selected="false" aria-controls="os.deadlock.deadlock-concept" tabindex="-1">概念</button><button type="button" class="btn" id="os.deadlock.deadlock-history-tab" role="tab" aria-selected="false" aria-controls="os.deadlock.deadlock-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="os.deadlock.deadlock-practice-tab" role="tab" aria-selected="false" aria-controls="os.deadlock.deadlock-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="os.deadlock.deadlock-quick" role="tabpanel" aria-labelledby="os.deadlock.deadlock-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
 <li><p><strong>銀行家演算法完整手算（求 <code>Need</code>、安全序列、核准與否）</strong>　(1) 先把 <code>Need = Max - Allocation</code> 整張表寫出來並逐列驗算（切忌直接把 <code>Max</code> 當 <code>Need</code>！）；(2) 若要檢驗某請求 <code>Request_i</code>，先核對 <code>Request_i &lt;= Need_i</code> 與 <code>Request_i &lt;= Available</code>，再計算試探配置後的<strong>新</strong> <code>Available</code>、<strong>新</strong> <code>Allocation_i</code>、<strong>新</strong> <code>Need_i</code>；(3) 逐步記下 <code>Work</code> 變化，每找到一個 <code>Need_k &lt;= Work</code> 的行程就寫下其名稱並立刻加上 <code>Allocation_k</code>（注意是加 <strong><code>Allocation</code></strong>，不是加 <code>Max</code> 也不是加 <code>Need</code>！）。</p></li>
-<li><p><strong>求單類資源可立即核准的最大請求</strong>　先算上界 $u=\min(\text{Need}_i,\text{Available})$。對候選量 $x$，試配後同時更新請求者的已配置量、尚需量及系統可用量，完整執行安全性演算法。從 $u$ 往下試到第一個安全的 $x$。若有多種資源，要先指定各維度的目標或要最大化的量。</p></li>
+<li><p><strong>求單類資源可立即核准的最大請求</strong>　令 $\text{Need}_i$ 是請求者尚需的實例數，$\text{Available}$ 是目前可用的實例數，先算請求的上界 $u=\min(\text{Need}_i,\text{Available})$。對候選量 $x$，試配後同時更新請求者的已配置量、尚需量及系統可用量，完整執行安全性演算法。從 $u$ 往下試到第一個安全的 $x$。若有多種資源，要先指定各維度的目標或要最大化的量。</p></li>
 <li><p><strong>判別核心設計打破哪個死結條件</strong>　預先規定全域上鎖順序（lock ordering）＝打破<strong>循環等待</strong>；要求行程一次申請全部所需資源（或申請新資源前先釋放舊資源）＝打破<strong>持有並等待</strong>；允許系統強制收回資源＝打破<strong>不可搶占</strong>；將資源改為可共享可破壞互斥條件。若採列印緩衝，由單一服務負責實體印表機，可避免應用程式直接競爭該資源。</p></li>
 <li><p><strong>死結偵測時機與代價</strong>　死結偵測演算法只有在真正執行檢查（每次資源申請失敗時、定期每隔固定時間，或當 CPU 使用率掉到門檻以下時）才會發現死結；頻繁呼叫能早點發現但系統額外負擔重，太久才呼叫則可能已累積大量受牽連的死結行程且難以辨識肇因行程。</p></li>
 </ul>
@@ -1180,7 +1361,7 @@ fork();</code></pre>
 <li><p>資源配置圖中「有環」在單實例和多實例資源下的差別在：每類資源只有 $1$ 個實例時，圖中有環<strong>若且唯若</strong>存在死結；每類資源有多個實例時，有環只是死結的必要非充分條件，需用目前配置、未滿足請求及可用資源模擬能否逐步完成。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.deadlock.deadlock-concept" role="tabpanel" aria-labelledby="os.deadlock.deadlock-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
-<li><p><strong>死結（deadlock）</strong>是指一組行程中每個行程都在等待由該組內另一個行程所持有的資源，導致所有相關行程永遠阻塞無法進展；死結發生必須<strong>同時滿足四個必要條件</strong>：(1) <strong>互斥（mutual exclusion）</strong>（資源不可共享）；(2) <strong>持有並等待（hold and wait）</strong>（已持有部分資源又申請其他資源）；(3) <strong>不可搶占（no preemption）</strong>（資源只能由持有者自願釋放）；(4) <strong>循環等待（circular wait）</strong>（存在行程環 $P_0 \to P_1 \to \dots \to P_k \to P_0$ 互等對方資源）。其中<strong>循環等待條件隱含了持有並等待條件</strong>。</p></li>
+<li><p><strong>死結（deadlock）</strong>是指一組行程中每個行程都在等待由該組內另一個行程所持有的資源，導致所有相關行程永遠阻塞無法進展；死結發生必須<strong>同時滿足四個必要條件</strong>：(1) <strong>互斥（mutual exclusion）</strong>（資源不可共享）；(2) <strong>持有並等待（hold and wait）</strong>（已持有部分資源又申請其他資源）；(3) <strong>不可搶占（no preemption）</strong>（資源只能由持有者自願釋放）；(4) <strong>循環等待（circular wait）</strong>（存在由 $k+1$ 個行程組成的環 $P_0 \to P_1 \to \dots \to P_k \to P_0$，每條箭頭表示前一個行程正在等待後一個持有的資源）。其中<strong>循環等待條件隱含了持有並等待條件</strong>。</p></li>
 <li><p>作業系統處理死結有三大策略（外加實務常見的「鴕鳥演算法／忽略」）：(1) <strong>死結預防（prevention）</strong>透過靜態規則至少破壞四個必要條件之一（例如規定全系統所有鎖必須依全域編號遞增順序上鎖，藉以打破<strong>循環等待</strong>）；(2) <strong>死結避免（avoidance）</strong>要求行程預先宣告最大資源需求，動態檢查每次配置是否維持系統處於<strong>安全狀態（safe state）</strong>（如銀行家演算法）；(3) <strong>死結偵測與復原（detection and recovery）</strong>允許進入死結，事後定期檢查並透過中止行程或搶占資源回滾復原。</p></li>
 <li><p><strong>資源配置圖（Resource-Allocation Graph，RAG）</strong>中，由行程指向資源的邊 $P_i \to R_j$ 稱為<strong>請求邊（request edge）</strong>，由資源實例指向行程的邊 $R_j \to P_i$ 稱為<strong>配置邊（assignment edge）</strong>；當行程釋放資源時對應配置邊被移除。圖中「無環 $\implies$ 絕無死結」恆成立；「有環」在每類資源<strong>僅單一實例</strong>時為死結的充要條件，但在<strong>多實例資源</strong>下僅為必要條件（有環未必死結，因環外行程釋放另一實例即可解套）。</p></li>
 <li><p><strong>安全狀態（safe state）</strong>是指系統存在至少一組<strong>安全序列（safe sequence）</strong> $\langle P_1, P_2, \dots, P_n \rangle$，使得依序執行時每個行程 $P_i$ 尚缺的最大資源需求皆可由「目前可用資源＋排在 $P_i$ 前面所有行程歸還的資源」滿足；安全狀態至少有一種配置順序能讓所有行程完成。持續拒絕使系統進入不安全狀態的請求，可維持這項保證，但不安全狀態（unsafe state）只代表<strong>有可能</strong>演變為死結，<strong>不一定</strong>已經死結。</p></li>
@@ -1188,10 +1369,10 @@ fork();</code></pre>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p><strong>銀行家演算法（Banker&#x27;s Algorithm）</strong>核心矩陣與步驟（設 $n$ 個行程，$m$ 類資源）：</p>
+<li><p><strong>銀行家演算法（Banker&#x27;s Algorithm）</strong>核心矩陣與步驟（$n$ 是行程數，$m$ 是資源種類數。矩陣的第 $i$ 列代表行程 $P_i$，第 $j$ 欄代表第 $j$ 類資源的實例數）：</p>
 <ul>
 <li><p>已知目前未配置的資源向量 <code>Available[m]</code>、最大需求矩陣 <code>Max[n][m]</code>、已配置矩陣 <code>Allocation[n][m]</code>，則尚需矩陣為： $$\text{Need}[i][j] = \text{Max}[i][j] - \text{Allocation}[i][j]$$</p></li>
-<li><p><strong>安全性演算法（Safety Algorithm，時間 $O(m n^2)$）</strong>：</p>
+<li><p><strong>安全性演算法（Safety Algorithm，每輪掃描至多 $n$ 個行程、每次按 $m$ 類資源比較，最多完成 $n$ 輪，故時間 $O(mn^2)$）</strong>：</p>
 <ol start="1">
 <li><p>初始化工作向量 <code>Work = Available</code>，布林陣列 <code>Finish[i] = false</code>。</p></li>
 <li><p>尋找尚未完成的行程 $i$（<code>Finish[i] == false</code>）且滿足 $\text{Need}[i] \le \text{Work}$（每一類資源皆 $\le$）。</p></li>
@@ -1293,21 +1474,21 @@ fork();</code></pre>
   </summary>
   <div class="topic-content"><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="os.storage.disk-quick-tab" role="tab" aria-selected="true" aria-controls="os.storage.disk-quick" tabindex="0">速查</button><button type="button" class="btn" id="os.storage.disk-concept-tab" role="tab" aria-selected="false" aria-controls="os.storage.disk-concept" tabindex="-1">概念</button><button type="button" class="btn" id="os.storage.disk-history-tab" role="tab" aria-selected="false" aria-controls="os.storage.disk-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="os.storage.disk-practice-tab" role="tab" aria-selected="false" aria-controls="os.storage.disk-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="os.storage.disk-quick" role="tabpanel" aria-labelledby="os.storage.disk-quick-tab" tabindex="0"><h4>考前速查</h4>
 <ul>
-<li><p><strong>計算磁碟排程服務順序與總尋道距離（含 CHS 位址）</strong>　先確認磁頭初始位置、初始移動方向（往大磁柱或往小磁柱）以及磁柱範圍 $[0, M-1]$；若是 CHS 請求序列，尋道距離<strong>只看磁柱號</strong>（磁頭欄與磁區欄不影響柱間尋道距離）；依演算法列出服務順序後，把起始磁柱及折返／跳回位置納入序列，逐段計算相鄰磁柱差 $|c_{i+1}-c_i|$ 並加總。</p></li>
-<li><p><strong>計算 RAID 4／5 小量寫入的新同位元</strong>　直接取原同位元 $P_{\text{old}}$、被改寫區塊舊值 $D_{\text{old}}$ 與新值 $D_{\text{new}}$ 三者逐位元做 XOR：$P_{\text{new}} = P_{\text{old}} \oplus D_{\text{old}} \oplus D_{\text{new}}$，完全不需要去讀其他未變動的資料碟。</p></li>
+<li><p><strong>計算磁碟排程服務順序與總尋道距離（含 CHS 位址）</strong>　先確認磁頭初始位置、初始移動方向（往大磁柱或往小磁柱）及磁柱總數 $M$，磁柱由 $0$ 編至 $M-1$；若是 CHS 請求序列，尋道距離<strong>只看磁柱號</strong>（磁頭欄與磁區欄不影響柱間尋道距離）；依演算法列出服務順序後，把起始磁柱及折返／跳回位置納入序列，令 $c_i$ 為路徑上的第 $i$ 個磁柱位置，逐段計算相鄰磁柱差 $\lvert c_{i+1}-c_i\rvert$ 並加總。</p></li>
+<li><p><strong>計算 RAID 4／5 小量寫入的新同位元</strong>　直接取原同位元 $P_{\text{old}}$、被改寫區塊舊值 $D_{\text{old}}$ 與新值 $D_{\text{new}}$ 三者逐位元做互斥或（XOR）：$P_{\text{new}} = P_{\text{old}} \oplus D_{\text{old}} \oplus D_{\text{new}}$，完全不需要去讀其他未變動的資料碟。</p></li>
 <li><p><strong>比較區塊分散配置與叢集（連續）配置讀取檔案的總時間</strong>　計算「總尋道次數 $\times$ 平均尋道時間＋總旋轉次數 $\times$ 平均旋轉延遲＋總資料量 $\div$ 傳輸率」；若每個分散區塊都需重新定位，就按區塊各計一次尋道與旋轉延遲，叢集連續配置只需在開頭付一次尋道與旋轉延遲（或每跨一個叢集付一次），後續循序連續傳輸時間極短。</p></li>
 <li><p><strong>快速核對磁碟與 RAID 簡答名詞</strong>　硬碟隨機存取三要素＝尋道時間＋旋轉延遲＋傳輸時間；盤面同心圓＝磁軌、再細分＝磁區；RAID 6 冗餘方式＝雙重分散式同位元（$P+Q$ 雙同位校驗）；不考慮磁頭位置的排程＝FCFS；無檔案系統開銷的置換分割區＝原始分割區（raw partition）。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
-<li><p>SCAN／C-SCAN 和 LOOK／C-LOOK 折返點的差別在：SCAN 與 C-SCAN 會一路移動到磁碟的<strong>最邊界實體磁柱</strong>（如 $0$ 與 $M-1$）才折返或跳回另一端；LOOK 與 C-LOOK 只移動到該方向上的<strong>最後一個待服務請求磁柱</strong>即立刻折返或跳回，省去往返兩端空白區的尋道距離。</p></li>
+<li><p>SCAN／C-SCAN 和 LOOK／C-LOOK 折返點的差別在：SCAN 與 C-SCAN 會一路移動到磁碟的<strong>最邊界實體磁柱</strong>（如 $0$ 與 $M-1$，其中 $M$ 為磁柱總數）才折返或跳回另一端；LOOK 與 C-LOOK 只移動到該方向上的<strong>最後一個待服務請求磁柱</strong>即立刻折返或跳回，省去往返兩端空白區的尋道距離。</p></li>
 <li><p>C-SCAN 計算總尋道距離時「跳回起點是否計入距離」的差別在：計算實際移動距離時，把 C-SCAN 從最大端（如 $199$）移回最小端（$0$）的回程移動計入總磁頭移動距離（加 $199$），但偶有考題註明「回程不服務故不計」；作答時務必留意題幹說明，並明確列式寫出是否計入回程距離。</p></li>
 <li><p>RAID 0+1 和 RAID 1+0（RAID 10）容錯能力的差別在：兩者皆至少需 $4$ 顆磁碟且可用容量皆為 $50\%$；但在 RAID 0+1 中，若兩條帶各壞 $1$ 顆碟（哪怕不是同位置）整個陣列立刻失效，而在 RAID 1+0 中，只要壞掉的 $2$ 顆碟不在<strong>同一組鏡射對</strong>就仍完全存活，因此 RAID 1+0 可容忍更多種雙碟故障組合。</p></li>
 <li><p>RAID 4 和 RAID 5 的差別在：兩者容錯皆為 $1$ 顆磁碟、可用容量皆為 $(N-1)/N$，但 RAID 4 把所有同位元集中在同一顆專用同位碟，導致每次平行寫入都卡在同位碟形成嚴重瓶頸；RAID 5 將同位元輪流分散寫入全部 $N$ 顆磁碟，不同條帶的更新若使用不同磁碟，便可能並行。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.storage.disk-concept" role="tabpanel" aria-labelledby="os.storage.disk-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p>傳統硬碟（Hard Disk Drive，HDD）可由一個或多個盤片組成，每個盤面同心圓劃分為<strong>磁軌（track）</strong>、每條磁軌再細分為<strong>磁區（sector）</strong>，所有盤面上位於相同半徑的磁軌集合稱為<strong>磁柱（cylinder）</strong>；硬碟隨機存取時間由三部分組成：<strong>尋道時間（seek time，磁頭移至目標磁柱）＋旋轉延遲（rotational latency，目標磁區轉至磁頭下方，若到達角度均勻分布，平均等待半圈）＋資料傳輸時間（transfer time）</strong>。硬碟之外的另一大類主流次級儲存裝置為以非揮發性記憶體（Non-Volatile Memory，NVM）實作的固態硬碟（Solid-State Drive，SSD）。</p></li>
-<li><p>磁碟排程演算法旨在降低總尋道距離並兼顧公平性：<strong>先來先服務（First-Come, First-Served，FCFS）</strong>完全不考慮讀寫頭目前位置，依到達順序服務，總尋道量取決於請求排列；<strong>最短尋道時間優先（Shortest Seek Time First，SSTF）</strong>永遠挑離目前磁頭最近的請求，尋道短但易造成邊緣磁軌<strong>飢餓</strong>；<strong>電梯演算法（SCAN）</strong>磁頭來回掃描至磁碟兩端折返，消除飢餓；<strong>循環掃描（Circular SCAN，C-SCAN）</strong>只沿單一方向服務請求，抵達盡頭後直接快速跳回起點，提供比 SCAN 更<strong>均勻的等待時間</strong>（<strong>LOOK / C-LOOK</strong> 則只掃到該方向最遠請求即折返，不空跑到實體邊界）。</p></li>
+<li><p>磁碟排程演算法旨在降低總尋道距離並兼顧公平性：<strong>先來先服務（First-Come, First-Served，FCFS）</strong>完全不考慮讀寫頭目前位置，依到達順序服務，總尋道量取決於請求排列；<strong>最短尋道時間優先（Shortest Seek Time First，SSTF）</strong>永遠挑離目前磁頭最近的請求，尋道短但易造成邊緣磁軌<strong>飢餓</strong>；<strong>電梯演算法（SCAN）</strong>磁頭沿一個方向服務，至磁碟端點再折返。週期性重訪各磁柱可減少遠端請求被持續插隊的問題；<strong>循環掃描（Circular SCAN，C-SCAN）</strong>只沿單一方向服務請求，抵達盡頭後直接快速跳回起點，提供比 SCAN 更<strong>均勻的等待時間</strong>（<strong>LOOK / C-LOOK</strong> 則只掃到該方向最遠請求即折返，不空跑到實體邊界）。</p></li>
 <li><p><strong>獨立磁碟冗餘陣列（Redundant Array of Independent Disks，RAID）</strong>透過<strong>條帶化（striping，提升平行吞吐量）</strong>與<strong>鏡射／同位元檢查（mirroring / parity，提升可靠度與容錯）</strong>組織多顆磁碟。各等級可只採其中一種做法，例如 RAID 0 只有條帶化；但 RAID 僅防範硬體磁碟故障，<strong>無法防範</strong>使用者誤刪、軟體錯誤、勒索病毒、火災天災或控制器損毀等資料遺失，故不可取代異地備份。</p></li>
 <li><p><strong>壞區塊處理（sector sparing / forwarding）</strong>五步驟：(1) 作業系統嘗試讀取邏輯區塊；(2) 控制器發現無法由錯誤更正碼（Error-Correcting Code，ECC）修復的錯誤並回報壞磁區；(3) 作業系統要求控制器將該邏輯磁區重新映射至保留的備用磁區（spare sector）；(4) 控制器更新內部重映射表並將後續存取導向備用磁區；(5) 若需遷移則將可救回資料或重建資料寫入備用磁區（或以滑移法 sector slipping 順移）。置換空間（swap space）可建於一般檔案系統的檔案中，或建於獨立的<strong>原始磁碟分割區（raw partition）</strong>以略過檔案系統開銷加速存取。</p></li>
 <li><p>頁面置換空間可以是檔案或原始分割區。比較兩者的存取成本時，要看置換檔是否已配置區塊及系統是否直接存取其磁碟區塊。</p></li>
@@ -1317,7 +1498,7 @@ fork();</code></pre>
 <li><p>磁碟幾何容量公式（磁柱－磁頭－磁區，Cylinder-Head-Sector，CHS）：若磁柱佔 $c$ 位元、磁頭（面數）佔 $h$ 位元、磁區佔 $s$ 位元，每磁區 $B$ 位元組，若各欄位的所有位元組合都可用，最大定址容量為： $$\text{Capacity} = 2^c \times 2^h \times 2^s \times B \text{ 位元組}$$</p></li>
 <li><p>常見 RAID 等級關鍵規格比較表（設 $N$ 顆磁碟容量相同且不計其他額外空間，RAID 1 欄以成對雙碟鏡射計）：</p></li>
 </ul>
-<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">RAID 等級</th><th scope="col">核心技術</th><th scope="col">最少磁碟數</th><th scope="col">可用容量比例</th><th scope="col">可容忍的故障條件</th><th scope="col">小量寫入同位元更新特徵</th></tr></thead><tbody><tr><td>RAID 0</td><td>純條帶化（無冗餘）</td><td>$2$</td><td>$100\%$</td><td>$0$（任一損毀全毀）</td><td>無同位元</td></tr><tr><td>RAID 1</td><td>純鏡射（mirroring）</td><td>$2$</td><td>$50\%$</td><td>每對可壞 $1$ 顆（$N=2$ 容忍 $1$ 顆）</td><td>雙寫兩碟</td></tr><tr><td>RAID 4</td><td>區塊條帶＋單一<strong>專用同位碟</strong></td><td>$3$</td><td>$\frac{N-1}{N}$</td><td>$1$</td><td><strong>寫入瓶頸在專用同位碟</strong>；小寫用 $P_{\text{new}} = P_{\text{old}} \oplus D_{\text{old}} \oplus D_{\text{new}}$</td></tr><tr><td>RAID 5</td><td>區塊條帶＋<strong>分散式同位元</strong></td><td>$3$</td><td>$\frac{N-1}{N}$</td><td>$1$</td><td>消除單一同位碟瓶頸，隨機小寫仍需 2 讀 2 寫</td></tr><tr><td>RAID 6</td><td><strong>雙重分散式同位元（P+Q）</strong></td><td>$4$</td><td>$\frac{N-2}{N}$</td><td><strong>$2$</strong>（任意 2 顆）</td><td>更高寫入成本，採用雙獨立校驗（Reed-Solomon 等）</td></tr><tr><td>RAID 0+1</td><td>先條帶（RAID 0）再鏡射（RAID 1）</td><td><strong>$4$</strong></td><td>$50\%$</td><td>最少保證 $1$ 顆；若故障皆在同一組 RAID 0 最多可壞 $N/2$ 顆</td><td>寫兩組條帶；任一碟壞使整組 RAID 0 失效</td></tr><tr><td>RAID 1+0</td><td>先鏡射（RAID 1）再條帶（RAID 0）</td><td><strong>$4$</strong></td><td>$50\%$</td><td>每對鏡射各可壞 $1$ 顆（最多 $N/2$ 顆），容錯優於 RAID 0+1</td><td>任兩碟同屬同一鏡射對才資料遺失</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">RAID 等級</th><th scope="col">核心技術</th><th scope="col">最少磁碟數</th><th scope="col">可用容量比例</th><th scope="col">可容忍的故障條件</th><th scope="col">小量寫入同位元更新特徵</th></tr></thead><tbody><tr><td>RAID 0</td><td>純條帶化（無冗餘）</td><td>$2$</td><td>$100\%$</td><td>$0$（任一損毀全毀）</td><td>無同位元</td></tr><tr><td>RAID 1</td><td>純鏡射（mirroring）</td><td>$2$</td><td>$50\%$</td><td>每對可壞 $1$ 顆（$N=2$ 容忍 $1$ 顆）</td><td>雙寫兩碟</td></tr><tr><td>RAID 4</td><td>區塊條帶＋單一<strong>專用同位碟</strong></td><td>$3$</td><td>$\frac{N-1}{N}$</td><td>$1$</td><td><strong>寫入瓶頸在專用同位碟</strong>；小寫用 $P_{\text{new}} = P_{\text{old}} \oplus D_{\text{old}} \oplus D_{\text{new}}$</td></tr><tr><td>RAID 5</td><td>區塊條帶＋<strong>分散式同位元</strong></td><td>$3$</td><td>$\frac{N-1}{N}$</td><td>$1$</td><td>消除單一同位碟瓶頸，隨機小寫仍需 2 讀 2 寫</td></tr><tr><td>RAID 6</td><td><strong>分散式雙校驗（P、Q）</strong></td><td>$4$</td><td>$\frac{N-2}{N}$</td><td><strong>$2$</strong>（任意 2 顆）</td><td>更高寫入成本，採用雙獨立校驗（Reed-Solomon 等）</td></tr><tr><td>RAID 0+1</td><td>先條帶（RAID 0）再鏡射（RAID 1）</td><td><strong>$4$</strong></td><td>$50\%$</td><td>最少保證 $1$ 顆；若故障皆在同一組 RAID 0 最多可壞 $N/2$ 顆</td><td>寫兩組條帶；任一碟壞使整組 RAID 0 失效</td></tr><tr><td>RAID 1+0</td><td>先鏡射（RAID 1）再條帶（RAID 0）</td><td><strong>$4$</strong></td><td>$50\%$</td><td>每對鏡射各可壞 $1$ 顆（最多 $N/2$ 顆），容錯優於 RAID 0+1</td><td>每次資料更新寫入其鏡射對的兩顆磁碟</td></tr></tbody></table></div>
 <ul>
 <li><p>RAID 4／RAID 5 小量寫入（Read-Modify-Write）同位元計算公式（$P$ 為條帶同位元，$D$ 為在同一條帶中唯一被更新的資料區塊，$\oplus$ 是逐位元互斥或，Exclusive OR（XOR））： $$P_{\text{new}} = P_{\text{old}} \oplus D_{\text{old}} \oplus D_{\text{new}}$$</p></li>
 <li><p>雙碟鏡射（RAID 1）平均資料遺失時間（Mean Time to Data Loss，MTTDL）：假設兩碟獨立、故障率相同且固定。平均故障前時間（Mean Time to Failure，MTTF）遠大於平均修復時間（Mean Time to Repair，MTTR）時，忽略相關故障與重建讀取錯誤，可近似： $$\text{MTTDL}_{\text{RAID 1}} \approx \frac{\text{MTTF}^2}{2 \cdot \text{MTTR}}$$</p></li>
@@ -1419,25 +1600,25 @@ fork();</code></pre>
 <li><p><strong>檢驗一個未知的臨界區演算法是否滿足互斥、進展、有限等待</strong>　依序做三項壓力測試——(1) <strong>測互斥</strong>：試著讓 $P_0$ 與 $P_1$ 同時通過進入條件（特別是在檢查條件後、設定旗標前被搶占）；(2) <strong>測進展</strong>：讓 $P_0$ 進入離開後永久停在剩餘區，檢查 $P_1$ 能否連續兩次獨自進入，以及兩者同時想進時會不會雙雙卡死；(3) <strong>測有限等待</strong>：當 $P_0$ 已在進入區等待時，看 $P_1$ 離開後能否無限次重複搶回臨界區把 $P_0$ 餓死。</p></li>
 <li><p><strong>驗證計數器式讀寫鎖</strong>　先寫下允許狀態，例如 $-1$ 表示寫者持鎖，$r\ge0$ 表示有 $r$ 個讀者。寫者須以原子比較交換完成 $0\to-1$。讀者先讀 $r$，只有在 $r\ge0$ 且原子比較交換 $r\to r+1$ 成功時才進入。逐步檢查讀者離開使計數減 $1$、寫者離開恢復 $0$，且兩種持鎖狀態不會同時存在。若把檢查與無條件加一拆開，要測試寫者能否插在兩者之間。</p></li>
 <li><p><strong>追蹤原子指令與鎖所有權</strong>　列出鎖的初值、每次原子操作讀取的舊值與更新後的新值，再用回傳舊值判定誰能進入。離開臨界區時把鎖寫回初值，之後讀到初值的行程才能進入。</p></li>
-<li><p><strong>驗算 Peterson 演算法</strong>　依序標記兩個行程的 <code>flag</code> 和 <code>turn</code>。若兩者都舉旗，最後一次寫入 <code>turn</code> 的行程會禮讓對方。再檢查單方舉旗、對方離開清旗，以及對方重新舉旗時的讓行結果。</p></li>
+<li><p><strong>驗算 Peterson 演算法</strong>　依序標記兩個行程的 <code>flag</code> 和 <code>turn</code>。在讀寫為原子操作且採循序一致模型時，若兩者都將自己的 <code>flag</code> 設為真，最後一次寫入 <code>turn</code> 的行程會禮讓對方。再檢查單方舉旗、對方離開清旗，以及對方重新舉旗時的讓行結果。</p></li>
 </ul>
 <h4>易混淆</h4>
 <ul>
 <li><p>「無死結（deadlock-freedom）」和「進展（progress）」的差別在：無死結只要求「當兩個行程都想進臨界區時，不能兩邊永遠卡死誰都進不去」；進展除了要求無死結外，還強制規定「<strong>停在剩餘區、根本不想進臨界區的行程，絕對不能阻礙想進臨界區的行程</strong>」。嚴格交替在兩人都請求時會讓其中一人進入，但只有一人請求時可能永遠卡住，因此違反進展。</p></li>
-<li><p>基本 <code>test_and_set</code>／<code>compare_and_swap</code> 自旋鎖和帶 <code>waiting[]</code> 陣列版的差別在：基本版 <code>while (test_and_set(&amp;lock));</code> 看似簡單且保證互斥與進展，但無法限制某個倒楣行程被其他人反覆插隊的次數，故<strong>違反有限等待</strong>；一種修正是在離開區依環狀順序掃描 <code>waiting[(i+1)%n]</code> 把鎖直接交給下一位等待者，才滿足有限等待。</p></li>
+<li><p>基本 <code>test_and_set</code>／<code>compare_and_swap</code> 自旋鎖和帶 <code>waiting[]</code> 陣列版的差別在：基本版 <code>while (test_and_set(&amp;lock));</code> 看似簡單且保證互斥與進展，但無法限制某個倒楣行程被其他人反覆插隊的次數，故<strong>違反有限等待</strong>；一種修正是行程 $i$ 離開時，從 $(i+1)\bmod n$（$n$ 是行程總數）起依環狀順序查看 <code>waiting</code>，把鎖直接交給下一位等待者，才滿足有限等待。</p></li>
 <li><p><code>test_and_set</code> 和 <code>compare_and_swap</code> 寫入行為的差別在：<code>test_and_set</code> <strong>每次呼叫都會無條件把目標寫成 <code>true</code></strong>（哪怕原本就是 <code>true</code>）；<code>compare_and_swap</code> 則是<strong>條件寫入</strong>（只有當 <code>*value == expected</code> 才寫入 <code>new_value</code>，否則記憶體原值維持不變，但仍回傳原值）。</p></li>
 <li><p>互斥鎖（mutex lock）／號誌（semaphore）阻塞睡眠和自旋鎖（spinlock）忙等的差別在：阻塞式鎖在鎖不可用時會讓執行緒進入等待佇列並觸發上下文切換讓出 CPU，適合臨界區較長或單核心環境；自旋鎖持續佔用 CPU 空轉檢查，適合多核心且鎖持有時間極短（短於兩次上下文切換）的情境。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.sync.cs-concept" role="tabpanel" aria-labelledby="os.sync.cs-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p>多個並行合作行程（cooperating processes）存取共享資料時，若最終結果取決於各行程交錯執行的精確時間順序，稱為<strong>競爭條件（race condition）</strong>；因此合作行程之間必須進行<strong>同步（synchronization）</strong>。存取共享資源的程式碼段落稱為<strong>臨界區（Critical Section，CS）</strong>，其前後分別為請求進入許可的<strong>進入區（entry section）</strong>、釋放許可的<strong>離開區（exit section）</strong>與其餘的<strong>剩餘區（remainder section）</strong>。</p></li>
 <li><p>一個正確的臨界區解法必須同時滿足三項要求：(1) <strong>互斥（mutual exclusion）</strong>：任意時刻至多只有一個行程在臨界區內執行；(2) <strong>進展（progress）</strong>：當臨界區無人使用且有行程欲進入時，只有不在剩餘區的行程可參與決定誰下一個進入，且該決定不得無限推遲（保證無死結且不因他人在剩餘區而卡住）；(3) <strong>有限等待（bounded waiting）</strong>：行程提出進入請求後到獲准進入前，其他行程獲准進入臨界區的次數必須有明確上界。須與進展及行程會取得執行機會的假設合用，才能保證請求終會成功。</p></li>
-<li><p><strong>Peterson 演算法</strong>是經典的雙行程純軟體臨界區解法，共享 <code>int turn</code> 與 <code>boolean flag[2]</code> 兩組共享資料，透過先舉手表示意願再禮讓對方（<code>flag[i] = true; turn = j; while (flag[j] &amp;&amp; turn == j);</code>）同時滿足互斥、進展與有限等待；然而在現代亂序執行與多核心快取架構下，編譯器或處理器可能重排讀寫指令，因此 Peterson 演算法在現代電腦架構上不保證正確，須靠記憶體屏障等硬體支援才能確保執行順序。</p></li>
+<li><p><strong>Peterson 演算法</strong>是經典的雙行程純軟體臨界區解法，以共享的 <code>flag[i]</code> 表示行程 $P_i$ 想進入臨界區，<code>turn</code> 指定兩者同時競爭時應禮讓誰。令 $i\in\{0,1\}$，$j=1-i$ 為對方的索引，透過先舉手表示意願再禮讓對方（<code>flag[i] = true; turn = j; while (flag[j] &amp;&amp; turn == j);</code>）在共享讀寫皆具原子性且符合循序一致模型（sequential consistency，各行程的讀寫如同按程式順序交錯）的模型中，同時滿足互斥、進展與有限等待。真實多執行緒程式需要以合適的原子操作及記憶體順序實作，普通共享變數的同步語意依語言而定。</p></li>
 <li><p>解決臨界區問題的三大<strong>硬體支援</strong>為：<strong>記憶體屏障（memory barrier）</strong>、<strong>原子硬體指令（atomic hardware instructions，如 <code>test_and_set</code> 與 <code>compare_and_swap</code>）</strong>以及<strong>原子變數（atomic variables，如 Linux 原子整數 <code>atomic_t</code>，適用於單一計數器或旗標加減而不必使用整把重量級鎖）</strong>。<strong>交易式記憶體（transactional memory）</strong>則將一連串記憶體讀寫視為單一原子交易，成功時一次提交全部變更。衝突或資源不足都可能中止交易，是否重試依實作。</p></li>
 <li><p><strong>自旋鎖（spinlock）</strong>在鎖被佔用時讓等待執行緒持續在迴圈內<strong>忙等（busy waiting）</strong>而不釋放中央處理器（Central Processing Unit，CPU）：在多核心系統中，若臨界區極短，自旋鎖可省去切換開銷而具優勢；但在<strong>單核心（單處理器）系統</strong>上，自旋鎖等待方空轉時，持鎖方無法同時執行。若等待方不可被搶占且持鎖方必須重新取得處理器，兩者就無法進展，造成嚴重效能浪費（在不可搶占單核甚至直接死結）。</p></li>
 </ul>
 <h4>必背公式與結論</h4>
 <ul>
-<li><p><strong>Peterson 演算法（行程 $P_i$ 與 $P_j$，$j = 1 - i$）</strong>：</p>
+<li><p><strong>Peterson 演算法（$i$ 為本行程索引，取 $0$ 或 $1$；$j=1-i$ 為對方索引）</strong>：</p>
 <ul>
 <li><p>共享變數：<code>boolean flag[2] = {false, false};</code> 與 <code>int turn;</code></p></li>
 <li><p>進入區：<code>flag[i] = true; turn = j; while (flag[j] &amp;&amp; turn == j);</code></p></li>
@@ -1606,7 +1787,11 @@ void thread_work(void) {
 <li><p><strong>LRU</strong>：每次無論命中或缺頁，都把剛存取的頁標記當前時間步 $t$（或直接將頁框由上到下維持「最近用過在頂、最久未用在底」的堆疊順序），缺頁時直接淘汰最底端（時間步最小）者。</p></li>
 <li><p><strong>OPT</strong>：缺頁時站在當前位置往<strong>右側（未來）</strong>掃描，找出目前框內哪一頁<strong>永遠不再出現</strong>或<strong>下次出現位置最遠</strong>，將其淘汰（若有多頁永不再出現，替換任一皆不影響總缺頁次數，但題目若問最終頁框內容需留意平手規則如 FIFO 或小頁號優先）。</p></li>
 </ul></li>
-<li><p><strong>追蹤 Second-Chance（Clock）演算法</strong>　以圓圈或陣列加時鐘掃描指標記錄 <code>(頁號, R)</code>；頁命中時把該頁的 <code>R</code> 設為 <code>1</code>（<strong>指標不移動</strong>！）；缺頁時從指標當前格開始掃描：若 <code>R == 1</code> 就改為 <code>0</code> 並讓指標前進一格，直到遇見第一個 <code>R == 0</code> 的槽位將其替換為新頁（新頁 <code>R</code> 依題目慣例設 <code>1</code> 或 <code>0</code>），最後把指標前進一格指向下一槽位。</p></li>
+<li><p><strong>追蹤 Clock（Second-Chance）演算法</strong>　逐格記下頁號與參考位元 <code>R</code>，並標出掃描指標。</p>
+<ul>
+<li><p>命中時，將該頁的 <code>R</code> 設為 <code>1</code>，指標留在原位。</p></li>
+<li><p>缺頁且頁框已滿時，從目前指標開始掃描。遇到 <code>R == 1</code> 就改為 <code>0</code> 並前進。遇到第一個 <code>R == 0</code> 就換入新頁，依題目設定新頁的 <code>R</code>，最後將指標移到下一格。</p></li>
+</ul></li>
 <li><p><strong>判斷 Belady 異常與堆疊式演算法選擇題</strong>　標準堆疊式演算法為 <strong>OPT 與 LRU</strong>，兩者皆保證絕不出現 Belady 異常；FIFO 與 Second-Chance（Clock）則不具堆疊性質，皆可能發生 Belady 異常。</p></li>
 <li><p><strong>比較增強型二次機會的犧牲頁</strong>　讓每個頁框記錄參考位元 $R$ 與修改位元 $M$。依題目給定的循環掃描和清位元規則，在允許的類別中選犧牲頁。若選中髒頁，將寫回次數另記，與缺頁計數分開。</p></li>
 </ul>
@@ -1614,16 +1799,17 @@ void thread_work(void) {
 <ul>
 <li><p>「頁框數越少缺頁率必然越高」和「Belady 異常」的差別在：直覺常以為增加頁框一定減少缺頁，但這只對<strong>堆疊式演算法（OPT、LRU）</strong>恆真；對 FIFO 與 Second-Chance 等非堆疊演算法而言，存在特定參考串會讓較多頁框反而產生更多缺頁（Belady 異常），因此「頁框越少缺頁率必然越高」在一般情況下為<strong>假</strong>。</p></li>
 <li><p>「FIFO 的頁命中不更新順位」和「LRU 的頁命中必更新為最新」的差別在：手算追蹤時最常犯的錯誤是把兩者混用——FIFO 中某頁即使剛被命中，它的「進入順序」完全不變，仍照最初載入時間排隊等淘汰；LRU 中某頁只要一被命中，就立刻刷新為「最近剛用過」，移到最後被淘汰的位置。</p></li>
-<li><p>LRU 與 OPT 缺頁次數大小關係的差別在：OPT 保證對任何參考串皆達到理論最少缺頁（$\text{OPT} \le \text{LRU}$ 且 $\text{OPT} \le \text{FIFO}$）；但 <strong>LRU 和 FIFO 之間沒有絕對的大小保證</strong>——雖然多數具時間區域性的程式中 LRU 遠勝 FIFO，但在特定循環掃描（例如頁框數 $k$，參考串循環存取 $k+1$ 個頁面 <code>1,2,3,4,1,2,3,4,...</code>）下，LRU 與 FIFO 皆會 $100\%$ 缺頁，甚至存在特殊串流讓 FIFO 缺頁略少於 LRU。</p></li>
-<li><p>頁框的「參考位元（reference bit）」和「修改位元（modify / dirty bit）」的差別在：參考位元只要頁面被讀或寫都會由硬體設為 <code>1</code>，用來近似判斷頁面是否活躍（LRU 近似）；修改位元只有頁面被<strong>寫入</strong>時才設為 <code>1</code>，用來判斷該頁換出時是否必須寫回磁碟。</p></li>
+<li><p>LRU 與 OPT 缺頁次數大小關係的差別在：OPT 保證對任何參考串皆達到理論最少缺頁（$\text{OPT} \le \text{LRU}$ 且 $\text{OPT} \le \text{FIFO}$）；但 <strong>LRU 和 FIFO 之間沒有絕對的大小保證</strong>——雖然多數具時間區域性的程式中 LRU 遠勝 FIFO，但在特定循環掃描（例如 $3$ 個空頁框開始，循環參考 $4$ 個頁面 <code>1,2,3,4,1,2,3,4,...</code>）下，LRU 與 FIFO 皆會 $100\%$ 缺頁，甚至存在特殊串流讓 FIFO 缺頁略少於 LRU。</p></li>
+<li><p>頁框的「參考位元（reference bit）」和「修改位元（modify / dirty bit）」的差別在：具備硬體參考位元的系統，通常在頁面被讀或寫時將該位元設為 <code>1</code>，用來近似判斷頁面是否活躍（LRU 近似）；修改位元只有頁面被<strong>寫入</strong>時才設為 <code>1</code>，用來判斷該頁換出時是否必須寫回磁碟。</p></li>
 </ul></div><div class="markdown topic-panel lazy-math" id="os.memory.replacement-concept" role="tabpanel" aria-labelledby="os.memory.replacement-concept-tab" tabindex="0" hidden><h4>核心觀念</h4>
 <ul>
 <li><p>當需求分頁發生缺頁且主記憶體已無空閒頁框時，作業系統必須呼叫<strong>頁面置換演算法（page replacement algorithm）</strong>挑選一個犧牲頁（victim page）換出；若犧牲頁的<strong>修改位元（modify / dirty bit）</strong>為 <code>0</code>（乾淨頁），代表與磁碟副本一致，若已有可再取得的副本或可重建，便可省去寫回。缺頁輸入輸出（Input/Output，I/O）的總成本仍依讀寫延遲而定。</p></li>
 <li><p>三大經典演算法為：<strong>先進先出（First-In, First-Out，FIFO）</strong>淘汰最早載入記憶體的頁面，實作最簡但可能出現 <strong>Belady 異常（Belady&#x27;s anomaly）</strong>（分配更多頁框反而造成更多缺頁）；<strong>最佳置換（Optimal，OPT）</strong>淘汰未來最久以後才會再被用到的頁面，保證在給定頁框數下達到理論最低缺頁次數，但因需要預知未來參考串而無法實作，主要作為評估其他演算法的理論基準；<strong>最近最少使用（Least Recently Used，LRU）</strong>以過去歷史近似未來，淘汰最久未被存取的頁面，效果依參考串而定，精確維護每次存取的先後次序可能很昂貴。</p></li>
-<li><p><strong>堆疊式演算法（stack algorithm）</strong>滿足包含性質（inclusion property）：從空頁框開始、採一致的平手順序時，對任意參考串與時刻 $t$，配置 $n$ 個頁框時留在記憶體內的頁面集合，恆為配置 $n + 1$ 個頁框時頁面集合的子集合；所有堆疊式演算法（如 <strong>OPT</strong> 與 <strong>LRU</strong>）都<strong>絕對不會發生 Belady 異常</strong>（頁框越多缺頁數必單調遞減或不變）。</p></li>
+<li><p><strong>堆疊式演算法（stack algorithm）</strong>滿足包含性質（inclusion property）：從空頁框開始、採一致的平手順序時，對任意參考串，在第 $t$ 筆參考處理完畢時，配置 $n$ 個頁框時留在記憶體內的頁面集合，恆為配置 $n + 1$ 個頁框時頁面集合的子集合；所有堆疊式演算法（如 <strong>OPT</strong> 與 <strong>LRU</strong>）都<strong>絕對不會發生 Belady 異常</strong>（頁框越多缺頁數必單調遞減或不變）。</p></li>
 <li><p>由於精確 LRU 需要硬體在每次記憶體存取時更新時間戳記或雙向串列，實務作業系統多採硬體<strong>參考位元（reference bit）</strong>實作 <strong>LRU 近似演算法</strong>：<strong>附加參考位元（additional-reference-bits）</strong>定期右移歷史位元，把目前參考位元放入最高位後清除該參考位元；<strong>二次機會／時鐘演算法（Second-Chance / Clock）</strong>以環狀指標掃描，遇參考位元為 <code>1</code> 者將其清為 <code>0</code> 給予第二次機會並前進，遇 <code>0</code> 者立即淘汰（進階版則同時看 <code>(reference bit, modify bit)</code> 四個等級，優先淘汰 <code>(0, 0)</code>）。</p></li>
 <li><p>可藉背景回收事先備妥空閒頁框，降低缺頁時同步寫回的等待。回收順序與何時開始回收是兩個可分別設定的政策。</p></li>
 </ul>
+<p class="concept-simulator"><a class="btn" href="#replacement">在頁面置換模擬器比較缺頁次數</a></p>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>主要頁面置換演算法特性比較表：</p></li>
@@ -1632,12 +1818,12 @@ void thread_work(void) {
 <ul>
 <li><p>缺頁率與最小缺頁下界：</p>
 <ul>
-<li><p>對長度為 $L$、含 $U$ 個相異頁號的參考串，從空頁框開始執行任何置換演算法，至少必發生 $U$ 次強制（冷啟動）缺頁；缺頁率 $= \frac{\text{缺頁次數}}{L}$。</p></li>
+<li><p>對長度 $L&gt;0$、含 $U$ 個相異頁號的參考串，從空頁框開始執行任何置換演算法，至少必發生 $U$ 次強制（冷啟動）缺頁；缺頁率 $= \frac{\text{缺頁次數}}{L}$。</p></li>
 <li><p>OPT 的決策使用實際後續參考串，而非只用機率預測。算給定參考串的最少缺頁數時，逐次選下次出現位置最遠的頁面，未再出現視為無窮遠。</p></li>
 </ul></li>
 <li><p>增強型二次機會（Enhanced Second-Chance）四類優先次序，$R$ 是參考位元、$M$ 是修改位元：</p>
 <ol start="1">
-<li><p><code>(0, 0)</code>：最近沒用、沒被修改 $\to$ <strong>最佳犧牲頁</strong>。</p></li>
+<li><p><code>(0, 0)</code>：參考位元自上次清零後未再設為 $1$，且修改位元為 $0$ $\to$ <strong>最佳犧牲頁</strong>。</p></li>
 <li><p><code>(0, 1)</code>：最近沒用、但被修改 $\to$ 淘汰前需寫回磁碟。</p></li>
 <li><p><code>(1, 0)</code>：最近有用、沒被修改 $\to$ 很可能再用。</p></li>
 <li><p><code>(1, 1)</code>：最近有用、且被修改 $\to$ 最不應淘汰。</p></li>

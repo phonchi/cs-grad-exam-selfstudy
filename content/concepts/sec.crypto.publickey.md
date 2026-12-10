@@ -6,9 +6,9 @@ topic: sec.crypto.publickey
 
 - **公開金鑰密碼學（Public-Key Cryptography / 非對稱式加密，Stallings 第 9 章）**：每個使用者擁有一對數學上相關的金鑰——對外公開的**公開金鑰（public key，$PU$）**與嚴格保密的**私密金鑰（private key，$PR$）**。公開金鑰加密的設計目標是讓任何人都能以公開金鑰加密，而只有持有對應私密金鑰的人能有效率地解密。RSA 是常見的陷門運算例子。
 - **公開金鑰的兩大基本應用方向**：
-  1. **確保機密性（Confidentiality）**：傳送者以**接收者的公開金鑰（$PU_B$）**加密明文，僅持有對應**私密金鑰（$PR_B$）**的接收者能解密。
+  1. **確保機密性（Confidentiality）**：設 Alice 要傳送訊息給 Bob，下標 $B$ 代表 Bob。Alice 用經確認屬於 Bob 的公開金鑰 $PU_B$ 加密，Bob 用對應的私密金鑰 $PR_B$ 解密。
   2. **確保鑑別性、完整性與不可否認性（數位簽章，Digital Signature）**：傳送者用自己的私密金鑰依簽章方案產生簽章。接收者用經驗證的傳送者公開金鑰、訊息與簽章執行驗證。私密金鑰若受到妥善保護，簽章可支援來源不可否認性。
-- **RSA（Rivest–Shamir–Adleman）演算法與正確性基礎**：RSA 是最具代表性的公開金鑰演算法，分解 RSA 模數足以推得私密金鑰。目前未證明一般 RSA 反演與分解模數等價。解密還原的正確性可用**歐拉定理（Euler's Theorem）**（當 $\gcd(M, n) = 1$ 時 $M^{\phi(n)} \equiv 1 \pmod n$）與中國餘數定理（Chinese Remainder Theorem，CRT，處理 $\gcd(M, n) > 1$ 之邊界情形）。
+- **RSA（Rivest–Shamir–Adleman）演算法與正確性基礎**：以整數 $M$ 表示訊息，並在模數 $n$ 下運算。$\gcd(M,n)$ 為最大公因數，$\phi(n)$ 為與 $n$ 互質的剩餘類個數。若 $\gcd(M,n)=1$，可用歐拉定理（Euler's Theorem）得到 $M^{\phi(n)}\equiv 1\pmod n$。要涵蓋與 $n$ 不互質的訊息，則分別在兩個質因數的模數下驗證，再用中國餘數定理（Chinese Remainder Theorem，CRT）合併。
 - **非對稱加密 vs 對稱加密的安全性與效能**：
   - **非對稱加密並非本質上比對稱加密更安全**：密碼系統的強度取決於金鑰長度與抵抗密碼分析的能力（例如 128 位元進階加密標準 AES 的安全性約相當於 3072 位元 RSA）。
   - **運算速度懸殊**：常見非對稱方案的公開金鑰運算（如大整數模冪或橢圓曲線純量乘法）通常比大量資料的對稱式加密耗費更多運算，因此實務上**不會**以非對稱加密取代對稱加密，而是採**混合式密碼系統（hybrid cryptosystem）**——以對稱式金鑰加密大量資料本體，以非對稱式加密保護並交換對稱工作階段金鑰（session key）與執行數位簽章。
@@ -21,15 +21,15 @@ topic: sec.crypto.publickey
   2. 選取公開指數 $e$，滿足 $1 < e < \phi(n)$ 且 $\gcd\big(e, \phi(n)\big) = 1$。
   3. 以擴展歐幾里得演算法求私密指數 $d$（$e$ 在模 $\phi(n)$ 下的乘法反元素）：
      $$e \cdot d \equiv 1 \pmod{\phi(n)}$$
-  4. **公開金鑰** $PU = \{e, n\}$，**私密金鑰** $PR = \{d, n\}$（$p,q,\phi(n)$ 須保密，實作可將 $p,q$ 保存在私密金鑰中以加速運算）。
-  5. **原始 RSA 運算**（對整數代表值 $0\le M<n$。實際加密應使用 RSA-OAEP 等完整方案）：
+  4. **公開金鑰**包含模數和公開指數 $(n,e)$，**私密金鑰**包含模數和私密指數 $(n,d)$。$p,q,d,\phi(n)$ 均須保護，實作可在私密金鑰中保存 $p,q$ 以加速運算。
+  5. **原始 RSA 運算。** $M$ 為明文代表值，$C$ 為密文代表值，兩者均為 $0$ 到 $n-1$ 的整數。實際加密應使用完整方案，例如使用最適非對稱加密填充（Optimal Asymmetric Encryption Padding，OAEP）的 RSAES-OAEP。
      - 加密：$C = M^e \bmod n$
      - 解密：$M = C^d \bmod n$
 - **RSA 正確性證明核心步驟**：
   - 因 $ed \equiv 1 \pmod{\phi(n)}$，存在整數 $k \ge 1$ 使 $ed = k\phi(n) + 1$。
   - 若 $\gcd(M, n) = 1$：由歐拉定理 $M^{\phi(n)} \equiv 1 \pmod n$，得
     $$C^d \equiv (M^e)^d = M^{ed} = M^{k\phi(n) + 1} = \big(M^{\phi(n)}\big)^k \cdot M \equiv 1^k \cdot M = M \pmod n$$
-  - 若 $\gcd(M, n) > 1$（例如 $p \mid M$ 且 $q \nmid M$）：分別在模 $p$（$M^{ed} \equiv 0 \equiv M \pmod p$）與模 $q$（由費馬小定理 $M^{q-1} \equiv 1 \pmod q$ 得 $M^{k(p-1)(q-1)+1} \equiv M \pmod q$）皆同餘，由中國餘數定理結合 $p \ne q$ 即得 $M^{ed} \equiv M \pmod{pq}$。
+  - 若 $\gcd(M,n)>1$，對 $r=p$ 和 $r=q$ 分別驗證。$r\mid M$ 表示 $r$ 整除 $M$，此時 $M^{ed}$ 與 $M$ 皆為 $0\bmod r$。若 $r\nmid M$，費馬小定理給出 $M^{r-1}\equiv 1\pmod r$。由於 $ed-1=k(p-1)(q-1)$ 是 $r-1$ 的倍數，仍有 $M^{ed}\equiv M\pmod r$。最後以中國餘數定理得到 $M^{ed}\equiv M\pmod{pq}$。這也涵蓋 $M=0$。
 
 - 常見非對稱與對稱演算法快速辨識：
   - **非對稱（公開金鑰）**：RSA、Diffie-Hellman（金鑰交換）、ElGamal、DSA（數位簽章演算法）、ECC（橢圓曲線密碼學，Elliptic Curve Cryptography）。
