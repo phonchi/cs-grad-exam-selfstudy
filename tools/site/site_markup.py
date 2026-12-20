@@ -32,7 +32,7 @@ def web_url(value):
 
 # 中興官方試題資料庫（histud）的 ShowPdf 網址要先在同一工作階段選系所與學年才會出檔，不能直連；
 # 這類卷一律改連查詢頁並列出選單步驟。對方恢復服務後，把 SEARCH_DOWN 改成 False 即可撤下維護提示。
-SEARCH_DOWN = True
+SEARCH_DOWN = False  # 2026-12-20 以瀏覽器查核：查詢頁正常，可選到 111–115 學年並下載
 SEARCH_DOWN_NOTE = "2026-12-20 查核時，中興大學官方試題資料庫維護中，暫時無法下載；恢復後請依步驟查詢。"
 SEARCH_PATH = "/ShowPdf/"
 

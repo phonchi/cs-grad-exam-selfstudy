@@ -1,0 +1,20 @@
+{"paper_id": "nchu-114-dm_la-A", "qno": "1", "points": 5, "format": "mc_single", "topics": ["dm.logic.prop"], "scope": "in", "difficulty": 1, "summary": "找出與條件命題邏輯等價的式子"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "2", "points": 5, "format": "mc_single", "topics": ["dm.set.set"], "scope": "in", "difficulty": 2, "summary": "依定義域與對應域判斷函數是否為雙射"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "3", "points": 5, "format": "mc_single", "topics": ["dm.count.basic"], "scope": "in", "difficulty": 1, "summary": "計算有限集合中元素個數為奇數的子集數"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "4", "points": 5, "format": "mc_single", "topics": ["dm.number.number"], "scope": "in", "difficulty": 2, "summary": "依歐拉函數值判斷哪些奇質數乘積符合條件"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "5", "points": 5, "format": "mc_single", "topics": ["prob.event.conditional"], "scope": "in", "difficulty": 2, "summary": "貝氏定理求檢驗陽性者實際未感染的機率"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "6", "points": 5, "format": "mc_single", "topics": [], "scope": "other", "difficulty": 1, "summary": "二元辨識器的 accuracy、precision 與 recall 計算"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "7", "points": 5, "format": "mc_single", "topics": ["la.det.det", "la.system.matrix"], "scope": "in", "difficulty": 1, "summary": "行列式與跡的性質中錯誤的一項"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "8", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 1, "summary": "由兩個像推算線性變換在其他向量的像", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-114-dm_la-A", "qno": "9", "points": 5, "format": "mc_single", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "內積與範數性質中錯誤的一項"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "10", "points": 5, "format": "mc_single", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "判斷哪組向量兩兩正交"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "11", "points": 5, "format": "mc_single", "topics": ["la.space.transform"], "scope": "in", "difficulty": 2, "summary": "由兩組輸入輸出求線性變換的標準矩陣"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "12", "points": 5, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "向量投影到 R³ 平面子空間的結果", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-114-dm_la-A", "qno": "13", "points": 5, "format": "mc_single", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "以正規方程求最小平方解", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-114-dm_la-A", "qno": "14", "points": 5, "format": "mc_single", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "正交矩陣性質中錯誤的一項"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "15", "points": 5, "format": "mc_single", "topics": ["la.ortho.ls", "la.space.rank"], "scope": "in", "difficulty": 2, "summary": "正交補空間、投影距離、最小平方唯一性與正交矩陣乘積的敘述判斷", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-114-dm_la-A", "qno": "16", "points": 5, "format": "mc_single", "topics": ["la.ortho.inner", "la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "投影、範數與柯西不等式相關敘述中錯誤的一項"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "II-1", "points": 10, "format": "proof", "topics": ["dm.logic.proof"], "scope": "in", "difficulty": 1, "summary": "用數學歸納法證明奇數列的部分和公式"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "II-2(A)", "points": 2, "format": "calc", "topics": ["la.ortho.inner"], "scope": "in", "difficulty": 1, "summary": "求 R³ 二維子空間的正交基底"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "II-2(B)", "points": 4, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 1, "summary": "求向量在子空間上的正交投影"}
+{"paper_id": "nchu-114-dm_la-A", "qno": "II-2(C)", "points": 4, "format": "calc", "topics": ["la.ortho.ls"], "scope": "in", "difficulty": 2, "summary": "求子空間的投影矩陣"}

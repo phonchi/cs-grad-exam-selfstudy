@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T22:27:32",
+ "generated": "2026-12-20T22:47:40",
  "taxonomy_version": "v2",
  "params": {
   "primary_weight": 0.7,
@@ -28,20 +28,20 @@
   ],
   "derive_min_points": 5
  },
- "papers_tagged": 221,
- "questions": 4858,
- "questions_in_scope": 4846,
+ "papers_tagged": 223,
+ "questions": 4904,
+ "questions_in_scope": 4891,
  "slots": {
   "ds": 78,
   "algo": 68,
-  "co": 69,
-  "os": 79,
-  "dm": 72,
-  "la": 59,
+  "co": 70,
+  "os": 80,
+  "dm": 73,
+  "la": 60,
   "prog": 37,
   "net": 18,
   "sec": 18,
-  "prob": 10
+  "prob": 11
  },
  "topics": [
   {
@@ -13033,16 +13033,16 @@
    "unit": "co.datapath",
    "unit_name": "處理器",
    "subject": "co",
-   "slots": 69,
-   "hits": 56,
-   "appear_rate": 0.8116,
-   "recent_rate": 0.8824,
+   "slots": 70,
+   "hits": 57,
+   "appear_rate": 0.8143,
+   "recent_rate": 0.8857,
    "early_rate": 0.7429,
    "rising": false,
-   "points": 595.8,
-   "points_share": 0.1584,
+   "points": 599.3,
+   "points_share": 0.1572,
    "outside_hits": [],
-   "questions": 123,
+   "questions": 124,
    "schools_hit": 7,
    "by_school": {
     "ccu": {
@@ -13050,8 +13050,8 @@
      "hits": 6
     },
     "nchu": {
-     "slots": 9,
-     "hits": 6
+     "slots": 10,
+     "hits": 7
     },
     "ncu": {
      "slots": 10,
@@ -13175,6 +13175,16 @@
      "difficulty": 1,
      "summary": "可用來解決資料危障的技術名稱",
      "format": "fill"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "21",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "由資料危障停頓與有效 CPI 反推基本 CPI",
+     "format": "mc_single"
     },
     {
      "paper_id": "ncu-114-os_co",
@@ -13465,16 +13475,6 @@
      "difficulty": 1,
      "summary": "管線、移位取代乘法、forwarding 與快取失誤分類的錯誤敘述",
      "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-112-co_os-A",
-     "school": "nchu",
-     "year": 112,
-     "qno": "18",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "硬體無法支援同時執行的指令組合屬於哪種危障",
-     "format": "mc_single"
     }
    ]
   },
@@ -13484,16 +13484,16 @@
    "unit": "co.memory",
    "unit_name": "記憶體階層",
    "subject": "co",
-   "slots": 69,
-   "hits": 52,
-   "appear_rate": 0.7536,
-   "recent_rate": 0.7647,
+   "slots": 70,
+   "hits": 53,
+   "appear_rate": 0.7571,
+   "recent_rate": 0.7714,
    "early_rate": 0.7429,
    "rising": false,
-   "points": 751.77,
+   "points": 761.77,
    "points_share": 0.1998,
    "outside_hits": [],
-   "questions": 150,
+   "questions": 152,
    "schools_hit": 6,
    "by_school": {
     "ccu": {
@@ -13501,8 +13501,8 @@
      "hits": 10
     },
     "nchu": {
-     "slots": 9,
-     "hits": 7
+     "slots": 10,
+     "hits": 8
     },
     "ncu": {
      "slots": 10,
@@ -13666,6 +13666,26 @@
      "difficulty": 2,
      "summary": "直接映射快取含 tag 與 valid 的總位元數",
      "format": "fill"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "18",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "由指令與資料快取失誤率及懲罰求記憶體停頓週期總數",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "22",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "集合關聯式快取的位址切分求 tag 位元數",
+     "format": "mc_single"
     },
     {
      "paper_id": "ntnu-114-co_os",
@@ -13906,26 +13926,6 @@
      "difficulty": 2,
      "summary": "在讀寫比例與 write-through 策略下推導平均記憶體存取時間",
      "format": "mc_multi"
-    },
-    {
-     "paper_id": "nsysu-112-co",
-     "school": "nsysu",
-     "year": 112,
-     "qno": "1.1",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "由命中延遲、失誤延遲與失誤率求平均記憶體延遲",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nsysu-112-co",
-     "school": "nsysu",
-     "year": 112,
-     "qno": "1.2",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "關聯式快取命中較慢時，失誤率要多低才優於直接映射",
-     "format": "calc"
     }
    ]
   },
@@ -13935,14 +13935,14 @@
    "unit": "co.perf",
    "unit_name": "效能",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 44,
-   "appear_rate": 0.6377,
-   "recent_rate": 0.7059,
+   "appear_rate": 0.6286,
+   "recent_rate": 0.6857,
    "early_rate": 0.5714,
    "rising": false,
-   "points": 500.6,
-   "points_share": 0.133,
+   "points": 502.1,
+   "points_share": 0.1317,
    "outside_hits": [
     "nccu-114",
     "nccu-115"
@@ -13955,7 +13955,7 @@
      "hits": 5
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 5
     },
     "ncu": {
@@ -14389,14 +14389,14 @@
    "unit": "co.memory",
    "unit_name": "記憶體階層",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 28,
-   "appear_rate": 0.4058,
-   "recent_rate": 0.4706,
+   "appear_rate": 0.4,
+   "recent_rate": 0.4571,
    "early_rate": 0.3429,
    "rising": false,
    "points": 286.97,
-   "points_share": 0.0763,
+   "points_share": 0.0753,
    "outside_hits": [
     "nccu-106",
     "nccu-107",
@@ -14414,7 +14414,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 4
     },
     "ncu": {
@@ -14848,14 +14848,14 @@
    "unit": "co.isa",
    "unit_name": "指令集",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 24,
-   "appear_rate": 0.3478,
-   "recent_rate": 0.4118,
+   "appear_rate": 0.3429,
+   "recent_rate": 0.4,
    "early_rate": 0.2857,
    "rising": false,
    "points": 148.75,
-   "points_share": 0.0395,
+   "points_share": 0.039,
    "outside_hits": [],
    "questions": 33,
    "schools_hit": 7,
@@ -14865,7 +14865,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 4
     },
     "ncu": {
@@ -15229,14 +15229,14 @@
    "unit": "co.arith",
    "unit_name": "計算機算術",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 21,
-   "appear_rate": 0.3043,
-   "recent_rate": 0.2941,
+   "appear_rate": 0.3,
+   "recent_rate": 0.2857,
    "early_rate": 0.3143,
    "rising": false,
    "points": 134.45,
-   "points_share": 0.0357,
+   "points_share": 0.0353,
    "outside_hits": [],
    "questions": 34,
    "schools_hit": 5,
@@ -15246,7 +15246,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 6
     },
     "ncu": {
@@ -15620,14 +15620,14 @@
    "unit": "co.datapath",
    "unit_name": "處理器",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 19,
-   "appear_rate": 0.2754,
-   "recent_rate": 0.2353,
+   "appear_rate": 0.2714,
+   "recent_rate": 0.2286,
    "early_rate": 0.3143,
    "rising": false,
    "points": 132.45,
-   "points_share": 0.0352,
+   "points_share": 0.0347,
    "outside_hits": [],
    "questions": 30,
    "schools_hit": 6,
@@ -15637,7 +15637,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 2
     },
     "ncu": {
@@ -15966,733 +15966,21 @@
    ]
   },
   {
-   "id": "co.isa.asm",
-   "name": "組合語言程式與程序呼叫",
-   "unit": "co.isa",
-   "unit_name": "指令集",
-   "subject": "co",
-   "slots": 69,
-   "hits": 18,
-   "appear_rate": 0.2609,
-   "recent_rate": 0.2941,
-   "early_rate": 0.2286,
-   "rising": false,
-   "points": 145.47,
-   "points_share": 0.0387,
-   "outside_hits": [],
-   "questions": 29,
-   "schools_hit": 6,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 1
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 2
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 1
-    },
-    "nsysu": {
-     "slots": 10,
-     "hits": 0
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "ntut": {
-     "slots": 10,
-     "hits": 8
-    }
-   },
-   "tier": "common",
-   "examples": [
-    {
-     "paper_id": "ntnu-115-co_os",
-     "school": "ntnu",
-     "year": 115,
-     "qno": "6(a)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "追蹤 MIPS 左移與 or 指令後暫存器的內容",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-115-co_os",
-     "school": "ntnu",
-     "year": 115,
-     "qno": "6(b)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "追蹤 MIPS 右移與 andi 指令後暫存器的內容",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-115-ds_algo_os_co",
-     "school": "ntut",
-     "year": 115,
-     "qno": "14(1)(a)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "把含迴圈與陣列的 C 函式譯成 MIPS，判斷迴圈條件處的填空",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-115-ds_algo_os_co",
-     "school": "ntut",
-     "year": 115,
-     "qno": "14(1)(b)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "把 C 函式譯成 MIPS，判斷陣列定址與載入處的填空",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-115-ds_algo_os_co",
-     "school": "ntut",
-     "year": 115,
-     "qno": "14(1)(c)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "把 C 函式譯成 MIPS，判斷奇偶分支與累加處的填空",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-114-co_os",
-     "school": "ntnu",
-     "year": 114,
-     "qno": "12",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "追蹤 MIPS 迴圈，求暫存器的最終值",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-114-co_os",
-     "school": "ntu",
-     "year": 114,
-     "qno": "10",
-     "points": 8,
-     "difficulty": 3,
-     "summary": "由 x86-64 反組譯碼反推結構宣告與陣列大小",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-114-ds_algo_os_co",
-     "school": "ntut",
-     "year": 114,
-     "qno": "16(1)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "把含陣列存取的 C 迴圈譯成 MIPS，判斷位址計算處的填空",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-114-ds_algo_os_co",
-     "school": "ntut",
-     "year": 114,
-     "qno": "16(2)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "把 C 迴圈譯成 MIPS，判斷載入陣列元素處的填空",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-114-ds_algo_os_co",
-     "school": "ntut",
-     "year": 114,
-     "qno": "16(3)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "把 C 迴圈譯成 MIPS，判斷載入與累加指令的填空",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-113-co_os",
-     "school": "ntnu",
-     "year": 113,
-     "qno": "8",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "追蹤 MIPS 迴圈，以 N 表示執行的指令總數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-113-ds_algo_os_co",
-     "school": "ntut",
-     "year": 113,
-     "qno": "8(1)",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "把遞迴求各位數和的 C 函式譯成 MIPS，補完空格",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntut-113-ds_algo_os_co",
-     "school": "ntut",
-     "year": 113,
-     "qno": "8(2)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "把存取陣列的 MIPS 片段譯回 C 運算式",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntut-112-ds_algo_os_co",
-     "school": "ntut",
-     "year": 112,
-     "qno": "10(1)",
-     "points": 6,
-     "difficulty": 2,
-     "summary": "把遞迴 C 函式譯成 MIPS，補完空格",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntut-112-ds_algo_os_co",
-     "school": "ntut",
-     "year": 112,
-     "qno": "10(2)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "把存取陣列的 while 迴圈譯成 MIPS，補完空格",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntu-111-co_os",
-     "school": "ntu",
-     "year": 111,
-     "qno": "6",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "由 RISC-V 組合語言的呼叫慣例反推對應 C 程式",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntut-111-ds_algo_os_co",
-     "school": "ntut",
-     "year": 111,
-     "qno": "10(1)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "追蹤 MIPS 迴圈，求執行的指令總數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-111-ds_algo_os_co",
-     "school": "ntut",
-     "year": 111,
-     "qno": "10(2)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "把 MIPS 迴圈寫成等價的 C 程式",
-     "format": "code"
-    },
-    {
-     "paper_id": "ccu-110-co_os",
-     "school": "ccu",
-     "year": 110,
-     "qno": "9",
-     "points": 7,
-     "difficulty": 1,
-     "summary": "將 C 語言條件運算子敘述轉譯為 MIPS 組合語言並說明執行",
-     "format": "code"
-    },
-    {
-     "paper_id": "nchu-109-ds_algo_co_os-A",
-     "school": "nchu",
-     "year": 109,
-     "qno": "1",
-     "points": 6,
-     "difficulty": 2,
-     "summary": "逐條追蹤MIPS載入、儲存及算術指令改變的資料",
-     "format": "code"
-    },
-    {
-     "paper_id": "ncu-109-os_co",
-     "school": "ncu",
-     "year": 109,
-     "qno": "18",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "判斷 MIPS 堆疊框架、程序呼叫與分支指令的性質",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntu-109-co_os",
-     "school": "ntu",
-     "year": 109,
-     "qno": "1(b)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "將離散序列卷積的C程式翻譯為組合語言",
-     "format": "code"
-    },
-    {
-     "paper_id": "ntut-109-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 109,
-     "qno": "11",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "將包含迴圈與陣列存取的 MIPS 組合語言程式反組譯為等價 C 程式",
-     "format": "code"
-    },
-    {
-     "paper_id": "ntut-108-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 108,
-     "qno": "12(1)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "指出給定 MIPS 函式呼叫程式碼違反哪些呼叫慣例",
-     "format": "code"
-    },
-    {
-     "paper_id": "ntut-108-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 108,
-     "qno": "12(2)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "依 MIPS 呼叫慣例修正並重寫該組語函式程式碼",
-     "format": "code"
-    },
-    {
-     "paper_id": "ntut-108-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 108,
-     "qno": "12(3)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "將修正後的 MIPS 組合語言函式反組譯為等價的 C 程式碼",
-     "format": "code"
-    },
-    {
-     "paper_id": "nchu-106-ds_algo_co_os",
-     "school": "nchu",
-     "year": 106,
-     "qno": "2-1(c)",
-     "points": 2.6666666666666665,
-     "difficulty": 1,
-     "summary": "辨認組合語言轉成目的檔及連結成執行檔的工具",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntut-106-co_os",
-     "school": "ntut",
-     "year": 106,
-     "qno": "三-1",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "指出 MIPS 函式程式碼違反呼叫慣例之處並重寫修正版",
-     "format": "code"
-    },
-    {
-     "paper_id": "ntut-106-co_os",
-     "school": "ntut",
-     "year": 106,
-     "qno": "三-2",
-     "points": 7,
-     "difficulty": 2,
-     "summary": "將給定 MIPS 組合語言函式反組譯為等價的 C 程式碼",
-     "format": "code"
-    }
-   ]
-  },
-  {
-   "id": "co.datapath.single",
-   "name": "單週期與多週期資料路徑、控制",
-   "unit": "co.datapath",
-   "unit_name": "處理器",
-   "subject": "co",
-   "slots": 69,
-   "hits": 17,
-   "appear_rate": 0.2464,
-   "recent_rate": 0.1471,
-   "early_rate": 0.3429,
-   "rising": false,
-   "points": 169.75,
-   "points_share": 0.0451,
-   "outside_hits": [],
-   "questions": 32,
-   "schools_hit": 6,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 0
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 2
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 6
-    },
-    "nsysu": {
-     "slots": 10,
-     "hits": 1
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 4
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 1
-    },
-    "ntut": {
-     "slots": 10,
-     "hits": 3
-    }
-   },
-   "tier": "rare",
-   "examples": [
-    {
-     "paper_id": "ncu-115-os_co",
-     "school": "ncu",
-     "year": 115,
-     "qno": "2",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "比較單週期與多週期實作的時脈、CPI 與控制單元",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-115-co_os",
-     "school": "ntnu",
-     "year": 115,
-     "qno": "8",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "依各元件延遲求只支援條件分支的資料路徑最短週期時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-115-ds_algo_os_co",
-     "school": "ntut",
-     "year": 115,
-     "qno": "14(2)(b)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "單週期資料路徑中，求兩道指令在暫存器檔各埠的值",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-115-ds_algo_os_co",
-     "school": "ntut",
-     "year": 115,
-     "qno": "14(2)(c)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "單週期資料路徑中，判斷兩道指令的暫存器寫入相關控制訊號",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "nchu-111-ds_algo_co_os-A",
-     "school": "nchu",
-     "year": 111,
-     "qno": "6-IV",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "辨認以微指令控制機器指令各步驟的微程式",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-111-os_co",
-     "school": "ncu",
-     "year": 111,
-     "qno": "9",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "依單週期 CPU 資料路徑圖判斷各元件與控制訊號的功能",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ncu-110-os_co",
-     "school": "ncu",
-     "year": 110,
-     "qno": "4",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "比較單週期與多週期 CPU 的週期與指令耗時",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntu-110-co_os",
-     "school": "ntu",
-     "year": 110,
-     "qno": "7(d)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "判定減法指令的暫存器及記憶體控制訊號",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntut-110-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 110,
-     "qno": "十(1)",
-     "points": 4,
-     "difficulty": 3,
-     "summary": "單週期 MIPS 執行加法時求最關鍵控制訊號及其允許產生延遲",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-110-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 110,
-     "qno": "十(2)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "求僅支援 add、sw 與 beq 的單週期處理器時脈週期時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-110-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 110,
-     "qno": "十(3)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "求支援 add、lw、sw 與 beq 的單週期處理器時脈週期時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-110-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 110,
-     "qno": "十一(1)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "解碼給定 MIPS 二進位機器碼並填出各主要控制訊號值",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-110-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 110,
-     "qno": "十一(2)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "依暫存器與記憶體內容求單週期執行該指令時暫存器檔各輸出入值",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-109-os_co",
-     "school": "ncu",
-     "year": 109,
-     "qno": "13",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "比較單週期及多週期處理器的時脈和資源重用",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-109-co_os",
-     "school": "ntnu",
-     "year": 109,
-     "qno": "2(c)",
-     "points": 3,
-     "difficulty": 1,
-     "summary": "計算執行給定 RISC 指令序列時的指令記憶體存取次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-109-co_os",
-     "school": "ntnu",
-     "year": 109,
-     "qno": "2(d)",
-     "points": 3,
-     "difficulty": 1,
-     "summary": "計算執行給定 RISC 指令序列時的資料記憶體存取次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-109-co_os",
-     "school": "ntnu",
-     "year": 109,
-     "qno": "2(e)",
-     "points": 3,
-     "difficulty": 1,
-     "summary": "找出指令序列中不需存取資料記憶體的所有指令",
-     "format": "short"
-    },
-    {
-     "paper_id": "nchu-108-ds_algo_co_os-A",
-     "school": "nchu",
-     "year": 108,
-     "qno": "2-10",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "依資料路徑元件延遲分別求算術、載入及跳躍時間",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-108-os_co",
-     "school": "ncu",
-     "year": 108,
-     "qno": "7",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "比較單週期與多週期資料路徑的時脈與吞吐量",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ncu-108-os_co",
-     "school": "ncu",
-     "year": 108,
-     "qno": "11",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "由 MIPS 指令組成推算資料路徑元件與控制訊號使用率",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-108-co_os",
-     "school": "ntnu",
-     "year": 108,
-     "qno": "3(a)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "計算執行給定 RISC 指令序列時的指令記憶體存取次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-108-co_os",
-     "school": "ntnu",
-     "year": 108,
-     "qno": "3(b)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "計算執行給定 RISC 指令序列時的資料記憶體存取次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-107-ds_algo_os_co",
-     "school": "ntut",
-     "year": 107,
-     "qno": "12(1)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "分析關鍵路徑以求僅支援 add 與 beq 的單週期處理器時脈週期",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-107-ds_algo_os_co",
-     "school": "ntut",
-     "year": 107,
-     "qno": "12(2)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "求支援完整指定指令集的單週期處理器時脈週期時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntut-107-ds_algo_os_co",
-     "school": "ntut",
-     "year": 107,
-     "qno": "12(3)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "解碼給定 MIPS 二進位機器碼並求 ALUOp 與 ALU 控制訊號值",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-106-os_co",
-     "school": "ncu",
-     "year": 106,
-     "qno": "2",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "比較單週期與多週期的時脈關鍵路徑及功能單元重用",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "nsysu-106-co",
-     "school": "nsysu",
-     "year": 106,
-     "qno": "3.1",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "依指令比例與頻率評估將五週期多週期處理器改為六週期設計的效能效益",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nsysu-106-co",
-     "school": "nsysu",
-     "year": 106,
-     "qno": "3.2",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "評估將六週期多週期處理器再拆分改為七週期設計的效能效益",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nsysu-106-co",
-     "school": "nsysu",
-     "year": 106,
-     "qno": "6",
-     "points": 20,
-     "difficulty": 2,
-     "summary": "依單週期資料路徑與各功能單元延遲計算四種 MIPS 指令所需時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-106-co_os",
-     "school": "ntnu",
-     "year": 106,
-     "qno": "二(三)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "計算執行給定 MIPS 指令序列的指令記憶體存取次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-106-co_os",
-     "school": "ntnu",
-     "year": 106,
-     "qno": "二(四)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "計算執行給定 MIPS 指令序列的資料記憶體存取次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-106-co_os",
-     "school": "ntnu",
-     "year": 106,
-     "qno": "二(五)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "找出序列中使用 ALU 計算資料記憶體位址的所有指令",
-     "format": "short"
-    }
-   ]
-  },
-  {
    "id": "co.datapath.ilp",
    "name": "指令層級平行（超純量、動態排程、VLIW）",
    "unit": "co.datapath",
    "unit_name": "處理器",
    "subject": "co",
-   "slots": 69,
-   "hits": 17,
-   "appear_rate": 0.2464,
-   "recent_rate": 0.1176,
+   "slots": 70,
+   "hits": 18,
+   "appear_rate": 0.2571,
+   "recent_rate": 0.1429,
    "early_rate": 0.3714,
    "rising": false,
-   "points": 164.8,
-   "points_share": 0.0438,
+   "points": 174.8,
+   "points_share": 0.0458,
    "outside_hits": [],
-   "questions": 41,
+   "questions": 43,
    "schools_hit": 5,
    "by_school": {
     "ccu": {
@@ -16700,8 +15988,8 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
-     "hits": 5
+     "slots": 10,
+     "hits": 6
     },
     "ncu": {
      "slots": 10,
@@ -16724,7 +16012,7 @@
      "hits": 0
     }
    },
-   "tier": "rare",
+   "tier": "common",
    "examples": [
     {
      "paper_id": "nchu-115-co_os-A",
@@ -16745,6 +16033,26 @@
      "difficulty": 2,
      "summary": "四發射超純量處理器在各類停頓下的平均 IPC",
      "format": "calc"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "17",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "超純量架構的主要效益",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "20",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "亂序執行中重排序緩衝區的錯誤敘述",
+     "format": "mc_single"
     },
     {
      "paper_id": "nsysu-114-co",
@@ -17105,26 +16413,6 @@
      "difficulty": 1,
      "summary": "解釋亂序執行如何提升處理器效能",
      "format": "short"
-    },
-    {
-     "paper_id": "ntu-107-co_os",
-     "school": "ntu",
-     "year": 107,
-     "qno": "1(c)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "說明推測執行的效益與代價",
-     "format": "short"
-    },
-    {
-     "paper_id": "ccu-106-co_os",
-     "school": "ccu",
-     "year": 106,
-     "qno": "5",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "平行化神經元加權和與二階多項式活化函數之乘加運算求最短延遲",
-     "format": "calc"
     }
    ]
   },
@@ -17134,16 +16422,16 @@
    "unit": "co.arith",
    "unit_name": "計算機算術",
    "subject": "co",
-   "slots": 69,
-   "hits": 17,
-   "appear_rate": 0.2464,
-   "recent_rate": 0.1765,
+   "slots": 70,
+   "hits": 18,
+   "appear_rate": 0.2571,
+   "recent_rate": 0.2,
    "early_rate": 0.3143,
    "rising": false,
-   "points": 139.97,
-   "points_share": 0.0372,
+   "points": 147.97,
+   "points_share": 0.0388,
    "outside_hits": [],
-   "questions": 30,
+   "questions": 31,
    "schools_hit": 7,
    "by_school": {
     "ccu": {
@@ -17151,8 +16439,8 @@
      "hits": 5
     },
     "nchu": {
-     "slots": 9,
-     "hits": 3
+     "slots": 10,
+     "hits": 4
     },
     "ncu": {
      "slots": 10,
@@ -17175,7 +16463,7 @@
      "hits": 1
     }
    },
-   "tier": "rare",
+   "tier": "common",
    "examples": [
     {
      "paper_id": "nsysu-115-co",
@@ -17196,6 +16484,16 @@
      "difficulty": 2,
      "summary": "說明哪種加總順序較準確及原因",
      "format": "short"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "IV-3",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "十六進位 IEEE 754 單精度數轉十進位",
+     "format": "calc"
     },
     {
      "paper_id": "ncu-114-os_co",
@@ -17480,19 +16778,731 @@
    ]
   },
   {
+   "id": "co.isa.asm",
+   "name": "組合語言程式與程序呼叫",
+   "unit": "co.isa",
+   "unit_name": "指令集",
+   "subject": "co",
+   "slots": 70,
+   "hits": 18,
+   "appear_rate": 0.2571,
+   "recent_rate": 0.2857,
+   "early_rate": 0.2286,
+   "rising": false,
+   "points": 145.47,
+   "points_share": 0.0382,
+   "outside_hits": [],
+   "questions": 29,
+   "schools_hit": 6,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 1
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 1
+    },
+    "nsysu": {
+     "slots": 10,
+     "hits": 0
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "ntut": {
+     "slots": 10,
+     "hits": 8
+    }
+   },
+   "tier": "common",
+   "examples": [
+    {
+     "paper_id": "ntnu-115-co_os",
+     "school": "ntnu",
+     "year": 115,
+     "qno": "6(a)",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "追蹤 MIPS 左移與 or 指令後暫存器的內容",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-115-co_os",
+     "school": "ntnu",
+     "year": 115,
+     "qno": "6(b)",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "追蹤 MIPS 右移與 andi 指令後暫存器的內容",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-115-ds_algo_os_co",
+     "school": "ntut",
+     "year": 115,
+     "qno": "14(1)(a)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "把含迴圈與陣列的 C 函式譯成 MIPS，判斷迴圈條件處的填空",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntut-115-ds_algo_os_co",
+     "school": "ntut",
+     "year": 115,
+     "qno": "14(1)(b)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "把 C 函式譯成 MIPS，判斷陣列定址與載入處的填空",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntut-115-ds_algo_os_co",
+     "school": "ntut",
+     "year": 115,
+     "qno": "14(1)(c)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "把 C 函式譯成 MIPS，判斷奇偶分支與累加處的填空",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-114-co_os",
+     "school": "ntnu",
+     "year": 114,
+     "qno": "12",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "追蹤 MIPS 迴圈，求暫存器的最終值",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-114-co_os",
+     "school": "ntu",
+     "year": 114,
+     "qno": "10",
+     "points": 8,
+     "difficulty": 3,
+     "summary": "由 x86-64 反組譯碼反推結構宣告與陣列大小",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntut-114-ds_algo_os_co",
+     "school": "ntut",
+     "year": 114,
+     "qno": "16(1)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "把含陣列存取的 C 迴圈譯成 MIPS，判斷位址計算處的填空",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntut-114-ds_algo_os_co",
+     "school": "ntut",
+     "year": 114,
+     "qno": "16(2)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "把 C 迴圈譯成 MIPS，判斷載入陣列元素處的填空",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntut-114-ds_algo_os_co",
+     "school": "ntut",
+     "year": 114,
+     "qno": "16(3)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "把 C 迴圈譯成 MIPS，判斷載入與累加指令的填空",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-113-co_os",
+     "school": "ntnu",
+     "year": 113,
+     "qno": "8",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "追蹤 MIPS 迴圈，以 N 表示執行的指令總數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-113-ds_algo_os_co",
+     "school": "ntut",
+     "year": 113,
+     "qno": "8(1)",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "把遞迴求各位數和的 C 函式譯成 MIPS，補完空格",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntut-113-ds_algo_os_co",
+     "school": "ntut",
+     "year": 113,
+     "qno": "8(2)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "把存取陣列的 MIPS 片段譯回 C 運算式",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntut-112-ds_algo_os_co",
+     "school": "ntut",
+     "year": 112,
+     "qno": "10(1)",
+     "points": 6,
+     "difficulty": 2,
+     "summary": "把遞迴 C 函式譯成 MIPS，補完空格",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntut-112-ds_algo_os_co",
+     "school": "ntut",
+     "year": 112,
+     "qno": "10(2)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "把存取陣列的 while 迴圈譯成 MIPS，補完空格",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntu-111-co_os",
+     "school": "ntu",
+     "year": 111,
+     "qno": "6",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "由 RISC-V 組合語言的呼叫慣例反推對應 C 程式",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntut-111-ds_algo_os_co",
+     "school": "ntut",
+     "year": 111,
+     "qno": "10(1)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "追蹤 MIPS 迴圈，求執行的指令總數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-111-ds_algo_os_co",
+     "school": "ntut",
+     "year": 111,
+     "qno": "10(2)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "把 MIPS 迴圈寫成等價的 C 程式",
+     "format": "code"
+    },
+    {
+     "paper_id": "ccu-110-co_os",
+     "school": "ccu",
+     "year": 110,
+     "qno": "9",
+     "points": 7,
+     "difficulty": 1,
+     "summary": "將 C 語言條件運算子敘述轉譯為 MIPS 組合語言並說明執行",
+     "format": "code"
+    },
+    {
+     "paper_id": "nchu-109-ds_algo_co_os-A",
+     "school": "nchu",
+     "year": 109,
+     "qno": "1",
+     "points": 6,
+     "difficulty": 2,
+     "summary": "逐條追蹤MIPS載入、儲存及算術指令改變的資料",
+     "format": "code"
+    },
+    {
+     "paper_id": "ncu-109-os_co",
+     "school": "ncu",
+     "year": 109,
+     "qno": "18",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "判斷 MIPS 堆疊框架、程序呼叫與分支指令的性質",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntu-109-co_os",
+     "school": "ntu",
+     "year": 109,
+     "qno": "1(b)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "將離散序列卷積的C程式翻譯為組合語言",
+     "format": "code"
+    },
+    {
+     "paper_id": "ntut-109-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 109,
+     "qno": "11",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "將包含迴圈與陣列存取的 MIPS 組合語言程式反組譯為等價 C 程式",
+     "format": "code"
+    },
+    {
+     "paper_id": "ntut-108-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 108,
+     "qno": "12(1)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "指出給定 MIPS 函式呼叫程式碼違反哪些呼叫慣例",
+     "format": "code"
+    },
+    {
+     "paper_id": "ntut-108-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 108,
+     "qno": "12(2)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "依 MIPS 呼叫慣例修正並重寫該組語函式程式碼",
+     "format": "code"
+    },
+    {
+     "paper_id": "ntut-108-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 108,
+     "qno": "12(3)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "將修正後的 MIPS 組合語言函式反組譯為等價的 C 程式碼",
+     "format": "code"
+    },
+    {
+     "paper_id": "nchu-106-ds_algo_co_os",
+     "school": "nchu",
+     "year": 106,
+     "qno": "2-1(c)",
+     "points": 2.6666666666666665,
+     "difficulty": 1,
+     "summary": "辨認組合語言轉成目的檔及連結成執行檔的工具",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntut-106-co_os",
+     "school": "ntut",
+     "year": 106,
+     "qno": "三-1",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "指出 MIPS 函式程式碼違反呼叫慣例之處並重寫修正版",
+     "format": "code"
+    },
+    {
+     "paper_id": "ntut-106-co_os",
+     "school": "ntut",
+     "year": 106,
+     "qno": "三-2",
+     "points": 7,
+     "difficulty": 2,
+     "summary": "將給定 MIPS 組合語言函式反組譯為等價的 C 程式碼",
+     "format": "code"
+    }
+   ]
+  },
+  {
+   "id": "co.datapath.single",
+   "name": "單週期與多週期資料路徑、控制",
+   "unit": "co.datapath",
+   "unit_name": "處理器",
+   "subject": "co",
+   "slots": 70,
+   "hits": 17,
+   "appear_rate": 0.2429,
+   "recent_rate": 0.1429,
+   "early_rate": 0.3429,
+   "rising": false,
+   "points": 169.75,
+   "points_share": 0.0445,
+   "outside_hits": [],
+   "questions": 32,
+   "schools_hit": 6,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 0
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 6
+    },
+    "nsysu": {
+     "slots": 10,
+     "hits": 1
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 4
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 1
+    },
+    "ntut": {
+     "slots": 10,
+     "hits": 3
+    }
+   },
+   "tier": "rare",
+   "examples": [
+    {
+     "paper_id": "ncu-115-os_co",
+     "school": "ncu",
+     "year": 115,
+     "qno": "2",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "比較單週期與多週期實作的時脈、CPI 與控制單元",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-115-co_os",
+     "school": "ntnu",
+     "year": 115,
+     "qno": "8",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "依各元件延遲求只支援條件分支的資料路徑最短週期時間",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-115-ds_algo_os_co",
+     "school": "ntut",
+     "year": 115,
+     "qno": "14(2)(b)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "單週期資料路徑中，求兩道指令在暫存器檔各埠的值",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntut-115-ds_algo_os_co",
+     "school": "ntut",
+     "year": 115,
+     "qno": "14(2)(c)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "單週期資料路徑中，判斷兩道指令的暫存器寫入相關控制訊號",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "nchu-111-ds_algo_co_os-A",
+     "school": "nchu",
+     "year": 111,
+     "qno": "6-IV",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "辨認以微指令控制機器指令各步驟的微程式",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-111-os_co",
+     "school": "ncu",
+     "year": 111,
+     "qno": "9",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "依單週期 CPU 資料路徑圖判斷各元件與控制訊號的功能",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ncu-110-os_co",
+     "school": "ncu",
+     "year": 110,
+     "qno": "4",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "比較單週期與多週期 CPU 的週期與指令耗時",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntu-110-co_os",
+     "school": "ntu",
+     "year": 110,
+     "qno": "7(d)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "判定減法指令的暫存器及記憶體控制訊號",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntut-110-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 110,
+     "qno": "十(1)",
+     "points": 4,
+     "difficulty": 3,
+     "summary": "單週期 MIPS 執行加法時求最關鍵控制訊號及其允許產生延遲",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-110-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 110,
+     "qno": "十(2)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "求僅支援 add、sw 與 beq 的單週期處理器時脈週期時間",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-110-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 110,
+     "qno": "十(3)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "求支援 add、lw、sw 與 beq 的單週期處理器時脈週期時間",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-110-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 110,
+     "qno": "十一(1)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "解碼給定 MIPS 二進位機器碼並填出各主要控制訊號值",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-110-ds_algo_dm_os_co",
+     "school": "ntut",
+     "year": 110,
+     "qno": "十一(2)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "依暫存器與記憶體內容求單週期執行該指令時暫存器檔各輸出入值",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ncu-109-os_co",
+     "school": "ncu",
+     "year": 109,
+     "qno": "13",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "比較單週期及多週期處理器的時脈和資源重用",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-109-co_os",
+     "school": "ntnu",
+     "year": 109,
+     "qno": "2(c)",
+     "points": 3,
+     "difficulty": 1,
+     "summary": "計算執行給定 RISC 指令序列時的指令記憶體存取次數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-109-co_os",
+     "school": "ntnu",
+     "year": 109,
+     "qno": "2(d)",
+     "points": 3,
+     "difficulty": 1,
+     "summary": "計算執行給定 RISC 指令序列時的資料記憶體存取次數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-109-co_os",
+     "school": "ntnu",
+     "year": 109,
+     "qno": "2(e)",
+     "points": 3,
+     "difficulty": 1,
+     "summary": "找出指令序列中不需存取資料記憶體的所有指令",
+     "format": "short"
+    },
+    {
+     "paper_id": "nchu-108-ds_algo_co_os-A",
+     "school": "nchu",
+     "year": 108,
+     "qno": "2-10",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "依資料路徑元件延遲分別求算術、載入及跳躍時間",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-108-os_co",
+     "school": "ncu",
+     "year": 108,
+     "qno": "7",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "比較單週期與多週期資料路徑的時脈與吞吐量",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ncu-108-os_co",
+     "school": "ncu",
+     "year": 108,
+     "qno": "11",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "由 MIPS 指令組成推算資料路徑元件與控制訊號使用率",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-108-co_os",
+     "school": "ntnu",
+     "year": 108,
+     "qno": "3(a)",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "計算執行給定 RISC 指令序列時的指令記憶體存取次數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-108-co_os",
+     "school": "ntnu",
+     "year": 108,
+     "qno": "3(b)",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "計算執行給定 RISC 指令序列時的資料記憶體存取次數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-107-ds_algo_os_co",
+     "school": "ntut",
+     "year": 107,
+     "qno": "12(1)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "分析關鍵路徑以求僅支援 add 與 beq 的單週期處理器時脈週期",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-107-ds_algo_os_co",
+     "school": "ntut",
+     "year": 107,
+     "qno": "12(2)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "求支援完整指定指令集的單週期處理器時脈週期時間",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntut-107-ds_algo_os_co",
+     "school": "ntut",
+     "year": 107,
+     "qno": "12(3)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "解碼給定 MIPS 二進位機器碼並求 ALUOp 與 ALU 控制訊號值",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ncu-106-os_co",
+     "school": "ncu",
+     "year": 106,
+     "qno": "2",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "比較單週期與多週期的時脈關鍵路徑及功能單元重用",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "nsysu-106-co",
+     "school": "nsysu",
+     "year": 106,
+     "qno": "3.1",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "依指令比例與頻率評估將五週期多週期處理器改為六週期設計的效能效益",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nsysu-106-co",
+     "school": "nsysu",
+     "year": 106,
+     "qno": "3.2",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "評估將六週期多週期處理器再拆分改為七週期設計的效能效益",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nsysu-106-co",
+     "school": "nsysu",
+     "year": 106,
+     "qno": "6",
+     "points": 20,
+     "difficulty": 2,
+     "summary": "依單週期資料路徑與各功能單元延遲計算四種 MIPS 指令所需時間",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-106-co_os",
+     "school": "ntnu",
+     "year": 106,
+     "qno": "二(三)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "計算執行給定 MIPS 指令序列的指令記憶體存取次數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-106-co_os",
+     "school": "ntnu",
+     "year": 106,
+     "qno": "二(四)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "計算執行給定 MIPS 指令序列的資料記憶體存取次數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-106-co_os",
+     "school": "ntnu",
+     "year": 106,
+     "qno": "二(五)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "找出序列中使用 ALU 計算資料記憶體位址的所有指令",
+     "format": "short"
+    }
+   ]
+  },
+  {
    "id": "co.io.io",
    "name": "I/O、匯流排、中斷、DMA、儲存裝置",
    "unit": "co.io",
    "unit_name": "輸入輸出與平行",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 17,
-   "appear_rate": 0.2464,
-   "recent_rate": 0.2647,
+   "appear_rate": 0.2429,
+   "recent_rate": 0.2571,
    "early_rate": 0.2286,
    "rising": false,
    "points": 101.5,
-   "points_share": 0.027,
+   "points_share": 0.0266,
    "outside_hits": [
     "nccu-109",
     "nccu-110",
@@ -17509,7 +17519,7 @@
      "hits": 4
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 4
     },
     "ncu": {
@@ -17863,14 +17873,14 @@
    "unit": "co.io",
    "unit_name": "輸入輸出與平行",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 14,
-   "appear_rate": 0.2029,
-   "recent_rate": 0.2059,
+   "appear_rate": 0.2,
+   "recent_rate": 0.2,
    "early_rate": 0.2,
    "rising": false,
    "points": 118.1,
-   "points_share": 0.0314,
+   "points_share": 0.031,
    "outside_hits": [],
    "questions": 23,
    "schools_hit": 5,
@@ -17880,7 +17890,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -18139,204 +18149,21 @@
    ]
   },
   {
-   "id": "co.io.gpu",
-   "name": "GPU、SIMD/SIMT 與 GPU 記憶體",
-   "unit": "co.io",
-   "unit_name": "輸入輸出與平行",
-   "subject": "co",
-   "slots": 69,
-   "hits": 9,
-   "appear_rate": 0.1304,
-   "recent_rate": 0.1471,
-   "early_rate": 0.1143,
-   "rising": false,
-   "points": 75.6,
-   "points_share": 0.0201,
-   "outside_hits": [
-    "nccu-113"
-   ],
-   "questions": 13,
-   "schools_hit": 4,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 0
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 1
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 2
-    },
-    "nsysu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 0
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "ntut": {
-     "slots": 10,
-     "hits": 0
-    }
-   },
-   "tier": "rare",
-   "examples": [
-    {
-     "paper_id": "ncu-115-os_co",
-     "school": "ncu",
-     "year": 115,
-     "qno": "8",
-     "points": 5,
-     "difficulty": 3,
-     "summary": "判斷 GPU SIMT 架構下控制分歧與記憶體分歧的處理方式",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ncu-115-os_co",
-     "school": "ncu",
-     "year": 115,
-     "qno": "10",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "比較 GPU 與 CPU 記憶體子系統在延遲與吞吐量上的設計取向",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "nccu-113-os",
-     "school": "nccu",
-     "year": 113,
-     "qno": "16",
-     "points": 3,
-     "difficulty": 1,
-     "summary": "辨認哪個不是 GPGPU 的程式設計模型",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-113-co_os-A",
-     "school": "nchu",
-     "year": 113,
-     "qno": "14",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "關於 GPU 架構特性的錯誤敘述",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-113-os_co",
-     "school": "ncu",
-     "year": 113,
-     "qno": "10",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "判斷 SIMD 平行的特性與適用場合",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "nsysu-113-co",
-     "school": "nsysu",
-     "year": 113,
-     "qno": "2.1",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "由時脈與 SIMD 單元數求 GPU 的尖峰浮點運算吞吐量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nsysu-113-co",
-     "school": "nsysu",
-     "year": 113,
-     "qno": "2.2",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "判斷該吞吐量在記憶體頻寬限制下能否維持",
-     "format": "short"
-    },
-    {
-     "paper_id": "ntu-113-co_os",
-     "school": "ntu",
-     "year": 113,
-     "qno": "8",
-     "points": 10,
-     "difficulty": 3,
-     "summary": "GPU 超級電腦的記憶體容量、頻寬與互連對 LLM 訓練的限制",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "nsysu-110-co",
-     "school": "nsysu",
-     "year": 110,
-     "qno": "3",
-     "points": 20,
-     "difficulty": 2,
-     "summary": "考慮分支發散與發射率計算多 SIMD 處理器 GPU 的單精度浮點吞吐量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nsysu-108-co",
-     "school": "nsysu",
-     "year": 108,
-     "qno": "5.1",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "說明 SIMD 的優勢並比較傳統 CPU 與 GPU 上 SIMD 的差異",
-     "format": "short"
-    },
-    {
-     "paper_id": "ntu-107-co_os",
-     "school": "ntu",
-     "year": 107,
-     "qno": "2(g)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "依匯流排頻寬估計多GPU處理資料的時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-107-co_os",
-     "school": "ntu",
-     "year": 107,
-     "qno": "5",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "判斷TPU運算與頻寬特性",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntu-106-co_os",
-     "school": "ntu",
-     "year": 106,
-     "qno": "4",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "辨識能有效利用資料層級平行的架構特性",
-     "format": "mc_multi"
-    }
-   ]
-  },
-  {
    "id": "co.memory.dram",
    "name": "主記憶體技術（DRAM/SRAM/ROM、刷新、bank 與交錯、ECC、記憶體牆）",
    "unit": "co.memory",
    "unit_name": "記憶體階層",
    "subject": "co",
-   "slots": 69,
-   "hits": 8,
-   "appear_rate": 0.1159,
-   "recent_rate": 0.1471,
+   "slots": 70,
+   "hits": 9,
+   "appear_rate": 0.1286,
+   "recent_rate": 0.1714,
    "early_rate": 0.0857,
    "rising": false,
-   "points": 82.0,
-   "points_share": 0.0218,
+   "points": 87.0,
+   "points_share": 0.0228,
    "outside_hits": [],
-   "questions": 16,
+   "questions": 17,
    "schools_hit": 4,
    "by_school": {
     "ccu": {
@@ -18344,8 +18171,8 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
-     "hits": 1
+     "slots": 10,
+     "hits": 2
     },
     "ncu": {
      "slots": 10,
@@ -18370,6 +18197,16 @@
    },
    "tier": "rare",
    "examples": [
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "19",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "DRAM 需要定期刷新的原因",
+     "format": "mc_single"
+    },
     {
      "paper_id": "ncu-114-os_co",
      "school": "ncu",
@@ -18533,19 +18370,333 @@
    ]
   },
   {
+   "id": "co.io.gpu",
+   "name": "GPU、SIMD/SIMT 與 GPU 記憶體",
+   "unit": "co.io",
+   "unit_name": "輸入輸出與平行",
+   "subject": "co",
+   "slots": 70,
+   "hits": 9,
+   "appear_rate": 0.1286,
+   "recent_rate": 0.1429,
+   "early_rate": 0.1143,
+   "rising": false,
+   "points": 75.6,
+   "points_share": 0.0198,
+   "outside_hits": [
+    "nccu-113"
+   ],
+   "questions": 13,
+   "schools_hit": 4,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 0
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 1
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "nsysu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 0
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "ntut": {
+     "slots": 10,
+     "hits": 0
+    }
+   },
+   "tier": "rare",
+   "examples": [
+    {
+     "paper_id": "ncu-115-os_co",
+     "school": "ncu",
+     "year": 115,
+     "qno": "8",
+     "points": 5,
+     "difficulty": 3,
+     "summary": "判斷 GPU SIMT 架構下控制分歧與記憶體分歧的處理方式",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ncu-115-os_co",
+     "school": "ncu",
+     "year": 115,
+     "qno": "10",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "比較 GPU 與 CPU 記憶體子系統在延遲與吞吐量上的設計取向",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "nccu-113-os",
+     "school": "nccu",
+     "year": 113,
+     "qno": "16",
+     "points": 3,
+     "difficulty": 1,
+     "summary": "辨認哪個不是 GPGPU 的程式設計模型",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-113-co_os-A",
+     "school": "nchu",
+     "year": 113,
+     "qno": "14",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "關於 GPU 架構特性的錯誤敘述",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-113-os_co",
+     "school": "ncu",
+     "year": 113,
+     "qno": "10",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "判斷 SIMD 平行的特性與適用場合",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "nsysu-113-co",
+     "school": "nsysu",
+     "year": 113,
+     "qno": "2.1",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "由時脈與 SIMD 單元數求 GPU 的尖峰浮點運算吞吐量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nsysu-113-co",
+     "school": "nsysu",
+     "year": 113,
+     "qno": "2.2",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "判斷該吞吐量在記憶體頻寬限制下能否維持",
+     "format": "short"
+    },
+    {
+     "paper_id": "ntu-113-co_os",
+     "school": "ntu",
+     "year": 113,
+     "qno": "8",
+     "points": 10,
+     "difficulty": 3,
+     "summary": "GPU 超級電腦的記憶體容量、頻寬與互連對 LLM 訓練的限制",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "nsysu-110-co",
+     "school": "nsysu",
+     "year": 110,
+     "qno": "3",
+     "points": 20,
+     "difficulty": 2,
+     "summary": "考慮分支發散與發射率計算多 SIMD 處理器 GPU 的單精度浮點吞吐量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nsysu-108-co",
+     "school": "nsysu",
+     "year": 108,
+     "qno": "5.1",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "說明 SIMD 的優勢並比較傳統 CPU 與 GPU 上 SIMD 的差異",
+     "format": "short"
+    },
+    {
+     "paper_id": "ntu-107-co_os",
+     "school": "ntu",
+     "year": 107,
+     "qno": "2(g)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "依匯流排頻寬估計多GPU處理資料的時間",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-107-co_os",
+     "school": "ntu",
+     "year": 107,
+     "qno": "5",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "判斷TPU運算與頻寬特性",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntu-106-co_os",
+     "school": "ntu",
+     "year": 106,
+     "qno": "4",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "辨識能有效利用資料層級平行的架構特性",
+     "format": "mc_multi"
+    }
+   ]
+  },
+  {
+   "id": "co.io.coherence",
+   "name": "快取一致性協定與記憶體一致性",
+   "unit": "co.io",
+   "unit_name": "輸入輸出與平行",
+   "subject": "co",
+   "slots": 70,
+   "hits": 7,
+   "appear_rate": 0.1,
+   "recent_rate": 0.1143,
+   "early_rate": 0.0857,
+   "rising": false,
+   "points": 57.5,
+   "points_share": 0.0151,
+   "outside_hits": [],
+   "questions": 8,
+   "schools_hit": 3,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 0
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 0
+    },
+    "nsysu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 0
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "ntut": {
+     "slots": 10,
+     "hits": 0
+    }
+   },
+   "tier": "rare",
+   "examples": [
+    {
+     "paper_id": "nchu-115-co_os-A",
+     "school": "nchu",
+     "year": 115,
+     "qno": "6",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "MESI 協定下對 Shared 區塊寫入後各核心的狀態",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "IV-4",
+     "points": 12,
+     "difficulty": 1,
+     "summary": "填寫 MESI 各狀態全名、乾淨與否及是否多快取共有",
+     "format": "fill"
+    },
+    {
+     "paper_id": "nsysu-112-co",
+     "school": "nsysu",
+     "year": 112,
+     "qno": "5",
+     "points": 15,
+     "difficulty": 3,
+     "summary": "循序一致性下判斷各暫存器終態是否可能並給出執行順序",
+     "format": "short"
+    },
+    {
+     "paper_id": "ntu-112-co_os",
+     "school": "ntu",
+     "year": 112,
+     "qno": "Q6",
+     "points": 6,
+     "difficulty": 3,
+     "summary": "store buffer 與 TSO 記憶體模型下兩執行緒可能的暫存器結果",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nsysu-110-co",
+     "school": "nsysu",
+     "year": 110,
+     "qno": "1.3",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "判斷監聽式（Snoopy）快取一致性協定的正確敘述",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntu-110-co_os",
+     "school": "ntu",
+     "year": 110,
+     "qno": "6(c)",
+     "points": 5,
+     "difficulty": 3,
+     "summary": "計算最壞情況的一致性及偽共享未命中",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-110-co_os",
+     "school": "ntu",
+     "year": 110,
+     "qno": "6(d)",
+     "points": 5,
+     "difficulty": 3,
+     "summary": "改變快取列大小後重算一致性及偽共享未命中",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-108-co_os",
+     "school": "ntu",
+     "year": 108,
+     "qno": "6(b)",
+     "points": 4.5,
+     "difficulty": 2,
+     "summary": "說明大小核心叢集間維持快取一致性的機制",
+     "format": "short"
+    }
+   ]
+  },
+  {
    "id": "co.logic.logic",
    "name": "邏輯閘與組合／循序電路基礎",
    "unit": "co.logic",
    "unit_name": "數位邏輯基礎",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 6,
-   "appear_rate": 0.087,
+   "appear_rate": 0.0857,
    "recent_rate": 0.0,
    "early_rate": 0.1714,
    "rising": false,
    "points": 80.5,
-   "points_share": 0.0214,
+   "points_share": 0.0211,
    "outside_hits": [],
    "questions": 12,
    "schools_hit": 3,
@@ -18555,7 +18706,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -18704,140 +18855,19 @@
    ]
   },
   {
-   "id": "co.io.coherence",
-   "name": "快取一致性協定與記憶體一致性",
-   "unit": "co.io",
-   "unit_name": "輸入輸出與平行",
-   "subject": "co",
-   "slots": 69,
-   "hits": 6,
-   "appear_rate": 0.087,
-   "recent_rate": 0.0882,
-   "early_rate": 0.0857,
-   "rising": false,
-   "points": 45.5,
-   "points_share": 0.0121,
-   "outside_hits": [],
-   "questions": 7,
-   "schools_hit": 3,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 0
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 1
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 0
-    },
-    "nsysu": {
-     "slots": 10,
-     "hits": 2
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 0
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "ntut": {
-     "slots": 10,
-     "hits": 0
-    }
-   },
-   "tier": "rare",
-   "examples": [
-    {
-     "paper_id": "nchu-115-co_os-A",
-     "school": "nchu",
-     "year": 115,
-     "qno": "6",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "MESI 協定下對 Shared 區塊寫入後各核心的狀態",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nsysu-112-co",
-     "school": "nsysu",
-     "year": 112,
-     "qno": "5",
-     "points": 15,
-     "difficulty": 3,
-     "summary": "循序一致性下判斷各暫存器終態是否可能並給出執行順序",
-     "format": "short"
-    },
-    {
-     "paper_id": "ntu-112-co_os",
-     "school": "ntu",
-     "year": 112,
-     "qno": "Q6",
-     "points": 6,
-     "difficulty": 3,
-     "summary": "store buffer 與 TSO 記憶體模型下兩執行緒可能的暫存器結果",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nsysu-110-co",
-     "school": "nsysu",
-     "year": 110,
-     "qno": "1.3",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "判斷監聽式（Snoopy）快取一致性協定的正確敘述",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntu-110-co_os",
-     "school": "ntu",
-     "year": 110,
-     "qno": "6(c)",
-     "points": 5,
-     "difficulty": 3,
-     "summary": "計算最壞情況的一致性及偽共享未命中",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-110-co_os",
-     "school": "ntu",
-     "year": 110,
-     "qno": "6(d)",
-     "points": 5,
-     "difficulty": 3,
-     "summary": "改變快取列大小後重算一致性及偽共享未命中",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-108-co_os",
-     "school": "ntu",
-     "year": 108,
-     "qno": "6(b)",
-     "points": 4.5,
-     "difficulty": 2,
-     "summary": "說明大小核心叢集間維持快取一致性的機制",
-     "format": "short"
-    }
-   ]
-  },
-  {
    "id": "co.memory.cache_hierarchy",
    "name": "多級快取策略（包容性、跨級策略、NUCA）",
    "unit": "co.memory",
    "unit_name": "記憶體階層",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 6,
-   "appear_rate": 0.087,
-   "recent_rate": 0.0882,
+   "appear_rate": 0.0857,
+   "recent_rate": 0.0857,
    "early_rate": 0.0857,
    "rising": false,
    "points": 39.8,
-   "points_share": 0.0106,
+   "points_share": 0.0104,
    "outside_hits": [],
    "questions": 6,
    "schools_hit": 3,
@@ -18847,7 +18877,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -18941,10 +18971,10 @@
    "unit": "co.datapath",
    "unit_name": "處理器",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 5,
-   "appear_rate": 0.0725,
-   "recent_rate": 0.0588,
+   "appear_rate": 0.0714,
+   "recent_rate": 0.0571,
    "early_rate": 0.0857,
    "rising": false,
    "points": 24.25,
@@ -18958,7 +18988,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -19062,14 +19092,14 @@
    "unit": "co.perf",
    "unit_name": "效能",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 3,
-   "appear_rate": 0.0435,
-   "recent_rate": 0.0882,
+   "appear_rate": 0.0429,
+   "recent_rate": 0.0857,
    "early_rate": 0.0,
    "rising": false,
    "points": 14.5,
-   "points_share": 0.0039,
+   "points_share": 0.0038,
    "outside_hits": [],
    "questions": 3,
    "schools_hit": 2,
@@ -19079,7 +19109,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -19143,14 +19173,14 @@
    "unit": "co.misc",
    "unit_name": "其他",
    "subject": "co",
-   "slots": 69,
+   "slots": 70,
    "hits": 1,
-   "appear_rate": 0.0145,
-   "recent_rate": 0.0294,
+   "appear_rate": 0.0143,
+   "recent_rate": 0.0286,
    "early_rate": 0.0,
    "rising": false,
    "points": 10.0,
-   "points_share": 0.0027,
+   "points_share": 0.0026,
    "outside_hits": [],
    "questions": 1,
    "schools_hit": 1,
@@ -19160,7 +19190,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -19204,16 +19234,16 @@
    "unit": "os.memory",
    "unit_name": "記憶體管理",
    "subject": "os",
-   "slots": 79,
-   "hits": 54,
-   "appear_rate": 0.6835,
-   "recent_rate": 0.6923,
+   "slots": 80,
+   "hits": 55,
+   "appear_rate": 0.6875,
+   "recent_rate": 0.7,
    "early_rate": 0.675,
    "rising": false,
-   "points": 458.5,
-   "points_share": 0.1233,
+   "points": 462.5,
+   "points_share": 0.1228,
    "outside_hits": [],
-   "questions": 111,
+   "questions": 113,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -19225,8 +19255,8 @@
      "hits": 10
     },
     "nchu": {
-     "slots": 9,
-     "hits": 6
+     "slots": 10,
+     "hits": 7
     },
     "ncu": {
      "slots": 10,
@@ -19349,6 +19379,26 @@
      "points": 2.5,
      "difficulty": 1,
      "summary": "由邏輯位址與分頁大小求頁號",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "1",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "將主記憶體分配給多個行程共享的 OS 功能名稱",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "9",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "分頁與分段特性的兩則敘述判斷真偽",
      "format": "mc_single"
     },
     {
@@ -19630,26 +19680,6 @@
      "difficulty": 1,
      "summary": "由基底與界限暫存器判斷哪個位址存取會觸發 trap",
      "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-112-os",
-     "school": "nccu",
-     "year": 112,
-     "qno": "19",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "由實體記憶體分割與邏輯記憶體大小求所需頁數",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-112-os",
-     "school": "nccu",
-     "year": 112,
-     "qno": "24",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "判斷動態載入與動態連結的敘述",
-     "format": "mc_single"
     }
    ]
   },
@@ -19659,16 +19689,16 @@
    "unit": "os.sched",
    "unit_name": "CPU 排程",
    "subject": "os",
-   "slots": 79,
-   "hits": 54,
-   "appear_rate": 0.6835,
-   "recent_rate": 0.7436,
+   "slots": 80,
+   "hits": 55,
+   "appear_rate": 0.6875,
+   "recent_rate": 0.75,
    "early_rate": 0.625,
    "rising": false,
-   "points": 402.0,
-   "points_share": 0.1081,
+   "points": 416.0,
+   "points_share": 0.1104,
    "outside_hits": [],
-   "questions": 103,
+   "questions": 106,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -19680,8 +19710,8 @@
      "hits": 5
     },
     "nchu": {
-     "slots": 9,
-     "hits": 6
+     "slots": 10,
+     "hits": 7
     },
     "ncu": {
      "slots": 10,
@@ -19865,6 +19895,36 @@
      "difficulty": 1,
      "summary": "辨認符合描述的 CPU 排程演算法",
      "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "15",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "最長剩餘時間優先排程的平均回轉時間",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "16",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "SRTF 排程下不同到達時間行程的內容切換次數",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "IV-1",
+     "points": 6,
+     "difficulty": 3,
+     "summary": "I/O 與計算交錯的行程以最短剩餘計算時間排程時 CPU 閒置比例",
+     "format": "calc"
     },
     {
      "paper_id": "ncu-114-os_co",
@@ -20075,36 +20135,6 @@
      "difficulty": 2,
      "summary": "以 SJF 畫甘特圖並求平均等待時間",
      "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-112-co_os",
-     "school": "ntnu",
-     "year": 112,
-     "qno": "2(b)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "以 FCFS 畫甘特圖並求平均等待時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-112-co_os",
-     "school": "ntnu",
-     "year": 112,
-     "qno": "2(c)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "以 RR 畫甘特圖並求平均等待時間",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-112-co_os",
-     "school": "ntnu",
-     "year": 112,
-     "qno": "2(d)",
-     "points": 5,
-     "difficulty": 3,
-     "summary": "以三層多層回饋佇列畫甘特圖並求平均等待時間",
-     "format": "calc"
     }
    ]
   },
@@ -20114,14 +20144,14 @@
    "unit": "os.process",
    "unit_name": "行程與執行緒",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 51,
-   "appear_rate": 0.6456,
-   "recent_rate": 0.6154,
+   "appear_rate": 0.6375,
+   "recent_rate": 0.6,
    "early_rate": 0.675,
    "rising": false,
    "points": 409.2,
-   "points_share": 0.1101,
+   "points_share": 0.1086,
    "outside_hits": [],
    "questions": 98,
    "schools_hit": 8,
@@ -20135,7 +20165,7 @@
      "hits": 9
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 5
     },
     "ncu": {
@@ -20569,16 +20599,16 @@
    "unit": "os.memory",
    "unit_name": "記憶體管理",
    "subject": "os",
-   "slots": 79,
-   "hits": 43,
-   "appear_rate": 0.5443,
-   "recent_rate": 0.6154,
+   "slots": 80,
+   "hits": 44,
+   "appear_rate": 0.55,
+   "recent_rate": 0.625,
    "early_rate": 0.475,
-   "rising": false,
-   "points": 265.07,
-   "points_share": 0.0713,
+   "rising": true,
+   "points": 267.07,
+   "points_share": 0.0709,
    "outside_hits": [],
-   "questions": 69,
+   "questions": 70,
    "schools_hit": 7,
    "by_school": {
     "ccu": {
@@ -20590,8 +20620,8 @@
      "hits": 9
     },
     "nchu": {
-     "slots": 9,
-     "hits": 6
+     "slots": 10,
+     "hits": 7
     },
     "ncu": {
      "slots": 10,
@@ -20714,6 +20744,16 @@
      "points": 2.5,
      "difficulty": 2,
      "summary": "記憶體壓縮作為分頁替代方案的適用情況",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "5",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "決定何時把頁面載入主記憶體的虛擬記憶體策略",
      "format": "mc_single"
     },
     {
@@ -21005,16 +21045,6 @@
      "difficulty": 1,
      "summary": "判斷需求分頁能否執行比實體記憶體大的程式並說明",
      "format": "tf"
-    },
-    {
-     "paper_id": "nccu-110-os",
-     "school": "nccu",
-     "year": 110,
-     "qno": "1(9)",
-     "points": 3,
-     "difficulty": 1,
-     "summary": "判斷如何用缺頁頻率調整頁框以避免顛簸",
-     "format": "mc_single"
     }
    ]
   },
@@ -21024,16 +21054,16 @@
    "unit": "os.process",
    "unit_name": "行程與執行緒",
    "subject": "os",
-   "slots": 79,
-   "hits": 42,
-   "appear_rate": 0.5316,
-   "recent_rate": 0.5641,
+   "slots": 80,
+   "hits": 43,
+   "appear_rate": 0.5375,
+   "recent_rate": 0.575,
    "early_rate": 0.5,
    "rising": false,
-   "points": 215.0,
-   "points_share": 0.0578,
+   "points": 219.0,
+   "points_share": 0.0581,
    "outside_hits": [],
-   "questions": 65,
+   "questions": 67,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -21045,8 +21075,8 @@
      "hits": 7
     },
     "nchu": {
-     "slots": 9,
-     "hits": 4
+     "slots": 10,
+     "hits": 5
     },
     "ncu": {
      "slots": 10,
@@ -21169,6 +21199,26 @@
      "points": 2.5,
      "difficulty": 1,
      "summary": "辨認同步訊號的例子",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "2",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "多執行緒適用情境的兩則敘述判斷真偽",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "11",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "使用者層與核心層執行緒的錯誤敘述",
      "format": "mc_single"
     },
     {
@@ -21450,26 +21500,6 @@
      "difficulty": 1,
      "summary": "比較使用者與核心執行緒的建立、排程及阻塞行為",
      "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-110-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 110,
-     "qno": "五(3)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "判斷使用者層級執行緒在多處理器上能否提升效能並說明理由",
-     "format": "tf"
-    },
-    {
-     "paper_id": "nccu-109-os",
-     "school": "nccu",
-     "year": 109,
-     "qno": "1(2)",
-     "points": 3,
-     "difficulty": 1,
-     "summary": "辨認 Windows 儲存執行緒區域變數的資料結構",
-     "format": "mc_single"
     }
    ]
   },
@@ -21479,16 +21509,16 @@
    "unit": "os.intro",
    "unit_name": "基本概念",
    "subject": "os",
-   "slots": 79,
-   "hits": 39,
-   "appear_rate": 0.4937,
-   "recent_rate": 0.4103,
+   "slots": 80,
+   "hits": 40,
+   "appear_rate": 0.5,
+   "recent_rate": 0.425,
    "early_rate": 0.575,
    "rising": false,
-   "points": 238.8,
-   "points_share": 0.0642,
+   "points": 242.8,
+   "points_share": 0.0645,
    "outside_hits": [],
-   "questions": 62,
+   "questions": 64,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -21500,8 +21530,8 @@
      "hits": 9
     },
     "nchu": {
-     "slots": 9,
-     "hits": 2
+     "slots": 10,
+     "hits": 3
     },
     "ncu": {
      "slots": 10,
@@ -21524,7 +21554,7 @@
      "hits": 3
     }
    },
-   "tier": "common",
+   "tier": "must",
    "examples": [
     {
      "paper_id": "nccu-115-os",
@@ -21624,6 +21654,26 @@
      "points": 2.5,
      "difficulty": 1,
      "summary": "行程失敗時 OS 留下供除錯器分析的記錄名稱",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "4",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "中斷、trap 與系統呼叫各自對應的用途配對",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "6",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "微核心應保留哪些功能",
      "format": "mc_single"
     },
     {
@@ -21905,26 +21955,6 @@
      "difficulty": 1,
      "summary": "辨認一般使用者通常不直接感知的作業系統服務",
      "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-109-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 109,
-     "qno": "7(1)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "判斷雙模式操作下呼叫系統呼叫須切換至核心模式的敘述並說明",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ccu-108-co_os",
-     "school": "ccu",
-     "year": 108,
-     "qno": "1(9)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "辨識最能描述 Linux 核心架構的類別",
-     "format": "mc_single"
     }
    ]
   },
@@ -21934,16 +21964,16 @@
    "unit": "os.storage",
    "unit_name": "儲存與檔案系統",
    "subject": "os",
-   "slots": 79,
-   "hits": 39,
-   "appear_rate": 0.4937,
-   "recent_rate": 0.5897,
+   "slots": 80,
+   "hits": 40,
+   "appear_rate": 0.5,
+   "recent_rate": 0.6,
    "early_rate": 0.4,
    "rising": true,
-   "points": 229.1,
-   "points_share": 0.0616,
+   "points": 233.1,
+   "points_share": 0.0619,
    "outside_hits": [],
-   "questions": 58,
+   "questions": 60,
    "schools_hit": 7,
    "by_school": {
     "ccu": {
@@ -21955,8 +21985,8 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
-     "hits": 1
+     "slots": 10,
+     "hits": 2
     },
     "ncu": {
      "slots": 10,
@@ -21979,7 +22009,7 @@
      "hits": 8
     }
    },
-   "tier": "common",
+   "tier": "must",
    "examples": [
     {
      "paper_id": "nccu-115-os",
@@ -22079,6 +22109,26 @@
      "points": 2.5,
      "difficulty": 1,
      "summary": "掛載檔案系統的意義",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "3",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "哪些項目屬於 OS 的檔案管理功能",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "10",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "固定區塊檔案系統加大區塊對傳輸量與空間利用率的影響",
      "format": "mc_single"
     },
     {
@@ -22360,26 +22410,6 @@
      "difficulty": 2,
      "summary": "計算含直接與四級間接指標之 UNIX i-node 檔案系統的最大檔案大小",
      "format": "calc"
-    },
-    {
-     "paper_id": "ntut-110-ds_algo_dm_os_co",
-     "school": "ntut",
-     "year": 110,
-     "qno": "七(2)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "判斷鏈結與索引檔案配置是否皆能有效支援直接存取並說明",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ccu-109-co_os",
-     "school": "ccu",
-     "year": 109,
-     "qno": "1(1)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "日誌式檔案系統發生系統當機後的復原行為",
-     "format": "mc_single"
     }
    ]
   },
@@ -22389,16 +22419,16 @@
    "unit": "os.deadlock",
    "unit_name": "死結",
    "subject": "os",
-   "slots": 79,
-   "hits": 35,
-   "appear_rate": 0.443,
-   "recent_rate": 0.4103,
+   "slots": 80,
+   "hits": 36,
+   "appear_rate": 0.45,
+   "recent_rate": 0.425,
    "early_rate": 0.475,
    "rising": false,
-   "points": 194.1,
-   "points_share": 0.0522,
+   "points": 198.1,
+   "points_share": 0.0526,
    "outside_hits": [],
-   "questions": 51,
+   "questions": 53,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -22410,8 +22440,8 @@
      "hits": 7
     },
     "nchu": {
-     "slots": 9,
-     "hits": 6
+     "slots": 10,
+     "hits": 7
     },
     "ncu": {
      "slots": 10,
@@ -22534,6 +22564,26 @@
      "points": 2.5,
      "difficulty": 1,
      "summary": "死結偵測演算法發現死結的時間點",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "7",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "死結必要條件與其定義的配對",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "8",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "直接型死結預防要阻止哪一個條件",
      "format": "mc_single"
     },
     {
@@ -22815,26 +22865,461 @@
      "difficulty": 1,
      "summary": "說明系統是否可能處於既非死結亦非安全的狀態",
      "format": "short"
+    }
+   ]
+  },
+  {
+   "id": "os.sync.cs",
+   "name": "臨界區問題與軟硬體解法（Peterson、test-and-set）",
+   "unit": "os.sync",
+   "unit_name": "同步",
+   "subject": "os",
+   "slots": 80,
+   "hits": 33,
+   "appear_rate": 0.4125,
+   "recent_rate": 0.5,
+   "early_rate": 0.325,
+   "rising": true,
+   "points": 187.8,
+   "points_share": 0.0499,
+   "outside_hits": [],
+   "questions": 49,
+   "schools_hit": 8,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 6
+    },
+    "nccu": {
+     "slots": 10,
+     "hits": 4
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 4
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "nsysu": {
+     "slots": 10,
+     "hits": 6
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 4
+    },
+    "ntut": {
+     "slots": 10,
+     "hits": 5
+    }
+   },
+   "tier": "common",
+   "examples": [
+    {
+     "paper_id": "ccu-115-co_os",
+     "school": "ccu",
+     "year": 115,
+     "qno": "7",
+     "points": 30,
+     "difficulty": 3,
+     "summary": "以原子加減實作的讀寫自旋鎖，證明讀寫互斥與多讀者並行",
+     "format": "proof"
     },
     {
-     "paper_id": "nccu-108-os",
+     "paper_id": "nccu-115-os",
      "school": "nccu",
-     "year": 108,
-     "qno": "1(13)",
-     "points": 3,
+     "year": 115,
+     "qno": "13",
+     "points": 2.5,
      "difficulty": 1,
-     "summary": "辨認死結發生所需的必要條件",
+     "summary": "合作行程之間需要進行的動作",
      "format": "mc_single"
     },
     {
-     "paper_id": "nchu-108-ds_algo_co_os-A",
-     "school": "nchu",
-     "year": 108,
-     "qno": "A-7",
-     "points": 3,
+     "paper_id": "nccu-115-os",
+     "school": "nccu",
+     "year": 115,
+     "qno": "14",
+     "points": 2.5,
      "difficulty": 1,
-     "summary": "辨識限制作業系統資源請求可預防的問題",
+     "summary": "臨界區問題中請求進入許可的程式區段名稱",
      "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-115-os",
+     "school": "nccu",
+     "year": 115,
+     "qno": "15",
+     "points": 2.5,
+     "difficulty": 2,
+     "summary": "無死結、進展與有限等待三條件之間的蘊涵關係",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-115-os",
+     "school": "nccu",
+     "year": 115,
+     "qno": "16",
+     "points": 2.5,
+     "difficulty": 1,
+     "summary": "找出 test_and_set 指令的錯誤敘述",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-115-os",
+     "school": "nccu",
+     "year": 115,
+     "qno": "17",
+     "points": 2.5,
+     "difficulty": 1,
+     "summary": "找出 compare_and_swap 指令的錯誤敘述",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-115-os",
+     "school": "nccu",
+     "year": 115,
+     "qno": "20",
+     "points": 2.5,
+     "difficulty": 1,
+     "summary": "Linux 原子整數的適用時機",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-115-os",
+     "school": "nccu",
+     "year": 115,
+     "qno": "21",
+     "points": 2.5,
+     "difficulty": 1,
+     "summary": "辨認記憶體交易（transactional memory）的定義",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nsysu-115-os_ds",
+     "school": "nsysu",
+     "year": 115,
+     "qno": "1(d)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "填空：須滿足互斥、進展、有限等待三要求的問題名稱",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntu-115-co_os",
+     "school": "ntu",
+     "year": 115,
+     "qno": "Q6",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "兩種以 turn 變數實作的臨界區解法是否滿足三項要求",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntut-115-ds_algo_os_co",
+     "school": "ntut",
+     "year": 115,
+     "qno": "8(1)",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "說明自旋鎖在單核心系統上的主要缺點",
+     "format": "short"
+    },
+    {
+     "paper_id": "nccu-114-os",
+     "school": "nccu",
+     "year": 114,
+     "qno": "16",
+     "points": 2.5,
+     "difficulty": 1,
+     "summary": "臨界區問題中保證由行程共同決定誰下一個進入的條件",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-114-os",
+     "school": "nccu",
+     "year": 114,
+     "qno": "17",
+     "points": 2.5,
+     "difficulty": 2,
+     "summary": "無死結、進展與有限等待三條件之間的蘊涵關係",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-114-os",
+     "school": "nccu",
+     "year": 114,
+     "qno": "18",
+     "points": 2.5,
+     "difficulty": 1,
+     "summary": "Peterson 解法中行程間共享的變數",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "13",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "以 test-and-set 實作臨界區時無死結、無飢餓等性質判斷",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nsysu-114-os_ds",
+     "school": "nsysu",
+     "year": 114,
+     "qno": "6(a)",
+     "points": 6,
+     "difficulty": 1,
+     "summary": "解決臨界區問題的三種硬體支援",
+     "format": "short"
+    },
+    {
+     "paper_id": "nsysu-114-os_ds",
+     "school": "nsysu",
+     "year": 114,
+     "qno": "8(c)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "填空：結果取決於存取順序的情況名稱",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntu-114-co_os",
+     "school": "ntu",
+     "year": 114,
+     "qno": "1",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "臨界區問題中記憶體屏障、原子指令、號誌與互斥鎖的敘述判斷",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntut-114-ds_algo_os_co",
+     "school": "ntut",
+     "year": 114,
+     "qno": "6(1)",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "說明自旋鎖的問題",
+     "format": "short"
+    },
+    {
+     "paper_id": "nccu-113-os",
+     "school": "nccu",
+     "year": 113,
+     "qno": "3",
+     "points": 2.5,
+     "difficulty": 1,
+     "summary": "辨認保證行程在執行期間持續有進展的 liveness 性質",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-113-os",
+     "school": "nccu",
+     "year": 113,
+     "qno": "28",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "Linux 核心記錄工作持有鎖數量的計數器名稱",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nsysu-113-os_ds",
+     "school": "nsysu",
+     "year": 113,
+     "qno": "8(b)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "填空：臨界區解法三要求中缺少的一項",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntnu-113-co_os",
+     "school": "ntnu",
+     "year": 113,
+     "qno": "2(a)",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "說明什麼是臨界區",
+     "format": "short"
+    },
+    {
+     "paper_id": "ntnu-113-co_os",
+     "school": "ntnu",
+     "year": 113,
+     "qno": "2(b)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "說明什麼是忙碌等待",
+     "format": "short"
+    },
+    {
+     "paper_id": "ntnu-113-co_os",
+     "school": "ntnu",
+     "year": 113,
+     "qno": "2(c)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "說明忙碌等待的優缺點",
+     "format": "short"
+    },
+    {
+     "paper_id": "ccu-112-co_os",
+     "school": "ccu",
+     "year": 112,
+     "qno": "II-2",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "哪些屬於硬體式的同步工具",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "nccu-112-os",
+     "school": "nccu",
+     "year": 112,
+     "qno": "21",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "找出競爭條件、可搶占核心、Peterson 解法與互斥鎖的錯誤敘述",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-112-os",
+     "school": "nccu",
+     "year": 112,
+     "qno": "29",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "判斷遞增敘述的原子性、競爭條件定義與關閉中斷的敘述",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-112-co_os-A",
+     "school": "nchu",
+     "year": 112,
+     "qno": "8",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "並行存取共享資料且結果取決於順序的現象名稱",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nsysu-112-os_ds",
+     "school": "nsysu",
+     "year": 112,
+     "qno": "9(e)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "名詞解釋：race condition",
+     "format": "short"
+    },
+    {
+     "paper_id": "ccu-111-co_os",
+     "school": "ccu",
+     "year": 111,
+     "qno": "1(1)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "應用程式不直接使用硬體上鎖指令的可能原因",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ccu-111-co_os",
+     "school": "ccu",
+     "year": 111,
+     "qno": "2(4)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "應用程式為何不用自旋鎖以及替代做法",
+     "format": "short"
+    },
+    {
+     "paper_id": "nchu-111-ds_algo_co_os-A",
+     "school": "nchu",
+     "year": 111,
+     "qno": "5-III",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "判斷以共享布林值控制臨界區能否互斥並保證進展",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntu-111-co_os",
+     "school": "ntu",
+     "year": 111,
+     "qno": "13",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "progress、bounded waiting、死結與飢餓之間的蘊含關係",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ccu-110-co_os",
+     "school": "ccu",
+     "year": 110,
+     "qno": "1(9)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "臨界區問題中有限等待、進行性與無死結的蘊含關係",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-110-os_co",
+     "school": "ncu",
+     "year": 110,
+     "qno": "17",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "辨認核心及軟體可採用的臨界區處理方法",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ccu-109-co_os",
+     "school": "ccu",
+     "year": 109,
+     "qno": "1(5)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "辨識臨界區問題解法的三項必要條件",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-109-ds_algo_co_os-A",
+     "school": "nchu",
+     "year": 109,
+     "qno": "11(b)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "說明並行程式中的競爭條件",
+     "format": "short"
+    },
+    {
+     "paper_id": "nsysu-108-os_ds",
+     "school": "nsysu",
+     "year": 108,
+     "qno": "3(1)",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "解釋競爭條件（race condition）及其解決方法",
+     "format": "short"
+    },
+    {
+     "paper_id": "ntnu-108-co_os",
+     "school": "ntnu",
+     "year": 108,
+     "qno": "9(a)",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "定義同步問題中的臨界區",
+     "format": "short"
     }
    ]
   },
@@ -22844,14 +23329,14 @@
    "unit": "os.storage",
    "unit_name": "儲存與檔案系統",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 32,
-   "appear_rate": 0.4051,
-   "recent_rate": 0.4103,
+   "appear_rate": 0.4,
+   "recent_rate": 0.4,
    "early_rate": 0.4,
    "rising": false,
    "points": 217.7,
-   "points_share": 0.0586,
+   "points_share": 0.0578,
    "outside_hits": [],
    "questions": 56,
    "schools_hit": 8,
@@ -22865,7 +23350,7 @@
      "hits": 6
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 2
     },
     "ncu": {
@@ -23294,476 +23779,21 @@
    ]
   },
   {
-   "id": "os.sync.cs",
-   "name": "臨界區問題與軟硬體解法（Peterson、test-and-set）",
-   "unit": "os.sync",
-   "unit_name": "同步",
-   "subject": "os",
-   "slots": 79,
-   "hits": 32,
-   "appear_rate": 0.4051,
-   "recent_rate": 0.4872,
-   "early_rate": 0.325,
-   "rising": true,
-   "points": 185.8,
-   "points_share": 0.05,
-   "outside_hits": [],
-   "questions": 48,
-   "schools_hit": 8,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 6
-    },
-    "nccu": {
-     "slots": 10,
-     "hits": 4
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 3
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 2
-    },
-    "nsysu": {
-     "slots": 10,
-     "hits": 6
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 2
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 4
-    },
-    "ntut": {
-     "slots": 10,
-     "hits": 5
-    }
-   },
-   "tier": "common",
-   "examples": [
-    {
-     "paper_id": "ccu-115-co_os",
-     "school": "ccu",
-     "year": 115,
-     "qno": "7",
-     "points": 30,
-     "difficulty": 3,
-     "summary": "以原子加減實作的讀寫自旋鎖，證明讀寫互斥與多讀者並行",
-     "format": "proof"
-    },
-    {
-     "paper_id": "nccu-115-os",
-     "school": "nccu",
-     "year": 115,
-     "qno": "13",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "合作行程之間需要進行的動作",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-115-os",
-     "school": "nccu",
-     "year": 115,
-     "qno": "14",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "臨界區問題中請求進入許可的程式區段名稱",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-115-os",
-     "school": "nccu",
-     "year": 115,
-     "qno": "15",
-     "points": 2.5,
-     "difficulty": 2,
-     "summary": "無死結、進展與有限等待三條件之間的蘊涵關係",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-115-os",
-     "school": "nccu",
-     "year": 115,
-     "qno": "16",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "找出 test_and_set 指令的錯誤敘述",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-115-os",
-     "school": "nccu",
-     "year": 115,
-     "qno": "17",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "找出 compare_and_swap 指令的錯誤敘述",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-115-os",
-     "school": "nccu",
-     "year": 115,
-     "qno": "20",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "Linux 原子整數的適用時機",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-115-os",
-     "school": "nccu",
-     "year": 115,
-     "qno": "21",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "辨認記憶體交易（transactional memory）的定義",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nsysu-115-os_ds",
-     "school": "nsysu",
-     "year": 115,
-     "qno": "1(d)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "填空：須滿足互斥、進展、有限等待三要求的問題名稱",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntu-115-co_os",
-     "school": "ntu",
-     "year": 115,
-     "qno": "Q6",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "兩種以 turn 變數實作的臨界區解法是否滿足三項要求",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntut-115-ds_algo_os_co",
-     "school": "ntut",
-     "year": 115,
-     "qno": "8(1)",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "說明自旋鎖在單核心系統上的主要缺點",
-     "format": "short"
-    },
-    {
-     "paper_id": "nccu-114-os",
-     "school": "nccu",
-     "year": 114,
-     "qno": "16",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "臨界區問題中保證由行程共同決定誰下一個進入的條件",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-114-os",
-     "school": "nccu",
-     "year": 114,
-     "qno": "17",
-     "points": 2.5,
-     "difficulty": 2,
-     "summary": "無死結、進展與有限等待三條件之間的蘊涵關係",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-114-os",
-     "school": "nccu",
-     "year": 114,
-     "qno": "18",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "Peterson 解法中行程間共享的變數",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nsysu-114-os_ds",
-     "school": "nsysu",
-     "year": 114,
-     "qno": "6(a)",
-     "points": 6,
-     "difficulty": 1,
-     "summary": "解決臨界區問題的三種硬體支援",
-     "format": "short"
-    },
-    {
-     "paper_id": "nsysu-114-os_ds",
-     "school": "nsysu",
-     "year": 114,
-     "qno": "8(c)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "填空：結果取決於存取順序的情況名稱",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntu-114-co_os",
-     "school": "ntu",
-     "year": 114,
-     "qno": "1",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "臨界區問題中記憶體屏障、原子指令、號誌與互斥鎖的敘述判斷",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntut-114-ds_algo_os_co",
-     "school": "ntut",
-     "year": 114,
-     "qno": "6(1)",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "說明自旋鎖的問題",
-     "format": "short"
-    },
-    {
-     "paper_id": "nccu-113-os",
-     "school": "nccu",
-     "year": 113,
-     "qno": "3",
-     "points": 2.5,
-     "difficulty": 1,
-     "summary": "辨認保證行程在執行期間持續有進展的 liveness 性質",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-113-os",
-     "school": "nccu",
-     "year": 113,
-     "qno": "28",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "Linux 核心記錄工作持有鎖數量的計數器名稱",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nsysu-113-os_ds",
-     "school": "nsysu",
-     "year": 113,
-     "qno": "8(b)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "填空：臨界區解法三要求中缺少的一項",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntnu-113-co_os",
-     "school": "ntnu",
-     "year": 113,
-     "qno": "2(a)",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "說明什麼是臨界區",
-     "format": "short"
-    },
-    {
-     "paper_id": "ntnu-113-co_os",
-     "school": "ntnu",
-     "year": 113,
-     "qno": "2(b)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "說明什麼是忙碌等待",
-     "format": "short"
-    },
-    {
-     "paper_id": "ntnu-113-co_os",
-     "school": "ntnu",
-     "year": 113,
-     "qno": "2(c)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "說明忙碌等待的優缺點",
-     "format": "short"
-    },
-    {
-     "paper_id": "ccu-112-co_os",
-     "school": "ccu",
-     "year": 112,
-     "qno": "II-2",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "哪些屬於硬體式的同步工具",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "nccu-112-os",
-     "school": "nccu",
-     "year": 112,
-     "qno": "21",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "找出競爭條件、可搶占核心、Peterson 解法與互斥鎖的錯誤敘述",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-112-os",
-     "school": "nccu",
-     "year": 112,
-     "qno": "29",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "判斷遞增敘述的原子性、競爭條件定義與關閉中斷的敘述",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-112-co_os-A",
-     "school": "nchu",
-     "year": 112,
-     "qno": "8",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "並行存取共享資料且結果取決於順序的現象名稱",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nsysu-112-os_ds",
-     "school": "nsysu",
-     "year": 112,
-     "qno": "9(e)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "名詞解釋：race condition",
-     "format": "short"
-    },
-    {
-     "paper_id": "ccu-111-co_os",
-     "school": "ccu",
-     "year": 111,
-     "qno": "1(1)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "應用程式不直接使用硬體上鎖指令的可能原因",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ccu-111-co_os",
-     "school": "ccu",
-     "year": 111,
-     "qno": "2(4)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "應用程式為何不用自旋鎖以及替代做法",
-     "format": "short"
-    },
-    {
-     "paper_id": "nchu-111-ds_algo_co_os-A",
-     "school": "nchu",
-     "year": 111,
-     "qno": "5-III",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "判斷以共享布林值控制臨界區能否互斥並保證進展",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntu-111-co_os",
-     "school": "ntu",
-     "year": 111,
-     "qno": "13",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "progress、bounded waiting、死結與飢餓之間的蘊含關係",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ccu-110-co_os",
-     "school": "ccu",
-     "year": 110,
-     "qno": "1(9)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "臨界區問題中有限等待、進行性與無死結的蘊含關係",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-110-os_co",
-     "school": "ncu",
-     "year": 110,
-     "qno": "17",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "辨認核心及軟體可採用的臨界區處理方法",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ccu-109-co_os",
-     "school": "ccu",
-     "year": 109,
-     "qno": "1(5)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "辨識臨界區問題解法的三項必要條件",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-109-ds_algo_co_os-A",
-     "school": "nchu",
-     "year": 109,
-     "qno": "11(b)",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "說明並行程式中的競爭條件",
-     "format": "short"
-    },
-    {
-     "paper_id": "nsysu-108-os_ds",
-     "school": "nsysu",
-     "year": 108,
-     "qno": "3(1)",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "解釋競爭條件（race condition）及其解決方法",
-     "format": "short"
-    },
-    {
-     "paper_id": "ntnu-108-co_os",
-     "school": "ntnu",
-     "year": 108,
-     "qno": "9(a)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "定義同步問題中的臨界區",
-     "format": "short"
-    },
-    {
-     "paper_id": "ntnu-108-co_os",
-     "school": "ntnu",
-     "year": 108,
-     "qno": "9(b)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "列舉解決臨界區問題必須滿足的三項條件",
-     "format": "short"
-    }
-   ]
-  },
-  {
    "id": "os.memory.replacement",
    "name": "頁面置換演算法（FIFO、LRU、OPT、Clock）與 Belady 異常",
    "unit": "os.memory",
    "unit_name": "記憶體管理",
    "subject": "os",
-   "slots": 79,
-   "hits": 31,
-   "appear_rate": 0.3924,
-   "recent_rate": 0.3846,
+   "slots": 80,
+   "hits": 32,
+   "appear_rate": 0.4,
+   "recent_rate": 0.4,
    "early_rate": 0.4,
    "rising": false,
-   "points": 205.2,
-   "points_share": 0.0552,
+   "points": 217.2,
+   "points_share": 0.0577,
    "outside_hits": [],
-   "questions": 46,
+   "questions": 49,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -23775,8 +23805,8 @@
      "hits": 6
     },
     "nchu": {
-     "slots": 9,
-     "hits": 5
+     "slots": 10,
+     "hits": 6
     },
     "ncu": {
      "slots": 10,
@@ -23840,6 +23870,36 @@
      "difficulty": 2,
      "summary": "用 FIFO 置換追蹤參考串後三個頁框的最終內容",
      "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "12",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "FIFO 增加頁框反而缺頁變多與區域性的因果判斷",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "14",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "FIFO 下先正序再逆序存取多個頁面的缺頁次數",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-co_os-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "IV-2",
+     "points": 6,
+     "difficulty": 2,
+     "summary": "給定參考串求 LRU、FIFO 與 OPT 的缺頁次數",
+     "format": "calc"
     },
     {
      "paper_id": "nccu-113-os",
@@ -24170,36 +24230,6 @@
      "difficulty": 2,
      "summary": "依參考串比較數種頁面置換策略的缺頁次數",
      "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-108-co_os",
-     "school": "ntnu",
-     "year": 108,
-     "qno": "6(a)",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "給定頁面參考串與頁框數，求 FIFO 頁面置換的缺頁次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-108-co_os",
-     "school": "ntnu",
-     "year": 108,
-     "qno": "6(b)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "給定頁面參考串與頁框數，求 LRU 頁面置換的缺頁次數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-107-ds_algo_co_os",
-     "school": "nchu",
-     "year": 107,
-     "qno": "2-3",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "比較列優先與行優先掃描陣列在LRU下的缺頁次數",
-     "format": "calc"
     }
    ]
   },
@@ -24209,14 +24239,14 @@
    "unit": "os.sync",
    "unit_name": "同步",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 29,
-   "appear_rate": 0.3671,
-   "recent_rate": 0.4615,
+   "appear_rate": 0.3625,
+   "recent_rate": 0.45,
    "early_rate": 0.275,
    "rising": true,
    "points": 185.7,
-   "points_share": 0.05,
+   "points_share": 0.0493,
    "outside_hits": [],
    "questions": 41,
    "schools_hit": 8,
@@ -24230,7 +24260,7 @@
      "hits": 8
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 3
     },
     "ncu": {
@@ -24664,14 +24694,14 @@
    "unit": "os.security",
    "unit_name": "保護與其他",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 18,
-   "appear_rate": 0.2278,
-   "recent_rate": 0.2051,
+   "appear_rate": 0.225,
+   "recent_rate": 0.2,
    "early_rate": 0.25,
    "rising": false,
    "points": 113.6,
-   "points_share": 0.0306,
+   "points_share": 0.0302,
    "outside_hits": [],
    "questions": 26,
    "schools_hit": 5,
@@ -24685,7 +24715,7 @@
      "hits": 7
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 2
     },
     "ncu": {
@@ -24979,14 +25009,14 @@
    "unit": "os.security",
    "unit_name": "保護與其他",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 16,
-   "appear_rate": 0.2025,
-   "recent_rate": 0.2308,
+   "appear_rate": 0.2,
+   "recent_rate": 0.225,
    "early_rate": 0.175,
    "rising": false,
    "points": 106.1,
-   "points_share": 0.0285,
+   "points_share": 0.0282,
    "outside_hits": [],
    "questions": 27,
    "schools_hit": 5,
@@ -25000,7 +25030,7 @@
      "hits": 5
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -25304,14 +25334,14 @@
    "unit": "os.storage",
    "unit_name": "儲存與檔案系統",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 14,
-   "appear_rate": 0.1772,
-   "recent_rate": 0.2051,
+   "appear_rate": 0.175,
+   "recent_rate": 0.2,
    "early_rate": 0.15,
    "rising": false,
    "points": 76.1,
-   "points_share": 0.0205,
+   "points_share": 0.0202,
    "outside_hits": [],
    "questions": 18,
    "schools_hit": 6,
@@ -25325,7 +25355,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -25539,14 +25569,14 @@
    "unit": "os.sched",
    "unit_name": "CPU 排程",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 12,
-   "appear_rate": 0.1519,
-   "recent_rate": 0.1538,
+   "appear_rate": 0.15,
+   "recent_rate": 0.15,
    "early_rate": 0.15,
    "rising": false,
    "points": 66.1,
-   "points_share": 0.0178,
+   "points_share": 0.0175,
    "outside_hits": [],
    "questions": 16,
    "schools_hit": 5,
@@ -25560,7 +25590,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -25754,14 +25784,14 @@
    "unit": "os.dist",
    "unit_name": "分散式系統",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 8,
-   "appear_rate": 0.1013,
-   "recent_rate": 0.0769,
+   "appear_rate": 0.1,
+   "recent_rate": 0.075,
    "early_rate": 0.125,
    "rising": false,
    "points": 54.5,
-   "points_share": 0.0147,
+   "points_share": 0.0145,
    "outside_hits": [],
    "questions": 10,
    "schools_hit": 3,
@@ -25775,7 +25805,7 @@
      "hits": 4
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -25909,14 +25939,14 @@
    "unit": "os.storage",
    "unit_name": "儲存與檔案系統",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 7,
-   "appear_rate": 0.0886,
-   "recent_rate": 0.1026,
+   "appear_rate": 0.0875,
+   "recent_rate": 0.1,
    "early_rate": 0.075,
    "rising": false,
    "points": 36.7,
-   "points_share": 0.0099,
+   "points_share": 0.0097,
    "outside_hits": [],
    "questions": 10,
    "schools_hit": 3,
@@ -25930,7 +25960,7 @@
      "hits": 5
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -26064,14 +26094,14 @@
    "unit": "os.sched",
    "unit_name": "CPU 排程",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 7,
-   "appear_rate": 0.0886,
-   "recent_rate": 0.1282,
+   "appear_rate": 0.0875,
+   "recent_rate": 0.125,
    "early_rate": 0.05,
    "rising": false,
    "points": 33.0,
-   "points_share": 0.0089,
+   "points_share": 0.0088,
    "outside_hits": [],
    "questions": 7,
    "schools_hit": 4,
@@ -26085,7 +26115,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -26189,14 +26219,14 @@
    "unit": "os.intro",
    "unit_name": "基本概念",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 7,
-   "appear_rate": 0.0886,
-   "recent_rate": 0.1026,
+   "appear_rate": 0.0875,
+   "recent_rate": 0.1,
    "early_rate": 0.075,
    "rising": false,
    "points": 24.9,
-   "points_share": 0.0067,
+   "points_share": 0.0066,
    "outside_hits": [],
    "questions": 7,
    "schools_hit": 3,
@@ -26210,7 +26240,7 @@
      "hits": 4
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -26314,7 +26344,7 @@
    "unit": "os.misc",
    "unit_name": "其他",
    "subject": "os",
-   "slots": 79,
+   "slots": 80,
    "hits": 0,
    "appear_rate": 0.0,
    "recent_rate": 0.0,
@@ -26335,7 +26365,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -26368,16 +26398,16 @@
    "unit": "dm.count",
    "unit_name": "計數",
    "subject": "dm",
-   "slots": 72,
-   "hits": 50,
-   "appear_rate": 0.6944,
-   "recent_rate": 0.7059,
+   "slots": 73,
+   "hits": 51,
+   "appear_rate": 0.6986,
+   "recent_rate": 0.7143,
    "early_rate": 0.6842,
    "rising": false,
-   "points": 740.9,
-   "points_share": 0.191,
+   "points": 745.9,
+   "points_share": 0.1908,
    "outside_hits": [],
-   "questions": 113,
+   "questions": 114,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -26389,8 +26419,8 @@
      "hits": 6
     },
     "nchu": {
-     "slots": 9,
-     "hits": 7
+     "slots": 10,
+     "hits": 8
     },
     "ncu": {
      "slots": 10,
@@ -26594,6 +26624,16 @@
      "difficulty": 1,
      "summary": "求三項式展開中指定項的係數",
      "format": "calc"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "3",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "計算有限集合中元素個數為奇數的子集數",
+     "format": "mc_single"
     },
     {
      "paper_id": "nsysu-114-dm",
@@ -26804,16 +26844,6 @@
      "difficulty": 1,
      "summary": "不等式的非負整數解個數",
      "format": "mc_single"
-    },
-    {
-     "paper_id": "ntu-112-dm_la",
-     "school": "ntu",
-     "year": 112,
-     "qno": "5",
-     "points": 10,
-     "difficulty": 1,
-     "summary": "兩有限集合間的函數個數",
-     "format": "mc_single"
     }
    ]
   },
@@ -26823,14 +26853,14 @@
    "unit": "dm.count",
    "unit_name": "計數",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 47,
-   "appear_rate": 0.6528,
-   "recent_rate": 0.6765,
+   "appear_rate": 0.6438,
+   "recent_rate": 0.6571,
    "early_rate": 0.6316,
    "rising": false,
    "points": 532.2,
-   "points_share": 0.1372,
+   "points_share": 0.1362,
    "outside_hits": [
     "ntut-112"
    ],
@@ -26846,7 +26876,7 @@
      "hits": 8
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 4
     },
     "ncu": {
@@ -27280,18 +27310,18 @@
    "unit": "dm.number",
    "unit_name": "數論",
    "subject": "dm",
-   "slots": 72,
-   "hits": 43,
-   "appear_rate": 0.5972,
-   "recent_rate": 0.5588,
+   "slots": 73,
+   "hits": 44,
+   "appear_rate": 0.6027,
+   "recent_rate": 0.5714,
    "early_rate": 0.6316,
    "rising": false,
-   "points": 444.4,
-   "points_share": 0.1146,
+   "points": 449.4,
+   "points_share": 0.115,
    "outside_hits": [
     "ntut-112"
    ],
-   "questions": 72,
+   "questions": 73,
    "schools_hit": 7,
    "by_school": {
     "ccu": {
@@ -27303,8 +27333,8 @@
      "hits": 9
     },
     "nchu": {
-     "slots": 9,
-     "hits": 8
+     "slots": 10,
+     "hits": 9
     },
     "ncu": {
      "slots": 10,
@@ -27407,6 +27437,16 @@
      "points": 3,
      "difficulty": 2,
      "summary": "求兩個大指數冪乘積的同餘值",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "4",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "依歐拉函數值判斷哪些奇質數乘積符合條件",
      "format": "mc_single"
     },
     {
@@ -27718,16 +27758,6 @@
      "difficulty": 2,
      "summary": "判斷互質、模反元素與同餘定理",
      "format": "mc_multi"
-    },
-    {
-     "paper_id": "nsysu-110-dm",
-     "school": "nsysu",
-     "year": 110,
-     "qno": "2",
-     "points": 10,
-     "difficulty": 1,
-     "summary": "證明任一正合數必存在一個質因數整除該數",
-     "format": "proof"
     }
    ]
   },
@@ -27737,16 +27767,16 @@
    "unit": "dm.logic",
    "unit_name": "邏輯與證明",
    "subject": "dm",
-   "slots": 72,
-   "hits": 41,
-   "appear_rate": 0.5694,
-   "recent_rate": 0.5,
+   "slots": 73,
+   "hits": 42,
+   "appear_rate": 0.5753,
+   "recent_rate": 0.5143,
    "early_rate": 0.6316,
    "rising": false,
-   "points": 319.0,
-   "points_share": 0.0822,
+   "points": 324.0,
+   "points_share": 0.0829,
    "outside_hits": [],
-   "questions": 65,
+   "questions": 66,
    "schools_hit": 8,
    "by_school": {
     "ccu": {
@@ -27758,8 +27788,8 @@
      "hits": 5
     },
     "nchu": {
-     "slots": 9,
-     "hits": 8
+     "slots": 10,
+     "hits": 9
     },
     "ncu": {
      "slots": 10,
@@ -27852,6 +27882,16 @@
      "points": 3,
      "difficulty": 1,
      "summary": "判斷哪一組含蘊涵的命題邏輯等價",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "1",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "找出與條件命題邏輯等價的式子",
      "format": "mc_single"
     },
     {
@@ -28173,16 +28213,6 @@
      "difficulty": 2,
      "summary": "以量詞表達整數集合沒有最大元素",
      "format": "fill"
-    },
-    {
-     "paper_id": "nchu-108-dm_la-A",
-     "school": "nchu",
-     "year": 108,
-     "qno": "I-A-⑤",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "以量詞表達每個整數的加法反元素存在且唯一",
-     "format": "fill"
     }
    ]
   },
@@ -28192,14 +28222,14 @@
    "unit": "dm.set",
    "unit_name": "集合、關係、函數",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 38,
-   "appear_rate": 0.5278,
-   "recent_rate": 0.4706,
+   "appear_rate": 0.5205,
+   "recent_rate": 0.4571,
    "early_rate": 0.5789,
    "rising": false,
    "points": 247.1,
-   "points_share": 0.0637,
+   "points_share": 0.0632,
    "outside_hits": [
     "ntut-107"
    ],
@@ -28215,7 +28245,7 @@
      "hits": 8
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 5
     },
     "ncu": {
@@ -28649,16 +28679,16 @@
    "unit": "dm.set",
    "unit_name": "集合、關係、函數",
    "subject": "dm",
-   "slots": 72,
-   "hits": 32,
-   "appear_rate": 0.4444,
-   "recent_rate": 0.3529,
+   "slots": 73,
+   "hits": 33,
+   "appear_rate": 0.4521,
+   "recent_rate": 0.3714,
    "early_rate": 0.5263,
    "rising": false,
-   "points": 255.7,
-   "points_share": 0.0659,
+   "points": 260.7,
+   "points_share": 0.0667,
    "outside_hits": [],
-   "questions": 50,
+   "questions": 51,
    "schools_hit": 7,
    "by_school": {
     "ccu": {
@@ -28670,8 +28700,8 @@
      "hits": 7
     },
     "nchu": {
-     "slots": 9,
-     "hits": 7
+     "slots": 10,
+     "hits": 8
     },
     "ncu": {
      "slots": 10,
@@ -28774,6 +28804,16 @@
      "points": 3,
      "difficulty": 2,
      "summary": "找出不成立的集合恆等式",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "2",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "依定義域與對應域判斷函數是否為雙射",
      "format": "mc_single"
     },
     {
@@ -29085,16 +29125,6 @@
      "difficulty": 1,
      "summary": "辨認實數到實數的函數是否為雙射",
      "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-107-dm_la",
-     "school": "ncu",
-     "year": 107,
-     "qno": "2",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "判斷可數集合的冪集與差集可能具有的基數",
-     "format": "mc_multi"
     }
    ]
   },
@@ -29104,14 +29134,14 @@
    "unit": "dm.count",
    "unit_name": "計數",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 29,
-   "appear_rate": 0.4028,
-   "recent_rate": 0.4118,
+   "appear_rate": 0.3973,
+   "recent_rate": 0.4,
    "early_rate": 0.3947,
    "rising": false,
    "points": 274.0,
-   "points_share": 0.0706,
+   "points_share": 0.0701,
    "outside_hits": [],
    "questions": 38,
    "schools_hit": 6,
@@ -29125,7 +29155,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -29539,14 +29569,14 @@
    "unit": "dm.graph",
    "unit_name": "圖論",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 25,
-   "appear_rate": 0.3472,
-   "recent_rate": 0.3824,
+   "appear_rate": 0.3425,
+   "recent_rate": 0.3714,
    "early_rate": 0.3158,
    "rising": false,
    "points": 170.8,
-   "points_share": 0.044,
+   "points_share": 0.0437,
    "outside_hits": [],
    "questions": 31,
    "schools_hit": 6,
@@ -29560,7 +29590,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 5
     },
     "ncu": {
@@ -29904,16 +29934,16 @@
    "unit": "dm.logic",
    "unit_name": "邏輯與證明",
    "subject": "dm",
-   "slots": 72,
-   "hits": 16,
-   "appear_rate": 0.2222,
-   "recent_rate": 0.1765,
+   "slots": 73,
+   "hits": 17,
+   "appear_rate": 0.2329,
+   "recent_rate": 0.2,
    "early_rate": 0.2632,
    "rising": false,
-   "points": 131.3,
-   "points_share": 0.0338,
+   "points": 141.3,
+   "points_share": 0.0361,
    "outside_hits": [],
-   "questions": 19,
+   "questions": 20,
    "schools_hit": 6,
    "by_school": {
     "ccu": {
@@ -29925,8 +29955,8 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
-     "hits": 2
+     "slots": 10,
+     "hits": 3
     },
     "ncu": {
      "slots": 10,
@@ -29959,6 +29989,16 @@
      "points": 10,
      "difficulty": 2,
      "summary": "用數學歸納法證明費氏數列相鄰項乘積和的恆等式",
+     "format": "proof"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "II-1",
+     "points": 10,
+     "difficulty": 1,
+     "summary": "用數學歸納法證明奇數列的部分和公式",
      "format": "proof"
     },
     {
@@ -30149,14 +30189,14 @@
    "unit": "dm.graph",
    "unit_name": "圖論",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 16,
-   "appear_rate": 0.2222,
-   "recent_rate": 0.3235,
+   "appear_rate": 0.2192,
+   "recent_rate": 0.3143,
    "early_rate": 0.1316,
    "rising": true,
    "points": 85.7,
-   "points_share": 0.0221,
+   "points_share": 0.0219,
    "outside_hits": [
     "ntut-113"
    ],
@@ -30172,7 +30212,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 4
     },
     "ncu": {
@@ -30406,14 +30446,14 @@
    "unit": "dm.graph",
    "unit_name": "圖論",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 12,
-   "appear_rate": 0.1667,
-   "recent_rate": 0.2059,
+   "appear_rate": 0.1644,
+   "recent_rate": 0.2,
    "early_rate": 0.1316,
    "rising": false,
    "points": 56.1,
-   "points_share": 0.0145,
+   "points_share": 0.0144,
    "outside_hits": [],
    "questions": 14,
    "schools_hit": 6,
@@ -30427,7 +30467,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 3
     },
     "ncu": {
@@ -30601,14 +30641,14 @@
    "unit": "dm.graph",
    "unit_name": "圖論",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 11,
-   "appear_rate": 0.1528,
-   "recent_rate": 0.1765,
+   "appear_rate": 0.1507,
+   "recent_rate": 0.1714,
    "early_rate": 0.1316,
    "rising": false,
    "points": 90.4,
-   "points_share": 0.0233,
+   "points_share": 0.0231,
    "outside_hits": [
     "ntut-111"
    ],
@@ -30624,7 +30664,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 2
     },
     "ncu": {
@@ -30828,14 +30868,14 @@
    "unit": "dm.count",
    "unit_name": "計數",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 11,
-   "appear_rate": 0.1528,
-   "recent_rate": 0.2647,
+   "appear_rate": 0.1507,
+   "recent_rate": 0.2571,
    "early_rate": 0.0526,
    "rising": true,
    "points": 87.7,
-   "points_share": 0.0226,
+   "points_share": 0.0224,
    "outside_hits": [],
    "questions": 14,
    "schools_hit": 4,
@@ -30849,7 +30889,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 2
     },
     "ncu": {
@@ -31023,14 +31063,14 @@
    "unit": "dm.graph",
    "unit_name": "圖論",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 11,
-   "appear_rate": 0.1528,
-   "recent_rate": 0.1176,
+   "appear_rate": 0.1507,
+   "recent_rate": 0.1143,
    "early_rate": 0.1842,
    "rising": false,
    "points": 81.2,
-   "points_share": 0.0209,
+   "points_share": 0.0208,
    "outside_hits": [
     "ntut-112",
     "ntut-115"
@@ -31047,7 +31087,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 3
     },
     "ncu": {
@@ -31301,14 +31341,14 @@
    "unit": "dm.graph",
    "unit_name": "圖論",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 10,
-   "appear_rate": 0.1389,
-   "recent_rate": 0.1176,
+   "appear_rate": 0.137,
+   "recent_rate": 0.1143,
    "early_rate": 0.1579,
    "rising": false,
    "points": 80.5,
-   "points_share": 0.0208,
+   "points_share": 0.0206,
    "outside_hits": [],
    "questions": 14,
    "schools_hit": 4,
@@ -31322,7 +31362,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -31496,14 +31536,14 @@
    "unit": "dm.lang",
    "unit_name": "自動機與形式語言",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 9,
-   "appear_rate": 0.125,
-   "recent_rate": 0.1176,
+   "appear_rate": 0.1233,
+   "recent_rate": 0.1143,
    "early_rate": 0.1316,
    "rising": false,
    "points": 68.0,
-   "points_share": 0.0175,
+   "points_share": 0.0174,
    "outside_hits": [],
    "questions": 11,
    "schools_hit": 4,
@@ -31517,7 +31557,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 3
     },
     "ncu": {
@@ -31661,14 +31701,14 @@
    "unit": "dm.algebra",
    "unit_name": "代數結構",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 7,
-   "appear_rate": 0.0972,
-   "recent_rate": 0.0588,
+   "appear_rate": 0.0959,
+   "recent_rate": 0.0571,
    "early_rate": 0.1316,
    "rising": false,
    "points": 86.0,
-   "points_share": 0.0222,
+   "points_share": 0.022,
    "outside_hits": [],
    "questions": 15,
    "schools_hit": 5,
@@ -31682,7 +31722,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -31866,10 +31906,10 @@
    "unit": "dm.graph",
    "unit_name": "圖論",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 7,
-   "appear_rate": 0.0972,
-   "recent_rate": 0.0882,
+   "appear_rate": 0.0959,
+   "recent_rate": 0.0857,
    "early_rate": 0.1053,
    "rising": false,
    "points": 31.1,
@@ -31887,7 +31927,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 3
     },
     "ncu": {
@@ -31991,14 +32031,14 @@
    "unit": "dm.count",
    "unit_name": "計數",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 6,
-   "appear_rate": 0.0833,
-   "recent_rate": 0.0882,
+   "appear_rate": 0.0822,
+   "recent_rate": 0.0857,
    "early_rate": 0.0789,
    "rising": false,
    "points": 69.8,
-   "points_share": 0.018,
+   "points_share": 0.0179,
    "outside_hits": [
     "ntut-112",
     "ntut-115"
@@ -32015,7 +32055,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -32159,14 +32199,14 @@
    "unit": "dm.misc",
    "unit_name": "其他",
    "subject": "dm",
-   "slots": 72,
+   "slots": 73,
    "hits": 3,
-   "appear_rate": 0.0417,
-   "recent_rate": 0.0294,
+   "appear_rate": 0.0411,
+   "recent_rate": 0.0286,
    "early_rate": 0.0526,
    "rising": false,
    "points": 27.0,
-   "points_share": 0.007,
+   "points_share": 0.0069,
    "outside_hits": [],
    "questions": 4,
    "schools_hit": 3,
@@ -32180,7 +32220,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -32249,19 +32289,466 @@
    ]
   },
   {
+   "id": "la.ortho.ls",
+   "name": "投影與最小平方法",
+   "unit": "la.ortho",
+   "unit_name": "正交性",
+   "subject": "la",
+   "slots": 60,
+   "hits": 36,
+   "appear_rate": 0.6,
+   "recent_rate": 0.6333,
+   "early_rate": 0.5667,
+   "rising": false,
+   "points": 345.6,
+   "points_share": 0.1194,
+   "outside_hits": [],
+   "questions": 56,
+   "schools_hit": 6,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 6
+    },
+    "nccu": {
+     "slots": 10,
+     "hits": 4
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 6
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 8
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 8
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 4
+    }
+   },
+   "tier": "must",
+   "examples": [
+    {
+     "paper_id": "nccu-115-dm_la",
+     "school": "nccu",
+     "year": 115,
+     "qno": "7",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "用最小平方法求資料點的最佳擬合直線",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-115-dm_la",
+     "school": "ncu",
+     "year": 115,
+     "qno": "9",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "將向量投影到矩陣的行空間並計算結果",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntnu-115-dm_la",
+     "school": "ntnu",
+     "year": 115,
+     "qno": "3",
+     "points": 11,
+     "difficulty": 2,
+     "summary": "把向量分解為解空間 W 與其正交補空間的分量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-115-dm_la",
+     "school": "ntu",
+     "year": 115,
+     "qno": "8",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求秩虧系統的最小範數最小平方解",
+     "format": "fill"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "12",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "向量投影到 R³ 平面子空間的結果",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "13",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "以正規方程求最小平方解",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "15",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "正交補空間、投影距離、最小平方唯一性與正交矩陣乘積的敘述判斷",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "II-2(B)",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "求向量在子空間上的正交投影",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "II-2(C)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "求子空間的投影矩陣",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-114-dm_la",
+     "school": "ntnu",
+     "year": 114,
+     "qno": "4(a)",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "求列空間所成子空間的正交投影矩陣",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-114-dm_la",
+     "school": "ntnu",
+     "year": 114,
+     "qno": "4(b)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "求子空間中最接近給定向量的向量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-113-dm_la-A",
+     "school": "nchu",
+     "year": 113,
+     "qno": "15",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求平面的正交投影矩陣及向量的正交分解",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ncu-113-dm_la",
+     "school": "ncu",
+     "year": 113,
+     "qno": "8",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "把向量分解成子空間與其正交補空間上的兩個分量",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-113-dm_la",
+     "school": "ncu",
+     "year": 113,
+     "qno": "10",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "用最小平方法求最接近資料點的拋物線係數",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntnu-113-dm_la",
+     "school": "ntnu",
+     "year": 113,
+     "qno": "3(a)",
+     "points": 7,
+     "difficulty": 2,
+     "summary": "求對平面作鏡射的線性算子明確公式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-113-dm_la",
+     "school": "ntnu",
+     "year": 113,
+     "qno": "3(b)",
+     "points": 6,
+     "difficulty": 2,
+     "summary": "求平面上最接近給定向量的向量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-113-dm_la",
+     "school": "ntu",
+     "year": 113,
+     "qno": "6",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求最小平方解集合中最小範數解的範數平方",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ntu-113-dm_la",
+     "school": "ntu",
+     "year": 113,
+     "qno": "7",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求子空間在另一子空間中的正交補使其成正交直和",
+     "format": "fill"
+    },
+    {
+     "paper_id": "ccu-112-dm_la",
+     "school": "ccu",
+     "year": 112,
+     "qno": "1(j)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "最小平方解與正規方程式性質的錯誤敘述",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-112-dm_la-A",
+     "school": "nchu",
+     "year": 112,
+     "qno": "6",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "計算向量在指定線性子空間的正交投影",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ncu-112-dm_la",
+     "school": "ncu",
+     "year": 112,
+     "qno": "19",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "求超定線性系統的最小平方解",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntnu-112-dm_la",
+     "school": "ntnu",
+     "year": 112,
+     "qno": "5(a)",
+     "points": 6,
+     "difficulty": 2,
+     "summary": "求正交補空間所成子空間的正交投影矩陣",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-112-dm_la",
+     "school": "ntnu",
+     "year": 112,
+     "qno": "5(b)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "求子空間中最接近給定向量的向量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ccu-111-dm_la",
+     "school": "ccu",
+     "year": 111,
+     "qno": "1",
+     "points": 10,
+     "difficulty": 1,
+     "summary": "求向量沿另一向量的分量與正交分量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-111-dm_la",
+     "school": "nccu",
+     "year": 111,
+     "qno": "11(a)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "逐步推導滿秩矩陣超定系統的最小平方解",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-111-dm_la",
+     "school": "nccu",
+     "year": 111,
+     "qno": "11(b)",
+     "points": 6,
+     "difficulty": 2,
+     "summary": "指出投影向量與誤差向量各屬於哪個基本子空間",
+     "format": "short"
+    },
+    {
+     "paper_id": "nccu-111-dm_la",
+     "school": "nccu",
+     "year": 111,
+     "qno": "11(c)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "求到給定矩陣行空間的投影矩陣",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-111-dm_la-A",
+     "school": "nchu",
+     "year": 111,
+     "qno": "II-C1",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求超定系統的最小平方解與誤差",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ncu-111-dm_la",
+     "school": "ncu",
+     "year": 111,
+     "qno": "19",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "辨認哪些術語與最小平方問題無關",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-111-dm_la",
+     "school": "ntnu",
+     "year": 111,
+     "qno": "10(1)",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "求齊次方程組解空間的正交投影矩陣",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-111-dm_la",
+     "school": "ntnu",
+     "year": 111,
+     "qno": "10(2)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "求子空間中最接近給定向量的向量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ccu-110-dm_la",
+     "school": "ccu",
+     "year": 110,
+     "qno": "3(b)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "以正交投影求平面上距離指定點最近的點",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-110-dm_la",
+     "school": "nccu",
+     "year": 110,
+     "qno": "24",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "求最小平方法擬合直線的截距與斜率",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-110-dm_la",
+     "school": "ncu",
+     "year": 110,
+     "qno": "27",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷不一致系統的最小平方解是否必不唯一",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-110-dm_la",
+     "school": "ncu",
+     "year": 110,
+     "qno": "28",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷正規方程係數不可逆對解的存在性有何影響",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-110-dm_la",
+     "school": "ncu",
+     "year": 110,
+     "qno": "29",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷最小平方擬合向量是否必在柱空間",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-110-dm_la",
+     "school": "ncu",
+     "year": 110,
+     "qno": "30",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷最小平方法的殘差是否屬於轉置零空間",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ntnu-110-dm_la",
+     "school": "ntnu",
+     "year": 110,
+     "qno": "4",
+     "points": 12,
+     "difficulty": 2,
+     "summary": "以最小平方法求無解線性系統的最佳近似解",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-109-dm_la",
+     "school": "ntnu",
+     "year": 109,
+     "qno": "4",
+     "points": 12,
+     "difficulty": 2,
+     "summary": "求子空間的正交投影矩陣並將向量正交分解為兩分量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-109-dm_la",
+     "school": "ntu",
+     "year": 109,
+     "qno": "9",
+     "points": 10,
+     "difficulty": 3,
+     "summary": "求在子空間上按給定映射且在正交補上為零的矩陣",
+     "format": "fill"
+    }
+   ]
+  },
+  {
    "id": "la.space.rank",
    "name": "秩、零空間、四大基本子空間",
    "unit": "la.space",
    "unit_name": "向量空間",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 36,
-   "appear_rate": 0.6102,
-   "recent_rate": 0.5517,
+   "appear_rate": 0.6,
+   "recent_rate": 0.5333,
    "early_rate": 0.6667,
    "rising": false,
-   "points": 252.6,
-   "points_share": 0.0892,
+   "points": 254.1,
+   "points_share": 0.0878,
    "outside_hits": [],
    "questions": 50,
    "schools_hit": 6,
@@ -32275,7 +32762,7 @@
      "hits": 8
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 6
     },
     "ncu": {
@@ -32696,468 +33183,21 @@
    ]
   },
   {
-   "id": "la.ortho.ls",
-   "name": "投影與最小平方法",
-   "unit": "la.ortho",
-   "unit_name": "正交性",
-   "subject": "la",
-   "slots": 59,
-   "hits": 35,
-   "appear_rate": 0.5932,
-   "recent_rate": 0.6207,
-   "early_rate": 0.5667,
-   "rising": false,
-   "points": 322.6,
-   "points_share": 0.1139,
-   "outside_hits": [],
-   "questions": 51,
-   "schools_hit": 6,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 6
-    },
-    "nccu": {
-     "slots": 10,
-     "hits": 4
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 5
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 8
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 8
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 4
-    }
-   },
-   "tier": "must",
-   "examples": [
-    {
-     "paper_id": "nccu-115-dm_la",
-     "school": "nccu",
-     "year": 115,
-     "qno": "7",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "用最小平方法求資料點的最佳擬合直線",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-115-dm_la",
-     "school": "ncu",
-     "year": 115,
-     "qno": "9",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "將向量投影到矩陣的行空間並計算結果",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntnu-115-dm_la",
-     "school": "ntnu",
-     "year": 115,
-     "qno": "3",
-     "points": 11,
-     "difficulty": 2,
-     "summary": "把向量分解為解空間 W 與其正交補空間的分量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-115-dm_la",
-     "school": "ntu",
-     "year": 115,
-     "qno": "8",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求秩虧系統的最小範數最小平方解",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntnu-114-dm_la",
-     "school": "ntnu",
-     "year": 114,
-     "qno": "4(a)",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "求列空間所成子空間的正交投影矩陣",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-114-dm_la",
-     "school": "ntnu",
-     "year": 114,
-     "qno": "4(b)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "求子空間中最接近給定向量的向量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-113-dm_la-A",
-     "school": "nchu",
-     "year": 113,
-     "qno": "15",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求平面的正交投影矩陣及向量的正交分解",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-113-dm_la",
-     "school": "ncu",
-     "year": 113,
-     "qno": "8",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "把向量分解成子空間與其正交補空間上的兩個分量",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-113-dm_la",
-     "school": "ncu",
-     "year": 113,
-     "qno": "10",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "用最小平方法求最接近資料點的拋物線係數",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntnu-113-dm_la",
-     "school": "ntnu",
-     "year": 113,
-     "qno": "3(a)",
-     "points": 7,
-     "difficulty": 2,
-     "summary": "求對平面作鏡射的線性算子明確公式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-113-dm_la",
-     "school": "ntnu",
-     "year": 113,
-     "qno": "3(b)",
-     "points": 6,
-     "difficulty": 2,
-     "summary": "求平面上最接近給定向量的向量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-113-dm_la",
-     "school": "ntu",
-     "year": 113,
-     "qno": "6",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求最小平方解集合中最小範數解的範數平方",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ntu-113-dm_la",
-     "school": "ntu",
-     "year": 113,
-     "qno": "7",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求子空間在另一子空間中的正交補使其成正交直和",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ccu-112-dm_la",
-     "school": "ccu",
-     "year": 112,
-     "qno": "1(j)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "最小平方解與正規方程式性質的錯誤敘述",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-112-dm_la-A",
-     "school": "nchu",
-     "year": 112,
-     "qno": "6",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "計算向量在指定線性子空間的正交投影",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-112-dm_la",
-     "school": "ncu",
-     "year": 112,
-     "qno": "19",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "求超定線性系統的最小平方解",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntnu-112-dm_la",
-     "school": "ntnu",
-     "year": 112,
-     "qno": "5(a)",
-     "points": 6,
-     "difficulty": 2,
-     "summary": "求正交補空間所成子空間的正交投影矩陣",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-112-dm_la",
-     "school": "ntnu",
-     "year": 112,
-     "qno": "5(b)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "求子空間中最接近給定向量的向量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-111-dm_la",
-     "school": "ccu",
-     "year": 111,
-     "qno": "1",
-     "points": 10,
-     "difficulty": 1,
-     "summary": "求向量沿另一向量的分量與正交分量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-111-dm_la",
-     "school": "nccu",
-     "year": 111,
-     "qno": "11(a)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "逐步推導滿秩矩陣超定系統的最小平方解",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-111-dm_la",
-     "school": "nccu",
-     "year": 111,
-     "qno": "11(b)",
-     "points": 6,
-     "difficulty": 2,
-     "summary": "指出投影向量與誤差向量各屬於哪個基本子空間",
-     "format": "short"
-    },
-    {
-     "paper_id": "nccu-111-dm_la",
-     "school": "nccu",
-     "year": 111,
-     "qno": "11(c)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "求到給定矩陣行空間的投影矩陣",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-111-dm_la-A",
-     "school": "nchu",
-     "year": 111,
-     "qno": "II-C1",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求超定系統的最小平方解與誤差",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-111-dm_la",
-     "school": "ncu",
-     "year": 111,
-     "qno": "19",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "辨認哪些術語與最小平方問題無關",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-111-dm_la",
-     "school": "ntnu",
-     "year": 111,
-     "qno": "10(1)",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "求齊次方程組解空間的正交投影矩陣",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-111-dm_la",
-     "school": "ntnu",
-     "year": 111,
-     "qno": "10(2)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "求子空間中最接近給定向量的向量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-110-dm_la",
-     "school": "ccu",
-     "year": 110,
-     "qno": "3(b)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "以正交投影求平面上距離指定點最近的點",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-110-dm_la",
-     "school": "nccu",
-     "year": 110,
-     "qno": "24",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "求最小平方法擬合直線的截距與斜率",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-110-dm_la",
-     "school": "ncu",
-     "year": 110,
-     "qno": "27",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷不一致系統的最小平方解是否必不唯一",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-110-dm_la",
-     "school": "ncu",
-     "year": 110,
-     "qno": "28",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷正規方程係數不可逆對解的存在性有何影響",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-110-dm_la",
-     "school": "ncu",
-     "year": 110,
-     "qno": "29",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷最小平方擬合向量是否必在柱空間",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-110-dm_la",
-     "school": "ncu",
-     "year": 110,
-     "qno": "30",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷最小平方法的殘差是否屬於轉置零空間",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ntnu-110-dm_la",
-     "school": "ntnu",
-     "year": 110,
-     "qno": "4",
-     "points": 12,
-     "difficulty": 2,
-     "summary": "以最小平方法求無解線性系統的最佳近似解",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-109-dm_la",
-     "school": "ntnu",
-     "year": 109,
-     "qno": "4",
-     "points": 12,
-     "difficulty": 2,
-     "summary": "求子空間的正交投影矩陣並將向量正交分解為兩分量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-109-dm_la",
-     "school": "ntu",
-     "year": 109,
-     "qno": "9",
-     "points": 10,
-     "difficulty": 3,
-     "summary": "求在子空間上按給定映射且在正交補上為零的矩陣",
-     "format": "fill"
-    },
-    {
-     "paper_id": "ccu-108-dm_la",
-     "school": "ccu",
-     "year": 108,
-     "qno": "2a",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "求向量沿指定方向的正交投影分量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-108-dm_la",
-     "school": "ccu",
-     "year": 108,
-     "qno": "2b",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "求向量正交於指定方向的垂直分量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-108-dm_la",
-     "school": "ccu",
-     "year": 108,
-     "qno": "3",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "以最小平方法擬合三組資料點的最佳直線",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-108-dm_la",
-     "school": "ccu",
-     "year": 108,
-     "qno": "5b",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "求向量在正交補空間上的正交投影",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-108-dm_la",
-     "school": "ncu",
-     "year": 108,
-     "qno": "17",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "判斷最小平方解的存在性與正規方程及 QR 公式",
-     "format": "mc_multi"
-    }
-   ]
-  },
-  {
    "id": "la.space.transform",
    "name": "線性變換與矩陣表示、基底變換",
    "unit": "la.space",
    "unit_name": "向量空間",
    "subject": "la",
-   "slots": 59,
-   "hits": 31,
-   "appear_rate": 0.5254,
-   "recent_rate": 0.5862,
+   "slots": 60,
+   "hits": 32,
+   "appear_rate": 0.5333,
+   "recent_rate": 0.6,
    "early_rate": 0.4667,
    "rising": false,
-   "points": 284.2,
-   "points_share": 0.1003,
+   "points": 294.2,
+   "points_share": 0.1017,
    "outside_hits": [],
-   "questions": 56,
+   "questions": 58,
    "schools_hit": 6,
    "by_school": {
     "ccu": {
@@ -33169,8 +33209,8 @@
      "hits": 4
     },
     "nchu": {
-     "slots": 9,
-     "hits": 4
+     "slots": 10,
+     "hits": 5
     },
     "ncu": {
      "slots": 10,
@@ -33246,6 +33286,26 @@
      "difficulty": 2,
      "summary": "由兩個向量的像求線性變換的標準矩陣",
      "format": "calc"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "8",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "由兩個像推算線性變換在其他向量的像",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "11",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "由兩組輸入輸出求線性變換的標準矩陣",
+     "format": "mc_single"
     },
     {
      "paper_id": "ncu-114-dm_la",
@@ -33566,26 +33626,6 @@
      "difficulty": 1,
      "summary": "判斷求逆運算是否保留矩陣相似關係",
      "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "20",
-     "points": 1,
-     "difficulty": 2,
-     "summary": "判斷交換可逆矩陣乘積的因子後是否相似",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "31",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "換基後檢查矩陣是否含零與指定負元素",
-     "format": "tf"
     }
    ]
   },
@@ -33595,14 +33635,14 @@
    "unit": "la.eigen",
    "unit_name": "特徵值",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 30,
-   "appear_rate": 0.5085,
-   "recent_rate": 0.5517,
+   "appear_rate": 0.5,
+   "recent_rate": 0.5333,
    "early_rate": 0.4667,
    "rising": false,
    "points": 218.3,
-   "points_share": 0.077,
+   "points_share": 0.0755,
    "outside_hits": [],
    "questions": 40,
    "schools_hit": 6,
@@ -33616,7 +33656,7 @@
      "hits": 8
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 6
     },
     "ncu": {
@@ -34042,14 +34082,14 @@
    "unit": "la.sym",
    "unit_name": "對稱矩陣與分解",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 29,
-   "appear_rate": 0.4915,
-   "recent_rate": 0.5517,
+   "appear_rate": 0.4833,
+   "recent_rate": 0.5333,
    "early_rate": 0.4333,
    "rising": false,
    "points": 211.3,
-   "points_share": 0.0746,
+   "points_share": 0.073,
    "outside_hits": [],
    "questions": 39,
    "schools_hit": 6,
@@ -34063,7 +34103,7 @@
      "hits": 4
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 4
     },
     "ncu": {
@@ -34479,14 +34519,14 @@
    "unit": "la.system",
    "unit_name": "線性系統",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 28,
-   "appear_rate": 0.4746,
-   "recent_rate": 0.3793,
+   "appear_rate": 0.4667,
+   "recent_rate": 0.3667,
    "early_rate": 0.5667,
    "rising": false,
-   "points": 175.8,
-   "points_share": 0.062,
+   "points": 177.3,
+   "points_share": 0.0613,
    "outside_hits": [],
    "questions": 38,
    "schools_hit": 6,
@@ -34500,7 +34540,7 @@
      "hits": 5
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 8
     },
     "ncu": {
@@ -34906,14 +34946,14 @@
    "unit": "la.eigen",
    "unit_name": "特徵值",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 27,
-   "appear_rate": 0.4576,
-   "recent_rate": 0.4138,
+   "appear_rate": 0.45,
+   "recent_rate": 0.4,
    "early_rate": 0.5,
    "rising": false,
    "points": 187.1,
-   "points_share": 0.066,
+   "points_share": 0.0647,
    "outside_hits": [],
    "questions": 38,
    "schools_hit": 6,
@@ -34927,7 +34967,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 8
     },
     "ncu": {
@@ -35328,19 +35368,893 @@
    ]
   },
   {
+   "id": "la.det.det",
+   "name": "行列式性質與計算",
+   "unit": "la.det",
+   "unit_name": "行列式",
+   "subject": "la",
+   "slots": 60,
+   "hits": 27,
+   "appear_rate": 0.45,
+   "recent_rate": 0.4667,
+   "early_rate": 0.4333,
+   "rising": false,
+   "points": 171.8,
+   "points_share": 0.0594,
+   "outside_hits": [],
+   "questions": 39,
+   "schools_hit": 6,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 2
+    },
+    "nccu": {
+     "slots": 10,
+     "hits": 4
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 7
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 8
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 3
+    }
+   },
+   "tier": "common",
+   "examples": [
+    {
+     "paper_id": "nchu-115-dm_la-A",
+     "school": "nchu",
+     "year": 115,
+     "qno": "11",
+     "points": 8,
+     "difficulty": 2,
+     "summary": "餘因子展開、列運算、Cramer 法則與秩對解的影響",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ncu-115-dm_la",
+     "school": "ncu",
+     "year": 115,
+     "qno": "1",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "判斷行列式性質敘述的真偽（純量倍、秩、三角矩陣）",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ncu-115-dm_la",
+     "school": "ncu",
+     "year": 115,
+     "qno": "8",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "計算五階矩陣的行列式再取餘數",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "7",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "行列式與跡的性質中錯誤的一項",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ncu-114-dm_la",
+     "school": "ncu",
+     "year": 114,
+     "qno": "10",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "判斷數個五階矩陣（反對稱、三對角等）的行列式是否為零",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntu-114-dm_la",
+     "school": "ntu",
+     "year": 114,
+     "qno": "9",
+     "points": 10,
+     "difficulty": 3,
+     "summary": "求 a 的冪次構成的對稱矩陣之特徵值乘積",
+     "format": "fill"
+    },
+    {
+     "paper_id": "nccu-113-dm_la",
+     "school": "nccu",
+     "year": 113,
+     "qno": "3",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "判斷哪個矩陣為非奇異矩陣",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-113-dm_la-A",
+     "school": "nchu",
+     "year": 113,
+     "qno": "12",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求具有多個零元素的矩陣之行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-113-dm_la",
+     "school": "ntnu",
+     "year": 113,
+     "qno": "2(a)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "利用列運算性質求變形後矩陣的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-112-dm_la",
+     "school": "nccu",
+     "year": 112,
+     "qno": "2",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "判斷基本矩陣、乘積、轉置的行列式性質及其與秩的關係",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-112-dm_la-A",
+     "school": "nchu",
+     "year": 112,
+     "qno": "1(f)",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷列倍加變換是否改變行列式",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-112-dm_la",
+     "school": "ncu",
+     "year": 112,
+     "qno": "15",
+     "points": 5,
+     "difficulty": 3,
+     "summary": "由程式描述求對角為定值、其餘全一的矩陣行列式",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-111-dm_la-A",
+     "school": "nchu",
+     "year": 111,
+     "qno": "II-TF1",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "以列運算判斷行列式是否為零",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-111-dm_la",
+     "school": "ncu",
+     "year": 111,
+     "qno": "15",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "計算兩個矩陣的行列式並求其比值範圍",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntnu-111-dm_la",
+     "school": "ntnu",
+     "year": 111,
+     "qno": "7(a)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "利用列運算性質求變形後矩陣的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-111-dm_la",
+     "school": "ntnu",
+     "year": 111,
+     "qno": "7(b)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "利用行交換與純量倍性質求變形後矩陣的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-110-dm_la",
+     "school": "nccu",
+     "year": 110,
+     "qno": "19",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "利用多線性求各列線性組合後的行列式倍率",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-110-dm_la-A",
+     "school": "nchu",
+     "year": 110,
+     "qno": "II-一-2",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "判斷加上另一橫列是否改變行列式",
+     "format": "tf"
+    },
+    {
+     "paper_id": "nchu-110-dm_la-A",
+     "school": "nchu",
+     "year": 110,
+     "qno": "II-一-6",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "判斷相似變換是否保持行列式",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-110-dm_la",
+     "school": "ncu",
+     "year": 110,
+     "qno": "40",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "辨認遞迴程式的行列式展開並判斷哪些矩陣使結果為零",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-110-dm_la",
+     "school": "ntnu",
+     "year": 110,
+     "qno": "1(a)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "利用行列式性質求反矩陣與轉置矩陣乘積的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-110-dm_la",
+     "school": "ntnu",
+     "year": 110,
+     "qno": "1(b)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "利用純量倍數與行列式性質求矩陣乘積的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-110-dm_la",
+     "school": "ntu",
+     "year": 110,
+     "qno": "8",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "解分塊矩陣的行列式為零的方程",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ccu-109-dm_la",
+     "school": "ccu",
+     "year": 109,
+     "qno": "1",
+     "points": 10,
+     "difficulty": 1,
+     "summary": "計算三階實矩陣的行列式值",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "6",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷行列式是否可分配至矩陣加法",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "7",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷矩陣乘積行列式與個別行列式的關係",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "8",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷交換矩陣乘積的因子是否改變行列式",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "9",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷純量倍乘對矩陣行列式的影響",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "10",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷反矩陣的行列式與原行列式的關係",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "16",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷相似矩陣的行列式是否相等",
+     "format": "tf"
+    },
+    {
+     "paper_id": "nccu-108-dm_la",
+     "school": "nccu",
+     "year": 108,
+     "qno": "8(a)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "計算給定矩陣的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-108-dm_la",
+     "school": "nccu",
+     "year": 108,
+     "qno": "8(b)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "利用行列式乘法性質求矩陣乘積的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-108-dm_la",
+     "school": "nccu",
+     "year": 108,
+     "qno": "8(c)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "利用伴隨矩陣恆等式求其行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ccu-107-dm_la",
+     "school": "ccu",
+     "year": 107,
+     "qno": "2a",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "利用行列式列交換性質由已知純量三重積求互換後的值",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ccu-107-dm_la",
+     "school": "ccu",
+     "year": 107,
+     "qno": "2b",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "利用內積交換律與行列式性質求純量三重積重排後的值",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-107-dm_la",
+     "school": "nchu",
+     "year": 107,
+     "qno": "II-1(b)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "判斷兩種Gram矩陣的行列式是否相等並論證",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-107-dm_la",
+     "school": "ncu",
+     "year": 107,
+     "qno": "18",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "找出使參數矩陣的行列式為零的參數",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntu-107-dm_la",
+     "school": "ntu",
+     "year": 107,
+     "qno": "7",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求伴隨型矩陣加純量單位矩陣的行列式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ncu-106-dm_la",
+     "school": "ncu",
+     "year": 106,
+     "qno": "14",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "判斷初等運算、三角形式與求逆對行列式的影響",
+     "format": "mc_multi"
+    }
+   ]
+  },
+  {
+   "id": "la.ortho.inner",
+   "name": "內積、正交性與正交算子",
+   "unit": "la.ortho",
+   "unit_name": "正交性",
+   "subject": "la",
+   "slots": 60,
+   "hits": 26,
+   "appear_rate": 0.4333,
+   "recent_rate": 0.5,
+   "early_rate": 0.3667,
+   "rising": false,
+   "points": 222.4,
+   "points_share": 0.0769,
+   "outside_hits": [],
+   "questions": 39,
+   "schools_hit": 6,
+   "by_school": {
+    "ccu": {
+     "slots": 10,
+     "hits": 6
+    },
+    "nccu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "nchu": {
+     "slots": 10,
+     "hits": 7
+    },
+    "ncu": {
+     "slots": 10,
+     "hits": 3
+    },
+    "ntnu": {
+     "slots": 10,
+     "hits": 4
+    },
+    "ntu": {
+     "slots": 10,
+     "hits": 3
+    }
+   },
+   "tier": "common",
+   "examples": [
+    {
+     "paper_id": "ccu-115-dm_la",
+     "school": "ccu",
+     "year": 115,
+     "qno": "6(1)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "檢驗平面上帶負號的雙線性式是否為內積",
+     "format": "proof"
+    },
+    {
+     "paper_id": "ccu-115-dm_la",
+     "school": "ccu",
+     "year": 115,
+     "qno": "6(2)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "檢驗以跡的和定義的矩陣運算是否為內積",
+     "format": "proof"
+    },
+    {
+     "paper_id": "ccu-115-dm_la",
+     "school": "ccu",
+     "year": 115,
+     "qno": "6(3)",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "檢驗含導數的積分式是否為多項式空間的內積",
+     "format": "proof"
+    },
+    {
+     "paper_id": "nchu-115-dm_la-A",
+     "school": "nchu",
+     "year": 115,
+     "qno": "15",
+     "points": 8,
+     "difficulty": 1,
+     "summary": "內積空間的範數、夾角、正交基底展開與投影敘述判斷",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ncu-115-dm_la",
+     "school": "ncu",
+     "year": 115,
+     "qno": "4",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "判斷內積空間中正交性與畢氏定理敘述的真偽",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntnu-115-dm_la",
+     "school": "ntnu",
+     "year": 115,
+     "qno": "4",
+     "points": 12,
+     "difficulty": 3,
+     "summary": "構造把指定單位向量映到另一單位向量的正交算子",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "9",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "內積與範數性質中錯誤的一項",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "10",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "判斷哪組向量兩兩正交",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "14",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "正交矩陣性質中錯誤的一項",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "16",
+     "points": 5,
+     "difficulty": 1,
+     "summary": "投影、範數與柯西不等式相關敘述中錯誤的一項",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "II-2(A)",
+     "points": 2,
+     "difficulty": 1,
+     "summary": "求 R³ 二維子空間的正交基底",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-114-dm_la",
+     "school": "ntu",
+     "year": 114,
+     "qno": "8(A)",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求多項式空間積分內積對標準基底的 Gram 矩陣",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-114-dm_la",
+     "school": "ntu",
+     "year": 114,
+     "qno": "8(B)",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求多項式沿指定正交多項式的 Fourier 係數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ccu-113-dm_la",
+     "school": "ccu",
+     "year": 113,
+     "qno": "5",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "在加權內積下畫出平面上的單位圓",
+     "format": "short"
+    },
+    {
+     "paper_id": "nccu-113-dm_la",
+     "school": "nccu",
+     "year": 113,
+     "qno": "7",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "判斷向量正交與單範正交集合的性質",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-113-dm_la",
+     "school": "nccu",
+     "year": 113,
+     "qno": "8",
+     "points": 4,
+     "difficulty": 2,
+     "summary": "判斷正交矩陣性質與正定矩陣加單位矩陣是否仍正定",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-113-dm_la-A",
+     "school": "nchu",
+     "year": 113,
+     "qno": "14",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "證明兩正交矩陣乘積的反矩陣是否也正交",
+     "format": "proof"
+    },
+    {
+     "paper_id": "ccu-112-dm_la",
+     "school": "ccu",
+     "year": 112,
+     "qno": "1(i)",
+     "points": 2,
+     "difficulty": 2,
+     "summary": "積分內積下哪一對函數互相正交",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nccu-112-dm_la",
+     "school": "nccu",
+     "year": 112,
+     "qno": "5",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "判斷 Gram-Schmidt 適用範圍及正交、單範正交集合的線性獨立性",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ccu-111-dm_la",
+     "school": "ccu",
+     "year": 111,
+     "qno": "2",
+     "points": 10,
+     "difficulty": 1,
+     "summary": "求同時與兩個三維向量正交的向量",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-111-dm_la-A",
+     "school": "nchu",
+     "year": 111,
+     "qno": "II-MC1",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "正交矩陣的行列式、乘積、反矩陣與轉置性質",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "nchu-111-dm_la-A",
+     "school": "nchu",
+     "year": 111,
+     "qno": "II-MC5",
+     "points": 4,
+     "difficulty": 1,
+     "summary": "判斷哪些向量組構成正規正交集",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ncu-111-dm_la",
+     "school": "ncu",
+     "year": 111,
+     "qno": "18",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "判斷行向量集合與其正交補集的子空間性質及 QR 分解條件",
+     "format": "mc_multi"
+    },
+    {
+     "paper_id": "ntu-111-dm_la",
+     "school": "ntu",
+     "year": 111,
+     "qno": "7",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "正交矩陣與么正矩陣性質的敘述正確數",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ccu-110-dm_la",
+     "school": "ccu",
+     "year": 110,
+     "qno": "4(a)",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "補齊第三個向量使其構成三維單範正交基底並討論選擇數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nccu-110-dm_la",
+     "school": "nccu",
+     "year": 110,
+     "qno": "23",
+     "points": 3,
+     "difficulty": 2,
+     "summary": "判斷正交補以及距離相等與向量正交的關係",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "ntnu-110-dm_la",
+     "school": "ntnu",
+     "year": 110,
+     "qno": "3",
+     "points": 12,
+     "difficulty": 2,
+     "summary": "求三維空間對給定平面的鏡射線性算子顯式公式",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-110-dm_la",
+     "school": "ntnu",
+     "year": 110,
+     "qno": "5",
+     "points": 12,
+     "difficulty": 3,
+     "summary": "構造把指定正交單位向量映到目標向量的三維正交算子",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ccu-109-dm_la",
+     "school": "ccu",
+     "year": 109,
+     "qno": "4",
+     "points": 6,
+     "difficulty": 2,
+     "summary": "補齊第三個向量構成三維單範正交基底並討論選擇數",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-109-dm_la-A",
+     "school": "nchu",
+     "year": 109,
+     "qno": "4",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "以保內積性判斷是否存在符合指定像的正交變換",
+     "format": "short"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "27",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷任意向量集合的正交補是否必為子空間",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "28",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷取兩次正交補是否回到原集合",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "29",
+     "points": 1,
+     "difficulty": 2,
+     "summary": "判斷正交柱向量所定的矩陣是否保持向量正交",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ncu-109-dm_la",
+     "school": "ncu",
+     "year": 109,
+     "qno": "30",
+     "points": 1,
+     "difficulty": 1,
+     "summary": "判斷向量集合與其正交補的聯集是否為整個空間",
+     "format": "tf"
+    },
+    {
+     "paper_id": "ntnu-108-dm_la",
+     "school": "ntnu",
+     "year": 108,
+     "qno": "5",
+     "points": 10,
+     "difficulty": 3,
+     "summary": "構造把指定單位向量映到另一單位向量的三維正交算子",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-107-dm_la",
+     "school": "nchu",
+     "year": 107,
+     "qno": "II-4(a)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "求由指定向量張成的空間之正交補",
+     "format": "calc"
+    },
+    {
+     "paper_id": "nchu-106-dm_la",
+     "school": "nchu",
+     "year": 106,
+     "qno": "II-2(a)",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "求兩向量張成空間的正交補",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntnu-106-dm_la",
+     "school": "ntnu",
+     "year": 106,
+     "qno": "5",
+     "points": 12,
+     "difficulty": 3,
+     "summary": "構造把指定單位向量映到目標單位向量的三維正交算子",
+     "format": "calc"
+    },
+    {
+     "paper_id": "ntu-106-dm_la",
+     "school": "ntu",
+     "year": 106,
+     "qno": "4",
+     "points": 10,
+     "difficulty": 2,
+     "summary": "求指定內積下包含給定向量的正交規範基底",
+     "format": "calc"
+    }
+   ]
+  },
+  {
    "id": "la.space.space",
    "name": "向量空間、子空間、基底與維度",
    "unit": "la.space",
    "unit_name": "向量空間",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 26,
-   "appear_rate": 0.4407,
-   "recent_rate": 0.4828,
+   "appear_rate": 0.4333,
+   "recent_rate": 0.4667,
    "early_rate": 0.4,
    "rising": false,
    "points": 205.3,
-   "points_share": 0.0725,
+   "points_share": 0.071,
    "outside_hits": [],
    "questions": 43,
    "schools_hit": 6,
@@ -35354,7 +36268,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 6
     },
     "ncu": {
@@ -35775,833 +36689,19 @@
    ]
   },
   {
-   "id": "la.det.det",
-   "name": "行列式性質與計算",
-   "unit": "la.det",
-   "unit_name": "行列式",
-   "subject": "la",
-   "slots": 59,
-   "hits": 26,
-   "appear_rate": 0.4407,
-   "recent_rate": 0.4483,
-   "early_rate": 0.4333,
-   "rising": false,
-   "points": 168.3,
-   "points_share": 0.0594,
-   "outside_hits": [],
-   "questions": 38,
-   "schools_hit": 6,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 2
-    },
-    "nccu": {
-     "slots": 10,
-     "hits": 4
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 6
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 8
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 3
-    }
-   },
-   "tier": "common",
-   "examples": [
-    {
-     "paper_id": "nchu-115-dm_la-A",
-     "school": "nchu",
-     "year": 115,
-     "qno": "11",
-     "points": 8,
-     "difficulty": 2,
-     "summary": "餘因子展開、列運算、Cramer 法則與秩對解的影響",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ncu-115-dm_la",
-     "school": "ncu",
-     "year": 115,
-     "qno": "1",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "判斷行列式性質敘述的真偽（純量倍、秩、三角矩陣）",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ncu-115-dm_la",
-     "school": "ncu",
-     "year": 115,
-     "qno": "8",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "計算五階矩陣的行列式再取餘數",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ncu-114-dm_la",
-     "school": "ncu",
-     "year": 114,
-     "qno": "10",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "判斷數個五階矩陣（反對稱、三對角等）的行列式是否為零",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntu-114-dm_la",
-     "school": "ntu",
-     "year": 114,
-     "qno": "9",
-     "points": 10,
-     "difficulty": 3,
-     "summary": "求 a 的冪次構成的對稱矩陣之特徵值乘積",
-     "format": "fill"
-    },
-    {
-     "paper_id": "nccu-113-dm_la",
-     "school": "nccu",
-     "year": 113,
-     "qno": "3",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "判斷哪個矩陣為非奇異矩陣",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-113-dm_la-A",
-     "school": "nchu",
-     "year": 113,
-     "qno": "12",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求具有多個零元素的矩陣之行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-113-dm_la",
-     "school": "ntnu",
-     "year": 113,
-     "qno": "2(a)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "利用列運算性質求變形後矩陣的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-112-dm_la",
-     "school": "nccu",
-     "year": 112,
-     "qno": "2",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "判斷基本矩陣、乘積、轉置的行列式性質及其與秩的關係",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-112-dm_la-A",
-     "school": "nchu",
-     "year": 112,
-     "qno": "1(f)",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷列倍加變換是否改變行列式",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-112-dm_la",
-     "school": "ncu",
-     "year": 112,
-     "qno": "15",
-     "points": 5,
-     "difficulty": 3,
-     "summary": "由程式描述求對角為定值、其餘全一的矩陣行列式",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-111-dm_la-A",
-     "school": "nchu",
-     "year": 111,
-     "qno": "II-TF1",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "以列運算判斷行列式是否為零",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-111-dm_la",
-     "school": "ncu",
-     "year": 111,
-     "qno": "15",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "計算兩個矩陣的行列式並求其比值範圍",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntnu-111-dm_la",
-     "school": "ntnu",
-     "year": 111,
-     "qno": "7(a)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "利用列運算性質求變形後矩陣的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-111-dm_la",
-     "school": "ntnu",
-     "year": 111,
-     "qno": "7(b)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "利用行交換與純量倍性質求變形後矩陣的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-110-dm_la",
-     "school": "nccu",
-     "year": 110,
-     "qno": "19",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "利用多線性求各列線性組合後的行列式倍率",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-110-dm_la-A",
-     "school": "nchu",
-     "year": 110,
-     "qno": "II-一-2",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "判斷加上另一橫列是否改變行列式",
-     "format": "tf"
-    },
-    {
-     "paper_id": "nchu-110-dm_la-A",
-     "school": "nchu",
-     "year": 110,
-     "qno": "II-一-6",
-     "points": 2,
-     "difficulty": 1,
-     "summary": "判斷相似變換是否保持行列式",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-110-dm_la",
-     "school": "ncu",
-     "year": 110,
-     "qno": "40",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "辨認遞迴程式的行列式展開並判斷哪些矩陣使結果為零",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-110-dm_la",
-     "school": "ntnu",
-     "year": 110,
-     "qno": "1(a)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "利用行列式性質求反矩陣與轉置矩陣乘積的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-110-dm_la",
-     "school": "ntnu",
-     "year": 110,
-     "qno": "1(b)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "利用純量倍數與行列式性質求矩陣乘積的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-110-dm_la",
-     "school": "ntu",
-     "year": 110,
-     "qno": "8",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "解分塊矩陣的行列式為零的方程",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-109-dm_la",
-     "school": "ccu",
-     "year": 109,
-     "qno": "1",
-     "points": 10,
-     "difficulty": 1,
-     "summary": "計算三階實矩陣的行列式值",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "6",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷行列式是否可分配至矩陣加法",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "7",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷矩陣乘積行列式與個別行列式的關係",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "8",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷交換矩陣乘積的因子是否改變行列式",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "9",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷純量倍乘對矩陣行列式的影響",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "10",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷反矩陣的行列式與原行列式的關係",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "16",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷相似矩陣的行列式是否相等",
-     "format": "tf"
-    },
-    {
-     "paper_id": "nccu-108-dm_la",
-     "school": "nccu",
-     "year": 108,
-     "qno": "8(a)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "計算給定矩陣的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-108-dm_la",
-     "school": "nccu",
-     "year": 108,
-     "qno": "8(b)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "利用行列式乘法性質求矩陣乘積的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-108-dm_la",
-     "school": "nccu",
-     "year": 108,
-     "qno": "8(c)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "利用伴隨矩陣恆等式求其行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-107-dm_la",
-     "school": "ccu",
-     "year": 107,
-     "qno": "2a",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "利用行列式列交換性質由已知純量三重積求互換後的值",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-107-dm_la",
-     "school": "ccu",
-     "year": 107,
-     "qno": "2b",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "利用內積交換律與行列式性質求純量三重積重排後的值",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-107-dm_la",
-     "school": "nchu",
-     "year": 107,
-     "qno": "II-1(b)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "判斷兩種Gram矩陣的行列式是否相等並論證",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-107-dm_la",
-     "school": "ncu",
-     "year": 107,
-     "qno": "18",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "找出使參數矩陣的行列式為零的參數",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntu-107-dm_la",
-     "school": "ntu",
-     "year": 107,
-     "qno": "7",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求伴隨型矩陣加純量單位矩陣的行列式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ncu-106-dm_la",
-     "school": "ncu",
-     "year": 106,
-     "qno": "14",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "判斷初等運算、三角形式與求逆對行列式的影響",
-     "format": "mc_multi"
-    }
-   ]
-  },
-  {
-   "id": "la.ortho.inner",
-   "name": "內積、正交性與正交算子",
-   "unit": "la.ortho",
-   "unit_name": "正交性",
-   "subject": "la",
-   "slots": 59,
-   "hits": 25,
-   "appear_rate": 0.4237,
-   "recent_rate": 0.4828,
-   "early_rate": 0.3667,
-   "rising": false,
-   "points": 201.9,
-   "points_share": 0.0713,
-   "outside_hits": [],
-   "questions": 34,
-   "schools_hit": 6,
-   "by_school": {
-    "ccu": {
-     "slots": 10,
-     "hits": 6
-    },
-    "nccu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "nchu": {
-     "slots": 9,
-     "hits": 6
-    },
-    "ncu": {
-     "slots": 10,
-     "hits": 3
-    },
-    "ntnu": {
-     "slots": 10,
-     "hits": 4
-    },
-    "ntu": {
-     "slots": 10,
-     "hits": 3
-    }
-   },
-   "tier": "common",
-   "examples": [
-    {
-     "paper_id": "ccu-115-dm_la",
-     "school": "ccu",
-     "year": 115,
-     "qno": "6(1)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "檢驗平面上帶負號的雙線性式是否為內積",
-     "format": "proof"
-    },
-    {
-     "paper_id": "ccu-115-dm_la",
-     "school": "ccu",
-     "year": 115,
-     "qno": "6(2)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "檢驗以跡的和定義的矩陣運算是否為內積",
-     "format": "proof"
-    },
-    {
-     "paper_id": "ccu-115-dm_la",
-     "school": "ccu",
-     "year": 115,
-     "qno": "6(3)",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "檢驗含導數的積分式是否為多項式空間的內積",
-     "format": "proof"
-    },
-    {
-     "paper_id": "nchu-115-dm_la-A",
-     "school": "nchu",
-     "year": 115,
-     "qno": "15",
-     "points": 8,
-     "difficulty": 1,
-     "summary": "內積空間的範數、夾角、正交基底展開與投影敘述判斷",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ncu-115-dm_la",
-     "school": "ncu",
-     "year": 115,
-     "qno": "4",
-     "points": 5,
-     "difficulty": 1,
-     "summary": "判斷內積空間中正交性與畢氏定理敘述的真偽",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntnu-115-dm_la",
-     "school": "ntnu",
-     "year": 115,
-     "qno": "4",
-     "points": 12,
-     "difficulty": 3,
-     "summary": "構造把指定單位向量映到另一單位向量的正交算子",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-114-dm_la",
-     "school": "ntu",
-     "year": 114,
-     "qno": "8(A)",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求多項式空間積分內積對標準基底的 Gram 矩陣",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-114-dm_la",
-     "school": "ntu",
-     "year": 114,
-     "qno": "8(B)",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求多項式沿指定正交多項式的 Fourier 係數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-113-dm_la",
-     "school": "ccu",
-     "year": 113,
-     "qno": "5",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "在加權內積下畫出平面上的單位圓",
-     "format": "short"
-    },
-    {
-     "paper_id": "nccu-113-dm_la",
-     "school": "nccu",
-     "year": 113,
-     "qno": "7",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "判斷向量正交與單範正交集合的性質",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-113-dm_la",
-     "school": "nccu",
-     "year": 113,
-     "qno": "8",
-     "points": 4,
-     "difficulty": 2,
-     "summary": "判斷正交矩陣性質與正定矩陣加單位矩陣是否仍正定",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nchu-113-dm_la-A",
-     "school": "nchu",
-     "year": 113,
-     "qno": "14",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "證明兩正交矩陣乘積的反矩陣是否也正交",
-     "format": "proof"
-    },
-    {
-     "paper_id": "ccu-112-dm_la",
-     "school": "ccu",
-     "year": 112,
-     "qno": "1(i)",
-     "points": 2,
-     "difficulty": 2,
-     "summary": "積分內積下哪一對函數互相正交",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "nccu-112-dm_la",
-     "school": "nccu",
-     "year": 112,
-     "qno": "5",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "判斷 Gram-Schmidt 適用範圍及正交、單範正交集合的線性獨立性",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ccu-111-dm_la",
-     "school": "ccu",
-     "year": 111,
-     "qno": "2",
-     "points": 10,
-     "difficulty": 1,
-     "summary": "求同時與兩個三維向量正交的向量",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-111-dm_la-A",
-     "school": "nchu",
-     "year": 111,
-     "qno": "II-MC1",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "正交矩陣的行列式、乘積、反矩陣與轉置性質",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "nchu-111-dm_la-A",
-     "school": "nchu",
-     "year": 111,
-     "qno": "II-MC5",
-     "points": 4,
-     "difficulty": 1,
-     "summary": "判斷哪些向量組構成正規正交集",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ncu-111-dm_la",
-     "school": "ncu",
-     "year": 111,
-     "qno": "18",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "判斷行向量集合與其正交補集的子空間性質及 QR 分解條件",
-     "format": "mc_multi"
-    },
-    {
-     "paper_id": "ntu-111-dm_la",
-     "school": "ntu",
-     "year": 111,
-     "qno": "7",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "正交矩陣與么正矩陣性質的敘述正確數",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ccu-110-dm_la",
-     "school": "ccu",
-     "year": 110,
-     "qno": "4(a)",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "補齊第三個向量使其構成三維單範正交基底並討論選擇數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nccu-110-dm_la",
-     "school": "nccu",
-     "year": 110,
-     "qno": "23",
-     "points": 3,
-     "difficulty": 2,
-     "summary": "判斷正交補以及距離相等與向量正交的關係",
-     "format": "mc_single"
-    },
-    {
-     "paper_id": "ntnu-110-dm_la",
-     "school": "ntnu",
-     "year": 110,
-     "qno": "3",
-     "points": 12,
-     "difficulty": 2,
-     "summary": "求三維空間對給定平面的鏡射線性算子顯式公式",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-110-dm_la",
-     "school": "ntnu",
-     "year": 110,
-     "qno": "5",
-     "points": 12,
-     "difficulty": 3,
-     "summary": "構造把指定正交單位向量映到目標向量的三維正交算子",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ccu-109-dm_la",
-     "school": "ccu",
-     "year": 109,
-     "qno": "4",
-     "points": 6,
-     "difficulty": 2,
-     "summary": "補齊第三個向量構成三維單範正交基底並討論選擇數",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-109-dm_la-A",
-     "school": "nchu",
-     "year": 109,
-     "qno": "4",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "以保內積性判斷是否存在符合指定像的正交變換",
-     "format": "short"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "27",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷任意向量集合的正交補是否必為子空間",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "28",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷取兩次正交補是否回到原集合",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "29",
-     "points": 1,
-     "difficulty": 2,
-     "summary": "判斷正交柱向量所定的矩陣是否保持向量正交",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ncu-109-dm_la",
-     "school": "ncu",
-     "year": 109,
-     "qno": "30",
-     "points": 1,
-     "difficulty": 1,
-     "summary": "判斷向量集合與其正交補的聯集是否為整個空間",
-     "format": "tf"
-    },
-    {
-     "paper_id": "ntnu-108-dm_la",
-     "school": "ntnu",
-     "year": 108,
-     "qno": "5",
-     "points": 10,
-     "difficulty": 3,
-     "summary": "構造把指定單位向量映到另一單位向量的三維正交算子",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-107-dm_la",
-     "school": "nchu",
-     "year": 107,
-     "qno": "II-4(a)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "求由指定向量張成的空間之正交補",
-     "format": "calc"
-    },
-    {
-     "paper_id": "nchu-106-dm_la",
-     "school": "nchu",
-     "year": 106,
-     "qno": "II-2(a)",
-     "points": 5,
-     "difficulty": 2,
-     "summary": "求兩向量張成空間的正交補",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntnu-106-dm_la",
-     "school": "ntnu",
-     "year": 106,
-     "qno": "5",
-     "points": 12,
-     "difficulty": 3,
-     "summary": "構造把指定單位向量映到目標單位向量的三維正交算子",
-     "format": "calc"
-    },
-    {
-     "paper_id": "ntu-106-dm_la",
-     "school": "ntu",
-     "year": 106,
-     "qno": "4",
-     "points": 10,
-     "difficulty": 2,
-     "summary": "求指定內積下包含給定向量的正交規範基底",
-     "format": "calc"
-    }
-   ]
-  },
-  {
    "id": "la.system.elim",
    "name": "高斯消去、列梯形式、解的存在與唯一",
    "unit": "la.system",
    "unit_name": "線性系統",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 25,
-   "appear_rate": 0.4237,
-   "recent_rate": 0.4138,
+   "appear_rate": 0.4167,
+   "recent_rate": 0.4,
    "early_rate": 0.4333,
    "rising": false,
    "points": 171.6,
-   "points_share": 0.0606,
+   "points_share": 0.0593,
    "outside_hits": [],
    "questions": 33,
    "schools_hit": 6,
@@ -36615,7 +36715,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 6
     },
     "ncu": {
@@ -36971,14 +37071,14 @@
    "unit": "la.ortho",
    "unit_name": "正交性",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 20,
-   "appear_rate": 0.339,
-   "recent_rate": 0.3103,
+   "appear_rate": 0.3333,
+   "recent_rate": 0.3,
    "early_rate": 0.3667,
    "rising": false,
    "points": 144.7,
-   "points_share": 0.0511,
+   "points_share": 0.05,
    "outside_hits": [],
    "questions": 26,
    "schools_hit": 6,
@@ -36992,7 +37092,7 @@
      "hits": 3
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 2
     },
     "ncu": {
@@ -37278,14 +37378,14 @@
    "unit": "la.eigen",
    "unit_name": "特徵值",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 16,
-   "appear_rate": 0.2712,
-   "recent_rate": 0.4138,
+   "appear_rate": 0.2667,
+   "recent_rate": 0.4,
    "early_rate": 0.1333,
    "rising": true,
    "points": 106.4,
-   "points_share": 0.0376,
+   "points_share": 0.0368,
    "outside_hits": [],
    "questions": 17,
    "schools_hit": 5,
@@ -37299,7 +37399,7 @@
      "hits": 2
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 3
     },
     "ncu": {
@@ -37495,14 +37595,14 @@
    "unit": "la.sym",
    "unit_name": "對稱矩陣與分解",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 13,
-   "appear_rate": 0.2203,
-   "recent_rate": 0.2414,
+   "appear_rate": 0.2167,
+   "recent_rate": 0.2333,
    "early_rate": 0.2,
    "rising": false,
    "points": 116.5,
-   "points_share": 0.0411,
+   "points_share": 0.0403,
    "outside_hits": [],
    "questions": 19,
    "schools_hit": 5,
@@ -37516,7 +37616,7 @@
      "hits": 4
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -37732,14 +37832,14 @@
    "unit": "la.sym",
    "unit_name": "對稱矩陣與分解",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 10,
-   "appear_rate": 0.1695,
-   "recent_rate": 0.1379,
+   "appear_rate": 0.1667,
+   "recent_rate": 0.1333,
    "early_rate": 0.2,
    "rising": false,
    "points": 49.7,
-   "points_share": 0.0175,
+   "points_share": 0.0172,
    "outside_hits": [],
    "questions": 14,
    "schools_hit": 4,
@@ -37753,7 +37853,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 5
     },
     "ncu": {
@@ -37919,14 +38019,14 @@
    "unit": "la.space",
    "unit_name": "向量空間",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 2,
-   "appear_rate": 0.0339,
-   "recent_rate": 0.069,
+   "appear_rate": 0.0333,
+   "recent_rate": 0.0667,
    "early_rate": 0.0,
    "rising": false,
    "points": 12.0,
-   "points_share": 0.0042,
+   "points_share": 0.0041,
    "outside_hits": [],
    "questions": 2,
    "schools_hit": 2,
@@ -37940,7 +38040,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 1
     },
     "ncu": {
@@ -37986,14 +38086,14 @@
    "unit": "la.misc",
    "unit_name": "其他",
    "subject": "la",
-   "slots": 59,
+   "slots": 60,
    "hits": 1,
-   "appear_rate": 0.0169,
+   "appear_rate": 0.0167,
    "recent_rate": 0.0,
    "early_rate": 0.0333,
    "rising": false,
    "points": 5.0,
-   "points_share": 0.0018,
+   "points_share": 0.0017,
    "outside_hits": [],
    "questions": 1,
    "schools_hit": 1,
@@ -38007,7 +38107,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 9,
+     "slots": 10,
      "hits": 0
     },
     "ncu": {
@@ -45043,18 +45143,18 @@
    "unit": "prob.event",
    "unit_name": "事件機率",
    "subject": "prob",
-   "slots": 10,
-   "hits": 7,
-   "appear_rate": 0.7,
-   "recent_rate": 0.625,
+   "slots": 11,
+   "hits": 8,
+   "appear_rate": 0.7273,
+   "recent_rate": 0.6667,
    "early_rate": 1.0,
    "rising": false,
-   "points": 46.5,
-   "points_share": 0.4515,
+   "points": 51.5,
+   "points_share": 0.4769,
    "outside_hits": [
     "nchu-108"
    ],
-   "questions": 11,
+   "questions": 12,
    "schools_hit": 2,
    "by_school": {
     "nccu": {
@@ -45062,8 +45162,8 @@
      "hits": 6
     },
     "nchu": {
-     "slots": 1,
-     "hits": 1
+     "slots": 2,
+     "hits": 2
     },
     "nsysu": {
      "slots": 1,
@@ -45094,6 +45194,16 @@
      "points": 4,
      "difficulty": 1,
      "summary": "由兩事件機率與條件機率求另一條件機率的分母",
+     "format": "mc_single"
+    },
+    {
+     "paper_id": "nchu-114-dm_la-A",
+     "school": "nchu",
+     "year": 114,
+     "qno": "5",
+     "points": 5,
+     "difficulty": 2,
+     "summary": "貝氏定理求檢驗陽性者實際未感染的機率",
      "format": "mc_single"
     },
     {
@@ -45194,14 +45304,14 @@
    "unit": "prob.random",
    "unit_name": "隨機變數",
    "subject": "prob",
-   "slots": 10,
+   "slots": 11,
    "hits": 3,
-   "appear_rate": 0.3,
-   "recent_rate": 0.375,
+   "appear_rate": 0.2727,
+   "recent_rate": 0.3333,
    "early_rate": 0.0,
    "rising": true,
    "points": 25.0,
-   "points_share": 0.2427,
+   "points_share": 0.2315,
    "outside_hits": [],
    "questions": 4,
    "schools_hit": 2,
@@ -45211,7 +45321,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 1,
+     "slots": 2,
      "hits": 0
     },
     "nsysu": {
@@ -45273,14 +45383,14 @@
    "unit": "prob.event",
    "unit_name": "事件機率",
    "subject": "prob",
-   "slots": 10,
+   "slots": 11,
    "hits": 2,
-   "appear_rate": 0.2,
-   "recent_rate": 0.125,
+   "appear_rate": 0.1818,
+   "recent_rate": 0.1111,
    "early_rate": 0.5,
    "rising": false,
    "points": 11.5,
-   "points_share": 0.1117,
+   "points_share": 0.1065,
    "outside_hits": [],
    "questions": 2,
    "schools_hit": 2,
@@ -45290,7 +45400,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 1,
+     "slots": 2,
      "hits": 0
     },
     "nsysu": {
@@ -45332,14 +45442,14 @@
    "unit": "prob.random",
    "unit_name": "隨機變數",
    "subject": "prob",
-   "slots": 10,
+   "slots": 11,
    "hits": 1,
-   "appear_rate": 0.1,
+   "appear_rate": 0.0909,
    "recent_rate": 0.0,
    "early_rate": 0.5,
    "rising": false,
    "points": 10.0,
-   "points_share": 0.0971,
+   "points_share": 0.0926,
    "outside_hits": [],
    "questions": 1,
    "schools_hit": 1,
@@ -45349,7 +45459,7 @@
      "hits": 1
     },
     "nchu": {
-     "slots": 1,
+     "slots": 2,
      "hits": 0
     },
     "nsysu": {
@@ -45381,14 +45491,14 @@
    "unit": "prob.process",
    "unit_name": "隨機過程",
    "subject": "prob",
-   "slots": 10,
+   "slots": 11,
    "hits": 1,
-   "appear_rate": 0.1,
-   "recent_rate": 0.125,
+   "appear_rate": 0.0909,
+   "recent_rate": 0.1111,
    "early_rate": 0.0,
    "rising": false,
    "points": 7.0,
-   "points_share": 0.068,
+   "points_share": 0.0648,
    "outside_hits": [],
    "questions": 1,
    "schools_hit": 1,
@@ -45398,7 +45508,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 1,
+     "slots": 2,
      "hits": 0
     },
     "nsysu": {
@@ -45430,14 +45540,14 @@
    "unit": "prob.random",
    "unit_name": "隨機變數",
    "subject": "prob",
-   "slots": 10,
+   "slots": 11,
    "hits": 0,
    "appear_rate": 0.0,
    "recent_rate": 0.0,
    "early_rate": 0.0,
    "rising": false,
    "points": 3.0,
-   "points_share": 0.0291,
+   "points_share": 0.0278,
    "outside_hits": [
     "nccu-114"
    ],
@@ -45449,7 +45559,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 1,
+     "slots": 2,
      "hits": 0
     },
     "nsysu": {
@@ -45481,7 +45591,7 @@
    "unit": "prob.misc",
    "unit_name": "其他",
    "subject": "prob",
-   "slots": 10,
+   "slots": 11,
    "hits": 0,
    "appear_rate": 0.0,
    "recent_rate": 0.0,
@@ -45498,7 +45608,7 @@
      "hits": 0
     },
     "nchu": {
-     "slots": 1,
+     "slots": 2,
      "hits": 0
     },
     "nsysu": {
@@ -45624,120 +45734,120 @@
    "id": "co.datapath",
    "name": "處理器",
    "subject": "co",
-   "appear_rate": 0.9565,
-   "points_share": 0.2889
+   "appear_rate": 0.9571,
+   "points_share": 0.2887
   },
   {
    "id": "co.memory",
    "name": "記憶體階層",
    "subject": "co",
-   "appear_rate": 0.8696,
-   "points_share": 0.3084
+   "appear_rate": 0.8714,
+   "points_share": 0.3083
   },
   {
    "id": "co.perf",
    "name": "效能",
    "subject": "co",
-   "appear_rate": 0.6522,
-   "points_share": 0.1369
+   "appear_rate": 0.6429,
+   "points_share": 0.1355
   },
   {
    "id": "co.isa",
    "name": "指令集",
    "subject": "co",
-   "appear_rate": 0.5507,
-   "points_share": 0.0782
+   "appear_rate": 0.5429,
+   "points_share": 0.0772
   },
   {
    "id": "co.arith",
    "name": "計算機算術",
    "subject": "co",
-   "appear_rate": 0.4348,
-   "points_share": 0.0729
+   "appear_rate": 0.4429,
+   "points_share": 0.0741
   },
   {
    "id": "co.io",
    "name": "輸入輸出與平行",
    "subject": "co",
-   "appear_rate": 0.4493,
-   "points_share": 0.0906
+   "appear_rate": 0.4571,
+   "points_share": 0.0925
   },
   {
    "id": "co.logic",
    "name": "數位邏輯基礎",
    "subject": "co",
-   "appear_rate": 0.087,
-   "points_share": 0.0214
+   "appear_rate": 0.0857,
+   "points_share": 0.0211
   },
   {
    "id": "co.misc",
    "name": "其他",
    "subject": "co",
-   "appear_rate": 0.0145,
-   "points_share": 0.0027
+   "appear_rate": 0.0143,
+   "points_share": 0.0026
   },
   {
    "id": "os.memory",
    "name": "記憶體管理",
    "subject": "os",
-   "appear_rate": 0.9114,
-   "points_share": 0.2499
+   "appear_rate": 0.9125,
+   "points_share": 0.2513
   },
   {
    "id": "os.sched",
    "name": "CPU 排程",
    "subject": "os",
-   "appear_rate": 0.7595,
-   "points_share": 0.1348
+   "appear_rate": 0.7625,
+   "points_share": 0.1367
   },
   {
    "id": "os.process",
    "name": "行程與執行緒",
    "subject": "os",
-   "appear_rate": 0.8101,
-   "points_share": 0.1679
+   "appear_rate": 0.8125,
+   "points_share": 0.1668
   },
   {
    "id": "os.intro",
    "name": "基本概念",
    "subject": "os",
-   "appear_rate": 0.5443,
-   "points_share": 0.0709
+   "appear_rate": 0.55,
+   "points_share": 0.0711
   },
   {
    "id": "os.storage",
    "name": "儲存與檔案系統",
    "subject": "os",
-   "appear_rate": 0.7215,
-   "points_share": 0.1505
+   "appear_rate": 0.725,
+   "points_share": 0.1496
   },
   {
    "id": "os.deadlock",
    "name": "死結",
    "subject": "os",
-   "appear_rate": 0.443,
-   "points_share": 0.0522
+   "appear_rate": 0.45,
+   "points_share": 0.0526
   },
   {
    "id": "os.sync",
    "name": "同步",
    "subject": "os",
-   "appear_rate": 0.5696,
-   "points_share": 0.0999
+   "appear_rate": 0.575,
+   "points_share": 0.0991
   },
   {
    "id": "os.security",
    "name": "保護與其他",
    "subject": "os",
-   "appear_rate": 0.3671,
-   "points_share": 0.0591
+   "appear_rate": 0.3625,
+   "points_share": 0.0583
   },
   {
    "id": "os.dist",
    "name": "分散式系統",
    "subject": "os",
-   "appear_rate": 0.1013,
-   "points_share": 0.0147
+   "appear_rate": 0.1,
+   "points_share": 0.0145
   },
   {
    "id": "os.misc",
@@ -45750,106 +45860,106 @@
    "id": "dm.count",
    "name": "計數",
    "subject": "dm",
-   "appear_rate": 0.9306,
-   "points_share": 0.4395
+   "appear_rate": 0.9315,
+   "points_share": 0.4374
   },
   {
    "id": "dm.number",
    "name": "數論",
    "subject": "dm",
-   "appear_rate": 0.5972,
-   "points_share": 0.1146
+   "appear_rate": 0.6027,
+   "points_share": 0.115
   },
   {
    "id": "dm.logic",
    "name": "邏輯與證明",
    "subject": "dm",
-   "appear_rate": 0.6389,
-   "points_share": 0.1161
+   "appear_rate": 0.6438,
+   "points_share": 0.119
   },
   {
    "id": "dm.set",
    "name": "集合、關係、函數",
    "subject": "dm",
-   "appear_rate": 0.6528,
-   "points_share": 0.1296
+   "appear_rate": 0.6575,
+   "points_share": 0.1299
   },
   {
    "id": "dm.graph",
    "name": "圖論",
    "subject": "dm",
-   "appear_rate": 0.75,
-   "points_share": 0.1536
+   "appear_rate": 0.7397,
+   "points_share": 0.1524
   },
   {
    "id": "dm.lang",
    "name": "自動機與形式語言",
    "subject": "dm",
-   "appear_rate": 0.125,
-   "points_share": 0.0175
+   "appear_rate": 0.1233,
+   "points_share": 0.0174
   },
   {
    "id": "dm.algebra",
    "name": "代數結構",
    "subject": "dm",
-   "appear_rate": 0.0972,
-   "points_share": 0.0222
+   "appear_rate": 0.0959,
+   "points_share": 0.022
   },
   {
    "id": "dm.misc",
    "name": "其他",
    "subject": "dm",
-   "appear_rate": 0.0417,
-   "points_share": 0.007
-  },
-  {
-   "id": "la.space",
-   "name": "向量空間",
-   "subject": "la",
-   "appear_rate": 0.8305,
-   "points_share": 0.2662
+   "appear_rate": 0.0411,
+   "points_share": 0.0069
   },
   {
    "id": "la.ortho",
    "name": "正交性",
    "subject": "la",
-   "appear_rate": 0.8305,
-   "points_share": 0.2362
+   "appear_rate": 0.8333,
+   "points_share": 0.2463
+  },
+  {
+   "id": "la.space",
+   "name": "向量空間",
+   "subject": "la",
+   "appear_rate": 0.8333,
+   "points_share": 0.2646
   },
   {
    "id": "la.eigen",
    "name": "特徵值",
    "subject": "la",
-   "appear_rate": 0.8644,
-   "points_share": 0.1806
+   "appear_rate": 0.85,
+   "points_share": 0.1769
   },
   {
    "id": "la.sym",
    "name": "對稱矩陣與分解",
    "subject": "la",
-   "appear_rate": 0.661,
-   "points_share": 0.1332
+   "appear_rate": 0.65,
+   "points_share": 0.1305
   },
   {
    "id": "la.system",
    "name": "線性系統",
    "subject": "la",
-   "appear_rate": 0.7119,
-   "points_share": 0.1226
+   "appear_rate": 0.7,
+   "points_share": 0.1206
   },
   {
    "id": "la.det",
    "name": "行列式",
    "subject": "la",
-   "appear_rate": 0.4407,
+   "appear_rate": 0.45,
    "points_share": 0.0594
   },
   {
    "id": "la.misc",
    "name": "其他",
    "subject": "la",
-   "appear_rate": 0.0169,
-   "points_share": 0.0018
+   "appear_rate": 0.0167,
+   "points_share": 0.0017
   },
   {
    "id": "prog.memory",
@@ -45974,22 +46084,22 @@
    "id": "prob.event",
    "name": "事件機率",
    "subject": "prob",
-   "appear_rate": 0.8,
-   "points_share": 0.5631
+   "appear_rate": 0.8182,
+   "points_share": 0.5833
   },
   {
    "id": "prob.random",
    "name": "隨機變數",
    "subject": "prob",
-   "appear_rate": 0.4,
-   "points_share": 0.3689
+   "appear_rate": 0.3636,
+   "points_share": 0.3519
   },
   {
    "id": "prob.process",
    "name": "隨機過程",
    "subject": "prob",
-   "appear_rate": 0.1,
-   "points_share": 0.068
+   "appear_rate": 0.0909,
+   "points_share": 0.0648
   },
   {
    "id": "prob.misc",
@@ -46081,31 +46191,31 @@
    ]
   },
   "nchu": {
-   "papers_tagged": 21,
+   "papers_tagged": 23,
    "subject_points_share": {
-    "ds": 0.1359,
-    "algo": 0.1033,
-    "co": 0.1808,
-    "os": 0.1379,
-    "dm": 0.1869,
-    "la": 0.211,
-    "prog": 0.0195,
-    "net": 0.0048,
-    "sec": 0.0038,
-    "prob": 0.0043
+    "ds": 0.124,
+    "algo": 0.0943,
+    "co": 0.1868,
+    "os": 0.1476,
+    "dm": 0.1837,
+    "la": 0.2187,
+    "prog": 0.0178,
+    "net": 0.0043,
+    "sec": 0.0035,
+    "prob": 0.0061
    },
    "out_of_scope_share": {
-    "other": 0.0086,
-    "calculus": 0.0033
+    "other": 0.01,
+    "calculus": 0.003
    },
    "formats": {
-    "calc": 117,
+    "calc": 123,
     "tf": 91,
-    "fill": 27,
+    "fill": 28,
     "short": 24,
-    "mc_single": 203,
+    "mc_single": 240,
     "code": 11,
-    "proof": 8,
+    "proof": 9,
     "mc_multi": 51,
     "design": 3
    },

@@ -164,7 +164,7 @@ async function checkIndex(page, base, width) {
   const nchu = page.locator('[data-paper-id="nchu-115-co_os-A"]');
   assert.equal(await nchu.locator('a[href$="/PastExamsSearch"]').count(), 1);
   assert.match(await nchu.textContent(), /資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組/);
-  assert.ok(await page.locator('#search-down').isVisible(), '篩到中興卷時要顯示維護提示');
+  if (await page.locator('#search-down').count()) assert.ok(await page.locator('#search-down').isVisible(), '篩到中興卷時要顯示維護提示');
   await checkLayout(page, `中興查詢步驟 ${width}`);
 }
 

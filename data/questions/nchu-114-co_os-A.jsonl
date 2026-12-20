@@ -1,0 +1,26 @@
+{"paper_id": "nchu-114-co_os-A", "qno": "1", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "將主記憶體分配給多個行程共享的 OS 功能名稱"}
+{"paper_id": "nchu-114-co_os-A", "qno": "2", "points": 2, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "多執行緒適用情境的兩則敘述判斷真偽"}
+{"paper_id": "nchu-114-co_os-A", "qno": "3", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "哪些項目屬於 OS 的檔案管理功能"}
+{"paper_id": "nchu-114-co_os-A", "qno": "4", "points": 2, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "中斷、trap 與系統呼叫各自對應的用途配對"}
+{"paper_id": "nchu-114-co_os-A", "qno": "5", "points": 2, "format": "mc_single", "topics": ["os.memory.demand_paging"], "scope": "in", "difficulty": 1, "summary": "決定何時把頁面載入主記憶體的虛擬記憶體策略"}
+{"paper_id": "nchu-114-co_os-A", "qno": "6", "points": 2, "format": "mc_single", "topics": ["os.intro.structure"], "scope": "in", "difficulty": 1, "summary": "微核心應保留哪些功能"}
+{"paper_id": "nchu-114-co_os-A", "qno": "7", "points": 2, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "死結必要條件與其定義的配對"}
+{"paper_id": "nchu-114-co_os-A", "qno": "8", "points": 2, "format": "mc_single", "topics": ["os.deadlock.deadlock"], "scope": "in", "difficulty": 1, "summary": "直接型死結預防要阻止哪一個條件"}
+{"paper_id": "nchu-114-co_os-A", "qno": "9", "points": 2, "format": "mc_single", "topics": ["os.memory.alloc"], "scope": "in", "difficulty": 1, "summary": "分頁與分段特性的兩則敘述判斷真偽"}
+{"paper_id": "nchu-114-co_os-A", "qno": "10", "points": 2, "format": "mc_single", "topics": ["os.storage.fs"], "scope": "in", "difficulty": 1, "summary": "固定區塊檔案系統加大區塊對傳輸量與空間利用率的影響"}
+{"paper_id": "nchu-114-co_os-A", "qno": "11", "points": 2, "format": "mc_single", "topics": ["os.process.thread"], "scope": "in", "difficulty": 1, "summary": "使用者層與核心層執行緒的錯誤敘述"}
+{"paper_id": "nchu-114-co_os-A", "qno": "12", "points": 2, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "FIFO 增加頁框反而缺頁變多與區域性的因果判斷"}
+{"paper_id": "nchu-114-co_os-A", "qno": "13", "points": 2, "format": "mc_single", "topics": ["os.sync.cs"], "scope": "in", "difficulty": 2, "summary": "以 test-and-set 實作臨界區時無死結、無飢餓等性質判斷"}
+{"paper_id": "nchu-114-co_os-A", "qno": "14", "points": 4, "format": "mc_single", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "FIFO 下先正序再逆序存取多個頁面的缺頁次數"}
+{"paper_id": "nchu-114-co_os-A", "qno": "15", "points": 4, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "最長剩餘時間優先排程的平均回轉時間"}
+{"paper_id": "nchu-114-co_os-A", "qno": "16", "points": 4, "format": "mc_single", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 2, "summary": "SRTF 排程下不同到達時間行程的內容切換次數"}
+{"paper_id": "nchu-114-co_os-A", "qno": "17", "points": 5, "format": "mc_single", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 1, "summary": "超純量架構的主要效益", "flags": ["ocr_garbled"]}
+{"paper_id": "nchu-114-co_os-A", "qno": "18", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "由指令與資料快取失誤率及懲罰求記憶體停頓週期總數"}
+{"paper_id": "nchu-114-co_os-A", "qno": "19", "points": 5, "format": "mc_single", "topics": ["co.memory.dram"], "scope": "in", "difficulty": 1, "summary": "DRAM 需要定期刷新的原因"}
+{"paper_id": "nchu-114-co_os-A", "qno": "20", "points": 5, "format": "mc_single", "topics": ["co.datapath.ilp"], "scope": "in", "difficulty": 2, "summary": "亂序執行中重排序緩衝區的錯誤敘述"}
+{"paper_id": "nchu-114-co_os-A", "qno": "21", "points": 5, "format": "mc_single", "topics": ["co.datapath.pipeline", "co.perf.metrics"], "scope": "in", "difficulty": 2, "summary": "由資料危障停頓與有效 CPI 反推基本 CPI"}
+{"paper_id": "nchu-114-co_os-A", "qno": "22", "points": 5, "format": "mc_single", "topics": ["co.memory.cache"], "scope": "in", "difficulty": 2, "summary": "集合關聯式快取的位址切分求 tag 位元數"}
+{"paper_id": "nchu-114-co_os-A", "qno": "IV-1", "points": 6, "format": "calc", "topics": ["os.sched.sched"], "scope": "in", "difficulty": 3, "summary": "I/O 與計算交錯的行程以最短剩餘計算時間排程時 CPU 閒置比例"}
+{"paper_id": "nchu-114-co_os-A", "qno": "IV-2", "points": 6, "format": "calc", "topics": ["os.memory.replacement"], "scope": "in", "difficulty": 2, "summary": "給定參考串求 LRU、FIFO 與 OPT 的缺頁次數"}
+{"paper_id": "nchu-114-co_os-A", "qno": "IV-3", "points": 8, "format": "calc", "topics": ["co.arith.float"], "scope": "in", "difficulty": 2, "summary": "十六進位 IEEE 754 單精度數轉十進位"}
+{"paper_id": "nchu-114-co_os-A", "qno": "IV-4", "points": 12, "format": "fill", "topics": ["co.io.coherence"], "scope": "in", "difficulty": 1, "summary": "填寫 MESI 各狀態全名、乾淨與否及是否多快取共有"}
