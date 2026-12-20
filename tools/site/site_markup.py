@@ -2,7 +2,7 @@
 
 from html import escape
 import re
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 
 ATOMS = re.compile(
@@ -28,6 +28,49 @@ def web_url(value):
         if url.scheme in {"https", "http"} and url.netloc:
             return value
     return ""
+
+
+# 中興官方試題資料庫（histud）的 ShowPdf 網址要先在同一工作階段選系所與學年才會出檔，不能直連；
+# 這類卷一律改連查詢頁並列出選單步驟。對方恢復服務後，把 SEARCH_DOWN 改成 False 即可撤下維護提示。
+SEARCH_DOWN = True
+SEARCH_DOWN_NOTE = "2026-12-20 查核時，中興大學官方試題資料庫維護中，暫時無法下載；恢復後請依步驟查詢。"
+SEARCH_PATH = "/ShowPdf/"
+
+
+def needs_search(paper):
+    url = web_url(paper.get("source_url"))
+    return bool(url) and urlsplit(url).path.startswith(SEARCH_PATH)
+
+
+def search_steps(paper):
+    name = unquote(urlsplit(paper["source_url"]).path[len(SEARCH_PATH):])
+    return f"{paper['dept']} → 碩士班 → {paper['year']} 學年 → {name}"
+
+
+def _link(url, text):
+    return f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(text)}</a>'
+
+
+def paper_links(paper, full=False):
+    """原卷連結的 HTML。full=True 用在來源表，另外附來源頁；題目旁的出處只放主要連結。"""
+    url = web_url(paper.get("source_url"))
+    page = web_url(paper.get("source_page"))
+    if needs_search(paper):
+        if not page:
+            raise ValueError(f"{paper['paper_id']} 需要查詢頁卻沒有 source_page")
+        html = (_link(page, "原卷查詢頁") + f'<span class="paper-steps">（{escape(search_steps(paper))}）</span>')
+        if SEARCH_DOWN:
+            html += '<span class="paper-down">（維護中）</span>'
+        return html
+    if not url:
+        return "未提供公開連結"
+    parts = [_link(url, "原卷（zip）" if urlsplit(url).path.lower().endswith(".zip") else "原卷")]
+    mirror = web_url(paper.get("mirror_url"))
+    if mirror:
+        parts.append(_link(mirror, "備份"))
+    if full and page and page != url:
+        parts.append(_link(page, "來源頁"))
+    return " · ".join(parts)
 
 
 def front_matter(source):

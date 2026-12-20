@@ -12,7 +12,7 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / "site"))
-from site_markup import front_matter, markdown, solution_sections, web_url
+from site_markup import SEARCH_DOWN, SEARCH_DOWN_NOTE, front_matter, markdown, needs_search, paper_links, solution_sections, web_url
 from concept_visuals import render_visual
 
 
@@ -56,10 +56,6 @@ def public_text(text):
     for original, visible in PUBLIC_TERMS.items():
         text = text.replace(original, visible)
     return text
-
-
-def paper_link(url):
-    return f'<a href="{escape(url)}">原卷</a>' if url else "未提供公開連結"
 
 
 def read(name):
@@ -130,12 +126,11 @@ def build_solutions(selection, papers):
         if metadata.get("id") != entry["id"] or metadata.get("topic") != entry["topic"]:
             raise ValueError(f"詳解與選題索引不符：{entry['id']}")
         paper = papers[entry["paper_id"]]
-        source = web_url(paper.get("source_url"))
         points = "配分未標示" if entry["points"] is None else f"{entry['points']:g} 分"
         solutions.append({
             "id": entry["id"], "subject": entry["subject"], "topic": entry["topic"], "title": public_text(entry["topic_name"]),
             "credit": f"{entry['school_name']} {entry['year']} 學年 · 題號 {entry['qno']} · {points}",
-            "school": entry["school"], "source": paper_link(source),
+            "school": entry["school"], "source": paper_links(paper),
             "question": markdown(public_text(sections["題目"]), heading_shift=2),
             "solution": "".join(
                 f"<h4>{name}</h4>{markdown(public_text(sections[name]), heading_shift=2)}" for name in ("解答", "答案", "常見錯誤")
@@ -418,7 +413,7 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
         "subject": subject,
         "topics": [ranking_data(t) for t in topics],
         "history": history,
-        "papers": {pid: [papers[pid]["school"], papers[pid]["year"], web_url(papers[pid].get("source_url"))]
+        "papers": {pid: [papers[pid]["school"], papers[pid]["year"], paper_links(papers[pid])]
                    for pid in sorted(referenced)},
     }
 
@@ -457,10 +452,12 @@ def sources_page(papers, schools):
     index = sorted(papers.values(), key=lambda p: (-p["year"], p["school"], p["paper_id"]))
     rows = [row(
         escape(p["school_name"]),
-        [str(p["year"]), escape(p["subject_raw"]), paper_link(web_url(p.get("source_url")))],
-        f' data-paper-id="{escape(p["paper_id"])}" data-school="{escape(p["school"])}" data-year="{p["year"]}"',
+        [str(p["year"]), escape(p["subject_raw"]), paper_links(p, full=True)],
+        f' data-paper-id="{escape(p["paper_id"])}" data-school="{escape(p["school"])}" data-year="{p["year"]}"'
+        + (' data-search="1"' if needs_search(p) else ""),
     ) for p in index]
     years = [(year, year) for year in sorted({p["year"] for p in index}, reverse=True)]
+    down = f'<p class="small notice" id="search-down">{escape(SEARCH_DOWN_NOTE)}</p>' if SEARCH_DOWN else ""
     return f'''
 <section id="papers" aria-label="歷屆考卷">
   <div class="controls-bar">
@@ -468,6 +465,8 @@ def sources_page(papers, schools):
     <label>學年 <select id="paper-year">{select_options([("", "全部學年"), *years])}</select></label>
   </div>
   <p class="small muted" id="paper-count" aria-live="polite"></p>
+  <p class="small muted">原卷連結由各校主機提供，偶爾會暫時打不開，請稍後再試。中興大學的試題要在官方查詢頁依括號內的步驟選取，無法直接連到單一考卷。</p>
+  {down}
   {table('歷屆考卷', ['學校', '學年', '科目', '原卷連結'], rows, 'papers-table')}
 </section>'''
 

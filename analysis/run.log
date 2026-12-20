@@ -7,3 +7,5 @@
 2026-12-08T09:26:40 papers=211 questions=4424 in_scope=4119 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59, 'prog': 0, 'net': 0, 'sec': 0, 'prob': 0} content_sha=8fdac681aeb167ae
 2026-12-08T09:26:49 papers=211 questions=4424 in_scope=4119 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59} content_sha=8f30bd3740704937
 2026-12-08T09:38:50 papers=221 questions=4858 in_scope=4846 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59, 'prog': 37, 'net': 18, 'sec': 18, 'prob': 10} content_sha=eb48d7bd412c65b0
+2026-12-20T22:21:19 papers=223 questions=4904 in_scope=4891 slots={'ds': 78, 'algo': 68, 'co': 70, 'os': 80, 'dm': 73, 'la': 60, 'prog': 37, 'net': 18, 'sec': 18, 'prob': 11} content_sha=b34d72b7c9a2ec85
+2026-12-20T22:27:32 papers=221 questions=4858 in_scope=4846 slots={'ds': 78, 'algo': 68, 'co': 69, 'os': 79, 'dm': 72, 'la': 59, 'prog': 37, 'net': 18, 'sec': 18, 'prob': 10} content_sha=eb48d7bd412c65b0

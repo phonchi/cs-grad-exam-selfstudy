@@ -157,7 +157,15 @@ async function checkIndex(page, base, width) {
   const rows = page.locator('[data-paper-id]:visible');
   assert.ok(await rows.count());
   assert.equal(await rows.count(), await rows.and(page.locator('[data-school=nccu][data-year="115"]')).count());
+  assert.ok(await page.locator('#search-down').isHidden(), '沒有中興卷時不顯示維護提示');
   await checkLayout(page, `考古題篩選 ${width}`);
+  // 中興 ShowPdf 不能直連：改連查詢頁、附步驟；篩到中興時顯示維護提示
+  await page.locator('#paper-school').selectOption('nchu');
+  const nchu = page.locator('[data-paper-id="nchu-115-co_os-A"]');
+  assert.equal(await nchu.locator('a[href$="/PastExamsSearch"]').count(), 1);
+  assert.match(await nchu.textContent(), /資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組/);
+  assert.ok(await page.locator('#search-down').isVisible(), '篩到中興卷時要顯示維護提示');
+  await checkLayout(page, `中興查詢步驟 ${width}`);
 }
 
 async function checkSchoolsAndTopics(page, base, width) {

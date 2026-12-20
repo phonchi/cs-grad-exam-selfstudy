@@ -84,16 +84,12 @@
       });
       const visible = expanded ? matching : matching.slice(0, 8);
       list.replaceChildren(...visible.map(([pid, number, type, summary, points]) => {
-        const [code, year, url] = papers[pid];
+        const [code, year, links] = papers[pid];
         const item = el('li');
         const meta = el('div', undefined, 'provenance');
         const score = points === null ? '配分未標示' : `${points} 分`;
         meta.append(`${schools[code]} ${year} 學年 · 題號 ${number} · ${type} · ${score} · `);
-        if (url) {
-          const link = el('a', '原卷');
-          link.href = url;
-          meta.append(link);
-        } else meta.append('未提供公開連結');
+        meta.insertAdjacentHTML('beforeend', links);  // 建置端 paper_links() 產生並已跳脫的連結
         item.append(el('p', summary), meta);
         return item;
       }));

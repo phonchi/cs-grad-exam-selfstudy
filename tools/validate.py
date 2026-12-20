@@ -98,6 +98,8 @@ def main():
         source = filename.read_text(encoding="utf-8")
         decoded = unquote(source).lower()
         check(not re.search(r"(?<![a-z])raw/", decoded), f"{filename.name} 包含 raw 路徑")
+        # 中興 ShowPdf 網址要先在同一工作階段選系所與學年才會出檔，直連只會看到錯誤頁（含 page-data 內的 HTML 片段）
+        check("/showpdf/" not in decoded, f"{filename.name} 含無法直連的中興 ShowPdf 網址")
         for word in FORBIDDEN:
             check(word not in source, f"{filename.name} 包含禁用字樣「{word}」")
         page_data = Page(source)
@@ -169,6 +171,8 @@ def main():
     if "sources" in pages:
         papers = read_json("data/papers.json")
         check(pages["sources"].papers == Counter(p["paper_id"] for p in papers), "來源頁試卷清單不完整")
+        rows = re.findall(r'<tr[^>]*data-paper-id="[^"]+"[^>]*>(.*?)</tr>', (ROOT / "sources.html").read_text(encoding="utf-8"), re.S)
+        check(rows and all("<a " in r or "未提供公開連結" in r for r in rows), "來源頁有試卷沒有原卷連結也沒有標示")
 
     # 題目不得逐字照抄原卷：去掉數學式、程式碼與表格（數據本來就要保留）後，
     # 不得有 30 字以上的敘述與 MinerU 原卷文字相同。原卷轉檔不在 repo 內時略過。
