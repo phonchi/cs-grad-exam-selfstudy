@@ -154,6 +154,39 @@ def main():
                 paper = next((p for p in papers if p["paper_id"] == pid), None)
                 check(paper is not None and not private(paper), f"{school} claims 含不公開卷題目明細")
 
+    # 科目攻略：必考考點都要排進步驟；攻略正文與導讀不放考次與百分比；參考書每筆都要有來源或說明
+    references = read_json("data/references.json")
+    for subject in subjects:
+        guide_path = ROOT / f"content/subjects/{subject}.md"
+        if not guide_path.is_file():
+            continue
+        guide = guide_path.read_text(encoding="utf-8")
+        for block in re.split(r"^### ", guide, flags=re.M)[1:]:
+            check(re.search(r"^名詞：.+＝", block, re.M), f"{guide_path.name} 步驟「{block.splitlines()[0]}」沒有名詞解釋")
+        placed = set(re.findall(r"[a-z]+(?:\.[a-z_0-9]+){2}", "\n".join(re.findall(r"^考點：(.+)$", guide, re.M))))
+        must = {t["id"] for t in summary["topics"] if t["subject"] == subject and t["tier"] == "must"}
+        check(must <= placed, f"{guide_path.name} 必考考點沒排進步驟：{sorted(must - placed)}")
+        plains = [m[1] for p in sorted((ROOT / "content/concepts").glob(f"{subject}.*.md"))
+                  if (m := re.search(r"^## 白話導讀\n(.*?)(?=^## )", p.read_text(encoding="utf-8"), re.S | re.M))]
+        for pattern, name in ((r"\d+(\.\d+)?\s*\\?[%％]", "百分比"), (r"\d+\s*考次", "考次"), (r"穩拿|必出|保證會考", "禁用詞")):
+            found = re.search(pattern, re.sub(r"`[^`\n]*`", "", "\n".join([guide, *plains])))  # 程式碼裡的 % 是取餘數
+            check(not found, f"{guide_path.name} 或導讀含{name}：{found and found[0]}")
+        for path in sorted((ROOT / "content/concepts").glob(f"{subject}.*.md")):
+            parts = dict(re.findall(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", path.read_text(encoding="utf-8"), re.S | re.M))
+            terms = [line for line in parts.get("名詞解釋", "").splitlines() if line.strip()]
+            check("白話導讀" in parts, f"{path.name} 缺白話導讀")
+            check(len(terms) >= 4 and all("＝" in line for line in terms), f"{path.name} 名詞解釋不足 4 項或格式不對")
+        record = references.get(subject)
+        check(record is not None, f"{subject} 缺參考書資料")
+        if record:
+            check(set(record["schools"]) == schools, f"{subject} 參考書的學校清單不完整")
+            for school, item in record["schools"].items():
+                check(bool(item.get("entries") or item.get("note")), f"{subject}/{school} 參考書沒有資料也沒有說明")
+                check(all(e.get("basis") in ("exam", "course") and e.get("source", "").startswith("http") and e.get("term")
+                          for e in item.get("entries", [])), f"{subject}/{school} 參考書缺性質、學期或來源")
+            check(all(e.get("source", "").startswith("http") for e in record["books"]), f"{subject} 教科書缺來源")
+            check(all(e.get("url", "").startswith("http") for e in record["courses"]), f"{subject} 課程缺網址")
+
     selected = read_json("data/solutions/selection.json")
     expected_ids = Counter(item["id"] for item in selected)
     check(len(selected) == len(expected_ids) and all(n == 1 for n in expected_ids.values()), "代表題索引的 ID 須唯一")

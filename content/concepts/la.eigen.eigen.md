@@ -2,6 +2,24 @@
 topic: la.eigen.eigen
 ---
 
+## 白話導讀
+
+矩陣乘上向量，通常會同時改變方向和長度。但有些特別的向量還留在原來那條直線上，只變成自己的倍數。這種向量叫特徵向量，倍數叫特徵值。
+
+例如 $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$。$A(1,1)^T=(3,3)^T$，是 3 倍；$A(1,-1)^T=(1,-1)^T$，是 1 倍。換成 $(1,0)^T$ 會變 $(2,1)^T$，不在原來的直線上，所以不是。這樣的方向若夠多，能湊滿整個空間，複雜的矩陣就能拆成幾個單純的伸縮。倍數也可以是負的或 0。
+
+## 名詞解釋
+
+- 特徵向量（eigenvector）＝不是零向量，而且 $A\mathbf v$ 剛好是 $\mathbf v$ 的倍數
+- 特徵值（eigenvalue）$\lambda$＝$A\mathbf v=\lambda\mathbf v$ 裡的那個倍數，可以是 0 或負數
+- 特徵多項式（characteristic polynomial）＝$\det(A-\lambda I)$ 或 $\det(\lambda I-A)$，根就是特徵值
+- 特徵空間（eigenspace）$E_\lambda$＝同一個 $\lambda$ 的所有特徵向量，再加上零向量
+- 代數重數（AM）＝$\lambda$ 是特徵多項式的幾重根
+- 幾何重數（GM）＝特徵空間的維度，也就是 $\lambda$ 最多有幾個線性獨立的特徵向量
+- 跡（trace）＝對角線上的數加起來，等於所有特徵值的和，重根要重複算
+- 譜半徑（spectral radius）＝所有特徵值取絕對值後最大的那個
+- 相似（similar）＝$B=P^{-1}AP$，兩個矩陣的特徵值完全相同
+
 ## 核心觀念
 
 - $I$ 表示與方陣 $A$ 同階的單位矩陣。等式 $A\mathbf v=\lambda\mathbf v$ 可移項為 $(A-\lambda I)\mathbf v=\mathbf 0$；尋找非零解時，左邊的矩陣必須不可逆。

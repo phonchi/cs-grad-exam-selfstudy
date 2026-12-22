@@ -82,7 +82,7 @@ $$*lock = \text{MAXVAL} - (W_{\text{cs}} + W_{\text{try}})\cdot \text{MAXVAL} - 
 3. 由於 $i \le k \le \text{MAXVAL}$，必有：
    $$\text{oldVal}_i \ge \text{MAXVAL} - \text{MAXVAL} + 1 = 1 > 0$$
 4. 因此對每一位 $R_i$（$i = 1, 2, \dots, k$），判斷式 `if (oldVal > 0)` 皆成立，每位讀者皆立即從 `reader_lock` 返回並進入臨界區，無須等待先前進入的讀者呼叫 `reader_unlock`。
-5. （補充）即使某位寫者在途中短暫嘗試 `atomic_sub(lock, MAXVAL)` 使 $W_{\text{try}} = 1$，該寫者必然失敗並立即執行 `atomic_add(lock, MAXVAL)` 回滾使 $W_{\text{try}}$ 歸零；之後 `*lock` 回復為 $\text{MAXVAL} - R_{\text{cs}} > 0$（當 $R_{\text{cs}} < \text{MAXVAL}$），後續自旋中的讀者仍可於下一輪迴圈測得 `oldVal > 0` 而與既有讀者同時進入臨界區。
+5. （補充）即使某位寫者在途中短暫嘗試 `atomic_sub(lock, MAXVAL)` 使 $W_{\text{try}} = 1$，該寫者必然失敗，接著執行 `atomic_add(lock, MAXVAL)` 回滾使 $W_{\text{try}}$ 歸零；之後 `*lock` 回復為 $\text{MAXVAL} - R_{\text{cs}} > 0$（當 $R_{\text{cs}} < \text{MAXVAL}$），回滾完成、又沒有其他人正在嘗試時，後續自旋中的讀者就能測得 `oldVal > 0`，與既有讀者同時進入臨界區。這裡只說明做得到，不保證等多久。
 
 因此，至多可有 $\text{MAXVAL} = 2^{30}$ 位讀者同時進入臨界區，得證多讀者並行性。
 

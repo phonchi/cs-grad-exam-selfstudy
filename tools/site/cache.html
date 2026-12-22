@@ -8,6 +8,7 @@
     <label>快取容量（位元組）<input type="number" name="capacity" min="1" max="1048576" value="16" required></label>
     <label>區塊大小（位元組）<input type="number" name="block" min="1" max="1048576" value="4" required></label>
     <label class="full">位址串<textarea name="addresses" rows="2" spellcheck="false" required>0x00 0x01 0x10 0x00 0x08 0x10</textarea></label>
+    <label>先猜命中幾次（可不填）<input type="number" name="guess" min="0" step="1"></label>
     <div class="controls-bar"><button class="btn btn-step" type="submit">計算快取命中</button></div>
   </form>
   <p class="sim-errors" role="alert"></p>

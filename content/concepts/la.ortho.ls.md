@@ -2,13 +2,31 @@
 topic: la.ortho.ls
 ---
 
+## 白話導讀
+
+資料有誤差時，方程組常常沒有解。既然到不了 $\mathbf b$，就找到得了的地方裡離它最近的一點。從 $\mathbf b$ 往下畫垂線，垂足就是答案，這個動作叫投影。
+
+例如量同一個長度三次，得到 1、2、6，想用一個數 $x$ 代表。要讓 $(x-1)^2+(x-2)^2+(x-6)^2$ 最小，答案是平均 $x=3$。誤差是 $-2$、$-1$、$3$，加起來是 0。這就是誤差和全 1 的向量 $(1,1,1)$ 垂直。擬合直線只是把一個未知數換成兩個，道理相同。
+
+## 名詞解釋
+
+- 正交投影（orthogonal projection）$\mathbf p$＝子空間裡離 $\mathbf b$ 最近的點，差 $\mathbf b-\mathbf p$ 和子空間垂直
+- 最小平方解（least-squares solution）$\hat{\mathbf x}$＝讓 $\|\mathbf b-A\mathbf x\|^2$ 最小的 $\mathbf x$
+- 殘差（residual）$\mathbf e$＝$\mathbf b-A\hat{\mathbf x}$，也就是擬合後剩下的誤差
+- 正規方程式（normal equations）＝$A^TA\hat{\mathbf x}=A^T\mathbf b$，意思是殘差和 $A$ 的每一行垂直
+- 行空間 $\mathcal C(A)$＝$A$ 各行的線性組合，也就是 $A\mathbf x$ 到得了的地方
+- 滿行秩（full column rank）＝各行線性獨立，沒有一行能由其他行組出來；這時最小平方解唯一
+- 冪等（idempotent）＝$P^2=P$，投影過的點再投影一次不會動
+- 最小範數解（minimum-norm solution）＝最小平方解有很多個時，長度最短的那個
+- 超平面（hyperplane）＝和某個非零向量（法向量）垂直的所有向量，例如三維空間裡過原點的平面；整個平移後不過原點的，也叫超平面
+
 ## 核心觀念
 
 - 上標 $T$ 表轉置，$I$ 是與投影矩陣同階的單位矩陣。把 $m\times n$ 矩陣 $A$ 的各行（column）依序寫成 $\mathbf a_1,\ldots,\mathbf a_n$，對係數向量 $\mathbf x=(x_1,\dots,x_n)^T$ 有 $A\mathbf x=\sum_{j=1}^n x_j\mathbf a_j$。所有可擬合的向量正好構成這些行向量張成的空間。
 - 給定子空間 $W \subseteq \mathbb{R}^m$ 與向量 $\mathbf{b} \in \mathbb{R}^m$，向量 $\mathbf{b}$ 可**唯一正交分解**為 $\mathbf{b} = \mathbf{p} + \mathbf{e}$，其中 $\mathbf{p} \in W$ 是 $\mathbf{b}$ 在 $W$ 上的**正交投影（orthogonal projection）**（即 $W$ 中距離 $\mathbf{b}$ 最近的唯一向量），而誤差向量 $\mathbf{e} = \mathbf{b} - \mathbf{p} \in W^\perp$（$W$ 的正交補空間）與 $W$ 中每個向量正交。
 - 對實矩陣 $A$（$m\times n$）及向量 $\mathbf b\in\mathbb R^m$，**最小平方法（least squares）**尋找 $\hat{\mathbf{x}}$ 最小化歐幾里得誤差平方 $\|\mathbf{b} - A\mathbf{x}\|^2$；幾何上等價於令 $A\hat{\mathbf{x}} = \mathbf{p}$ 為 $\mathbf{b}$ 在行空間（column space）$\mathcal C(A)$ 上的正交投影，故誤差向量 $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ 必落於左零空間 $\mathcal{C}(A)^\perp = \mathcal{N}(A^T)$，由此導出**正規方程式（normal equations）**：$A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$。
-- 正規方程式 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$ **永遠至少有一組解**（相容）：當 $A$ 具有**滿行秩（full column rank，各行線性獨立）**時，$A^T A$ 為對稱正定且可逆，存在**唯一**最小平方解 $\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}$；當 $A$ 秩虧（rank-deficient，行線性相依）時有無窮多組最小平方解，其中唯一落在列空間 $\mathcal{C}(A^T)$（即與 $\mathcal{N}(A)$ 正交）者為**最小範數最小平方解（minimum-norm least-squares solution）** $\mathbf{x}^+ = A^+ \mathbf{b}$（$A^+$ 是 Moore–Penrose 偽反矩陣，$\mathcal N$ 表零空間）。
-- 實方陣 $P$ 為投影至其值域 $\operatorname{im}(P)$ 的正交投影矩陣，有兩個充要條件：**對稱（$P^T = P$）**且**冪等（$P^2 = P$）**。若指定投影目標為 $W$，還要確認 $\operatorname{im}(P)=W$；投影至正交補空間 $W^\perp$ 的投影矩陣恰為 $I - P$；對子空間 $W$ 作**鏡射（reflection）**的線性算子矩陣為 $H = 2P - I$（或對超平面法向單位向量 $\mathbf{u}$ 寫成 Householder 矩陣 $I - 2\mathbf{u}\mathbf{u}^T$）。
+- 正規方程式 $A^T A \hat{\mathbf{x}} = A^T \mathbf{b}$ **永遠至少有一組解**（相容）：當 $A$ 具有**滿行秩（full column rank，各行線性獨立）**時，$A^T A$ 為對稱正定且可逆，存在**唯一**最小平方解 $\hat{\mathbf{x}} = (A^T A)^{-1} A^T \mathbf{b}$；當 $A$ 不具滿行秩（各行線性相依）時有無窮多組最小平方解，其中唯一落在列空間 $\mathcal{C}(A^T)$（即與 $\mathcal{N}(A)$ 正交）者為**最小範數最小平方解（minimum-norm least-squares solution）** $\mathbf{x}^+ = A^+ \mathbf{b}$（$A^+$ 是 Moore–Penrose 偽反矩陣，$\mathcal N$ 表零空間）。
+- 實方陣 $P$ 為投影至其值域 $\operatorname{im}(P)$ 的正交投影矩陣，充要條件是同時滿足**對稱（$P^T = P$）**與**冪等（$P^2 = P$）**。若指定投影目標為 $W$，還要確認 $\operatorname{im}(P)=W$；投影至正交補空間 $W^\perp$ 的投影矩陣恰為 $I - P$；對子空間 $W$ 作**鏡射（reflection）**的線性算子矩陣為 $H = 2P - I$（或對超平面法向單位向量 $\mathbf{u}$ 寫成 Householder 矩陣 $I - 2\mathbf{u}\mathbf{u}^T$）。
 
 ## 必背公式與結論
 

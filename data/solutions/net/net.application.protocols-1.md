@@ -38,4 +38,4 @@ source: 國立中央大學 112 學年度 碩士班考試入學試題 作業系�
 
 - **誤將 SDN 的實體容錯部署與其架構特徵混淆**：雖然 SDN 的遠端控制器在實體層面為了效能與容錯可由多台伺服器組成叢集，但從網路架構觀點（Kurose & Ross 第 4、5 章），SDN 的核心特色是「**邏輯上集中式控制平面（logically centralized control plane）**」，與傳統路由器的去中心化（per-router）控制形成對比。
 - **將 DNS 誤認為集中式資料庫**：因為所有網域名稱都從根網域 `.` 往下展開成樹狀階層，容易誤以為 DNS 是集中存放在單一主機；實際上 DNS 資料高度分散於全球成千上萬台伺服器中，同時具備「分散式」與「階層式」兩大特徵。
-- **混淆 IETF 與其他標準組織**：網際網路核心協定（RFC）由 IETF 制訂；乙太網路（802.3）與無線區域網路（802.11）等底層區域網路標準則由電機電子工程師學會（Institute of Electrical and Electronics Engineers，IEEE）制訂；全球資訊網標準（如 HTML、CSS）則由全球資訊網協會（World Wide Web Consortium，W3C）制訂。
+- **混淆 IETF 與其他標準組織**：網際網路核心協定（RFC）由 IETF 制訂；乙太網路（802.3）與無線區域網路（802.11）等底層區域網路標準則由電機電子工程師學會（Institute of Electrical and Electronics Engineers，IEEE）制訂；全球資訊網標準中，CSS 由全球資訊網協會（World Wide Web Consortium，W3C）制訂，HTML 現由 WHATWG 維護、W3C 參與合作。

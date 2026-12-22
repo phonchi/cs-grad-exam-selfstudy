@@ -273,6 +273,7 @@
     const hits = trace.filter(step => step.hit).length;
     const misses = trace.length - hits;
     metric(output, `命中 ${hits} 次 · 失誤 ${misses} 次 · 命中率 ${format.format(hits * 100 / trace.length)}%`, { hits, misses });
+    if (fields.guess.value !== '') guessResult(output, Number(fields.guess.value) === hits, `命中 ${hits} 次`);
     const bitField = (number, width) => {
       const cell = el('span', width ? number.toString(2).padStart(width, '0') : '—');
       cell.title = `十進位 ${number}`;

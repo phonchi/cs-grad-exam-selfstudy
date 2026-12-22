@@ -2,6 +2,25 @@
 topic: os.sync.cs
 ---
 
+## 白話導讀
+
+`count++` 看起來一行，拆開看是三步：讀出來、加一、寫回去。兩條執行緒若都先讀到 5，各自加一，都寫回 6，就少算了一次。
+
+解法是讓這三步同一時間只有一條執行緒能做，這段程式叫臨界區。好的解法要做到三件事：裡面最多一個人；沒人在用時，想進的人進得去；排隊的人不會被無限插隊。
+
+## 名詞解釋
+
+- 競爭條件（race condition）＝結果會因執行的先後順序而改變
+- 臨界區（critical section）＝存取共用資料、同時只能一個人進去的程式段
+- 互斥（mutual exclusion）＝同一時間最多一個在裡面
+- 進展（progress）＝裡面沒人時，想進的人要能進去，不想進的人不能擋路
+- 有限等待（bounded waiting）＝排隊期間，被別人插隊的次數有上限
+- 原子操作（atomic operation）＝在別人看來一瞬間完成、看不到做一半樣子的動作
+- `test_and_set`＝把變數設成 true，並回傳原本的值；拿到 false 才算搶到鎖
+- `compare_and_swap`＝值等於預期才換成新值，並回傳原本的值
+- 自旋鎖、忙等（spinlock, busy waiting）＝拿不到鎖就一直重試，等待時仍佔著 CPU
+- `flag`、`turn`＝Peterson 演算法的變數：誰想進去；兩人都想進時該讓誰
+
 ## 核心觀念
 
 - 多個並行合作行程（cooperating processes）存取共享資料時，若最終結果取決於各行程交錯執行的精確時間順序，稱為**競爭條件（race condition）**；因此合作行程之間必須進行**同步（synchronization）**。存取共享資源的程式碼段落稱為**臨界區（Critical Section，CS）**，其前後分別為請求進入許可的**進入區（entry section）**、釋放許可的**離開區（exit section）**與其餘的**剩餘區（remainder section）**。
@@ -9,6 +28,17 @@ topic: os.sync.cs
 - **Peterson 演算法**是經典的雙行程純軟體臨界區解法，以共享的 `flag[i]` 表示行程 $P_i$ 想進入臨界區，`turn` 指定兩者同時競爭時應禮讓誰。令 $i\in\{0,1\}$，$j=1-i$ 為對方的索引，透過先舉手表示意願再禮讓對方（`flag[i] = true; turn = j; while (flag[j] && turn == j);`）在共享讀寫皆具原子性且符合循序一致模型（sequential consistency，各行程的讀寫如同按程式順序交錯）的模型中，同時滿足互斥、進展與有限等待。真實多執行緒程式需要以合適的原子操作及記憶體順序實作，普通共享變數的同步語意依語言而定。
 - 解決臨界區問題的三大**硬體支援**為：**記憶體屏障（memory barrier）**、**原子硬體指令（atomic hardware instructions，如 `test_and_set` 與 `compare_and_swap`）**以及**原子變數（atomic variables，如 Linux 原子整數 `atomic_t`，適用於單一計數器或旗標加減而不必使用整把重量級鎖）**。**交易式記憶體（transactional memory）**則將一連串記憶體讀寫視為單一原子交易，成功時一次提交全部變更。衝突或資源不足都可能中止交易，是否重試依實作。
 - **自旋鎖（spinlock）**在鎖被佔用時讓等待執行緒持續在迴圈內**忙等（busy waiting）**而不釋放中央處理器（Central Processing Unit，CPU）：在多核心系統中，若臨界區極短，自旋鎖可省去切換開銷而具優勢；但在**單核心（單處理器）系統**上，自旋鎖等待方空轉時，持鎖方無法同時執行。若等待方不可被搶占且持鎖方必須重新取得處理器，兩者就無法進展，造成嚴重效能浪費（在不可搶占單核甚至直接死結）。
+- **用號誌（semaphore）寫生產者與消費者**：`wait` 把計數減一，不夠就等；`signal` 加一，並叫醒等待的人。兩者本身都是原子操作。初始值 `mutex = 1`（一次一人）、`empty = N`（空格數，`N` 是緩衝區格數）、`full = 0`（已放的件數）。
+
+| 順序 | 生產者 | 消費者 |
+|---|---|---|
+| 1 | `wait(empty)` | `wait(full)` |
+| 2 | `wait(mutex)` | `wait(mutex)` |
+| 3 | 放入一件 | 取出一件 |
+| 4 | `signal(mutex)` | `signal(mutex)` |
+| 5 | `signal(full)` | `signal(empty)` |
+
+兩邊都要先等數量、再拿 `mutex`。順序若反過來，緩衝區滿時，生產者會拿著 `mutex` 等空格，消費者卻要 `mutex` 才能清出空格，兩邊就卡死。
 
 ## 必背公式與結論
 

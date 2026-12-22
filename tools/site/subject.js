@@ -172,6 +172,64 @@
     updateRanking();
     for (const refresh of historyFilters.values()) refresh();
   });
+
+  // 本科攻略：步驟過關勾選與各校參考書篩選（進度只存在本機，與校頁進度分開）。
+  const steps = [...document.querySelectorAll('[data-step-key]')];
+  const stepKey = 'cs-grad-exam:subject-v1';
+  const doneSteps = HC.saved(stepKey);  // 留一份在頁面上：瀏覽器禁止儲存時，勾選仍能累加
+  const refRows = [...document.querySelectorAll('[data-ref-school]')];
+
+  function renderSteps() {
+    let count = 0;
+    for (const box of steps) {
+      box.checked = doneSteps.has(box.dataset.stepKey);
+      const code = box.dataset.stepKey.split(':')[1];
+      for (const node of document.querySelectorAll(`[data-step="${code}"]`)) node.classList.toggle('is-done', box.checked);
+      if (box.checked) count++;
+    }
+    document.querySelector('[data-guide-count]').textContent = count;
+    const cta = document.querySelector('[data-guide-cta]');
+    const next = steps.findIndex(box => !box.checked);
+    if (next < 0) {
+      cta.textContent = '全部過關！用自測再驗一次 →';
+      cta.href = 'quiz.html';
+    } else {
+      cta.textContent = count ? `接著讀：第 ${next + 1} 步 ↓` : '從第 1 步開始 ↓';
+      cta.href = `#${steps[next].closest('.stop-card').id}`;
+    }
+  }
+  // 步驟裡的概念卡連結停在卡片開頭，並切回概念分頁（卡片可能還停在代表題）
+  for (const link of document.querySelectorAll('.stop-card .practice-link')) {
+    const card = cards.get(decodeURIComponent(link.hash.slice(1)));
+    const tab = card && byId(`${card.id}-concept-tab`);
+    if (tab && link.textContent.startsWith('概念卡')) link.addEventListener('click', () => {
+      card.open = true;
+      activate(card, tab);
+    });
+  }
+  if (steps.length) {
+    for (const box of steps) {
+      box.addEventListener('change', () => {
+        const latest = HC.saved(stepKey);  // 其他科目頁可能同時開著，先併入最新進度
+        for (const key of doneSteps) if (!key.startsWith(`${subject}:`) && !latest.has(key)) doneSteps.delete(key);
+        for (const key of latest) if (!key.startsWith(`${subject}:`)) doneSteps.add(key);
+        if (box.checked) doneSteps.add(box.dataset.stepKey);
+        else doneSteps.delete(box.dataset.stepKey);
+        if (!HC.save(stepKey, doneSteps)) {
+          document.querySelector('.metro-tip').textContent = '這個瀏覽器不能存進度，這次先在本頁打勾。';
+        }
+        renderSteps();
+      });
+    }
+    renderSteps();
+  }
+  function filterReferences() {
+    const selected = HC.selectedSchools();
+    for (const row of refRows) row.hidden = !selected.includes(row.dataset.refSchool);
+  }
+  document.addEventListener('schoolschange', filterReferences);
+  filterReferences();
+
   updateRanking();
   followLink();
 })();

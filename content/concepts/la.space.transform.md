@@ -2,6 +2,24 @@
 topic: la.space.transform
 ---
 
+## 白話導讀
+
+繞原點旋轉、從原點放大、投影到過原點的直線，都會保持加法和倍數，這種函數叫線性變換。好處是不必記住每個點去哪裡，只要記基底去哪裡。
+
+例如 $T(1,0)=(2,1)$、$T(0,1)=(0,3)$。那麼 $T(4,5)=4(2,1)+5(0,3)=(8,19)$。把兩個輸出直著排，就得到矩陣 $\begin{bmatrix}2&0\\1&3\end{bmatrix}$。換一組基底，等於換一套座標來描述同一個動作，矩陣的數字會變，動作本身沒變。
+
+## 名詞解釋
+
+- 線性變換（linear transformation）＝滿足 $T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$、$T(c\mathbf u)=cT(\mathbf u)$ 的函數
+- 定義域、陪域、值域＝輸入所在的空間、輸出所在的空間、真正輸出得到的那些向量
+- 核（kernel）$\ker(T)$＝被 $T$ 送到零向量的所有輸入
+- 座標 $[\mathbf x]_{\mathcal B}$＝用基底 $\mathcal B$ 組出 $\mathbf x$ 時的係數；基底是剛好夠用、沒有多餘的一組方向
+- 矩陣表示 $[T]_{\mathcal B}^{\mathcal C}$＝輸入用 $\mathcal B$ 的座標、輸出用 $\mathcal C$ 的座標時，代表 $T$ 的矩陣
+- 轉移矩陣 $P_{\mathcal C\leftarrow\mathcal B}$＝把 $\mathcal B$ 座標換成 $\mathcal C$ 座標的矩陣
+- 單射（injective）、滿射（surjective）＝不同輸入必有不同輸出；陪域裡每個向量都到得了
+- 相似（similar）＝存在可逆的 $P$ 使 $B=P^{-1}AP$，代表同一個動作換基底來寫
+- 線性算子（linear operator）＝輸入和輸出在同一個空間的線性變換
+
 ## 核心觀念
 
 - 在 $T:V\to W$ 中，$V$ 是定義域，$W$ 是陪域；值域是所有實際可寫為 $T(v)$ 的向量所成的集合，可能只是 $W$ 的一部分。

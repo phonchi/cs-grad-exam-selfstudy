@@ -187,9 +187,9 @@ def pipeline():
         ("加法 add", "—", "IF", "ID", '<strong class="trace-hold">等</strong>', "EX", "MEM", "WB"),
     ))
     return figure("緊接載入的加法何時能執行？", schedule,
-                  "在具轉送（forwarding）的典型五級管線中，IF 取指、ID 解碼、EX 執行、MEM 存取記憶體、WB 寫回。"
+                  "在具前遞（forwarding）的典型五級管線中，IF 取指、ID 解碼、EX 執行、MEM 存取記憶體、WB 寫回。"
                   "add 需要 lw 載入的值。值到第 4 拍 MEM 結束才可用，第 4 拍的 EX 留一拍空泡，"
-                  "第 5 拍再把資料轉送給 add 的 EX。")
+                  "第 5 拍再把資料前遞給 add 的 EX。")
 
 
 def cache():
@@ -300,7 +300,7 @@ FIGURES = {
 
 SIMULATOR_LINKS = {
     "algo.graph.sssp": ("dijkstra", "在 Dijkstra 模擬器逐步追蹤距離"),
-    "co.datapath.pipeline": ("pipeline", "在管線模擬器比較轉送開關"),
+    "co.datapath.pipeline": ("pipeline", "在管線模擬器比較前遞開關"),
     "co.memory.cache": ("cache", "在快取模擬器切分位址並檢查命中"),
     "os.memory.alloc": ("paging", "在分頁模擬器練習轉換位址"),
     "os.sched.sched": ("scheduler", "在排程模擬器比較甘特圖與等待時間"),

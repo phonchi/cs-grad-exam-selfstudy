@@ -2,6 +2,24 @@
 topic: algo.graph.mst
 ---
 
+## 白話導讀
+
+幾個村子要牽電線，只要全部連得通，總長越短越好。這時不需要繞成圈，因為圈裡拿掉最長的一條，仍然連通，總長還更短。一直拿到沒有圈，剩下的就是最小生成樹。
+
+例如 A–B 長 1、B–C 長 2、A–C 長 4，選前兩條，總長 3。有兩種常見的選法。Kruskal 把所有邊由短到長看，會繞成圈的就跳過。Prim 從一個點開始，每次加上連到外面最短的那條。兩種方法加邊的順序可能不同，總長一定一樣。要注意，它省的是整張網的總長，兩村之間走樹上的路未必最近。
+
+## 名詞解釋
+
+- 生成樹（spanning tree）＝連通全部頂點又沒有環的一組邊；$n$ 個點恰好用 $n-1$ 條
+- 最小生成樹（MST）＝邊權總和最小的生成樹
+- Kruskal＝邊由輕到重逐條看，不會形成環就加入
+- Prim＝從一個點出發，每次加入連到樹外最輕的邊
+- 不相交集合（union-find）＝記錄哪些點已連在一起；Find 查所屬的組，Union 合併兩組
+- 切割（cut）＝把頂點分成兩邊；跨越切割的邊，兩端各在一邊
+- 切割性質（cut property）＝跨越任一切割的最輕邊，一定在某棵最小生成樹裡
+- 環性質（cycle property）＝一個環上唯一最重的邊，不會在任何最小生成樹裡
+- 瓶頸（bottleneck）＝一條路徑上最重的那條邊
+
 ## 核心觀念
 
 - 在 $G=(V,E)$ 中，$V$ 是頂點集合，$E$ 是無向邊集合；$|V|$、$|E|$ 表示各集合的元素數。生成樹的總權重是所選邊權的和，每條無向邊只計一次。
@@ -21,7 +39,7 @@ topic: algo.graph.mst
 | Prim（相鄰矩陣／陣列） | 陣列維護各點最小連邊權重 | $O(\lvert V\rvert^2)$ | 稠密圖（$\lvert E\rvert = \Theta(\lvert V\rvert^2)$） |
 | Prim（二元堆積＋相鄰串列） | 最小二元堆積（min-heap） | $O((\lvert V\rvert + \lvert E\rvert) \log \lvert V\rvert)$ | 稀疏圖 |
 | Prim（費氏堆積＋相鄰串列） | 費氏堆積（Fibonacci heap） | $O(\lvert E\rvert + \lvert V\rvert \log \lvert V\rvert)$ | 有效攤還減鍵成本 |
-| Borůvka | 連通每輪重標元件並掃描所有邊 | $O(\lvert E\rvert \log \lvert V\rvert)$ | 易於平行化 |
+| Borůvka | 每輪重標連通元件並掃描所有邊 | $O(\lvert E\rvert \log \lvert V\rvert)$ | 易於平行化 |
 
 - 兩棵不同 MST 的重要結構性質：
   - 若 $T_1, T_2$ 皆為 $G$ 的 MST，將兩者邊權重各自由小到大排序，所得的**邊權重多重集合完全相同**。

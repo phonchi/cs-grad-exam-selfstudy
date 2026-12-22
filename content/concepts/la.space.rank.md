@@ -2,6 +2,24 @@
 topic: la.space.rank
 ---
 
+## 白話導讀
+
+矩陣把輸入變成輸出時，可能會丟掉一些資訊。秩說的是輸出還剩幾個獨立方向，零空間說的是哪些輸入被壓成零。
+
+例如 $A=\begin{bmatrix}1&1\\2&2\end{bmatrix}$ 把 $(x,y)$ 變成 $(x+y,\ 2x+2y)$。輸出永遠落在 $(1,2)$ 這條線上，所以秩是 1。輸入 $(1,-1)$ 會變成 $(0,0)$，它的所有倍數也是，所以零空間也是一維。兩個加起來 $1+1=2$，剛好是輸入的維度。這就是秩—零度定理。
+
+## 名詞解釋
+
+- 秩（rank）$r$＝消去後主元的個數；主元是每個非零列的第一個非零數
+- 行空間（column space）$\mathcal C(A)$＝各行的線性組合，也就是所有到得了的輸出 $A\mathbf x$
+- 列空間（row space）$\mathcal C(A^T)$＝各列的線性組合所成的集合
+- 零空間（null space）$\mathcal N(A)$＝所有滿足 $A\mathbf x=\mathbf 0$ 的輸入
+- 左零空間（left null space）$\mathcal N(A^T)$＝所有滿足 $A^T\mathbf y=\mathbf 0$ 的 $\mathbf y$
+- 零度（nullity）＝零空間的維度，等於自由變數（所在行沒有主元的未知數）的個數
+- 特殊解（special solution）＝讓一個自由變數是 1、其他自由變數是 0，解出的齊次解
+- RREF＝消去到底的階梯狀：零列在最下面，主元逐列往右移、都是 1，主元那一行的其他數都是 0
+- 正交補空間（orthogonal complement）＝和某個子空間裡每個向量都垂直的所有向量
+
 ## 核心觀念
 
 - 把 $m\times n$ 矩陣 $A$ 視為映射 $\mathbb R^n\to\mathbb R^m$：輸入有 $n$ 個座標，輸出有 $m$ 個座標。$\mathcal N(A)$ 收集映到零的輸入，$\mathcal C(A)$ 收集所有可能的輸出。

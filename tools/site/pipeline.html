@@ -1,6 +1,6 @@
 <div class="viz-panel" id="pipeline">
   <h3>管線危障時序</h3>
-  <p class="small muted">五級 MIPS，分支在 ID 判定，等待判定再取下一條指令。暫存器可在同一拍先寫後讀。請依實際執行順序輸入指令。</p>
+  <p class="small muted">五級 MIPS，分支在 ID 判定，等待判定再取下一條指令。暫存器可在同一拍先寫後讀。開啟 Forwarding 時，結果也能送到 ID 的分支比較器，<code>lw</code> 的值也能直接送給下一道 <code>sw</code> 存回記憶體；題目若沒有這兩條路，停頓可能多 1 拍。請依實際執行順序輸入指令。</p>
   <form class="sim-form">
     <label class="full">MIPS 指令（每行一道，共 3–6 道）
       <textarea name="instructions" rows="4" required>lw $t0, 0($s0)

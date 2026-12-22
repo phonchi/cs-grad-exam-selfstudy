@@ -2,6 +2,24 @@
 topic: la.det.det
 ---
 
+## 白話導讀
+
+行列式把一個方陣濃縮成一個數，說明這個矩陣把面積或體積放大幾倍。負號表示方向翻了面，等於 0 表示被壓扁了，回不來，所以不可逆。
+
+例如 $\begin{bmatrix}3&1\\0&2\end{bmatrix}$ 把邊長 1 的正方形變成平行四邊形，底是 3、高是 2，面積是 6。用公式算也一樣：$3\times2-1\times0=6$。把整個矩陣乘 2，兩個方向都放大 2 倍，面積變 24，所以要乘 $2^2$，不能只乘 2。
+
+## 名詞解釋
+
+- 行列式（determinant）$\det(A)$＝方陣對應的一個數；二階 $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ 是 $ad-bc$
+- 奇異（singular）＝不可逆，也就是行列式等於 0；非奇異就是可逆
+- 列倍加＝把某一列的倍數加到另一列，行列式不變
+- 餘因子（cofactor）$C_{ij}$＝刪掉第 $i$ 列第 $j$ 行後的行列式，再乘上 $(-1)^{i+j}$
+- 伴隨矩陣（adjugate）$\operatorname{adj}(A)$＝把所有餘因子排成矩陣再轉置（列行對調）
+- Cramer 法則＝用兩個行列式相除，直接寫出方程組某個未知數的解；係數矩陣要是可逆方陣
+- 分塊三角矩陣＝切成小方塊後，對角線某一側的方塊全是 0
+- 反對稱矩陣（skew-symmetric）＝滿足 $A^T=-A$，所以實數時對角線都是 0
+- Schur 補＝$A$ 可逆時，分塊消去後右下角剩下的 $D-CA^{-1}B$，用來把大行列式拆成兩個小的
+
 ## 核心觀念
 
 - 矩陣元素 $a_{ij}$ 位於第 $i$ 列（row）、第 $j$ 行（column），$1\le i,j\le n$。沿一列作餘因子展開時，刪掉的是該元素所在的一列與一行，正負號由 $(-1)^{i+j}$ 決定。
@@ -28,7 +46,7 @@ topic: la.det.det
 - **特殊矩陣行列式公式**：
   1. **分塊三角矩陣與 Schur 補公式**（對角方塊 $A,D$ 是方陣）：
      $$\det\begin{bmatrix} A & B \\ 0 & D \end{bmatrix} = \det(A)\det(D), \qquad \det\begin{bmatrix} A & B \\ C & D \end{bmatrix} = \det(A)\det(D - C A^{-1} B) \text{（若 } A \text{ 可逆）}$$
-     特別地，當 $A, B, C, D$ 為同階方陣且 $CD = DC$ 時，$\det\begin{bmatrix} A & B \\ C & D \end{bmatrix} = \det(AD - BC)$；對稱反對角分塊 $\begin{bmatrix} 0 & B \\ C & 0 \end{bmatrix}$（$B, C$ 皆 $k \times k$）行列式為 $(-1)^{k^2} \det(B)\det(C) = (-1)^k \det(B)\det(C)$。
+     特別地，當 $A, B, C, D$ 為同階方陣且 $CD = DC$ 時，$\det\begin{bmatrix} A & B \\ C & D \end{bmatrix} = \det(AD - BC)$；反對角分塊 $\begin{bmatrix} 0 & B \\ C & 0 \end{bmatrix}$（$B, C$ 皆 $k \times k$）行列式為 $(-1)^{k^2} \det(B)\det(C) = (-1)^k \det(B)\det(C)$。
   2. **對角為 $a$、其餘全為 $b$ 的 $n \times n$ 矩陣** $M = (a - b)I + b J$（$J$ 為全 $1$ 矩陣，特徵值為 $n$ 與 $n-1$ 個 $0$）：
      $$\det(M) = \big(a + (n - 1)b\big)(a - b)^{n-1}$$
      （例如對角為 $x$、其餘全為 $1$ 時，行列式為 $(x + n - 1)(x - 1)^{n-1}$！）

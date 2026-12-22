@@ -132,3 +132,41 @@
   .drawing-label { font-size: .72rem; }
   .drawing-label.node { min-width: 1.5rem; padding: .12rem .2rem; }
 }
+
+/* 本科攻略、白話導讀、參考書（只用在科目頁） */
+#guide, #route, #habits, #references { margin-bottom: 2.4rem; }
+#topics, #simulators, .stop-card { scroll-margin-top: 1rem; }
+.subject-intro { padding: clamp(1rem, 2.5vw, 1.6rem); }
+.guide-ready strong { display: block; color: var(--accent3); }
+.hurdles { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: .75rem 1.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.hurdles li > strong { display: block; }
+.stop-topics a { text-decoration: none; }
+.stop-topics a:hover { text-decoration: underline; }
+.step-details { margin: 0 0 .5rem; font-size: .95rem; }
+.step-details dt { font-weight: 700; color: var(--accent2); font-size: .85rem; }
+.step-details dd { margin: 0 0 .5rem; }
+.plain-intro { background: var(--paper); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
+.plain-intro .markdown > :last-child { margin-bottom: 0; }
+.plain-label { font-weight: 700; color: var(--accent3); font-size: .85rem; margin: 0 0 .2rem; }
+.ref-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.ref-card { margin: 0; padding: 1rem 1.1rem; }
+.ref-card ul { padding-left: 1.2rem; margin: 0; }
+.ref-table td { text-align: left; white-space: normal; }
+.ref-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.ref-basis { font-size: .75rem; font-weight: 700; border: 1px solid var(--accent2); color: var(--accent2); border-radius: 4px; padding: .05rem .35rem; }
+.ref-exam { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .stop-stamp, .metro-dot { transition: none; } }
+
+.subject-intro .guide-cta { margin: 16px 0 20px; }
+
+.step-terms, .card-terms { background: var(--paper); border-radius: 8px; padding: .75rem 1rem; margin: .75rem 0; font-size: .95rem; }
+.step-terms > strong, .card-terms > summary { color: var(--accent3); font-size: .85rem; font-weight: 700; }
+.card-terms > summary { cursor: pointer; }
+.step-terms dl, .card-terms dl { margin: .4rem 0 0; }
+.step-terms dl > div, .card-terms dl > div { margin-top: .35rem; line-height: 1.6; }
+.step-terms dt, .step-terms dd, .card-terms dt, .card-terms dd { display: inline; margin: 0; }
+.step-terms dt, .card-terms dt { font-weight: 700; }
+.step-terms dt::after, .card-terms dt::after { content: "："; }
+@media (min-width: 900px) {
+  .card-terms dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+}

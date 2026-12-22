@@ -2,6 +2,24 @@
 topic: dm.logic.prop
 ---
 
+## 白話導讀
+
+日常說「如果下雨，我就帶傘」，算不算說謊要看實際情況。命題邏輯把這種句子寫成符號，每一種情況都能查表判斷，不靠語感。
+
+令 $p$ 是下雨、$q$ 是帶傘，$p\to q$ 只在「下雨卻沒帶傘」時為假。沒下雨時，帶不帶傘都不算違反約定，所以為真。兩個變數共有 $2\times2=4$ 種情況，逐列寫出就是真值表。句子裡若有「所有人」「有人」，再加上量詞，並先說清楚談的是哪一群人。
+
+## 名詞解釋
+
+- 命題（proposition）＝能判斷真或假的一句話，例如「3 是偶數」是假命題
+- $\neg p$、$p\land q$、$p\lor q$＝依序是「非 p」「p 而且 q」「p 或 q」；「或」包含兩者都成立
+- $p\to q$（implication）＝「若 p 則 q」，只有 p 真而 q 假時才是假
+- $p\leftrightarrow q$（biconditional）＝兩邊真假相同時為真
+- 真值表（truth table）＝列出變數每一種真假組合，再算出整個式子的真假
+- $\equiv$（logically equivalent）＝兩個式子在每一種情況下真假都相同
+- 述詞（predicate）＝帶有變數的句子，例如 $P(x)$ 是「x 及格」；代入某個人才有真假
+- $\forall$、$\exists$（quantifiers）＝「對所有」和「至少有一個」；談的是哪個範圍，叫論域（domain）
+- 合取範式（CNF）＝用「而且」把許多小括號接起來，括號裡只用「或」，例如 $(p\lor q)\land(\neg p\lor r)$
+
 ## 核心觀念
 
 - 命題變數 $p,q$ 的值各為真或假。真值表枚舉所有賦值；若有 $n$ 個可自由取值的命題變數，共有 $2^n$ 列。
@@ -42,7 +60,7 @@ topic: dm.logic.prop
 - 翻譯全稱量詞時用「$\forall x (P(x) \to Q(x))$」和「$\forall x (P(x) \land Q(x))$」的差別在：「所有喜劇都沒得獎」令 $C(x)$ 表示 $x$ 是喜劇，$W(x)$ 表示 $x$ 得獎，則寫成 $\forall x(C(x)\to\neg W(x))$；若誤寫成 $\forall x (C(x) \land \neg W(x))$，意思是「宇宙中萬物全都是喜劇且都沒得獎」，語意完全錯誤。反之存在量詞「有人看過某部喜劇」令 $P(x)$ 表示 $x$ 是人、$Q(x)$ 表示 $x$ 看過該部喜劇，則寫成 $\exists x(P(x)\land Q(x))$，若誤寫成 $\exists x (P(x) \to Q(x))$，只要宇宙中存在任何一個不是人（$P(x)$ 為假）的物體，該蘊含就空洞為真！
 - 逆命題（converse：$q \to p$）、否命題（inverse：$\neg p \to \neg q$）和逆否命題（contrapositive：$\neg q \to \neg p$）的差別在：只有**逆否命題**與原命題 $p \to q$ 邏輯等價；逆命題與否命題彼此等價，但與原命題皆不等價。
 - 「$p \to (q \to r)$」和「$(p \to q) \to r$」的差別在：蘊含**不滿足結合律**！$p \to (q \to r) \equiv \neg p \lor \neg q \lor r \equiv (p \land q) \to r$（僅在 $p=T, q=T, r=F$ 時假，$T$、$F$ 分別表示真與假）；而 $(p \to q) \to r \equiv (p \land \neg q) \lor r$（當 $p=F, r=F$ 時就為假），兩者截然不同。
-- 量詞分配律「$\forall$ 對 $\land$、$\exists$ 對 $\lor$」和反向分配的差別在：$\forall x (P(x) \land Q(x)) \equiv \forall x P(x) \land \forall x Q(x)$ 與 $\exists x (P(x) \lor Q(x)) \equiv \exists x P(x) \lor \exists x Q(x)$ 皆恆成立；但 把 $\forall$ 分配到 $\lor$ 或將 $\exists$ 分配到 $\land$ 一般不等價（例如「所有整數都是偶數或奇數」為真，但「全為偶數或全為奇數」為假）。
+- 量詞分配律「$\forall$ 對 $\land$、$\exists$ 對 $\lor$」和反向分配的差別在：$\forall x (P(x) \land Q(x)) \equiv \forall x P(x) \land \forall x Q(x)$ 與 $\exists x (P(x) \lor Q(x)) \equiv \exists x P(x) \lor \exists x Q(x)$ 皆恆成立；但把 $\forall$ 分配到 $\lor$ 或將 $\exists$ 分配到 $\land$ 一般不等價（例如「所有整數都是偶數或奇數」為真，但「全為偶數或全為奇數」為假）。
 
 ## 考前速查
 

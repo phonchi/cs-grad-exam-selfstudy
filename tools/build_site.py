@@ -17,6 +17,7 @@ from site_markup import SEARCH_DOWN, SEARCH_DOWN_NOTE, front_matter, markdown, n
 from concept_visuals import render_visual
 from school_pages import read_claims, read_content, school_page
 from school_guide import guide_card, pixel_boss
+from subject_guide import subject_guide
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -293,6 +294,19 @@ def question_index(papers):
     return index
 
 
+def term_list(topic_id, text):
+    """概念卡的名詞解釋：每行「- 詞＝解釋」。"""
+    rows = []
+    for line in filter(None, map(str.strip, text.splitlines())):
+        word, sep, meaning = line.removeprefix("- ").partition("＝")
+        if not sep or not meaning.strip():
+            raise ValueError(f"{topic_id}: 名詞缺解釋：{line}")
+        inline = [re.sub(r"^<p>|</p>$", "", markdown(part.strip()).strip()) for part in (word, meaning)]
+        rows.append(f"<div><dt>{inline[0]}</dt><dd>{inline[1]}</dd></div>")
+    return (f'<details class="card-terms" open><summary>名詞解釋（{len(rows)}）</summary>'
+            f'<dl class="markdown">{"".join(rows)}</dl></details>')
+
+
 def card_tabs(topic_id, concept, practice):
     history = '<div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div>'
     if not concept:
@@ -304,10 +318,13 @@ def card_tabs(topic_id, concept, practice):
     }
     if practice:
         labels["practice"] = ("代表題", ())
+    if concept.get("白話導讀"):  # 有導讀的卡先看概念，速查留到複習
+        labels = {key: labels[key] for key in ("concept", "quick", "history", "practice") if key in labels}
+    default = next(iter(labels))
     tabs, panels = [], []
     for key, (label, headings) in labels.items():
         prefix = f"{topic_id}-{key}"
-        selected = key == "quick"
+        selected = key == default
         tabs.append(
             f'<button type="button" class="btn" id="{prefix}-tab" role="tab" '
             f'aria-selected="{str(selected).lower()}" aria-controls="{prefix}" '
@@ -327,7 +344,12 @@ def card_tabs(topic_id, concept, practice):
             f'<div class="markdown topic-panel lazy-math" id="{prefix}" role="tabpanel" '
             f'aria-labelledby="{prefix}-tab" tabindex="0"{hidden}>{content}</div>'
         )
-    return '<div class="topic-tabs" role="tablist" aria-label="考點內容">' + "".join(tabs) + '</div>' + "".join(panels)
+    plain = concept.get("白話導讀")
+    intro = (f'<aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p>'
+             f'<div class="markdown">{markdown(plain)}</div></aside>') if plain else ""
+    if concept.get("名詞解釋"):
+        intro += term_list(topic_id, concept["名詞解釋"])
+    return intro + '<div class="topic-tabs" role="tablist" aria-label="考點內容">' + "".join(tabs) + '</div>' + "".join(panels)
 
 
 def read_concept(topic_id):
@@ -375,7 +397,8 @@ def select_options(choices):
     return "".join(f'<option value="{escape(str(key))}">{escape(str(name))}</option>' for key, name in choices)
 
 
-def subject_page(subject, name, topics, schools, solutions, concepts, index, papers, direction):
+def subject_page(subject, name, topics, schools, solutions, concepts, index, papers, direction,
+                 topic_lookup):
     units = dict.fromkeys((t["unit"], t["unit_name"]) for t in topics)
     tiers = []
     for tier, label in TIER.items():
@@ -394,12 +417,17 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
     notes = directions.get(name, "")
     if subject == "algo" and directions.get("動態規劃要當成必考準備"):
         notes += "\n\n### 動態規劃要當成必考準備\n\n" + directions["動態規劃要當成必考準備"]
-    guide = (f'<details class="reading subject-guide"><summary>本科準備方向</summary>'
-             f'<div class="markdown lazy-math">{markdown(notes)}</div></details>') if notes else ""
+    ranking = markdown(notes) if notes else ""
+    guide, references, anchors = subject_guide(ROOT, subject, topic_lookup, schools, public_text, markdown, sections, ranking)
+    if not guide and notes:
+        guide = (f'<details class="reading subject-guide"><summary>本科準備方向</summary>'
+                 f'<div class="markdown lazy-math">{ranking}</div></details>')
+    if anchors and subject not in SIMULATORS:
+        anchors = [item for item in anchors if item[0] != "simulators"]
     sims = SIMULATORS.get(subject, ())
     entrances = "".join(f'<a class="btn" href="#{key}">{label}</a>' for key, label in sims)
     simulator_links = f'<div class="controls-bar"><strong>模擬器</strong>{entrances}</div>' if sims else ""
-    simulators = ("<section aria-label=\"模擬器\">" +
+    simulators = ("<section id=\"simulators\" aria-label=\"模擬器\">" +
                   "".join(asset(f"{key}.html") for key, _ in sims) + "</section>") if sims else ""
 
     history = {t["id"]: index[t["id"]] for t in topics}
@@ -408,7 +436,7 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <div id="subject-body">
 {guide}
-  <section class="subject-tools" aria-label="考點索引">
+  <section class="subject-tools" id="topics" aria-label="考點索引">
     <div class="controls-bar">
       <label>單元索引 <select id="unit-filter">{select_options([("", "全部單元"), *units])}</select></label>
       <label>搜尋考點 <input type="search" id="topic-search" placeholder="輸入考點名稱"></label>
@@ -419,13 +447,14 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
   <p id="topics-empty" hidden>找不到符合條件的考點。</p>
   {''.join(tiers)}
 {simulators}
+{references}
 </div>''', {
         "subject": subject,
         "topics": [ranking_data(t) for t in topics],
         "history": history,
         "papers": {pid: [papers[pid]["school"], papers[pid]["year"], paper_links(papers[pid])]
                    for pid in sorted(referenced)},
-    }
+    }, anchors
 
 
 def schools_page(subjects, schools, profile, periods, direction, guide_cards=None, all_subjects=None):
@@ -591,16 +620,16 @@ def main():
     # 各校各科的總配分占比：首頁「今天先做」依此加權，讓分數少的加考科目不會因考點少而排到最前面
     data["subjectShare"] = {school: summary["schools"][school]["subject_points_share"] for school in schools}
     save("index", "資工所考古題衝刺站", "", [], body, data, asset("home.js"))
+    topic_lookup = {t["id"]: {**t, "name": public_text(t["name"])} for t in summary["topics"]}
     for subject, name in subjects.items():
         subject_topics = [t for t in topics if t["subject"] == subject]
-        body, data = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
-                                  direction["一"])
+        body, data, anchors = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
+                                           direction["一"], topic_lookup)
         script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
         if subject in {"ds", "algo"}:
             script += "\n" + asset("concept_visuals.js")
-        save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", [],
+        save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", anchors,
              body, data, script)
-    topic_lookup = {t["id"]: {**t, "name": public_text(t["name"])} for t in summary["topics"]}
     all_subjects = {s["id"]: s["name"] for s in taxonomy["subjects"]}
     cards = {}
     for school, name in schools.items():
