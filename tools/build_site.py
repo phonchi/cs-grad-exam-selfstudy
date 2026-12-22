@@ -5,6 +5,7 @@ from collections import defaultdict
 from datetime import date
 from html import escape
 import json
+import os
 import re
 from pathlib import Path
 from string import Template
@@ -14,12 +15,13 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / "site"))
 from site_markup import SEARCH_DOWN, SEARCH_DOWN_NOTE, front_matter, markdown, needs_search, paper_links, solution_sections, web_url
 from concept_visuals import render_visual
-from school_pages import school_page
+from school_pages import read_claims, read_content, school_page
+from school_guide import guide_card, pixel_boss
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "tools/site"
-TMP = ROOT / "work/v2/sol"
+TMP = ROOT / "work/v2/sol" / f"build-{os.getpid()}"  # 每個建置程序各用一個暫存夾，平行建置不會互踩
 SUBJECT_SHORT = {
     "ds": "資結", "algo": "演算法", "co": "計組", "os": "作業系統", "dm": "離散", "la": "線代",
     "prog": "程式", "net": "網路", "sec": "資安", "prob": "機率",
@@ -167,8 +169,10 @@ def exam_timeline(schools, schedule):
             raise ValueError(f"{school} 筆試缺少簡章或節次連結")
         name = escape(schools[school])
         label = escape(entry.get("source_label", "筆試時程"))
-        by_day[exam].append(f'<a href="{escape(url)}" data-exam-school="{school}" '
-                            f'aria-label="{name}{label}">{name}</a>')
+        by_day[exam].append(f'<span class="exam-school"><a class="exam-boss" href="school-{school}.html" '
+                            f'aria-label="{name}攻略">{pixel_boss(school)}</a>'
+                            f'<a href="{escape(url)}" data-exam-school="{school}" '
+                            f'aria-label="{name}{label}">{name}</a></span>')
 
     dates = sorted(by_day)
     first, last = dates[0], dates[-1]
@@ -196,7 +200,7 @@ def exam_timeline(schools, schedule):
     return f'<ol class="exam-track" style="--exam-columns:{columns}">{"".join(steps)}</ol>', first
 
 
-def home_page(direction, schools, topics, params):
+def home_page(direction, schools, topics, params, bosses=None):
     admissions = load("data/exam_schedule.json")
     school_exams = admissions["schools"]
     if school_exams.keys() != schools.keys():
@@ -205,6 +209,15 @@ def home_page(direction, schools, topics, params):
     first_schools = "、".join(escape(schools[school]) for school, row in school_exams.items()
                             if row["date"] == first_exam.isoformat())
     first_weekday = "一二三四五六日"[first_exam.weekday()]
+    bosses = bosses or {}
+    ordered = sorted(school_exams, key=lambda s: (school_exams[s]["date"], s))
+    boss_cards = "".join(
+        f'<li><a class="boss-pick" href="school-{s}.html" data-boss-school="{s}">'
+        f'<span class="boss-pick-sprite">{pixel_boss(s)}</span>'
+        f'<span class="boss-pick-school">{escape(schools[s])}</span>'
+        f'<span class="boss-pick-name">{escape(bosses.get(s, schools[s] + "魔王"))}</span>'
+        f'<span class="boss-pick-date">{int(school_exams[s]["date"][5:7])}/{int(school_exams[s]["date"][8:10])} 開戰</span>'
+        f'<span class="boss-pick-progress" data-boss-progress></span></a></li>' for s in ordered)
     return f'''
 <section id="sprint" aria-label="衝刺面板">
   <div class="sprint-grid">
@@ -232,11 +245,16 @@ def home_page(direction, schools, topics, params):
     <ol id="today-topics" class="today-topics"></ol>
   </div>
 </section>
+<section id="bosses" aria-label="選你的 Boss">
+  <div class="section-head"><h2>選你的 Boss</h2><a class="btn" href="schools.html">選校導覽 →</a></div>
+  <p class="muted">每間學校是一隻 Boss，依筆試日期排。點進去看它的出題個性、讀書捷運圖和第一關。</p>
+  <ol class="boss-strip">{boss_cards}</ol>
+</section>
 <section id="top-topics">
   <h2>前 20 大必考考點</h2>
-  <p class="muted">出現率是所選學校有考該考點的考次比例。達 {pct(params['tier_must'])} 列入必考。</p>
+  <p class="muted">所選學校最常出現的考點，依科目分組；點卡片直接進考點。</p>
   <p id="top-empty" hidden>所選學校目前沒有達到必考門檻的考點。</p>
-  {table("前 20 大必考考點", ["考點", "科目", "出現率", "配分占比"], [], "top-table")}
+  <div id="top-cards" class="top-cards"></div>
 </section>
 <section id="direction" aria-label="準備方向">
   <details class="reading"><summary>近五年趨勢</summary>
@@ -245,7 +263,11 @@ def home_page(direction, schools, topics, params):
   <details class="reading"><summary>常被忽略但近年有考的考點</summary>
     <div class="markdown lazy-math">{markdown(direction["五"])}</div>
   </details>
-</section>''', {
+</section>
+<section id="top-data"><details class="appendix"><summary>附錄：前 20 大必考考點數據（給想查證的人）</summary><div class="appendix-body">
+  <p class="muted">出現率是所選學校有考該考點的考次比例。達 {pct(params['tier_must'])} 列入必考。</p>
+  {table("前 20 大必考考點", ["考點", "科目", "出現率", "配分占比"], [], "top-table")}
+</div></details></section>''', {
         "topics": [ranking_data(t) for t in topics], "mustRate": params["tier_must"],
         "deadline": first_exam.isoformat(),
     }
@@ -406,7 +428,7 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
     }
 
 
-def schools_page(subjects, schools, profile, periods, direction):
+def schools_page(subjects, schools, profile, periods, direction, guide_cards=None, all_subjects=None):
     heatmap = {key: [[
         sum(first <= year <= last for year in profile["coverage_slots"][school].get(subject, ())) for school in schools
     ] for subject in subjects] for key, (first, last) in periods.items()}
@@ -416,10 +438,14 @@ def schools_page(subjects, schools, profile, periods, direction):
             [school_heat(count, count / (last - first + 1)) for count in counts])
         for subject, counts in zip(subjects, heatmap["all"])
     ]
-    header = ["科目"] + [f'<a href="#{school}">{escape(name)}</a>' for school, name in schools.items()]
+    header = ["科目"] + [f'<a href="school-{school}.html">{escape(name)}</a>' for school, name in schools.items()]
+    guide_cards = guide_cards or {}
     profiles = sections(direction, 3)
     overview = ""
     for school, name in schools.items():
+        if school in guide_cards:
+            overview += guide_cards[school]
+            continue
         outline = profiles.get(name, "")
         bullets = list(re.finditer(r"^[-*] ", outline, re.M))
         if len(bullets) > 4:
@@ -429,9 +455,22 @@ def schools_page(subjects, schools, profile, periods, direction):
         overview += (f'<article class="info-card school-overview-card" id="{school}"><h2>{escape(name)}</h2>'
                      f'<p class="muted small">樣本{level}</p><div class="markdown">{content}</div>'
                      f'<a class="btn" href="school-{school}.html">詳細分析 →</a></article>')
+    names = all_subjects or subjects
+    used = [s for s in names if any(profile["schools"][school]["subject_points_share"].get(s, 0) >= 0.01
+                                    for school in schools)]
+    picker = "".join(f'<label class="prep-chip"><input type="checkbox" value="{s}"><span>{escape(names[s])}</span></label>'
+                     for s in used)
     options = [("all", "全部"), ("recent", "近五年"), ("early", "前五年")]
     return f'''
-<section id="coverage">
+<section id="pick" class="pick-intro">
+  <p class="pick-lead">先挑一間想挑戰的學校，看它的出題個性、Boss 和第一關，再點進去看完整攻略。</p>
+  <fieldset class="prep-filter"><legend>我已經準備的科目</legend>
+    <div class="prep-chips">{picker}</div>
+    <p class="small muted">勾選後，每張卡會列出這間學校還能補哪些科（依本站收錄卷），並把要補最少的學校排在前面。</p>
+  </fieldset>
+</section>
+<div class="school-card-grid pick-grid" id="pick-grid">{overview}</div>
+<section id="coverage"><details class="appendix"><summary>附錄：各校歷屆考次（給想查證的人）</summary><div class="appendix-body">
   <div class="section-head">
     <h2>各校歷屆考次</h2>
     <label>學年區間 <select id="year-filter">
@@ -440,7 +479,7 @@ def schools_page(subjects, schools, profile, periods, direction):
   </div>
   <div id="overview-heatmap">{table("各校歷屆考次", header, heat_rows, "heat-table")}</div>
   <p class="muted small" id="heat-status" aria-live="polite">目前顯示 {years_text(periods['all'])} 學年</p>
-</section><div class="school-card-grid">{overview}</div>''', {"periods": periods, "heatmap": heatmap}
+</div></details></section>''', {"periods": periods, "heatmap": heatmap, "subjectNames": dict(names)}
 
 
 def sources_page(papers, schools):
@@ -542,7 +581,13 @@ def main():
         temporary.replace(ROOT / temporary.name)
 
     TMP.mkdir(parents=True, exist_ok=True)
-    body, data = home_page(direction, schools, topics, params)
+    bosses = {}
+    for school in schools:
+        intro = read_content(ROOT, school).get("認識學校", "")
+        found = re.search(r"^Boss[：:]\s*([^｜|\n]+)", intro, re.M)
+        if found:
+            bosses[school] = found[1].strip()
+    body, data = home_page(direction, schools, topics, params, bosses)
     # 各校各科的總配分占比：首頁「今天先做」依此加權，讓分數少的加考科目不會因考點少而排到最前面
     data["subjectShare"] = {school: summary["schools"][school]["subject_points_share"] for school in schools}
     save("index", "資工所考古題衝刺站", "", [], body, data, asset("home.js"))
@@ -555,17 +600,24 @@ def main():
             script += "\n" + asset("concept_visuals.js")
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", [],
              body, data, script)
-    body, data = schools_page(subjects, schools, profile, periods, direction["三"])
-    save("schools", "各校考試輪廓", "", [("coverage", "各校歷屆考次"), *schools.items()],
-         body, data, asset("schools.js"))
     topic_lookup = {t["id"]: {**t, "name": public_text(t["name"])} for t in summary["topics"]}
     all_subjects = {s["id"]: s["name"] for s in taxonomy["subjects"]}
+    cards = {}
+    for school, name in schools.items():
+        content = read_content(ROOT, school)
+        if "認識學校" in content:
+            cards[school] = guide_card(ROOT, school, name, profile, content, read_claims(ROOT, school),
+                                       topic_lookup, schools, public_text, markdown, all_subjects)
+    body, data = schools_page(subjects, schools, profile, periods, direction["三"], cards, all_subjects)
+    save("schools", "選校導覽", "", [("pick", "挑學校"), ("coverage", "各校歷屆考次")],
+         body, data, asset("schools.js"))
     for school, name in schools.items():
         body, anchors = school_page(ROOT, school, profile, papers, schools, all_subjects,
                                     topic_lookup, FORMATS, public_text)
-        save(f"school-{school}", f"{name}｜考試分析", "", anchors, body, {})
+        save(f"school-{school}", f"{name}｜考試攻略", "", anchors, body, {}, asset("guide.js"))
     save("quiz", "自測", "", [], asset("quiz.html"), {"questions": solutions}, asset("quiz.js"))
     save("sources", "考古題", "", [], sources_page(papers, schools), {}, asset("sources.js"))
+    TMP.rmdir()
     print(f"建置完成：{len(primary) + len(subjects) + len(schools)} 頁、{len(solutions)} 題代表題")
 
 

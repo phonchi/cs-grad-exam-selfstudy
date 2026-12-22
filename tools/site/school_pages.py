@@ -6,6 +6,7 @@ import re
 
 from school_claims import REFERENCE, claim_directory, content_directory, private
 from site_markup import front_matter, markdown, paper_links
+from school_guide import guide_page
 
 SKILLS = {"calc": "計算", "concept": "觀念", "proof": "證明", "trace": "讀程式",
           "code": "寫程式", "design": "設計"}
@@ -391,6 +392,9 @@ def school_page(root, school, all_profile, papers, schools, subjects, topics, fo
         for cid in REFERENCE.findall(text):
             if cid not in claims:
                 raise ValueError(f"{school}: 找不到 claim {cid}")
+    if "攻略卡" in content:
+        return guide_school_page(root, school, all_profile, profile, papers, restricted, content, claims,
+                                 schools, subjects, topics, formats, public_text)
     def written(title):
         return prose(content.get(title, ""), claims, public_text)
     links = "".join(f'<a class="btn" href="school-{key}.html"'
@@ -424,3 +428,30 @@ def school_page(root, school, all_profile, papers, schools, subjects, topics, fo
     ]
     toc = [(key, title) for key, title, body in blocks if body]
     return intro + "".join(section(*block) for block in blocks) + methodology(profile, all_profile), toc
+
+
+def guide_school_page(root, school, all_profile, profile, papers, restricted, content, claims,
+                      schools, subjects, topics, formats, public_text):
+    """攻略版校頁（GUIDE_BRIEF）：正文是攻略，統計與佐證收進附錄。"""
+    style = stacked("作答形式（配分占比）", profile["formats"], formats)
+    if profile["skills"] is not None:
+        style += stacked("能力比重（配分占比）", profile["skills"], SKILLS)
+    appendix = [
+        ("考試結構與卷面規則", exam_structure(profile, papers, restricted)),
+        ("作答形式與能力", style),
+        ("科目配分與考點偏好", subject_bars(profile, subjects, all_profile["subject_share_mean"])
+         + preferences(profile, all_profile["params"], topics) + cross_subjects(profile, subjects, topics)),
+        ("十年點陣與趨勢" if profile["trend_mode"] != "coverage" else "取得卷別",
+         trends(profile, all_profile, papers, subjects, topics)),
+        ("本站必考考點", priority_topics(profile, topics, all_profile["params"], restricted)),
+        ("相似學校指標", similar_cards(profile, schools, restricted)),
+        ("口徑說明", methodology(profile, all_profile)),
+    ]
+    links = "".join(f'<a class="btn" href="school-{key}.html"'
+                    + (' aria-current="page"' if key == school else "") + f'>{escape(name)}</a>'
+                    for key, name in schools.items())
+    switch = (f'<nav class="school-switch guide-switch" aria-label="各校切換"><a class="btn" href="schools.html#{school}">← 選校導覽</a>'
+              f'<details class="switch-more"><summary>換校</summary><div>{links}</div></details></nav>')
+    body, toc, _ = guide_page(root, school, all_profile, content, claims, topics, schools, public_text,
+                              markdown, evidence, appendix, subjects)
+    return switch + body, toc

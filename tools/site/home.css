@@ -104,3 +104,34 @@
   .exam-gap::before { inset: 0 auto 0 .58rem; border-top: 0; border-left: 1px dashed var(--muted); }
   .exam-subtitle { margin-bottom: .7rem; }
 }
+/* Boss 縮圖：時間軸與「選你的 Boss」 */
+.exam-school { display: flex; flex-direction: column; align-items: center; gap: .1rem; }
+.exam-boss { display: block; width: 1.9rem; padding: .15rem !important; border-radius: 5px; background: var(--ink); line-height: 0; }
+.exam-boss .pixel-boss { width: 100%; height: auto; }
+.exam-boss:hover { outline: 2px solid var(--accent); }
+.exam-past .exam-boss { opacity: .45; }
+#bosses { margin-top: 2rem; }
+.boss-strip { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.boss-pick { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .8rem .5rem .7rem; border-radius: 10px; background: var(--ink); color: #f3ead8; text-decoration: none; text-align: center; box-shadow: 3px 3px 0 var(--accent2); transition: transform .15s, box-shadow .15s; min-height: 44px; }
+.boss-pick:hover, .boss-pick:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--accent); }
+.boss-pick-sprite { width: 4rem; margin-bottom: .25rem; }
+.boss-pick:hover .boss-pick-sprite { animation: boss-bob .6s steps(2) infinite; }
+.boss-pick-school { font: 700 1.1rem/1.3 var(--serif); color: #fff; }
+.boss-pick-name { font-size: .78rem; font-weight: 700; color: #ffb3a8; }
+.boss-pick-date { font: 700 .72rem/1.4 var(--mono); color: #c9c2b2; }
+.boss-pick-progress { font-size: .75rem; font-weight: 700; color: #8fe0b0; min-height: 1em; }
+.boss-pick.is-started { box-shadow: 3px 3px 0 var(--accent3); }
+.top-cards { display: grid; gap: 1rem 1.4rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); margin-top: .8rem; }
+.top-group h3 { margin: 0 0 .45rem; font-size: 1rem; color: var(--accent2); border-bottom: 2px solid var(--accent2); padding-bottom: .2rem; }
+.top-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.top-card { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.75rem; padding: .45rem .7rem; border-radius: 8px; background: var(--card); border: 1.5px solid var(--card-border); font-weight: 700; text-decoration: none; color: var(--ink); }
+.top-card:hover { border-color: var(--accent); color: var(--accent); }
+#top-data { margin-top: 2rem; }
+@media (prefers-reduced-motion: reduce) { .boss-pick, .boss-pick:hover .boss-pick-sprite { animation: none; transition: none; } }
+.boss-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .boss-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .boss-strip { grid-template-columns: repeat(8, minmax(0, 1fr)); } .boss-pick-sprite { width: 3.4rem; } }
+@media (max-width: 760px) {
+  .exam-school { flex-direction: row; gap: .45rem; }
+  .exam-boss { width: 2.75rem; height: 2.75rem; padding: .3rem !important; display: grid; place-items: center; }
+}

@@ -8,7 +8,7 @@
   function renderTopics() {
     const ranked = HC.rankTopics(pageData.topics).filter(topic => topic.total && topic.hits);
     const must = ranked.filter(topic => topic.selectedRate >= pageData.mustRate).slice(0, 20);
-    const body = document.querySelector('#top-topics tbody');
+    const body = document.querySelector('#top-data tbody');
     body.replaceChildren(...must.map(topic => {
       const row = el('tr');
       row.dataset.topicId = topic.id;
@@ -19,8 +19,29 @@
         el('td', HC.percent(topic.points)));
       return row;
     }));
-    body.closest('.table-scroll').hidden = !must.length;
     byId('top-empty').hidden = Boolean(must.length);
+    // 卡片版：依科目分組，只寫考點與「必考」標籤，不寫百分比
+    const groups = new Map();
+    for (const topic of must) {
+      if (!groups.has(topic.subject)) groups.set(topic.subject, []);
+      groups.get(topic.subject).push(topic);
+    }
+    byId('top-cards').replaceChildren(...[...groups].map(([subject, list]) => {
+      const group = el('div', '', 'top-group');
+      group.append(el('h3', pageData.short[subject]));
+      const items = el('ul');
+      for (const topic of list) {
+        const item = el('li');
+        const link = topicLink(topic, topic.name.split(/[（(]/)[0].trim() || topic.name);
+        link.className = 'top-card';
+        link.title = topic.name;
+        link.append(el('span', '必考', 'tier-chip tier-must'));
+        item.append(link);
+        items.append(item);
+      }
+      group.append(items);
+      return group;
+    }));
     // 期望得分：出現率 × 科內配分占比 × 這科在所選學校的平均總配分占比，避免考點少的加考科目排到最前面
     const selected = HC.selectedSchools();
     const weight = subject => selected.reduce((sum, school) => sum + (pageData.subjectShare[school]?.[subject] || 0), 0);
@@ -78,6 +99,17 @@
     }
   }
 
+  function renderBosses() {
+    const done = HC.saved('cs-grad-exam:guide-v1');
+    for (const card of document.querySelectorAll('[data-boss-school]')) {
+      const school = card.dataset.bossSchool;
+      const lit = [...done].filter(key => key.startsWith(`${school}:`)).length;
+      const progress = card.querySelector('[data-boss-progress]');
+      progress.textContent = lit ? `已點亮 ${lit} 站` : '';
+      card.classList.toggle('is-started', lit > 0);
+    }
+  }
+
   document.addEventListener('schoolschange', () => {
     renderTopics();
     markExamSchools();
@@ -87,6 +119,7 @@
   document.addEventListener('laststudychange', renderShortcuts);
   renderTopics();
   renderShortcuts();
+  renderBosses();
   renderExamDates();
   markExamSchools();
 })();

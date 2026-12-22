@@ -115,6 +115,15 @@ def main():
         if page in school_pages:
             check(not any(key in decoded for key in private_prefixes), f"{filename.name} 含不公開卷題鍵")
             check(not REFERENCE.search(source), f"{filename.name} 有未解析的 claim 引用")
+            if 'class="guide-hero' in source:
+                # 攻略頁正文（附錄以外）不放數字統計與禁用詞（GUIDE_BRIEF）
+                main = source.split('<section id="appendix">', 1)[0]
+                main = re.sub(r"<script.*?</script>|<style.*?</style>", "", main, flags=re.S)
+                text = re.sub(r"<[^>]+>", " ", main)
+                for pattern, name in ((r"\d+\s*/\s*\d+", "h/n"), (r"\d+(\.\d+)?\s*%", "百分比"),
+                                      (r"未載明|一定|穩拿|必出|明年|保證|不考|每年都|幾乎年年", "禁用詞")):
+                    found = re.search(pattern, text)
+                    check(not found, f"{filename.name} 攻略正文含{name}：{found and found[0]}")
             if page == "school-nycu":
                 check("q-nycu-" not in decoded, f"{filename.name} 含交大代表題連結")
         page_data = Page(source)
