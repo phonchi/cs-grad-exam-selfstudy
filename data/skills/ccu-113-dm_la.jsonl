@@ -1,0 +1,20 @@
+{"qno": "1", "skill": "concept", "by": "opus"}
+{"qno": "2", "skill": "concept", "by": "opus"}
+{"qno": "3", "skill": "concept", "by": "opus", "note": "外積矩陣秩為一屬性質判斷"}
+{"qno": "4", "skill": "calc", "by": "opus"}
+{"qno": "5", "skill": "calc", "by": "opus", "note": "須由內積求出橢圓軸長再作圖"}
+{"qno": "6(a)", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述"}
+{"qno": "6(b)", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述", "checked_by": "astra"}
+{"qno": "6(c)", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述"}
+{"qno": "6(d)", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述"}
+{"qno": "6(e)", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述"}
+{"qno": "9(a)", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "9(b)", "skill": "calc", "by": "opus"}
+{"qno": "9(c)", "skill": "calc", "by": "opus"}
+{"qno": "9(d)", "skill": "calc", "by": "opus"}
+{"qno": "9(e)", "skill": "calc", "by": "opus"}
+{"qno": "9(f)", "skill": "calc", "by": "opus"}
+{"qno": "9(g)", "skill": "calc", "by": "opus"}
+{"qno": "9(h)", "skill": "calc", "by": "opus"}
+{"qno": "9(i)", "skill": "concept", "by": "opus", "note": "依歐拉迴路條件刻畫n"}
+{"qno": "9(j)", "skill": "concept", "by": "opus", "note": "依漢米爾頓性質刻畫m,n"}

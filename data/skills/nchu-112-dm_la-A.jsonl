@@ -1,0 +1,19 @@
+{"qno": "1(a)", "skill": "concept", "by": "opus"}
+{"qno": "1(b)", "skill": "concept", "by": "opus"}
+{"qno": "1(c)", "skill": "concept", "by": "opus"}
+{"qno": "1(d)", "skill": "concept", "by": "opus"}
+{"qno": "1(e)", "skill": "concept", "by": "opus"}
+{"qno": "1(f)", "skill": "concept", "by": "opus"}
+{"qno": "1(g)", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "1(h)", "skill": "concept", "by": "opus"}
+{"qno": "1(i)", "skill": "concept", "by": "opus"}
+{"qno": "1(j)", "skill": "concept", "by": "opus"}
+{"qno": "7(a)", "skill": "calc", "by": "opus", "note": "由數列找出遞迴規律"}
+{"qno": "8", "skill": "calc", "by": "opus", "note": "須套用主定理逐式求界"}
+{"qno": "11(b)", "skill": "concept", "by": "opus", "note": "分析文法刻畫生成語言（文法本體OCR缺，依詳解）"}
+{"qno": "12(a)", "skill": "concept", "by": "opus"}
+{"qno": "12(b)", "skill": "concept", "by": "opus"}
+{"qno": "12(c)", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解"}
+{"qno": "12(d)", "skill": "calc", "by": "opus"}
+{"qno": "12(e)", "skill": "calc", "by": "opus", "note": "須依機率計算最佳平均碼長"}
+{"qno": "12(f)", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解"}

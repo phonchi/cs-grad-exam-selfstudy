@@ -1,0 +1,4876 @@
+{
+  "nchu-style-1": {
+    "section": "style",
+    "claim": "題幹主要使用英文，112 計組作業系統的位址對齊題用中文提問、英文列選項。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 585,
+    "checked_years_count": 10,
+    "counter_count": 1,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-106-dm_la#I-01(i)",
+        "year": 106,
+        "qno": "I-01(i)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-01(ii)",
+        "year": 106,
+        "qno": "I-01(ii)",
+        "link": "<a href=\"dm.html#q-dm.graph.planar-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-106-dm_la#I-01(iii)",
+        "year": 106,
+        "qno": "I-01(iii)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-01(iv)",
+        "year": 106,
+        "qno": "I-01(iv)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-01(v)",
+        "year": 106,
+        "qno": "I-01(v)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(a)",
+        "year": 106,
+        "qno": "I-02(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(b)",
+        "year": 106,
+        "qno": "I-02(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(c)",
+        "year": 106,
+        "qno": "I-02(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(d)",
+        "year": 106,
+        "qno": "I-02(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(e)",
+        "year": 106,
+        "qno": "I-02(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(f)",
+        "year": 106,
+        "qno": "I-02(f)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(g)",
+        "year": 106,
+        "qno": "I-02(g)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(h)",
+        "year": 106,
+        "qno": "I-02(h)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-03(a)",
+        "year": 106,
+        "qno": "I-03(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-03(b)",
+        "year": 106,
+        "qno": "I-03(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(a)",
+        "year": 106,
+        "qno": "II-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(b)",
+        "year": 106,
+        "qno": "II-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(c)",
+        "year": 106,
+        "qno": "II-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(d)",
+        "year": 106,
+        "qno": "II-1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(e)",
+        "year": 106,
+        "qno": "II-1(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-2(a)",
+        "year": 106,
+        "qno": "II-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-2(b)",
+        "year": 106,
+        "qno": "II-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-3(a)",
+        "year": 106,
+        "qno": "II-3(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-3(b)",
+        "year": 106,
+        "qno": "II-3(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-4",
+        "year": 106,
+        "qno": "II-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-1",
+        "year": 106,
+        "qno": "1-a-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-2",
+        "year": 106,
+        "qno": "1-a-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-3",
+        "year": 106,
+        "qno": "1-a-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-4",
+        "year": 106,
+        "qno": "1-a-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-5",
+        "year": 106,
+        "qno": "1-a-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-6",
+        "year": 106,
+        "qno": "1-a-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-7",
+        "year": 106,
+        "qno": "1-a-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-b-1",
+        "year": 106,
+        "qno": "1-b-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-b-2",
+        "year": 106,
+        "qno": "1-b-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-b-3",
+        "year": 106,
+        "qno": "1-b-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-b-4",
+        "year": 106,
+        "qno": "1-b-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-1(a)",
+        "year": 106,
+        "qno": "2-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-1(b)",
+        "year": 106,
+        "qno": "2-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-1(c)",
+        "year": 106,
+        "qno": "2-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-2(a)",
+        "year": 106,
+        "qno": "2-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-2(b)",
+        "year": 106,
+        "qno": "2-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-2(c)",
+        "year": 106,
+        "qno": "2-2(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-2(d)",
+        "year": 106,
+        "qno": "2-2(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#2-3",
+        "year": 106,
+        "qno": "2-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-1(1)",
+        "year": 106,
+        "qno": "3-1(1)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-1(2)",
+        "year": 106,
+        "qno": "3-1(2)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-1(3)",
+        "year": 106,
+        "qno": "3-1(3)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-1(4)",
+        "year": 106,
+        "qno": "3-1(4)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-1(5)",
+        "year": 106,
+        "qno": "3-1(5)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-2(1)",
+        "year": 106,
+        "qno": "3-2(1)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-2(2)",
+        "year": 106,
+        "qno": "3-2(2)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-2(3)",
+        "year": 106,
+        "qno": "3-2(3)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#3-3",
+        "year": 106,
+        "qno": "3-3",
+        "link": "<a href=\"co.html#q-co.perf.metrics-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-107-dm_la#I-1(i)",
+        "year": 107,
+        "qno": "I-1(i)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-1(ii)",
+        "year": 107,
+        "qno": "I-1(ii)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-1(iii)",
+        "year": 107,
+        "qno": "I-1(iii)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-1(iv)",
+        "year": 107,
+        "qno": "I-1(iv)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-1(v)",
+        "year": 107,
+        "qno": "I-1(v)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(a)",
+        "year": 107,
+        "qno": "I-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(b)",
+        "year": 107,
+        "qno": "I-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(c)",
+        "year": 107,
+        "qno": "I-2(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(d)",
+        "year": 107,
+        "qno": "I-2(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(e)",
+        "year": 107,
+        "qno": "I-2(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(f)",
+        "year": 107,
+        "qno": "I-2(f)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(g)",
+        "year": 107,
+        "qno": "I-2(g)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(h)",
+        "year": 107,
+        "qno": "I-2(h)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(i)",
+        "year": 107,
+        "qno": "I-2(i)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(j)",
+        "year": 107,
+        "qno": "I-2(j)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(a)",
+        "year": 107,
+        "qno": "II-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(b)",
+        "year": 107,
+        "qno": "II-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(c)",
+        "year": 107,
+        "qno": "II-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(d)",
+        "year": 107,
+        "qno": "II-1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(e)",
+        "year": 107,
+        "qno": "II-1(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-2",
+        "year": 107,
+        "qno": "II-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-3(a)",
+        "year": 107,
+        "qno": "II-3(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-3(b)",
+        "year": 107,
+        "qno": "II-3(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-4(a)",
+        "year": 107,
+        "qno": "II-4(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-4(b)",
+        "year": 107,
+        "qno": "II-4(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-1",
+        "year": 107,
+        "qno": "1-A-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-2",
+        "year": 107,
+        "qno": "1-A-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-3",
+        "year": 107,
+        "qno": "1-A-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-4",
+        "year": 107,
+        "qno": "1-A-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-5",
+        "year": 107,
+        "qno": "1-A-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-6",
+        "year": 107,
+        "qno": "1-A-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-7",
+        "year": 107,
+        "qno": "1-A-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-A-8",
+        "year": 107,
+        "qno": "1-A-8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-B-1",
+        "year": 107,
+        "qno": "1-B-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-B-2",
+        "year": 107,
+        "qno": "1-B-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-B-3",
+        "year": 107,
+        "qno": "1-B-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#1-B-4",
+        "year": 107,
+        "qno": "1-B-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-1(a)",
+        "year": 107,
+        "qno": "2-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-1(b)",
+        "year": 107,
+        "qno": "2-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-1(c)",
+        "year": 107,
+        "qno": "2-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-1(d)",
+        "year": 107,
+        "qno": "2-1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-2(a)",
+        "year": 107,
+        "qno": "2-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-2(b)",
+        "year": 107,
+        "qno": "2-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-3",
+        "year": 107,
+        "qno": "2-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-1(a)",
+        "year": 107,
+        "qno": "3-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-1(b)",
+        "year": 107,
+        "qno": "3-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-1(c)",
+        "year": 107,
+        "qno": "3-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-1(d)",
+        "year": 107,
+        "qno": "3-1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-1(e)",
+        "year": 107,
+        "qno": "3-1(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-2(a)",
+        "year": 107,
+        "qno": "3-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-2(b)",
+        "year": 107,
+        "qno": "3-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-2(c)",
+        "year": 107,
+        "qno": "3-2(c)",
+        "link": "<a href=\"co.html#q-co.memory.cache-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-①",
+        "year": 108,
+        "qno": "I-A-①",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-②",
+        "year": 108,
+        "qno": "I-A-②",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-③",
+        "year": 108,
+        "qno": "I-A-③",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-④",
+        "year": 108,
+        "qno": "I-A-④",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-⑤",
+        "year": 108,
+        "qno": "I-A-⑤",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-⑥",
+        "year": 108,
+        "qno": "I-A-⑥",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-⑦",
+        "year": 108,
+        "qno": "I-A-⑦",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-⑧",
+        "year": 108,
+        "qno": "I-A-⑧",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-⑨",
+        "year": 108,
+        "qno": "I-A-⑨",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-1",
+        "year": 108,
+        "qno": "I-B-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-2",
+        "year": 108,
+        "qno": "I-B-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-3",
+        "year": 108,
+        "qno": "I-B-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-4",
+        "year": 108,
+        "qno": "I-B-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-5",
+        "year": 108,
+        "qno": "I-B-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-6",
+        "year": 108,
+        "qno": "I-B-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-7",
+        "year": 108,
+        "qno": "I-B-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-1(a)",
+        "year": 108,
+        "qno": "II-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-1(b)",
+        "year": 108,
+        "qno": "II-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-1(c)",
+        "year": 108,
+        "qno": "II-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-1(d)",
+        "year": 108,
+        "qno": "II-1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-1(e)",
+        "year": 108,
+        "qno": "II-1(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-2(a)",
+        "year": 108,
+        "qno": "II-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-2(b)",
+        "year": 108,
+        "qno": "II-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-2(c)",
+        "year": 108,
+        "qno": "II-2(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-3(a)",
+        "year": 108,
+        "qno": "II-3(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#II-3(b)",
+        "year": 108,
+        "qno": "II-3(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-1",
+        "year": 108,
+        "qno": "2-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-10",
+        "year": 108,
+        "qno": "2-10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-2",
+        "year": 108,
+        "qno": "2-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-3",
+        "year": 108,
+        "qno": "2-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-4",
+        "year": 108,
+        "qno": "2-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-5",
+        "year": 108,
+        "qno": "2-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-6",
+        "year": 108,
+        "qno": "2-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-7",
+        "year": 108,
+        "qno": "2-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-8",
+        "year": 108,
+        "qno": "2-8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-9",
+        "year": 108,
+        "qno": "2-9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-1",
+        "year": 108,
+        "qno": "A-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-2",
+        "year": 108,
+        "qno": "A-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-3",
+        "year": 108,
+        "qno": "A-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-4",
+        "year": 108,
+        "qno": "A-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-5",
+        "year": 108,
+        "qno": "A-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-6",
+        "year": 108,
+        "qno": "A-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-7",
+        "year": 108,
+        "qno": "A-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-8",
+        "year": 108,
+        "qno": "A-8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-1(a)",
+        "year": 108,
+        "qno": "B-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-1(b)",
+        "year": 108,
+        "qno": "B-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-2",
+        "year": 108,
+        "qno": "B-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-3(a)",
+        "year": 108,
+        "qno": "B-3(a)",
+        "link": "<a href=\"co.html#q-co.arith.int-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-3(b)",
+        "year": 108,
+        "qno": "B-3(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-4(A)",
+        "year": 108,
+        "qno": "B-4(A)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-4(B)",
+        "year": 108,
+        "qno": "B-4(B)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-4(C)",
+        "year": 108,
+        "qno": "B-4(C)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#B-4(D)",
+        "year": 108,
+        "qno": "B-4(D)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#1",
+        "year": 109,
+        "qno": "1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#10",
+        "year": 109,
+        "qno": "10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#2",
+        "year": 109,
+        "qno": "2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#3",
+        "year": 109,
+        "qno": "3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#4",
+        "year": 109,
+        "qno": "4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#5(a)",
+        "year": 109,
+        "qno": "5(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#5(b)",
+        "year": 109,
+        "qno": "5(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#5(c)",
+        "year": 109,
+        "qno": "5(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#6",
+        "year": 109,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#7",
+        "year": 109,
+        "qno": "7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#8",
+        "year": 109,
+        "qno": "8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-dm_la-A#9",
+        "year": 109,
+        "qno": "9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#1",
+        "year": 109,
+        "qno": "1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#10(a)",
+        "year": 109,
+        "qno": "10(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#10(b)",
+        "year": 109,
+        "qno": "10(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#10(c)",
+        "year": 109,
+        "qno": "10(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#11(a)",
+        "year": 109,
+        "qno": "11(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#11(b)",
+        "year": 109,
+        "qno": "11(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#11(c)",
+        "year": 109,
+        "qno": "11(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#11(d)",
+        "year": 109,
+        "qno": "11(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#11(e)",
+        "year": 109,
+        "qno": "11(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#12",
+        "year": 109,
+        "qno": "12",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#13",
+        "year": 109,
+        "qno": "13",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#14",
+        "year": 109,
+        "qno": "14",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#2",
+        "year": 109,
+        "qno": "2",
+        "link": "<a href=\"co.html#q-co.isa.isa-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#3(a)",
+        "year": 109,
+        "qno": "3(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#3(b)",
+        "year": 109,
+        "qno": "3(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#4(a)",
+        "year": 109,
+        "qno": "4(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#4(b)",
+        "year": 109,
+        "qno": "4(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#5",
+        "year": 109,
+        "qno": "5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#6",
+        "year": 109,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#7",
+        "year": 109,
+        "qno": "7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#8",
+        "year": 109,
+        "qno": "8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-109-ds_algo_co_os-A#9",
+        "year": 109,
+        "qno": "9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-1",
+        "year": 110,
+        "qno": "I-一-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-10",
+        "year": 110,
+        "qno": "I-一-10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-2",
+        "year": 110,
+        "qno": "I-一-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-3",
+        "year": 110,
+        "qno": "I-一-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-4",
+        "year": 110,
+        "qno": "I-一-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-5",
+        "year": 110,
+        "qno": "I-一-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-6",
+        "year": 110,
+        "qno": "I-一-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-7",
+        "year": 110,
+        "qno": "I-一-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-8",
+        "year": 110,
+        "qno": "I-一-8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-9",
+        "year": 110,
+        "qno": "I-一-9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-三-1",
+        "year": 110,
+        "qno": "I-三-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-三-2",
+        "year": 110,
+        "qno": "I-三-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-1",
+        "year": 110,
+        "qno": "I-二-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-10",
+        "year": 110,
+        "qno": "I-二-10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-2",
+        "year": 110,
+        "qno": "I-二-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-3",
+        "year": 110,
+        "qno": "I-二-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-4",
+        "year": 110,
+        "qno": "I-二-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-5",
+        "year": 110,
+        "qno": "I-二-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-6",
+        "year": 110,
+        "qno": "I-二-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-7",
+        "year": 110,
+        "qno": "I-二-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-8",
+        "year": 110,
+        "qno": "I-二-8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-9",
+        "year": 110,
+        "qno": "I-二-9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-1",
+        "year": 110,
+        "qno": "II-一-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-10",
+        "year": 110,
+        "qno": "II-一-10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-2",
+        "year": 110,
+        "qno": "II-一-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-3",
+        "year": 110,
+        "qno": "II-一-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-4",
+        "year": 110,
+        "qno": "II-一-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-5",
+        "year": 110,
+        "qno": "II-一-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-6",
+        "year": 110,
+        "qno": "II-一-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-7",
+        "year": 110,
+        "qno": "II-一-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-8",
+        "year": 110,
+        "qno": "II-一-8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-一-9",
+        "year": 110,
+        "qno": "II-一-9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-三-1",
+        "year": 110,
+        "qno": "II-三-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-二-1",
+        "year": 110,
+        "qno": "II-二-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-二-2",
+        "year": 110,
+        "qno": "II-二-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-二-3",
+        "year": 110,
+        "qno": "II-二-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-二-4",
+        "year": 110,
+        "qno": "II-二-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#II-二-5",
+        "year": 110,
+        "qno": "II-二-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#1-A",
+        "year": 110,
+        "qno": "1-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#1-B",
+        "year": 110,
+        "qno": "1-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#1-C",
+        "year": 110,
+        "qno": "1-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#1-D",
+        "year": 110,
+        "qno": "1-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#10-A",
+        "year": 110,
+        "qno": "10-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#10-B",
+        "year": 110,
+        "qno": "10-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#10-C",
+        "year": 110,
+        "qno": "10-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#10-D",
+        "year": 110,
+        "qno": "10-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-A",
+        "year": 110,
+        "qno": "2-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-B",
+        "year": 110,
+        "qno": "2-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-C",
+        "year": 110,
+        "qno": "2-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-D",
+        "year": 110,
+        "qno": "2-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#3-A",
+        "year": 110,
+        "qno": "3-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#3-B",
+        "year": 110,
+        "qno": "3-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#3-C",
+        "year": 110,
+        "qno": "3-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#3-D",
+        "year": 110,
+        "qno": "3-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#4-A",
+        "year": 110,
+        "qno": "4-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#4-B",
+        "year": 110,
+        "qno": "4-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#4-C",
+        "year": 110,
+        "qno": "4-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#4-D",
+        "year": 110,
+        "qno": "4-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#5-A",
+        "year": 110,
+        "qno": "5-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#5-B",
+        "year": 110,
+        "qno": "5-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#5-C",
+        "year": 110,
+        "qno": "5-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#5-D",
+        "year": 110,
+        "qno": "5-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#6-A",
+        "year": 110,
+        "qno": "6-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#6-B",
+        "year": 110,
+        "qno": "6-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#6-C",
+        "year": 110,
+        "qno": "6-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#7-A",
+        "year": 110,
+        "qno": "7-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#7-B",
+        "year": 110,
+        "qno": "7-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#7-C",
+        "year": 110,
+        "qno": "7-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#7-D",
+        "year": 110,
+        "qno": "7-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#7-E",
+        "year": 110,
+        "qno": "7-E",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#8-A",
+        "year": 110,
+        "qno": "8-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#8-B",
+        "year": 110,
+        "qno": "8-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#8-C",
+        "year": 110,
+        "qno": "8-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#8-D",
+        "year": 110,
+        "qno": "8-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#9-A",
+        "year": 110,
+        "qno": "9-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#9-B",
+        "year": 110,
+        "qno": "9-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#9-C",
+        "year": 110,
+        "qno": "9-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#9-D",
+        "year": 110,
+        "qno": "9-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#9-E",
+        "year": 110,
+        "qno": "9-E",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-C1",
+        "year": 111,
+        "qno": "I-C1",
+        "link": "<a href=\"dm.html#q-dm.set.set-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-C2",
+        "year": 111,
+        "qno": "I-C2",
+        "link": "<a href=\"dm.html#q-dm.count.recurrence-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-C3",
+        "year": 111,
+        "qno": "I-C3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-C4",
+        "year": 111,
+        "qno": "I-C4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-C5",
+        "year": 111,
+        "qno": "I-C5",
+        "link": "<a href=\"prob.html#q-prob.event.conditional-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-C6",
+        "year": 111,
+        "qno": "I-C6",
+        "link": "<a href=\"dm.html#q-dm.set.relation-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC1",
+        "year": 111,
+        "qno": "I-MC1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC10",
+        "year": 111,
+        "qno": "I-MC10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC2",
+        "year": 111,
+        "qno": "I-MC2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC3",
+        "year": 111,
+        "qno": "I-MC3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC4",
+        "year": 111,
+        "qno": "I-MC4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC5",
+        "year": 111,
+        "qno": "I-MC5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC6",
+        "year": 111,
+        "qno": "I-MC6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC7",
+        "year": 111,
+        "qno": "I-MC7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC8",
+        "year": 111,
+        "qno": "I-MC8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC9",
+        "year": 111,
+        "qno": "I-MC9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-C1",
+        "year": 111,
+        "qno": "II-C1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-MC1",
+        "year": 111,
+        "qno": "II-MC1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-MC2",
+        "year": 111,
+        "qno": "II-MC2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-MC3",
+        "year": 111,
+        "qno": "II-MC3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-MC4",
+        "year": 111,
+        "qno": "II-MC4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-MC5",
+        "year": 111,
+        "qno": "II-MC5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF1",
+        "year": 111,
+        "qno": "II-TF1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF10",
+        "year": 111,
+        "qno": "II-TF10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF2",
+        "year": 111,
+        "qno": "II-TF2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF3",
+        "year": 111,
+        "qno": "II-TF3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF4",
+        "year": 111,
+        "qno": "II-TF4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF5",
+        "year": 111,
+        "qno": "II-TF5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF6",
+        "year": 111,
+        "qno": "II-TF6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF7",
+        "year": 111,
+        "qno": "II-TF7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF8",
+        "year": 111,
+        "qno": "II-TF8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF9",
+        "year": 111,
+        "qno": "II-TF9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#1-I",
+        "year": 111,
+        "qno": "1-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#1-II",
+        "year": 111,
+        "qno": "1-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#1-III",
+        "year": 111,
+        "qno": "1-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#1-IV",
+        "year": 111,
+        "qno": "1-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#1-V",
+        "year": 111,
+        "qno": "1-V",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#1-VI",
+        "year": 111,
+        "qno": "1-VI",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#2-I",
+        "year": 111,
+        "qno": "2-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#2-II",
+        "year": 111,
+        "qno": "2-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#2-III",
+        "year": 111,
+        "qno": "2-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#2-IV",
+        "year": 111,
+        "qno": "2-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#2-V",
+        "year": 111,
+        "qno": "2-V",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-I",
+        "year": 111,
+        "qno": "3-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-II",
+        "year": 111,
+        "qno": "3-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-III",
+        "year": 111,
+        "qno": "3-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-IV",
+        "year": 111,
+        "qno": "3-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-V",
+        "year": 111,
+        "qno": "3-V",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-VI",
+        "year": 111,
+        "qno": "3-VI",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-VII",
+        "year": 111,
+        "qno": "3-VII",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#4-I",
+        "year": 111,
+        "qno": "4-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#4-II",
+        "year": 111,
+        "qno": "4-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#4-III",
+        "year": 111,
+        "qno": "4-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#4-IV",
+        "year": 111,
+        "qno": "4-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#5-I",
+        "year": 111,
+        "qno": "5-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#5-II",
+        "year": 111,
+        "qno": "5-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#5-III",
+        "year": 111,
+        "qno": "5-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#6-I",
+        "year": 111,
+        "qno": "6-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#6-II",
+        "year": 111,
+        "qno": "6-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#6-III",
+        "year": 111,
+        "qno": "6-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#6-IV",
+        "year": 111,
+        "qno": "6-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#7-I",
+        "year": 111,
+        "qno": "7-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#7-II",
+        "year": 111,
+        "qno": "7-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#7-III",
+        "year": 111,
+        "qno": "7-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#7-IV",
+        "year": 111,
+        "qno": "7-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#8-I",
+        "year": 111,
+        "qno": "8-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#8-II",
+        "year": 111,
+        "qno": "8-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#8-III",
+        "year": 111,
+        "qno": "8-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#9-I",
+        "year": 111,
+        "qno": "9-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#9-II",
+        "year": 111,
+        "qno": "9-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-co_os-A#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#11",
+        "year": 112,
+        "qno": "11",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#12",
+        "year": 112,
+        "qno": "12",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#13",
+        "year": 112,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#14",
+        "year": 112,
+        "qno": "14",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#15",
+        "year": 112,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#16",
+        "year": 112,
+        "qno": "16",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#17",
+        "year": 112,
+        "qno": "17",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#18",
+        "year": 112,
+        "qno": "18",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#19",
+        "year": 112,
+        "qno": "19",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#2",
+        "year": 112,
+        "qno": "2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#20",
+        "year": 112,
+        "qno": "20",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#21",
+        "year": 112,
+        "qno": "21",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#22",
+        "year": 112,
+        "qno": "22",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#23",
+        "year": 112,
+        "qno": "23",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#24",
+        "year": 112,
+        "qno": "24",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#25",
+        "year": 112,
+        "qno": "25",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#5",
+        "year": 112,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#6",
+        "year": 112,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#8",
+        "year": 112,
+        "qno": "8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#9",
+        "year": 112,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(b)",
+        "year": 112,
+        "qno": "1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(c)",
+        "year": 112,
+        "qno": "1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(d)",
+        "year": 112,
+        "qno": "1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(e)",
+        "year": 112,
+        "qno": "1(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(f)",
+        "year": 112,
+        "qno": "1(f)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(g)",
+        "year": 112,
+        "qno": "1(g)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(h)",
+        "year": 112,
+        "qno": "1(h)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(i)",
+        "year": 112,
+        "qno": "1(i)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(j)",
+        "year": 112,
+        "qno": "1(j)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"dm.html#q-dm.logic.proof-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-112-dm_la-A#11(a)",
+        "year": 112,
+        "qno": "11(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#11(b)",
+        "year": 112,
+        "qno": "11(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(a)",
+        "year": 112,
+        "qno": "12(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(b)",
+        "year": 112,
+        "qno": "12(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(c)",
+        "year": 112,
+        "qno": "12(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(d)",
+        "year": 112,
+        "qno": "12(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(e)",
+        "year": 112,
+        "qno": "12(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(f)",
+        "year": 112,
+        "qno": "12(f)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#2",
+        "year": 112,
+        "qno": "2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#3(a)",
+        "year": 112,
+        "qno": "3(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#3(b)",
+        "year": 112,
+        "qno": "3(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#4",
+        "year": 112,
+        "qno": "4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#5",
+        "year": 112,
+        "qno": "5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#6",
+        "year": 112,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#7(a)",
+        "year": 112,
+        "qno": "7(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#7(b)",
+        "year": 112,
+        "qno": "7(b)",
+        "link": "<a href=\"dm.html#q-dm.count.genfunc-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-112-dm_la-A#8",
+        "year": 112,
+        "qno": "8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#9",
+        "year": 112,
+        "qno": "9",
+        "link": "<a href=\"dm.html#q-dm.number.number-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#A-1",
+        "year": 112,
+        "qno": "A-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#A-2",
+        "year": 112,
+        "qno": "A-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-1",
+        "year": 112,
+        "qno": "B-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-2",
+        "year": 112,
+        "qno": "B-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-3",
+        "year": 112,
+        "qno": "B-3",
+        "link": "<a href=\"ds.html#q-ds.basic.recursion-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-4(a)",
+        "year": 112,
+        "qno": "B-4(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-4(b)",
+        "year": 112,
+        "qno": "B-4(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-5(a)",
+        "year": 112,
+        "qno": "B-5(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-5(b)",
+        "year": 112,
+        "qno": "B-5(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#B-6",
+        "year": 112,
+        "qno": "B-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#C-I",
+        "year": 112,
+        "qno": "C-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#C-II",
+        "year": 112,
+        "qno": "C-II",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#C-III",
+        "year": 112,
+        "qno": "C-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#D-I",
+        "year": 112,
+        "qno": "D-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#D-II(1)",
+        "year": 112,
+        "qno": "D-II(1)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#D-II(2)",
+        "year": 112,
+        "qno": "D-II(2)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#D-III",
+        "year": 112,
+        "qno": "D-III",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#D-IV",
+        "year": 112,
+        "qno": "D-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#D-V",
+        "year": 112,
+        "qno": "D-V",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-co_os-A#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#10",
+        "year": 113,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#11",
+        "year": 113,
+        "qno": "11",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#12",
+        "year": 113,
+        "qno": "12",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#13",
+        "year": 113,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#14",
+        "year": 113,
+        "qno": "14",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#15",
+        "year": 113,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#16",
+        "year": 113,
+        "qno": "16",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#17",
+        "year": 113,
+        "qno": "17",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#2",
+        "year": 113,
+        "qno": "2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#3",
+        "year": 113,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#5",
+        "year": 113,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#9",
+        "year": 113,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#IV-1",
+        "year": 113,
+        "qno": "IV-1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#IV-2",
+        "year": 113,
+        "qno": "IV-2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-dm_la-A#1",
+        "year": 113,
+        "qno": "1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#10",
+        "year": 113,
+        "qno": "10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#11",
+        "year": 113,
+        "qno": "11",
+        "link": "<a href=\"la.html#q-la.space.space-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-113-dm_la-A#12",
+        "year": 113,
+        "qno": "12",
+        "link": "<a href=\"la.html#q-la.det.det-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-113-dm_la-A#13(a)",
+        "year": 113,
+        "qno": "13(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#13(b)",
+        "year": 113,
+        "qno": "13(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#14",
+        "year": 113,
+        "qno": "14",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#15",
+        "year": 113,
+        "qno": "15",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#2",
+        "year": 113,
+        "qno": "2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#3",
+        "year": 113,
+        "qno": "3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"dm.html#q-dm.count.basic-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-113-dm_la-A#5",
+        "year": 113,
+        "qno": "5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#6",
+        "year": 113,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"algo.html#q-algo.greedy.greedy-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-113-dm_la-A#8",
+        "year": 113,
+        "qno": "8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#9(a)",
+        "year": 113,
+        "qno": "9(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#9(b)",
+        "year": 113,
+        "qno": "9(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#10",
+        "year": 113,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#11",
+        "year": 113,
+        "qno": "11",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#12",
+        "year": 113,
+        "qno": "12",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#13",
+        "year": 113,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#14",
+        "year": 113,
+        "qno": "14",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#15",
+        "year": 113,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#16",
+        "year": 113,
+        "qno": "16",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#17",
+        "year": 113,
+        "qno": "17",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#18",
+        "year": 113,
+        "qno": "18",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#19",
+        "year": 113,
+        "qno": "19",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#2",
+        "year": 113,
+        "qno": "2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#20",
+        "year": 113,
+        "qno": "20",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#3",
+        "year": 113,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#5",
+        "year": 113,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#9",
+        "year": 113,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B1-1",
+        "year": 113,
+        "qno": "B1-1",
+        "link": "<a href=\"prog.html#q-prog.memory.pointers-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B1-2",
+        "year": 113,
+        "qno": "B1-2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B1-3",
+        "year": 113,
+        "qno": "B1-3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B1-4",
+        "year": 113,
+        "qno": "B1-4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B1-5",
+        "year": 113,
+        "qno": "B1-5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B1-6",
+        "year": 113,
+        "qno": "B1-6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B2-1",
+        "year": 113,
+        "qno": "B2-1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#B2-2",
+        "year": 113,
+        "qno": "B2-2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-co_os-A#1",
+        "year": 114,
+        "qno": "1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#10",
+        "year": 114,
+        "qno": "10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#11",
+        "year": 114,
+        "qno": "11",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#12",
+        "year": 114,
+        "qno": "12",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#13",
+        "year": 114,
+        "qno": "13",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#14",
+        "year": 114,
+        "qno": "14",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#15",
+        "year": 114,
+        "qno": "15",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#16",
+        "year": 114,
+        "qno": "16",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#17",
+        "year": 114,
+        "qno": "17",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#18",
+        "year": 114,
+        "qno": "18",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#19",
+        "year": 114,
+        "qno": "19",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#2",
+        "year": 114,
+        "qno": "2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#20",
+        "year": 114,
+        "qno": "20",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#21",
+        "year": 114,
+        "qno": "21",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#22",
+        "year": 114,
+        "qno": "22",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#3",
+        "year": 114,
+        "qno": "3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#4",
+        "year": 114,
+        "qno": "4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#5",
+        "year": 114,
+        "qno": "5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#6",
+        "year": 114,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#7",
+        "year": 114,
+        "qno": "7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#8",
+        "year": 114,
+        "qno": "8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#9",
+        "year": 114,
+        "qno": "9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#IV-1",
+        "year": 114,
+        "qno": "IV-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#IV-2",
+        "year": 114,
+        "qno": "IV-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#IV-3",
+        "year": 114,
+        "qno": "IV-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#IV-4",
+        "year": 114,
+        "qno": "IV-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#1",
+        "year": 114,
+        "qno": "1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#10",
+        "year": 114,
+        "qno": "10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#11",
+        "year": 114,
+        "qno": "11",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#12",
+        "year": 114,
+        "qno": "12",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#13",
+        "year": 114,
+        "qno": "13",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#14",
+        "year": 114,
+        "qno": "14",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#15",
+        "year": 114,
+        "qno": "15",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#16",
+        "year": 114,
+        "qno": "16",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#2",
+        "year": 114,
+        "qno": "2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#3",
+        "year": 114,
+        "qno": "3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#4",
+        "year": 114,
+        "qno": "4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#5",
+        "year": 114,
+        "qno": "5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#6",
+        "year": 114,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#7",
+        "year": 114,
+        "qno": "7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#8",
+        "year": 114,
+        "qno": "8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#9",
+        "year": 114,
+        "qno": "9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#II-1",
+        "year": 114,
+        "qno": "II-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#II-2(A)",
+        "year": 114,
+        "qno": "II-2(A)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#II-2(B)",
+        "year": 114,
+        "qno": "II-2(B)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#II-2(C)",
+        "year": 114,
+        "qno": "II-2(C)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#10",
+        "year": 114,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#11",
+        "year": 114,
+        "qno": "11",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#12",
+        "year": 114,
+        "qno": "12",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#13",
+        "year": 114,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#14",
+        "year": 114,
+        "qno": "14",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#15",
+        "year": 114,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#16",
+        "year": 114,
+        "qno": "16",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#17",
+        "year": 114,
+        "qno": "17",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#18",
+        "year": 114,
+        "qno": "18",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#19",
+        "year": 114,
+        "qno": "19",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#2",
+        "year": 114,
+        "qno": "2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#20",
+        "year": 114,
+        "qno": "20",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#3",
+        "year": 114,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#6",
+        "year": 114,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#8",
+        "year": 114,
+        "qno": "8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#9",
+        "year": 114,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#II-1",
+        "year": 114,
+        "qno": "II-1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#II-2",
+        "year": 114,
+        "qno": "II-2",
+        "link": "<a href=\"ds.html#q-ds.sort.compare-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#II-3",
+        "year": 114,
+        "qno": "II-3",
+        "link": "<a href=\"ds.html#q-ds.tree.bst-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#II-4",
+        "year": 114,
+        "qno": "II-4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#II-5",
+        "year": 114,
+        "qno": "II-5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-ds_algo-A#II-6",
+        "year": 114,
+        "qno": "II-6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 114 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#11",
+        "year": 115,
+        "qno": "11",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#12",
+        "year": 115,
+        "qno": "12",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#13",
+        "year": 115,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#14",
+        "year": 115,
+        "qno": "14",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#15",
+        "year": 115,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#16",
+        "year": 115,
+        "qno": "16",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#17",
+        "year": 115,
+        "qno": "17",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#2",
+        "year": 115,
+        "qno": "2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#4",
+        "year": 115,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#7",
+        "year": 115,
+        "qno": "7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#8",
+        "year": 115,
+        "qno": "8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#IV-1",
+        "year": 115,
+        "qno": "IV-1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#IV-2",
+        "year": 115,
+        "qno": "IV-2",
+        "link": "<a href=\"co.html#q-co.datapath.ilp-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#11",
+        "year": 115,
+        "qno": "11",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#12",
+        "year": 115,
+        "qno": "12",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#13",
+        "year": 115,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#14",
+        "year": 115,
+        "qno": "14",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#15",
+        "year": 115,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#2",
+        "year": 115,
+        "qno": "2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#4",
+        "year": 115,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#7",
+        "year": 115,
+        "qno": "7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#8",
+        "year": 115,
+        "qno": "8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#III-1(a)",
+        "year": 115,
+        "qno": "III-1(a)",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#III-1(b)",
+        "year": 115,
+        "qno": "III-1(b)",
+        "link": "<a href=\"la.html#q-la.sym.spectral-1\">代表題</a>"
+      }
+    ]
+  },
+  "nchu-style-2": {
+    "section": "style",
+    "claim": "以卷計，資訊概論在 108 及 110 起的收錄卷以選擇題為主，拆卷後計算機組織與作業系統也以選擇題為主。111 資訊概論第 3 大題及 113–115 計組作業系統第四段另有非選擇題。判準是單選與複選的配分過半，每卷放一個題鍵；106、107、109 的資訊概論為反例。",
+    "hit_years": [
+      108,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-1",
+        "year": 108,
+        "qno": "2-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#1-A",
+        "year": 110,
+        "qno": "1-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#1-I",
+        "year": 111,
+        "qno": "1-I",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-co_os-A#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-co_os-A#1",
+        "year": 114,
+        "qno": "1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-115-co_os-A#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-style-3": {
+    "section": "style",
+    "claim": "選擇題會要求找出錯誤敘述或不符合指定性質的敘述，有時要選敘述編號的組合。計組、作業系統與線代卷均有此問法。",
+    "hit_years": [
+      108,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 31,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-3",
+        "year": 108,
+        "qno": "2-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-9",
+        "year": 108,
+        "qno": "2-9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-B",
+        "year": 110,
+        "qno": "2-B",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-D",
+        "year": 110,
+        "qno": "2-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#4-A",
+        "year": 110,
+        "qno": "4-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-ds_algo_co_os-A#9-D",
+        "year": 110,
+        "qno": "9-D",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#7-IV",
+        "year": 111,
+        "qno": "7-IV",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-co_os-A#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#11",
+        "year": 112,
+        "qno": "11",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#15",
+        "year": 112,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#24",
+        "year": 112,
+        "qno": "24",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#25",
+        "year": 112,
+        "qno": "25",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#5",
+        "year": 112,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#6",
+        "year": 112,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#9",
+        "year": 112,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#10",
+        "year": 113,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#14",
+        "year": 113,
+        "qno": "14",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#15",
+        "year": 113,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#9",
+        "year": 113,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-co_os-A#11",
+        "year": 114,
+        "qno": "11",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#20",
+        "year": 114,
+        "qno": "20",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#14",
+        "year": 114,
+        "qno": "14",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#15",
+        "year": 114,
+        "qno": "15",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#16",
+        "year": 114,
+        "qno": "16",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#7",
+        "year": 114,
+        "qno": "7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#9",
+        "year": 114,
+        "qno": "9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-115-co_os-A#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#13",
+        "year": 115,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-style-4": {
+    "section": "style",
+    "claim": "二維陣列位址、分開計算指令與資料快取停頓、由向量的像求標準矩陣、求子空間投影向量，都有跨年沿用相同數據與目標量的題目。其餘只是主題或敘述相近的跨年題不計入本條。",
+    "hit_years": [
+      107,
+      108,
+      112,
+      114
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-107-ds_algo_co_os#3-2(c)",
+        "year": 107,
+        "qno": "3-2(c)",
+        "link": "<a href=\"co.html#q-co.memory.cache-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-2",
+        "year": 108,
+        "qno": "A-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#3(a)",
+        "year": 112,
+        "qno": "3(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#6",
+        "year": 112,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#A-1",
+        "year": 112,
+        "qno": "A-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#18",
+        "year": 114,
+        "qno": "18",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#11",
+        "year": 114,
+        "qno": "11",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#II-2(B)",
+        "year": 114,
+        "qno": "II-2(B)",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-style-5": {
+    "section": "style",
+    "claim": "數學卷也問進位轉換、漸近成長與執行時間、後序式求值、編碼長度與最佳二元前綴碼、凱撒密碼、條件機率、答卷相同的機率與分類指標。",
+    "hit_years": [
+      106,
+      108,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 18,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-106-dm_la#I-01(i)",
+        "year": 106,
+        "qno": "I-01(i)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#I-02(b)",
+        "year": 106,
+        "qno": "I-02(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-①",
+        "year": 108,
+        "qno": "I-A-①",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-②",
+        "year": 108,
+        "qno": "I-A-②",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-⑦",
+        "year": 108,
+        "qno": "I-A-⑦",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-一-6",
+        "year": 110,
+        "qno": "I-一-6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-C5",
+        "year": 111,
+        "qno": "I-C5",
+        "link": "<a href=\"prob.html#q-prob.event.conditional-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC6",
+        "year": 111,
+        "qno": "I-MC6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(e)",
+        "year": 112,
+        "qno": "12(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#8",
+        "year": 112,
+        "qno": "8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#10",
+        "year": 113,
+        "qno": "10",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"algo.html#q-algo.greedy.greedy-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-113-dm_la-A#9(a)",
+        "year": 113,
+        "qno": "9(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#9(b)",
+        "year": 113,
+        "qno": "9(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#5",
+        "year": 114,
+        "qno": "5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#6",
+        "year": 114,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-115-dm_la-A#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-style-6": {
+    "section": "style",
+    "claim": "106–111 的資訊概論卷偶爾混入計算機網路或資訊安全題（網路分層、金鑰交換、TCP/IP 各層職責、距離向量路由），配分低；107、109、110 的收錄卷未見。",
+    "hit_years": [
+      106,
+      108,
+      111
+    ],
+    "hit_count": 4,
+    "checked_years_count": 6,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-3",
+        "year": 106,
+        "qno": "1-a-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-ds_algo_co_os#1-a-4",
+        "year": 106,
+        "qno": "1-a-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-8",
+        "year": 108,
+        "qno": "A-8",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-II",
+        "year": 111,
+        "qno": "3-II",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-template-1": {
+    "section": "template",
+    "claim": "分類器評估指標。給男女總數、判為男生的人數及其中的真陽性數，依指定指標計算或核對分類表現。填空填對應的 precision 或 accuracy，選擇題選出正確敘述，候選指標也包括 recall、偽陰性率、特異度或 F1。",
+    "hit_years": [
+      108,
+      111,
+      114,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nchu-108-dm_la-A#I-A-①",
+        "year": 108,
+        "qno": "I-A-①",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-A-②",
+        "year": 108,
+        "qno": "I-A-②",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-dm_la-A#I-MC6",
+        "year": 111,
+        "qno": "I-MC6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-114-dm_la-A#6",
+        "year": 114,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-115-dm_la-A#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-template-2": {
+    "section": "template",
+    "claim": "線代是非加論證。給方陣乘積為單位矩陣，或給同係數矩陣配不同右端時分別無解與唯一解。對共用前提下的敘述逐一判真偽並附論證。106 真者須證明、偽者舉反例，107 真者簡述理由、偽者可解釋或舉反例。110–112 的線代是非題不要求附論證，列為反例。",
+    "hit_years": [
+      106,
+      107
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 30,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "repeated"
+    },
+    "hits": [
+      {
+        "key": "nchu-106-dm_la#II-1(a)",
+        "year": 106,
+        "qno": "II-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(b)",
+        "year": 106,
+        "qno": "II-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(c)",
+        "year": 106,
+        "qno": "II-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(d)",
+        "year": 106,
+        "qno": "II-1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-106-dm_la#II-1(e)",
+        "year": 106,
+        "qno": "II-1(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(a)",
+        "year": 107,
+        "qno": "II-1(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(b)",
+        "year": 107,
+        "qno": "II-1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(c)",
+        "year": 107,
+        "qno": "II-1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(d)",
+        "year": 107,
+        "qno": "II-1(d)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-1(e)",
+        "year": 107,
+        "qno": "II-1(e)",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-template-3": {
+    "section": "template",
+    "claim": "頁面置換缺頁數。給參考串或可推得存取順序的規則、頁框數及置換政策，按題示初始狀態與 LRU、FIFO 或 OPT 規則判定缺頁，交出所問的缺頁數或選出相符的選項。",
+    "hit_years": [
+      107,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nchu-107-ds_algo_co_os#2-3",
+        "year": 107,
+        "qno": "2-3",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-co_os-A#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#2",
+        "year": 112,
+        "qno": "2",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-co_os-A#14",
+        "year": 114,
+        "qno": "14",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-co_os-A#IV-2",
+        "year": 114,
+        "qno": "IV-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-115-co_os-A#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-template-4": {
+    "section": "template",
+    "claim": "fork 追蹤。給含 fork 的程式，依題示假設追蹤各行程實際執行的敘述，有分支時再看回傳值。依問法選新增或含原行程的數量、輸出內容或次數、變數值。涉及 exec 時按題設區分成功替換與返回路徑。",
+    "hit_years": [
+      110,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 6,
+    "checked_years_count": 7,
+    "counter_count": 3,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-A",
+        "year": 110,
+        "qno": "2-A",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-co_os-A#13",
+        "year": 112,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#21",
+        "year": 112,
+        "qno": "21",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#23",
+        "year": 112,
+        "qno": "23",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#13",
+        "year": 115,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-template-5": {
+    "section": "template",
+    "claim": "銀行家演算法。給各行程的配置量、最大需求及可用量或總量。求剩餘需求時交 Need 矩陣，問安全性時判斷能否完成並依題意說明，選擇題則核對安全序列、資源請求或後續狀態，選出符合的敘述。",
+    "hit_years": [
+      107,
+      113,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 7,
+    "counter_count": 7,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nchu-107-ds_algo_co_os#2-2(a)",
+        "year": 107,
+        "qno": "2-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#2-2(b)",
+        "year": 107,
+        "qno": "2-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-co_os-A#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#8",
+        "year": 115,
+        "qno": "8",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-template-6": {
+    "section": "template",
+    "claim": "快取失誤的停頓與 CPI。給快取失誤率和代價，依給定單位計算失誤造成的停頓。若給基礎 CPI，依每指令失誤率或題示存取比例與單一失誤率求實際 CPI。若分列指令與資料失誤率、存取比例及指令數，求程式總停頓週期。代價以時間表示時才需按時脈換算。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      113,
+      114
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 4,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nchu-106-ds_algo_co_os#3-3",
+        "year": 106,
+        "qno": "3-3",
+        "link": "<a href=\"co.html#q-co.perf.metrics-1\">代表題</a>"
+      },
+      {
+        "key": "nchu-107-ds_algo_co_os#3-2(c)",
+        "year": 107,
+        "qno": "3-2(c)",
+        "link": "<a href=\"co.html#q-co.memory.cache-2\">代表題</a>"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-5",
+        "year": 108,
+        "qno": "2-5",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-co_os-A#16",
+        "year": 113,
+        "qno": "16",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-co_os-A#18",
+        "year": 114,
+        "qno": "18",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-template-7": {
+    "section": "template",
+    "claim": "子空間投影。給 R³ 的子空間與相關向量，求正交投影或最近點，依題目交投影向量、投影矩陣或正交分解。",
+    "hit_years": [
+      106,
+      107,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 7,
+    "checked_years_count": 8,
+    "counter_count": 2,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nchu-106-dm_la#II-2(b)",
+        "year": 106,
+        "qno": "II-2(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-4(b)",
+        "year": 107,
+        "qno": "II-4(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#6",
+        "year": 112,
+        "qno": "6",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-dm_la-A#15",
+        "year": 113,
+        "qno": "15",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#12",
+        "year": 114,
+        "qno": "12",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#II-2(B)",
+        "year": 114,
+        "qno": "II-2(B)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#II-2(C)",
+        "year": 114,
+        "qno": "II-2(C)",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-template-8": {
+    "section": "template",
+    "claim": "最小平方。給資料點與指定直線或二次項加常數模型，求最佳擬合方程。給不相容的超定系統時，求使殘差範數最小的參數，按題意寫出解或選對應向量，111 另交誤差。",
+    "hit_years": [
+      106,
+      107,
+      111,
+      114
+    ],
+    "hit_count": 4,
+    "checked_years_count": 8,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nchu-106-dm_la#II-4",
+        "year": 106,
+        "qno": "II-4",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#II-2",
+        "year": 107,
+        "qno": "II-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-C1",
+        "year": 111,
+        "qno": "II-C1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-114-dm_la-A#13",
+        "year": 114,
+        "qno": "13",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-trap-1": {
+    "section": "trap",
+    "claim": "二維陣列位址題給 student[1][1] 的位址，依列優先與每列欄數算到 [5][3] 的相對位移，再加回已知位址。",
+    "hit_years": [
+      108,
+      112
+    ],
+    "hit_count": 2,
+    "checked_years_count": 6,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-2",
+        "year": 108,
+        "qno": "A-2",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-ds_algo-A#A-1",
+        "year": 112,
+        "qno": "A-1",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-trap-2": {
+    "section": "trap",
+    "claim": "是非題常把定理的條件換掉或漏掉：把歐拉迴路的度數條件套到漢米爾頓迴路、歐拉迴路漏掉連通、把旅行推銷員說成找歐拉迴路、說關聯矩陣必對稱、把反對稱說成蘊含對稱、把生成集合的「至少 k 個」寫成「恰好 k 個」、冪等矩陣只能是 0 或 I、可對角化必須特徵值相異。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      110,
+      111,
+      112
+    ],
+    "hit_count": 11,
+    "checked_years_count": 6,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-106-dm_la#I-02(h)",
+        "year": 106,
+        "qno": "I-02(h)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(e)",
+        "year": 107,
+        "qno": "I-2(e)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-1",
+        "year": 108,
+        "qno": "I-B-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-7",
+        "year": 108,
+        "qno": "I-B-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-1",
+        "year": 110,
+        "qno": "I-二-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-7",
+        "year": 110,
+        "qno": "I-二-7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF5",
+        "year": 111,
+        "qno": "II-TF5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(b)",
+        "year": 112,
+        "qno": "1(b)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(c)",
+        "year": 112,
+        "qno": "1(c)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#1(i)",
+        "year": 112,
+        "qno": "1(i)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-112-dm_la-A#12(b)",
+        "year": 112,
+        "qno": "12(b)",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-trap-3": {
+    "section": "trap",
+    "claim": "在題目並列的 FIFO、LRU、OPT 中，FIFO 可能在增加頁框後反而出現更多缺頁。須辨別把這個現象套用到 LRU 的選項，並分開判斷區域性敘述與因果關係。",
+    "hit_years": [
+      110,
+      113,
+      114
+    ],
+    "hit_count": 3,
+    "checked_years_count": 7,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-110-ds_algo_co_os-A#2-C",
+        "year": 110,
+        "qno": "2-C",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-113-co_os-A#5",
+        "year": 113,
+        "qno": "5",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-co_os-A#12",
+        "year": 114,
+        "qno": "12",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-trap-4": {
+    "section": "trap",
+    "claim": "fork 後子行程對私有變數的寫入不會改動父行程的複本，父行程仍按自己的程式更新。追蹤 exec 題時，若替換成功，該行程不再執行原程式後續敘述。",
+    "hit_years": [
+      112,
+      113,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 7,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-112-co_os-A#21",
+        "year": 112,
+        "qno": "21",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#23",
+        "year": 112,
+        "qno": "23",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#13",
+        "year": 115,
+        "qno": "13",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-trap-5": {
+    "section": "trap",
+    "claim": "C 條件式要分辨指派與相等比較。連用邏輯與、邏輯或時，先判斷左側合取的結果，若為真，邏輯或會跳過右側的遞增。",
+    "hit_years": [
+      106,
+      108
+    ],
+    "hit_count": 2,
+    "checked_years_count": 5,
+    "counter_count": 2,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-106-ds_algo_co_os#1-b-1",
+        "year": 106,
+        "qno": "1-b-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#A-5",
+        "year": 108,
+        "qno": "A-5",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-trap-6": {
+    "section": "trap",
+    "claim": "函式同時用指標（或 C++ 參考）與一般值傳遞參數，要追蹤輸出或回傳值，只有經由指標或參考的修改會帶回呼叫端；111 該題原卷有筆誤，且回傳式中遞迴與讀取 x 的先後未指定，答案依詳解的假設。",
+    "hit_years": [
+      107,
+      111
+    ],
+    "hit_count": 2,
+    "checked_years_count": 8,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-107-ds_algo_co_os#1-B-1",
+        "year": 107,
+        "qno": "1-B-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-ds_algo_co_os-A#3-VII",
+        "year": 111,
+        "qno": "3-VII",
+        "link": "未提供公開連結"
+      }
+    ]
+  },
+  "nchu-trap-7": {
+    "section": "trap",
+    "claim": "線代選項會改動公式。注意行列式的純量因子為 cⁿ、範數須取純量絕對值、柯西不等式的等號條件、欄空間正交補所需的轉置與夾角公式的分子。先看題目要求選正確或錯誤敘述。",
+    "hit_years": [
+      114,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 4,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nchu-114-dm_la-A#15",
+        "year": 114,
+        "qno": "15",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#16",
+        "year": 114,
+        "qno": "16",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#7",
+        "year": 114,
+        "qno": "7",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-114-dm_la-A#9",
+        "year": 114,
+        "qno": "9",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-115-dm_la-A#15",
+        "year": 115,
+        "qno": "15",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-strategy-1": {
+    "section": "strategy",
+    "claim": "以卷計，部分試卷明列答錯倒扣。作答前按大題核對適用題號、每題扣分與該段下限，明列不倒扣與未載明分開看。hit 為含明文倒扣段的卷，counter 為未見倒扣且有明示不倒扣段的卷，每卷放一個題鍵；各段的題號與扣分見上方「倒扣段落表」。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 11,
+    "checked_years_count": 10,
+    "counter_count": 1,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nchu-106-dm_la#I-02(a)",
+        "year": 106,
+        "qno": "I-02(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-107-dm_la#I-2(a)",
+        "year": 107,
+        "qno": "I-2(a)",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-dm_la-A#I-B-1",
+        "year": 108,
+        "qno": "I-B-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-108-ds_algo_co_os-A#2-1",
+        "year": 108,
+        "qno": "2-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-110-dm_la-A#I-二-1",
+        "year": 110,
+        "qno": "I-二-1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-111-dm_la-A#II-TF1",
+        "year": 111,
+        "qno": "II-TF1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 111 學年 → 甲組-基礎數學A）</span>"
+      },
+      {
+        "key": "nchu-112-co_os-A#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 112 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-co_os-A#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-113-ds_algo-A#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 資料結構與演算法-甲組）</span>"
+      },
+      {
+        "key": "nchu-114-co_os-A#1",
+        "year": 114,
+        "qno": "1",
+        "link": "未提供公開連結"
+      },
+      {
+        "key": "nchu-115-co_os-A#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      }
+    ]
+  },
+  "nchu-strategy-2": {
+    "section": "strategy",
+    "claim": "以卷計，複選題要按段落讀給分規則。113、115 計組作業系統的複選段要求全對，113 另明示答錯不倒扣。115 離散線代的多重選擇按錯誤選項數給分，未作答得零分。其他只標題型或分值的段落，部分給分規則未載明。checked 為有選擇題的卷，hit 為明示複選給分規則的卷，每卷放一個題鍵。",
+    "hit_years": [
+      113,
+      115
+    ],
+    "hit_count": 3,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nchu-113-co_os-A#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 113 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-co_os-A#7",
+        "year": 115,
+        "qno": "7",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 計算機組織與作業系統-甲組）</span>"
+      },
+      {
+        "key": "nchu-115-dm_la-A#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://histud.nchu.edu.tw:8082/PastExamsSearch\" target=\"_blank\" rel=\"noopener\">原卷查詢頁</a><span class=\"paper-steps\">（資訊工程學系 → 碩士班 → 115 學年 → 離散數學與線性代數-甲組）</span>"
+      }
+    ]
+  }
+}

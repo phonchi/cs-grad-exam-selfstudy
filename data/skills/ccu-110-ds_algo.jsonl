@@ -1,0 +1,19 @@
+{"qno": "1.1a", "skill": "concept", "by": "opus", "note": "判斷宣告語法合法性"}
+{"qno": "1.1b", "skill": "concept", "by": "opus", "note": "判斷宣告語法合法性"}
+{"qno": "1.2a", "skill": "concept", "by": "opus", "note": "判斷const規則"}
+{"qno": "1.2b", "skill": "concept", "by": "opus", "note": "判斷const規則"}
+{"qno": "1.2c", "skill": "concept", "by": "opus", "note": "判斷const規則"}
+{"qno": "3.1", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "3.2", "skill": "calc", "by": "opus"}
+{"qno": "3.3", "skill": "calc", "by": "opus"}
+{"qno": "3.4", "skill": "calc", "by": "opus"}
+{"qno": "4", "skill": "calc", "by": "opus"}
+{"qno": "5.1", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "5.2", "skill": "calc", "by": "opus"}
+{"qno": "5.3", "skill": "calc", "by": "opus"}
+{"qno": "6", "skill": "calc", "by": "opus"}
+{"qno": "10", "skill": "proof", "by": "opus", "note": "須論證並以反例說明區域最佳不必為全域最佳", "checked_by": "astra"}
+{"qno": "11", "skill": "concept", "by": "opus", "note": "比較兩種演算法的複雜度特性"}
+{"qno": "12", "skill": "concept", "by": "opus", "note": "判斷兩類背包問題的性質"}
+{"qno": "15a", "skill": "concept", "by": "opus"}
+{"qno": "15b", "skill": "concept", "by": "opus"}

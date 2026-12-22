@@ -1,0 +1,16 @@
+{"qno": "I-A-①", "skill": "calc", "by": "opus"}
+{"qno": "I-A-②", "skill": "calc", "by": "opus"}
+{"qno": "I-A-③", "skill": "calc", "by": "opus"}
+{"qno": "I-A-④", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述"}
+{"qno": "I-A-⑤", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述"}
+{"qno": "I-A-⑥", "skill": "concept", "by": "opus", "note": "寫出已知遞迴式"}
+{"qno": "I-A-⑦", "skill": "calc", "by": "opus"}
+{"qno": "I-A-⑧", "skill": "calc", "by": "opus"}
+{"qno": "I-A-⑨", "skill": "calc", "by": "opus"}
+{"qno": "I-B-1", "skill": "concept", "by": "opus"}
+{"qno": "I-B-2", "skill": "concept", "by": "opus"}
+{"qno": "I-B-3", "skill": "calc", "by": "opus", "note": "須以鴿籠原理算出下界再比對"}
+{"qno": "I-B-4", "skill": "concept", "by": "opus"}
+{"qno": "I-B-5", "skill": "concept", "by": "opus"}
+{"qno": "I-B-6", "skill": "calc", "by": "opus", "note": "須算出分配方式數再比對"}
+{"qno": "I-B-7", "skill": "concept", "by": "opus", "checked_by": "astra"}

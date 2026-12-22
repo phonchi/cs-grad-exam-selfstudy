@@ -1,0 +1,14 @@
+{"qno": "1", "skill": "calc", "by": "sol"}
+{"qno": "2", "skill": "concept", "by": "sol"}
+{"qno": "3", "skill": "concept", "by": "sol"}
+{"qno": "4", "skill": "concept", "by": "sol"}
+{"qno": "5", "skill": "trace", "by": "sol", "checked_by": "astra"}
+{"qno": "6", "skill": "calc", "by": "sol"}
+{"qno": "7", "skill": "calc", "by": "sol"}
+{"qno": "8", "skill": "calc", "by": "sol"}
+{"qno": "9", "skill": "code", "by": "sol"}
+{"qno": "10", "skill": "calc", "by": "sol"}
+{"qno": "11", "skill": "concept", "by": "sol", "checked_by": "astra"}
+{"qno": "12", "skill": "concept", "by": "sol"}
+{"qno": "III-1(1)", "skill": "code", "by": "sol"}
+{"qno": "III-1(2)", "skill": "proof", "by": "sol", "prev": "calc", "checked_by": "astra"}

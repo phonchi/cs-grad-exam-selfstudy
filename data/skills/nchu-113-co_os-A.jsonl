@@ -1,0 +1,18 @@
+{"qno": "1", "skill": "concept", "by": "opus"}
+{"qno": "2", "skill": "concept", "by": "opus"}
+{"qno": "3", "skill": "calc", "by": "opus"}
+{"qno": "4", "skill": "trace", "by": "opus", "checked_by": "astra"}
+{"qno": "5", "skill": "concept", "by": "opus"}
+{"qno": "6", "skill": "calc", "by": "opus"}
+{"qno": "7", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "8", "skill": "trace", "by": "opus", "note": "讀號誌同步程式推演可能輸出"}
+{"qno": "9", "skill": "concept", "by": "opus"}
+{"qno": "10", "skill": "concept", "by": "opus"}
+{"qno": "11", "skill": "calc", "by": "opus"}
+{"qno": "12", "skill": "calc", "by": "opus"}
+{"qno": "13", "skill": "calc", "by": "opus"}
+{"qno": "14", "skill": "concept", "by": "opus"}
+{"qno": "15", "skill": "concept", "by": "opus"}
+{"qno": "16", "skill": "calc", "by": "opus"}
+{"qno": "17", "skill": "calc", "by": "opus"}
+{"qno": "IV-2", "skill": "calc", "by": "opus", "note": "須逐條分析指令相依並標出前遞路徑"}

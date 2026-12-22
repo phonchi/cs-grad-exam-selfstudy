@@ -1,0 +1,32 @@
+# 通用術語，每行一項；taxonomy 的考點與單元名稱另外自動載入。
+資料結構與演算法
+離散數學與線性代數
+線性代數與離散數學
+計算機組織與作業系統
+作業系統及計算機組織
+作業系統與計算機組織
+含作業系統及計算機組織
+答錯一個選項倒扣
+電機電子工程師學會
+Institute of Electrical and Electronics Engineers IEEE
+Complex Instruction Set Computer CISC
+Average Memory Access Time AMAT
+Portable Operating System Interface POSIX
+Redundant Array of Independent Disks RAID
+Shortest Remaining Time First SRTF
+Shortest Seek Time First SSTF
+Hash-based Message Authentication Code HMAC
+Microprocessor without Interlocked Pipeline Stages MIPS
+Reduced Instruction Set Computer RISC
+unit in the last place
+make the common case fast
+二位元分支預測器
+主記憶體存取時間
+可攜式作業系統介面
+係數齊次線性遞迴
+常係數齊次線性遞迴
+非確定性多項式時間完全
+完全二元樹的陣列索引
+實對稱半正定矩陣
+正交單位特徵向量
+一般旅行推銷員問題

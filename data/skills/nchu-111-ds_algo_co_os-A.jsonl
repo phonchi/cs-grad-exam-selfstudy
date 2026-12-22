@@ -1,0 +1,31 @@
+{"qno": "1-I", "skill": "concept", "by": "opus"}
+{"qno": "1-II", "skill": "concept", "by": "opus"}
+{"qno": "1-III", "skill": "calc", "by": "opus", "note": "須逐一檢查陣列是否滿足堆積性質"}
+{"qno": "1-IV", "skill": "concept", "by": "opus"}
+{"qno": "1-V", "skill": "concept", "by": "opus"}
+{"qno": "1-VI", "skill": "concept", "by": "opus"}
+{"qno": "2-I", "skill": "concept", "by": "opus"}
+{"qno": "2-II", "skill": "concept", "by": "opus"}
+{"qno": "2-III", "skill": "calc", "by": "opus", "note": "須在圖上執行Kruskal比對次序"}
+{"qno": "2-IV", "skill": "concept", "by": "opus"}
+{"qno": "2-V", "skill": "trace", "by": "opus"}
+{"qno": "4-I", "skill": "concept", "by": "opus"}
+{"qno": "4-II", "skill": "concept", "by": "opus"}
+{"qno": "4-III", "skill": "concept", "by": "opus"}
+{"qno": "4-IV", "skill": "calc", "by": "opus", "note": "逐條比對指令統計相依數"}
+{"qno": "5-I", "skill": "concept", "by": "opus"}
+{"qno": "5-II", "skill": "concept", "by": "opus"}
+{"qno": "5-III", "skill": "concept", "by": "opus", "note": "讀給定同步程式判斷互斥與進展性質，非求輸出"}
+{"qno": "6-I", "skill": "concept", "by": "opus"}
+{"qno": "6-II", "skill": "concept", "by": "opus"}
+{"qno": "6-III", "skill": "calc", "by": "opus"}
+{"qno": "6-IV", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解"}
+{"qno": "7-I", "skill": "concept", "by": "opus"}
+{"qno": "7-II", "skill": "calc", "by": "opus"}
+{"qno": "7-III", "skill": "concept", "by": "opus"}
+{"qno": "7-IV", "skill": "concept", "by": "opus"}
+{"qno": "8-I", "skill": "calc", "by": "opus"}
+{"qno": "8-II", "skill": "calc", "by": "opus"}
+{"qno": "8-III", "skill": "calc", "by": "opus"}
+{"qno": "9-I", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "9-II", "skill": "calc", "by": "opus"}

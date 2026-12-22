@@ -246,7 +246,7 @@ main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
   border-radius: 8px;
   padding: .7rem;
 }
-.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; cursor: pointer; }
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; }   /* 觸控目標至少 44px */
 .school-choices :is(p, button) { grid-column: 1 / -1; }
 .school-choices p { margin: 0; }
 
@@ -353,6 +353,74 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* 各校總覽與分析 */
+.school-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.school-overview-card, .school-chart, .school-hero {
+  min-width: 0;
+  padding: clamp(.9rem, 2vw, 1.4rem);
+}
+.school-overview-card h2, .school-chart h3 { margin-top: 0; }
+.school-overview-card .btn { margin-top: .5rem; }
+.school-switch { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.school-switch [aria-current="page"] { color: var(--card); background: var(--accent2); }
+.school-switch a, .school-overview-card a.btn, .school-details > summary,
+body[class*="page-school-"] .toc a, #year-filter { min-height: 44px; }
+.school-hero { margin: 0 0 2rem; }
+.school-hero > strong { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.4 var(--serif); color: var(--accent2); }
+.school-hero > span { display: block; color: var(--muted); margin-bottom: .6rem; }
+.school-chart { margin-bottom: .8rem; }
+.school-stack { width: 100%; display: flex; overflow: hidden; height: 1.6rem; background: var(--paper); border-radius: 5px; }
+.stack-piece { flex: 0 0 auto; border-right: 1px solid var(--card); }
+.tone-0 { background: var(--accent2); }
+.tone-1 { background: var(--accent3); }
+.tone-2 { background: var(--accent); }
+.tone-3 { background: color-mix(in srgb, var(--accent2) 58%, var(--card)); }
+.tone-4 { background: color-mix(in srgb, var(--accent3) 58%, var(--card)); }
+.tone-5 { background: color-mix(in srgb, var(--accent) 58%, var(--card)); }
+.tone-6 { background: var(--muted); }
+.tone-7 { background: repeating-linear-gradient(135deg, var(--accent2) 0 3px, var(--card) 3px 6px); }
+.tone-8 { background: repeating-linear-gradient(135deg, var(--accent3) 0 3px, var(--card) 3px 6px); }
+.stack-legend { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .32rem 1rem; }
+.stack-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: center; gap: .45rem; font-size: .86rem; }
+.stack-swatch { width: 12px; height: 12px; border-radius: 2px; }
+.stack-legend li > :last-child { color: var(--muted); text-align: right; }
+.school-bars { list-style: none; padding: 0; margin: .7rem 0 1rem; display: grid; gap: .65rem; }
+.school-bars li { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: .25rem .75rem; align-items: center; }
+.school-bars li > div:first-child { grid-row: span 2; }
+.school-bars small { display: block; color: var(--muted); }
+.school-bar-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto); align-items: center; gap: .55rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.school-bar-track { display: block; background: var(--card-border); height: .75rem; border-radius: 4px; overflow: hidden; }
+.school-bar-fill { display: block; height: 100%; background: var(--accent2); }
+.school-bar-fill.peer { background: var(--accent3); }
+.school-details-body { min-width: 0; padding: .65rem .9rem; }
+.claim-summary { display: block; color: var(--muted); font-size: .85rem; margin: .3rem 0; }
+.school-dots { min-width: 40rem; }
+.school-dots td:not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .3rem; }
+.trend-dot { display: inline-block; font-size: 1.05rem; font-weight: 700; }
+.trend-dot.hit { color: var(--accent2); }
+.trend-dot.miss, .trend-dot.no_slot { color: var(--muted); }
+.trend-dot.missing { color: var(--accent); }
+.school-metrics { display: grid; grid-template-columns: 1fr auto; gap: .35rem .75rem; margin: .5rem 0 0; }
+.school-metrics dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflow-x: auto; }
+.page-schools #overview-heatmap .heat-table { min-width: 35rem; }
+@media (max-width: 599px) {
+  .school-switch { gap: .35rem; }
+  .school-bars li { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .school-bars li > div:first-child { grid-row: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+}
+.page-schools .toc a, .school-details-body a,
+.school-card-grid h3 a { min-height: 44px; display: inline-flex; align-items: center; }
+.page-schools .site-nav a, body[class*="page-school-"] .site-nav a {
+  display: flex; flex-direction: column; justify-content: center; min-height: 44px;
+}
+.school-template-content .school-chart { margin-block: .65rem; }
 </style>
   <script>
     window.MathJax = {
@@ -395,79 +463,55 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
       <option value="all">全部（106–115）</option><option value="recent">近五年（111–115）</option><option value="early">前五年（106–110）</option>
     </select></label>
   </div>
-  <div id="overview-heatmap"><div class="table-scroll" tabindex="0" role="region" aria-label="各校歷屆考次"><table class="cmp-table heat-table"><thead><tr><th scope="col">科目</th><th scope="col"><a href="#ccu">中正</a></th><th scope="col"><a href="#nccu">政大</a></th><th scope="col"><a href="#nchu">中興</a></th><th scope="col"><a href="#ncu">中央</a></th><th scope="col"><a href="#nsysu">中山</a></th><th scope="col"><a href="#ntnu">臺師大</a></th><th scope="col"><a href="#ntu">臺大</a></th><th scope="col"><a href="#ntut">北科</a></th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資結</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td></tr><tr><th scope="row"><a href="co.html">計組</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="dm.html">離散</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="2" title="30%">3</span></td></tr><tr><th scope="row"><a href="la.html">線代</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td></tr><tr><th scope="row"><a href="prog.html">程式</a></th><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="net.html">網路</a></th><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td></tr><tr><th scope="row"><a href="sec.html">資安</a></th><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td></tr><tr><th scope="row"><a href="prob.html">機率</a></th><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td></tr></tbody></table></div></div>
+  <div id="overview-heatmap"><div class="table-scroll" tabindex="0" role="region" aria-label="各校歷屆考次"><table class="cmp-table heat-table"><thead><tr><th scope="col">科目</th><th scope="col"><a href="#ccu">中正</a></th><th scope="col"><a href="#nccu">政大</a></th><th scope="col"><a href="#nchu">中興</a></th><th scope="col"><a href="#ncu">中央</a></th><th scope="col"><a href="#nsysu">中山</a></th><th scope="col"><a href="#ntnu">臺師大</a></th><th scope="col"><a href="#ntu">臺大</a></th><th scope="col"><a href="#ntut">北科</a></th></tr></thead><tbody><tr><th scope="row"><a href="ds.html">資結</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td></tr><tr><th scope="row"><a href="algo.html">演算法</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="90%">9</span></td></tr><tr><th scope="row"><a href="co.html">計組</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="os.html">作業系統</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="dm.html">離散</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="2" title="30%">3</span></td></tr><tr><th scope="row"><a href="la.html">線代</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="0" title="0%">0</span></td></tr><tr><th scope="row"><a href="prog.html">程式</a></th><td><span class="heat" data-level="5" title="100%">10</span></td><td><span class="heat" data-level="1" title="10%">1</span></td><td><span class="heat" data-level="3" title="50%">5</span></td><td><span class="heat" data-level="1" title="10%">1</span></td><td><span class="heat" data-level="4" title="70%">7</span></td><td><span class="heat" data-level="1" title="20%">2</span></td><td><span class="heat" data-level="1" title="10%">1</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="net.html">網路</a></th><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="1" title="10%">1</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="4" title="70%">7</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="5" title="100%">10</span></td></tr><tr><th scope="row"><a href="sec.html">資安</a></th><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="2" title="30%">3</span></td><td><span class="heat" data-level="1" title="10%">1</span></td><td><span class="heat" data-level="2" title="30%">3</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="1" title="10%">1</span></td><td><span class="heat" data-level="1" title="20%">2</span></td><td><span class="heat" data-level="4" title="80%">8</span></td></tr><tr><th scope="row"><a href="prob.html">機率</a></th><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="3" title="60%">6</span></td><td><span class="heat" data-level="1" title="20%">2</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="1" title="10%">1</span></td><td><span class="heat" data-level="1" title="20%">2</span></td><td><span class="heat" data-level="0" title="0%">0</span></td><td><span class="heat" data-level="0" title="0%">0</span></td></tr></tbody></table></div></div>
   <p class="muted small" id="heat-status" aria-live="polite">目前顯示 106–115 學年</p>
-</section><section id="ccu"><h2>中正</h2><div class="markdown"><ul>
+</section><div class="school-card-grid"><article class="info-card school-overview-card" id="ccu"><h2>中正</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：三卷，「計算機系統」「數學」「軟體設計」。軟體設計卷另考程式設計。</p></li>
 <li><p><strong>配分</strong>：計算機組織 17.5%、離散數學 16.7%、線性代數 16.7%、作業系統 15.7%、程式設計 15.0%、資料結構 9.2%、演算法 9.1%。</p></li>
 <li><p><strong>題型</strong>：計算 28.3%、單選 26.5%、簡答 12.3%、是非 8.0%、程式 7.6%。</p></li>
 <li><p><strong>偏好</strong>：圖同構與補圖 6/10、檔案系統實作 9/10、向量空間與基底 8/10、圖的基本性質 7/10、AVL 樹 5/10。</p></li>
-<li><p><strong>少考</strong>：關係與偏序 0/10、生成函數 0/10、漸近符號 1/10。</p></li>
-<li><p><strong>加考科目</strong>：程式設計每年都考，以 C、C++ 為主：指標與參考 9/10、檔案與格式化輸入輸出 7/10、類別 6/10、繼承與多型 6/10、字串 6/10。</p></li>
-<li><p><strong>作答策略</strong>：題型分散，每種都要練。程式題在紙上列出變數與指標的值，逐行更新；計算題寫出步驟。</p></li>
-</ul></div></section><section id="nccu"><h2>政大</h2><div class="markdown"><ul>
+</ul></div><a class="btn" href="school-ccu.html">詳細分析 →</a></article><article class="info-card school-overview-card" id="nccu"><h2>政大</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：三卷五科，「計算機數學」「資料結構及演算法」「作業系統」。不考計算機組織。</p></li>
 <li><p><strong>配分</strong>：作業系統 28.9%、演算法 19.2%、資料結構 16.2%、離散數學 15.3%、線性代數 12.7%、計算機組織 2.6%、機率 2.2%、資訊安全 1.7%。計算機組織的題目出在作業系統卷。</p></li>
 <li><p><strong>題型</strong>：單選 60.0%、計算 14.8%、簡答 13.1%。</p></li>
 <li><p><strong>偏好</strong>：分頁與分頁表 10/10、需求分頁 9/10、號誌與同步問題 8/10、虛擬化與容器 7/10、固態硬碟 5/10。</p></li>
-<li><p><strong>少考</strong>：向量空間與基底 1/10、開放定址雜湊 1/10、堆疊與運算式轉換 2/10。</p></li>
-<li><p><strong>加考科目</strong>：機率出在計算機數學卷，條件機率與貝氏定理 6/6。資訊安全 3 考次。</p></li>
-<li><p><strong>作答策略</strong>：單選占六成，用刪去法後比較剩下選項的差異。作業系統獨立一卷，名詞定義與機制比較要能一句話答出。</p></li>
-</ul></div></section><section id="nchu"><h2>中興</h2><div class="markdown"><ul>
+</ul></div><a class="btn" href="school-nccu.html">詳細分析 →</a></article><article class="info-card school-overview-card" id="nchu"><h2>中興</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：106–111 學年考兩卷：數學卷與四科合卷的「資訊概論」。112 學年起改成三卷六科。</p></li>
 <li><p><strong>配分</strong>：線性代數 21.9%、計算機組織 18.7%、離散數學 18.4%、作業系統 14.8%、資料結構 12.4%、演算法 9.4%、程式設計 1.8%。</p></li>
 <li><p><strong>題型</strong>：單選 41.4%、計算 21.2%、是非 15.7%、多選 8.8%。</p></li>
 <li><p><strong>偏好</strong>：對角化與 Cayley-Hamilton 定理 8/10、矩陣運算與 LU 分解 8/10、陣列與稀疏矩陣 5/9、指令層級平行 6/10。</p></li>
-<li><p><strong>少考</strong>：檔案系統實作 2/10、生成函數 1/10、遞迴式求解 2/9。</p></li>
-<li><p><strong>加考科目</strong>：程式設計 5 考次，以運算式求值為主（3/5）。</p></li>
-<li><p><strong>作答策略</strong>：單選、是非與多選合計 65.9%。是非題只要一處不成立就是錯，先找反例。數學卷的計算題寫完整過程。</p></li>
-</ul></div></section><section id="ncu"><h2>中央</h2><div class="markdown"><ul>
+</ul></div><a class="btn" href="school-nchu.html">詳細分析 →</a></article><article class="info-card school-overview-card" id="ncu"><h2>中央</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：三卷六科，「離散數學與線性代數」「資料結構與演算法」「作業系統與計算機組織」。</p></li>
 <li><p><strong>配分</strong>：演算法 20.8%、計算機組織 16.7%、線性代數 16.6%、作業系統 14.8%、資料結構 14.6%、離散數學 14.6%、計算機網路 1.3%。</p></li>
 <li><p><strong>題型</strong>：多選 66.5%、單選 16.3%、是非 10.3%，合計 93.2%。</p></li>
 <li><p><strong>偏好</strong>：開放定址雜湊 8/10、回溯與分支界限 5/10、遞迴式求解 9/10、關係與偏序 9/10、單週期與多週期資料路徑 6/10。</p></li>
-<li><p><strong>少考</strong>：檔案系統實作 0/10、整數表示與運算 0/10、磁碟排程 1/10。</p></li>
-<li><p><strong>加考科目</strong>：計算機網路 106–112 學年每年都考（乙太網路 3/7），113 學年起沒再考。資訊安全在 111、113、115 學年各考 5 分。</p></li>
-<li><p><strong>作答策略</strong>：把多選的每個選項當是非題逐項判斷，先刪掉確定錯的選項。留意「一定」「所有」「至少」這類限定詞，找到一個反例就判錯。</p></li>
-</ul></div></section><section id="nsysu"><h2>中山</h2><div class="markdown"><ul>
+</ul></div><a class="btn" href="school-ncu.html">詳細分析 →</a></article><article class="info-card school-overview-card" id="nsysu"><h2>中山</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：三卷四科，「計算機結構」「離散數學」「作業系統與資料結構」。不考線性代數，演算法沒有獨立考科。</p></li>
 <li><p><strong>配分</strong>：離散數學 34.1%、計算機組織 33.5%、作業系統 17.7%、資料結構 10.1%、演算法 2.2%、程式設計 1.8%。</p></li>
 <li><p><strong>題型</strong>：計算 50.6%、簡答 29.0%、填充 7.5%，單選與是非合計 3.7%。</p></li>
 <li><p><strong>偏好</strong>：生成函數 10/10、檔案系統實作 9/10、磁碟排程與磁碟陣列 8/10、遞迴程式追蹤 6/10、排容原理 5/10。</p></li>
-<li><p><strong>少考</strong>：圖的基本性質 0/10、鏈結串列 0/10、作業系統結構 1/10。</p></li>
-<li><p><strong>加考科目</strong>：程式追蹤題有 7 考次，每次一兩題，以運算式求值為主（4/7）。</p></li>
-<li><p><strong>作答策略</strong>：計算與簡答合計 79.6%。每題寫出列式、代入與單位，寫完驗算。</p></li>
-</ul></div></section><section id="ntnu"><h2>臺師大</h2><div class="markdown"><ul>
+</ul></div><a class="btn" href="school-nsysu.html">詳細分析 →</a></article><article class="info-card school-overview-card" id="ntnu"><h2>臺師大</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：三卷六科，「計算機系統」「數學基礎」「軟體基礎」。</p></li>
 <li><p><strong>配分</strong>：計算機組織 18.3%、演算法 18.0%、線性代數 17.2%、離散數學 16.3%、作業系統 15.1%、資料結構 13.3%。</p></li>
 <li><p><strong>題型</strong>：計算 49.8%、簡答 28.6%，單選與多選合計 8.6%。</p></li>
 <li><p><strong>偏好</strong>：整數表示與運算 9/10、效能指標 10/10、快取基本 10/10、數論 9/10、走訪應用 8/10。</p></li>
-<li><p><strong>少考</strong>：需求分頁 0/10、執行緒 1/10、死結 1/10。</p></li>
-<li><p><strong>加考科目</strong>：機率在 113、115 學年各考 10 分，兩次都考期望值與變異數。</p></li>
-<li><p><strong>作答策略</strong>：計算與簡答合計 78.4%。計算題寫出公式、代入過程與單位；簡答先寫結論，再寫理由。</p></li>
-</ul></div></section><section id="ntu"><h2>臺大</h2><div class="markdown"><ul>
+</ul></div><a class="btn" href="school-ntnu.html">詳細分析 →</a></article><article class="info-card school-overview-card" id="ntu"><h2>臺大</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：三卷六科，「計算機結構與作業系統」「數學」「資料結構與演算法」。</p></li>
 <li><p><strong>配分</strong>：演算法 19.1%、離散數學 17.8%、線性代數 16.6%、計算機組織 16.1%、作業系統 16.0%、資料結構 13.7%。</p></li>
 <li><p><strong>題型</strong>（按題數）：單選 28.7%、多選 20.0%、填充 13.8%、簡答 12.9%。</p></li>
 <li><p><strong>偏好</strong>（次數/考次）：遞迴關係求解 10/10、基本計數 10/10、即時排程 5/10、核心輸入輸出子系統 5/10、多核心與平行效能 5/10。近年考屋頂線模型（Roofline）與大型語言模型硬體的效能瓶頸。</p></li>
-<li><p><strong>少考</strong>：集合與函數 0/10、整數表示與運算 0/10、數論 2/10。</p></li>
-<li><p><strong>加考科目</strong>：資訊安全只有 2 考次，其他三科不用準備。</p></li>
-<li><p><strong>作答策略</strong>：單選與多選合計 48.8%，多選逐項判斷對錯。填充題只看最後答案，算完要驗算。</p></li>
-</ul></div></section><section id="ntut"><h2>北科</h2><div class="markdown"><ul>
+</ul></div><a class="btn" href="school-ntu.html">詳細分析 →</a></article><article class="info-card school-overview-card" id="ntut"><h2>北科</h2><p class="muted small">樣本充足</p><div class="markdown"><ul>
 <li><p><strong>考科</strong>：兩卷。「計算機概論」考資料結構、演算法、計算機組織、作業系統，計算機網路每年都出，資訊安全有 8 考次；106 學年沒有資料結構與演算法，離散數學只在 108–110 學年列為考科。「程式設計」單獨一卷。不考線性代數。</p></li>
 <li><p><strong>配分</strong>：程式設計 41.7%、資料結構 13.0%、計算機組織 12.3%、演算法 9.3%、作業系統 9.0%、計算機網路 8.4%、資訊安全 4.1%、離散數學 2.2%。</p></li>
 <li><p><strong>題型</strong>：填充 26.5%、程式 26.3%、簡答 13.6%、是非 13.1%。</p></li>
 <li><p><strong>偏好</strong>：運算式求值 10/10、類別與建構解構 10/10、遞迴程式追蹤 9/9、遞迴式求解 9/9、分頁與分頁表 9/10、組合語言與程序呼叫 8/10。</p></li>
-<li><p><strong>少考</strong>：快取基本 0/10、全點對最短路徑 0/9、行程與 fork 2/10。</p></li>
-<li><p><strong>加考科目</strong>：程式設計考 C、C++ 與 Python 的追蹤與填空，110 學年起每年都有 Python；UML 類別圖 5/10，111 學年後沒再出。計算機網路以 IP 位址與子網路為主（7/10），資訊安全以公開金鑰加密為主（6/8）。</p></li>
-<li><p><strong>作答策略</strong>：填充與程式題合計 52.8%。追蹤程式時列變數表逐行記錄；填空答案要符合該語言的語法。</p></li>
-</ul></div></section>
+</ul></div><a class="btn" href="school-ntut.html">詳細分析 →</a></article></div>
   </main>
   <footer class="container footer">
     <span>資工所考古題衝刺站</span>
     <a href="#top">回頁首 ↑</a>
   </footer>
-  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]},"periods":{"all":[106,115],"recent":[111,115],"early":[106,110]},"heatmap":{"all":[[10,10,9,10,10,10,10,9],[10,10,9,10,0,10,10,9],[10,0,10,10,10,10,10,10],[10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,3],[10,10,10,10,0,10,10,0],[0,0,0,0,0,0,0,10],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]],"recent":[[5,5,4,5,5,5,5,5],[5,5,4,5,0,5,5,5],[5,0,5,5,5,5,5,5],[5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,0],[5,5,5,5,0,5,5,0],[0,0,0,0,0,0,0,5],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]],"early":[[5,5,5,5,5,5,5,4],[5,5,5,5,0,5,5,4],[5,0,5,5,5,5,5,5],[5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,3],[5,5,5,5,0,5,5,0],[0,0,0,0,0,0,0,5],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]}}</script>
+  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]},"periods":{"all":[106,115],"recent":[111,115],"early":[106,110]},"heatmap":{"all":[[10,10,9,10,10,10,10,9],[10,10,9,10,0,10,10,9],[10,0,10,10,10,10,10,10],[10,10,10,10,10,10,10,10],[10,10,10,10,10,10,10,3],[10,10,10,10,0,10,10,0],[10,1,5,1,7,2,1,10],[0,1,0,7,0,0,0,10],[0,3,1,3,0,1,2,8],[0,6,2,0,1,2,0,0]],"recent":[[5,5,4,5,5,5,5,5],[5,5,4,5,0,5,5,5],[5,0,5,5,5,5,5,5],[5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,0],[5,5,5,5,0,5,5,0],[5,1,1,1,5,1,0,5],[0,0,0,2,0,0,0,5],[0,0,1,3,0,0,1,5],[0,4,2,0,1,2,0,0]],"early":[[5,5,5,5,5,5,5,4],[5,5,5,5,0,5,5,4],[5,0,5,5,5,5,5,5],[5,5,5,5,5,5,5,5],[5,5,5,5,5,5,5,3],[5,5,5,5,0,5,5,0],[5,0,4,0,2,1,1,5],[0,1,0,5,0,0,0,5],[0,3,0,0,0,1,1,3],[0,2,0,0,0,0,0,0]]}}</script>
   <script>'use strict';
 
 const byId = id => document.getElementById(id);
@@ -616,7 +660,7 @@ function updateSchools() {
   for (const link of document.querySelectorAll('[data-nav-subject]')) {
     const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
     link.classList.toggle('no-exam', !hasExam);
-    link.title = hasExam ? '' : '你選的學校不考這科';
+    link.title = hasExam ? '' : '所選學校的收錄卷未見此科考次';
   }
   document.dispatchEvent(new Event('schoolschange'));
 }
@@ -876,6 +920,7 @@ function el(tag, value, className) {
     pageData.heatmap[period].flat().forEach((count, i) => {
       cells[i].textContent = count;
       cells[i].dataset.level = Math.round(count / (end - start + 1) * 5);
+      cells[i].title = `${Math.round(count / (end - start + 1) * 100)}%`;
     });
     byId('heat-status').textContent = `目前顯示 ${start}–${end} 學年`;
   });

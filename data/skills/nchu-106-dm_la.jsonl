@@ -1,0 +1,16 @@
+{"qno": "I-02(a)", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "I-02(b)", "skill": "concept", "by": "opus"}
+{"qno": "I-02(c)", "skill": "concept", "by": "opus"}
+{"qno": "I-02(d)", "skill": "calc", "by": "opus", "note": "敘述給定邊連通度數值，須實際求出才能判斷"}
+{"qno": "I-02(e)", "skill": "concept", "by": "opus"}
+{"qno": "I-02(f)", "skill": "concept", "by": "opus"}
+{"qno": "I-02(g)", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "I-02(h)", "skill": "concept", "by": "opus"}
+{"qno": "I-03(a)", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述", "checked_by": "astra"}
+{"qno": "I-03(b)", "skill": "concept", "by": "opus", "note": "以量詞形式化敘述"}
+{"qno": "II-1(a)", "skill": "proof", "by": "opus", "note": "是非佔1分，證明或反例佔4分"}
+{"qno": "II-1(b)", "skill": "proof", "by": "opus", "note": "是非佔1分，證明或反例佔4分"}
+{"qno": "II-1(c)", "skill": "proof", "by": "opus", "note": "是非佔1分，證明或反例佔4分"}
+{"qno": "II-1(d)", "skill": "proof", "by": "opus", "note": "是非佔1分，證明或反例佔4分"}
+{"qno": "II-1(e)", "skill": "proof", "by": "opus", "note": "是非佔1分，證明或反例佔4分"}
+{"qno": "II-3(b)", "skill": "calc", "by": "opus", "note": "構造指定秩的矩陣並驗證秩"}

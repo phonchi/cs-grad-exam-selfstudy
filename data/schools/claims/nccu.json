@@ -1,0 +1,1589 @@
+{
+  "nccu-style-1": {
+    "section": "style",
+    "claim": "以卷計，收錄的計算機數學、資料結構及演算法、作業系統題幹主要為英文，科名及繳卷、作答位置等行政指示多為中文，題內也有中文提示。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 30,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nccu-106-dm_la#1(a)",
+        "year": 106,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-106-ds_algo#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-106-os#1(a)",
+        "year": 106,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-dm_la#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-ds_algo#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-os#1(1–3)",
+        "year": 107,
+        "qno": "1(1–3)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-ds_algo#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-os#1(1)",
+        "year": 108,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-dm_la#1",
+        "year": 109,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-ds_algo#1.1",
+        "year": 109,
+        "qno": "1.1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-os#1(1)",
+        "year": 109,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-dm_la#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-ds_algo#1(a)",
+        "year": 110,
+        "qno": "1(a)",
+        "link": "<a href=\"algo.html#q-algo.analysis.asymp-2\">代表題</a>"
+      },
+      {
+        "key": "nccu-110-os#1(1)",
+        "year": 110,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-dm_la#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-ds_algo#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-os#1(1)",
+        "year": 111,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(1)",
+        "year": 112,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-os#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-ds_algo#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-os#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-dm_la#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-os#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-ds_algo#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-os#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-style-2": {
+    "section": "style",
+    "claim": "以卷計，作業系統後期卷面明載全卷單選，每個題幹需獨立辨認最佳答案，早期卷則見問答及計算段落。",
+    "hit_years": [
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 6,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nccu-112-os#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-os#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-os#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-os#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-style-3": {
+    "section": "style",
+    "claim": "計算機數學有共用題幹的單選題組，分題選出矩陣分解的各因子、遞迴閉式的各係數、模反元素的分段數值或條件機率的分子與分母。",
+    "hit_years": [
+      112,
+      113,
+      115
+    ],
+    "hit_count": 24,
+    "checked_years_count": 10,
+    "counter_count": 11,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-112-dm_la#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#16",
+        "year": 112,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#17",
+        "year": 112,
+        "qno": "17",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#18",
+        "year": 112,
+        "qno": "18",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#19",
+        "year": 112,
+        "qno": "19",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#20",
+        "year": 112,
+        "qno": "20",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#21",
+        "year": 112,
+        "qno": "21",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#22",
+        "year": 112,
+        "qno": "22",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#8",
+        "year": 112,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#9",
+        "year": 112,
+        "qno": "9",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#13",
+        "year": 113,
+        "qno": "13",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#14",
+        "year": 113,
+        "qno": "14",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#15",
+        "year": 113,
+        "qno": "15",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#16",
+        "year": 113,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#21",
+        "year": 113,
+        "qno": "21",
+        "link": "<a href=\"prob.html#q-prob.event.conditional-2\">代表題</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#22",
+        "year": 113,
+        "qno": "22",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#14",
+        "year": 115,
+        "qno": "14",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#15",
+        "year": 115,
+        "qno": "15",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#19",
+        "year": 115,
+        "qno": "19",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#20",
+        "year": 115,
+        "qno": "20",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#21",
+        "year": 115,
+        "qno": "21",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#8",
+        "year": 115,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-style-4": {
+    "section": "style",
+    "claim": "資料結構及演算法的設計題會給時間限制，要求設計達成指定輸出的演算法，或設計、修改資料結構與操作以維持所給時間界。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      114
+    ],
+    "hit_count": 14,
+    "checked_years_count": 10,
+    "counter_count": 13,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-106-ds_algo#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-106-ds_algo#3",
+        "year": 106,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-106-ds_algo#5",
+        "year": 106,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-ds_algo#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-ds_algo#5",
+        "year": 107,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-ds_algo#6",
+        "year": 107,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-ds_algo#7",
+        "year": 107,
+        "qno": "7",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-ds_algo#3",
+        "year": 108,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-ds_algo#4",
+        "year": 108,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-ds_algo#2",
+        "year": 109,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-ds_algo#7",
+        "year": 110,
+        "qno": "7",
+        "link": "<a href=\"algo.html#q-algo.graph.traversal-2\">代表題</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#17(1)",
+        "year": 114,
+        "qno": "17(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#17(2)",
+        "year": 114,
+        "qno": "17(2)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#17(3)",
+        "year": 114,
+        "qno": "17(3)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-1": {
+    "section": "template",
+    "claim": "給加權圖或權重矩陣，按題目指定的 Prim 或 Kruskal 演算法構造最小生成樹，依題意列樹邊、加入順序或鄰接矩陣。",
+    "hit_years": [
+      108,
+      111,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 6,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nccu-108-dm_la#5(a)",
+        "year": 108,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-ds_algo#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-ds_algo#6",
+        "year": 111,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-ds_algo#11(a)",
+        "year": 115,
+        "qno": "11(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-2": {
+    "section": "template",
+    "claim": "給河內塔搬移規則、遞迴程式、成本式或分治排序條件，依子問題與額外工作建立或分析遞迴關係，寫出或選出遞迴式、操作次數的漸近階或時間界，依題附初值或推導。",
+    "hit_years": [
+      106,
+      108,
+      111,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 13,
+    "checked_years_count": 10,
+    "counter_count": 18,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "nccu-106-dm_la#1(a)",
+        "year": 106,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-106-dm_la#1(b)",
+        "year": 106,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-106-dm_la#1(c)",
+        "year": 106,
+        "qno": "1(c)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-106-ds_algo#2",
+        "year": 106,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-dm_la#4",
+        "year": 108,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-ds_algo#5",
+        "year": 108,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-dm_la#4",
+        "year": 111,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-ds_algo#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(4)",
+        "year": 112,
+        "qno": "1(4)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(5)",
+        "year": 112,
+        "qno": "1(5)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-ds_algo#11",
+        "year": 113,
+        "qno": "11",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-ds_algo#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-ds_algo#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-3": {
+    "section": "template",
+    "claim": "給分頁系統的位址欄位、頁大小、容量或框數，用位元分配或容量比換算頁大小、頁數、框數、位址長度或單層頁表項數，按題意回答數值或判別敘述。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      111,
+      112,
+      113
+    ],
+    "hit_count": 9,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "nccu-106-os#2(c)",
+        "year": 106,
+        "qno": "2(c)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-os#6(1)",
+        "year": 107,
+        "qno": "6(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-os#1(12)",
+        "year": 108,
+        "qno": "1(12)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-os#2",
+        "year": 109,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-os#5",
+        "year": 111,
+        "qno": "5",
+        "link": "<a href=\"os.html#q-os.memory.alloc-1\">代表題</a>"
+      },
+      {
+        "key": "nccu-112-os#16",
+        "year": 112,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-os#19",
+        "year": 112,
+        "qno": "19",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-os#25",
+        "year": 113,
+        "qno": "25",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-os#34",
+        "year": 113,
+        "qno": "34",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-4": {
+    "section": "template",
+    "claim": "給 TLB 查找與記憶體延遲，依頁表層數分別算命中、未命中的成本並加權，求有效存取時間、反推命中率門檻，或判斷給定命中率下能否達到時間要求。",
+    "hit_years": [
+      107,
+      108,
+      110,
+      113
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 6,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nccu-107-os#6(2)",
+        "year": 107,
+        "qno": "6(2)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-os#1(14)",
+        "year": 108,
+        "qno": "1(14)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-os#3",
+        "year": 110,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-os#34",
+        "year": 113,
+        "qno": "34",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-5": {
+    "section": "template",
+    "claim": "給常係數線性遞迴與初值，依遞迴及初值求解或比對題給的閉式，寫出或選出通項、指定係數或係數和的餘數。",
+    "hit_years": [
+      107,
+      109,
+      110,
+      111,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 15,
+    "checked_years_count": 10,
+    "counter_count": 14,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "nccu-107-dm_la#4",
+        "year": 107,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-dm_la#8",
+        "year": 107,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-dm_la#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-dm_la#17",
+        "year": 110,
+        "qno": "17",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-dm_la#8",
+        "year": 111,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#16",
+        "year": 112,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#17",
+        "year": 112,
+        "qno": "17",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#18",
+        "year": 112,
+        "qno": "18",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#13",
+        "year": 113,
+        "qno": "13",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#14",
+        "year": 113,
+        "qno": "14",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#15",
+        "year": 113,
+        "qno": "15",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#16",
+        "year": 113,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#19",
+        "year": 115,
+        "qno": "19",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#20",
+        "year": 115,
+        "qno": "20",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#21",
+        "year": 115,
+        "qno": "21",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-6": {
+    "section": "template",
+    "claim": "給具體矩陣，依題面分解等式求或核對奇異值與對應向量，分題選出指定的矩陣因子，或寫出一組奇異值分解。",
+    "hit_years": [
+      112,
+      114,
+      115
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 10,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nccu-112-dm_la#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#8",
+        "year": 112,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#9",
+        "year": 112,
+        "qno": "9",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-dm_la#16",
+        "year": 114,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#8",
+        "year": 115,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-7": {
+    "section": "template",
+    "claim": "給先驗與條件機率，或給可估先驗的分類件數，利用聯合機率及所需的邊際機率反轉條件，求後驗機率或其運算式，分題時依題示與選項選出分子、分母。",
+    "hit_years": [
+      107,
+      109,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nccu-107-dm_la#7",
+        "year": 107,
+        "qno": "7",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-dm_la#3(b)",
+        "year": 109,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#21",
+        "year": 112,
+        "qno": "21",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#22",
+        "year": 112,
+        "qno": "22",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#21",
+        "year": 113,
+        "qno": "21",
+        "link": "<a href=\"prob.html#q-prob.event.conditional-2\">代表題</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#22",
+        "year": 113,
+        "qno": "22",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#14",
+        "year": 115,
+        "qno": "14",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#15",
+        "year": 115,
+        "qno": "15",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-template-8": {
+    "section": "template",
+    "claim": "給兩有限集合的大小或具體元素，以及單射、滿射、指定像集大小或局部像集/禁用值條件，按可用值數量及覆蓋條件計數，輸出符合限制的函數數量。",
+    "hit_years": [
+      113,
+      114,
+      115
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 8,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nccu-113-dm_la#18",
+        "year": 113,
+        "qno": "18",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#19",
+        "year": 113,
+        "qno": "19",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#20",
+        "year": 113,
+        "qno": "20",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-dm_la#6",
+        "year": 114,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#16",
+        "year": 115,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#17",
+        "year": 115,
+        "qno": "17",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#18",
+        "year": 115,
+        "qno": "18",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-1": {
+    "section": "trap",
+    "claim": "資料結構及演算法有判斷 NP、NP-hard 與 NP-complete 關係的是非、選擇及解釋題，依題檢查成員資格、困難度及歸約方向，並按指示決定是否附理由。",
+    "hit_years": [
+      107,
+      110,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 5,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-107-ds_algo#10(a)",
+        "year": 107,
+        "qno": "10(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-ds_algo#10(b)",
+        "year": 107,
+        "qno": "10(b)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-ds_algo#2(a)",
+        "year": 110,
+        "qno": "2(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-ds_algo#2(b)",
+        "year": 110,
+        "qno": "2(b)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(11)",
+        "year": 112,
+        "qno": "1(11)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#13",
+        "year": 114,
+        "qno": "13",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#14",
+        "year": 114,
+        "qno": "14",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-ds_algo#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-2": {
+    "section": "trap",
+    "claim": "題目問已排序的單向或雙向鏈結串列能否在對數時間內搜尋。未給額外索引時，定位中點仍須沿指標走訪，須計入走訪成本。",
+    "hit_years": [
+      110,
+      112,
+      113
+    ],
+    "hit_count": 3,
+    "checked_years_count": 10,
+    "counter_count": 5,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-110-ds_algo#6",
+        "year": 110,
+        "qno": "6",
+        "link": "<a href=\"ds.html#q-ds.linear.linkedlist-1\">代表題</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(1)",
+        "year": 112,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-ds_algo#13",
+        "year": 113,
+        "qno": "13",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-3": {
+    "section": "trap",
+    "claim": "排序及建堆的時間界題需依題設最壞、最佳或平均情況判斷；隨機化快速排序、幾乎已排序輸入及改變合併步驟成本都會影響分析條件。",
+    "hit_years": [
+      107,
+      109,
+      110,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 11,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-107-ds_algo#3",
+        "year": 107,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-ds_algo#4",
+        "year": 107,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-ds_algo#1.2",
+        "year": 109,
+        "qno": "1.2",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-ds_algo#1.3",
+        "year": 109,
+        "qno": "1.3",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-ds_algo#1(b)",
+        "year": 110,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(2)",
+        "year": 112,
+        "qno": "1(2)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(3)",
+        "year": 112,
+        "qno": "1(3)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(4)",
+        "year": 112,
+        "qno": "1(4)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(5)",
+        "year": 112,
+        "qno": "1(5)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-ds_algo#2",
+        "year": 113,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#12",
+        "year": 114,
+        "qno": "12",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-4": {
+    "section": "trap",
+    "claim": "判斷矩陣秩、零度與基本子空間維度的敘述時，先按題給形狀辨認定義域維度與 k 的意義，再用秩加零度等於定義域維度檢查結論。",
+    "hit_years": [
+      107,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 5,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-107-dm_la#II-3(d)",
+        "year": 107,
+        "qno": "II-3(d)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#2",
+        "year": 113,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#2",
+        "year": 115,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-5": {
+    "section": "trap",
+    "claim": "判斷可對角化或相似於對角矩陣的敘述時，須逐句檢查題中所給的可逆、對稱或特徵值相異等條件能推出什麼，也要區別可對角化與矩陣本身已是對角矩陣。",
+    "hit_years": [
+      110,
+      111,
+      113,
+      114
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 5,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-110-dm_la#22",
+        "year": 110,
+        "qno": "22",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-dm_la#10",
+        "year": 111,
+        "qno": "10",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-dm_la#14",
+        "year": 114,
+        "qno": "14",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-6": {
+    "section": "trap",
+    "claim": "集合題會對照元素屬於集合與集合包含於另一集合的敘述，部分題再加入空集、巢狀集合與冪集，須逐層核對。",
+    "hit_years": [
+      110,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 4,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-110-dm_la#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#12",
+        "year": 112,
+        "qno": "12",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#23",
+        "year": 113,
+        "qno": "23",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#13",
+        "year": 115,
+        "qno": "13",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#23",
+        "year": 115,
+        "qno": "23",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-7": {
+    "section": "trap",
+    "claim": "作業系統的分頁數值題在同一題混列虛擬頁數、實體頁框數、實體位址位元與位移位元，其中頁框數應用實體記憶體除頁面大小。",
+    "hit_years": [
+      112,
+      113
+    ],
+    "hit_count": 2,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-112-os#16",
+        "year": 112,
+        "qno": "16",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-os#25",
+        "year": 113,
+        "qno": "25",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-trap-8": {
+    "section": "trap",
+    "claim": "作業系統選項直接比較有限等待、進展及無死結的蘊涵方向，題設要求辨認三項同步保證間的關係。",
+    "hit_years": [
+      114,
+      115
+    ],
+    "hit_count": 2,
+    "checked_years_count": 10,
+    "counter_count": 6,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nccu-114-os#17",
+        "year": 114,
+        "qno": "17",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-os#15",
+        "year": 115,
+        "qno": "15",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-strategy-1": {
+    "section": "strategy",
+    "claim": "以卷計，計算機數學有卷面明定缺必要過程無法獲得滿分，應依全卷或指定題段保留推導，另有單選免附過程或全卷單選的試卷。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      114
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nccu-106-dm_la#1(a)",
+        "year": 106,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-107-dm_la#6",
+        "year": 107,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-109-dm_la#1",
+        "year": 109,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-dm_la#26",
+        "year": 110,
+        "qno": "26",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-111-dm_la#4",
+        "year": 111,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-dm_la#15(a)",
+        "year": 114,
+        "qno": "15(a)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nccu-strategy-2": {
+    "section": "strategy",
+    "claim": "以卷計，卷面明示選擇題必須填答案卡時，應依段落把選項填到答案卡，避免作答位置不符而失分。",
+    "hit_years": [
+      110,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 12,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nccu-110-dm_la#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-110-os#1(1)",
+        "year": 110,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-dm_la#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-ds_algo#1(1)",
+        "year": 112,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-112-os#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-dm_la#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-113-os#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-ds_algo#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-114-os#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-dm_la#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-ds_algo#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nccu-115-os#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  }
+}

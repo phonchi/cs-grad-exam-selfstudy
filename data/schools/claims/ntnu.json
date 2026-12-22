@@ -1,0 +1,1882 @@
+{
+  "ntnu-style-1": {
+    "section": "style",
+    "claim": "收錄卷題幹以英文命題，注意事項與部分作答形式標題用中文（以卷計）。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 30,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "ntnu-106-co_os#一(一)",
+        "year": 106,
+        "qno": "一(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-dm_la#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145444id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-ds_algo#1(1)",
+        "year": 106,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145539id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#1(a)",
+        "year": 107,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-dm_la#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FEF462F1-2CD5-C7A1-8E8C-FC67AE45FC4C&amp;handle=5EAE88A1-E6DD-4A8C-CCBD-1A67546514A6\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145020id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FEF462F1-2CD5-C7A1-8E8C-FC67AE45FC4C&amp;handle=5EAE88A1-E6DD-4A8C-CCBD-1A67546514A6\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#1(a)",
+        "year": 107,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#1(a)",
+        "year": 108,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144737id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#1.1",
+        "year": 108,
+        "qno": "1.1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-dm_la#1",
+        "year": 109,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144335id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-ds_algo#一-1",
+        "year": 109,
+        "qno": "一-1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144433id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-dm_la#1(a)",
+        "year": 110,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=13A97590-CD6B-0812-97B9-6EEFE26A51D2&amp;handle=7EA4FBC8-60BD-BD65-39B6-89BD53A5EA87\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145655id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=13A97590-CD6B-0812-97B9-6EEFE26A51D2&amp;handle=7EA4FBC8-60BD-BD65-39B6-89BD53A5EA87\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-ds_algo#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143958id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-co_os#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9F9B115A-B0A7-E8C3-944A-E431F33C494C&amp;handle=8828AA86-B922-6CE5-A5AD-32CCDED722F3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143451id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9F9B115A-B0A7-E8C3-944A-E431F33C494C&amp;handle=8828AA86-B922-6CE5-A5AD-32CCDED722F3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-dm_la#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143542id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143635id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-dm_la#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143151id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-co_os#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=1435512F-B749-B412-5889-B66420D6411B&amp;handle=1BDE8349-945A-B990-751D-EE3DBE622E4E\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142754id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=1435512F-B749-B412-5889-B66420D6411B&amp;handle=1BDE8349-945A-B990-751D-EE3DBE622E4E\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-ds_algo#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142943id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"os.html#q-os.process.process-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#1(a)",
+        "year": 114,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#一(一)",
+        "year": 114,
+        "qno": "一(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-co_os#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142026id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-dm_la#1(a)",
+        "year": 115,
+        "qno": "1(a)",
+        "link": "<a href=\"la.html#q-la.system.elim-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-115-ds_algo#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"algo.html#q-algo.analysis.asymp-1\">代表題</a>"
+      }
+    ]
+  },
+  "ntnu-style-2": {
+    "section": "style",
+    "claim": "數學卷在題目前或線代段前附欄向量、基底、線性算子、正交性等符號定義，線代段與離散段可辨識（以卷計）。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "ntnu-106-dm_la#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145444id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-dm_la#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FEF462F1-2CD5-C7A1-8E8C-FC67AE45FC4C&amp;handle=5EAE88A1-E6DD-4A8C-CCBD-1A67546514A6\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145020id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FEF462F1-2CD5-C7A1-8E8C-FC67AE45FC4C&amp;handle=5EAE88A1-E6DD-4A8C-CCBD-1A67546514A6\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144737id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-dm_la#1",
+        "year": 109,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144335id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-dm_la#1(a)",
+        "year": 110,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=13A97590-CD6B-0812-97B9-6EEFE26A51D2&amp;handle=7EA4FBC8-60BD-BD65-39B6-89BD53A5EA87\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145655id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=13A97590-CD6B-0812-97B9-6EEFE26A51D2&amp;handle=7EA4FBC8-60BD-BD65-39B6-89BD53A5EA87\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-dm_la#6(1)",
+        "year": 111,
+        "qno": "6(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143542id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-dm_la#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143151id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#1(a)",
+        "year": 114,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-dm_la#1(a)",
+        "year": 115,
+        "qno": "1(a)",
+        "link": "<a href=\"la.html#q-la.system.elim-2\">代表題</a>"
+      }
+    ]
+  },
+  "ntnu-style-3": {
+    "section": "style",
+    "claim": "軟體卷會就同一最佳化問題先問暴力解及時間成本，再要求設計較有效率的解法、分析複雜度或在實例上驗算。",
+    "hit_years": [
+      107,
+      108,
+      111,
+      112
+    ],
+    "hit_count": 14,
+    "checked_years_count": 10,
+    "counter_count": 8,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-107-ds_algo#7(a)",
+        "year": 107,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#7(b)",
+        "year": 107,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#7(c)",
+        "year": 107,
+        "qno": "7(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#7(d)",
+        "year": 107,
+        "qno": "7(d)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#4(a)",
+        "year": 108,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#4(b)",
+        "year": 108,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#4(c)",
+        "year": 108,
+        "qno": "4(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#6(a)",
+        "year": 111,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143635id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#6(b)",
+        "year": 111,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143635id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#6(c)",
+        "year": 111,
+        "qno": "6(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143635id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#6(d)",
+        "year": 111,
+        "qno": "6(d)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143635id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#8(a)",
+        "year": 112,
+        "qno": "8(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#8(b)",
+        "year": 112,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#8(c)",
+        "year": 112,
+        "qno": "8(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-style-4": {
+    "section": "style",
+    "claim": "系統卷會在同一題組內給一串頁面參照，分問 FIFO 與 LRU 缺頁數，或只用 LRU 分問各步頁框內容與缺頁率。",
+    "hit_years": [
+      107,
+      108,
+      109,
+      110,
+      112
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 1,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-107-co_os#7(a)",
+        "year": 107,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#7(b)",
+        "year": 107,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#6(a)",
+        "year": 108,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#6(b)",
+        "year": 108,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#7(a)",
+        "year": 109,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#7(b)",
+        "year": 109,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#5(1)",
+        "year": 110,
+        "qno": "5(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#5(2)",
+        "year": 110,
+        "qno": "5(2)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#3(a)",
+        "year": 112,
+        "qno": "3(a)",
+        "link": "<a href=\"os.html#q-os.memory.replacement-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#3(b)",
+        "year": 112,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-style-5": {
+    "section": "style",
+    "claim": "軟體卷出現 C/C++ 程式填空，包含補資料結構的指標或索引操作、搜尋、排序或圖演算法的條件與更新。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      110,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 13,
+    "checked_years_count": 10,
+    "counter_count": 12,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-ds_algo#3(1)",
+        "year": 106,
+        "qno": "3(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145539id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#1(c)",
+        "year": 107,
+        "qno": "1(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#2(a)",
+        "year": 108,
+        "qno": "2(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#2(b)",
+        "year": 108,
+        "qno": "2(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#2(c)",
+        "year": 108,
+        "qno": "2(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-ds_algo#8",
+        "year": 110,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143958id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#2(a)",
+        "year": 112,
+        "qno": "2(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-ds_algo#11",
+        "year": 113,
+        "qno": "11",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142943id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-ds_algo#12",
+        "year": 113,
+        "qno": "12",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142943id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-ds_algo#8(c)",
+        "year": 113,
+        "qno": "8(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142943id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#一(一)",
+        "year": 114,
+        "qno": "一(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#一(三)",
+        "year": 114,
+        "qno": "一(三)",
+        "link": "<a href=\"ds.html#q-ds.linear.linkedlist-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#一(二)",
+        "year": 114,
+        "qno": "一(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-template-1": {
+    "section": "template",
+    "claim": "給行程到達時間、CPU burst 與排程政策（輪轉另需時間片），追蹤就緒佇列和完成時刻，算等待時間或周轉時間，部分題要求甘特圖或排序。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 17,
+    "checked_years_count": 10,
+    "counter_count": 7,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "ntnu-106-co_os#九(一)",
+        "year": 106,
+        "qno": "九(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#九(三)",
+        "year": 106,
+        "qno": "九(三)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#九(二)",
+        "year": 106,
+        "qno": "九(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#8(a)",
+        "year": 107,
+        "qno": "8(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#8(b)",
+        "year": 107,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#8(a)",
+        "year": 108,
+        "qno": "8(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#8(b)",
+        "year": 108,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#6(a)",
+        "year": 109,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#6(b)",
+        "year": 109,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#2(1)",
+        "year": 110,
+        "qno": "2(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#2(2)",
+        "year": 110,
+        "qno": "2(2)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(a)",
+        "year": 112,
+        "qno": "2(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(b)",
+        "year": 112,
+        "qno": "2(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(c)",
+        "year": 112,
+        "qno": "2(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(d)",
+        "year": 112,
+        "qno": "2(d)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-co_os#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142026id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-template-2": {
+    "section": "template",
+    "claim": "給頁面存取序列及頁框數，依 FIFO 的載入先後或 LRU 的最近使用順序逐次追蹤頁框，求缺頁次數、缺頁率或逐步內容。",
+    "hit_years": [
+      107,
+      108,
+      109,
+      110,
+      112
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntnu-107-co_os#7(a)",
+        "year": 107,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#7(b)",
+        "year": 107,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#6(a)",
+        "year": 108,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#6(b)",
+        "year": 108,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#7(a)",
+        "year": 109,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#7(b)",
+        "year": 109,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#5(1)",
+        "year": 110,
+        "qno": "5(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#5(2)",
+        "year": 110,
+        "qno": "5(2)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#3(a)",
+        "year": 112,
+        "qno": "3(a)",
+        "link": "<a href=\"os.html#q-os.memory.replacement-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#3(b)",
+        "year": 112,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-template-3": {
+    "section": "template",
+    "claim": "給五級管線指令序列及前遞設定，找 RAW 相依並排入必要停頓，算執行總週期。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      113
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 8,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntnu-106-co_os#四(一)",
+        "year": 106,
+        "qno": "四(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#四(二)",
+        "year": 106,
+        "qno": "四(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#3(a)",
+        "year": 107,
+        "qno": "3(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#3(b)",
+        "year": 107,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#4(a)",
+        "year": 108,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#4(b)",
+        "year": 108,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#3",
+        "year": 109,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-co_os#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=1435512F-B749-B412-5889-B66420D6411B&amp;handle=1BDE8349-945A-B990-751D-EE3DBE622E4E\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142754id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=1435512F-B749-B412-5889-B66420D6411B&amp;handle=1BDE8349-945A-B990-751D-EE3DBE622E4E\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-template-4": {
+    "section": "template",
+    "claim": "給矩陣的 RREF 及若干原矩陣欄，利用列運算保留欄間線性組合關係求出其餘欄，還原原矩陣。",
+    "hit_years": [
+      106,
+      108,
+      113,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 7,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntnu-106-dm_la#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145444id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144737id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-dm_la#1(a)",
+        "year": 115,
+        "qno": "1(a)",
+        "link": "<a href=\"la.html#q-la.system.elim-2\">代表題</a>"
+      }
+    ]
+  },
+  "ntnu-template-5": {
+    "section": "template",
+    "claim": "給齊次解空間、生成空間或正交補，求子空間的正交投影矩陣，或對另給的向量作投影，求最近向量或正交分解。",
+    "hit_years": [
+      108,
+      109,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 4,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "ntnu-108-dm_la#4",
+        "year": 108,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144737id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-dm_la#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144335id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-dm_la#10(1)",
+        "year": 111,
+        "qno": "10(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143542id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-dm_la#10(2)",
+        "year": 111,
+        "qno": "10(2)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143542id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-dm_la#5(a)",
+        "year": 112,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143151id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-dm_la#5(b)",
+        "year": 112,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143151id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#3(b)",
+        "year": 113,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#4(a)",
+        "year": 114,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#4(b)",
+        "year": 114,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-dm_la#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=6F89C03C-DDE6-747B-19E0-14EA13F9E4B3&amp;handle=8C4A477A-4E50-1B1D-26EA-5AF9D805FE51\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142227id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=6F89C03C-DDE6-747B-19E0-14EA13F9E4B3&amp;handle=8C4A477A-4E50-1B1D-26EA-5AF9D805FE51\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-template-6": {
+    "section": "template",
+    "claim": "給實對稱矩陣或對應算子，求正交單位特徵向量基底與特徵值，或沿用已求出的特徵資料，寫出正交對角化、原矩陣或其冪的譜分解。",
+    "hit_years": [
+      107,
+      109,
+      111,
+      112,
+      113
+    ],
+    "hit_count": 6,
+    "checked_years_count": 10,
+    "counter_count": 5,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntnu-107-dm_la#5",
+        "year": 107,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FEF462F1-2CD5-C7A1-8E8C-FC67AE45FC4C&amp;handle=5EAE88A1-E6DD-4A8C-CCBD-1A67546514A6\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145020id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FEF462F1-2CD5-C7A1-8E8C-FC67AE45FC4C&amp;handle=5EAE88A1-E6DD-4A8C-CCBD-1A67546514A6\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-dm_la#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144335id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-dm_la#9",
+        "year": 111,
+        "qno": "9",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143542id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=220B3477-8CA7-2A9F-6982-31381A8D055F&amp;handle=35CCA118-8D45-1C2C-CDDE-B3C61320B225\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-dm_la#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143151id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=534FA61D-A7C8-430A-D7DF-C82E917C7F9A&amp;handle=13A24357-63F8-38BA-7262-BA0B3C486995\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#4(a)",
+        "year": 113,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#4(b)",
+        "year": 113,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-template-7": {
+    "section": "template",
+    "claim": "給加權圖或矩陣，依中繼點逐輪更新全點對距離，交指定輪次的個別格值、距離矩陣或終止結果。未指定方法的全點對求值也可用 Floyd–Warshall。",
+    "hit_years": [
+      106,
+      107,
+      111,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 16,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntnu-106-ds_algo#8(b)",
+        "year": 106,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145539id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#4(b)",
+        "year": 107,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#7(b)",
+        "year": 111,
+        "qno": "7(b)",
+        "link": "<a href=\"algo.html#q-algo.graph.apsp-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-115-ds_algo#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142319id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-template-8": {
+    "section": "template",
+    "claim": "給兩序列的 LCS 問題，以前綴長度為狀態，按末字元是否相符寫出遞迴式，或依前問的遞迴式填實例表。",
+    "hit_years": [
+      108,
+      112
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 10,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "repeated"
+    },
+    "hits": [
+      {
+        "key": "ntnu-108-ds_algo#4(b)",
+        "year": 108,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#4(c)",
+        "year": 108,
+        "qno": "4(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#8(b)",
+        "year": 112,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#8(c)",
+        "year": 112,
+        "qno": "8(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-trap-1": {
+    "section": "trap",
+    "claim": "管線題會改變是否允許 forwarding，須分清算術 RAW 相依可由前遞解決、緊接的 load-use 仍需停頓，以及無前遞時要等待寫回。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      111,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 13,
+    "checked_years_count": 10,
+    "counter_count": 4,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-co_os#四(一)",
+        "year": 106,
+        "qno": "四(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#四(二)",
+        "year": 106,
+        "qno": "四(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#3(a)",
+        "year": 107,
+        "qno": "3(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#3(b)",
+        "year": 107,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#4(a)",
+        "year": 108,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#4(b)",
+        "year": 108,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#3",
+        "year": 109,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-co_os#10(a)",
+        "year": 111,
+        "qno": "10(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9F9B115A-B0A7-E8C3-944A-E431F33C494C&amp;handle=8828AA86-B922-6CE5-A5AD-32CCDED722F3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143451id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9F9B115A-B0A7-E8C3-944A-E431F33C494C&amp;handle=8828AA86-B922-6CE5-A5AD-32CCDED722F3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-co_os#10(b)",
+        "year": 111,
+        "qno": "10(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9F9B115A-B0A7-E8C3-944A-E431F33C494C&amp;handle=8828AA86-B922-6CE5-A5AD-32CCDED722F3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143451id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9F9B115A-B0A7-E8C3-944A-E431F33C494C&amp;handle=8828AA86-B922-6CE5-A5AD-32CCDED722F3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#7",
+        "year": 112,
+        "qno": "7",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-co_os#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=1435512F-B749-B412-5889-B66420D6411B&amp;handle=1BDE8349-945A-B990-751D-EE3DBE622E4E\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142754id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=1435512F-B749-B412-5889-B66420D6411B&amp;handle=1BDE8349-945A-B990-751D-EE3DBE622E4E\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#9(a)",
+        "year": 114,
+        "qno": "9(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#9(b)",
+        "year": 114,
+        "qno": "9(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-trap-2": {
+    "section": "trap",
+    "claim": "排程先辨認等待時間和包含執行時間的周轉時間。輪轉依到達時序與時間片推進，題目未給時間片時須註明假設。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 17,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-co_os#九(一)",
+        "year": 106,
+        "qno": "九(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#九(三)",
+        "year": 106,
+        "qno": "九(三)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#九(二)",
+        "year": 106,
+        "qno": "九(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#8(a)",
+        "year": 107,
+        "qno": "8(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-co_os#8(b)",
+        "year": 107,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144924id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2B4805A3-DC9D-06CD-B300-263137368133&amp;handle=4469473F-1E95-79F2-3BCB-B2473D6880A1\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#8(a)",
+        "year": 108,
+        "qno": "8(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-co_os#8(b)",
+        "year": 108,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144620id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0E520A46-BB19-CAC1-5269-999C46895F57&amp;handle=71E56A0A-29BE-5B9F-0760-9A23FCF7DF83\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#6(a)",
+        "year": 109,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-co_os#6(b)",
+        "year": 109,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144202id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=36F98B80-4F6C-893E-82DC-B723369A227A&amp;handle=58D3D21D-64D9-5039-7D0E-D3F562A5969C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#2(1)",
+        "year": 110,
+        "qno": "2(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-co_os#2(2)",
+        "year": 110,
+        "qno": "2(2)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143745id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=B5CBCA7E-F354-2B46-667F-14C3D47EA536&amp;handle=512FAF2C-DADA-52EA-86CF-FF16A4D1C348\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(a)",
+        "year": 112,
+        "qno": "2(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(b)",
+        "year": 112,
+        "qno": "2(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(c)",
+        "year": 112,
+        "qno": "2(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(d)",
+        "year": 112,
+        "qno": "2(d)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-co_os#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142026id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-trap-3": {
+    "section": "trap",
+    "claim": "特徵空間維度不超過對應的代數重數。含參題比較兩者以判斷可否對角化，另有題給部分維度，要求列出所有相容的特徵多項式。",
+    "hit_years": [
+      106,
+      109,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 6,
+    "checked_years_count": 10,
+    "counter_count": 8,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-dm_la#4",
+        "year": 106,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145444id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-dm_la#3",
+        "year": 109,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144335id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=3D993AD0-4F70-C672-FD61-A5BC79D311BE&amp;handle=83FA7EB5-0349-A1A1-39AC-BD25BC918F05\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#2(b)",
+        "year": 113,
+        "qno": "2(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#2(a)",
+        "year": 114,
+        "qno": "2(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#2(b)",
+        "year": 114,
+        "qno": "2(b)",
+        "link": "<a href=\"la.html#q-la.eigen.eigen-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-115-dm_la#1(b)",
+        "year": 115,
+        "qno": "1(b)",
+        "link": "<a href=\"la.html#q-la.eigen.diag-2\">代表題</a>"
+      }
+    ]
+  },
+  "ntnu-trap-4": {
+    "section": "trap",
+    "claim": "從 RREF 讀出非主元欄如何由主元欄線性組合。若給的是原矩陣的非主元欄，先用這些關係反求缺少的主元欄。",
+    "hit_years": [
+      106,
+      108,
+      113,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 4,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-dm_la#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145444id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9FC368CB-3691-C92D-E21A-E4D54F019B0C&amp;handle=A21AD7A2-B8AD-C736-900B-67F7E8430F20\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144737id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=927D8B98-1892-BF50-7D45-A4B8350A6AE1&amp;handle=6E0D7922-468C-B6E5-0334-A0588E1B3B04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-dm_la#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142849id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D7F4FC9C-98DA-F519-F6B9-EE2B24EDCE8B&amp;handle=852B016A-8C28-DDA4-9C8C-0DA690E5AFEA\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-dm_la#1(a)",
+        "year": 115,
+        "qno": "1(a)",
+        "link": "<a href=\"la.html#q-la.system.elim-2\">代表題</a>"
+      }
+    ]
+  },
+  "ntnu-trap-5": {
+    "section": "trap",
+    "claim": "辨認負邊、負環與加常數的差別。負邊可使 Dijkstra 失效，Floyd–Warshall 可在無負環時求距離，也可用對角項偵測負環。Prim 可用負權，整體平移保留生成樹權重的相對次序，卻可能改變最短路。",
+    "hit_years": [
+      106,
+      107,
+      109,
+      110,
+      111,
+      114
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 2,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-ds_algo#8(c)",
+        "year": 106,
+        "qno": "8(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145539id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#6(c)",
+        "year": 107,
+        "qno": "6(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-ds_algo#七(d)",
+        "year": 109,
+        "qno": "七(d)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144433id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-ds_algo#11(a)i",
+        "year": 110,
+        "qno": "11(a)i",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143958id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-ds_algo#11(d)",
+        "year": 110,
+        "qno": "11(d)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143958id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#7(c)",
+        "year": 111,
+        "qno": "7(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143635id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=AA7E70A6-451D-5FB6-48D1-8D66621CE630&amp;handle=B464FB10-A180-4213-3F19-EB33A6B11A04\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#七(一)",
+        "year": 114,
+        "qno": "七(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#七(二)",
+        "year": 114,
+        "qno": "七(二)",
+        "link": "<a href=\"algo.html#q-algo.graph.sssp-2\">代表題</a>"
+      }
+    ]
+  },
+  "ntnu-trap-6": {
+    "section": "trap",
+    "claim": "走訪次序可能隨鄰點選擇而變，依明定的編號或字母順序進行，再按題意交走訪序列、dfn 與 low 或邊分類統計。",
+    "hit_years": [
+      108,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 3,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-108-ds_algo#3(b)",
+        "year": 108,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#5(a)",
+        "year": 108,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-113-ds_algo#13(a)",
+        "year": 113,
+        "qno": "13(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142943id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DB50D347-7F64-B743-2559-E8AD56EF6522&amp;handle=E6DA543D-DE50-0F56-E021-5A3E5EDAAB90\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#四(二)",
+        "year": 114,
+        "qno": "四(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-ds_algo#8",
+        "year": 115,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142319id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-trap-7": {
+    "section": "trap",
+    "claim": "114 學年系統卷第 3、4、6、7 題須選齊正確敘述才給分，115 學年軟體卷第 6 題明定答案須完全正確。",
+    "hit_years": [
+      114,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 5,
+    "counter_count": 7,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-114-co_os#3",
+        "year": 114,
+        "qno": "3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#6",
+        "year": 114,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-ds_algo#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142319id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-strategy-1": {
+    "section": "strategy",
+    "claim": "練習按題面畫排程甘特圖、列 LRU 每步頁框，並依指定格式填最短路徑的逐輪陣列、矩陣或指定格，以及 Prim 選邊表。",
+    "hit_years": [
+      106,
+      111,
+      112,
+      115
+    ],
+    "hit_count": 13,
+    "checked_years_count": 10,
+    "counter_count": 7,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-co_os#九(一)",
+        "year": 106,
+        "qno": "九(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#九(三)",
+        "year": 106,
+        "qno": "九(三)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-co_os#九(二)",
+        "year": 106,
+        "qno": "九(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145354id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=17FAEAB3-6FC4-8470-2283-0550DD7615FD&amp;handle=C5B63358-C705-9224-ADC8-95ADCD4668F4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-ds_algo#4(2)",
+        "year": 106,
+        "qno": "4(2)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145539id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-106-ds_algo#8(b)",
+        "year": 106,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145539id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-111-ds_algo#7(b)",
+        "year": 111,
+        "qno": "7(b)",
+        "link": "<a href=\"algo.html#q-algo.graph.apsp-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(a)",
+        "year": 112,
+        "qno": "2(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(b)",
+        "year": 112,
+        "qno": "2(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(c)",
+        "year": 112,
+        "qno": "2(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#2(d)",
+        "year": 112,
+        "qno": "2(d)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143046id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=24B5EDF8-0314-B1EB-17A1-DF0CC70E7351&amp;handle=FDA0F29F-514E-4A78-760C-F8A0D4CCC944\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-co_os#3(a)",
+        "year": 112,
+        "qno": "3(a)",
+        "link": "<a href=\"os.html#q-os.memory.replacement-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#4(a)",
+        "year": 112,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-ds_algo#9",
+        "year": 115,
+        "qno": "9",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142319id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=07C9C7FC-36FB-4E35-5ED9-FBD7A933657F&amp;handle=2369D0CF-0B80-ABFA-9BB2-EBDA6FC6432B\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-strategy-2": {
+    "section": "strategy",
+    "claim": "114、115 學年系統卷部分題目限一句、至多兩句或免列推導。114 學年數學第 6 至 9 題免解釋，軟體第一大題須標明空格編號並寫出填入內容。",
+    "hit_years": [
+      114,
+      115
+    ],
+    "hit_count": 14,
+    "checked_years_count": 2,
+    "counter_count": 7,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-114-co_os#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"os.html#q-os.process.process-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#2",
+        "year": 114,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-co_os#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142417id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=DAD3FC17-EC34-60DC-3253-EC2C02FBD498&amp;handle=6F4AFA65-4D56-4A1F-0B65-9F8DD5E0D05C\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#6",
+        "year": 114,
+        "qno": "6",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#8",
+        "year": 114,
+        "qno": "8",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#9(a)",
+        "year": 114,
+        "qno": "9(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#9(b)",
+        "year": 114,
+        "qno": "9(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-dm_la#9(c)",
+        "year": 114,
+        "qno": "9(c)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142540id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=E13BB526-FC61-0A42-483A-E73128DA2C78&amp;handle=425ACDA2-6708-AB82-ECAC-5B0212468748\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#一(一)",
+        "year": 114,
+        "qno": "一(一)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#一(三)",
+        "year": 114,
+        "qno": "一(三)",
+        "link": "<a href=\"ds.html#q-ds.linear.linkedlist-2\">代表題</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#一(二)",
+        "year": 114,
+        "qno": "一(二)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-co_os#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142026id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-115-co_os#2",
+        "year": 115,
+        "qno": "2",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142026id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=F634602E-E00B-45D5-4550-D84B57FD9A59&amp;handle=A2EC878D-1F2C-78A8-8393-7B9D7840E5DC\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  },
+  "ntnu-strategy-3": {
+    "section": "strategy",
+    "claim": "練習辨認陣列排序與二元堆的中途或完成狀態，依題意寫出排列、指定位置的值或元素位置。快速排序也會給分割結果反問可能的樞紐。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      112,
+      114
+    ],
+    "hit_count": 16,
+    "checked_years_count": 10,
+    "counter_count": 2,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntnu-106-ds_algo#5(1)",
+        "year": 106,
+        "qno": "5(1)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145539id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=FFCB7CBC-B0BB-606A-958B-231813163BC4&amp;handle=93FA8508-34DA-B316-6C17-38DDE7A9CA88\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#1(a)",
+        "year": 107,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#1(b)",
+        "year": 107,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-107-ds_algo#3(b)",
+        "year": 107,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220145148id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=134CF77B-2EB4-9B6A-99D0-5F2B7BC3B3BC&amp;handle=6BEC4B07-FD2A-7C71-2650-04C0AC22EFF4\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#1.11",
+        "year": 108,
+        "qno": "1.11",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#1.6",
+        "year": 108,
+        "qno": "1.6",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-108-ds_algo#1.7",
+        "year": 108,
+        "qno": "1.7",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144829id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=D1F7D635-AE7B-95DF-F226-6BF671429B45&amp;handle=036C7060-4FCB-3705-0399-80DB94D706E5\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-ds_algo#一-1",
+        "year": 109,
+        "qno": "一-1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144433id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-ds_algo#一-4",
+        "year": 109,
+        "qno": "一-4",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144433id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-109-ds_algo#一-6",
+        "year": 109,
+        "qno": "一-6",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220144433id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=0A170497-9CC0-E9AA-7D48-B86CF8E87595&amp;handle=4EE04B8E-BBD0-CEE7-E845-0CB90B43F65D\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-ds_algo#3-3",
+        "year": 110,
+        "qno": "3-3",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143958id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-110-ds_algo#5",
+        "year": 110,
+        "qno": "5",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143958id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=2743DA76-09C1-1849-1C8F-2F608940BFCF&amp;handle=E840CFEB-9B2D-C1ED-2F96-167DAD273CC3\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#5(a)",
+        "year": 112,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-112-ds_algo#5(b)",
+        "year": 112,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220143350id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=9C93C048-D658-DA75-C457-F8CDC5E4581A&amp;handle=3280F860-68FB-126D-A7CF-1254D4209141\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#二(二)1",
+        "year": 114,
+        "qno": "二(二)1",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      },
+      {
+        "key": "ntnu-114-ds_algo#二(二)2",
+        "year": 114,
+        "qno": "二(二)2",
+        "link": "<a href=\"https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">原卷</a> · <a href=\"https://web.archive.org/web/20261220142649id_/https://www.lib.ntnu.edu.tw/sec_file.jsp?obj=EF635DFA-BAD4-5112-80CB-D4589663BE2C&amp;handle=AA17AF7F-1C83-7856-A6BC-AEEB90F34D6A\" target=\"_blank\" rel=\"noopener\">備份</a>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{"qno": "1", "skill": "calc", "by": "opus"}
+{"qno": "2", "skill": "calc", "by": "opus"}
+{"qno": "3", "skill": "calc", "by": "opus"}
+{"qno": "4", "skill": "calc", "by": "opus"}
+{"qno": "5", "skill": "calc", "by": "opus"}
+{"qno": "6", "skill": "concept", "by": "opus"}
+{"qno": "7", "skill": "concept", "by": "opus"}
+{"qno": "8", "skill": "calc", "by": "opus", "note": "須以給定n實算phi值並檢查各式"}
+{"qno": "9", "skill": "calc", "by": "opus"}
+{"qno": "10", "skill": "calc", "by": "opus"}
+{"qno": "11", "skill": "concept", "by": "opus", "note": "選項多為行列式與秩的性質判斷"}
+{"qno": "12", "skill": "calc", "by": "opus", "note": "須逐組檢驗具體集合的線性獨立"}
+{"qno": "13", "skill": "concept", "by": "opus"}
+{"qno": "14", "skill": "calc", "by": "opus", "note": "須對給定矩陣求核與值域維度"}
+{"qno": "15", "skill": "concept", "by": "opus", "checked_by": "astra"}

@@ -1,0 +1,14 @@
+{"qno": "1", "skill": "calc", "by": "sol"}
+{"qno": "2", "skill": "code", "by": "sol"}
+{"qno": "3", "skill": "calc", "by": "sol"}
+{"qno": "4", "skill": "calc", "by": "sol"}
+{"qno": "5", "skill": "calc", "by": "sol"}
+{"qno": "6", "skill": "calc", "by": "sol"}
+{"qno": "7", "skill": "concept", "by": "sol"}
+{"qno": "8", "skill": "concept", "by": "sol"}
+{"qno": "9", "skill": "concept", "by": "sol", "checked_by": "astra"}
+{"qno": "10", "skill": "concept", "by": "sol", "prev": "code", "note": "在完整候選式之間判斷正誤，沒有要求補寫程式。", "checked_by": "astra"}
+{"qno": "11", "skill": "concept", "by": "sol"}
+{"qno": "12", "skill": "concept", "by": "sol"}
+{"qno": "13(a)", "skill": "proof", "by": "sol"}
+{"qno": "13(c)", "skill": "design", "by": "sol"}

@@ -102,6 +102,8 @@ def main():
         t0 = q["topics"][0]
         cnt[t0] += 1
         fmt[p["school"]][q["format"]] += 1
+        if p.get("public") is False:   # 不公開卷只計入統計，題目摘要不得寫進會公開的 summary.json
+            continue
         examples[t0].append({"paper_id": q["paper_id"], "school": p["school"], "year": p["year"], "qno": q["qno"],
                              "points": q["points"], "difficulty": q["difficulty"], "summary": q["summary"],
                              "format": q["format"]})

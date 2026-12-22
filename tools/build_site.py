@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / "site"))
 from site_markup import SEARCH_DOWN, SEARCH_DOWN_NOTE, front_matter, markdown, needs_search, paper_links, solution_sections, web_url
 from concept_visuals import render_visual
+from school_pages import school_page
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,19 +140,6 @@ def build_solutions(selection, papers):
     return solutions
 
 
-def exam_slots(papers, summary):
-    """Use the same tagged, in-scope paper set and deduplication as analyze.py."""
-    slots = defaultdict(set)
-    for path in (ROOT / "data/questions").glob("*.jsonl"):
-        paper = papers.get(path.stem)
-        if (not paper or not paper["in_scope"] or paper["status"] != "obtained"
-                or paper["tier"] not in summary["params"]["tiers"] or not path.read_text(encoding="utf-8").strip()):
-            continue
-        for subject in paper["subjects"]:
-            slots[subject, paper["school"]].add(paper["year"])
-    return slots
-
-
 def sections(text, level):
     parts = re.split(rf"^{'#' * level} ([^\n]+)\n", text, flags=re.M)
     return {title.strip(): body.strip() for title, body in zip(parts[1::2], parts[2::2])}
@@ -227,7 +215,7 @@ def home_page(direction, schools, topics, params):
     </div>
     <div class="exam-card info-card" id="exam-timeline">
       <h2>{admissions['academic_year']} 學年度筆試時間軸</h2>
-      <p class="exam-subtitle">本站八校資工碩士班一般生主要組別</p>
+      <p class="exam-subtitle">本站 {len(schools)} 校資工碩士班一般生主要組別</p>
       {timeline}
       <span id="exam-target-label" hidden>已選為我的學校</span>
       <p class="exam-note">點校名查看筆試時程。場次異動以各校公告為準。</p>
@@ -276,7 +264,7 @@ def question_index(papers):
             paper = papers[question["paper_id"]]
             index[question["topics"][0]].append([
                 paper["paper_id"], question["qno"], FORMATS.get(question["format"], question["format"]),
-                public_text(question["summary"]), question["points"],
+                "不公開卷，只列考點" if paper["school"] == "nycu" or paper.get("public") is False else public_text(question["summary"]), question["points"],
             ])
     for entries in index.values():
         entries.sort(key=lambda entry: -papers[entry[0]]["year"])
@@ -395,7 +383,7 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
     history = {t["id"]: index[t["id"]] for t in topics}
     referenced = {entry[0] for entries in history.values() for entry in entries}
     return f'''
-<p id="subject-unavailable" class="info-card subject-unavailable" hidden>你選的學校不考這科</p>
+<p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <div id="subject-body">
 {guide}
   <section class="subject-tools" aria-label="考點索引">
@@ -418,9 +406,9 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
     }
 
 
-def schools_page(subjects, schools, slots, periods, direction):
+def schools_page(subjects, schools, profile, periods, direction):
     heatmap = {key: [[
-        sum(first <= year <= last for year in slots.get((subject, school), ())) for school in schools
+        sum(first <= year <= last for year in profile["coverage_slots"][school].get(subject, ())) for school in schools
     ] for subject in subjects] for key, (first, last) in periods.items()}
     first, last = periods["all"]
     heat_rows = [
@@ -432,8 +420,15 @@ def schools_page(subjects, schools, slots, periods, direction):
     profiles = sections(direction, 3)
     overview = ""
     for school, name in schools.items():
-        content = markdown(profiles.get(name, ""))
-        overview += f'<section id="{school}"><h2>{escape(name)}</h2><div class="markdown">{content}</div></section>'
+        outline = profiles.get(name, "")
+        bullets = list(re.finditer(r"^[-*] ", outline, re.M))
+        if len(bullets) > 4:
+            outline = outline[:bullets[4].start()].rstrip()
+        content = markdown(outline)
+        level = profile["schools"][school]["sample_level"]
+        overview += (f'<article class="info-card school-overview-card" id="{school}"><h2>{escape(name)}</h2>'
+                     f'<p class="muted small">樣本{level}</p><div class="markdown">{content}</div>'
+                     f'<a class="btn" href="school-{school}.html">詳細分析 →</a></article>')
     options = [("all", "全部"), ("recent", "近五年"), ("early", "前五年")]
     return f'''
 <section id="coverage">
@@ -445,7 +440,7 @@ def schools_page(subjects, schools, slots, periods, direction):
   </div>
   <div id="overview-heatmap">{table("各校歷屆考次", header, heat_rows, "heat-table")}</div>
   <p class="muted small" id="heat-status" aria-live="polite">目前顯示 {years_text(periods['all'])} 學年</p>
-</section>{overview}''', {"periods": periods, "heatmap": heatmap}
+</section><div class="school-card-grid">{overview}</div>''', {"periods": periods, "heatmap": heatmap}
 
 
 def sources_page(papers, schools):
@@ -476,8 +471,10 @@ def main():
     taxonomy = load("data/taxonomy.json")
     papers = {p["paper_id"]: p for p in load("data/papers.json")}
     subjects = {s["id"]: s["name"] for s in taxonomy["subjects"] if summary["slots"].get(s["id"])}
-    schools = {p["school"]: p["school_name"] for p in papers.values() if p["school"] in summary["schools"]}
-    slots = exam_slots(papers, summary)
+    schools = {p["school"]: p["school_name"] for p in papers.values() if p["in_scope"]}
+    profile = load("analysis/school_profile.json")
+    if set(schools) != set(profile["schools"]):
+        raise ValueError("各校資料與 school_profile 不符")
     params = summary["params"]
     periods = {"all": [params["early_years"][0], params["recent_years"][1]],
                "recent": params["recent_years"], "early": params["early_years"]}
@@ -516,7 +513,7 @@ def main():
     common = asset("shared.js")
 
     def nav_link(key, label, page):
-        current = ' aria-current="page"' if key == page else ""
+        current = ' aria-current="page"' if key == page or (key == "schools" and page.startswith("school-")) else ""
         subject = f' data-nav-subject="{key}"' if key in subjects else ""
         caption = '<small>' + escape('、'.join(schools[s] for s in regular[key])) + '</small>' if key in EXTRA else ""
         return f'<a href="{key}.html"{current}{subject}>{escape(label)}{caption}</a>'
@@ -558,12 +555,18 @@ def main():
             script += "\n" + asset("concept_visuals.js")
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", [],
              body, data, script)
-    body, data = schools_page(subjects, schools, slots, periods, direction["三"])
+    body, data = schools_page(subjects, schools, profile, periods, direction["三"])
     save("schools", "各校考試輪廓", "", [("coverage", "各校歷屆考次"), *schools.items()],
          body, data, asset("schools.js"))
+    topic_lookup = {t["id"]: {**t, "name": public_text(t["name"])} for t in summary["topics"]}
+    all_subjects = {s["id"]: s["name"] for s in taxonomy["subjects"]}
+    for school, name in schools.items():
+        body, anchors = school_page(ROOT, school, profile, papers, schools, all_subjects,
+                                    topic_lookup, FORMATS, public_text)
+        save(f"school-{school}", f"{name}｜考試分析", "", anchors, body, {})
     save("quiz", "自測", "", [], asset("quiz.html"), {"questions": solutions}, asset("quiz.js"))
     save("sources", "考古題", "", [], sources_page(papers, schools), {}, asset("sources.js"))
-    print(f"建置完成：{len(primary) + len(subjects)} 頁、{len(solutions)} 題代表題")
+    print(f"建置完成：{len(primary) + len(subjects) + len(schools)} 頁、{len(solutions)} 題代表題")
 
 
 if __name__ == "__main__":

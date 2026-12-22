@@ -1,0 +1,2511 @@
+{
+  "nsysu-style-1": {
+    "section": "style",
+    "claim": "以卷計：三科的題目敘述採英文，中文可見於封面注意事項、頁首與頁尾的試務提示（每卷放一個題鍵）。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 30,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nsysu-106-co#1.1",
+        "year": 106,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-dm#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#1.1",
+        "year": 107,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-dm#1(a)",
+        "year": 107,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-os_ds#1(1)",
+        "year": 107,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#1.1",
+        "year": 108,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-dm#1(a)",
+        "year": 108,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-os_ds#1(1)",
+        "year": 108,
+        "qno": "1(1)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.1",
+        "year": 109,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.1",
+        "year": 110,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-dm#1(a)",
+        "year": 110,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#1-1",
+        "year": 111,
+        "qno": "1-1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#1(a)",
+        "year": 111,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#1.1",
+        "year": 112,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-os_ds#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#1.1",
+        "year": 113,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#1.1",
+        "year": 114,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-os_ds#1(a)",
+        "year": 114,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-co#Q1.1(1)",
+        "year": 115,
+        "qno": "Q1.1(1)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-dm#A1",
+        "year": 115,
+        "qno": "A1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-os_ds#1(a)",
+        "year": 115,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-style-2": {
+    "section": "style",
+    "claim": "收錄卷未見獨立的演算法考科；演算法題出在作業系統與資料結構卷（分治遞迴式、快速排序分析、強連通元件、最小生成樹、霍夫曼樹、最佳二元搜尋樹、回溯產生排列、以遞迴式表達的計數）。邊界：以 jsonl 標為 algo 的題為準，另收與 112 第 4 題同格式的 113、114 第 4 題；排序法複雜度列表與排序過程追蹤標為資料結構，不計入。計算機結構卷與離散數學卷全卷檢索未見標為演算法的題。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 15,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-106-os_ds#8",
+        "year": 106,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#9",
+        "year": 106,
+        "qno": "9",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-os_ds#5(5)",
+        "year": 107,
+        "qno": "5(5)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-os_ds#2(1)",
+        "year": 108,
+        "qno": "2(1)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#7",
+        "year": 109,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#8",
+        "year": 109,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#1(b)",
+        "year": 111,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-os_ds#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-os_ds#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#4(a)",
+        "year": 113,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#4(b)",
+        "year": 113,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-os_ds#4(a)",
+        "year": 114,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-os_ds#4(b)",
+        "year": 114,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-os_ds#8(a)",
+        "year": 115,
+        "qno": "8(a)",
+        "link": "<a href=\"algo.html#q-algo.graph.mst-2\">代表題</a>"
+      },
+      {
+        "key": "nsysu-115-os_ds#8(b)",
+        "year": 115,
+        "qno": "8(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-style-3": {
+    "section": "style",
+    "claim": "計算機結構卷有虛擬記憶體、分頁表、TLB 及含轉譯成本的設計題。與作業系統與資料結構卷重疊的具體例子是 106 年兩科都由平均轉譯時間求 TLB 命中率。",
+    "hit_years": [
+      106,
+      108,
+      109,
+      110,
+      111,
+      113,
+      114
+    ],
+    "hit_count": 26,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-106-co#1.2",
+        "year": 106,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-co#1.3",
+        "year": 106,
+        "qno": "1.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-co#8",
+        "year": 106,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#3",
+        "year": 106,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#4.4",
+        "year": 108,
+        "qno": "4.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.2",
+        "year": 109,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.3",
+        "year": 109,
+        "qno": "1.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.4",
+        "year": 109,
+        "qno": "1.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.5",
+        "year": 109,
+        "qno": "1.5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#4.1",
+        "year": 109,
+        "qno": "4.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#4.2",
+        "year": 109,
+        "qno": "4.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#4.3",
+        "year": 109,
+        "qno": "4.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.2",
+        "year": 110,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#4.1",
+        "year": 110,
+        "qno": "4.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#4.3",
+        "year": 110,
+        "qno": "4.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#1-1",
+        "year": 111,
+        "qno": "1-1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#1-2",
+        "year": 111,
+        "qno": "1-2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#2-1",
+        "year": 111,
+        "qno": "2-1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#2-2",
+        "year": 111,
+        "qno": "2-2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#2-3",
+        "year": 111,
+        "qno": "2-3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-4",
+        "year": 111,
+        "qno": "3-4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-5",
+        "year": 111,
+        "qno": "3-5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#7.1",
+        "year": 113,
+        "qno": "7.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#7.2",
+        "year": 113,
+        "qno": "7.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#2.1",
+        "year": 114,
+        "qno": "2.1",
+        "link": "<a href=\"co.html#q-co.memory.translation-1\">代表題</a>"
+      },
+      {
+        "key": "nsysu-114-co#2.2",
+        "year": 114,
+        "qno": "2.2",
+        "link": "<a href=\"os.html#q-os.memory.alloc-2\">代表題</a>"
+      }
+    ]
+  },
+  "nsysu-style-4": {
+    "section": "style",
+    "claim": "計算機結構卷有 DRAM 更新與排程、Tomasulo、靜態與動態排程及多重發射、亂序相依、VLIW 與超純量及陣列處理、SIMD 比較與 GPU 吞吐量、硬體多執行緒、監聽式快取一致性與循序一致性題。題目會要求計算硬體需求或效能，也會指定說明理由的項數。",
+    "hit_years": [
+      107,
+      108,
+      109,
+      110,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 38,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-107-co#3.1",
+        "year": 107,
+        "qno": "3.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#3.2",
+        "year": 107,
+        "qno": "3.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#3.3",
+        "year": 107,
+        "qno": "3.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#6.1",
+        "year": 107,
+        "qno": "6.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#6.2",
+        "year": 107,
+        "qno": "6.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#6.3",
+        "year": 107,
+        "qno": "6.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#6.4",
+        "year": 107,
+        "qno": "6.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#6.5",
+        "year": 107,
+        "qno": "6.5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#8.1",
+        "year": 107,
+        "qno": "8.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#8.2",
+        "year": 107,
+        "qno": "8.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#8.3",
+        "year": 107,
+        "qno": "8.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#8.4",
+        "year": 107,
+        "qno": "8.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#5.1",
+        "year": 108,
+        "qno": "5.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#5.4",
+        "year": 108,
+        "qno": "5.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#7",
+        "year": 109,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#8.1",
+        "year": 109,
+        "qno": "8.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#8.2",
+        "year": 109,
+        "qno": "8.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#8.3",
+        "year": 109,
+        "qno": "8.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#8.4",
+        "year": 109,
+        "qno": "8.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.3",
+        "year": 110,
+        "qno": "1.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#3",
+        "year": 110,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#2.1",
+        "year": 112,
+        "qno": "2.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#2.2",
+        "year": 112,
+        "qno": "2.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#2.3",
+        "year": 112,
+        "qno": "2.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#3.2",
+        "year": 112,
+        "qno": "3.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#3.3",
+        "year": 112,
+        "qno": "3.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#5",
+        "year": 112,
+        "qno": "5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#2.1",
+        "year": 113,
+        "qno": "2.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#2.2",
+        "year": 113,
+        "qno": "2.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#1.1",
+        "year": 114,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#1.2",
+        "year": 114,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#5.1",
+        "year": 114,
+        "qno": "5.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#5.2",
+        "year": 114,
+        "qno": "5.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#6.1",
+        "year": 114,
+        "qno": "6.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#6.2",
+        "year": 114,
+        "qno": "6.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#6.3",
+        "year": 114,
+        "qno": "6.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#6.4",
+        "year": 114,
+        "qno": "6.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#6.5",
+        "year": 114,
+        "qno": "6.5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-style-5": {
+    "section": "style",
+    "claim": "離散數學卷用委員會、球與容器、整包物品分配、旗號或購物問計數，用停車或程式執行時間問遞迴，用疫情與賭局問機率門檻或期望時間，另有禮堂、倉庫與居民關係的保證問題。",
+    "hit_years": [
+      108,
+      109,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 20,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-108-dm#1(a)",
+        "year": 108,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-dm#1(b)",
+        "year": 108,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#1(b)",
+        "year": 109,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#7",
+        "year": 111,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#8",
+        "year": 111,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#6(a)",
+        "year": 112,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#6(b)",
+        "year": 112,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#7(a)",
+        "year": 112,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#7(b)",
+        "year": 112,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#6(a)",
+        "year": 114,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#6(b)",
+        "year": 114,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-dm#A10",
+        "year": 115,
+        "qno": "A10",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-dm#B3",
+        "year": 115,
+        "qno": "B3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-style-6": {
+    "section": "style",
+    "claim": "三科都有跨年沿用同一問法的題目，包括區分死結預防與避免、證明同餘兩數與模數的最大公因數相同、求分支在第六級決定的七級管線每次誤判浪費的指令數。其餘換數字或換包裝的近似題列在「重出配對」一節，不計入本條。",
+    "hit_years": [
+      107,
+      108,
+      109,
+      112,
+      114
+    ],
+    "hit_count": 6,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-107-os_ds#1(4)",
+        "year": 107,
+        "qno": "1(4)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-os_ds#3(2)",
+        "year": 108,
+        "qno": "3(2)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#5.1",
+        "year": 109,
+        "qno": "5.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#9",
+        "year": 109,
+        "qno": "9",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#8",
+        "year": 112,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#3.1",
+        "year": 114,
+        "qno": "3.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-template-1": {
+    "section": "template",
+    "claim": "離散數學：鴿籠論證。給定有限序列、點集、集合或人群，按前綴和餘數、所在區域、子集和、奇數部分、姓名縮寫或人際關係分組，比較物件數與可用類別，證明指定現象必然出現或求保證出現的門檻。",
+    "hit_years": [
+      106,
+      108,
+      109,
+      110,
+      111,
+      115
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "nsysu-106-dm#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-dm#5",
+        "year": 106,
+        "qno": "5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-dm#5",
+        "year": 108,
+        "qno": "5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-dm#3(a)",
+        "year": 110,
+        "qno": "3(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-dm#B3",
+        "year": 115,
+        "qno": "B3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-template-2": {
+    "section": "template",
+    "claim": "離散數學：線性遞迴關係。給線性遞迴與初值，或由字串、停車及程式耗時計數建立遞迴與初值，求出數列公式。依題意交遞迴式與解、生成函數與解，或指定方法求得的解。",
+    "hit_years": [
+      106,
+      107,
+      111,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "nsysu-106-dm#2",
+        "year": 106,
+        "qno": "2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-dm#3(a)",
+        "year": 107,
+        "qno": "3(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#6(a)",
+        "year": 111,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#6(b)",
+        "year": 111,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#7(a)",
+        "year": 112,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#7(b)",
+        "year": 112,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#10",
+        "year": 113,
+        "qno": "10",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#9",
+        "year": 113,
+        "qno": "9",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#6(a)",
+        "year": 114,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#6(b)",
+        "year": 114,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-template-3": {
+    "section": "template",
+    "claim": "計算機結構：Amdahl 定律。給執行時間分配與局部加速條件，或給目標加速比與部分參數。按循序與可加速部分分列時間，納入題定的核心配置或通訊成本，求整體加速比、最大值、所需核心數或循序比例，無法達標時說明原因。",
+    "hit_years": [
+      107,
+      108,
+      109,
+      110,
+      111,
+      113,
+      115
+    ],
+    "hit_count": 11,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "nsysu-107-co#7.1",
+        "year": 107,
+        "qno": "7.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#7.2",
+        "year": 107,
+        "qno": "7.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#2.1",
+        "year": 108,
+        "qno": "2.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#2.2",
+        "year": 108,
+        "qno": "2.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#3.1",
+        "year": 109,
+        "qno": "3.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#3.2",
+        "year": 109,
+        "qno": "3.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#2.2",
+        "year": 110,
+        "qno": "2.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#4-2",
+        "year": 111,
+        "qno": "4-2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#1.1",
+        "year": 113,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#1.2",
+        "year": 113,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-co#Q2.2",
+        "year": 115,
+        "qno": "Q2.2",
+        "link": "<a href=\"co.html#q-co.perf.metrics-2\">代表題</a>"
+      }
+    ]
+  },
+  "nsysu-template-4": {
+    "section": "template",
+    "claim": "計算機結構：快取位元數。給位址寬度、容量或項數、區塊大小與映射方式，依組數與區塊大小切出欄位。問每塊標籤時交標籤寬度，問總位元數時才合計所有資料、標籤及適用的狀態與替換資訊。",
+    "hit_years": [
+      106,
+      108,
+      110,
+      111,
+      113
+    ],
+    "hit_count": 11,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nsysu-106-co#5.1",
+        "year": 106,
+        "qno": "5.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-co#5.2",
+        "year": 106,
+        "qno": "5.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#4.1",
+        "year": 108,
+        "qno": "4.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#4.2",
+        "year": 108,
+        "qno": "4.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#4.3",
+        "year": 108,
+        "qno": "4.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#4.2a",
+        "year": 110,
+        "qno": "4.2a",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#4.2b",
+        "year": 110,
+        "qno": "4.2b",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-1",
+        "year": 111,
+        "qno": "3-1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-2",
+        "year": 111,
+        "qno": "3-2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-3",
+        "year": 111,
+        "qno": "3-3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#5.2",
+        "year": 113,
+        "qno": "5.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-template-5": {
+    "section": "template",
+    "claim": "作業系統與資料結構：遞迴追蹤。給遞迴定義或程式片段與指定引數，依定義或題意展開呼叫，按實際出現的列印、回傳與狀態變化追蹤，寫出所求的函數值或預期輸出（111、113 的程式標為 C 卻用 cout，輸出是依題意追蹤的預期值）。",
+    "hit_years": [
+      106,
+      109,
+      111,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 6,
+    "checked_years_count": 8,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nsysu-106-os_ds#7",
+        "year": 106,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#10",
+        "year": 109,
+        "qno": "10",
+        "link": "<a href=\"ds.html#q-ds.basic.recursion-2\">代表題</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#1(b)",
+        "year": 111,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-os_ds#1(b)",
+        "year": 112,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#1(b)",
+        "year": 113,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-os_ds#5(b)",
+        "year": 115,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-template-6": {
+    "section": "template",
+    "claim": "作業系統與資料結構（106 計結卷亦出）：由平均時間上限反推比率。輸入：兩種存取時間（查 TLB 與讀分頁表，或記憶體存取與缺頁處理）與平均時間的上限；操作：列平均時間式並解不等式；交卷答案：所需的 TLB 命中率或可容許的缺頁率。",
+    "hit_years": [
+      106,
+      107,
+      110,
+      111,
+      113
+    ],
+    "hit_count": 6,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nsysu-106-co#8",
+        "year": 106,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#3",
+        "year": 106,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-os_ds#2(4)",
+        "year": 107,
+        "qno": "2(4)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#3",
+        "year": 110,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#6",
+        "year": 111,
+        "qno": "6",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#6(b)",
+        "year": 113,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-template-7": {
+    "section": "template",
+    "claim": "作業系統與資料結構：i-node 檔案大小。給 i-node 直接與間接配置和區塊、指標大小，問最小檔案時先說明空檔及占用假設，問最大檔案時依指標扇出逐層累加可定位的資料塊，依小題交位元組數或區塊數。",
+    "hit_years": [
+      106,
+      109,
+      110,
+      111
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nsysu-106-os_ds#4(a)",
+        "year": 106,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#4(b)",
+        "year": 106,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#5(a)",
+        "year": 109,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#5(b)",
+        "year": 109,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#4(a)",
+        "year": 110,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#4(b)",
+        "year": 110,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#5(a)",
+        "year": 111,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#5(b)",
+        "year": 111,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-template-8": {
+    "section": "template",
+    "claim": "作業系統與資料結構：一行位元運算式。給整數初值與 printf 中的位元運算式，按運算子優先序和括號求值，涉及負數時說明採用的整數表示假設，依格式字串順序列出預期整數值。",
+    "hit_years": [
+      110,
+      112,
+      113,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "nsysu-110-os_ds#6(a)",
+        "year": 110,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#6(b)",
+        "year": 110,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-os_ds#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-os_ds#5(a)",
+        "year": 115,
+        "qno": "5(a)",
+        "link": "<a href=\"prog.html#q-prog.basic.expression-2\">代表題</a>"
+      }
+    ]
+  },
+  "nsysu-trap-1": {
+    "section": "trap",
+    "claim": "題幹、示例、表格或初值之間有不一致的情況，也有按所列範圍或實數條件無解的要求，應指明衝突位置和採用的解讀。",
+    "hit_years": [
+      106,
+      110,
+      111,
+      113,
+      114
+    ],
+    "hit_count": 12,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-106-os_ds#5(b)",
+        "year": 106,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#7",
+        "year": 106,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-dm#6",
+        "year": 110,
+        "qno": "6",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-dm#8",
+        "year": 110,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#7",
+        "year": 110,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#7",
+        "year": 111,
+        "qno": "7",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#7",
+        "year": 111,
+        "qno": "7",
+        "link": "<a href=\"os.html#q-os.storage.disk-2\">代表題</a>"
+      },
+      {
+        "key": "nsysu-113-co#5.1",
+        "year": 113,
+        "qno": "5.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#2",
+        "year": 113,
+        "qno": "2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#4.1",
+        "year": 114,
+        "qno": "4.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#9",
+        "year": 114,
+        "qno": "9",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-trap-2": {
+    "section": "trap",
+    "claim": "跨年比對 fork 輸出、陣列缺頁、i-node 容量、快取參數與位元運算時，分別核對初值與前後置、儲存與走訪順序、配置與答案單位、序列初態及完整運算式。條件改動對各小題的影響須分開驗算。",
+    "hit_years": [
+      106,
+      107,
+      109,
+      110,
+      111,
+      112,
+      113
+    ],
+    "hit_count": 24,
+    "checked_years_count": 9,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-106-os_ds#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#4(a)",
+        "year": 106,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#4(b)",
+        "year": 106,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#4.1",
+        "year": 107,
+        "qno": "4.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#4.2",
+        "year": 107,
+        "qno": "4.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#4.3",
+        "year": 107,
+        "qno": "4.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#4.4",
+        "year": 107,
+        "qno": "4.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#3(a)",
+        "year": 109,
+        "qno": "3(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#3(b)",
+        "year": 109,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#5(a)",
+        "year": 109,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#5(b)",
+        "year": 109,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#4(a)",
+        "year": 110,
+        "qno": "4(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#4(b)",
+        "year": 110,
+        "qno": "4(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#5(a)",
+        "year": 110,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#5(b)",
+        "year": 110,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#6(a)",
+        "year": 110,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#5(a)",
+        "year": 111,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#5(b)",
+        "year": 111,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.1",
+        "year": 112,
+        "qno": "6.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.2",
+        "year": 112,
+        "qno": "6.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.3",
+        "year": 112,
+        "qno": "6.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.4",
+        "year": 112,
+        "qno": "6.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-trap-3": {
+    "section": "trap",
+    "claim": "求 TLB 命中率時的總頁數和 TLB 容量、直接用平均時間求讀檔耗時時的柱面與磁軌總數、按虛擬頁數求表項數時的實體位址寬度或容量，以及按遠端存取代價比較 CPI 時的處理器數，均可不代入該小題的主算式。",
+    "hit_years": [
+      106,
+      108,
+      109,
+      110,
+      111,
+      113,
+      114
+    ],
+    "hit_count": 12,
+    "checked_years_count": 8,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-106-co#8",
+        "year": 106,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#3",
+        "year": 106,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#5(a)",
+        "year": 106,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#5(b)",
+        "year": 106,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#2.3",
+        "year": 108,
+        "qno": "2.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#2",
+        "year": 109,
+        "qno": "2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#3",
+        "year": 110,
+        "qno": "3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#6",
+        "year": 111,
+        "qno": "6",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#7",
+        "year": 111,
+        "qno": "7",
+        "link": "<a href=\"os.html#q-os.storage.disk-2\">代表題</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#9",
+        "year": 111,
+        "qno": "9",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#7.1",
+        "year": 113,
+        "qno": "7.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#2.2",
+        "year": 114,
+        "qno": "2.2",
+        "link": "<a href=\"os.html#q-os.memory.alloc-2\">代表題</a>"
+      }
+    ]
+  },
+  "nsysu-trap-4": {
+    "section": "trap",
+    "claim": "計算機結構卷計算快取總位元數時，先核對題幹是否指定每塊有效位元，或指定寫回與替換策略，再按映射方式計入需要的資訊。反例是題幹未對快取本身指定這些條件的同型題。",
+    "hit_years": [
+      106,
+      108,
+      111
+    ],
+    "hit_count": 7,
+    "checked_years_count": 7,
+    "counter_count": 3,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-106-co#5.2",
+        "year": 106,
+        "qno": "5.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#4.1",
+        "year": 108,
+        "qno": "4.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#4.2",
+        "year": 108,
+        "qno": "4.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-co#4.3",
+        "year": 108,
+        "qno": "4.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-1",
+        "year": 111,
+        "qno": "3-1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-2",
+        "year": 111,
+        "qno": "3-2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-co#3-3",
+        "year": 111,
+        "qno": "3-3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-trap-5": {
+    "section": "trap",
+    "claim": "計算機結構卷的是非與選擇題不是只寫代號：106 第 1 題的是非，敘述為錯時要簡短說明；110 第 1 題的選擇，要對沒選的選項說明理由。作業系統卷 107 第 7 題的是非只要求 O、X（反例）。規則各自只適用於所列題號。",
+    "hit_years": [
+      106,
+      110
+    ],
+    "hit_count": 10,
+    "checked_years_count": 3,
+    "counter_count": 10,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-106-co#1.1",
+        "year": 106,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-co#1.2",
+        "year": 106,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-co#1.3",
+        "year": 106,
+        "qno": "1.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-co#1.4",
+        "year": 106,
+        "qno": "1.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-co#1.5",
+        "year": 106,
+        "qno": "1.5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.1",
+        "year": 110,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.2",
+        "year": 110,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.3",
+        "year": 110,
+        "qno": "1.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.4",
+        "year": 110,
+        "qno": "1.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-co#1.5",
+        "year": 110,
+        "qno": "1.5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-trap-6": {
+    "section": "trap",
+    "claim": "離散數學卷同組計數題會更換人數、容器、交換律、分割、字串、旗號、序對數、像集或物件種類限制。先分別列出條件再比較算式，不同限制也可能得到相同的生成函數。",
+    "hit_years": [
+      108,
+      109,
+      111,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 22,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-108-dm#1(a)",
+        "year": 108,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-dm#1(b)",
+        "year": 108,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#1(b)",
+        "year": 109,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#3(a)",
+        "year": 109,
+        "qno": "3(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#3(b)",
+        "year": 109,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#6(a)",
+        "year": 109,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#6(b)",
+        "year": 109,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#5(a)",
+        "year": 111,
+        "qno": "5(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#5(b)",
+        "year": 111,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#6(a)",
+        "year": 111,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#6(b)",
+        "year": 111,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#6(a)",
+        "year": 112,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#6(b)",
+        "year": 112,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#7(a)",
+        "year": 112,
+        "qno": "7(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#7(b)",
+        "year": 112,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#7(a)",
+        "year": 113,
+        "qno": "7(a)",
+        "link": "<a href=\"dm.html#q-dm.set.relation-1\">代表題</a>"
+      },
+      {
+        "key": "nsysu-113-dm#7(b)",
+        "year": 113,
+        "qno": "7(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#3(a)",
+        "year": 114,
+        "qno": "3(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#3(b)",
+        "year": 114,
+        "qno": "3(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#6(a)",
+        "year": 114,
+        "qno": "6(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#6(b)",
+        "year": 114,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-trap-7": {
+    "section": "trap",
+    "claim": "離散數學卷計數題的限定詞決定計數範圍：「真」前綴排除恰等於該前綴的字串；以整包為單位分配時要先把數量換成包數再套上下界。",
+    "hit_years": [
+      109,
+      110,
+      112,
+      113
+    ],
+    "hit_count": 4,
+    "checked_years_count": 5,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-109-dm#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-dm#4",
+        "year": 110,
+        "qno": "4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-trap-8": {
+    "section": "trap",
+    "claim": "程式追蹤題在遞迴途中安排副作用：修改全域陣列使後面印出的值改變、同一子問題在比較與指定時各呼叫一次而重複輸出、static 計數器跨呼叫累加並成為回傳值。",
+    "hit_years": [
+      112,
+      113,
+      115
+    ],
+    "hit_count": 3,
+    "checked_years_count": 8,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-112-os_ds#1(b)",
+        "year": 112,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#1(b)",
+        "year": 113,
+        "qno": "1(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-os_ds#5(b)",
+        "year": 115,
+        "qno": "5(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-strategy-1": {
+    "section": "strategy",
+    "claim": "以卷計：離散數學卷 106–114 卷首明文，全卷每題須寫詳細步驟、否則該題不給分（每卷放一個題鍵）。115 卷首沒有這句話，改成分段規定：A1～A10 每題只寫一行答案，B1～B3 寫答案與推導，其中 B2 註明不必說明。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 9,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nsysu-106-dm#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-dm#1(a)",
+        "year": 107,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-108-dm#1(a)",
+        "year": 108,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_108.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-dm#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-dm#1(a)",
+        "year": 110,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-dm#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-dm#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-dm#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-dm#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-strategy-2": {
+    "section": "strategy",
+    "claim": "以卷計：部分作業系統與資料結構卷要求在答案開頭寫明必要假設。部分計算機結構卷允許題意不清時自行假設並寫明，115 年另要求交代理由（每卷放一個題鍵）。其餘卷未見全卷指令，不代表禁止假設。",
+    "hit_years": [
+      106,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "nsysu-106-co#1.1",
+        "year": 106,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-106-os_ds#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_106.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-os_ds#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-110-os_ds#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_110.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-111-os_ds#1(a)",
+        "year": 111,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_111.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-os_ds#1(a)",
+        "year": 112,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-co#1.1",
+        "year": 113,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#1(a)",
+        "year": 113,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-os_ds#1(a)",
+        "year": 114,
+        "qno": "1(a)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-115-co#Q1.1(1)",
+        "year": 115,
+        "qno": "Q1.1(1)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_115.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-strategy-3": {
+    "section": "strategy",
+    "claim": "計算機結構卷 107 第 8 題、112 第 2 題可保留 2 與 10 的冪次簡式。109 第 1 題要求以 2 的冪的倍數或適當容量單位表示。",
+    "hit_years": [
+      107,
+      109,
+      112
+    ],
+    "hit_count": 12,
+    "checked_years_count": 5,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-107-co#8.1",
+        "year": 107,
+        "qno": "8.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#8.2",
+        "year": 107,
+        "qno": "8.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#8.3",
+        "year": 107,
+        "qno": "8.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-co#8.4",
+        "year": 107,
+        "qno": "8.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.1",
+        "year": 109,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.2",
+        "year": 109,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.3",
+        "year": 109,
+        "qno": "1.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.4",
+        "year": 109,
+        "qno": "1.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-109-co#1.5",
+        "year": 109,
+        "qno": "1.5",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#2.1",
+        "year": 112,
+        "qno": "2.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#2.2",
+        "year": 112,
+        "qno": "2.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#2.3",
+        "year": 112,
+        "qno": "2.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "nsysu-strategy-4": {
+    "section": "strategy",
+    "claim": "107 作業系統與資料結構卷第 2(4)、5(2) 題要求列算。112 計算機結構卷第 6 題要求說明才給分。114 計算機結構卷第 1 題與第 3.2 至 3.4 題要求逐步列算。113 作業系統與資料結構卷第 6(b) 後註明未列算不給分，未另明列是否及於 (a)。",
+    "hit_years": [
+      107,
+      112,
+      113,
+      114
+    ],
+    "hit_count": 12,
+    "checked_years_count": 5,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "nsysu-107-os_ds#2(4)",
+        "year": 107,
+        "qno": "2(4)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-107-os_ds#5(2)",
+        "year": 107,
+        "qno": "5(2)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_107.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.1",
+        "year": 112,
+        "qno": "6.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.2",
+        "year": 112,
+        "qno": "6.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.3",
+        "year": 112,
+        "qno": "6.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-112-co#6.4",
+        "year": 112,
+        "qno": "6.4",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_112.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-113-os_ds#6(b)",
+        "year": 113,
+        "qno": "6(b)",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_113.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#1.1",
+        "year": 114,
+        "qno": "1.1",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#1.2",
+        "year": 114,
+        "qno": "1.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#3.2",
+        "year": 114,
+        "qno": "3.2",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#3.3",
+        "year": 114,
+        "qno": "3.3",
+        "link": "<a href=\"https://www3.nsysu.edu.tw/exam/master/eng/infoe/infoe_114.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "nsysu-114-co#3.4",
+        "year": 114,
+        "qno": "3.4",
+        "link": "<a href=\"co.html#q-co.datapath.branch-1\">代表題</a>"
+      }
+    ]
+  }
+}

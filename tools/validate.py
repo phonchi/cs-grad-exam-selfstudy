@@ -6,8 +6,13 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 from urllib.parse import unquote, urlsplit
 
+
+sys.dont_write_bytecode = True
+from school_claims import REFERENCE, claim_directory, content_directory, private
 
 ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = ("本題考", "根據統計", "本報告", "κ", "一致性", "標註", "資料限制", "統計方法", "主標", "副標")
@@ -89,8 +94,12 @@ def main():
     summary = read_json("analysis/summary.json")
     taxonomy = read_json("data/taxonomy.json")
     subjects = tuple(s["id"] for s in taxonomy["subjects"] if summary["slots"].get(s["id"]))
+    papers = read_json("data/papers.json")
+    schools = {p["school"] for p in papers if p["in_scope"]}
+    school_pages = {f"school-{school}" for school in schools}
+    private_prefixes = tuple(p["paper_id"].lower() + "#" for p in papers if private(p))
     pages = {}
-    for page in ("index", *subjects, "schools", "quiz", "sources"):
+    for page in ("index", *subjects, "schools", "quiz", "sources", *sorted(school_pages)):
         filename = ROOT / f"{page}.html"
         if not filename.is_file():
             check(False, f"未產生 {filename.name}")
@@ -102,6 +111,12 @@ def main():
         check("/showpdf/" not in decoded, f"{filename.name} 含無法直連的中興 ShowPdf 網址")
         for word in FORBIDDEN:
             check(word not in source, f"{filename.name} 包含禁用字樣「{word}」")
+        check(not re.search(r"nycu-\d{3}-[a-z_0-9-]+#", decoded), f"{filename.name} 含交大題鍵")
+        if page in school_pages:
+            check(not any(key in decoded for key in private_prefixes), f"{filename.name} 含不公開卷題鍵")
+            check(not REFERENCE.search(source), f"{filename.name} 有未解析的 claim 引用")
+            if page == "school-nycu":
+                check("q-nycu-" not in decoded, f"{filename.name} 含交大代表題連結")
         page_data = Page(source)
         pages[page] = page_data
         errors.extend(f"{filename.name} {issue}" for issue in page_data.violations)
@@ -114,6 +129,21 @@ def main():
             check(target in pages, f"{name}.html 找不到頁面 {reference}")
             if target in pages and url.fragment:
                 check(unquote(url.fragment) in pages[target].ids, f"{name}.html 找不到錨點 {reference}")
+
+    for school in sorted(schools):
+        content_path = content_directory(ROOT) / f"{school}.md"
+        claims_path = claim_directory(ROOT) / f"{school}.json"
+        claims = json.loads(claims_path.read_text(encoding="utf-8")) if claims_path.exists() else {}
+        if content_path.exists():
+            content = content_path.read_text(encoding="utf-8")
+            check(all(cid in claims for cid in REFERENCE.findall(content)), f"{school} 有未定義的 claim")
+        if school == "nycu":
+            check(all("hits" not in claim for claim in claims.values()), "交大 claims 含題目明細")
+        for claim in claims.values():
+            for hit in claim.get("hits", []):
+                pid = hit["key"].split("#", 1)[0]
+                paper = next((p for p in papers if p["paper_id"] == pid), None)
+                check(paper is not None and not private(paper), f"{school} claims 含不公開卷題目明細")
 
     selected = read_json("data/solutions/selection.json")
     expected_ids = Counter(item["id"] for item in selected)
@@ -164,6 +194,9 @@ def main():
             check(all(pid in paper_data and fmt and description.strip()
                       for pid, _, fmt, description, _ in entries),
                   f"{subject}.html {topic_id} 缺題目摘要、題型或出處")
+            hidden = {p["paper_id"] for p in papers if private(p)}
+            check(all(description == "不公開卷，只列考點" for pid, _, _, description, _ in entries if pid in hidden),
+                  f"{subject}.html {topic_id} 不公開卷出現題目摘要")
             ordered = [paper_data[pid][1] for pid, *_ in entries if pid in paper_data]
             check(ordered == sorted(ordered, reverse=True), f"{subject}.html {topic_id} 學年順序錯誤")
             indexed += len(entries)
@@ -172,7 +205,7 @@ def main():
         papers = read_json("data/papers.json")
         check(pages["sources"].papers == Counter(p["paper_id"] for p in papers), "來源頁試卷清單不完整")
         rows = re.findall(r'<tr[^>]*data-paper-id="[^"]+"[^>]*>(.*?)</tr>', (ROOT / "sources.html").read_text(encoding="utf-8"), re.S)
-        check(rows and all("<a " in r or "未提供公開連結" in r for r in rows), "來源頁有試卷沒有原卷連結也沒有標示")
+        check(rows and all("<a " in r or "未提供公開連結" in r or "官方不公開" in r for r in rows), "來源頁有試卷沒有原卷連結也沒有標示")
 
     # 題目不得逐字照抄原卷：去掉數學式、程式碼與表格（數據本來就要保留）後，
     # 不得有 30 字以上的敘述與 MinerU 原卷文字相同。原卷轉檔不在 repo 內時略過。
@@ -194,6 +227,29 @@ def main():
             copied.append(item["id"])
     check(not copied, f"題目敘述與原卷有 30 字以上相同：{copied}")
 
+    # Same prose-only 30-character rule for school descriptions.
+    compared_school_sources = 0
+    for school in sorted(schools - {"nycu"}):
+        path = content_directory(ROOT) / f"{school}.md"
+        if not path.is_file():
+            continue
+        prose = path.read_text(encoding="utf-8")
+        prose = re.sub(r"```.*?```|\$\$.*?\$\$|\$[^$]*\$|^\|.*$|`[^`]*`", "", prose, flags=re.S | re.M)
+        prose = re.sub(r"\s+", "", prose)
+        candidates = {prose[i:i + 30] for i in range(max(0, len(prose) - 29))
+                      if len(re.findall(r"[\u4e00-\u9fff]", prose[i:i + 30])) >= 10}
+        for original_path in (ROOT / "work/mineru" / school).rglob("*.md"):
+            compared_school_sources += 1
+            original = re.sub(r"\s+", "", original_path.read_text(encoding="utf-8", errors="ignore"))
+            matches = sorted(fragment for fragment in candidates if fragment in original)
+            check(not matches, f"{path.name} 與 {original_path.relative_to(ROOT)} 有 30 字以上相同：{matches[:1]}")
+
+    if not errors:
+        print(f"頁面與資料檢查通過：{len(pages)} 頁、{checked} 個考點、{indexed} 筆歷年題、{len(found)} 題代表題", flush=True)
+    leak = subprocess.run([sys.executable, str(ROOT / "tools/leak_scan.py")], cwd=ROOT)
+    check(leak.returncode == 0, "防外洩檢查未通過")
+
+    print(f"校頁逐字抄錄檢查：已比對 {compared_school_sources} 份原卷轉檔")
     if errors:
         for message in dict.fromkeys(errors):
             print(f"錯誤：{message}")

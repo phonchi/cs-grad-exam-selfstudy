@@ -1,0 +1,14 @@
+{"qno": "1", "skill": "calc", "by": "opus"}
+{"qno": "2", "skill": "concept", "by": "opus"}
+{"qno": "3", "skill": "calc", "by": "opus"}
+{"qno": "4", "skill": "calc", "by": "opus"}
+{"qno": "5", "skill": "calc", "by": "opus"}
+{"qno": "6", "skill": "concept", "by": "opus", "note": "選項多為性質判斷，僅一項需在圖上算匹配數"}
+{"qno": "7", "skill": "concept", "by": "opus"}
+{"qno": "8", "skill": "calc", "by": "opus", "note": "須逐一求解遞迴式"}
+{"qno": "9", "skill": "concept", "by": "opus", "note": "選項多為演算法適用性判斷，部分需算最小權重"}
+{"qno": "10", "skill": "concept", "by": "opus", "note": "選項多為演算法適用性判斷，部分需在圖上實算"}
+{"qno": "14A", "skill": "concept", "by": "opus"}
+{"qno": "14B", "skill": "concept", "by": "opus"}
+{"qno": "14C", "skill": "concept", "by": "opus"}
+{"qno": "14D", "skill": "concept", "by": "opus"}

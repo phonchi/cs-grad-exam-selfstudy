@@ -1,0 +1,41 @@
+{"qno": "1-A", "skill": "concept", "by": "opus"}
+{"qno": "1-B", "skill": "concept", "by": "opus"}
+{"qno": "1-C", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解"}
+{"qno": "1-D", "skill": "calc", "by": "opus", "note": "題幹OCR缺，依詳解為排程平均等待時間計算"}
+{"qno": "2-A", "skill": "trace", "by": "opus", "note": "讀fork迴圈程式求子行程數"}
+{"qno": "2-B", "skill": "concept", "by": "opus"}
+{"qno": "2-C", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解選項為Belady異常的性質判斷"}
+{"qno": "2-D", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解"}
+{"qno": "3-A", "skill": "calc", "by": "opus"}
+{"qno": "3-B", "skill": "calc", "by": "opus"}
+{"qno": "3-C", "skill": "concept", "by": "opus"}
+{"qno": "3-D", "skill": "concept", "by": "opus"}
+{"qno": "4-A", "skill": "concept", "by": "opus"}
+{"qno": "4-B", "skill": "concept", "by": "opus"}
+{"qno": "4-C", "skill": "concept", "by": "opus"}
+{"qno": "4-D", "skill": "concept", "by": "opus"}
+{"qno": "5-A", "skill": "calc", "by": "opus"}
+{"qno": "5-B", "skill": "concept", "by": "opus"}
+{"qno": "5-C", "skill": "concept", "by": "opus"}
+{"qno": "5-D", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "6-A", "skill": "trace", "by": "opus", "note": "讀鏈結串列函式求結果"}
+{"qno": "6-B", "skill": "calc", "by": "opus"}
+{"qno": "6-C", "skill": "calc", "by": "opus"}
+{"qno": "7-A", "skill": "concept", "by": "opus"}
+{"qno": "7-B", "skill": "calc", "by": "opus", "note": "對給定樹執行後序走訪"}
+{"qno": "7-C", "skill": "calc", "by": "opus", "note": "題幹OCR缺，依詳解為逐筆插入堆積"}
+{"qno": "7-D", "skill": "trace", "by": "opus", "note": "讀遞迴函式求輸出"}
+{"qno": "7-E", "skill": "concept", "by": "opus"}
+{"qno": "8-A", "skill": "calc", "by": "opus"}
+{"qno": "8-B", "skill": "concept", "by": "opus"}
+{"qno": "8-C", "skill": "calc", "by": "opus"}
+{"qno": "8-D", "skill": "calc", "by": "opus"}
+{"qno": "9-A", "skill": "calc", "by": "opus"}
+{"qno": "9-B", "skill": "calc", "by": "opus"}
+{"qno": "9-C", "skill": "calc", "by": "opus"}
+{"qno": "9-D", "skill": "concept", "by": "opus"}
+{"qno": "9-E", "skill": "concept", "by": "opus"}
+{"qno": "10-A", "skill": "calc", "by": "opus", "note": "須逐一檢驗度數序列"}
+{"qno": "10-B", "skill": "concept", "by": "opus"}
+{"qno": "10-C", "skill": "concept", "by": "opus", "note": "漸近成長率排序，屬性質比較"}
+{"qno": "10-D", "skill": "concept", "by": "opus"}

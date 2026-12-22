@@ -1,0 +1,15 @@
+{"qno": "1(a)", "skill": "calc", "by": "opus"}
+{"qno": "1(b)", "skill": "concept", "by": "opus"}
+{"qno": "1(c)", "skill": "concept", "by": "opus"}
+{"qno": "1(d)", "skill": "calc", "by": "opus", "note": "選項含由特徵值算跡與行列式", "checked_by": "astra"}
+{"qno": "1(e)", "skill": "calc", "by": "opus", "note": "須檢驗各組矩陣是否線性獨立"}
+{"qno": "1(f)", "skill": "concept", "by": "opus"}
+{"qno": "1(g)", "skill": "concept", "by": "opus"}
+{"qno": "1(h)", "skill": "concept", "by": "opus"}
+{"qno": "1(i)", "skill": "calc", "by": "opus", "note": "須計算積分內積", "checked_by": "astra"}
+{"qno": "1(j)", "skill": "concept", "by": "opus"}
+{"qno": "2(a)", "skill": "concept", "by": "opus"}
+{"qno": "2(b)", "skill": "concept", "by": "opus"}
+{"qno": "5", "skill": "concept", "by": "opus", "note": "多為量詞真值推理"}
+{"qno": "7(a)", "skill": "calc", "by": "opus", "note": "推導計數遞迴關係"}
+{"qno": "7(b)", "skill": "calc", "by": "opus", "note": "求初始條件數值"}

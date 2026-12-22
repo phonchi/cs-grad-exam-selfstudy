@@ -55,6 +55,9 @@ def paper_links(paper, full=False):
     """原卷連結的 HTML。full=True 用在來源表，另外附來源頁；題目旁的出處只放主要連結。"""
     url = web_url(paper.get("source_url"))
     page = web_url(paper.get("source_page"))
+    if paper["school"] == "nycu" or paper.get("public") is False:
+        # 交大全部與清大 110 起：官方不公開，網站只列考點索引，不提供原卷或題目
+        return "官方不公開（只列考點）" if paper.get("status") == "obtained" else "官方不公開、未取得"
     if needs_search(paper):
         if not page:
             raise ValueError(f"{paper['paper_id']} 需要查詢頁卻沒有 source_page")

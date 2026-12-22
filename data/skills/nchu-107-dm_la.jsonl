@@ -1,0 +1,16 @@
+{"qno": "I-2(a)", "skill": "concept", "by": "opus"}
+{"qno": "I-2(b)", "skill": "concept", "by": "opus"}
+{"qno": "I-2(c)", "skill": "concept", "by": "opus"}
+{"qno": "I-2(d)", "skill": "concept", "by": "opus"}
+{"qno": "I-2(e)", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "I-2(f)", "skill": "concept", "by": "opus"}
+{"qno": "I-2(g)", "skill": "calc", "by": "opus", "note": "敘述給定鴿籠最少數值，須實算判斷"}
+{"qno": "I-2(h)", "skill": "concept", "by": "opus"}
+{"qno": "I-2(i)", "skill": "concept", "by": "opus"}
+{"qno": "I-2(j)", "skill": "concept", "by": "opus"}
+{"qno": "II-1(a)", "skill": "proof", "by": "opus", "note": "是非1分，理由或反例4分", "checked_by": "astra"}
+{"qno": "II-1(b)", "skill": "proof", "by": "opus", "note": "是非1分，理由或反例4分", "checked_by": "astra"}
+{"qno": "II-1(c)", "skill": "proof", "by": "opus", "note": "是非1分，理由或反例4分"}
+{"qno": "II-1(d)", "skill": "proof", "by": "opus", "note": "是非1分，理由或反例4分"}
+{"qno": "II-1(e)", "skill": "proof", "by": "opus", "note": "是非1分，理由或反例4分"}
+{"qno": "II-3(b)", "skill": "calc", "by": "opus", "note": "須求特徵空間維度判斷可對角化"}

@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>政大｜考試分析｜資工所考古題衝刺站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(1.3rem, 4vw, 3rem) 0 1.25rem; }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow: visible;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td:nth-child(n+3) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: color-mix(in srgb, var(--accent2) 20%, var(--paper)); }
+.heat[data-level="2"] { background: color-mix(in srgb, var(--accent2) 40%, var(--paper)); }
+.heat[data-level="3"] { background: color-mix(in srgb, var(--accent2) 60%, var(--paper)); }
+.heat[data-level="4"] { background: color-mix(in srgb, var(--accent2) 80%, var(--paper)); color: var(--card); }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
+/* 只有內容真的比容器寬時（由 shared.js 量測後加上 .is-wide）才允許水平捲動 */
+.is-wide { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+mjx-container.is-wide:not([display="true"]) { display: inline-block; max-width: 100%; vertical-align: middle; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.notice { border-left: 3px solid var(--accent); background: var(--card); padding: .4rem .7rem; color: var(--ink); }
+.paper-steps { color: var(--muted); }
+.paper-down { color: var(--accent); font-weight: 700; }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form :is(input, select, textarea) { width: 100%; min-width: 0; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
+
+
+.nav-strip { background: var(--card); border-bottom: 1px solid var(--card-border); }
+.site-nav { gap: .2rem .28rem; padding-block: .35rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.nav-group > span { padding-inline: .6rem .2rem; border-left: 1px solid var(--card-border); color: var(--muted); font-size: .75rem; }
+.nav-group a { white-space: nowrap; }
+.nav-group small { display: block; color: inherit; font-size: .7em; }
+.site-nav .no-exam { opacity: .55; }
+.school-picker { position: relative; flex: 0 0 auto; }
+.school-picker > summary { padding: .45rem 0 .45rem .3rem; }
+#school-count { margin-left: .25rem; color: var(--muted); font-size: .77rem; }
+.school-choices {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 8;
+  width: min(19rem, calc(100vw - 1.65rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .65rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .7rem;
+}
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; }   /* 觸控目標至少 44px */
+.school-choices :is(p, button) { grid-column: 1 / -1; }
+.school-choices p { margin: 0; }
+
+.sprint-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; }
+.sprint-today, .week-card { padding: clamp(.85rem, 2.5vw, 1.35rem); border-radius: 10px; }
+.sprint-today { background: var(--accent2); color: var(--card); }
+.sprint-today :is(a, h2) { color: var(--card); }
+.sprint-today a:hover { text-decoration-thickness: 2px; }
+.sprint-today :focus-visible { outline-color: var(--card); }
+.sprint-grid h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .55rem; }
+.countdown { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+.countdown strong { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--mono); }
+.countdown span { font-size: .87rem; }
+.today-topics { display: grid; gap: .32rem; margin: .4rem 0 0; padding-left: 1.45rem; }
+.topic-subject { font-size: .78rem; margin-right: .42rem; }
+.sprint-actions { margin: .85rem 0 0; }
+.sprint-actions .btn { color: var(--accent2); background: var(--card); }
+.sprint-actions .btn + .btn { color: var(--card); background: transparent; border-color: var(--card); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.week-grid ul, .weekly-guide ul { list-style: none; margin: .45rem 0; padding: 0; }
+.week-grid li { display: flex; gap: .45rem; margin: .3rem 0; }
+.week-grid input { align-self: start; margin: .37rem 0 0; }
+.week-grid .dates { font: 400 .83rem/1.5 var(--mono); color: var(--muted); margin-bottom: .25rem; }
+.week-focus { font-weight: 700; margin-bottom: .25rem; }
+.weekly-guide { font-size: .88rem; }
+.weekly-guide li { margin-bottom: .3rem; }
+.top-table th:first-child { width: 58%; }
+.top-table thead th { white-space: normal; }
+
+.subject-unavailable { padding: .65rem 1rem; color: var(--accent2); font-weight: 700; }
+.unavailable { opacity: .77; }
+.subject-tools { padding-bottom: .75rem; margin-bottom: .75rem; }
+.subject-tools .controls-bar:last-child { margin-bottom: 0; }
+.subject-tools input { width: min(13rem, 52vw); }
+.topic-tier { margin-bottom: 1.45rem; padding-bottom: 1.1rem; }
+.topic-tier h2, .rare-tier > summary { font: 700 1.45rem/1.6 var(--serif); }
+.tier-count { font: 400 .92rem var(--mono); color: var(--muted); margin-left: .25rem; }
+.rare-tier > summary { margin-bottom: .7rem; }
+.rare-tier:not([open]) { margin-bottom: 1rem; }
+.topic > summary { position: relative; padding-left: 1.85rem; display: block; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: '›'; position: absolute; left: .76rem; top: .68rem; }
+.topic[open] > summary::before { transform: rotate(90deg); }
+.topic-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem .75rem; }
+.topic-name { line-height: 1.5; }
+.topic-score, .topic-stats { color: var(--muted); font-size: .81rem; font-weight: 400; }
+.topic-score strong { color: var(--ink); font-weight: 700; }
+.topic-stats { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .42rem; }
+.topic-schools { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+.school-cell { display: inline-flex; flex-direction: column; align-items: center; }
+.school-cell small { font-size: .7rem; }
+.school-cell .heat { padding: .14rem .16rem; min-width: 2.4rem; font-size: .67rem; }
+.topic-content { min-width: 0; }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .8rem; }
+.topic-tabs > .btn { padding: .35rem .6rem; font-size: .88rem; }
+.topic-tabs [aria-selected="true"] { background: var(--accent2); border-color: var(--accent2); color: var(--card); }
+.topic-panel > h4:first-child, .viz-panel > h3:first-child { margin-top: 0; }
+.topic-panel .exercise:first-child { padding-top: 0; }
+.history-index .history-results { list-style: none; padding: 0; }
+.history-results li { border-top: 1px solid var(--card-border); padding: .6rem 0; }
+.history-results li p, .history-results .provenance { margin: 0; }
+.history-results li p { font-weight: 600; margin-bottom: .2rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.controls-bar .review-actions { margin-top: 0; }
+.review-feedback { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
+.wrong-group li { margin-bottom: .4rem; }
+.wrong-group li > span { margin: 0 .5rem; }
+.wrong-empty { display: inline-block; margin-right: .85rem; }
+.quiz-help { margin-bottom: .75rem; }
+.quiz-help ul { margin: .65rem 0 .35rem; padding-left: 1.25rem; }
+.quiz-help p { margin: 0; }
+#skipped-overview { margin-top: 1rem; }
+.skipped-content { padding: .55rem 1rem; }
+.skipped-questions { list-style: none; margin: 0; padding: 0; }
+.skipped-questions li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .4rem; }
+.papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
+.pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
+.pipeline-table td { font-family: var(--mono); }
+.pipeline-table td:first-child { min-width: 9rem; }
+.sim-form > .full { grid-column: 1 / -1; }
+.subnet-table td { font-family: var(--mono); }
+
+@media (max-width: 599px) {
+  .masthead-inner { min-height: 2.75rem; gap: .3rem .5rem; }
+  .site-title { white-space: normal; font-size: .89rem; }
+  .school-picker summary { font-size: .8rem; }
+  .nav-strip { position: sticky; top: 0; z-index: 4; }
+  .site-nav { flex-wrap: nowrap; gap: .2rem; padding: .35rem .18rem; scrollbar-width: thin; white-space: nowrap; }
+  .site-nav.is-wide { scrollbar-width: none; }
+  .nav-group { flex-wrap: nowrap; }
+  .site-nav a { font-size: .79rem; padding: .48rem .38rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .page-head { padding: 1rem 0 .8rem; }
+  [id] { scroll-margin-top: 4.4rem; }
+  .sprint-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .sprint-today h2 { margin: 0; }
+  .sprint-actions { margin-top: .4rem; }
+  .top-table :is(th, td), .papers-table :is(th, td) { padding-inline: .3rem; font-size: .81rem; }
+  .topic-heading { grid-template-columns: minmax(0, 1fr); }
+  .topic:not([open]) .topic-stats { display: none; }
+  .topic-schools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  .school-cell .heat { min-width: 0; width: 100%; }
+  .topic-tabs > .btn { padding-inline: .45rem; }
+  .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
+}
+
+/* 各校總覽與分析 */
+.school-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.school-overview-card, .school-chart, .school-hero {
+  min-width: 0;
+  padding: clamp(.9rem, 2vw, 1.4rem);
+}
+.school-overview-card h2, .school-chart h3 { margin-top: 0; }
+.school-overview-card .btn { margin-top: .5rem; }
+.school-switch { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.school-switch [aria-current="page"] { color: var(--card); background: var(--accent2); }
+.school-switch a, .school-overview-card a.btn, .school-details > summary,
+body[class*="page-school-"] .toc a, #year-filter { min-height: 44px; }
+.school-hero { margin: 0 0 2rem; }
+.school-hero > strong { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.4 var(--serif); color: var(--accent2); }
+.school-hero > span { display: block; color: var(--muted); margin-bottom: .6rem; }
+.school-chart { margin-bottom: .8rem; }
+.school-stack { width: 100%; display: flex; overflow: hidden; height: 1.6rem; background: var(--paper); border-radius: 5px; }
+.stack-piece { flex: 0 0 auto; border-right: 1px solid var(--card); }
+.tone-0 { background: var(--accent2); }
+.tone-1 { background: var(--accent3); }
+.tone-2 { background: var(--accent); }
+.tone-3 { background: color-mix(in srgb, var(--accent2) 58%, var(--card)); }
+.tone-4 { background: color-mix(in srgb, var(--accent3) 58%, var(--card)); }
+.tone-5 { background: color-mix(in srgb, var(--accent) 58%, var(--card)); }
+.tone-6 { background: var(--muted); }
+.tone-7 { background: repeating-linear-gradient(135deg, var(--accent2) 0 3px, var(--card) 3px 6px); }
+.tone-8 { background: repeating-linear-gradient(135deg, var(--accent3) 0 3px, var(--card) 3px 6px); }
+.stack-legend { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .32rem 1rem; }
+.stack-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: center; gap: .45rem; font-size: .86rem; }
+.stack-swatch { width: 12px; height: 12px; border-radius: 2px; }
+.stack-legend li > :last-child { color: var(--muted); text-align: right; }
+.school-bars { list-style: none; padding: 0; margin: .7rem 0 1rem; display: grid; gap: .65rem; }
+.school-bars li { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: .25rem .75rem; align-items: center; }
+.school-bars li > div:first-child { grid-row: span 2; }
+.school-bars small { display: block; color: var(--muted); }
+.school-bar-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto); align-items: center; gap: .55rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.school-bar-track { display: block; background: var(--card-border); height: .75rem; border-radius: 4px; overflow: hidden; }
+.school-bar-fill { display: block; height: 100%; background: var(--accent2); }
+.school-bar-fill.peer { background: var(--accent3); }
+.school-details-body { min-width: 0; padding: .65rem .9rem; }
+.claim-summary { display: block; color: var(--muted); font-size: .85rem; margin: .3rem 0; }
+.school-dots { min-width: 40rem; }
+.school-dots td:not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .3rem; }
+.trend-dot { display: inline-block; font-size: 1.05rem; font-weight: 700; }
+.trend-dot.hit { color: var(--accent2); }
+.trend-dot.miss, .trend-dot.no_slot { color: var(--muted); }
+.trend-dot.missing { color: var(--accent); }
+.school-metrics { display: grid; grid-template-columns: 1fr auto; gap: .35rem .75rem; margin: .5rem 0 0; }
+.school-metrics dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflow-x: auto; }
+.page-schools #overview-heatmap .heat-table { min-width: 35rem; }
+@media (max-width: 599px) {
+  .school-switch { gap: .35rem; }
+  .school-bars li { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .school-bars li > div:first-child { grid-row: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+}
+.page-schools .toc a, .school-details-body a,
+.school-card-grid h3 a { min-height: 44px; display: inline-flex; align-items: center; }
+.page-schools .site-nav a, body[class*="page-school-"] .site-nav a {
+  display: flex; flex-direction: column; justify-content: center; min-height: 44px;
+}
+.school-template-content .school-chart { margin-block: .65rem; }
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {ignoreHtmlClass: 'lazy-math'},
+      startup: {typeset: false}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-school-nccu">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">資工所考古題衝刺站</a>
+      <details class="school-picker" id="school-picker">
+        <summary>我的學校 <span id="school-count">全部</span></summary>
+        <div class="school-choices" role="group" aria-label="選擇目標學校">
+          <label><input type="checkbox" value="ccu">中正</label><label><input type="checkbox" value="nccu">政大</label><label><input type="checkbox" value="nchu">中興</label><label><input type="checkbox" value="ncu">中央</label><label><input type="checkbox" value="nsysu">中山</label><label><input type="checkbox" value="ntnu">臺師大</label><label><input type="checkbox" value="ntu">臺大</label><label><input type="checkbox" value="ntut">北科</label>
+          <p class="small muted">未勾選時顯示全部學校</p>
+          <button type="button" class="btn" id="schools-reset">清除選擇</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html" aria-current="page">各校</a><a href="quiz.html">自測</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+  </div>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>政大｜考試分析</h1>
+
+    </header>
+<nav class="toc" aria-label="本頁導覽"><a href="#structure">考試結構</a><a href="#style">出題風格</a><a href="#distribution">考點分布</a><a href="#templates">常態與重現題型</a><a href="#trend">趨勢解讀</a><a href="#traps">陷阱與答題慣例</a><a href="#priority">準備優先序</a><a href="#strategy">作答策略</a><a href="#similar">相似學校</a></nav>
+<nav class="school-switch" aria-label="各校切換"><a class="btn" href="schools.html#nccu">← 返回總覽</a><a class="btn" href="school-ccu.html">中正</a><a class="btn" href="school-nccu.html" aria-current="page">政大</a><a class="btn" href="school-nchu.html">中興</a><a class="btn" href="school-ncu.html">中央</a><a class="btn" href="school-nsysu.html">中山</a><a class="btn" href="school-ntnu.html">臺師大</a><a class="btn" href="school-ntu.html">臺大</a><a class="btn" href="school-ntut.html">北科</a></nav><div class="school-hero info-card"><strong>106–115 學年</strong><span>樣本充足 · 30 卷</span><div class="markdown"><ul>
+<li><p><strong>先練分頁與同步</strong>，因為記憶體配置命中 10/10 考次，號誌、互斥鎖、監視器與經典同步問題這一類也有 8/10，可先手算位址與有效存取時間，再讀程式判斷互斥與等待條件。</p></li>
+<li><p><strong>把數學的計算結果拆開核對</strong>，因為矩陣分解題組分問各因子，遞迴題組分問各係數，條件機率題組分問分子與分母，可先練完整計算，再練只求指定部分。</p></li>
+<li><p><strong>練習依時間界設計演算法</strong>，題目會限制執行成本，練習時先依輸入規模選資料結構，再寫出操作、虛擬碼和成本分析。</p></li>
+</ul></div></div><section id="structure"><h2>考試結構</h2><div class="table-scroll" tabindex="0" role="region" aria-label="各學年卷別"><table class="cmp-table "><thead><tr><th scope="col">學年</th><th scope="col">卷別</th><th scope="col">取得狀況</th><th scope="col">時間</th><th scope="col">題數</th><th scope="col">配分</th><th scope="col">來源</th></tr></thead><tbody><tr><td>106</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>18</td><td>100 分<small>4 分 × 1、5 分 × 14、6 分 × 1、10 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>106</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>17</td><td>100 分<small>4 分 × 1、5 分 × 12、6 分 × 1、10 分 × 3</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>106</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>11</td><td>100 分<small>2 分 × 1、5 分 × 2、8 分 × 1、10 分 × 5、15 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>107</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>17</td><td>100 分<small>4 分 × 5、5 分 × 8、8 分 × 1、10 分 × 2、12 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>107</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>23</td><td>100 分<small>1 分 × 1、2 分 × 12、5 分 × 5、10 分 × 5</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>107</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>13</td><td>100 分<small>5 分 × 7、10 分 × 5、15 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>108</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>23</td><td>100 分<small>3 分 × 15、4 分 × 5、10 分 × 2、15 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>108</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>18</td><td>100 分<small>2 分 × 2、3 分 × 2、5 分 × 6、6 分 × 2、7 分 × 4、10 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>108</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>9</td><td>100 分<small>10 分 × 7、15 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>109</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>25</td><td>100 分<small>3 分 × 18、4 分 × 1、5 分 × 1、6 分 × 3、9 分 × 1、10 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>109</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>15</td><td>100 分<small>5 分 × 10、10 分 × 5</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>109</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>8</td><td>100 分<small>5 分 × 4、20 分 × 4</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>110</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>28</td><td>92 分<small>3 分 × 24、5 分 × 4</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>110</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>30</td><td>100 分<small>3 分 × 25、4 分 × 2、5 分 × 1、6 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>110</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>11</td><td>100 分<small>5 分 × 6、10 分 × 1、15 分 × 4</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>111</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>19</td><td>100 分<small>4 分 × 10、5 分 × 6、10 分 × 3</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>111</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>18</td><td>100 分<small>4 分 × 3、5 分 × 10、6 分 × 3、10 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>111</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>7</td><td>100 分<small>10 分 × 4、15 分 × 1、20 分 × 1、25 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>112</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>35</td><td>100 分<small>2.5 分 × 10、3 分 × 25</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>112</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>22</td><td>88 分<small>4 分 × 22</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>112</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>18</td><td>100 分<small>5 分 × 16、10 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>113</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>35</td><td>100 分<small>2.5 分 × 10、3 分 × 25</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>113</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>25</td><td>100 分<small>4 分 × 25</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>113</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>17</td><td>100 分<small>4 分 × 10、5 分 × 3、10 分 × 3、15 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>114</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>40</td><td>100 分<small>2.5 分 × 40</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>114</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>21</td><td>100 分<small>3 分 × 14、6 分 × 2、7 分 × 1、8 分 × 1、10 分 × 2、11 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>114</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>21</td><td>100 分<small>4 分 × 15、5 分 × 4、10 分 × 2</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>115</td><td>作業系統</td><td>已取得</td><td>未載明</td><td>40</td><td>100 分<small>2.5 分 × 40</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>115</td><td>計算機數學</td><td>已取得</td><td>未載明</td><td>25</td><td>100 分<small>4 分 × 25</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></td></tr><tr><td>115</td><td>資料結構及演算法</td><td>已取得</td><td>未載明</td><td>19</td><td>100 分<small>5 分 × 18、10 分 × 1</small></td><td><a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></td></tr></tbody></table></div><h3>卷面計分規則</h3><details class="reading school-details"><summary>115 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="115 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>全卷（題號 1–40）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>計算機數學</td><td>全卷（題號 1–25）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>資料結構及演算法</td><td>未載明（題號 1–10）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>資料結構及演算法</td><td>未載明（題號 11(a)–13(c)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>114 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="114 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>全卷（題號 1–40）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>計算機數學</td><td>第一部分、單選題（題號 1–14）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>第二部分、計算題（題號 15(a)–19）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>資料結構及演算法</td><td>未載明（題號 1–15）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>資料結構及演算法</td><td>未載明（題號 16(1)–17(3)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>113 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="113 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>Part A（題號 1–10）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>作業系統</td><td>Part B（題號 11–35）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>計算機數學</td><td>全卷（題號 1–25）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>資料結構及演算法</td><td>全卷（題號 1–15C）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>112 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="112 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>Part A（題號 1–10）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>作業系統</td><td>Part B（題號 11–35）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>計算機數學</td><td>單選題（題號 1–25）</td><td>逐題計分</td><td>未在答案卡作答不予計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>資料結構及演算法</td><td>1（題號 1(1)–1(12)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>資料結構及演算法</td><td>未載明（題號 2(1)–3(3)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>111 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="111 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>全卷（題號 1(1)–6）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>全卷（題號 1–12(d)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>資料結構及演算法</td><td>全卷（題號 1–7）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>110 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="110 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>Single choice（題號 1(1)–1(25)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>作業系統</td><td>未載明（題號 2–4(3)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>選擇題（題號 1–25）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>答案卡</td></tr><tr><td>計算機數學</td><td>簡答題（題號 26–28(c)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>資料結構及演算法</td><td>全卷（題號 1(a)–8(b)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>109 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="109 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>全卷（題號 1(1)–7）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>全卷（題號 1–9(d)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>資料結構及演算法</td><td>全卷（題號 1.1–5）</td><td>未載明</td><td>作答於試題上不予計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>108 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="108 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>單選題（題號 1(1)–1(15)）</td><td>逐題計分</td><td>作答於試題上不予計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>作業系統</td><td>未載明（題號 2–5）</td><td>未載明</td><td>作答於試題上不予計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>全卷（題號 1–11(c)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>資料結構及演算法</td><td>全卷（題號 1–9）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>107 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="107 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>全卷（題號 1(1–3)–8(3)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>單選題（題號 1–5）</td><td>逐題計分</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>未載明（題號 6–II-4）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>資料結構及演算法</td><td>全卷（題號 1–10(b)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>106 學年</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="106 學年計分規則"><table class="cmp-table "><thead><tr><th scope="col">卷別</th><th scope="col">段落</th><th scope="col">計分</th><th scope="col">倒扣</th><th scope="col">扣分單位</th><th scope="col">下限</th><th scope="col">未作答</th><th scope="col">計算機</th><th scope="col">作答媒介</th></tr></thead><tbody><tr><td>作業系統</td><td>全卷（題號 1(a)–5(c)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>計算機數學</td><td>全卷（題號 1(a)–8(b)）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr><tr><td>資料結構及演算法</td><td>全卷（題號 1–8）</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td><td>未載明</td></tr></tbody></table></div></div></details></section><section id="style"><h2>出題風格</h2><div class="info-card school-chart"><h3>作答形式（配分占比）</h3><div class="school-stack" role="img" aria-label="單選 41.2%，377 題、多選 0.3%，2 題、是非 1.2%，10 題、填充 0.2%，1 題、簡答 16.0%，82 題、計算 20.8%，93 題、證明 5.1%，25 題、程式 5.0%，12 題、設計 10.3%，26 題"><span class="stack-piece tone-0" style="width:41.174497%" title="單選 41.2%"></span><span class="stack-piece tone-1" style="width:0.302013%" title="多選 0.3%"></span><span class="stack-piece tone-2" style="width:1.174497%" title="是非 1.2%"></span><span class="stack-piece tone-3" style="width:0.167785%" title="填充 0.2%"></span><span class="stack-piece tone-4" style="width:15.973154%" title="簡答 16.0%"></span><span class="stack-piece tone-5" style="width:20.838926%" title="計算 20.8%"></span><span class="stack-piece tone-6" style="width:5.067114%" title="證明 5.1%"></span><span class="stack-piece tone-7" style="width:4.966443%" title="程式 5.0%"></span><span class="stack-piece tone-8" style="width:10.335570%" title="設計 10.3%"></span></div><ul class="stack-legend"><li><span class="stack-swatch tone-0"></span><span>單選</span><strong>41.2%</strong><span>377 題</span></li><li><span class="stack-swatch tone-1"></span><span>多選</span><strong>0.3%</strong><span>2 題</span></li><li><span class="stack-swatch tone-2"></span><span>是非</span><strong>1.2%</strong><span>10 題</span></li><li><span class="stack-swatch tone-3"></span><span>填充</span><strong>0.2%</strong><span>1 題</span></li><li><span class="stack-swatch tone-4"></span><span>簡答</span><strong>16.0%</strong><span>82 題</span></li><li><span class="stack-swatch tone-5"></span><span>計算</span><strong>20.8%</strong><span>93 題</span></li><li><span class="stack-swatch tone-6"></span><span>證明</span><strong>5.1%</strong><span>25 題</span></li><li><span class="stack-swatch tone-7"></span><span>程式</span><strong>5.0%</strong><span>12 題</span></li><li><span class="stack-swatch tone-8"></span><span>設計</span><strong>10.3%</strong><span>26 題</span></li></ul></div><div class="info-card school-chart"><h3>能力比重（配分占比）</h3><div class="school-stack" role="img" aria-label="計算 35.2%，206 題、觀念 42.0%，342 題、證明 6.8%，37 題、讀程式 0.2%，2 題、寫程式 5.1%，13 題、設計 10.7%，28 題"><span class="stack-piece tone-0" style="width:35.151007%" title="計算 35.2%"></span><span class="stack-piece tone-1" style="width:41.996644%" title="觀念 42.0%"></span><span class="stack-piece tone-2" style="width:6.812081%" title="證明 6.8%"></span><span class="stack-piece tone-3" style="width:0.234899%" title="讀程式 0.2%"></span><span class="stack-piece tone-4" style="width:5.134228%" title="寫程式 5.1%"></span><span class="stack-piece tone-5" style="width:10.671141%" title="設計 10.7%"></span></div><ul class="stack-legend"><li><span class="stack-swatch tone-0"></span><span>計算</span><strong>35.2%</strong><span>206 題</span></li><li><span class="stack-swatch tone-1"></span><span>觀念</span><strong>42.0%</strong><span>342 題</span></li><li><span class="stack-swatch tone-2"></span><span>證明</span><strong>6.8%</strong><span>37 題</span></li><li><span class="stack-swatch tone-3"></span><span>讀程式</span><strong>0.2%</strong><span>2 題</span></li><li><span class="stack-swatch tone-4"></span><span>寫程式</span><strong>5.1%</strong><span>13 題</span></li><li><span class="stack-swatch tone-5"></span><span>設計</span><strong>10.7%</strong><span>28 題</span></li></ul></div><div class="markdown"><ul>
+<li><p>計算機數學、資料結構及演算法、作業系統的題幹主要用英文，科名、繳卷和作答位置等行政指示多用中文，題內偶有中文提示。練習直接讀英文量詞及時間界。<span class="claim-summary">查過 10 個學年，10 個學年命中（106、107、108、109、110、111、112、113、114、115）· 共 30 卷 · 反例 0 卷</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>106 學年 · 題號 1(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>106 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>106 學年 · 題號 1(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 1(1–3) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 1.1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 1(a) · <a href="algo.html#q-algo.analysis.asymp-2">代表題</a></li><li>110 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>作業系統早期有問答與計算，近期則見全卷單選、選出最佳答案的要求。名詞定義和數量換算都要練。<span class="claim-summary">查過 10 個學年，4 個學年命中（112、113、114、115）· 共 4 卷 · 反例 6 卷</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>112 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>計算機數學有共用題幹的單選題組，把矩陣分解因子、遞迴閉式係數、模反元素的分段數值和條件機率的分子分母分開問。逐題確認所求量。<span class="claim-summary">查過 10 個學年，3 個學年命中（112、113、115）· 共 24 題 · 反例 11 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>112 學年 · 題號 10 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 17 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 18 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 19 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 20 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 21 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 22 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 8 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 9 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 13 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 14 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 15 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 21 · <a href="prob.html#q-prob.event.conditional-2">代表題</a></li><li>113 學年 · 題號 22 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 10 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 14 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 15 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 19 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 20 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 21 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 8 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 9 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>資演設計題會先給時間限制，再要求達成指定結果的演算法，或修改資料結構及操作以維持時間界。練習說明各操作的成本。<span class="claim-summary">查過 10 個學年，6 個學年命中（106、107、108、109、110、114）· 共 14 題 · 反例 13 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>106 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>106 學年 · 題號 3 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>106 學年 · 題號 5 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 5 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 6 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 7 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 3 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 2 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 7 · <a href="algo.html#q-algo.graph.traversal-2">代表題</a></li><li>114 學年 · 題號 17(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 17(2) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 17(3) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+</ul></div></section><section id="distribution"><h2>考點分布</h2><p class="small muted">藍｜本校配分　綠｜本站各校平均</p><ul class="school-bars"><li><div><strong>資料結構</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:16.291946%"></span></span><span>16.3%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:12.851007%"></span></span><span>12.9%</span></div></li><li><div><strong>演算法</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:19.312081%"></span></span><span>19.3%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:13.411283%"></span></span><span>13.4%</span></div></li><li><div><strong>計算機組織</strong><small>0 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:2.647651%"></span></span><span>2.6%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:16.980711%"></span></span><span>17.0%</span></div></li><li><div><strong>作業系統</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:29.114094%"></span></span><span>29.1%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:16.553324%"></span></span><span>16.6%</span></div></li><li><div><strong>離散數學</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:15.372483%"></span></span><span>15.4%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:16.963293%"></span></span><span>17.0%</span></div></li><li><div><strong>線性代數</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:12.751678%"></span></span><span>12.8%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:12.744877%"></span></span><span>12.7%</span></div></li><li><div><strong>程式設計</strong><small>1 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:0.335570%"></span></span><span>0.3%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:7.743183%"></span></span><span>7.7%</span></div></li><li><div><strong>計算機網路</strong><small>1 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:0.251678%"></span></span><span>0.3%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:1.312776%"></span></span><span>1.3%</span></div></li><li><div><strong>資訊安全</strong><small>3 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:1.674497%"></span></span><span>1.7%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:0.968913%"></span></span><span>1.0%</span></div></li><li><div><strong>機率</strong><small>6 考次 · 偏少</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:2.248322%"></span></span><span>2.2%</span></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill peer" style="width:0.470633%"></span></span><span>0.5%</span></div></li></ul><h3>偏高</h3><div class="table-scroll" tabindex="0" role="region" aria-label="偏高"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">本校命中／考次</th><th scope="col">本站其他校比例</th><th scope="col">差距</th></tr></thead><tbody><tr><td>虛擬化、容器與隔離機制</td><td>7/10</td><td>15.7%</td><td>+54.3 個百分點</td></tr><tr><td>號誌、互斥鎖、監視器與經典同步問題</td><td>8/10</td><td>30.0%</td><td>+50.0 個百分點</td></tr><tr><td>SSD（FTL、TRIM、寫入放大、磨耗平均）</td><td>5/10</td><td>2.9%</td><td>+47.1 個百分點</td></tr><tr><td>OS 結構、系統呼叫、雙模式、中斷</td><td>9/10</td><td>44.3%</td><td>+45.7 個百分點</td></tr></tbody></table></div><details class="reading school-details"><summary>其餘 8 項</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="偏高"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">本校命中／考次</th><th scope="col">本站其他校比例</th><th scope="col">差距</th></tr></thead><tbody><tr><td>需求分頁、缺頁處理、有效存取時間、工作集與 thrashing</td><td>9/10</td><td>50.0%</td><td>+40.0 個百分點</td></tr><tr><td>特徵值與特徵向量</td><td>8/10</td><td>44.0%</td><td>+36.0 個百分點</td></tr><tr><td>I/O、匯流排、中斷、DMA、儲存裝置</td><td>6/10<small>跨卷出題，本頁自算分母</small></td><td>24.3%</td><td>+35.7 個百分點</td></tr><tr><td>開機流程（韌體、bootloader、核心初始化）</td><td>4/10</td><td>4.3%</td><td>+35.7 個百分點</td></tr><tr><td>連續配置、分段、分頁、分頁表結構</td><td>10/10</td><td>64.3%</td><td>+35.7 個百分點</td></tr><tr><td>整除、同餘、GCD、模反元素、中國餘數定理</td><td>9/10</td><td>55.6%</td><td>+34.4 個百分點</td></tr><tr><td>分散式系統、交易並行控制與分散式檔案系統</td><td>4/10</td><td>5.7%</td><td>+34.3 個百分點</td></tr><tr><td>保護、存取控制與安全</td><td>5/10</td><td>15.7%</td><td>+34.3 個百分點</td></tr></tbody></table></div></div></details><h3>偏低</h3><div class="table-scroll" tabindex="0" role="region" aria-label="偏低"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">本校命中／考次</th><th scope="col">本站其他校比例</th><th scope="col">差距</th></tr></thead><tbody><tr><td>管線化與危障（資料、控制、結構）、forwarding、stall</td><td>0/10<small>跨卷出題，本頁自算分母</small></td><td>81.4%</td><td>-81.4 個百分點</td></tr><tr><td>快取基本（映射方式、位址切分、命中率、AMAT、寫入策略、替換）</td><td>0/10<small>跨卷出題，本頁自算分母</small></td><td>75.7%</td><td>-75.7 個百分點</td></tr><tr><td>效能指標（CPI、MIPS、執行時間）與 Amdahl 定律</td><td>2/10<small>跨卷出題，本頁自算分母</small></td><td>62.9%</td><td>-42.9 個百分點</td></tr><tr><td>向量空間、子空間、基底與維度</td><td>1/10</td><td>50.0%</td><td>-40.0 個百分點</td></tr></tbody></table></div><details class="reading school-details"><summary>其餘 2 項</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="偏低"><table class="cmp-table "><thead><tr><th scope="col">考點</th><th scope="col">本校命中／考次</th><th scope="col">本站其他校比例</th><th scope="col">差距</th></tr></thead><tbody><tr><td>堆疊與運算式轉換（中序／前序／後序）</td><td>2/10</td><td>54.4%</td><td>-34.4 個百分點</td></tr><tr><td>高斯消去、列梯形式、解的存在與唯一</td><td>2/10</td><td>46.0%</td><td>-26.0 個百分點</td></tr></tbody></table></div></div></details><h3>跨卷出題</h3><p>以下科目未獨立列於卷面考科，配分來自其他考卷。</p><details class="reading school-details"><summary>計算機組織</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="計算機組織"><table class="cmp-table "><thead><tr><th scope="col">學年</th><th scope="col">配分</th><th scope="col">命中考點</th></tr></thead><tbody><tr><td>106</td><td>5 分</td><td>硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）</td></tr><tr><td>107</td><td>5 分</td><td>硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）</td></tr><tr><td>108</td><td>3 分</td><td>硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）</td></tr><tr><td>109</td><td>16 分</td><td>硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）、I/O、匯流排、中斷、DMA、儲存裝置</td></tr><tr><td>110</td><td>14 分</td><td>硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）、I/O、匯流排、中斷、DMA、儲存裝置</td></tr><tr><td>111</td><td>13.8 分</td><td>硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）、I/O、匯流排、中斷、DMA、儲存裝置</td></tr><tr><td>112</td><td>2.5 分</td><td>硬體位址轉譯（TLB、頁表走訪、VIPT、ASID）</td></tr><tr><td>113</td><td>11.1 分</td><td>I/O、匯流排、中斷、DMA、儲存裝置、GPU、SIMD/SIMT 與 GPU 記憶體</td></tr><tr><td>114</td><td>5 分</td><td>效能指標（CPI、MIPS、執行時間）與 Amdahl 定律、I/O、匯流排、中斷、DMA、儲存裝置</td></tr><tr><td>115</td><td>3.5 分</td><td>效能指標（CPI、MIPS、執行時間）與 Amdahl 定律、I/O、匯流排、中斷、DMA、儲存裝置</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>計算機網路</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="計算機網路"><table class="cmp-table "><thead><tr><th scope="col">學年</th><th scope="col">配分</th><th scope="col">命中考點</th></tr></thead><tbody><tr><td>106</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>107</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>108</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>109</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>110</td><td>5 分</td><td>計算機網路其他</td></tr><tr><td>111</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>112</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>113</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>114</td><td>2.5 分</td><td>傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）</td></tr><tr><td>115</td><td>收錄卷未見</td><td>收錄卷未見</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>機率</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="機率"><table class="cmp-table "><thead><tr><th scope="col">學年</th><th scope="col">配分</th><th scope="col">命中考點</th></tr></thead><tbody><tr><td>106</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>107</td><td>5 分</td><td>條件機率、全機率公式與貝氏定理</td></tr><tr><td>108</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>109</td><td>20 分</td><td>樣本空間、事件機率、互斥與獨立、條件機率、全機率公式與貝氏定理、機率上界（馬可夫、柴比雪夫不等式）</td></tr><tr><td>110</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>111</td><td>15 分</td><td>條件機率、全機率公式與貝氏定理、期望值與變異數（指示變數、隨機變數之和）</td></tr><tr><td>112</td><td>8 分</td><td>條件機率、全機率公式與貝氏定理</td></tr><tr><td>113</td><td>8 分</td><td>條件機率、全機率公式與貝氏定理</td></tr><tr><td>114</td><td>3 分</td><td>隨機變數與機率分布（離散、連續、幾何分布）</td></tr><tr><td>115</td><td>8 分</td><td>條件機率、全機率公式與貝氏定理</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>程式設計</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="程式設計"><table class="cmp-table "><thead><tr><th scope="col">學年</th><th scope="col">配分</th><th scope="col">命中考點</th></tr></thead><tbody><tr><td>106</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>107</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>108</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>109</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>110</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>111</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>112</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>113</td><td>10 分</td><td>分支、迴圈與基本程式撰寫</td></tr><tr><td>114</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>115</td><td>收錄卷未見</td><td>收錄卷未見</td></tr></tbody></table></div></div></details><details class="reading school-details"><summary>資訊安全</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="資訊安全"><table class="cmp-table "><thead><tr><th scope="col">學年</th><th scope="col">配分</th><th scope="col">命中考點</th></tr></thead><tbody><tr><td>106</td><td>10 分</td><td>金鑰交換、憑證與安全通訊（PKI、TLS、IPsec）</td></tr><tr><td>107</td><td>10 分</td><td>身分驗證與存取決策（多因子驗證、密碼鹽值、零信任）、實作弱點與防護（緩衝區溢位、旁通道、位址空間配置隨機化）</td></tr><tr><td>108</td><td>21.9 分</td><td>公開金鑰加密（RSA、金鑰生成、加解密）、常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）</td></tr><tr><td>109</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>110</td><td>3 分</td><td>常見攻擊、惡意程式與防護（阻斷服務、中間人、重送、社交工程）</td></tr><tr><td>111</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>112</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>113</td><td>收錄卷未見</td><td>收錄卷未見</td></tr><tr><td>114</td><td>2.5 分</td><td>對稱式加密（古典密碼、AES）</td></tr><tr><td>115</td><td>2.5 分</td><td>對稱式加密（古典密碼、AES）</td></tr></tbody></table></div></div></details></section><section id="templates"><h2>常態與重現題型</h2><div class="school-template-content"><article class="info-card school-chart"><strong>重現題型 3/10 考次</strong><div class="markdown"><h4>最小生成樹構造</h4>
+<p>給加權圖或權重矩陣，按指定的 Prim 或 Kruskal 選邊構造最小生成樹，交出樹邊、選邊順序或鄰接矩陣。練 Prim 時列候選邊，練 Kruskal 時記連通分量與成環條件。<span class="claim-summary">3/10 考次（108、111、115）· 共 4 題 · 反例 6 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>108 學年 · 題號 5(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 6 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 11(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article><article class="info-card school-chart"><strong>常態題型 6/10 考次</strong><div class="markdown"><h4>遞迴式與漸近時間界</h4>
+<p>給搬移規則、遞迴程式、成本式或分治排序條件，依子問題規模與本層額外工作建式或分析遞迴。按題意列式、選式或給成長階，題目要求時再附初值或推導。練習遞迴樹、代換法，並遵照題設解法限制。<span class="claim-summary">6/10 考次（106、108、111、112、113、115）· 共 13 題 · 反例 18 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>106 學年 · 題號 1(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>106 學年 · 題號 1(b) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>106 學年 · 題號 1(c) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>106 學年 · 題號 2 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 5 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(4) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(5) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 11 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 10 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 5 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article><article class="info-card school-chart"><strong>常態題型 7/10 考次</strong><div class="markdown"><h4>分頁容量與位址長度</h4>
+<p>給分頁位址欄位、頁大小、實體容量或頁框數，依位元分配及容量比換算虛擬頁數、實體框數、位址長度或單層頁表項數。先寫單位與所求量，再算數值或判斷真偽。<span class="claim-summary">7/10 考次（106、107、108、109、111、112、113）· 共 9 題 · 反例 3 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>106 學年 · 題號 2(c) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 6(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1(12) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 2 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 5 · <a href="os.html#q-os.memory.alloc-1">代表題</a></li><li>112 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 19 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 25 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 34 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article><article class="info-card school-chart"><strong>重現題型 4/10 考次</strong><div class="markdown"><h4>TLB 與有效存取時間</h4>
+<p>給位址轉譯快取（TLB）查找及記憶體延遲，依頁表層數分別計算命中與未命中的成本，再以機率加權。練習算有效存取時間、反推命中率門檻或判斷能否達到時間要求。<span class="claim-summary">4/10 考次（107、108、110、113）· 共 4 題 · 反例 6 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>107 學年 · 題號 6(2) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1(14) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 3 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 34 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article><article class="info-card school-chart"><strong>常態題型 7/10 考次</strong><div class="markdown"><h4>常係數線性遞迴</h4>
+<p>給遞迴關係與初值，自行求閉式或利用題給解形決定常數，最後寫出通項、選出指定係數或求係數和的餘數。分辨重根及非齊次項，若只問個別係數可先代初值。<span class="claim-summary">7/10 考次（107、109、110、111、112、113、115）· 共 15 題 · 反例 14 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>107 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 8 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 5 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 17 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 8 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 17 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 18 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 13 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 14 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 15 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 19 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 20 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 21 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article><article class="info-card school-chart"><strong>重現題型 3/10 考次</strong><div class="markdown"><h4>奇異值分解（SVD）</h4>
+<p>給具體矩陣及分解等式，求解或核對奇異值與對應向量，選出指定因子或交出分解。練習從轉置乘原矩陣求特徵對，或核對候選因子的尺寸、正交性與乘積，留意轉置約定。<span class="claim-summary">3/10 考次（112、114、115）· 共 7 題 · 反例 10 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>112 學年 · 題號 10 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 8 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 9 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 10 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 8 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 9 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article><article class="info-card school-chart"><strong>重現題型 5/10 考次</strong><div class="markdown"><h4>反轉條件機率</h4>
+<p>給先驗機率與條件機率，有時先由分類件數估計先驗，再用聯合機率及邊際機率求後驗。練習畫樹狀圖或做聯合機率表，交出機率值或運算式，分題選分子分母時依題目與選項作答。<span class="claim-summary">5/10 考次（107、109、112、113、115）· 共 8 題 · 反例 3 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>107 學年 · 題號 7 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 3(b) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 21 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 22 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 21 · <a href="prob.html#q-prob.event.conditional-2">代表題</a></li><li>113 學年 · 題號 22 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 14 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 15 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article><article class="info-card school-chart"><strong>重現題型 3/10 考次</strong><div class="markdown"><h4>受限函數計數</h4>
+<p>給有限集合及單射、滿射、指定像集大小或局部像集與禁用值限制，依可用值及覆蓋條件計算函數數量。練習先確認定義域與陪域，再列直接乘法或排容的計數式，逐題確認限制。<span class="claim-summary">3/10 考次（113、114、115）· 共 7 題 · 反例 8 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>113 學年 · 題號 18 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 19 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 20 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 6 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 17 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 18 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></div></article></div></section><section id="trend"><h2>趨勢解讀</h2><p class="small muted">● 命中　○ 未命中　— 無考次　× 缺卷</p><div class="table-scroll" tabindex="0" role="region" aria-label="考點十年點陣"><table class="cmp-table school-dots"><thead><tr><th scope="col">考點</th><th scope="col">106</th><th scope="col">107</th><th scope="col">108</th><th scope="col">109</th><th scope="col">110</th><th scope="col">111</th><th scope="col">112</th><th scope="col">113</th><th scope="col">114</th><th scope="col">115</th><th scope="col">次數差</th></tr></thead><tbody><tr><td>奇異值分解與擬反矩陣</td><td><span class="trend-dot miss" title="106：未命中" aria-label="106：未命中">○</span></td><td><span class="trend-dot miss" title="107：未命中" aria-label="107：未命中">○</span></td><td><span class="trend-dot miss" title="108：未命中" aria-label="108：未命中">○</span></td><td><span class="trend-dot miss" title="109：未命中" aria-label="109：未命中">○</span></td><td><span class="trend-dot miss" title="110：未命中" aria-label="110：未命中">○</span></td><td><span class="trend-dot hit" title="111：命中" aria-label="111：命中">●</span></td><td><span class="trend-dot hit" title="112：命中" aria-label="112：命中">●</span></td><td><span class="trend-dot miss" title="113：未命中" aria-label="113：未命中">○</span></td><td><span class="trend-dot hit" title="114：命中" aria-label="114：命中">●</span></td><td><span class="trend-dot hit" title="115：命中" aria-label="115：命中">●</span></td><td>+4</td></tr><tr><td>頁面置換演算法（FIFO、LRU、OPT、Clock）與 Belady 異常</td><td><span class="trend-dot miss" title="106：未命中" aria-label="106：未命中">○</span></td><td><span class="trend-dot miss" title="107：未命中" aria-label="107：未命中">○</span></td><td><span class="trend-dot miss" title="108：未命中" aria-label="108：未命中">○</span></td><td><span class="trend-dot miss" title="109：未命中" aria-label="109：未命中">○</span></td><td><span class="trend-dot hit" title="110：命中" aria-label="110：命中">●</span></td><td><span class="trend-dot hit" title="111：命中" aria-label="111：命中">●</span></td><td><span class="trend-dot hit" title="112：命中" aria-label="112：命中">●</span></td><td><span class="trend-dot hit" title="113：命中" aria-label="113：命中">●</span></td><td><span class="trend-dot hit" title="114：命中" aria-label="114：命中">●</span></td><td><span class="trend-dot hit" title="115：命中" aria-label="115：命中">●</span></td><td>+4</td></tr><tr><td>臨界區問題與軟硬體解法（Peterson、test-and-set）</td><td><span class="trend-dot miss" title="106：未命中" aria-label="106：未命中">○</span></td><td><span class="trend-dot miss" title="107：未命中" aria-label="107：未命中">○</span></td><td><span class="trend-dot miss" title="108：未命中" aria-label="108：未命中">○</span></td><td><span class="trend-dot miss" title="109：未命中" aria-label="109：未命中">○</span></td><td><span class="trend-dot miss" title="110：未命中" aria-label="110：未命中">○</span></td><td><span class="trend-dot miss" title="111：未命中" aria-label="111：未命中">○</span></td><td><span class="trend-dot hit" title="112：命中" aria-label="112：命中">●</span></td><td><span class="trend-dot hit" title="113：命中" aria-label="113：命中">●</span></td><td><span class="trend-dot hit" title="114：命中" aria-label="114：命中">●</span></td><td><span class="trend-dot hit" title="115：命中" aria-label="115：命中">●</span></td><td>+4</td></tr></tbody></table></div><details class="reading school-details"><summary>其他考點</summary><div class="school-details-body"><div class="table-scroll" tabindex="0" role="region" aria-label="考點十年點陣"><table class="cmp-table school-dots"><thead><tr><th scope="col">考點</th><th scope="col">106</th><th scope="col">107</th><th scope="col">108</th><th scope="col">109</th><th scope="col">110</th><th scope="col">111</th><th scope="col">112</th><th scope="col">113</th><th scope="col">114</th><th scope="col">115</th><th scope="col">次數差</th></tr></thead><tbody><tr><td>排容原理與錯排</td><td><span class="trend-dot miss" title="106：未命中" aria-label="106：未命中">○</span></td><td><span class="trend-dot miss" title="107：未命中" aria-label="107：未命中">○</span></td><td><span class="trend-dot miss" title="108：未命中" aria-label="108：未命中">○</span></td><td><span class="trend-dot miss" title="109：未命中" aria-label="109：未命中">○</span></td><td><span class="trend-dot miss" title="110：未命中" aria-label="110：未命中">○</span></td><td><span class="trend-dot miss" title="111：未命中" aria-label="111：未命中">○</span></td><td><span class="trend-dot miss" title="112：未命中" aria-label="112：未命中">○</span></td><td><span class="trend-dot hit" title="113：命中" aria-label="113：命中">●</span></td><td><span class="trend-dot hit" title="114：命中" aria-label="114：命中">●</span></td><td><span class="trend-dot hit" title="115：命中" aria-label="115：命中">●</span></td><td>+3</td></tr><tr><td>有限自動機、正規語言、形式文法與可計算性</td><td><span class="trend-dot hit" title="106：命中" aria-label="106：命中">●</span></td><td><span class="trend-dot hit" title="107：命中" aria-label="107：命中">●</span></td><td><span class="trend-dot miss" title="108：未命中" aria-label="108：未命中">○</span></td><td><span class="trend-dot hit" title="109：命中" aria-label="109：命中">●</span></td><td><span class="trend-dot miss" title="110：未命中" aria-label="110：未命中">○</span></td><td><span class="trend-dot miss" title="111：未命中" aria-label="111：未命中">○</span></td><td><span class="trend-dot miss" title="112：未命中" aria-label="112：未命中">○</span></td><td><span class="trend-dot miss" title="113：未命中" aria-label="113：未命中">○</span></td><td><span class="trend-dot miss" title="114：未命中" aria-label="114：未命中">○</span></td><td><span class="trend-dot miss" title="115：未命中" aria-label="115：未命中">○</span></td><td>-3</td></tr><tr><td>比較式排序（插入、選擇、泡沫、合併、快速、堆積、Shell）與穩定性</td><td><span class="trend-dot miss" title="106：未命中" aria-label="106：未命中">○</span></td><td><span class="trend-dot miss" title="107：未命中" aria-label="107：未命中">○</span></td><td><span class="trend-dot miss" title="108：未命中" aria-label="108：未命中">○</span></td><td><span class="trend-dot miss" title="109：未命中" aria-label="109：未命中">○</span></td><td><span class="trend-dot hit" title="110：命中" aria-label="110：命中">●</span></td><td><span class="trend-dot hit" title="111：命中" aria-label="111：命中">●</span></td><td><span class="trend-dot hit" title="112：命中" aria-label="112：命中">●</span></td><td><span class="trend-dot hit" title="113：命中" aria-label="113：命中">●</span></td><td><span class="trend-dot hit" title="114：命中" aria-label="114：命中">●</span></td><td><span class="trend-dot miss" title="115：未命中" aria-label="115：未命中">○</span></td><td>+3</td></tr><tr><td>死結條件、預防、避免（銀行家演算法）、偵測與復原</td><td><span class="trend-dot miss" title="106：未命中" aria-label="106：未命中">○</span></td><td><span class="trend-dot miss" title="107：未命中" aria-label="107：未命中">○</span></td><td><span class="trend-dot hit" title="108：命中" aria-label="108：命中">●</span></td><td><span class="trend-dot miss" title="109：未命中" aria-label="109：未命中">○</span></td><td><span class="trend-dot hit" title="110：命中" aria-label="110：命中">●</span></td><td><span class="trend-dot hit" title="111：命中" aria-label="111：命中">●</span></td><td><span class="trend-dot hit" title="112：命中" aria-label="112：命中">●</span></td><td><span class="trend-dot hit" title="113：命中" aria-label="113：命中">●</span></td><td><span class="trend-dot hit" title="114：命中" aria-label="114：命中">●</span></td><td><span class="trend-dot hit" title="115：命中" aria-label="115：命中">●</span></td><td>+3</td></tr></tbody></table></div></div></details><div class="markdown"><p>兩期卷面考科組合沒有變動，但作業系統的作答形式轉為全卷單選，計算機數學也有全單選卷與混合卷。練習完整推導及快速核對選項。<span class="claim-summary">查過 10 個學年，4 個學年命中（112、113、114、115）· 共 4 卷 · 反例 6 卷</span><span class="claim-summary">查過 10 個學年，7 個學年命中（106、107、108、109、110、111、114）· 共 7 卷 · 反例 3 卷</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>112 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>106 學年 · 題號 1(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 6 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 26 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 15(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details>
+<p>考點方面，奇異值分解與擬反矩陣、頁面置換、臨界區問題與軟硬體解法在後期均比前期多命中 4 次。前者宜與特徵值、正交性合練，後兩者宜分別練置換軌跡和共享變數操作的先後條件。</p></div></section><section id="traps"><h2>陷阱與答題慣例</h2><div class="markdown"><ul>
+<li><p>區分 NP、NP-hard 與 NP-complete 的成員資格及困難度，檢查歸約方向。依題示判是非、選答或附理由。<span class="claim-summary">查過 10 個學年，5 個學年命中（107、110、112、114、115）· 共 8 題 · 反例 5 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>107 學年 · 題號 10(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 10(b) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 2(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 2(b) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(11) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 13 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 14 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 6 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>排序的鏈結串列若缺少額外索引，定位中點仍須走訪指標。分析搜尋時間要計入移動成本和比較成本。<span class="claim-summary">查過 10 個學年，3 個學年命中（110、112、113）· 共 3 題 · 反例 5 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>110 學年 · 題號 6 · <a href="ds.html#q-ds.linear.linkedlist-1">代表題</a></li><li>112 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 13 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>排序及建堆須分辨最壞、最佳及平均界。隨機快排也有最壞情形，近乎有序的輸入及合併成本改動須納入分析。<span class="claim-summary">查過 10 個學年，6 個學年命中（107、109、110、112、113、114）· 共 11 題 · 反例 3 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>107 學年 · 題號 3 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 1.2 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 1.3 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 1(b) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(2) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(3) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(4) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(5) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 2 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 12 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>秩與零度題先看矩陣的行列數及參數含義，秩加零度等於定義域的維度。矩陣轉成不同形狀時要重新核對。<span class="claim-summary">查過 10 個學年，4 個學年命中（107、112、113、115）· 共 4 題 · 反例 5 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>107 學年 · 題號 II-3(d) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 3 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 2 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 2 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>由可逆、對稱或特徵值相異等條件判斷能否對角化，用反例檢驗必要與充分條件。<span class="claim-summary">查過 10 個學年，4 個學年命中（110、111、113、114）· 共 5 題 · 反例 5 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>110 學年 · 題號 22 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 10 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 6 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 14 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>集合的成員關係與包含關係要逐層辨認，部分題另有空集、巢狀集合與冪集，標清集合層次。<span class="claim-summary">查過 10 個學年，4 個學年命中（110、112、113、115）· 共 5 題 · 反例 4 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>110 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 12 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 23 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 13 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 23 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>分頁選項若同列虛擬頁數、實體框數、實體位址位元數及位移位元數，頁框數應用實體容量除以頁大小。<span class="claim-summary">查過 10 個學年，2 個學年命中（112、113）· 共 2 題 · 反例 3 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>112 學年 · 題號 16 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 25 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p>同步題會直接比較有限等待、進展與無死結的蘊涵方向，練習判斷反向推論。<span class="claim-summary">查過 10 個學年，2 個學年命中（114、115）· 共 2 題 · 反例 6 題</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>114 學年 · 題號 17 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 15 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+</ul></div></section><section id="priority"><h2>準備優先序</h2><ul class="school-bars"><li><div><strong>資料結構</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:16.291946%"></span></span><span>16.3%</span></div></li><li><div><strong>演算法</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:19.312081%"></span></span><span>19.3%</span></div></li><li><div><strong>計算機組織</strong><small>0 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:2.647651%"></span></span><span>2.6%</span></div></li><li><div><strong>作業系統</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:29.114094%"></span></span><span>29.1%</span></div></li><li><div><strong>離散數學</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:15.372483%"></span></span><span>15.4%</span></div></li><li><div><strong>線性代數</strong><small>10 考次 · 充足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:12.751678%"></span></span><span>12.8%</span></div></li><li><div><strong>程式設計</strong><small>1 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:0.335570%"></span></span><span>0.3%</span></div></li><li><div><strong>計算機網路</strong><small>1 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:0.251678%"></span></span><span>0.3%</span></div></li><li><div><strong>資訊安全</strong><small>3 考次 · 不足</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:1.674497%"></span></span><span>1.7%</span></div></li><li><div><strong>機率</strong><small>6 考次 · 偏少</small></div><div class="school-bar-line"><span class="school-bar-track"><span class="school-bar-fill " style="width:2.248322%"></span></span><span>2.2%</span></div></li></ul><details class="reading school-details"><summary>本站必考考點</summary><div class="school-details-body"><ul><li><a href="ds.html#ds.sort.compare">比較式排序（插入、選擇、泡沫、合併、快速、堆積、Shell）與穩定性</a> <span class="muted small">5/10 考次</span></li><li><a href="ds.html#ds.tree.heap">堆積與優先佇列（含 min-max、d-heap、leftist、binomial、Fibonacci heap）</a> <span class="muted small">7/10 考次</span></li><li><a href="ds.html#ds.linear.stack">堆疊與運算式轉換（中序／前序／後序）</a> <span class="muted small">2/10 考次</span></li><li><a href="algo.html#algo.graph.sssp">單源最短路徑（Dijkstra、Bellman-Ford、DAG）</a> <span class="muted small">4/10 考次</span></li><li><a href="algo.html#algo.analysis.recurrence">遞迴式求解（主定理、代換法、遞迴樹）</a> <span class="muted small">6/10 考次</span></li><li><a href="algo.html#algo.np.npc">P、NP、NP 完全、歸約</a> <span class="muted small">7/10 考次</span></li><li><a href="os.html#os.memory.alloc">連續配置、分段、分頁、分頁表結構</a> <span class="muted small">10/10 考次</span></li><li><a href="os.html#os.sched.sched">排程演算法（FCFS、SJF、SRTF、RR、優先權、多層佇列）與計算</a> <span class="muted small">5/10 考次</span></li><li><a href="os.html#os.process.process">行程狀態、PCB、行程建立（fork）與 IPC</a> <span class="muted small">9/10 考次</span></li><li><a href="os.html#os.memory.demand_paging">需求分頁、缺頁處理、有效存取時間、工作集與 thrashing</a> <span class="muted small">9/10 考次</span></li><li><a href="os.html#os.process.thread">執行緒與多執行緒模型</a> <span class="muted small">7/10 考次</span></li><li><a href="os.html#os.intro.structure">OS 結構、系統呼叫、雙模式、中斷</a> <span class="muted small">9/10 考次</span></li><li><a href="os.html#os.storage.fs">檔案系統實作（配置方式、目錄、空閒空間管理）</a> <span class="muted small">3/10 考次</span></li><li><a href="dm.html#dm.count.basic">基本計數、排列組合、鴿籠原理</a> <span class="muted small">6/10 考次</span></li><li><a href="dm.html#dm.count.recurrence">遞迴關係求解</a> <span class="muted small">8/10 考次</span></li><li><a href="dm.html#dm.number.number">整除、同餘、GCD、模反元素、中國餘數定理</a> <span class="muted small">9/10 考次</span></li><li><a href="dm.html#dm.logic.prop">命題邏輯與述詞邏輯</a> <span class="muted small">5/10 考次</span></li><li><a href="dm.html#dm.set.relation">關係、等價關係、偏序、Hasse 圖、格</a> <span class="muted small">8/10 考次</span></li><li><a href="la.html#la.ortho.ls">投影與最小平方法</a> <span class="muted small">4/10 考次</span></li><li><a href="la.html#la.space.rank">秩、零空間、四大基本子空間</a> <span class="muted small">8/10 考次</span></li><li><a href="la.html#la.space.transform">線性變換與矩陣表示、基底變換</a> <span class="muted small">4/10 考次</span></li><li><a href="la.html#la.eigen.eigen">特徵值與特徵向量</a> <span class="muted small">8/10 考次</span></li></ul></div></details><div class="markdown"><ol start="1">
+<li><p><strong>本站必考且政大考次充足的基礎</strong>宜先讀記憶體配置、需求分頁、行程管理和 OS 結構（後三項各 9/10），補執行緒模型、堆積與 NP 完全及歸約（各 7/10），再練遞迴式分析（6/10）。計算機數學先練數論（9/10），秩與基本子空間、特徵值、遞迴關係（各 8/10），作為計算基礎。</p></li>
+<li><p><strong>偏高考點</strong>以作業系統為主。政大作業系統配分占 29.1%，本站各校平均為 16.6%。虛擬化為 7/10，其他校比例為 15.7%。號誌、互斥鎖、監視器與經典同步問題這類考點命中 8/10 考次，其他校同類考點的命中率為 30.0%。SSD 為 5/10，其他校為 2.9%。先打穩記憶體與同步概念，再補平台機制及儲存模型。生成樹及特徵值與特徵向量也屬本站偏高考點。</p></li>
+<li><p><strong>重現題型</strong>可依分頁及 TLB、遞迴式、生成樹、奇異值分解和條件機率分成練習主題，再做受限函數計數。選項題寫草稿驗算，設計題練虛擬碼與時間分析。</p></li>
+</ol>
+<p>計組可從位址轉譯與 I/O 補入。管線化與快取基本在政大收錄卷未見，優先練與既有卷別直接相連的考點。</p></div></section><section id="strategy"><h2>作答策略</h2><div class="markdown"><ul>
+<li><p><strong>考試時長</strong>、扣分及部分給分規則未載明。作業系統近期為全卷單選，數學及資演依卷面分段作答。</p></li>
+<li><p><strong>計算機數學</strong>先做獨立的短題，碰到共用題幹便保留中間量供後題使用。依卷面規定，在要求解題過程才可取滿分的題段保留推導。明示單選免附過程時依其規則。<span class="claim-summary">查過 10 個學年，7 個學年命中（106、107、108、109、110、111、114）· 共 7 卷 · 反例 3 卷</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>106 學年 · 題號 1(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs106.pdf" target="_blank" rel="noopener">原卷</a></li><li>107 學年 · 題號 6 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs107.pdf" target="_blank" rel="noopener">原卷</a></li><li>108 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs108.pdf" target="_blank" rel="noopener">原卷</a></li><li>109 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs109.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 26 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>111 學年 · 題號 4 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs111.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 15(a) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p><strong>答案位置</strong>依卷面標示。單選段明示使用答案卡時逐題核對題號，資演設計與計算段依指定位置作答，留意試題紙作答不計分的指示。<span class="claim-summary">查過 10 個學年，5 個學年命中（110、112、113、114、115）· 共 12 卷 · 反例 0 卷</span></p><details class="reading school-details"><summary>查閱佐證題</summary><div class="school-details-body"><ul><li>110 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>110 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs110.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1(1) · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>112 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs112v2.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>113 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs113.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>114 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs114.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li><li>115 學年 · 題號 1 · <a href="https://www.lib.nccu.edu.tw/var/file/0/1000/img/7/master_cs115.pdf" target="_blank" rel="noopener">原卷</a></li></ul></div></details></li>
+<li><p><strong>遇到長題</strong>先圈定題目要求的輸出與限制，再列草稿。設計題寫清資料結構所維護的資訊、操作流程與時間分析。</p></li>
+</ul></div></section><section id="similar"><h2>相似學校</h2><p>無相近學校</p><div class="markdown"><p>本站無相近學校。中央的科目配分總變差符合門檻，但考點相關略低於門檻。中興的考點相關及科目配分總變差也未同時達標。可與中央共練遞迴式及 NP 完全與歸約，與中興共練數論及需求分頁。政大以近期單選與資演設計題為重，應分別依各校的卷面及配分安排練習。</p></div></section><details class="reading school-details"><summary>口徑說明</summary><div class="school-details-body"><p>資料範圍為 106、107、108、109、110、111、112、113、114、115 學年已取得且有考點資料的收錄卷。本校 10 學年、30 卷，樣本等級 充足。作答形式及能力依配分加權，題數另列；雙考點依主次權重分配。</p><p>樣本充足 ≥ 8 考次，偏少 ≥ 4 考次，其餘不足。同卷衍生科目以 5 分為門檻。跨卷科目如未列於卷面，偏好以本頁考次為分母。</p><p>偏好須本校 ≥ 8 考次、其他校合計 ≥ 20 考次，至少 3 校各 ≥ 5 考次。偏高須命中 ≥ 4、差距 ≥ 25.0%、平滑倍數 ≥ 1.3；偏低須其他校比例 ≥ 40.0%、差距 ≤ −25.0%、命中 ≤ 3。</p><p>常態題型須 ≥ 8 考次、命中率 ≥ 60.0%，兩期各命中 ≥ 2 次、最近 3 次至少命中 1 次，並查遍有效學年。重現題型 ≥ 3 學年，曾重複 ≥ 2 學年。</p><p>趨勢兩期各 ≥ 4 考次；差 ≥ 4 次列正文，差 3 次列收合明細。相似校須至少 3 個共同核心科，各 ≥ 8 考次，考點相關 ≥ 0.60、科目配分總變差 ≤ 0.25。相關計算納入兩校各 ≥ 3 考次的核心考點。</p></div></details>
+  </main>
+  <footer class="container footer">
+    <span>資工所考古題衝刺站</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]}}</script>
+  <script>'use strict';
+
+const byId = id => document.getElementById(id);
+const pageData = JSON.parse(byId('page-data').textContent);
+const HC = {
+  mathQueue: Promise.resolve(),
+  retype(root) {
+    const mathjax = window.MathJax;
+    if (!mathjax?.typesetPromise) {
+      HC.markWide(root);
+      return;
+    }
+    return HC.mathQueue = HC.mathQueue
+      .then(() => mathjax.startup.promise)
+      .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .then(() => HC.markWide(root))
+      .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  // 量測公式與表格：比容器寬才處理。區塊公式先縮字級（最小 70%）塞進容器，
+  // （手機 55%）仍放不下才加 .is-wide（才會出現捲軸）；其餘一律不捲動。
+  markWide(root = document) {
+    const blockOf = el => {
+      let node = el.parentElement;
+      while (node && getComputedStyle(node).display.startsWith('inline')) node = node.parentElement;
+      return node || document.body;
+    };
+    root.querySelectorAll('mjx-container, .table-scroll, .site-nav').forEach(el => {
+      if (!el.getClientRects().length) return;
+      el.classList.remove('is-wide');
+      const display = el.getAttribute('display') === 'true';
+      const minScale = innerWidth < 600 ? 0.55 : 0.7;
+      if (el.matches('mjx-container')) el.style.fontSize = '';
+      if (el.matches('mjx-container') && !display) {
+        const room = blockOf(el).clientWidth;
+        const width = el.getBoundingClientRect().width;
+        if (width > room + 2 && room / width >= minScale) el.style.fontSize = `${Math.floor(room / width * 98)}%`;
+        el.classList.toggle('is-wide', el.getBoundingClientRect().width > room + 2);
+        return;
+      }
+      if (display && el.scrollWidth > el.clientWidth + 2) {
+        const ratio = el.clientWidth / el.scrollWidth;
+        if (ratio >= minScale) el.style.fontSize = `${Math.floor(ratio * 98)}%`;
+      }
+      el.classList.toggle('is-wide', el.scrollWidth > el.clientWidth + 2);
+    });
+  },
+  saved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(value) ? value : []);
+    } catch {
+      return new Set();
+    }
+  },
+  save(key, values) {
+    try {
+      localStorage.setItem(key, JSON.stringify([...values]));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+
+let wideTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(wideTimer);
+  wideTimer = setTimeout(() => HC.markWide(), 150);
+});
+window.addEventListener('load', () => {
+  HC.markWide();
+  const nav = document.querySelector('.site-nav.is-wide');
+  const current = nav?.querySelector('[aria-current="page"]');
+  if (current) {
+    nav.scrollLeft = Math.max(0, current.getBoundingClientRect().right - nav.getBoundingClientRect().right + 12);
+  }
+});
+
+function revealMath(details) {
+  const content = details.querySelector(':scope > .lazy-math');
+  if (content) {
+    content.classList.remove('lazy-math');
+    HC.retype(content);
+  }
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.tagName === 'DETAILS' && event.target.open) {
+    revealMath(event.target);
+    HC.markWide(event.target);
+  }
+}, true);
+
+function revealHash() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = byId(id);
+  if (!target) return;
+  const ancestors = [];
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') ancestors.unshift(node);
+  }
+  if (ancestors.length) {
+    for (const details of ancestors) {
+      details.open = true;
+      revealMath(details);
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top
+        - parseInt(getComputedStyle(target).scrollMarginTop, 10));
+    });
+  }
+}
+
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', () => {
+  HC.retype(byId('main'));
+  revealHash();
+}, { once: true });
+
+const schoolKey = 'cs-grad-exam:schools';
+const allSchools = Object.keys(pageData.schools);
+const schoolInputs = [...byId('school-picker').querySelectorAll('input[type="checkbox"]')];
+let pickedSchools = new Set();
+
+HC.selectedSchools = () => pickedSchools.size ? [...pickedSchools] : allSchools;
+HC.schoolCounts = topic => HC.selectedSchools().reduce(([hits, total], school) => {
+  const [schoolHits, schoolTotal] = topic.counts[school] || [0, 0];
+  return [hits + schoolHits, total + schoolTotal];
+}, [0, 0]);
+HC.rankTopics = (topics, fallback = false) => topics.map(topic => {
+  const [hits, total] = HC.schoolCounts(topic);
+  return { ...topic, hits, total, selectedRate: total ? hits / total : fallback ? topic.rate : 0 };
+}).sort((a, b) => b.selectedRate - a.selectedRate || b.points - a.points || a.id.localeCompare(b.id));
+HC.percent = rate => `${Math.round(rate * 100)}%`;
+
+function updateSchools() {
+  const selected = HC.selectedSchools();
+  for (const input of schoolInputs) input.checked = pickedSchools.has(input.value);
+  byId('school-count').textContent = pickedSchools.size && selected.length !== allSchools.length
+    ? (selected.length === 1 ? pageData.schools[selected[0]] : `${selected.length} 校`) : '全部';
+  for (const link of document.querySelectorAll('[data-nav-subject]')) {
+    const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
+    link.classList.toggle('no-exam', !hasExam);
+    link.title = hasExam ? '' : '所選學校的收錄卷未見此科考次';
+  }
+  document.dispatchEvent(new Event('schoolschange'));
+}
+
+function readSchools() {
+  pickedSchools = new Set([...HC.saved(schoolKey)].filter(school => allSchools.includes(school)));
+  updateSchools();
+}
+
+for (const input of schoolInputs) {
+  input.addEventListener('change', () => {
+    if (input.checked) pickedSchools.add(input.value);
+    else pickedSchools.delete(input.value);
+    HC.save(schoolKey, pickedSchools);
+    updateSchools();
+  });
+}
+byId('schools-reset').addEventListener('click', () => {
+  pickedSchools.clear();
+  HC.save(schoolKey, pickedSchools);
+  updateSchools();
+});
+const picker = byId('school-picker');
+document.addEventListener('click', event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  }
+});
+readSchools();
+
+const reviewKey = 'cs-grad-exam:review-v2';
+const legacyKey = 'cs-grad-exam:wrong-v1';
+const notesKey = 'cs-grad-exam:notes-v2';
+const lastKey = 'cs-grad-exam:last-study';
+const dayMs = 86400000;
+
+function readLocal(key, fallback, onReadError = fallback) {
+  let raw;
+  try {
+    raw = localStorage.getItem(key);
+  } catch {
+    return onReadError;
+  }
+  try {
+    return JSON.parse(raw) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const readFailed = Symbol('localStorage read failed');
+const unsavedReview = new Map();
+const isSkipped = entry => Number.isFinite(entry?.skipped);
+
+function readReview() {
+  const saved = readLocal(reviewKey, {}, readFailed);
+  const legacy = readLocal(legacyKey, [], readFailed);
+  if (saved === readFailed || legacy === readFailed) return null;
+  const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
+  const now = Date.now();
+  for (const [id, entry] of Object.entries(review)) {
+    if (!isSkipped(entry) && !Number.isFinite(entry?.added)) {
+      // Older review-v2 entries recorded the scheduled time as `due`.
+      review[id] = { added: Number.isFinite(entry?.due) ? entry.due : now };
+    }
+  }
+  for (const id of Array.isArray(legacy) ? legacy : []) {
+    if (!Object.hasOwn(review, id)) review[id] = { added: now };
+  }
+  return review;
+}
+
+let storedReview = readReview() ?? Object.create(null);
+let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
+let last = readLocal(lastKey, null);
+
+function reviewEntry(id) {
+  return unsavedReview.has(id) ? unsavedReview.get(id) : storedReview[id] ?? null;
+}
+
+function reviewIds() {
+  return [...new Set([...Object.keys(storedReview), ...unsavedReview.keys()])];
+}
+
+function refreshStoredReview() {
+  const latest = readReview();
+  if (latest === null) return false;
+  storedReview = latest;
+  return true;
+}
+
+HC.review = id => {
+  const entry = reviewEntry(id);
+  return isSkipped(entry) ? null : entry;
+};
+HC.skipped = id => isSkipped(reviewEntry(id));
+HC.wrongCount = () => reviewIds().filter(id => HC.review(id)).length;
+HC.note = id => notes[id] || '';
+HC.saveNote = (id, value) => {
+  notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
+  return writeLocal(notesKey, notes);
+};
+HC.lastStudy = () => last;
+HC.remember = (href, label) => {
+  last = { href, label };
+  writeLocal(lastKey, last);
+};
+function saveReviewEntry(id, { entry, saved = entry }, canRead) {
+  const next = Object.assign(Object.create(null), storedReview);
+  if (saved) next[id] = saved;
+  else delete next[id];
+  if (!canRead || !writeLocal(reviewKey, next)) {
+    unsavedReview.set(id, entry);
+    return false;
+  }
+  storedReview = next;
+  unsavedReview.delete(id);
+  // Undo can restore a page-only value over the restored saved value.
+  if (entry?.added !== saved?.added || entry?.skipped !== saved?.skipped) unsavedReview.set(id, entry);
+  try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+  return true;
+}
+
+function updateReview(id, change) {
+  const update = () => {
+    if (id === undefined) refreshStoredReview();
+    const targets = id === undefined ? reviewIds().filter(HC.skipped) : [id];
+    const ids = [];
+    let stored = true;
+    for (const target of targets) {
+      const canRead = refreshStoredReview();
+      const next = change({
+        entry: reviewEntry(target),
+        saved: storedReview[target] ?? null,
+        pending: unsavedReview.has(target),
+      });
+      if (!next) continue;
+      if (!saveReviewEntry(target, next, canRead)) stored = false;
+      ids.push(target);
+    }
+    document.dispatchEvent(new CustomEvent('reviewchange', { detail: { ids } }));
+    return stored;
+  };
+  // Serialize cross-tab updates where the browser provides Web Locks.
+  return navigator.locks ? navigator.locks.request(reviewKey, update).catch(() => update()) : update();
+}
+
+HC.restoreSkipped = id => updateReview(id, ({ entry }) => isSkipped(entry) ? { entry: null } : null);
+
+const reviewControls = new WeakMap();
+const reviewWarning = '此瀏覽器目前無法保存';
+HC.reviewButtons = (root, id) => {
+  const wrong = el('button', '答錯', 'btn');
+  const correct = el('button', '已熟', 'btn');
+  const skip = el('button', '略過混題', 'btn');
+  const feedbackRow = el('span', undefined, 'review-feedback');
+  const status = el('span', '', 'small muted');
+  const undoButton = el('button', '復原', 'btn');
+  let undo = null;
+  let state;
+  status.setAttribute('role', 'status');
+  root.dataset.reviewId = id;
+  feedbackRow.append(status, undoButton);
+  root.replaceChildren(wrong, correct, skip, feedbackRow);
+  for (const button of [wrong, correct, skip, undoButton]) button.type = 'button';
+
+  const feedback = (label, stored) => {
+    status.textContent = stored ? label : [label, reviewWarning].filter(Boolean).join(' · ');
+  };
+  const sync = () => {
+    if (undo && reviewEntry(id)?.skipped !== undo.mark.skipped) undo = null;
+    undoButton.hidden = !undo;
+    const label = HC.skipped(id) ? '已略過混題' : HC.review(id) ? '在錯題本中' : '';
+    if (state === label) return;
+    state = label;
+    wrong.setAttribute('aria-pressed', String(Boolean(HC.review(id))));
+    skip.setAttribute('aria-pressed', String(HC.skipped(id)));
+    feedback(state, true);
+  };
+  wrong.addEventListener('click', async () => {
+    const stored = await updateReview(id, ({ entry }) => ({
+      entry: !entry || isSkipped(entry) ? { added: Date.now() } : entry,
+    }));
+    feedback(state, stored);
+  });
+  correct.addEventListener('click', async () => {
+    const stored = await updateReview(id, () => ({ entry: null }));
+    feedback(state || '已熟', stored);
+  });
+  skip.addEventListener('click', async () => {
+    let transition;
+    const stored = await updateReview(id, previous => {
+      if (isSkipped(previous.entry)) return null;
+      const mark = { skipped: Date.now() };
+      transition = { previous, mark };
+      return { entry: mark };
+    });
+    if (transition && reviewEntry(id) === transition.mark) undo = transition;
+    sync();
+    if (transition) feedback(state, stored);
+  });
+  undoButton.addEventListener('click', async () => {
+    const { previous, mark } = undo;
+    const stored = await updateReview(id, ({ entry, saved, pending }) => entry?.skipped === mark.skipped
+      ? { entry: previous.entry, saved: pending ? saved : previous.saved }
+      : null);
+    sync();
+    feedback(state || '已恢復抽題', stored);
+    skip.focus();
+  });
+  reviewControls.set(root, sync);
+  sync();
+};
+document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
+document.addEventListener('reviewchange', () => {
+  document.querySelectorAll('[data-review-id]').forEach(root => reviewControls.get(root)?.());
+});
+window.addEventListener('storage', event => {
+  if (event.key === schoolKey || event.key === null) readSchools();
+  if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
+    if (refreshStoredReview()) {
+      document.dispatchEvent(new CustomEvent('reviewchange', { detail: { remote: true } }));
+    }
+  }
+  if (event.key === lastKey) {
+    last = readLocal(lastKey, null);
+    document.dispatchEvent(new Event('laststudychange'));
+  }
+});
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+</script>
+</body>
+</html>

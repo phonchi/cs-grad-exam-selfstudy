@@ -1,0 +1,24 @@
+{"qno": "1", "skill": "calc", "by": "opus", "note": "須計算字元數含結尾字元"}
+{"qno": "2", "skill": "concept", "by": "opus"}
+{"qno": "3", "skill": "concept", "by": "opus", "note": "選項多為運算子規則，少數需求值"}
+{"qno": "4", "skill": "code", "by": "opus", "note": "選出補完程式空格"}
+{"qno": "5", "skill": "calc", "by": "opus", "note": "須計算各位元運算結果"}
+{"qno": "6", "skill": "code", "by": "opus", "note": "選出補完程式空格", "checked_by": "astra"}
+{"qno": "7", "skill": "concept", "by": "opus"}
+{"qno": "8", "skill": "concept", "by": "opus"}
+{"qno": "9", "skill": "concept", "by": "opus"}
+{"qno": "10", "skill": "concept", "by": "opus"}
+{"qno": "11", "skill": "concept", "by": "opus", "note": "比較操作序列的攤銷行為"}
+{"qno": "12", "skill": "calc", "by": "opus", "note": "須以位能函數推算攤銷成本"}
+{"qno": "13", "skill": "concept", "by": "opus"}
+{"qno": "14", "skill": "calc", "by": "opus"}
+{"qno": "15", "skill": "calc", "by": "opus"}
+{"qno": "16", "skill": "concept", "by": "opus", "note": "選項多為快速排序性質，僅一項需推樞紐"}
+{"qno": "17", "skill": "calc", "by": "opus"}
+{"qno": "18", "skill": "calc", "by": "opus"}
+{"qno": "19", "skill": "calc", "by": "opus"}
+{"qno": "20", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "21", "skill": "calc", "by": "opus"}
+{"qno": "22", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "23", "skill": "calc", "by": "opus"}
+{"qno": "24", "skill": "calc", "by": "opus"}

@@ -1,0 +1,2733 @@
+{
+  "ntu-style-1": {
+    "section": "style",
+    "claim": "三卷的題目敘述與選項以英文書寫（以卷計，每卷一個題鍵）；中文出現在卷首或大題前的作答與計分規定，另有零星的題內中文括註或作答指示（107、108 計結卷的名詞括註，110 計結卷第 7(b)、8 題的作答指示，112 資料結構與演算法卷的「單選」標記）。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 30,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "ntu-106-co_os#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-dm_la#1",
+        "year": 106,
+        "qno": "1",
+        "link": "<a href=\"la.html#q-la.system.matrix-1\">代表題</a>"
+      },
+      {
+        "key": "ntu-106-ds_algo#1(a)",
+        "year": 106,
+        "qno": "1(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-co_os#1(a)",
+        "year": 107,
+        "qno": "1(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_417.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-dm_la#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-co_os#1(a)",
+        "year": 108,
+        "qno": "1(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-co_os#1(a)",
+        "year": 109,
+        "qno": "1(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#1",
+        "year": 109,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#1",
+        "year": 109,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-co_os#1(a)",
+        "year": 110,
+        "qno": "1(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/396.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-dm_la#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-co_os#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-360.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#1",
+        "year": 111,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q1",
+        "year": 112,
+        "qno": "Q1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-dm_la#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-313.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q1",
+        "year": 115,
+        "qno": "Q1",
+        "link": "<a href=\"os.html#q-os.intro.structure-1\">代表題</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-style-2": {
+    "section": "style",
+    "claim": "計算機結構與作業系統卷以手機或處理器的可信執行環境，以及大型語言模型的基準測試、硬體設計或推論為背景，要求判斷保護範圍、運算格式、效能或記憶體限制（以題計）。其他取材自產品或時事的題目（處理器漏洞、挖礦、加速器、大小核）背景寫法不一，只列入檢查。",
+    "hit_years": [
+      108,
+      111,
+      113,
+      115
+    ],
+    "hit_count": 9,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-108-co_os#2(c)",
+        "year": 108,
+        "qno": "2(c)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-co_os#16",
+        "year": 111,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-360.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#5",
+        "year": 113,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q10",
+        "year": 115,
+        "qno": "Q10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-275.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q9",
+        "year": 115,
+        "qno": "Q9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-275.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-style-3": {
+    "section": "style",
+    "claim": "以題計，資料結構與演算法卷以交通、教室分配、船隻、圖形替換、設店、基因與蛋白質、分子、球隊、工作排程或配對、矩陣乘法研究為素材，要求設計或分析演算法、求解實例、證明命題或判斷敘述。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 22,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-106-ds_algo#4(a)",
+        "year": 106,
+        "qno": "4(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-ds_algo#4(b)",
+        "year": 106,
+        "qno": "4(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-ds_algo#5(a)",
+        "year": 106,
+        "qno": "5(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-ds_algo#5(b)",
+        "year": 106,
+        "qno": "5(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#VI(a)",
+        "year": 107,
+        "qno": "VI(a)",
+        "link": "<a href=\"algo.html#q-algo.graph.mst-1\">代表題</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#VI(b)(1)",
+        "year": 107,
+        "qno": "VI(b)(1)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#VI(b)(2)",
+        "year": 107,
+        "qno": "VI(b)(2)",
+        "link": "<a href=\"algo.html#q-algo.graph.sssp-1\">代表題</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#10(a)",
+        "year": 108,
+        "qno": "10(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#10(b)",
+        "year": 108,
+        "qno": "10(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#9(a)",
+        "year": 108,
+        "qno": "9(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#9(b)",
+        "year": 108,
+        "qno": "9(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#12(a)",
+        "year": 109,
+        "qno": "12(a)",
+        "link": "<a href=\"algo.html#q-algo.dp.design-1\">代表題</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#12(b)",
+        "year": 109,
+        "qno": "12(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#15(a)",
+        "year": 109,
+        "qno": "15(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#15(b)",
+        "year": 109,
+        "qno": "15(b)",
+        "link": "<a href=\"algo.html#q-algo.np.npc-1\">代表題</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#12",
+        "year": 113,
+        "qno": "12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#3",
+        "year": 114,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#7",
+        "year": 115,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-style-4": {
+    "section": "style",
+    "claim": "以題計，不同大題號或獨立答題號可共用具體資料、程式、定義或閱讀材料，或明引前題，部分題需沿用先前算出的結果。列入各組所有相關題鍵，排除只共用選項表或僅同主題者。",
+    "hit_years": [
+      106,
+      107,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 55,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-106-co_os#10(a)",
+        "year": 106,
+        "qno": "10(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-co_os#10(b)",
+        "year": 106,
+        "qno": "10(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-co_os#11",
+        "year": 106,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#10",
+        "year": 107,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#13",
+        "year": 107,
+        "qno": "13",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#14",
+        "year": 107,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#15",
+        "year": 107,
+        "qno": "15",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#16",
+        "year": 107,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#8",
+        "year": 107,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#9",
+        "year": 107,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"dm.html#q-dm.count.recurrence-2\">代表題</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#2",
+        "year": 109,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#3",
+        "year": 109,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#10",
+        "year": 110,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#11",
+        "year": 110,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#12",
+        "year": 110,
+        "qno": "12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#14",
+        "year": 110,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#15",
+        "year": 110,
+        "qno": "15",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#2",
+        "year": 110,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#3",
+        "year": 110,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#4",
+        "year": 110,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#5",
+        "year": 110,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#7",
+        "year": 110,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#8",
+        "year": 110,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#9",
+        "year": 110,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#14",
+        "year": 111,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#15",
+        "year": 111,
+        "qno": "15",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#7",
+        "year": 111,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#8",
+        "year": 111,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q1",
+        "year": 112,
+        "qno": "Q1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q2",
+        "year": 112,
+        "qno": "Q2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q3",
+        "year": 112,
+        "qno": "Q3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q4",
+        "year": 112,
+        "qno": "Q4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q5",
+        "year": 112,
+        "qno": "Q5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#5",
+        "year": 113,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#10",
+        "year": 113,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#11",
+        "year": 113,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#9",
+        "year": 113,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#14",
+        "year": 114,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#15",
+        "year": 114,
+        "qno": "15",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#16",
+        "year": 114,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#17",
+        "year": 114,
+        "qno": "17",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#4",
+        "year": 115,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-style-5": {
+    "section": "style",
+    "claim": "數學卷有題目要求統計指定數值在所求矩陣中的出現個數，或將組合計數結果對題定質數取餘（以題計）。",
+    "hit_years": [
+      108,
+      109,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-108-dm_la#11",
+        "year": 108,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#10",
+        "year": 109,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#11",
+        "year": 109,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#9",
+        "year": 109,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-dm_la#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-313.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#3",
+        "year": 114,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#2",
+        "year": 115,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-style-6": {
+    "section": "style",
+    "claim": "以卷計，數學卷有直接列遞迴式求通項、填係數或判斷成長率的短題，也可同卷另見長篇定義，例如 115 的核範數與相對平滑（每卷一個題鍵，取該卷的遞迴題）。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 10,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "ntu-106-dm_la#8",
+        "year": 106,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-dm_la#2",
+        "year": 107,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#5",
+        "year": 108,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"dm.html#q-dm.count.recurrence-2\">代表題</a>"
+      },
+      {
+        "key": "ntu-110-dm_la#2",
+        "year": 110,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#2",
+        "year": 111,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#2",
+        "year": 112,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-dm_la#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-313.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-1": {
+    "section": "template",
+    "claim": "常係數線性遞迴求通項。輸入：常係數線性遞迴與卷面初值（具體數字或符號）。操作：求或辨認符合條件的通項；可用特徵方程，非齊次時另處理外加項，選擇題也可代回初值與遞迴驗證選項，卷面未指定解法。輸出：完整通式、指定的係數與底數，或選項。115 第 3 題缺第三個初值，通項不唯一。110 的遞迴是分治型、只填成長率主項，不屬此模板。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 9,
+    "checked_years_count": 10,
+    "counter_count": 1,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "ntu-106-dm_la#8",
+        "year": 106,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-dm_la#2",
+        "year": 107,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#5",
+        "year": 108,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#4",
+        "year": 109,
+        "qno": "4",
+        "link": "<a href=\"dm.html#q-dm.count.recurrence-2\">代表題</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#2",
+        "year": 111,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#2",
+        "year": 112,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-dm_la#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-313.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#3",
+        "year": 115,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-2": {
+    "section": "template",
+    "claim": "遞迴的生成函數。輸入：本題或上一題的線性遞迴與初值。操作：求對應的普通生成函數；卷面未規定先列有理式，也可由通項直接寫出。輸出：寫出或選出部分分式形式。115 第 4 題承接缺漏的初值，答案也隨第三項改變。",
+    "hit_years": [
+      109,
+      111,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntu-109-dm_la#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#3",
+        "year": 111,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#4",
+        "year": 115,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-3": {
+    "section": "template",
+    "claim": "整數解計數。輸入：整數變數的取值限制，以及總和的等式或範圍。操作：依嚴格或非嚴格邊界計數；可用變數平移、補鬆弛變數或累計數相減，卷面未指定解法。輸出：填寫或選出公式、數值或指定的餘數。",
+    "hit_years": [
+      107,
+      108,
+      109,
+      111,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "ntu-107-dm_la#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#6",
+        "year": 108,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#3",
+        "year": 109,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#4",
+        "year": 111,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#6",
+        "year": 114,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-4": {
+    "section": "template",
+    "claim": "有限集合上的函數、關係或有標號圖計數。輸入：有限集合、函數集合或有標號頂點，加上性質限制。操作：計算函數、關係或圖的個數；可按自由選擇計數，或扣除不合條件者。輸出：依題寫公式、選答案或取餘。107 第 5 題以允許自環的前格納入，後格另限邊數。",
+    "hit_years": [
+      106,
+      107,
+      109,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 9,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "ntu-106-dm_la#6",
+        "year": 106,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-dm_la#4",
+        "year": 107,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-dm_la#5",
+        "year": 107,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#2",
+        "year": 109,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#5",
+        "year": 111,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#5",
+        "year": 112,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-dm_la#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-313.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#3",
+        "year": 114,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#2",
+        "year": 115,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-5": {
+    "section": "template",
+    "claim": "堆積操作的手動模擬。輸入：數列與最小堆或最大堆的操作。操作：依指定順序插入、刪除最小值，或由下而上建堆。輸出：選出指定位置或左子節點的值、選出最後的陣列，或畫出最後的樹。",
+    "hit_years": [
+      107,
+      108,
+      111,
+      115
+    ],
+    "hit_count": 6,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntu-107-ds_algo#10",
+        "year": 107,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#9",
+        "year": 107,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#3",
+        "year": 108,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#7",
+        "year": 111,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#8",
+        "year": 111,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#10",
+        "year": 115,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-6": {
+    "section": "template",
+    "claim": "KMP 前處理。輸入：字串、樣式表或 KMP 前處理程式。操作：依最長相等真前後綴或失配回退規則推算。輸出：選出指定位置的值、整個陣列或補成回文所需字數的公式，或填回退指令的執行次數。",
+    "hit_years": [
+      110,
+      111,
+      112,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntu-110-ds_algo#17",
+        "year": 110,
+        "qno": "17",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#11",
+        "year": 111,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#16",
+        "year": 112,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#8",
+        "year": 115,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-7": {
+    "section": "template",
+    "claim": "管線相依與時序。輸入：一段指令，加上管線或指令延遲條件。操作：依題分析相依、危障、各級所處狀態，或迴圈改寫的影響。輸出：說明停頓原因、填指令編號或轉送訊號，或選出空指令數、週期數、含分支預測的正確敘述。",
+    "hit_years": [
+      109,
+      110,
+      111,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "regular"
+    },
+    "hits": [
+      {
+        "key": "ntu-109-co_os#1(c)",
+        "year": 109,
+        "qno": "1(c)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-co_os#7(b)",
+        "year": 110,
+        "qno": "7(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/396.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-co_os#7(c)",
+        "year": 110,
+        "qno": "7(c)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/396.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-co_os#5",
+        "year": 111,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-360.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q7",
+        "year": 112,
+        "qno": "Q7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#16",
+        "year": 114,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#17",
+        "year": 114,
+        "qno": "17",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q11",
+        "year": 115,
+        "qno": "Q11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-275.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-template-8": {
+    "section": "template",
+    "claim": "Roofline 模型與算術密度。輸入：程式與資料傳輸條件，或直接給算術密度、Roofline 圖或硬體規格。操作：計算密度，或判讀運算與頻寬的限制。輸出：寫出或選出密度、效能上限、時間，或最佳化與硬體改動的效果。",
+    "hit_years": [
+      106,
+      109,
+      112,
+      113
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "template": {
+      "slots": 10,
+      "grade": "recurring"
+    },
+    "hits": [
+      {
+        "key": "ntu-106-co_os#3",
+        "year": 106,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-co_os#1(j)",
+        "year": 109,
+        "qno": "1(j)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q2",
+        "year": 112,
+        "qno": "Q2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q3",
+        "year": 112,
+        "qno": "Q3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q4",
+        "year": 112,
+        "qno": "Q4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q5",
+        "year": 112,
+        "qno": "Q5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-1": {
+    "section": "trap",
+    "claim": "資料結構與演算法卷的倒扣依年度、題號與題型而定（以題計）。證明有單獨扣分規定（106 的第 4(b)、5(b) 題），選擇有按整題扣分者（107 的第 1～16 題、110 的第 1～20 題）與按選項扣分者（112 的第 1～14 題、113 的第 1～12 題中的複選），另有錯答或錯選記零者（114 的第 1～17 題，列為對照）。109、111、115 全卷未見倒扣明文。",
+    "hit_years": [
+      106,
+      107,
+      110,
+      112,
+      113
+    ],
+    "hit_count": 64,
+    "checked_years_count": 10,
+    "counter_count": 17,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-106-ds_algo#4(b)",
+        "year": 106,
+        "qno": "4(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-ds_algo#5(b)",
+        "year": 106,
+        "qno": "5(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#10",
+        "year": 107,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#11",
+        "year": 107,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#12",
+        "year": 107,
+        "qno": "12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#13",
+        "year": 107,
+        "qno": "13",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#14",
+        "year": 107,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#15",
+        "year": 107,
+        "qno": "15",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#16",
+        "year": 107,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#2",
+        "year": 107,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#3",
+        "year": 107,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#4",
+        "year": 107,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#5",
+        "year": 107,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#6",
+        "year": 107,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#7",
+        "year": 107,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#8",
+        "year": 107,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#9",
+        "year": 107,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#10",
+        "year": 110,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#11",
+        "year": 110,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#12",
+        "year": 110,
+        "qno": "12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#13",
+        "year": 110,
+        "qno": "13",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#14",
+        "year": 110,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#15",
+        "year": 110,
+        "qno": "15",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#16",
+        "year": 110,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#17",
+        "year": 110,
+        "qno": "17",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#18",
+        "year": 110,
+        "qno": "18",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#19",
+        "year": 110,
+        "qno": "19",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#2",
+        "year": 110,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#20",
+        "year": 110,
+        "qno": "20",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#3",
+        "year": 110,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#4",
+        "year": 110,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#5",
+        "year": 110,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#6",
+        "year": 110,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#7",
+        "year": 110,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#8",
+        "year": 110,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-ds_algo#9",
+        "year": 110,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#1",
+        "year": 112,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#11",
+        "year": 112,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#12",
+        "year": 112,
+        "qno": "12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#13",
+        "year": 112,
+        "qno": "13",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#14",
+        "year": 112,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#2",
+        "year": 112,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#5",
+        "year": 112,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#6",
+        "year": 112,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#7",
+        "year": 112,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#8",
+        "year": 112,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#9",
+        "year": 112,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#10",
+        "year": 113,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#11",
+        "year": 113,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#12",
+        "year": 113,
+        "qno": "12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#2",
+        "year": 113,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#3",
+        "year": 113,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#4",
+        "year": 113,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#5",
+        "year": 113,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#6",
+        "year": 113,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#7",
+        "year": 113,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#8",
+        "year": 113,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-ds_algo#9",
+        "year": 113,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-312.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-2": {
+    "section": "trap",
+    "claim": "多選題有要求選齊真敘述才算正確、全對才給分或明示無部分分的題目（以題計）。另有要求選出正解但未寫給分門檻，或明定逐項計分的題目，列為對照。",
+    "hit_years": [
+      106,
+      107,
+      110,
+      112,
+      114
+    ],
+    "hit_count": 14,
+    "checked_years_count": 10,
+    "counter_count": 92,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-106-co_os#3",
+        "year": 106,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-co_os#4",
+        "year": 106,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-dm_la#10",
+        "year": 107,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-dm_la#9",
+        "year": 107,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-co_os#8",
+        "year": 110,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/396.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-dm_la#10",
+        "year": 110,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-dm_la#9",
+        "year": 110,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#11",
+        "year": 112,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#6",
+        "year": 112,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#7",
+        "year": 112,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#8",
+        "year": 112,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#9",
+        "year": 112,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-3": {
+    "section": "trap",
+    "claim": "題目只收正確敘述的總數，填數字或選對應的個數。若其餘判斷正確，單句誤判會讓總數差一。",
+    "hit_years": [
+      108,
+      111,
+      112,
+      115
+    ],
+    "hit_count": 8,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-108-dm_la#10",
+        "year": 108,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#8",
+        "year": 108,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#9",
+        "year": 108,
+        "qno": "9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#6",
+        "year": 111,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#7",
+        "year": 111,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#2",
+        "year": 115,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-4": {
+    "section": "trap",
+    "claim": "計算機結構與作業系統卷的選擇題，有些選項以輸出值、計算所得的中間量、多項式係數或十進位數字組成代數關係，只需判斷各選項所用的量是否符合關係。",
+    "hit_years": [
+      111,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 7,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-111-co_os#18",
+        "year": 111,
+        "qno": "18",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-360.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q17",
+        "year": 112,
+        "qno": "Q17",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#3",
+        "year": 114,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#5",
+        "year": 114,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q14",
+        "year": 115,
+        "qno": "Q14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-275.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-5": {
+    "section": "trap",
+    "claim": "整數解計數須分辨變數下界、總和雙界與嚴格或非嚴格上界。不同寫法可指向同一解集，同一邊界也可能改換選答或填答。111 是正整數解的等式，列為對照。",
+    "hit_years": [
+      107,
+      108,
+      109,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 6,
+    "checked_years_count": 7,
+    "counter_count": 1,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-107-dm_la#1",
+        "year": 107,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_419.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#6",
+        "year": 108,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-dm_la#3",
+        "year": 109,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/408_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#6",
+        "year": 114,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-6": {
+    "section": "trap",
+    "claim": "數學卷 111 的第 2、3 題與 112 的第 2、3 題是同一組配對：兩題各給一個二階遞迴，第 2 題求閉式、第 3 題求生成函數的部分分式，兩個遞迴式只差一個係數的正負號，選項之間只差根的配對與正負號，112 把 111 兩題的遞迴式互換。其他年度的遞迴加生成函數連號題（109、114、115）沿用同一個遞迴，沒有這種對調，只列入檢查。",
+    "hit_years": [
+      111,
+      112
+    ],
+    "hit_count": 4,
+    "checked_years_count": 5,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-111-dm_la#2",
+        "year": 111,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#3",
+        "year": 111,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#2",
+        "year": 112,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#3",
+        "year": 112,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-7": {
+    "section": "trap",
+    "claim": "以 NP 類別或歸約為主題的選擇題，要求依已知結果或給定歸約判斷敘述，核對方向、量詞、類別、時間界或近似保證，選出成立者或成立的個數。手寫的歸約證明題、問建構細節的題目與只有一個選項涉及 NP 難度的題目只列入檢查。",
+    "hit_years": [
+      110,
+      111,
+      114,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 6,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-110-ds_algo#19",
+        "year": 110,
+        "qno": "19",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/397.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-ds_algo#12",
+        "year": 111,
+        "qno": "12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-361.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#17",
+        "year": 114,
+        "qno": "17",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#6",
+        "year": 115,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-trap-8": {
+    "section": "trap",
+    "claim": "部分題目的定義、參數或選項需另核對，例如樹高慣例、排程時間片與量詞範圍。有的條件不足，有的按不同約定或同一解讀會有多個可辯護的答案。題鍵的篩選方式見查漏記錄。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 38,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-106-co_os#10(a)",
+        "year": 106,
+        "qno": "10(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-106-dm_la#2",
+        "year": 106,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-co_os#10(e)",
+        "year": 107,
+        "qno": "10(e)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_417.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-co_os#4",
+        "year": 107,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_417.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#11",
+        "year": 107,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#13",
+        "year": 107,
+        "qno": "13",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#14",
+        "year": 107,
+        "qno": "14",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#4",
+        "year": 107,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-ds_algo#8",
+        "year": 107,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_418.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-co_os#4(b)",
+        "year": 108,
+        "qno": "4(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-co_os#4(c)",
+        "year": 108,
+        "qno": "4(c)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-dm_la#2",
+        "year": 108,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#8",
+        "year": 108,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-co_os#1(f)",
+        "year": 109,
+        "qno": "1(f)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-co_os#2(i)",
+        "year": 109,
+        "qno": "2(i)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-co_os#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-ds_algo#5",
+        "year": 109,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/407_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-co_os#3(d)",
+        "year": 110,
+        "qno": "3(d)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/396.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-co_os#3(e)",
+        "year": 110,
+        "qno": "3(e)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/396.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-dm_la#6(a)",
+        "year": 110,
+        "qno": "6(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-co_os#11",
+        "year": 111,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-360.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-111-dm_la#6",
+        "year": 111,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-362.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-dm_la#10",
+        "year": 112,
+        "qno": "10",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-348.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#11",
+        "year": 112,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#4",
+        "year": 112,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#5",
+        "year": 113,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#18",
+        "year": 114,
+        "qno": "18",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#7",
+        "year": 114,
+        "qno": "7",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#11",
+        "year": 114,
+        "qno": "11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#14",
+        "year": 114,
+        "qno": "14",
+        "link": "<a href=\"algo.html#q-algo.graph.flow-2\">代表題</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#4",
+        "year": 114,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q11",
+        "year": 115,
+        "qno": "Q11",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-275.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q12",
+        "year": 115,
+        "qno": "Q12",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-275.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q13",
+        "year": 115,
+        "qno": "Q13",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-275.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#23",
+        "year": 115,
+        "qno": "23",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#25",
+        "year": 115,
+        "qno": "25",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-ds_algo#5",
+        "year": 115,
+        "qno": "5",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-276.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-strategy-1": {
+    "section": "strategy",
+    "claim": "計算機結構與作業系統卷的複選題，卷面明文每個選項分別計分、選錯不倒扣：111 的第 8～19 題、112 的 Q9～Q17、114 的第 6～12 題、115 的 Q1～Q14；112 與 115 另寫明整題空白則該題零分（以卷計，每卷一個題鍵）。113 的第 1～8 題只寫「只有正確選項得分」，未提倒扣與否，不計入。",
+    "hit_years": [
+      111,
+      112,
+      114,
+      115
+    ],
+    "hit_count": 4,
+    "checked_years_count": 5,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "ntu-111-co_os#8",
+        "year": 111,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/111/111-360.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-co_os#Q9",
+        "year": 112,
+        "qno": "Q9",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-346.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-co_os#6",
+        "year": 114,
+        "qno": "6",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-294.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-co_os#Q1",
+        "year": 115,
+        "qno": "Q1",
+        "link": "<a href=\"os.html#q-os.intro.structure-1\">代表題</a>"
+      }
+    ]
+  },
+  "ntu-strategy-2": {
+    "section": "strategy",
+    "claim": "以卷計，數學卷有要求在指定首頁畫表填答或填入試卷所附表格者，仍須按題補理由或證明。115 要求化簡，分數須按規定有理化或約成最簡分數。106、107、109、111、112 的卷首未見畫表規定，只列入檢查（每卷一個題鍵）。",
+    "hit_years": [
+      108,
+      110,
+      113,
+      114,
+      115
+    ],
+    "hit_count": 5,
+    "checked_years_count": 10,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "ntu-108-dm_la#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_414.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-110-dm_la#1",
+        "year": 110,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/110/398.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-dm_la#1",
+        "year": 113,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-313.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-dm_la#1",
+        "year": 114,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-296.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-115-dm_la#1",
+        "year": 115,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/115/115-277.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-strategy-3": {
+    "section": "strategy",
+    "claim": "以卷計，計算機結構與作業系統卷有在卷首或作業系統段提醒條件可能多餘或不足，必要時自行設假設。113 的作業系統段明要說明所採假設，其他卷也建議註明以便核對推論。110 的填格卷全卷未見這則提醒，只列入檢查（每卷一個題鍵）。",
+    "hit_years": [
+      106,
+      107,
+      108,
+      109,
+      113
+    ],
+    "hit_count": 5,
+    "checked_years_count": 6,
+    "counter_count": 0,
+    "unit": "卷",
+    "hits": [
+      {
+        "key": "ntu-106-co_os#9(a)",
+        "year": 106,
+        "qno": "9(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/106g/106_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-107-co_os#10(a)",
+        "year": 107,
+        "qno": "10(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/107_1/107_graduate_417.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-co_os#1(a)",
+        "year": 108,
+        "qno": "1(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_412.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-109-co_os#2(a)",
+        "year": 109,
+        "qno": "2(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/109/406_graduate-109.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-113-co_os#9A",
+        "year": 113,
+        "qno": "9A",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/113/113-311.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  },
+  "ntu-strategy-4": {
+    "section": "strategy",
+    "claim": "以題計，部分資料結構與演算法卷的非選擇題明定不給部分分或只評完全正確的最終答案。108 仍依小題補說明，112 第 15 題須標清最終結果。另有明要理由、推導或證明的題目，列為對照。",
+    "hit_years": [
+      108,
+      112,
+      114
+    ],
+    "hit_count": 23,
+    "checked_years_count": 10,
+    "counter_count": 25,
+    "unit": "題",
+    "hits": [
+      {
+        "key": "ntu-108-ds_algo#1",
+        "year": 108,
+        "qno": "1",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#10(a)",
+        "year": 108,
+        "qno": "10(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#10(b)",
+        "year": 108,
+        "qno": "10(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#2",
+        "year": 108,
+        "qno": "2",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#3",
+        "year": 108,
+        "qno": "3",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#4",
+        "year": 108,
+        "qno": "4",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#5(a)(1)",
+        "year": 108,
+        "qno": "5(a)(1)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#5(a)(2)",
+        "year": 108,
+        "qno": "5(a)(2)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#5(a)(3)",
+        "year": 108,
+        "qno": "5(a)(3)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#5(b)",
+        "year": 108,
+        "qno": "5(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#5(c)",
+        "year": 108,
+        "qno": "5(c)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#6(a)",
+        "year": 108,
+        "qno": "6(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#6(b)",
+        "year": 108,
+        "qno": "6(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#6(c)",
+        "year": 108,
+        "qno": "6(c)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#7(a)",
+        "year": 108,
+        "qno": "7(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#7(b)",
+        "year": 108,
+        "qno": "7(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#7(c)",
+        "year": 108,
+        "qno": "7(c)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#8",
+        "year": 108,
+        "qno": "8",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#9(a)",
+        "year": 108,
+        "qno": "9(a)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-108-ds_algo#9(b)",
+        "year": 108,
+        "qno": "9(b)",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam/graduate/108/108_graduate_413.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#15",
+        "year": 112,
+        "qno": "15",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-112-ds_algo#16",
+        "year": 112,
+        "qno": "16",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/112/2023-347.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      },
+      {
+        "key": "ntu-114-ds_algo#18",
+        "year": 114,
+        "qno": "18",
+        "link": "<a href=\"https://exam.lib.ntu.edu.tw/sites/default/files/exam//graduate/114/114-295.pdf\" target=\"_blank\" rel=\"noopener\">原卷</a>"
+      }
+    ]
+  }
+}

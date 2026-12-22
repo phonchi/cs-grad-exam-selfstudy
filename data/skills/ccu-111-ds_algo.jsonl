@@ -1,0 +1,22 @@
+{"qno": "1", "skill": "calc", "by": "opus"}
+{"qno": "2", "skill": "concept", "by": "opus", "note": "辨認sizeof取元素數的寫法"}
+{"qno": "3", "skill": "concept", "by": "opus"}
+{"qno": "4", "skill": "concept", "by": "opus", "note": "推理位移對位元的效果，無數值計算", "checked_by": "astra"}
+{"qno": "5", "skill": "trace", "by": "opus"}
+{"qno": "7", "skill": "concept", "by": "opus"}
+{"qno": "8", "skill": "concept", "by": "opus"}
+{"qno": "9", "skill": "concept", "by": "opus"}
+{"qno": "10", "skill": "calc", "by": "opus"}
+{"qno": "11", "skill": "calc", "by": "opus"}
+{"qno": "12", "skill": "calc", "by": "opus"}
+{"qno": "13", "skill": "calc", "by": "opus"}
+{"qno": "14", "skill": "calc", "by": "opus"}
+{"qno": "15", "skill": "calc", "by": "opus"}
+{"qno": "16.1", "skill": "calc", "by": "opus"}
+{"qno": "16.2", "skill": "calc", "by": "opus"}
+{"qno": "16.3", "skill": "calc", "by": "opus"}
+{"qno": "17.1", "skill": "calc", "by": "opus"}
+{"qno": "17.2", "skill": "calc", "by": "opus"}
+{"qno": "18", "skill": "concept", "by": "opus"}
+{"qno": "19(a)", "skill": "calc", "by": "opus", "note": "須在給定負邊圖上實際執行Dijkstra驗算結果"}
+{"qno": "19(d)", "skill": "concept", "by": "opus"}

@@ -1,0 +1,25 @@
+{"qno": "I-MC1", "skill": "calc", "by": "opus"}
+{"qno": "I-MC2", "skill": "concept", "by": "opus"}
+{"qno": "I-MC3", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "I-MC4", "skill": "calc", "by": "opus", "note": "須逐一檢查與模數互質"}
+{"qno": "I-MC5", "skill": "calc", "by": "opus"}
+{"qno": "I-MC6", "skill": "calc", "by": "opus"}
+{"qno": "I-MC7", "skill": "concept", "by": "opus"}
+{"qno": "I-MC8", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "I-MC9", "skill": "concept", "by": "opus"}
+{"qno": "I-MC10", "skill": "calc", "by": "opus"}
+{"qno": "II-TF1", "skill": "calc", "by": "opus", "note": "須以列運算化簡判斷行列式"}
+{"qno": "II-TF2", "skill": "calc", "by": "opus"}
+{"qno": "II-TF3", "skill": "calc", "by": "opus"}
+{"qno": "II-TF4", "skill": "concept", "by": "opus"}
+{"qno": "II-TF5", "skill": "concept", "by": "opus"}
+{"qno": "II-TF6", "skill": "calc", "by": "opus"}
+{"qno": "II-TF7", "skill": "calc", "by": "opus"}
+{"qno": "II-TF8", "skill": "concept", "by": "opus"}
+{"qno": "II-TF9", "skill": "concept", "by": "opus", "note": "依首元為零的性質判斷"}
+{"qno": "II-TF10", "skill": "concept", "by": "opus"}
+{"qno": "II-MC1", "skill": "concept", "by": "opus"}
+{"qno": "II-MC2", "skill": "calc", "by": "opus"}
+{"qno": "II-MC3", "skill": "calc", "by": "opus"}
+{"qno": "II-MC4", "skill": "calc", "by": "opus"}
+{"qno": "II-MC5", "skill": "calc", "by": "opus"}

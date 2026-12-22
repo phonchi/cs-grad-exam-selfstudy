@@ -1,0 +1,25 @@
+{"qno": "4", "skill": "concept", "by": "opus"}
+{"qno": "5", "skill": "concept", "by": "opus", "note": "題幹在第2頁可讀，選項未OCR，依詳解為宣告/定義判斷"}
+{"qno": "6(甲)", "skill": "concept", "by": "opus", "note": "題幹為圖片未OCR，依詳解"}
+{"qno": "6(乙)", "skill": "concept", "by": "opus", "note": "題幹為圖片未OCR，依詳解"}
+{"qno": "6(丙)", "skill": "concept", "by": "opus", "note": "題幹為圖片未OCR，依詳解", "checked_by": "astra"}
+{"qno": "6(丁)", "skill": "concept", "by": "opus", "note": "題幹為圖片未OCR，依詳解"}
+{"qno": "7(甲)", "skill": "concept", "by": "opus", "note": "題幹為圖片未OCR，依詳解"}
+{"qno": "7(乙)", "skill": "concept", "by": "opus", "note": "題幹為圖片未OCR，依詳解"}
+{"qno": "8(1)", "skill": "calc", "by": "opus", "note": "敘述給定節點數，須算出比對"}
+{"qno": "8(2)", "skill": "concept", "by": "opus"}
+{"qno": "8(3)", "skill": "concept", "by": "opus"}
+{"qno": "8(4)", "skill": "concept", "by": "opus"}
+{"qno": "8(5)", "skill": "concept", "by": "opus"}
+{"qno": "9(1)", "skill": "calc", "by": "opus"}
+{"qno": "9(2)", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "9(3)", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "9(4)", "skill": "calc", "by": "opus"}
+{"qno": "9(5)", "skill": "calc", "by": "opus"}
+{"qno": "10(a)", "skill": "concept", "by": "opus"}
+{"qno": "10(b)", "skill": "concept", "by": "opus"}
+{"qno": "10(c)", "skill": "concept", "by": "opus"}
+{"qno": "10(d)", "skill": "concept", "by": "opus"}
+{"qno": "11(a)", "skill": "concept", "by": "opus", "note": "依圖有負邊判斷演算法適用性"}
+{"qno": "11(b)", "skill": "concept", "by": "opus"}
+{"qno": "11(c)", "skill": "concept", "by": "opus", "note": "依圖有環判斷可否拓樸排序"}

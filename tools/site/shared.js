@@ -146,7 +146,7 @@ function updateSchools() {
   for (const link of document.querySelectorAll('[data-nav-subject]')) {
     const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
     link.classList.toggle('no-exam', !hasExam);
-    link.title = hasExam ? '' : '你選的學校不考這科';
+    link.title = hasExam ? '' : '所選學校的收錄卷未見此科考次';
   }
   document.dispatchEvent(new Event('schoolschange'));
 }

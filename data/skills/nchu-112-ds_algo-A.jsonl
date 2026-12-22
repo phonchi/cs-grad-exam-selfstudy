@@ -1,0 +1,8 @@
+{"qno": "A-1", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "A-2", "skill": "concept", "by": "opus"}
+{"qno": "B-1", "skill": "calc", "by": "opus", "note": "須逐一檢查探查序列的區間限制"}
+{"qno": "C-I", "skill": "trace", "by": "opus"}
+{"qno": "C-II", "skill": "code", "by": "opus", "note": "選出補完程式的空白敘述"}
+{"qno": "C-III", "skill": "code", "by": "opus", "note": "選出補完迴圈條件"}
+{"qno": "D-I", "skill": "calc", "by": "opus"}
+{"qno": "D-V", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解"}

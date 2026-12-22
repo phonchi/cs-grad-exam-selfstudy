@@ -1,0 +1,28 @@
+{"qno": "1", "skill": "concept", "by": "opus"}
+{"qno": "2", "skill": "calc", "by": "opus"}
+{"qno": "3", "skill": "calc", "by": "opus"}
+{"qno": "4", "skill": "concept", "by": "opus"}
+{"qno": "5", "skill": "calc", "by": "opus"}
+{"qno": "6", "skill": "calc", "by": "opus"}
+{"qno": "7", "skill": "calc", "by": "opus"}
+{"qno": "8", "skill": "calc", "by": "opus"}
+{"qno": "9", "skill": "calc", "by": "opus", "note": "須逐一檢查搜尋序列區間限制"}
+{"qno": "10", "skill": "trace", "by": "opus"}
+{"qno": "11", "skill": "concept", "by": "opus"}
+{"qno": "12", "skill": "concept", "by": "opus"}
+{"qno": "13", "skill": "concept", "by": "opus"}
+{"qno": "14", "skill": "concept", "by": "opus"}
+{"qno": "15", "skill": "concept", "by": "opus", "note": "辨認經典雙遞迴的複雜度"}
+{"qno": "16", "skill": "concept", "by": "opus"}
+{"qno": "17", "skill": "concept", "by": "opus"}
+{"qno": "18", "skill": "calc", "by": "opus", "note": "題幹OCR部分缺，依詳解為具體格子路徑數計算"}
+{"qno": "19", "skill": "concept", "by": "opus", "note": "題幹OCR缺，依詳解"}
+{"qno": "20", "skill": "code", "by": "opus", "note": "選出補完程式空格", "checked_by": "astra"}
+{"qno": "B1-1", "skill": "trace", "by": "opus"}
+{"qno": "B1-2", "skill": "trace", "by": "opus"}
+{"qno": "B1-3", "skill": "calc", "by": "opus"}
+{"qno": "B1-4", "skill": "calc", "by": "opus"}
+{"qno": "B1-5", "skill": "calc", "by": "opus"}
+{"qno": "B1-6", "skill": "calc", "by": "opus"}
+{"qno": "B2-1", "skill": "calc", "by": "opus"}
+{"qno": "B2-2", "skill": "concept", "by": "opus"}

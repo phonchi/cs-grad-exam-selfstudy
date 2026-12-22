@@ -1,0 +1,35 @@
+{"qno": "I-一-1", "skill": "concept", "by": "opus"}
+{"qno": "I-一-2", "skill": "concept", "by": "opus"}
+{"qno": "I-一-3", "skill": "concept", "by": "opus"}
+{"qno": "I-一-4", "skill": "calc", "by": "opus", "note": "須計算各元素的階判斷原根"}
+{"qno": "I-一-5", "skill": "calc", "by": "opus", "note": "須逐一檢驗各數是否質數"}
+{"qno": "I-一-6", "skill": "calc", "by": "opus"}
+{"qno": "I-一-7", "skill": "calc", "by": "opus"}
+{"qno": "I-一-8", "skill": "concept", "by": "opus"}
+{"qno": "I-一-9", "skill": "concept", "by": "opus"}
+{"qno": "I-一-10", "skill": "concept", "by": "opus"}
+{"qno": "I-二-1", "skill": "concept", "by": "opus"}
+{"qno": "I-二-2", "skill": "concept", "by": "opus", "checked_by": "astra"}
+{"qno": "I-二-3", "skill": "calc", "by": "opus", "checked_by": "astra"}
+{"qno": "I-二-4", "skill": "concept", "by": "opus"}
+{"qno": "I-二-5", "skill": "concept", "by": "opus"}
+{"qno": "I-二-6", "skill": "calc", "by": "opus"}
+{"qno": "I-二-7", "skill": "concept", "by": "opus"}
+{"qno": "I-二-8", "skill": "calc", "by": "opus"}
+{"qno": "I-二-9", "skill": "concept", "by": "opus"}
+{"qno": "I-二-10", "skill": "concept", "by": "opus"}
+{"qno": "II-一-1", "skill": "concept", "by": "opus"}
+{"qno": "II-一-2", "skill": "concept", "by": "opus"}
+{"qno": "II-一-3", "skill": "calc", "by": "opus", "note": "具體多項式須檢驗線性獨立"}
+{"qno": "II-一-4", "skill": "calc", "by": "opus", "note": "須算行列式或化簡判斷"}
+{"qno": "II-一-5", "skill": "concept", "by": "opus"}
+{"qno": "II-一-6", "skill": "concept", "by": "opus"}
+{"qno": "II-一-7", "skill": "calc", "by": "opus", "note": "須求特徵空間維度"}
+{"qno": "II-一-8", "skill": "concept", "by": "opus"}
+{"qno": "II-一-9", "skill": "concept", "by": "opus"}
+{"qno": "II-一-10", "skill": "calc", "by": "opus", "note": "須以主子式等判斷正定"}
+{"qno": "II-二-1", "skill": "concept", "by": "opus", "note": "依定義辨認基本矩陣"}
+{"qno": "II-二-2", "skill": "calc", "by": "opus"}
+{"qno": "II-二-3", "skill": "concept", "by": "opus", "note": "依定義檢查共軛轉置"}
+{"qno": "II-二-4", "skill": "calc", "by": "opus"}
+{"qno": "II-二-5", "skill": "calc", "by": "opus"}

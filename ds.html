@@ -246,7 +246,7 @@ main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
   border-radius: 8px;
   padding: .7rem;
 }
-.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.5rem; cursor: pointer; }
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; }   /* 觸控目標至少 44px */
 .school-choices :is(p, button) { grid-column: 1 / -1; }
 .school-choices p { margin: 0; }
 
@@ -353,6 +353,74 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
   .topic-tabs > .btn { padding-inline: .45rem; }
   .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
 }
+
+/* 各校總覽與分析 */
+.school-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.school-overview-card, .school-chart, .school-hero {
+  min-width: 0;
+  padding: clamp(.9rem, 2vw, 1.4rem);
+}
+.school-overview-card h2, .school-chart h3 { margin-top: 0; }
+.school-overview-card .btn { margin-top: .5rem; }
+.school-switch { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.school-switch [aria-current="page"] { color: var(--card); background: var(--accent2); }
+.school-switch a, .school-overview-card a.btn, .school-details > summary,
+body[class*="page-school-"] .toc a, #year-filter { min-height: 44px; }
+.school-hero { margin: 0 0 2rem; }
+.school-hero > strong { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.4 var(--serif); color: var(--accent2); }
+.school-hero > span { display: block; color: var(--muted); margin-bottom: .6rem; }
+.school-chart { margin-bottom: .8rem; }
+.school-stack { width: 100%; display: flex; overflow: hidden; height: 1.6rem; background: var(--paper); border-radius: 5px; }
+.stack-piece { flex: 0 0 auto; border-right: 1px solid var(--card); }
+.tone-0 { background: var(--accent2); }
+.tone-1 { background: var(--accent3); }
+.tone-2 { background: var(--accent); }
+.tone-3 { background: color-mix(in srgb, var(--accent2) 58%, var(--card)); }
+.tone-4 { background: color-mix(in srgb, var(--accent3) 58%, var(--card)); }
+.tone-5 { background: color-mix(in srgb, var(--accent) 58%, var(--card)); }
+.tone-6 { background: var(--muted); }
+.tone-7 { background: repeating-linear-gradient(135deg, var(--accent2) 0 3px, var(--card) 3px 6px); }
+.tone-8 { background: repeating-linear-gradient(135deg, var(--accent3) 0 3px, var(--card) 3px 6px); }
+.stack-legend { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .32rem 1rem; }
+.stack-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: center; gap: .45rem; font-size: .86rem; }
+.stack-swatch { width: 12px; height: 12px; border-radius: 2px; }
+.stack-legend li > :last-child { color: var(--muted); text-align: right; }
+.school-bars { list-style: none; padding: 0; margin: .7rem 0 1rem; display: grid; gap: .65rem; }
+.school-bars li { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: .25rem .75rem; align-items: center; }
+.school-bars li > div:first-child { grid-row: span 2; }
+.school-bars small { display: block; color: var(--muted); }
+.school-bar-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto); align-items: center; gap: .55rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.school-bar-track { display: block; background: var(--card-border); height: .75rem; border-radius: 4px; overflow: hidden; }
+.school-bar-fill { display: block; height: 100%; background: var(--accent2); }
+.school-bar-fill.peer { background: var(--accent3); }
+.school-details-body { min-width: 0; padding: .65rem .9rem; }
+.claim-summary { display: block; color: var(--muted); font-size: .85rem; margin: .3rem 0; }
+.school-dots { min-width: 40rem; }
+.school-dots td:not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .3rem; }
+.trend-dot { display: inline-block; font-size: 1.05rem; font-weight: 700; }
+.trend-dot.hit { color: var(--accent2); }
+.trend-dot.miss, .trend-dot.no_slot { color: var(--muted); }
+.trend-dot.missing { color: var(--accent); }
+.school-metrics { display: grid; grid-template-columns: 1fr auto; gap: .35rem .75rem; margin: .5rem 0 0; }
+.school-metrics dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflow-x: auto; }
+.page-schools #overview-heatmap .heat-table { min-width: 35rem; }
+@media (max-width: 599px) {
+  .school-switch { gap: .35rem; }
+  .school-bars li { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .school-bars li > div:first-child { grid-row: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+}
+.page-schools .toc a, .school-details-body a,
+.school-card-grid h3 a { min-height: 44px; display: inline-flex; align-items: center; }
+.page-schools .site-nav a, body[class*="page-school-"] .site-nav a {
+  display: flex; flex-direction: column; justify-content: center; min-height: 44px;
+}
+.school-template-content .school-chart { margin-block: .65rem; }
 
 /* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
 .topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
@@ -523,7 +591,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
     </header>
 
 
-<p id="subject-unavailable" class="info-card subject-unavailable" hidden>你選的學校不考這科</p>
+<p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <div id="subject-body">
 <details class="reading subject-guide"><summary>本科準備方向</summary><div class="markdown lazy-math"><p>78 考次。必考 3 項占配分 34.8%，常考 6 項占 39.8%。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率 %</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>比較式排序與穩定性</td><td>69.2</td><td>背各法的複雜度與穩定性；手算快速排序的分割</td></tr><tr><td>必考</td><td>堆積與優先佇列</td><td>59.0</td><td>手算建堆、插入、刪除</td></tr><tr><td>必考</td><td>堆疊與運算式轉換</td><td>50.0</td><td>中序、前序、後序互轉</td></tr><tr><td>常考</td><td>二元樹性質、走訪與重建</td><td>44.9</td><td>由兩種走訪序列重建</td></tr><tr><td>常考</td><td>二元搜尋樹</td><td>39.7</td><td>連續插入、刪除後畫出樹形</td></tr><tr><td>常考</td><td>鏈結串列操作</td><td>37.2</td><td>以指標寫插入、刪除、反轉</td></tr><tr><td>常考</td><td>遞迴程式追蹤</td><td>35.9</td><td>追蹤遞迴呼叫的輸出與呼叫次數</td></tr><tr><td>常考</td><td>開放定址雜湊</td><td>33.3</td><td>三種探查法填表</td></tr><tr><td>常考</td><td>圖的走訪與連通元件</td><td>29.5</td><td>寫出廣度優先、深度優先的走訪序列</td></tr></tbody></table></div></div></details>
@@ -2443,7 +2511,7 @@ function updateSchools() {
   for (const link of document.querySelectorAll('[data-nav-subject]')) {
     const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
     link.classList.toggle('no-exam', !hasExam);
-    link.title = hasExam ? '' : '你選的學校不考這科';
+    link.title = hasExam ? '' : '所選學校的收錄卷未見此科考次';
   }
   document.dispatchEvent(new Event('schoolschange'));
 }
