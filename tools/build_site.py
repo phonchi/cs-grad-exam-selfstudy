@@ -619,6 +619,7 @@ def main():
     body, data = home_page(direction, schools, topics, params, bosses)
     # 各校各科的總配分占比：首頁「今天先做」依此加權，讓分數少的加考科目不會因考點少而排到最前面
     data["subjectShare"] = {school: summary["schools"][school]["subject_points_share"] for school in schools}
+    data["questionIds"] = [question["id"] for question in solutions]  # 錯題數只算本站有的題目
     save("index", "資工所考古題衝刺站", "", [], body, data, asset("home.js"))
     topic_lookup = {t["id"]: {**t, "name": public_text(t["name"])} for t in summary["topics"]}
     for subject, name in subjects.items():

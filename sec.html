@@ -1488,21 +1488,36 @@ const HC = {
       return false;
     }
   },
-  // 步驟勾選的儲存鍵。各站同網域、共用 localStorage，所以 progressSite 有值的站用自己的鍵；
-  // 第一次開啟時先複製一份原本共用的進度，之後各記各的。
-  progressKey(name) {
+  // 本機紀錄的儲存鍵。各站同網域、共用 localStorage，所以 progressSite 有值的站用自己的鍵；
+  // 第一次開啟時先複製一份原本共用的紀錄，之後各記各的。沒有舊紀錄就存 null，表示已經分開過。
+  storageKey(name) {
     const shared = `cs-grad-exam:${name}`;
     if (!pageData.progressSite) return shared;
     const own = `cs-grad-exam-${pageData.progressSite}:${name}`;
+    let old;
     try {
-      if (localStorage.getItem(own) === null) localStorage.setItem(own, localStorage.getItem(shared) ?? '[]');
-    } catch { /* Storage can be blocked. */ }
-    return own;
+      if (localStorage.getItem(own) !== null) return own;
+      old = localStorage.getItem(shared) ?? 'null';
+    } catch {
+      return own; // 瀏覽器禁止讀取：之後恢復時也不能寫進另一站的紀錄
+    }
+    try {
+      localStorage.setItem(own, old);
+      return own;
+    } catch {
+      return shared; // 空間不足而複製失敗：至少還讀得到舊紀錄
+    }
   },
 };
-// 不論先開哪一頁，兩份進度都在這時分開。
-const guideKey = HC.progressKey('guide-v1');
-const subjectKey = HC.progressKey('subject-v1');
+// 不論先開哪一頁，所有紀錄都在這時分開。
+const guideKey = HC.storageKey('guide-v1');
+const subjectKey = HC.storageKey('subject-v1');
+const preparedKey = HC.storageKey('prepared-v1');
+const schoolKey = HC.storageKey('schools');
+const reviewKey = HC.storageKey('review-v2');
+const legacyKey = HC.storageKey('wrong-v1');
+const notesKey = HC.storageKey('notes-v2');
+const lastKey = HC.storageKey('last-study');
 
 let wideTimer;
 window.addEventListener('resize', () => {
@@ -1564,7 +1579,6 @@ window.addEventListener('load', () => {
   revealHash();
 }, { once: true });
 
-const schoolKey = 'cs-grad-exam:schools';
 const allSchools = Object.keys(pageData.schools);
 const schoolInputs = [...byId('school-picker').querySelectorAll('input[type="checkbox"]')];
 let pickedSchools = new Set();
@@ -1623,10 +1637,6 @@ picker.addEventListener('keydown', event => {
 });
 readSchools();
 
-const reviewKey = 'cs-grad-exam:review-v2';
-const legacyKey = 'cs-grad-exam:wrong-v1';
-const notesKey = 'cs-grad-exam:notes-v2';
-const lastKey = 'cs-grad-exam:last-study';
 const dayMs = 86400000;
 
 function readLocal(key, fallback, onReadError = fallback) {
@@ -1698,7 +1708,9 @@ HC.review = id => {
   return isSkipped(entry) ? null : entry;
 };
 HC.skipped = id => isSkipped(reviewEntry(id));
-HC.wrongCount = () => reviewIds().filter(id => HC.review(id)).length;
+// 紀錄裡可能有另一站才有的題目：資料保留，但不算進本站的錯題數
+const siteQuestions = new Set(pageData.questionIds ?? pageData.questions?.map(question => question.id));
+HC.wrongCount = () => reviewIds().filter(id => siteQuestions.has(id) && HC.review(id)).length;
 HC.note = id => notes[id] || '';
 HC.saveNote = (id, value) => {
   notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
@@ -1721,7 +1733,11 @@ function saveReviewEntry(id, { entry, saved = entry }, canRead) {
   unsavedReview.delete(id);
   // Undo can restore a page-only value over the restored saved value.
   if (entry?.added !== saved?.added || entry?.skipped !== saved?.skipped) unsavedReview.set(id, entry);
-  try { localStorage.removeItem(legacyKey); } catch { /* Storage can be blocked. */ }
+  try {
+    // 有自己鍵的站留下 null，下次開啟才不會又把舊錯題複製回來
+    if (pageData.progressSite) localStorage.setItem(`cs-grad-exam-${pageData.progressSite}:wrong-v1`, 'null');
+    else localStorage.removeItem(legacyKey);
+  } catch { /* Storage can be blocked. */ }
   return true;
 }
 

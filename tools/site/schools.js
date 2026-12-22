@@ -19,7 +19,7 @@
   if (!grid) return;
   const cards = [...grid.children];
   const done = HC.saved(guideKey);
-  const prepKey = 'cs-grad-exam:prepared-v1';
+  const prepKey = preparedKey;
   const prepared = HC.saved(prepKey);
   const boxes = [...document.querySelectorAll('.prep-chip input')];
   const names = pageData.subjectNames || {};
