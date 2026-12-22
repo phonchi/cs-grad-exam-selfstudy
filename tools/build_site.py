@@ -247,7 +247,7 @@ def home_page(direction, schools, topics, params, bosses=None):
 </section>
 <section id="bosses" aria-label="選你的 Boss">
   <div class="section-head"><h2>選你的 Boss</h2><a class="btn" href="schools.html">選校導覽 →</a></div>
-  <p class="muted">每間學校是一隻 Boss，依筆試日期排。點進去看它的出題個性、讀書捷運圖和第一關。</p>
+  <p class="muted">每間學校是一隻 Boss，依筆試日期排。點進去看它的出題個性、建議攻略順序和第一關。</p>
   <ol class="boss-strip">{boss_cards}</ol>
 </section>
 <section id="top-topics">

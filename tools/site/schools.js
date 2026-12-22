@@ -31,7 +31,7 @@
     let lit = 0;
     for (let i = 1; i <= total; i += 1) if (done.has(`${card.dataset.school}:${i}`)) lit += 1;
     if (lit) {
-      progress.textContent = lit === total ? `全線點亮 · ${total} 站` : `已點亮 ${lit}／${total} 站`;
+      progress.textContent = lit === total ? `全部完成 · ${total} 步` : `已完成 ${lit}／${total} 步`;
       progress.classList.add('is-lit');
     }
   }

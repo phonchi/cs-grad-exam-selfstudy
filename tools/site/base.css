@@ -506,7 +506,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .mine-card { background: var(--card); border: 2px solid var(--accent); border-radius: 10px; overflow: hidden; }
 .mine-card > summary { cursor: pointer; padding: .9rem 1rem; font-weight: 700; display: flex; gap: .6rem; align-items: flex-start; min-height: 2.75rem; list-style: none; }
 .mine-card > summary::-webkit-details-marker { display: none; }
-.mine-card > summary::after { content: "翻牌"; margin-left: auto; flex: none; font-size: .75rem; color: var(--accent); align-self: center; }
+.mine-card > summary::after { content: "看解法"; margin-left: auto; flex: none; font-size: .75rem; color: var(--accent); align-self: center; }
 .mine-card[open] > summary::after { content: "收起"; }
 .mine-badge { background: var(--accent); }
 .mine-card p { margin: 0; padding: .8rem 1rem; background: #fbeeea; }

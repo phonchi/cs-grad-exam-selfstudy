@@ -1,5 +1,5 @@
 (() => {
-  // 攻略頁：捷運圖的過關勾選（進度只存在本機）。
+  // 攻略頁：建議攻略順序的過關勾選（進度只存在本機）。
   const boxes = [...document.querySelectorAll('[data-guide-key]')];
   if (!boxes.length) return;
   const key = 'cs-grad-exam:guide-v1';
@@ -24,11 +24,11 @@
     const next = boxes.find(box => !box.checked);
     if (!cta) return;
     if (!next) {
-      cta.textContent = bossHere ? '全線點亮！去挑戰 Boss →' : '全線點亮！再複習一輪 ↺';
+      cta.textContent = bossHere ? '全部完成！去挑戰 Boss →' : '全部完成！再複習一輪 ↺';
       cta.href = bossHere ? '#boss' : '#route';
     } else if (lit) {
       const card = next.closest('.stop-card');
-      cta.textContent = `接著練：第 ${card.dataset.stop} 站 →`;
+      cta.textContent = `接著練：第 ${card.dataset.stop} 步 →`;
       cta.href = `#${card.id}`;
     } else {
       cta.textContent = '出發，開始主線 ↓';
@@ -36,7 +36,7 @@
     }
     if (mini) {
       mini.hidden = !lit;
-      mini.textContent = `已點亮 ${lit}／${boxes.length} 站`;
+      mini.textContent = `已完成 ${lit}／${boxes.length} 步`;
     }
   }
 

@@ -301,7 +301,7 @@ class Guide:
             key = f"{self.school}:{i}"
             cards.append(
                 f'<article class="info-card stop-card" id="stop-{i}" data-stop="{i}">'
-                f'<header><span class="stop-no">第 {i} 站</span><h3>{escape(title.strip())}</h3>'
+                f'<header><span class="stop-no">第 {i} 步</span><h3>{escape(title.strip())}</h3>'
                 f'<span class="stop-stamp" aria-hidden="true">通關</span></header>'
                 f'<ul class="stop-topics">{topic_line}</ul>'
                 f'<p>{self.inline(f.get("說明", ""))}</p>'
@@ -312,7 +312,7 @@ class Guide:
         if not cards:
             raise ValueError(f"{self.school}: 捷運圖沒有站")
         self.claims_in(text)
-        head = (f'<p class="metro-progress" aria-live="polite">已點亮 <strong data-guide-count>0</strong>／{len(cards)} 站'
+        head = (f'<p class="metro-progress" aria-live="polite">已完成 <strong data-guide-count>0</strong>／{len(cards)} 步'
                 '<span class="metro-tip">遮住解答、自己重寫一遍，符合過關條件才勾，點過連結不算喔。</span></p>')
         line = f'<div class="metro-scroll"><ol class="metro-line">{"".join(stops)}</ol></div>'
         return head + line + f'<div class="stop-cards">{"".join(cards)}</div>', len(cards)
@@ -323,10 +323,10 @@ class Guide:
             f = self.fields(block)
             rows = "".join(f'<dt>{label}</dt><dd>{self.inline(f[label])}</dd>'
                            for label in ("看到", "出手", "交卷", "小心") if f.get(label))
-            cards.append(f'<details class="move-card info-card"><summary><span class="move-badge">招式</span>'
+            cards.append(f'<details class="move-card info-card"><summary><span class="move-badge">技能</span>'
                          f'{self.inline(title)}</summary><dl class="move-steps">{rows}</dl>'
                          f'{self.practice(f.get("練習"))}{self.basis(title + block)}</details>')
-        return ('<p class="section-lead">看到這種題，照這幾步出手。點開招式看細節。</p>'
+        return ('<p class="section-lead">看到這種題，照這幾步出手。點開技能看細節。</p>'
                 f'<div class="move-grid">{"".join(cards)}</div>') if cards else ""
 
     def boss(self, text):
@@ -348,10 +348,10 @@ class Guide:
     def mines(self, text):
         cards = []
         for match in re.finditer(r"^- (.+?)\s*[|｜]\s*(.+)$", text, re.M):
-            cards.append(f'<details class="mine-card"><summary><span class="mine-badge">地雷</span>'
-                         f'{self.inline(match[1])}</summary><p><strong>怎麼躲</strong>{self.inline(match[2])}</p>'
+            cards.append(f'<details class="mine-card"><summary><span class="mine-badge">機制</span>'
+                         f'{self.inline(match[1])}</summary><p><strong>怎麼破</strong>{self.inline(match[2])}</p>'
                          f'{self.basis(match[0])}</details>')
-        return ('<p class="section-lead">先看正面猜猜看，再翻開看怎麼躲。</p>'
+        return ('<p class="section-lead">先看機制猜猜怎麼破，再點開看解法。</p>'
                 f'<div class="mine-grid">{"".join(cards)}</div>') if cards else ""
 
     def flow(self, text):
@@ -391,10 +391,10 @@ def guide_page(root, school, all_profile, content, claims, topics, schools, publ
         ("analysis", "出題風格分析", analysis),
         ("flow", "考場流程", g.flow(content.get("考場流程", ""))),
         ("plan", "攻略重點", plan),
-        ("route", "讀書捷運圖", route),
-        ("moves", "招式簿", g.moves(content.get("招式", ""))),
+        ("route", "建議攻略順序", route),
+        ("moves", "推薦技能", g.moves(content.get("招式", ""))),
+        ("mines", "Boss 機制講解", g.mines(content.get("地雷", ""))),
         ("boss", "Boss 戰", g.boss(content.get("Boss", ""))),
-        ("mines", "地雷翻牌", g.mines(content.get("地雷", ""))),
         ("together", "一起練", g.together(content.get("一起練", ""))),
     ]
     stats = "".join(f'<h3>{title}</h3>{html}' for title, html in appendix_parts if html)
@@ -435,5 +435,5 @@ def guide_card(root, school, name, all_profile, content, claims, topics, schools
             f'{"".join(f"<span class=minor>{escape(subjects[s])}</span>" for s in minor)}</p>'
             f'{quest_html}'
             f'<p class="pick-gap" data-pick-gap hidden></p>'
-            f'<div class="pick-foot"><span class="pick-progress" data-pick-progress>還沒出發 · {stops} 站</span>'
+            f'<div class="pick-foot"><span class="pick-progress" data-pick-progress>還沒出發 · {stops} 步</span>'
             f'<a class="btn btn-go" href="school-{school}.html">看攻略 →</a></div></article>')

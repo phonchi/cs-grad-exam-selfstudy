@@ -105,7 +105,7 @@
       const school = card.dataset.bossSchool;
       const lit = [...done].filter(key => key.startsWith(`${school}:`)).length;
       const progress = card.querySelector('[data-boss-progress]');
-      progress.textContent = lit ? `已點亮 ${lit} 站` : '';
+      progress.textContent = lit ? `已完成 ${lit} 步` : '';
       card.classList.toggle('is-started', lit > 0);
     }
   }
