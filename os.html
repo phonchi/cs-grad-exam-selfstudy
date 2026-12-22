@@ -133,6 +133,7 @@ summary:focus-visible { outline-offset: 2px; }
 code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+.text-diagram { white-space: pre; overflow-wrap: normal; overflow-x: auto; scrollbar-width: thin; }
 pre code { color: inherit; background: none; padding: 0; }
 mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
 .markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
@@ -1154,7 +1155,7 @@ fork();</code></pre>
 </ul></li>
 <li><p><strong>彙總行程樹與執行緒數</strong>：</p></li>
 </ol>
-<pre><code>P0 (主執行緒)
+<pre class="text-diagram"><code>P0 (主執行緒)
 ├── P1 (主執行緒 + T1)
 │   ├── P2 (主執行緒 + T2)
 │   │   └── P5 (主執行緒)
@@ -1214,7 +1215,7 @@ fork();</code></pre>
 </ul></li>
 </ol>
 <p>行程衍生結構如下：</p>
-<pre><code>P0 (跳過 if)
+<pre class="text-diagram"><code>P0 (跳過 if)
 ├── P2 (進 if) ─ 經兩次 fork() 擴增為 4 個行程
 └── P1 (跳過 if)
     └── P3 (進 if) ─ 經兩次 fork() 擴增為 4 個行程</code></pre><h4>答案</h4><p>每次呼叫 <code>fun()</code> 共新建立 <strong>$9$ 個</strong>行程（包含原呼叫行程則共 <strong>$10$ 個</strong>行程）。</p><h4>常見錯誤</h4><ul>

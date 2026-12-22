@@ -94,6 +94,10 @@ def solution_sections(source):
     return metadata, sections
 
 
+# 用字元排出來的圖（方框、樹狀、甘特圖），折行就看不懂，改在框內左右捲動
+TEXT_DIAGRAM = re.compile(r"\+-{3,}|[├└│┌]|\|<-|^\s*\|.*\|\s*$", re.M)
+
+
 def markdown(source, heading_shift=0):
     atoms = []
 
@@ -153,7 +157,9 @@ def markdown(source, heading_shift=0):
                 continue
             atom = MARKER.fullmatch(line.strip())
             if atom and atoms[int(atom[1])][0] == "code-block":
-                result.append(f"<pre><code>{escape(atoms[int(atom[1])][1])}</code></pre>")
+                code = atoms[int(atom[1])][1]
+                kind = ' class="text-diagram"' if TEXT_DIAGRAM.search(code) else ""
+                result.append(f"<pre{kind}><code>{escape(code)}</code></pre>")
                 i += 1
             elif heading := HEADING.match(line):
                 level = min(6, len(heading[1]) + heading_shift)

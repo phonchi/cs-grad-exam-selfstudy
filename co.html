@@ -133,6 +133,7 @@ summary:focus-visible { outline-offset: 2px; }
 code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+.text-diagram { white-space: pre; overflow-wrap: normal; overflow-x: auto; scrollbar-width: thin; }
 pre code { color: inherit; background: none; padding: 0; }
 mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
 .markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
@@ -1273,7 +1274,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <li><p><strong>TLB 標籤（TLB Tag）</strong>： TLB 用來查詢虛擬頁號 VPN，故將 VPN 切分為 TLB Tag 與 TLB Index 兩部分： $$\text{TLB Tag} = \text{VPN} - \text{TLB Index} = 22 - 2 = 20\text{ bits}$$</p></li>
 </ol>
 <p>位址切分結構總覽如下：</p>
-<pre><code>虛擬位址 (32 bits): [ TLB Tag (20) | TLB Index (2) | Page Offset (10) ]
+<pre class="text-diagram"><code>虛擬位址 (32 bits): [ TLB Tag (20) | TLB Index (2) | Page Offset (10) ]
                     |&lt;-------- VPN (22) ----------&gt;|
 
 實體位址 (28 bits): [         PPN (18)             | Page Offset (10) ]</code></pre><h4>答案</h4><ul>

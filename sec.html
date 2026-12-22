@@ -133,6 +133,7 @@ summary:focus-visible { outline-offset: 2px; }
 code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+.text-diagram { white-space: pre; overflow-wrap: normal; overflow-x: auto; scrollbar-width: thin; }
 pre code { color: inherit; background: none; padding: 0; }
 mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
 .markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
@@ -1026,7 +1027,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <p>依 Stallings《Cryptography and Network Security》分類，中間人攻擊是一種<strong>主動式攻擊（active attack）</strong>。攻擊者（常稱為 Mallory 或 Darth）秘密介入兩個通訊端（Alice 與 Bob）之間的傳輸路徑，攔截雙方的通訊並分別向兩端偽裝成對方，藉此在雙方毫無察覺（雙方皆以為正與彼此直接通訊）的情況下，<strong>竊聽、記錄、竄改、偽造或阻斷</strong>傳輸中的訊息。</p>
 <h5>2. 運作示意圖</h5>
 <p>以下分別對照「正常通訊」與「遭受中間人攻擊（以未經身分驗證的金鑰交換為例）」的通訊路徑：</p>
-<pre><code>【正常直接通訊】
+<pre class="text-diagram"><code>【正常直接通訊】
   +-------+          直接加密通道（共享金鑰 K）          +-------+
   | Alice | &lt;=========================================&gt; |  Bob  |
   +-------+                                             +-------+

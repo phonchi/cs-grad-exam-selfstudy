@@ -12,6 +12,8 @@ const root = path.resolve(__dirname, '..');
 const readJSON = name => JSON.parse(readFileSync(path.join(root, name), 'utf8'));
 const { slots } = readJSON('analysis/summary.json');
 const subjects = readJSON('data/taxonomy.json').subjects.filter(({ id }) => slots[id]).map(({ id }) => id);
+const examSchools = Object.values(readJSON('data/exam_schedule.json').schools);
+const examDates = [...new Set(examSchools.map(({ date }) => date))].sort();
 const pages = ['index', ...subjects, 'schools', 'quiz', 'sources'];
 const widths = [1280, 390];
 const mathPrefix = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
@@ -67,12 +69,41 @@ async function checkLayout(page, label) {
     await document.fonts.ready;
     HC.markWide();
     const viewport = document.documentElement.clientWidth;
+    // 溢出全部來自看不見的部分才放過：行尾全形標點空白的那半格、MathJax 給朗讀軟體的隱藏文字。
+    const onlyInvisible = node => {
+      const limit = node.getBoundingClientRect().left + node.clientLeft + node.clientWidth + 1;
+      const hidden = [...node.querySelectorAll('mjx-assistive-mml')];
+      let explained = hidden.some(item => item.getBoundingClientRect().right > limit);
+      const texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      while (texts.nextNode()) {
+        const text = texts.currentNode;
+        if (text.parentElement.closest('mjx-container')) continue;
+        range.selectNodeContents(text);
+        if (![...range.getClientRects()].some(rect => rect.right > limit)) continue;
+        for (let i = 0; i < text.length; i += 1) {
+          range.setStart(text, i);
+          range.setEnd(text, i + 1);
+          for (const rect of range.getClientRects()) {
+            if (!rect.width || rect.right <= limit) continue;
+            if (!/[）」』】》〉，。、；：]/.test(text.data[i]) || rect.right - limit > rect.width / 2) return false;
+            explained = true;
+          }
+        }
+      }
+      return explained && ![...node.querySelectorAll('*')].some(item =>
+        !item.closest('mjx-assistive-mml') && !getComputedStyle(item).display.startsWith('inline')
+        && item.getBoundingClientRect().right > limit)
+        && ![...node.querySelectorAll('mjx-container, svg, img, button, input, select')].some(item =>
+          item.getBoundingClientRect().right > limit);
+    };
     const overflow = [...document.querySelectorAll('body *')].filter(node =>
       node.clientWidth && node.scrollWidth > node.clientWidth + 2 &&
       node.checkVisibility({ contentVisibilityAuto: true }) &&
       !node.closest('details:not([open]) > :not(summary)') &&
       !node.classList.contains('is-wide') && !node.closest('mjx-container mjx-math, mjx-assistive-mml')
-      && !node.matches('input, select, textarea'),
+      && !node.matches('input, select, textarea')
+      && !['auto', 'scroll'].includes(getComputedStyle(node).overflowX) && !onlyInvisible(node),
     ).map(node => [node.tagName, node.id, String(node.className), node.scrollWidth, node.clientWidth]).slice(0, 20);
     return { viewport, html: document.documentElement.scrollWidth, body: document.body.scrollWidth, overflow };
   });
@@ -107,8 +138,8 @@ async function checkIndex(page, base, width) {
   assert.equal(await page.locator('.countdown-date time').getAttribute('datetime'), '2027-01-26');
   assert.equal(await page.locator('#today-topics li').count(), 3);
   assert.deepEqual(await page.locator('#exam-timeline time').evaluateAll(times => times.map(time => time.dateTime)),
-    ['2027-01-26', '2027-01-27', '2027-01-29', '2027-01-30', '2027-02-01', '2027-02-02', '2027-02-03', '2027-02-21']);
-  assert.equal(await page.locator('[data-exam-school][href^="https://"]').count(), 8);
+    examDates);
+  assert.equal(await page.locator('[data-exam-school][href^="https://"]').count(), examSchools.length);
   assert.match(await page.locator('.exam-gap').textContent(), /相隔 18 天/);
   await page.locator('#school-picker summary').click();
   await page.locator('#school-picker input[value="ntut"]').check();
@@ -141,9 +172,10 @@ async function checkIndex(page, base, width) {
   assert.equal(await page.locator('#days-left').textContent(), '0');
   assert.match(await page.locator('#countdown-label').textContent(), /已舉行/);
   assert.equal(await page.locator('#exam-timeline time[aria-current="date"]').getAttribute('datetime'), '2027-02-21');
-  assert.equal(await page.locator('.exam-event.exam-past').count(), 7);
+  assert.equal(await page.locator('.exam-event.exam-past').count(), examDates.length - 1);
   await page.clock.setFixedTime(fixedTime);
   await page.goto(`${base}/schools.html`);
+  await page.locator('#coverage details.appendix > summary').click();
   const firstCell = page.locator('#overview-heatmap tbody .heat').first();
   const data = await page.locator('#page-data').evaluate(node => JSON.parse(node.textContent));
   for (const period of ['recent', 'early', 'all']) {
@@ -170,7 +202,7 @@ async function checkIndex(page, base, width) {
 
 async function checkSchoolsAndTopics(page, base, width) {
   await page.goto(`${base}/index.html`);
-  const ranked = page.locator('#top-topics [data-topic-id]');
+  const ranked = page.locator('#top-data [data-topic-id]');
   const order = () => ranked.evaluateAll(nodes => nodes.map(node => node.dataset.topicId));
   const all = await order();
   await page.locator('#school-picker summary').click();
@@ -185,10 +217,12 @@ async function checkSchoolsAndTopics(page, base, width) {
   assert.equal(await card.locator('.selected-hits').textContent(), '所選學校命中 5/10');
   await card.locator(':scope > summary').click();
   const tabs = card.getByRole('tab');
-  await tabs.first().focus();
-  await page.keyboard.press('ArrowRight');
+  // 有白話導讀的卡先看概念，速查排第二
   assert.equal(await card.getByRole('tab', { name: '概念' }).getAttribute('aria-selected'), 'true');
   await checkMath(card.locator('[id="ds.sort.compare-concept"]'));
+  await tabs.first().focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await card.getByRole('tab', { name: '速查' }).getAttribute('aria-selected'), 'true');
   await page.keyboard.press('ArrowRight');
   const history = card.getByRole('tabpanel', { name: '歷年怎麼考' });
   const rows = history.locator('.history-results li');
