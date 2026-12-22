@@ -100,7 +100,7 @@
   }
 
   function renderBosses() {
-    const done = HC.saved('cs-grad-exam:guide-v1');
+    const done = HC.saved(guideKey);
     for (const card of document.querySelectorAll('[data-boss-school]')) {
       const school = card.dataset.bossSchool;
       const lit = [...done].filter(key => key.startsWith(`${school}:`)).length;

@@ -2,7 +2,7 @@
   // 攻略頁：建議攻略順序的過關勾選（進度只存在本機）。
   const boxes = [...document.querySelectorAll('[data-guide-key]')];
   if (!boxes.length) return;
-  const key = 'cs-grad-exam:guide-v1';
+  const key = guideKey;
   const done = HC.saved(key);
   const counter = document.querySelector('[data-guide-count]');
   const cta = document.querySelector('[data-guide-cta]');

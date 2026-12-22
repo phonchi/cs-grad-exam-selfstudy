@@ -175,7 +175,7 @@
 
   // 本科攻略：步驟過關勾選與各校參考書篩選（進度只存在本機，與校頁進度分開）。
   const steps = [...document.querySelectorAll('[data-step-key]')];
-  const stepKey = 'cs-grad-exam:subject-v1';
+  const stepKey = subjectKey;
   const doneSteps = HC.saved(stepKey);  // 留一份在頁面上：瀏覽器禁止儲存時，勾選仍能累加
   const refRows = [...document.querySelectorAll('[data-ref-school]')];
 

@@ -18,7 +18,7 @@
   const grid = byId('pick-grid');
   if (!grid) return;
   const cards = [...grid.children];
-  const done = HC.saved('cs-grad-exam:guide-v1');
+  const done = HC.saved(guideKey);
   const prepKey = 'cs-grad-exam:prepared-v1';
   const prepared = HC.saved(prepKey);
   const boxes = [...document.querySelectorAll('.prep-chip input')];

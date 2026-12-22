@@ -60,7 +60,21 @@ const HC = {
       return false;
     }
   },
+  // 步驟勾選的儲存鍵。各站同網域、共用 localStorage，所以 progressSite 有值的站用自己的鍵；
+  // 第一次開啟時先複製一份原本共用的進度，之後各記各的。
+  progressKey(name) {
+    const shared = `cs-grad-exam:${name}`;
+    if (!pageData.progressSite) return shared;
+    const own = `cs-grad-exam-${pageData.progressSite}:${name}`;
+    try {
+      if (localStorage.getItem(own) === null) localStorage.setItem(own, localStorage.getItem(shared) ?? '[]');
+    } catch { /* Storage can be blocked. */ }
+    return own;
+  },
 };
+// 不論先開哪一頁，兩份進度都在這時分開。
+const guideKey = HC.progressKey('guide-v1');
+const subjectKey = HC.progressKey('subject-v1');
 
 let wideTimer;
 window.addEventListener('resize', () => {
