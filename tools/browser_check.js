@@ -1285,6 +1285,26 @@ async function checkGlossaryAndPacing(page, base, width) {
     await page.locator('#pace .pace-drill').waitFor({ state: 'visible' });
     await checkLayout(page, `${school} 作答節奏 ${width}`);
   }
+  // 116 新考線代的中山：線代頁不可變灰，並說明還沒有題目。
+  await page.goto(`${base}/la.html`);
+  const saved = await page.evaluate(() => HC.selectedSchools());
+  await page.locator('#school-picker summary').click();
+  await page.locator('#school-picker').getByLabel('中山', { exact: true }).check();
+  assert.equal(await page.locator('#subject-unavailable').isVisible(), saved.length === 0);
+  assert.match(await page.locator('#subject-added').textContent(), /中山 116 學年起改考/);
+  assert.equal(await page.locator('#subject-added').isVisible(), true);
+  assert.equal(await page.locator('[data-nav-subject=la]').evaluate(node => node.classList.contains('no-exam')), false);
+  await page.locator('#schools-reset').click();
+  // 列印只留對照表
+  await page.goto(`${base}/net.html#glossary-list`);
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.getByRole('button', { name: '列印這張表' }).click();
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('.term-table').isVisible(), true);
+  assert.equal(await page.locator('#route').isVisible(), false);
+  await page.emulateMedia({ media: null });
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  assert.equal(await page.locator('#route').isVisible(), true);
   console.log(`  ${width}px 對照表、學校考點表、作答節奏通過`);
 }
 

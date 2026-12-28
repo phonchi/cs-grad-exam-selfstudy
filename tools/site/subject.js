@@ -10,7 +10,14 @@
     const unavailable = !pageData.offered[subject].some(school => HC.selectedSchools().includes(school));
     byId('subject-unavailable').hidden = !unavailable;
     byId('subject-body').classList.toggle('unavailable', unavailable);
-    const score = HC.rankTopics(topics, unavailable);
+    // 116 新考的學校還沒有題目：照全部學校的出現率排，並說明原因。
+    const selected = HC.selectedSchools();
+    const added = pageData.added[subject].filter(school => selected.includes(school));
+    const picked = selected.length < Object.keys(schools).length;
+    const noPapers = topics.every(topic => !HC.schoolCounts(topic)[1]);
+    byId('subject-added').hidden = !(added.length && picked);
+    byId('subject-added').textContent = `${added.map(school => schools[school]).join('、')} 116 學年起改考這一科，收錄卷還沒有題目可以參考。先照必考、常考的順序讀。`;
+    const score = HC.rankTopics(topics, unavailable || noPapers);
     for (const tier of tiers) {
       const group = tier.querySelector('.tier-cards');
       const ordered = score.filter(topic => cards.get(topic.id).parentElement === group);

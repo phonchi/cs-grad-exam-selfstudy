@@ -448,6 +448,7 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
     referenced = {entry[0] for entries in history.values() for entry in entries}
     return f'''
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
+<p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
 {who}
 {guide}
@@ -605,6 +606,12 @@ def main():
                 school_subjects[school].add(topic["subject"])
     offered = {subject: [school for school in schools if subject in school_subjects[school]]
                for subject in subjects}
+    added = {subject: [] for subject in subjects}  # 116 新考、收錄卷還沒有題目的學校
+    for school, entry in load("data/exam_schedule.json")["schools"].items():
+        for subject in entry.get("subjects") or ():
+            if school in schools and school not in offered[subject]:
+                added[subject].append(school)
+                offered[subject].append(school)
     school_slots = defaultdict(int)  # (subject, school) -> 考次數
     for topic in topics:
         for school, counts in topic["by_school"].items():
@@ -639,7 +646,7 @@ def main():
             school_choices="".join(f'<label><input type="checkbox" value="{key}">{escape(name)}</label>'
                                    for key, name in schools.items()),
             css=css + ("\n" + asset(page_css) if page_css else ""), body=body, data=embedded({
-                "schools": schools, "subjects": subjects, "short": short, "offered": offered, **data,
+                "schools": schools, "subjects": subjects, "short": short, "offered": offered, "added": added, **data,
             }), script=common + "\n" + script,
         )
         temporary = TMP / f"{page}.html"

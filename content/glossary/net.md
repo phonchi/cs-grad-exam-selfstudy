@@ -40,8 +40,8 @@
 - broadcast | | 廣播 | | 送給同一網路的所有主機；只給一台叫單播 unicast | net.link.ethernet
 - medium access control | MAC; media access control | 媒體存取控制 | 陸：介質訪問控制 | 決定誰能用共用線路；資安的 MAC 是訊息鑑別碼 | net.link.access
 - carrier sense multiple access | CSMA | 載波感測多重存取 | 載波偵聽多重存取 | 先聽線路有沒有人在用；傳播延遲越長，效果越差 | net.link.access
-- collision detection | CSMA/CD | 碰撞偵測 | 陸：衝突檢測 | 傳統共用線路的乙太網路用；邊送邊聽，撞到就停 | net.link.access
-- collision avoidance | CSMA/CA | 碰撞避免 | 陸：衝突避免 | 無線網路用；很難邊送邊聽，所以事先設法避開 | net.link.access
+- CSMA with collision detection | CSMA/CD; collision detection | 載波感測多重存取／碰撞偵測 | 陸：衝突檢測 | 傳統共用線路的乙太網路用；邊送邊聽，撞到就停 | net.link.access
+- CSMA with collision avoidance | CSMA/CA; collision avoidance | 載波感測多重存取／碰撞避免 | 陸：衝突避免 | 無線網路用；很難邊送邊聽，所以事先設法避開 | net.link.access
 - collision | | 碰撞 | 陸：衝突 | 兩站同時送、訊號互相干擾；和雜湊的碰撞不同 | net.link.access
 - request to send / clear to send | RTS/CTS | 要求傳送／允許傳送 | | 無線網路先送小訊框預約通道，減少隱藏節點碰撞 | net.link.access
 - network allocation vector | NAV | 網路配置向量 | | 倒數計時器；還沒數到 0，就當作通道有人在用 | net.link.access

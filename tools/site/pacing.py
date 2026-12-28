@@ -51,19 +51,22 @@ def pace_table(root, papers):
         groups.setdefault(paper["name"], []).append(paper)
     rows = []
     for name, items in groups.items():
-        points, penalties = {}, []
+        points, penalties, free = {}, [], []
         for paper in items:
             text = (root / f'data/questions/{paper["paper_id"]}.jsonl').read_text(encoding="utf-8")
             for q in map(json.loads, filter(None, map(str.strip, text.splitlines()))):
                 points[q["format"]] = points.get(q["format"], 0) + (q["points"] or 0)
             if any(re.search(r"扣", p) and not re.search(r"不倒扣|規定扣分", p) for p in facts.get(paper["paper_id"], ())):
                 penalties.append(paper["year"])
+            elif any(re.search(r"不倒扣|零分|得0分", p) for p in facts.get(paper["paper_id"], ())):
+                free.append(paper["year"])
         total = sum(points.values()) or 1
         main = [KINDS[k] for k, v in sorted(points.items(), key=lambda kv: -kv[1]) if v / total >= .15][:3]
+        notes = [f'{"、".join(map(str, y))} {word}' for y, word in ((penalties, "有"), (free, "寫明不倒扣")) if y]
         latest = max(items, key=lambda p: p["year"])
         rows.append(f'<tr><th scope="row">{escape(name)}</th><td>{"、".join(main)}</td>'
                     f'<td>{latest["questions"]} 小題<small>{latest["year"]} 學年</small></td>'
-                    f'<td>{"、".join(map(str, penalties)) + " 有" if penalties else "卷面未寫"}</td></tr>')
+                    f'<td>{"<br>".join(notes) or "卷面未寫"}</td></tr>')
     return ('<div class="table-scroll" tabindex="0" role="region" aria-label="各卷題型與倒扣">'
             '<table class="cmp-table pace-table"><thead><tr><th scope="col">卷</th><th scope="col">主要題型</th>'
             '<th scope="col">題量</th><th scope="col">答錯倒扣</th></tr></thead>'
