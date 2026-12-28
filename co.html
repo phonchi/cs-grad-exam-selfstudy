@@ -824,6 +824,8 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .step-details { margin: 0 0 .5rem; font-size: .95rem; }
 .step-details dt { font-weight: 700; color: var(--accent2); font-size: .85rem; }
 .step-details dd { margin: 0 0 .5rem; }
+.step-details ul { margin: .1rem 0 0; padding-left: 1.2rem; }
+.step-details li { margin: .15rem 0; }
 .plain-intro { background: var(--paper); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
 .plain-intro .markdown > :last-child { margin-bottom: 0; }
 .plain-label { font-weight: 700; color: var(--accent3); font-size: .85rem; margin: 0 0 .2rem; }
@@ -889,6 +891,183 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
 .who-table td, .who-table td small { white-space: nowrap; }
 .who-table th[scope="row"] { min-width: 9.5rem; }
+
+/* 全局圖 */
+.subject-map .concept-figure, .stop-card .concept-figure { max-width: none; }
+.subject-map .concept-figure { background: var(--card); }
+.subject-map .concept-figure > h5 { font-size: 1.15rem; }
+:is(.lay-app, .t-out) { --lay: #c0392b; }
+.lay-trans { --lay: #a35c00; }
+:is(.lay-net, .t-intact) { --lay: #1a6b4a; }
+:is(.lay-link, .t-secret) { --lay: #2c3e7a; }
+.lay-phys { --lay: #635e54; }
+.t-trust { --lay: #a35c00; }
+.lm-flow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+.layer-map { border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.lm-row { display: grid; grid-template-columns: 10.6rem 6.6rem minmax(17rem, 1.4fr) minmax(15rem, 1.2fr) 11rem; align-items: stretch; color: var(--ink); text-decoration: none; }
+.lm-row + .lm-row { border-top: 1px solid var(--card-border); }
+.lm-row > * { padding: .5rem .6rem; min-width: 0; }
+a.lm-row:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 9%, var(--card)); }
+.lm-headrow { align-items: end; background: var(--paper); font-weight: 700; font-size: .82rem; color: var(--muted); }
+.lm-osi { display: grid; gap: 3px; align-content: stretch; padding-right: 0; }
+.lm-osi b { display: flex; align-items: center; padding: .15rem .5rem; border: 1px solid var(--lay); border-radius: 4px; font-size: .82rem; background: color-mix(in srgb, var(--lay) 8%, var(--card)); }
+.lm-five { display: grid; align-content: center; justify-items: center; background: var(--lay); color: #fff; margin: .5rem .3rem; border-radius: 5px; }
+.lm-headrow .lm-five { background: none; }
+.lm-five strong { font-size: 1.05rem; }
+.lm-unit { display: grid; align-content: center; gap: .25rem; }
+.lm-packet { display: grid; grid-template-columns: 1.35fr .75fr .8fr 1.7fr 1fr; gap: 2px; }
+.lm-packet i { font: 700 .75rem/1 var(--sans); text-align: center; padding: .42rem 0; border-radius: 3px; white-space: nowrap; }
+.lm-packet i[class] { background: var(--lay); color: #fff; }
+.lm-bits { font: 700 .9rem/1.6 var(--mono); color: var(--lay); }
+.lm-facts { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .2rem .6rem; }
+.lm-facts small { display: none; }
+.lm-facts .lm-device { display: none; }
+.lm-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; padding-block: 0; text-align: center; }
+.lm-headrow .lm-facts { align-items: end; }
+.lm-headrow .lm-bars { padding-block: .5rem; font-size: .75rem; gap: 0; }
+.lm-bars i.on { background: color-mix(in srgb, var(--ink) 62%, var(--card)); margin-block: -1px; }
+.lm-bars i.top { border-radius: 5px 5px 0 0; margin-top: .5rem; }
+@media (max-width: 899px) {
+  .lm-headrow, .lm-bars { display: none; }
+  .lm-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .lm-mini p { display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: .5rem; margin: 0; padding: .1rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .82rem; line-height: 1.5; }
+  .lm-mini b { font-size: .95rem; }
+  .lm-row { grid-template-columns: 6.9rem minmax(0, 1fr); }
+  .lm-row > * { padding: .2rem .5rem; }
+  .lm-osi { grid-row: 1 / span 3; padding: .4rem 0 .4rem .4rem; }
+  .lm-osi b { padding: .1rem .3rem; font-size: .75rem; }
+  .lm-five { display: flex; gap: .5rem; align-items: baseline; justify-content: flex-start; margin: .4rem .5rem 0; padding: .1rem .5rem; }
+  .lm-unit { gap: .1rem; }
+  .lm-packet i { font-size: .69rem; padding: .32rem 0; letter-spacing: -.03em; }
+  .lm-facts { grid-template-columns: 1fr; gap: 0; padding-bottom: .45rem; font-size: .84rem; line-height: 1.55; }
+  .lm-facts small { display: inline; color: var(--muted); margin-right: .35rem; }
+  .lm-facts .lm-device { display: block; }
+}
+
+.ov-svg { display: block; width: min(100%, 36rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.ov-t { font: 600 12.5px var(--sans); fill: var(--ink); }
+.ov-b { font-weight: 700; font-size: 13.5px; }
+.ov-s { font-weight: 500; font-size: 12.5px; }
+.ov-x { font-size: 22px; font-weight: 900; }
+.ov-t.bad { fill: var(--accent); }
+.ov-box { fill: var(--card); stroke: var(--muted); stroke-width: 1.3; }
+.ov-box.fill { fill: var(--ink); stroke: var(--ink); }
+.ov-t.fill { fill: #fff; }
+.ov-box.cipher { fill: #e9e5da; stroke-dasharray: 4 2; }
+.ov-box.ok { stroke: var(--accent3); stroke-width: 2; }
+.ov-line { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-linejoin: round; }
+.ov-line.r { stroke: var(--accent); }
+.ov-line.g { stroke: var(--accent3); }
+.ov-line.dashed { stroke-dasharray: 5 4; }
+.ov-head.n { fill: var(--accent2); }
+.ov-head.r { fill: var(--accent); }
+.ov-head.g { fill: var(--accent3); }
+.ov-key { --key: var(--accent2); }
+.ov-key.alice { --key: var(--accent3); }
+.ov-key.both { --key: var(--ink); }
+.seq-line.dashed { stroke-dasharray: 5 4; }
+.concept-chain.two-way li + li { margin-top: 1.5rem; }
+.concept-chain.two-way li + li::before { content: '↓ 簽發　　↑ 驗證'; top: -1.65rem; left: 0; right: 0; text-align: center; font-size: .85rem; }
+@media (min-width: 900px) { .lm-mini { display: none; } }
+@media (min-width: 700px) { .tool-mini { display: none; } }
+.lm-headrow .lm-bars b { grid-column: 1 / -1; }
+.ov-key path, .ov-key circle { fill: var(--card); stroke: var(--key); stroke-width: 2; }
+.ov-key.solid path, .ov-key.solid circle { fill: var(--key); }
+.ov-key.solid .hole { fill: var(--card); }
+.ov-layer { fill: color-mix(in srgb, var(--lay) 14%, var(--card)); stroke: var(--lay); }
+.ov-actor { fill: var(--card); stroke: var(--accent2); stroke-width: 2; }
+.ov-actor.bad { stroke: var(--accent); }
+.ov-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ov-title { margin: 0; padding: .3rem .7rem; border-radius: 5px; color: #fff; font-weight: 700; background: var(--accent2); }
+.ov-title.t-alice { background: var(--accent3); }
+.ov-legend { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; margin: .5rem 0 0; font-weight: 700; }
+.ov-sub { margin: .9rem 0 .35rem; font-weight: 700; }
+.envelopes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 36rem; margin: .5rem auto; text-align: center; }
+.envelope p { margin: 0 0 .2rem; font-weight: 700; }
+.envelope small, .envelope strong { display: block; line-height: 1.45; }
+.env-link, .env-net { border: 2px solid var(--lay); border-radius: 6px; padding: .3rem; background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.env-net { margin-top: .3rem; }
+.envelope em { display: block; font-style: normal; font-size: .82rem; line-height: 1.5; margin-top: .25rem; }
+.concept-figure .ov-chain, .concept-figure .goal-row, .concept-figure .bit-row, .concept-figure .subnet-row { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.ov-chain { grid-template-columns: repeat(6, 1fr); counter-reset: hop; }
+.ov-chain li { margin: 0; position: relative; counter-increment: hop; }
+.ov-chain a { display: block; height: 100%; padding: .45rem .55rem; border: 2px solid var(--lay); border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.ov-chain a:hover { background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.ov-chain strong { display: block; color: var(--lay); }
+.ov-chain strong::before { content: counter(hop) ' '; }
+.ov-chain span { font-size: .85rem; }
+.ov-chain li + li::before { content: '▸'; position: absolute; left: -.62rem; top: 50%; transform: translateY(-50%); font-size: .8rem; }
+.concept-figure .goal-row { grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); }
+.goal-row li { margin: 0; text-align: center; line-height: 1.5; }
+.goal-row :is(strong, span, small) { display: block; }
+.goal-row small { color: var(--muted); }
+.concept-figure .bit-row { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.bit-row li { margin: 0; text-align: center; font-weight: 700; font-size: .85rem; border: 1px solid var(--accent2); border-radius: 4px; padding: .25rem 0; background: var(--card); }
+.bit-row small { display: block; font-weight: 400; }
+.bit-row .borrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+.concept-figure .subnet-row { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.subnet-row li { margin: 0; text-align: center; background: var(--card); border: 2px solid var(--accent3); border-radius: 5px; padding: .35rem .2rem; line-height: 1.5; }
+.subnet-row :is(strong, span, small) { display: block; }
+.subnet-row strong { color: var(--accent); font-family: var(--mono); }
+
+.tool-map { display: grid; gap: .7rem; }
+.tool-row { margin: 0; padding: .6rem .8rem .8rem; border: 1px solid var(--card-border); border-radius: 8px; background: color-mix(in srgb, var(--lay) 6%, var(--card)); }
+.tool-row h6 { font: 700 1rem/1.5 var(--sans); color: var(--lay); margin-bottom: .4rem; }
+.tool-row h6 small { margin-left: .6rem; color: var(--muted); font-weight: 500; }
+.tool-line { display: grid; grid-template-columns: 1fr 9.5rem 1fr 9.5rem 1fr; align-items: stretch; }
+.tool-line.plain { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.tool-node { display: grid; align-content: center; text-align: center; padding: .55rem .6rem; border: 2px solid var(--lay); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.5; }
+.tool-node:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 12%, var(--card)); }
+.tool-node strong { color: var(--lay); font-size: 1.05rem; }
+.tool-node small { color: var(--muted); }
+.tool-node.goal { background: var(--lay); }
+.tool-node.goal :is(strong, small, span) { color: #fff; }
+.tool-gap { position: relative; margin: 0; padding: 0 .9rem 1.2rem .5rem; display: grid; align-content: center; text-align: center; font-size: .85rem; line-height: 1.45; }
+.tool-gap b { display: block; color: var(--lay); }
+.tool-gap::before { content: ''; position: absolute; left: 0; right: .8rem; bottom: .7rem; border-bottom: 2px solid var(--lay); }
+.tool-gap::after { content: ''; position: absolute; right: .2rem; bottom: calc(.7rem - .4rem + 1px); border: .4rem solid transparent; border-left: .7rem solid var(--lay); border-right: 0; }
+.map-place { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: .2rem 0 .8rem; text-decoration: none; font-size: .8rem; }
+.map-place ol { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.map-place li { margin: 0; padding: .05rem .5rem; border: 1px solid var(--card-border); border-radius: 3px; color: var(--muted); line-height: 1.6; }
+.map-place li.here { background: var(--lay); border-color: var(--lay); color: #fff; font-weight: 700; }
+details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size: .85rem; font-weight: 700; }
+@media (max-width: 699px) {
+  .tool-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .tool-mini p { margin: 0; padding: .3rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .88rem; }
+  .tool-mini b { margin-right: .7rem; }
+  .concept-pair .concept-stack li { min-height: 6.4rem; }
+  .ov-chain { grid-template-columns: 1fr; gap: .9rem !important; }
+  .ov-chain a { display: flex; gap: .7rem; align-items: baseline; }
+  .ov-chain strong { min-width: 4.2rem; }
+  .ov-chain li + li::before { content: '▾'; left: 1.2rem; top: -.85rem; transform: none; line-height: 1; }
+  .concept-figure .subnet-row { grid-template-columns: 1fr 1fr; }
+  .bit-row li { font-size: .75rem; }
+  .tool-line, .tool-line.plain { grid-template-columns: 1fr; gap: 0; }
+  .tool-line.plain { gap: .5rem; }
+  .tool-row h6 small { display: block; margin: 0; }
+  .tool-gap { padding: .3rem 0 .85rem 2.2rem; text-align: left; }
+  .tool-gap b { display: inline; margin-right: .4rem; }
+  .tool-gap::before { left: 1.05rem; right: auto; top: 0; bottom: .5rem; border-bottom: 0; border-left: 2px solid var(--lay); }
+  .tool-gap::after { left: .72rem; right: auto; bottom: 0; border: .4rem solid transparent; border-top: .6rem solid var(--lay); border-bottom: 0; }
+}
+.with-map.stop-cards { grid-template-columns: minmax(0, 1fr); }
+.step-figures .concept-figure { margin: .4rem 0 1rem; }
+@media (min-width: 900px) {
+  .step-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.6rem; align-items: start; }
+  .with-map .stop-card { padding: 1.3rem 1.5rem; }
+}
+@media (max-width: 599px) {
+  .mini .ov-s { font-size: 13px; }
+  .seq-text { font-size: 14px; }
+  .seq-name { font-size: 14px; }
+  .concept-svg:not(:has(.seq-life)) text { font-size: 14px; }
+  .concept-grid:has(th:nth-child(9)) { font-size: .72rem; }
+  .concept-grid:has(th:nth-child(9)) :is(th, td) { overflow-wrap: normal; padding-inline: 0; }
+}
+@media print {
+  .subject-map .concept-figure, .stop-card .concept-figure, .tool-row { break-inside: avoid; }
+  .subject-map *, .stop-card .concept-figure * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -927,6 +1106,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
+
 
 <section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">計組在回答一個問題：一行程式變成指令之後，硬體花多少時間把它做完？</p><p>課本很厚，主線卻只有兩條。一條是指令怎麼走過處理器，另一條是資料怎麼從記憶體拿到手。先走通這兩條，再補旁支。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>四則運算、2 的次方（$2^{10}=1024$ 這類），還有看得懂 C 的 if 和 while。沒修過數位邏輯也能開始，電路細節等用到再查。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>一句話好幾個新名詞</strong><span>每一步只認這一步要用的詞，其餘寫在「先跳過」。名詞以英文為準，題目多半也用英文。</span></li><li><strong>翻開就是管線，看不懂</strong><span>管線題拿組合語言當題目。先會讀指令（第 3 步），再看一道指令怎麼走完（第 4 步），管線就只是把那條路切成五段。</span></li><li><strong>同一段程式，答案卻不一樣</strong><span>有沒有前遞、分支在哪一級決定，都會改變拍數。動筆前先把題目給的前提抄成一列。</span></li><li><strong>看詳解都懂，自己寫就卡</strong><span>計組考的是手算。每一步的過關條件都要拿白紙畫表，畫得出來才算會。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／9 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-must" data-step="time"><a href="#step-time"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">算時間</span></a></li><li class="metro-stop stop-often" data-step="bits"><a href="#step-bits"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">看懂位元</span></a></li><li class="metro-stop stop-often" data-step="isa"><a href="#step-isa"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">讀懂指令</span></a></li><li class="metro-stop stop-none" data-step="path"><a href="#step-path"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">走完一道</span></a></li><li class="metro-stop stop-must" data-step="pipe"><a href="#step-pipe"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">管線危障</span></a></li><li class="metro-stop stop-often" data-step="branch"><a href="#step-branch"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">分支預測</span></a></li><li class="metro-stop stop-must" data-step="cache"><a href="#step-cache"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">快取</span></a></li><li class="metro-stop stop-often" data-step="tlb"><a href="#step-tlb"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">位址轉譯</span></a></li><li class="metro-stop stop-often" data-step="last"><a href="#step-last"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">浮點亂序</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-time" data-step="time"><header><span class="stop-no">第 1 步</span><h3>先學會算時間</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.perf.metrics">效能指標</a><span class="tier-chip tier-must">必考</span></li></ul><p>只用四則運算就能開始。後面每學一種硬體設計，都要回來問它讓哪一項變好、哪一項變差。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>指令（instruction）</dt><dd>CPU 一次做的一個小動作，例如把兩數相加</dd></div><div><dt>時脈週期（clock cycle）</dt><dd>CPU 的節拍，每拍的長度叫週期時間</dd></div><div><dt>CPI</dt><dd>平均每道指令要花幾個週期</dd></div><div><dt>Amdahl 定律</dt><dd>只改快一部分時，整體能快多少；沒改到的部分會拖住上限</dd></div></dl></div><dl class="step-details"><dt>讀到</dt><dd>執行時間＝指令數 × CPI × 週期時間、加權平均 CPI、Amdahl 定律。</dd><dt>先跳過</dt><dd>幾何平均、Gustafson 定律、大小核功耗。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.perf.metrics">概念卡 · 效能指標</a><a class="practice-link is-q" href="co.html#q-co.perf.metrics-2">練這題 · 中山 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:time"><span><strong>過關條件</strong>遮住概念卡的完整例題重算，用「重算 CPI」和「Amdahl 定律」兩種方法都得到 1.5 倍，並說得出可改良的比例為什麼是 2/3，不是 0.4。</span></label></article><article class="info-card stop-card" id="step-bits" data-step="bits"><header><span class="stop-no">第 2 步</span><h3>看懂位元</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.arith.int">整數表示與運算</a><span class="tier-chip tier-often">常考</span></li></ul><p>指令欄位、位移、快取的位址切分都在拆位元。這裡先把二進位練順，後面就不會卡在換算。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>位元（bit）</dt><dd>一個 0 或 1；8 個位元是一個位元組（byte）</dd></div><div><dt>十六進位</dt><dd>每 4 個位元寫成一個符號，<code>0x</code> 開頭，例如 <code>1010</code> 是 <code>0xA</code></dd></div><div><dt>二補數（two&#x27;s complement）</dt><dd>用二進位表示負數的方法，最高位元的權重算負的</dd></div><div><dt>符號擴展（sign extension）</dt><dd>把短的二補數變長時，用最高位元補滿左邊，數值不變</dd></div><div><dt>溢位（overflow）</dt><dd>結果超出能表示的範圍，答案變成錯的</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>2 的次方。</dd><dt>讀到</dt><dd>二進位與十六進位互換、二補數、符號擴展、怎麼判斷溢位，還有左移與右移。符號大小表示法看懂怎麼加減就好。</dd><dt>先跳過</dt><dd>Booth 乘法、除法硬體、加法器的電路設計。</dd></dl><div class="practice-links"><a class="practice-link is-q" href="co.html#q-co.arith.int-2">練這題 · 臺師大 114</a><a class="practice-link is-q" href="co.html#q-co.arith.int-1">練這題 · 中興 108</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:bits"><span><strong>過關條件</strong>把 <code>10011011</code> 當二補數，換成十進位再換回來（答案是 -101）。再各舉一個 8 位元加法：一個最高位有進位但沒溢位，一個真的溢位。</span></label></article><article class="info-card stop-card" id="step-isa" data-step="isa"><header><span class="stop-no">第 3 步</span><h3>讀懂指令</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.isa.isa">指令集架構、定址模式、指令格式</a><span class="tier-chip tier-often">常考</span></li><li><a href="#co.isa.asm">組合語言程式與程序呼叫</a><span class="tier-chip tier-often">常考</span></li></ul><p>先只認五個指令：<code>add</code>（加）、<code>lw</code>（從記憶體讀）、<code>sw</code>（寫進記憶體）、<code>beq</code>（相等就跳）、<code>sll</code>（左移）。看到一道指令，要能馬上說出它讀誰、寫誰，之後找危障全靠這個。做練習前再多認五個：<code>bne</code>（不相等就跳）、<code>addi</code>（加常數）、<code>j</code>（直接跳）、<code>sub</code>（減）、<code>or</code>（逐位元或）。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>暫存器（register）</dt><dd>CPU 裡的小格子，運算的數都先放這裡，例如 <code>$t0</code>、<code>$s0</code></dd></div><div><dt><code>add $t0, $s0, $s1</code></dt><dd>把 <code>$s0</code> 和 <code>$s1</code> 相加，結果放進 <code>$t0</code></dd></div><div><dt><code>lw $t0, 8($s0)</code></dt><dd>load word，從記憶體位址 <code>$s0</code>＋8 讀 4 個位元組到 <code>$t0</code></dd></div><div><dt><code>sw $t0, 8($s0)</code></dt><dd>store word，方向相反，把 <code>$t0</code> 的值寫進記憶體</dd></div><div><dt><code>beq $s0, $s1, L</code></dt><dd>branch if equal，兩者相等就跳到標籤 L，否則做下一道</dd></div><div><dt><code>sll $t0, $s0, 2</code></dt><dd>shift left logical，把位元左移 2 格，沒有位元被擠掉時等於乘 4</dd></div><div><dt>PC</dt><dd>程式計數器，記著現在執行到哪個位址；PC+4 就是下一道指令</dd></div><div><dt>R 型、I 型</dt><dd>指令的兩種排法：R 型主要拿暫存器來算（<code>sll</code> 另帶位移格數），I 型帶一個 16 位元的常數</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的十六進位與位移。</dd><dt>讀到</dt><dd>R 型與 I 型的欄位、陣列索引為什麼要乘 4、<code>beq</code> 從 PC+4 起算、把 while 迴圈寫成組合語言。</dd><dt>先跳過</dt><dd>遞迴的堆疊框架、J 型位址拼接、RISC-V 的 B 型編碼。讀完第 5 步再回來補。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.isa.isa">概念卡 · 指令集架構、定址模式、指令格式</a><a class="practice-link is-q" href="co.html#q-co.isa.asm-2">練這題 · 北科 112</a><a class="practice-link is-q" href="co.html#q-co.isa.asm-1">練這題 · 臺師大 115</a><a class="practice-link is-q" href="co.html#q-co.isa.isa-1">練這題 · 中興 109</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:isa"><span><strong>過關條件</strong>先圈出 <code>add</code>、<code>lw</code>、<code>sw</code>、<code>beq</code>、<code>sll</code> 各讀哪些暫存器、寫哪個、碰不碰記憶體。再看北科 112 那題的 while 迴圈，程式共六道指令：條件成立 3 次、第 4 次離開，總共執行幾道指令？（22 道，最後一次只做前 4 道。）</span></label></article><article class="info-card stop-card" id="step-path" data-step="path"><header><span class="stop-no">第 4 步</span><h3>跟著一道指令走完</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.datapath.single">單週期與多週期資料路徑、控制</a></li></ul><p>這個考點本身較少考，但下一步的管線就是把這條路切成五段。跳過它，管線只能硬背。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>資料路徑（datapath）</dt><dd>指令執行時，資料在硬體裡走過的路線</dd></div><div><dt>取指（IF）</dt><dd>從記憶體拿出下一道指令</dd></div><div><dt>ALU</dt><dd>做加減和比較的運算電路</dd></div><div><dt>寫回（WB）</dt><dd>把結果存進暫存器</dd></div><div><dt>單週期（single-cycle）</dt><dd>每道指令都用一個週期做完，所以週期要遷就最慢的那道</dd></div><div><dt>ps</dt><dd>皮秒，一兆分之一秒</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 3 步的五個指令，練習題會用到第 1 步的平均 CPI。</dd><dt>讀到</dt><dd>取指、讀暫存器、運算、讀寫記憶體、寫回，這五段各做什麼；單週期的時脈為什麼由最慢的指令決定。</dd><dt>先跳過</dt><dd>控制訊號表、最關鍵控制訊號、微程式控制。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.datapath.single">概念卡 · 單週期與多週期資料路徑、控制</a><a class="practice-link is-q" href="co.html#q-co.datapath.single-1">練這題 · 臺師大 108</a><a class="practice-link is-q" href="co.html#q-co.datapath.single-2">練這題 · 中山 106</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:path"><span><strong>過關條件</strong>在白紙上畫五個方塊，描出 <code>add</code>、<code>lw</code>、<code>sw</code>、<code>beq</code> 各走過哪幾格。設五段延遲依序為 200、100、200、200、100 ps，算出單週期時脈要 800 ps，而 <code>add</code> 自己只需要 600 ps。</span></label></article><article class="info-card stop-card" id="step-pipe" data-step="pipe"><header><span class="stop-no">第 5 步</span><h3>管線與危障</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.datapath.pipeline">管線化與危障</a><span class="tier-chip tier-must">必考</span></li></ul><p>第一個大關。照這個順序練：沒有危障、有相依但沒前遞、有前遞、<code>lw</code> 後面緊接著用。前遞（forwarding）有些地方寫成轉送，是同一件事。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>管線（pipeline）</dt><dd>把一道指令切成幾段，前一道做到第二段時，下一道就開始第一段</dd></div><div><dt>危障（hazard）</dt><dd>下一道指令沒辦法照原定時間往前走的情況</dd></div><div><dt>停頓（stall）</dt><dd>指令停在原地空等一拍或更多拍</dd></div><div><dt>前遞（forwarding）</dt><dd>結果一算出來就直接送給下一道用，不等它寫回暫存器</dd></div><div><dt>空操作（NOP）</dt><dd>什麼都不做的指令，用來佔住一拍</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 3、4 步，練習題會再用到第 1 步的執行時間。卡住時先回去確認「誰寫、誰讀」找得出來。</dd><dt>讀到</dt><dd>三種危障各自的成因、停頓數怎麼來、總週期數＝級數＋（指令數－1）＋停頓數。最後看「加前遞但時脈變慢」划不划算，先確認空操作的比例是除以有效指令數，還是除以全部指令數。</dd><dt>先跳過</dt><dd>多週期浮點排程、迴圈展開。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.datapath.pipeline">概念卡 · 管線化與危障</a><a class="practice-link" href="co.html#pipeline">管線模擬器</a><a class="practice-link is-q" href="co.html#q-co.datapath.pipeline-1">練這題 · 中正 110</a><a class="practice-link is-q" href="co.html#q-co.datapath.pipeline-2">練這題 · 中山 114</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:pipe"><span><strong>過關條件</strong>不看卡片重畫概念卡的完整例題，得到 8 拍。再自己寫 4 道指令，先手畫，再用模擬器對答案，有前遞、沒前遞各一次；拍數不同時，指得出是哪一格畫錯。</span></label></article><article class="info-card stop-card" id="step-branch" data-step="branch"><header><span class="stop-no">第 6 步</span><h3>分支預測</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.datapath.branch">分支預測</a><span class="tier-chip tier-often">常考</span></li></ul><p>管線不想空等分支的結果，乾脆先猜。趁還記得猜錯要沖掉幾道指令，接著讀最省力。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>分支（branch）</dt><dd>像 <code>beq</code> 這種可能跳走的指令</dd></div><div><dt>預測器（predictor）</dt><dd>先猜會不會跳的硬體；1 位元只記上次結果，2 位元分成四級信心</dd></div><div><dt>沖掉（flush）</dt><dd>猜錯時，把已經抓進來的錯誤指令作廢</dd></div><div><dt>BHT</dt><dd>記錄每個分支過去跳不跳的表</dd></div><div><dt>BTB</dt><dd>記錄跳過去的目標位址的表</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步的控制危障。</dd><dt>讀到</dt><dd>1 位元與 2 位元預測器怎麼追蹤、猜錯的代價怎麼加進 CPI、BHT 和 BTB 各管什麼。</dd><dt>先跳過</dt><dd>gshare、(m,n) 預測器、雙路徑執行。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.datapath.branch">概念卡 · 分支預測</a><a class="practice-link is-q" href="co.html#q-co.datapath.branch-2">練這題 · 中央 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:branch"><span><strong>過關條件</strong>分支結果是「跳、跳、跳、不跳」重複兩輪，兩種預測器都從「跳」開始（2 位元從強跳 <code>11</code> 開始）。逐次寫出狀態，1 位元猜錯 3 次，2 位元猜錯 2 次。</span></label></article><article class="info-card stop-card" id="step-cache" data-step="cache"><header><span class="stop-no">第 7 步</span><h3>快取</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.memory.cache">快取基本</a><span class="tier-chip tier-must">必考</span></li><li><a href="#co.perf.metrics">效能指標</a><span class="tier-chip tier-must">必考</span></li></ul><p>第二個大關，換走記憶體那條主線。先學會切位址，再逐筆填表判斷命中，最後才算平均時間。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>快取（cache）</dt><dd>放在 CPU 旁邊的小而快的記憶體，存最近用過的資料</dd></div><div><dt>命中（hit）、失誤（miss）</dt><dd>要的資料在不在快取裡</dd></div><div><dt>區塊（block）</dt><dd>快取一次搬進來的一整段連續資料</dd></div><div><dt>索引、標籤、偏移</dt><dd>位址切成三段：去哪一組找、是不是要的那塊、在塊內第幾個位元組</dd></div><div><dt>集合關聯（set associative）</dt><dd>同一組有好幾個位置可以放；2 路就是兩個</dd></div><div><dt>LRU</dt><dd>要騰位置時，丟掉最久沒用的</dd></div><div><dt>AMAT</dt><dd>平均存取時間，命中時間＋失誤率 × 失誤代價</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1、2 步就夠。管線卡關的話，可以先跳來這裡。</dd><dt>讀到</dt><dd>標籤、索引、偏移的切法，集合關聯與 LRU，3C 失誤分類，AMAT，加上失誤停頓的 CPI。</dd><dt>先跳過</dt><dd>由標籤量反推容量、寫穿的 AMAT 變形、雙陣列抖動。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.memory.cache">概念卡 · 快取基本</a><a class="practice-link" href="co.html#cache">快取模擬器</a><a class="practice-link is-q" href="co.html#q-co.memory.cache-1">練這題 · 臺大 110</a><a class="practice-link is-q" href="co.html#q-co.memory.cache-2">練這題 · 中興 107</a><a class="practice-link is-q" href="co.html#q-co.perf.metrics-1">練這題 · 中興 106</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:cache"><span><strong>過關條件</strong>重做概念卡的四筆位址例題，命中率 1/4。再改成 2 路集合關聯，先手算再用模擬器對：命中率變成 2/4，並說得出是哪一筆從失誤變成命中。</span></label></article><article class="info-card stop-card" id="step-tlb" data-step="tlb"><header><span class="stop-no">第 8 步</span><h3>位址轉譯</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.memory.translation">硬體位址轉譯</a><span class="tier-chip tier-often">常考</span></li></ul><p>跟作業系統的分頁是同一件事的兩面，兩科放在一起讀比較省。作業系統談的有效存取時間常把缺頁算進去，這裡先只算 TLB 命中與失誤。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>虛擬位址</dt><dd>程式看到的位址；實體位址＝記憶體真正的位址</dd></div><div><dt>頁（page）、頁框（frame）</dt><dd>虛擬和實體空間各切成同樣大小的塊，前者叫頁，後者叫頁框</dd></div><div><dt>分頁表（page table）</dt><dd>記著第幾頁放在哪個頁框的表，放在記憶體裡</dd></div><div><dt>TLB</dt><dd>把最近查過的分頁表項目留在手邊的小快取</dd></div><div><dt>缺頁（page fault）</dt><dd>要的頁還沒準備好，得由作業系統處理，常見的是去磁碟拿</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 7 步。TLB 就是專門放分頁表項目的快取。</dd><dt>讀到</dt><dd>虛擬頁號與偏移的切法、TLB 命中和失誤各讀幾次記憶體、TLB 失誤和缺頁差在哪。</dd><dt>先跳過</dt><dd>VIPT、反轉分頁表、虛擬化的二維走訪。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.memory.translation">概念卡 · 硬體位址轉譯</a><a class="practice-link is-q" href="co.html#q-co.memory.translation-2">練這題 · 臺師大 113</a><a class="practice-link is-q" href="co.html#q-co.memory.translation-1">練這題 · 中山 114</a><a class="practice-link" href="os.html#paging">分頁模擬器</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:tlb"><span><strong>過關條件</strong>畫出三條路：TLB 命中、TLB 失誤但頁在記憶體、缺頁。假設單層分頁、不計快取，在前兩條旁邊標出讀主記憶體的次數（1 次和 2 次）。</span></label></article><article class="info-card stop-card" id="step-last" data-step="last"><header><span class="stop-no">第 9 步</span><h3>收尾：浮點數與亂序執行</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#co.arith.float">浮點數</a><span class="tier-chip tier-often">常考</span></li><li><a href="#co.datapath.ilp">指令層級平行</a><span class="tier-chip tier-often">常考</span></li></ul><p>兩塊彼此無關，分開讀。浮點數是照規則編碼，練幾題就穩；亂序執行名詞多，先抓住每個零件負責什麼。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>浮點數（floating point）</dt><dd>用類似科學記號的方式存小數：正負號、指數、有效數字</dd></div><div><dt>捨入（rounding）</dt><dd>位數放不下時，照規則改成能表示的數；預設是選最接近的</dd></div><div><dt>RAW</dt><dd>後面的指令要讀前面剛寫的值，是真的相依</dd></div><div><dt>WAR、WAW</dt><dd>只是剛好用到同名的暫存器，改名就能消掉</dd></div><div><dt>保留站（reservation station）</dt><dd>指令等運算元到齊、等執行單元有空的地方</dd></div><div><dt>重排序緩衝區（ROB）</dt><dd>讓提早算完的結果排隊，照原順序正式寫入</dd></div><div><dt>IPC</dt><dd>平均每個週期完成幾道指令，是 CPI 的倒數</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>浮點數只要第 2 步，隨時可以插進來讀。亂序執行要先過第 5、6 步。</dd><dt>讀到</dt><dd>IEEE 754 的編碼、解碼、特殊值，以及除不盡時怎麼捨入到最近的偶數。RAW、WAR、WAW 三種相依，保留站、暫存器重新命名、重排序緩衝區各解決什麼，並會由發射寬度和停頓算 IPC。</dd><dt>先跳過</dt><dd>非正規數的極值公式、卷積排程、同時多執行緒的發射槽浪費。</dd></dl><div class="practice-links"><a class="practice-link" href="co.html#co.arith.float">概念卡 · 浮點數</a><a class="practice-link is-q" href="co.html#q-co.arith.float-2">練這題 · 中正 110</a><a class="practice-link is-q" href="co.html#q-co.arith.float-1">練這題 · 北科 106</a><a class="practice-link" href="co.html#co.datapath.ilp">概念卡 · 指令層級平行</a><a class="practice-link is-q" href="co.html#q-co.datapath.ilp-1">練這題 · 中興 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="co:last"><span><strong>過關條件</strong>把 -5.0 編成半精度，得到 <code>0xC500</code>，再解回來。另外寫三道指令，標出每一對的相依種類，並用改名消掉兩種假相依。</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>照出現率從最高的開始讀</strong><span>出現率告訴你哪裡值得多練，沒告訴你先讀哪裡。管線排第一，可是它要靠第 3、4 步。</span></li><li><strong>從課本第一頁逐章讀完</strong><span>乘除法硬體和程序呼叫的細節很容易把人留在前幾章。照步驟挑節次讀，第二輪再補。</span></li><li><strong>背停頓數的表</strong><span>題目一改前提，表就不能用。每次都畫時序表，表只拿來檢查。</span></li><li><strong>計組的 TLB 和作業系統的分頁各背一套</strong><span>先畫同一張位址轉譯圖，再分別看兩科在圖上問哪一段。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>70 考次（政大不考）。必考 3 項占配分 48.9%，常考 7 項占 30.7%。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率 %</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>管線化與危障</td><td>81.4</td><td>五級管線逐週期追蹤；算停頓數</td></tr><tr><td>必考</td><td>快取基本</td><td>75.7</td><td>切出標籤、索引、偏移；逐筆判斷命中</td></tr><tr><td>必考</td><td>效能指標與 Amdahl 定律</td><td>62.9</td><td>算每指令週期數、執行時間與加速比</td></tr><tr><td>常考</td><td>硬體位址轉譯</td><td>40.0</td><td>算轉譯後備緩衝區（Translation Lookaside Buffer，TLB）命中與失誤的存取時間</td></tr><tr><td>常考</td><td>指令集架構與指令格式</td><td>34.3</td><td>拆解指令的位元欄位</td></tr><tr><td>常考</td><td>整數表示與運算</td><td>30.0</td><td>二補數轉換與溢位判斷</td></tr><tr><td>常考</td><td>分支預測</td><td>27.1</td><td>追蹤 2 位元預測器的誤判次數</td></tr><tr><td>常考</td><td>指令層級平行</td><td>25.7</td><td>說明保留站、暫存器重新命名與重排序緩衝區如何支援亂序執行</td></tr><tr><td>常考</td><td>浮點數</td><td>25.7</td><td>IEEE 754 單精度與十進位互轉</td></tr><tr><td>常考</td><td>組合語言與程序呼叫</td><td>25.7</td><td>讀懂含迴圈與遞迴的組合語言</td></tr></tbody></table></div></div></details>

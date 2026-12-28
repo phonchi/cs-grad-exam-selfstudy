@@ -8,6 +8,7 @@ import json
 import re
 
 from school_guide import Guide, TIER_RANK, chip
+from overview_figures import MAPS, place, step_figure
 from site_markup import web_url
 
 BASIS = {"exam": "考試公告", "course": "課程用書"}
@@ -51,7 +52,17 @@ class SubjectGuide(Guide):
             if not sep or not meaning.strip():
                 raise ValueError(f"{self.subject}: 名詞缺解釋：{item}")
             items.append(f"<div><dt>{self.inline(word.strip())}</dt><dd>{self.inline(meaning.strip())}</dd></div>")
+        if items and self.subject in MAPS:  # 有全貌圖的科目：圖上已有中英並列，名詞收合
+            return (f'<details class="step-terms"><summary>這一步的 {len(items)} 個名詞（中英對照）</summary>'
+                    f'<dl>{"".join(items)}</dl></details>')
         return f'<div class="step-terms"><strong>先認得這些詞</strong><dl>{"".join(items)}</dl></div>' if items else ""
+
+    def detail(self, key, value):
+        """有全貌圖的科目，「讀到」一句一條，不擠成一段。"""
+        parts = [p for p in re.split(r"(?<=。)(?![^（]*）)", value) if p.strip()]
+        if key != "讀到" or self.subject not in MAPS or len(parts) < 2:
+            return self.inline(value)
+        return "<ul>" + "".join(f"<li>{self.inline(p.strip().removesuffix('。'))}</li>" for p in parts) + "</ul>"
 
     def steps(self, text):
         stops, cards, codes = [], [], []
@@ -72,20 +83,24 @@ class SubjectGuide(Guide):
                          f'<span class="metro-dot" aria-hidden="true"></span>'
                          f'<span class="metro-name">{escape(f.get("站名") or title)}</span></a></li>')
             names = "".join(f'<li><a href="#{t}">{self.topic_name(t)}</a>{chip(self.tier_of(t))}</li>' for t in topics)
-            rows = "".join(f'<dt>{key}</dt><dd>{self.inline(f[key])}</dd>' for key in DETAILS if f.get(key))
+            rows = "".join(f'<dt>{key}</dt><dd>{self.detail(key, f[key])}</dd>' for key in DETAILS if f.get(key))
+            figures = "".join(step_figure(name.strip()) for name in f.get("圖", "").split("、") if name.strip())
             cards.append(
                 f'<article class="info-card stop-card" id="step-{code}" data-step="{code}">'
                 f'<header><span class="stop-no">第 {i} 步</span><h3>{escape(title.strip())}</h3>'
                 f'<span class="stop-stamp" aria-hidden="true">通關</span></header>'
-                f'<ul class="stop-topics">{names}</ul><p>{self.inline(f.get("說明", ""))}</p>'
+                f'<ul class="stop-topics">{names}</ul>{place(self.subject, f.get("位置"))}'
+                + (f'<div class="step-body"><div class="step-figures">{figures}</div><div class="step-text">' if figures else "")
+                + f'<p>{self.inline(f.get("說明", ""))}</p>'
                 f'{self.terms(f.get("名詞"))}<dl class="step-details">{rows}</dl>{self.practice(f.get("練習"))}'
                 f'<label class="stop-check"><input type="checkbox" data-step-key="{self.subject}:{code}">'
-                f'<span><strong>過關條件</strong>{self.inline(f["過關"])}</span></label></article>')
+                f'<span><strong>過關條件</strong>{self.inline(f["過關"])}</span></label>'
+                + ("</div></div>" if figures else "") + '</article>')
         self.step_names = {code: i for i, code in enumerate(codes, 1)}
         head = (f'<p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／{len(cards)} 步</span>'
                 '<span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p>')
         return (head + f'<div class="metro-scroll"><ol class="metro-line">{"".join(stops)}</ol></div>'
-                f'<div class="stop-cards">{"".join(cards)}</div>')
+                f'<div class="stop-cards{" with-map" if self.subject in MAPS else ""}">{"".join(cards)}</div>')
 
     def habits(self, text):
         rows = "".join(f'<li><strong>{self.inline(wrong)}</strong><span>{self.inline(right)}</span></li>'

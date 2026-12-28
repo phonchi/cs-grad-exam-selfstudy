@@ -824,6 +824,8 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .step-details { margin: 0 0 .5rem; font-size: .95rem; }
 .step-details dt { font-weight: 700; color: var(--accent2); font-size: .85rem; }
 .step-details dd { margin: 0 0 .5rem; }
+.step-details ul { margin: .1rem 0 0; padding-left: 1.2rem; }
+.step-details li { margin: .15rem 0; }
 .plain-intro { background: var(--paper); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
 .plain-intro .markdown > :last-child { margin-bottom: 0; }
 .plain-label { font-weight: 700; color: var(--accent3); font-size: .85rem; margin: 0 0 .2rem; }
@@ -889,6 +891,183 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
 .who-table td, .who-table td small { white-space: nowrap; }
 .who-table th[scope="row"] { min-width: 9.5rem; }
+
+/* 全局圖 */
+.subject-map .concept-figure, .stop-card .concept-figure { max-width: none; }
+.subject-map .concept-figure { background: var(--card); }
+.subject-map .concept-figure > h5 { font-size: 1.15rem; }
+:is(.lay-app, .t-out) { --lay: #c0392b; }
+.lay-trans { --lay: #a35c00; }
+:is(.lay-net, .t-intact) { --lay: #1a6b4a; }
+:is(.lay-link, .t-secret) { --lay: #2c3e7a; }
+.lay-phys { --lay: #635e54; }
+.t-trust { --lay: #a35c00; }
+.lm-flow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+.layer-map { border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.lm-row { display: grid; grid-template-columns: 10.6rem 6.6rem minmax(17rem, 1.4fr) minmax(15rem, 1.2fr) 11rem; align-items: stretch; color: var(--ink); text-decoration: none; }
+.lm-row + .lm-row { border-top: 1px solid var(--card-border); }
+.lm-row > * { padding: .5rem .6rem; min-width: 0; }
+a.lm-row:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 9%, var(--card)); }
+.lm-headrow { align-items: end; background: var(--paper); font-weight: 700; font-size: .82rem; color: var(--muted); }
+.lm-osi { display: grid; gap: 3px; align-content: stretch; padding-right: 0; }
+.lm-osi b { display: flex; align-items: center; padding: .15rem .5rem; border: 1px solid var(--lay); border-radius: 4px; font-size: .82rem; background: color-mix(in srgb, var(--lay) 8%, var(--card)); }
+.lm-five { display: grid; align-content: center; justify-items: center; background: var(--lay); color: #fff; margin: .5rem .3rem; border-radius: 5px; }
+.lm-headrow .lm-five { background: none; }
+.lm-five strong { font-size: 1.05rem; }
+.lm-unit { display: grid; align-content: center; gap: .25rem; }
+.lm-packet { display: grid; grid-template-columns: 1.35fr .75fr .8fr 1.7fr 1fr; gap: 2px; }
+.lm-packet i { font: 700 .75rem/1 var(--sans); text-align: center; padding: .42rem 0; border-radius: 3px; white-space: nowrap; }
+.lm-packet i[class] { background: var(--lay); color: #fff; }
+.lm-bits { font: 700 .9rem/1.6 var(--mono); color: var(--lay); }
+.lm-facts { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .2rem .6rem; }
+.lm-facts small { display: none; }
+.lm-facts .lm-device { display: none; }
+.lm-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; padding-block: 0; text-align: center; }
+.lm-headrow .lm-facts { align-items: end; }
+.lm-headrow .lm-bars { padding-block: .5rem; font-size: .75rem; gap: 0; }
+.lm-bars i.on { background: color-mix(in srgb, var(--ink) 62%, var(--card)); margin-block: -1px; }
+.lm-bars i.top { border-radius: 5px 5px 0 0; margin-top: .5rem; }
+@media (max-width: 899px) {
+  .lm-headrow, .lm-bars { display: none; }
+  .lm-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .lm-mini p { display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: .5rem; margin: 0; padding: .1rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .82rem; line-height: 1.5; }
+  .lm-mini b { font-size: .95rem; }
+  .lm-row { grid-template-columns: 6.9rem minmax(0, 1fr); }
+  .lm-row > * { padding: .2rem .5rem; }
+  .lm-osi { grid-row: 1 / span 3; padding: .4rem 0 .4rem .4rem; }
+  .lm-osi b { padding: .1rem .3rem; font-size: .75rem; }
+  .lm-five { display: flex; gap: .5rem; align-items: baseline; justify-content: flex-start; margin: .4rem .5rem 0; padding: .1rem .5rem; }
+  .lm-unit { gap: .1rem; }
+  .lm-packet i { font-size: .69rem; padding: .32rem 0; letter-spacing: -.03em; }
+  .lm-facts { grid-template-columns: 1fr; gap: 0; padding-bottom: .45rem; font-size: .84rem; line-height: 1.55; }
+  .lm-facts small { display: inline; color: var(--muted); margin-right: .35rem; }
+  .lm-facts .lm-device { display: block; }
+}
+
+.ov-svg { display: block; width: min(100%, 36rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.ov-t { font: 600 12.5px var(--sans); fill: var(--ink); }
+.ov-b { font-weight: 700; font-size: 13.5px; }
+.ov-s { font-weight: 500; font-size: 12.5px; }
+.ov-x { font-size: 22px; font-weight: 900; }
+.ov-t.bad { fill: var(--accent); }
+.ov-box { fill: var(--card); stroke: var(--muted); stroke-width: 1.3; }
+.ov-box.fill { fill: var(--ink); stroke: var(--ink); }
+.ov-t.fill { fill: #fff; }
+.ov-box.cipher { fill: #e9e5da; stroke-dasharray: 4 2; }
+.ov-box.ok { stroke: var(--accent3); stroke-width: 2; }
+.ov-line { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-linejoin: round; }
+.ov-line.r { stroke: var(--accent); }
+.ov-line.g { stroke: var(--accent3); }
+.ov-line.dashed { stroke-dasharray: 5 4; }
+.ov-head.n { fill: var(--accent2); }
+.ov-head.r { fill: var(--accent); }
+.ov-head.g { fill: var(--accent3); }
+.ov-key { --key: var(--accent2); }
+.ov-key.alice { --key: var(--accent3); }
+.ov-key.both { --key: var(--ink); }
+.seq-line.dashed { stroke-dasharray: 5 4; }
+.concept-chain.two-way li + li { margin-top: 1.5rem; }
+.concept-chain.two-way li + li::before { content: '↓ 簽發　　↑ 驗證'; top: -1.65rem; left: 0; right: 0; text-align: center; font-size: .85rem; }
+@media (min-width: 900px) { .lm-mini { display: none; } }
+@media (min-width: 700px) { .tool-mini { display: none; } }
+.lm-headrow .lm-bars b { grid-column: 1 / -1; }
+.ov-key path, .ov-key circle { fill: var(--card); stroke: var(--key); stroke-width: 2; }
+.ov-key.solid path, .ov-key.solid circle { fill: var(--key); }
+.ov-key.solid .hole { fill: var(--card); }
+.ov-layer { fill: color-mix(in srgb, var(--lay) 14%, var(--card)); stroke: var(--lay); }
+.ov-actor { fill: var(--card); stroke: var(--accent2); stroke-width: 2; }
+.ov-actor.bad { stroke: var(--accent); }
+.ov-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ov-title { margin: 0; padding: .3rem .7rem; border-radius: 5px; color: #fff; font-weight: 700; background: var(--accent2); }
+.ov-title.t-alice { background: var(--accent3); }
+.ov-legend { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; margin: .5rem 0 0; font-weight: 700; }
+.ov-sub { margin: .9rem 0 .35rem; font-weight: 700; }
+.envelopes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 36rem; margin: .5rem auto; text-align: center; }
+.envelope p { margin: 0 0 .2rem; font-weight: 700; }
+.envelope small, .envelope strong { display: block; line-height: 1.45; }
+.env-link, .env-net { border: 2px solid var(--lay); border-radius: 6px; padding: .3rem; background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.env-net { margin-top: .3rem; }
+.envelope em { display: block; font-style: normal; font-size: .82rem; line-height: 1.5; margin-top: .25rem; }
+.concept-figure .ov-chain, .concept-figure .goal-row, .concept-figure .bit-row, .concept-figure .subnet-row { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.ov-chain { grid-template-columns: repeat(6, 1fr); counter-reset: hop; }
+.ov-chain li { margin: 0; position: relative; counter-increment: hop; }
+.ov-chain a { display: block; height: 100%; padding: .45rem .55rem; border: 2px solid var(--lay); border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.ov-chain a:hover { background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.ov-chain strong { display: block; color: var(--lay); }
+.ov-chain strong::before { content: counter(hop) ' '; }
+.ov-chain span { font-size: .85rem; }
+.ov-chain li + li::before { content: '▸'; position: absolute; left: -.62rem; top: 50%; transform: translateY(-50%); font-size: .8rem; }
+.concept-figure .goal-row { grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); }
+.goal-row li { margin: 0; text-align: center; line-height: 1.5; }
+.goal-row :is(strong, span, small) { display: block; }
+.goal-row small { color: var(--muted); }
+.concept-figure .bit-row { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.bit-row li { margin: 0; text-align: center; font-weight: 700; font-size: .85rem; border: 1px solid var(--accent2); border-radius: 4px; padding: .25rem 0; background: var(--card); }
+.bit-row small { display: block; font-weight: 400; }
+.bit-row .borrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+.concept-figure .subnet-row { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.subnet-row li { margin: 0; text-align: center; background: var(--card); border: 2px solid var(--accent3); border-radius: 5px; padding: .35rem .2rem; line-height: 1.5; }
+.subnet-row :is(strong, span, small) { display: block; }
+.subnet-row strong { color: var(--accent); font-family: var(--mono); }
+
+.tool-map { display: grid; gap: .7rem; }
+.tool-row { margin: 0; padding: .6rem .8rem .8rem; border: 1px solid var(--card-border); border-radius: 8px; background: color-mix(in srgb, var(--lay) 6%, var(--card)); }
+.tool-row h6 { font: 700 1rem/1.5 var(--sans); color: var(--lay); margin-bottom: .4rem; }
+.tool-row h6 small { margin-left: .6rem; color: var(--muted); font-weight: 500; }
+.tool-line { display: grid; grid-template-columns: 1fr 9.5rem 1fr 9.5rem 1fr; align-items: stretch; }
+.tool-line.plain { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.tool-node { display: grid; align-content: center; text-align: center; padding: .55rem .6rem; border: 2px solid var(--lay); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.5; }
+.tool-node:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 12%, var(--card)); }
+.tool-node strong { color: var(--lay); font-size: 1.05rem; }
+.tool-node small { color: var(--muted); }
+.tool-node.goal { background: var(--lay); }
+.tool-node.goal :is(strong, small, span) { color: #fff; }
+.tool-gap { position: relative; margin: 0; padding: 0 .9rem 1.2rem .5rem; display: grid; align-content: center; text-align: center; font-size: .85rem; line-height: 1.45; }
+.tool-gap b { display: block; color: var(--lay); }
+.tool-gap::before { content: ''; position: absolute; left: 0; right: .8rem; bottom: .7rem; border-bottom: 2px solid var(--lay); }
+.tool-gap::after { content: ''; position: absolute; right: .2rem; bottom: calc(.7rem - .4rem + 1px); border: .4rem solid transparent; border-left: .7rem solid var(--lay); border-right: 0; }
+.map-place { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: .2rem 0 .8rem; text-decoration: none; font-size: .8rem; }
+.map-place ol { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.map-place li { margin: 0; padding: .05rem .5rem; border: 1px solid var(--card-border); border-radius: 3px; color: var(--muted); line-height: 1.6; }
+.map-place li.here { background: var(--lay); border-color: var(--lay); color: #fff; font-weight: 700; }
+details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size: .85rem; font-weight: 700; }
+@media (max-width: 699px) {
+  .tool-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .tool-mini p { margin: 0; padding: .3rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .88rem; }
+  .tool-mini b { margin-right: .7rem; }
+  .concept-pair .concept-stack li { min-height: 6.4rem; }
+  .ov-chain { grid-template-columns: 1fr; gap: .9rem !important; }
+  .ov-chain a { display: flex; gap: .7rem; align-items: baseline; }
+  .ov-chain strong { min-width: 4.2rem; }
+  .ov-chain li + li::before { content: '▾'; left: 1.2rem; top: -.85rem; transform: none; line-height: 1; }
+  .concept-figure .subnet-row { grid-template-columns: 1fr 1fr; }
+  .bit-row li { font-size: .75rem; }
+  .tool-line, .tool-line.plain { grid-template-columns: 1fr; gap: 0; }
+  .tool-line.plain { gap: .5rem; }
+  .tool-row h6 small { display: block; margin: 0; }
+  .tool-gap { padding: .3rem 0 .85rem 2.2rem; text-align: left; }
+  .tool-gap b { display: inline; margin-right: .4rem; }
+  .tool-gap::before { left: 1.05rem; right: auto; top: 0; bottom: .5rem; border-bottom: 0; border-left: 2px solid var(--lay); }
+  .tool-gap::after { left: .72rem; right: auto; bottom: 0; border: .4rem solid transparent; border-top: .6rem solid var(--lay); border-bottom: 0; }
+}
+.with-map.stop-cards { grid-template-columns: minmax(0, 1fr); }
+.step-figures .concept-figure { margin: .4rem 0 1rem; }
+@media (min-width: 900px) {
+  .step-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.6rem; align-items: start; }
+  .with-map .stop-card { padding: 1.3rem 1.5rem; }
+}
+@media (max-width: 599px) {
+  .mini .ov-s { font-size: 13px; }
+  .seq-text { font-size: 14px; }
+  .seq-name { font-size: 14px; }
+  .concept-svg:not(:has(.seq-life)) text { font-size: 14px; }
+  .concept-grid:has(th:nth-child(9)) { font-size: .72rem; }
+  .concept-grid:has(th:nth-child(9)) :is(th, td) { overflow-wrap: normal; padding-inline: 0; }
+}
+@media print {
+  .subject-map .concept-figure, .stop-card .concept-figure, .tool-row { break-inside: avoid; }
+  .subject-map *, .stop-card .concept-figure * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -927,6 +1106,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
+
 
 <section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">程式設計這科在回答一個問題：不靠電腦，你能不能照語言的規則，一行一行說出程式會做什麼？</p><p>前半用 C 練三件事：算式怎麼求值、迴圈怎麼走、指標指到哪一格。後半用 C++ 練物件：什麼時候被建立、複製、銷毀，呼叫時又選中哪一個函式。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>會用任何一種語言寫出 if 和迴圈，看得懂二進位和十六進位。沒寫過 C 也能開始，語法邊用邊補。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>看得懂程式，答案卻常差一點</strong><span>不要用眼睛跑。每個變數一欄，改一次值就寫一列，再把最後一列抄成答案。</span></li><li><strong>C、C++、Python 混在一起</strong><span>先走完 C 的部分，再看 C++ 多了什麼。Python 只先記和 C 不同的地方，例如切片、負索引、負數的整數除法。</span></li><li><strong>看到 <code>*</code> 和 <code>&amp;</code> 就慌</strong><span>畫格子和箭頭。變數是一個格子，指標是一支箭頭；<code>&amp;x</code> 是 x 的位置，<code>*p</code> 是順著箭頭走到的那一格。</span></li><li><strong>自己跑的結果和詳解不同</strong><span>先看程式有沒有未定義行為，也就是語言沒有規定結果的寫法。這種題要說明原因，不能只抄某一次執行的輸出。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／7 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-must" data-step="expr"><a href="#step-expr"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">型別運算</span></a></li><li class="metro-stop stop-often" data-step="loop"><a href="#step-loop"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">迴圈容器</span></a></li><li class="metro-stop stop-often" data-step="func"><a href="#step-func"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">函式傳參</span></a></li><li class="metro-stop stop-must" data-step="ptr"><a href="#step-ptr"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">指標字串</span></a></li><li class="metro-stop stop-often" data-step="class"><a href="#step-class"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">類別</span></a></li><li class="metro-stop stop-often" data-step="poly"><a href="#step-poly"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">繼承多型</span></a></li><li class="metro-stop stop-often" data-step="generic"><a href="#step-generic"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">多載樣板</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-expr" data-step="expr"><header><span class="stop-no">第 1 步</span><h3>算式怎麼求值</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prog.basic.expression">運算式與求值</a><span class="tier-chip tier-must">必考</span></li><li><a href="#prog.basic.types">型別、宣告、轉型與變數有效範圍</a><span class="tier-chip tier-often">常考</span></li></ul><p>先看型別，再看運算子的先後。同一個除號，兩邊都是整數就會丟掉小數；看錯這裡，後面全部跟著錯。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>型別（type）</dt><dd>一個值佔多大、能怎麼算，例如 <code>int</code> 是整數，<code>double</code> 有小數</dd></div><div><dt>轉型（cast）</dt><dd>把值換成另一種型別，例如 <code>(double)7</code> 是 7.0</dd></div><div><dt><code>%</code></dt><dd>整數相除的餘數，<code>7 % 2</code> 是 1</dd></div><div><dt><code>x++</code>、<code>++x</code></dt><dd>都讓 x 加 1；前者拿舊值去用，後者拿新值</dd></div><div><dt>短路求值</dt><dd><code>&amp;&amp;</code> 左邊為假、<code>||</code> 左邊為真時，右邊完全不執行</dd></div><div><dt><code>&amp;</code>、<code>|</code>、<code>^</code>、<code>~</code></dt><dd>逐位元運算：都是 1 才得 1、有一個 1 就得 1、兩者不同才得 1、0 和 1 對調</dd></div><div><dt><code>&lt;&lt;</code>、<code>&gt;&gt;</code></dt><dd>位元左移、右移；非負整數沒超出範圍時，左移 k 格等於乘 $2^k$</dd></div><div><dt><code>enum</code></dt><dd>替一串整數取名字；沒指定時從 0 開始，之後每個比前一個多 1</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>二進位、十六進位、二補數。不熟的話，先看練習裡計組的整數那張卡。</dd><dt>讀到</dt><dd>運算子的優先順序、短路求值、<code>條件 ? 甲 : 乙</code> 只算選中的那邊、有號整數（二補數）的 <code>~x</code> 等於 $-1-x$。型別這塊沒有概念卡，最低限度會這幾件事：整數相除向零截斷，<code>-7 / 2</code> 是 -3；整數碰到 <code>double</code> 會先變成 <code>double</code>；數字前面加 <code>0</code> 是八進位，<code>010</code> 等於 8，加 <code>0x</code> 是十六進位，<code>printf</code> 的 <code>%x</code> 會印成十六進位；宣告只說「有這個名字」，定義才真的給它空間或本體；內層大括號裡的同名變數會蓋住外層，離開後外層的值不變。</dd><dt>先跳過</dt><dd>浮點數的內部編碼、負數右移、C++ 的四種具名轉型。</dd></dl><div class="practice-links"><a class="practice-link" href="prog.html#prog.basic.expression">概念卡 · 運算式與求值</a><a class="practice-link is-q" href="prog.html#q-prog.basic.expression-2">練這題 · 中山 115</a><a class="practice-link is-q" href="prog.html#q-prog.basic.expression-1">練這題 · 中正 115</a><a class="practice-link" href="prog.html#prog.basic.types">考點 · 型別、宣告、轉型與變數有效範圍</a><a class="practice-link" href="co.html#co.arith.int">概念卡 · 整數表示與運算</a></div><label class="stop-check"><input type="checkbox" data-step-key="prog:expr"><span><strong>過關條件</strong><code>enum { A = 3, B, C = 8, D };</code> 之後，<code>A + B + D</code> 是多少？（3＋4＋9＝16。）再寫出 <code>7 / 2</code>、<code>(double)7 / 2</code>、<code>(double)(7 / 2)</code> 的值。（3、3.5、3.0。）最後令 <code>a</code>、<code>b</code>、<code>c</code> 為 1、3、4，執行 <code>r = a || ++b &amp;&amp; c++;</code>，四個變數變成多少？（<code>a</code>、<code>b</code>、<code>c</code>、<code>r</code> 是 1、3、4、1；左邊已經為真，右邊整段沒執行。）</span></label></article><article class="info-card stop-card" id="step-loop" data-step="loop"><header><span class="stop-no">第 2 步</span><h3>迴圈與容器</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prog.basic.control">分支、迴圈與基本程式撰寫</a><span class="tier-chip tier-often">常考</span></li><li><a href="#prog.data.containers">陣列與內建容器操作</a><span class="tier-chip tier-often">常考</span></li></ul><p>迴圈題考的是耐心：每輪寫一列，最後一輪和邊界多看一眼。陣列和串列常跟迴圈一起出現，所以放在同一步。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>陣列（array）</dt><dd>一排同型別的格子，編號從 0 開始，<code>a[0]</code> 是第一格</dd></div><div><dt><code>switch</code></dt><dd>拿一個值去對各個 <code>case</code>，對到就從那裡往下跑</dd></div><div><dt><code>break</code></dt><dd>離開目前這一層迴圈或 <code>switch</code></dd></div><div><dt><code>continue</code></dt><dd>這一輪剩下的不做，直接準備下一輪</dd></div><div><dt><code>sizeof</code></dt><dd>佔幾個位元組；陣列總大小除以一格大小就是格數</dd></div><div><dt>串列（list）</dt><dd>Python 的可變長度序列，寫成 <code>[1, 2, 3]</code></dd></div><div><dt>字典（dict）</dt><dd>Python 用鍵查值的表，<code>d[&quot;a&quot;]</code> 取出鍵 <code>&quot;a&quot;</code> 對應的值</dd></div><div><dt>切片（slice）</dt><dd>取出一段，<code>a[1:4]</code> 拿編號 1、2、3，不含 4</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的 <code>%</code>、<code>==</code> 和遞增。</dd><dt>讀到</dt><dd><code>for</code>、<code>while</code>、<code>do-while</code> 的檢查時機，<code>switch</code> 沒有 <code>break</code> 會一路往下做，巢狀迴圈的追蹤表。容器沒有概念卡，最低限度會這幾件事：C 陣列只給前幾個初值時，後面自動補 0；編號超出範圍，C 不會替你檢查；<code>m[i][j]</code> 是第 i 列第 j 欄，在 C 裡一列接一列存放；格數寫成 <code>sizeof(a) / sizeof(a[0])</code>，<code>a</code> 要是陣列本身，不能是指標。Python 的負索引從尾巴數，<code>a[-1]</code> 是最後一個；切片第三格是步長；<code>b = a</code> 沒有複製，兩個名字是同一個串列，<code>b = a[:]</code> 才另外做一份，但只複製外層，裡面若還有串列仍是共用的；<code>d.get(k, 0)</code> 在找不到鍵時給 0；<code>[x * x for x in a if x &gt; 0]</code> 是一邊挑一邊產生新串列。</dd><dt>先跳過</dt><dd>離散卷積、快速冪、測試覆蓋率。</dd></dl><div class="practice-links"><a class="practice-link" href="prog.html#prog.basic.control">概念卡 · 分支、迴圈與基本程式撰寫</a><a class="practice-link is-q" href="prog.html#q-prog.basic.control-2">練這題 · 中正 112</a><a class="practice-link is-q" href="prog.html#q-prog.basic.control-1">練這題 · 中山 114</a><a class="practice-link" href="prog.html#prog.data.containers">考點 · 陣列與內建容器操作</a></div><label class="stop-check"><input type="checkbox" data-step-key="prog:loop"><span><strong>過關條件</strong>先令 <code>s</code> 為 0，執行 <code>for (int i = 0; i &lt; 5; i++) { switch (i) { case 1: s += 1; case 2: s += 2; break; default: s += 10; } }</code>，<code>s</code> 是多少？（35：i 為 0、3、4 各加 10，i 為 1 加 3，i 為 2 加 2。）再令陣列為 1、2、3、4，j 從 1 走到 3，每次做 <code>a[j] = a[j] + a[j-1];</code>，結果是 1、3、6、10；j 改成從 3 走到 1，結果是 1、3、5、7，說得出差在讀到新值還是舊值。Python 令 <code>a = [10, 20, 30, 40, 50]</code>，寫出 <code>a[1:4]</code> 和 <code>a[::-2]</code>。（<code>[20, 30, 40]</code> 和 <code>[50, 30, 10]</code>。）</span></label></article><article class="info-card stop-card" id="step-func" data-step="func"><header><span class="stop-no">第 3 步</span><h3>函式與參數傳遞</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prog.functions.call">函式宣告、參數傳遞、預設引數與函式指標</a><span class="tier-chip tier-often">常考</span></li><li><a href="#prog.basic.types">型別、宣告、轉型與變數有效範圍</a><span class="tier-chip tier-often">常考</span></li></ul><p>把變數交給函式，回來之後它有沒有變？這一步只回答這件事。它也是指標的入門，先用最簡單的 <code>&amp;x</code> 和 <code>*p</code>。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>參數、引數</dt><dd>函式宣告裡的名字，和呼叫時實際交進去的值</dd></div><div><dt>傳值（pass by value）</dt><dd>交出一份副本，函式改的是副本</dd></div><div><dt>指標（pointer）</dt><dd>存放位址的變數；<code>int *p</code> 表示 p 指到一個整數</dd></div><div><dt><code>&amp;x</code>、<code>*p</code></dt><dd>取得 x 的位址，和順著 p 走到的那一格</dd></div><div><dt>傳參考（pass by reference）</dt><dd>C++ 的寫法，<code>int &amp;x</code> 是原變數的另一個名字</dd></div><div><dt>預設引數</dt><dd>呼叫時沒給，就用宣告裡寫好的值</dd></div><div><dt>函式指標</dt><dd>存放函式位址的變數，可以透過它呼叫函式</dd></div><div><dt><code>lambda</code></dt><dd>Python 裡沒有名字的小函式，<code>lambda x: x + 1</code> 把輸入加 1</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的同名變數遮蔽、第 2 步的陣列。</dd><dt>讀到</dt><dd>這個考點沒有概念卡，最低限度會這幾件事。C 一律傳值；要改到呼叫端，就把位址傳進去再寫 <code>*p</code>。把指標本身改指別處，只改到副本，呼叫端的指標不動。陣列當參數時，傳進去的是第一格的位址，所以改內容外面看得到，但函式裡的 <code>sizeof</code> 量到的是指標，不能再拿來算格數。C++ 可以用 <code>int &amp;x</code> 直接改原變數，用 <code>const int &amp;x</code> 則只能讀。預設引數要從最右邊開始連續給，<code>int f(int a = 1, int b);</code> 不合法。<code>int (*op)(int, int) = add;</code> 讓 op 指到函式 add，之後用 <code>op(2, 3)</code> 呼叫。Python 常把 <code>lambda</code> 交給 <code>map</code>（逐項套用）、<code>filter</code>（只留條件成立的）和 <code>sorted</code> 的 <code>key</code>（照什麼排）。遞迴是函式呼叫自己，每一層各有一份參數和區域變數。</dd><dt>先跳過</dt><dd>可變參數、回傳函式指標的宣告、尾遞迴最佳化。</dd></dl><div class="practice-links"><a class="practice-link" href="prog.html#prog.functions.call">考點 · 函式宣告、參數傳遞、預設引數與函式指標</a><a class="practice-link" href="ds.html#ds.basic.recursion">概念卡 · 遞迴與遞迴程式追蹤</a></div><label class="stop-check"><input type="checkbox" data-step-key="prog:func"><span><strong>過關條件</strong>寫出傳值、傳指標、傳參考三種版本的交換函式，每次都從 <code>x = 3</code>、<code>y = 5</code> 開始。只有傳值版呼叫完還是 3 和 5，另外兩種都變成 5 和 3。再看 <code>int f(int a, int b = 2, int c = 3) { return a * 100 + b * 10 + c; }</code>，<code>f(1)</code> 和 <code>f(1, 5)</code> 是多少？（123 和 153。）最後看 <code>void g(int *p) { *p = 7; p = NULL; }</code>，令 x 為 3、q 指到 x，呼叫 <code>g(q)</code> 後 x 和 q 各怎樣？（x 變成 7，q 還是指到 x。）</span></label></article><article class="info-card stop-card" id="step-ptr" data-step="ptr"><header><span class="stop-no">第 4 步</span><h3>指標與字串</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prog.memory.pointers">指標與參考</a><span class="tier-chip tier-must">必考</span></li><li><a href="#prog.data.strings">字元與字串操作</a><span class="tier-chip tier-often">常考</span></li></ul><p>這科的大關。字串在 C 裡就是一排字元加一個結尾記號，所以指標會了，字串只剩幾條規則。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>解參考（dereference）</dt><dd>用 <code>*p</code> 讀寫指標指到的那一格</dd></div><div><dt>指標位移</dt><dd><code>p + 1</code> 往後一個元素，不是一個位元組</dd></div><div><dt>陣列衰變（array decay）</dt><dd>陣列名稱多半會變成第一格的位址；放進 <code>sizeof</code> 或 <code>&amp;</code> 時不會</dd></div><div><dt><code>const</code></dt><dd>承諾不改；放在 <code>*</code> 左邊是不能透過這個指標改內容，右邊是不能改指向</dd></div><div><dt>空字元 <code>&#x27;\0&#x27;</code></dt><dd>值為 0 的字元，標出字串到哪裡結束</dd></div><div><dt><code>strlen</code>、<code>strcmp</code></dt><dd>算字串長度；比較兩個字串的內容，相同時回傳 0</dd></div><div><dt><code>atoi</code></dt><dd>把數字字串變成整數，<code>&quot;42&quot;</code> 變成 42</dd></div><div><dt>未定義行為（undefined behavior）</dt><dd>語言沒規定結果的寫法，跑出什麼都不能當答案</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 3 步的 <code>&amp;x</code> 和 <code>*p</code>，第 2 步的陣列編號。</dd><dt>讀到</dt><dd><code>*p++</code>、<code>*++p</code>、<code>(*p)++</code>、<code>++*p</code> 各動到誰；<code>int (*p)[3]</code> 是指到一整列的指標，<code>int *p[3]</code> 是三個指標；指標可以停在最後一格的下一格，但不能讀那裡；<code>char s[] = &quot;abc&quot;</code> 可以改內容，C 的 <code>char *s = &quot;abc&quot;</code> 不能，C++ 則要寫成 <code>const char *s</code>；<code>sizeof</code> 和 <code>strlen</code> 的差別。還要記住一條：同一個算式裡，對同一個變數寫兩次，或一邊改一邊讀，中間又沒有規定先後，就是未定義行為。<code>x = x + 1</code> 沒問題，因為一定先算出右邊才寫入。練習的中興和師大兩題都在考這條。</dd><dt>先跳過</dt><dd>兩層指標的 <code>const</code> 轉換、<code>strdup</code>、<code>strncpy</code> 和 <code>strncat</code> 的細節。</dd></dl><div class="practice-links"><a class="practice-link" href="prog.html#prog.memory.pointers">概念卡 · 指標與參考</a><a class="practice-link" href="prog.html#prog.data.strings">概念卡 · 字元與字串操作</a><a class="practice-link is-q" href="prog.html#q-prog.memory.pointers-1">練這題 · 中正 115</a><a class="practice-link is-q" href="prog.html#q-prog.data.strings-2">練這題 · 中正 113</a><a class="practice-link is-q" href="prog.html#q-prog.memory.pointers-2">練這題 · 中興 113</a><a class="practice-link is-q" href="prog.html#q-prog.data.strings-1">練這題 · 臺師大 113</a></div><label class="stop-check"><input type="checkbox" data-step-key="prog:ptr"><span><strong>過關條件</strong><code>int a[] = {10, 20, 30, 40}; int *p = a;</code>，接著分四行執行 <code>int x = *p++;</code>、<code>int y = *++p;</code>、<code>int z = (*p)++;</code>、<code>int w = ++*p;</code>。寫出四個值、<code>a[2]</code>，以及 p 停在哪。（10、30、30、32；<code>a[2]</code> 是 32，p 指到 <code>a[2]</code>。）再令 <code>char s[10] = &quot;abc&quot;;</code>，<code>sizeof(s)</code>、<code>strlen(s)</code>、<code>printf(&quot;%s&quot;, s + 1)</code> 各得到什麼？（10、3、印出 <code>bc</code>。）</span></label></article><article class="info-card stop-card" id="step-class" data-step="class"><header><span class="stop-no">第 5 步</span><h3>類別的一生</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prog.oop.class">類別成員、存取權限、建構、解構與複製</a><span class="tier-chip tier-often">常考</span></li><li><a href="#prog.memory.lifetime">動態記憶體配置與釋放、物件有效期與無效存取</a></li></ul><p>從這裡進入 C++。題目最愛問物件何時建立、何時複製、何時銷毀，畫一條時間線就能回答。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>類別（class）、物件（object）</dt><dd>前者是設計圖，後者是照圖做出來的實體</dd></div><div><dt>成員（member）</dt><dd>類別裡的變數和函式</dd></div><div><dt>建構子（constructor）</dt><dd>物件誕生時自動執行的函式，名字和類別相同</dd></div><div><dt>解構子（destructor）</dt><dd>物件消失時自動執行的函式，寫成 <code>~T()</code></dd></div><div><dt>複製建構子</dt><dd>用現有物件做出一個新物件時執行的建構子</dd></div><div><dt><code>this</code></dt><dd>指到「正在被操作的這個物件」的指標</dd></div><div><dt><code>static</code> 成員</dt><dd>整個類別共用一份，不屬於某個物件</dd></div><div><dt><code>new</code>、<code>delete</code></dt><dd>向系統要一塊記憶體，和還回去；用 <code>new[]</code> 要的，就用 <code>delete[]</code> 還</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 3 步的傳值與傳參考，第 4 步的指標。</dd><dt>讀到</dt><dd><code>public</code>、<code>protected</code>、<code>private</code> 各讓誰存取；<code>class</code> 預設是 <code>private</code>，<code>struct</code> 預設是 <code>public</code>；同一區塊的物件，先建立的後銷毀；成員照宣告的順序初始化；<code>T b = a;</code> 是複製建構，兩個物件都已存在的 <code>b = a;</code> 才是指派；<code>this</code> 不能改指別人；<code>const</code> 成員函式不能改一般的成員變數。動態記憶體先會三件事：忘了還叫記憶體洩漏，還了又用、同一塊還兩次都是未定義行為。淺層複製只抄位址，兩個物件指到同一塊；深層複製會另外要一塊，再把內容抄過去。</dd><dt>先跳過</dt><dd>移動語意、<code>volatile</code>、自訂記憶體配置。</dd></dl><div class="practice-links"><a class="practice-link" href="prog.html#prog.oop.class">概念卡 · 類別成員、存取權限、建構、解構與複製</a><a class="practice-link is-q" href="prog.html#q-prog.oop.class-1">練這題 · 中正 115</a><a class="practice-link" href="prog.html#prog.memory.lifetime">考點 · 動態記憶體配置與釋放、物件有效期與無效存取</a></div><label class="stop-check"><input type="checkbox" data-step-key="prog:class"><span><strong>過關條件</strong>類別 <code>T</code> 的建構子印出傳入的大寫字母，解構子印出同一個字母的小寫。執行 <code>{ T a(&#x27;A&#x27;); { T b(&#x27;B&#x27;); } T c(&#x27;C&#x27;); }</code> 會印出什麼？（<code>ABbCca</code>。）再令類別 <code>K</code> 的物件 a、c 已存在，複製建構子和指派都用編譯器給的，函式宣告為 <code>void f(K x)</code>，執行 <code>K b = a; b = c; K &amp;r = a; f(a);</code>，複製建構子和指派各執行幾次？（2 次和 1 次；參考 r 沒有產生新物件。）最後說明：類別用指標成員記著 <code>new</code> 來的記憶體，並在解構子裡 <code>delete</code>，卻沒寫複製建構子，複製一次會出什麼事。（兩個物件指到同一塊，各還一次，同一塊被還兩次。）</span></label></article><article class="info-card stop-card" id="step-poly" data-step="poly"><header><span class="stop-no">第 6 步</span><h3>繼承與多型</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prog.oop.polymorphism">繼承與多型</a><span class="tier-chip tier-often">常考</span></li></ul><p>題目給你一個基底指標，問會叫到哪一個函式。固定問三句：指標宣告成哪個類別？那個類別有沒有這個函式？它是不是虛擬的？</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>繼承（inheritance）</dt><dd>新類別沿用舊類別的成員，再加上自己的</dd></div><div><dt>基底、衍生類別（base, derived class）</dt><dd>被繼承的，和繼承別人的</dd></div><div><dt>虛擬函式（virtual function）</dt><dd>呼叫時看物件真正的類別，再決定執行哪一版</dd></div><div><dt>覆寫（override）</dt><dd>衍生類別替同一個虛擬函式寫新版本</dd></div><div><dt>多型（polymorphism）</dt><dd>同一行呼叫，遇到不同類別的物件會做不同的事</dd></div><div><dt>抽象類別（abstract class）</dt><dd>還有純虛擬函式（寫成 <code>= 0</code>）沒被覆寫的類別，不能直接做出物件</dd></div><div><dt>物件切割（slicing）</dt><dd>把衍生物件複製進基底變數，衍生的部分被切掉</dd></div><div><dt><code>cout &lt;&lt; x</code></dt><dd>C++ 把 x 印到螢幕</dd></div><div><dt><code>vector</code></dt><dd>C++ 可變長度的陣列</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步的類別，第 4 步的指標。</dd><dt>讀到</dt><dd>靜態型別看宣告，動態型別看實際的物件；非虛擬函式照宣告選，虛擬函式照物件選；基底類別沒有的函式，用基底指標呼叫會編譯錯誤；基底的函式在內部呼叫虛擬函式時，仍會選到衍生版本，但在建構子和解構子裡不會；<code>= 0</code> 是純虛擬函式；基底的函式不是虛擬時，衍生類別寫同名函式只是遮住它；基底已經是虛擬時，衍生那邊只要函式名和參數都一樣，就算沒寫 <code>virtual</code> 也算覆寫；要用基底指標 <code>delete</code> 衍生物件，基底的解構子得是虛擬的。建構順序先基底後衍生，解構相反。走訪 <code>vector&lt;Base*&gt;</code> 時，逐個寫下物件真正的類別再加總。</dd><dt>先跳過</dt><dd>多重繼承、共變回傳、虛擬函式表的記憶體配置、UML 圖。</dd></dl><div class="practice-links"><a class="practice-link" href="prog.html#prog.oop.polymorphism">概念卡 · 繼承與多型</a><a class="practice-link is-q" href="prog.html#q-prog.oop.polymorphism-1">練這題 · 中正 110</a></div><label class="stop-check"><input type="checkbox" data-step-key="prog:poly"><span><strong>過關條件</strong><code>Base</code> 有非虛擬的 <code>f()</code> 和虛擬的 <code>g()</code>，<code>Derived</code> 公開繼承它，並寫了自己的 <code>f()</code> 和 <code>g()</code>。令 <code>Derived d; Base *p = &amp;d; Base b = d;</code>，寫出 <code>p-&gt;f()</code>、<code>p-&gt;g()</code>、<code>b.g()</code> 各執行哪一版。（<code>Base::f</code>、<code>Derived::g</code>、<code>Base::g</code>；最後一個是物件切割。）再做中正 110 那題的六格，每格都寫出理由屬於「照宣告選」、「照物件選」或「編譯錯誤」。（照宣告選的是甲、戊，照物件選的是乙、丙、丁，編譯錯誤的是己；戊的內部再呼叫 <code>f2()</code> 時改成照物件選。）</span></label></article><article class="info-card stop-card" id="step-generic" data-step="generic"><header><span class="stop-no">第 7 步</span><h3>收尾：多載與樣板</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prog.functions.generic">多載與樣板</a><span class="tier-chip tier-often">常考</span></li></ul><p>兩者都是為了少取名字。多載讓同名函式依參數分工，樣板讓同一份程式套用不同型別。多半考填空，認得固定寫法就能下手。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>多載（overloading）</dt><dd>同一個名字有好幾個函式，靠參數的型別或個數分辨</dd></div><div><dt>運算子多載</dt><dd>替自己的類別定義 <code>+</code>、<code>==</code> 這些符號要做什麼</dd></div><div><dt>樣板（template）</dt><dd>把型別留白的程式，使用時才填，<code>T</code> 就是那個空格</dd></div><div><dt>具現化（instantiation）</dt><dd>填入型別，產生真正的函式或類別，例如 <code>Box&lt;int&gt;</code></dd></div><div><dt><code>friend</code></dt><dd>類別允許它存取自己的私有成員</dd></div><div><dt><code>ostream</code></dt><dd>輸出串流的型別，<code>cout</code> 就是一個 <code>ostream</code> 物件</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步的 <code>this</code>、參考和 <code>static</code> 成員。第 6 步卡關的話，可以先讀這步。</dd><dt>讀到</dt><dd>這個考點沒有概念卡，最低限度會這幾件事。只有回傳型別不同，不算多載。<code>V operator+(const V&amp; o) const</code> 做出新物件，兩邊都不動；<code>V&amp; operator=(const V&amp; o)</code> 和 <code>operator+=</code> 改自己，最後 <code>return *this;</code>。前置遞增寫 <code>V&amp; operator++()</code>，後置寫 <code>V operator++(int)</code>，那個 <code>int</code> 只用來區分，後置要先存舊值再回傳它。印出物件寫成 <code>friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const V&amp; v)</code>，最後 <code>return os;</code>。樣板以 <code>template &lt;typename T&gt;</code> 開頭；<code>T mx(T a, T b)</code> 不能直接寫 <code>mx(1, 2.5)</code>，因為推不出唯一的 T，要寫 <code>mx&lt;double&gt;(1, 2.5)</code>。類別樣板填入不同型別，就是不同類別，各有一份 <code>static</code> 成員。</dd><dt>先跳過</dt><dd>樣板特化、可變參數樣板、樣板後設程式設計。</dd></dl><div class="practice-links"><a class="practice-link" href="prog.html#prog.oop.class">概念卡 · 類別成員、存取權限、建構、解構與複製</a><a class="practice-link" href="prog.html#prog.functions.generic">考點 · 多載與樣板</a></div><label class="stop-check"><input type="checkbox" data-step-key="prog:generic"><span><strong>過關條件</strong>有 <code>void o(int)</code> 和 <code>void o(double)</code> 兩個多載，<code>o(&#x27;a&#x27;)</code> 和 <code>o(2.5f)</code> 各選哪個？（<code>int</code> 版和 <code>double</code> 版。）類別樣板 <code>Box&lt;T&gt;</code> 有從 0 開始的靜態計數 <code>n</code>，建構時加 1；宣告 <code>Box&lt;int&gt; a, b; Box&lt;double&gt; c;</code> 後，<code>Box&lt;int&gt;::n</code> 和 <code>Box&lt;double&gt;::n</code> 是多少？（2 和 1。）最後設類別 <code>V</code> 有兩個整數成員 x、y，看 <code>V&amp; operator+=(const V&amp; o) { x += o.x; y += o.y; return *this; }</code>，令 a、b、c 為（1, 2）、（3, 4）、（10, 20），執行 <code>(a += b) += c;</code> 後 a 是（14, 26）。回傳型別若從 <code>V&amp;</code> 改成 <code>V</code>，a 會是多少？（變成（4, 6），第二次加到的是暫時的副本。）</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>背一整張運算子優先順序表</strong><span>先記容易錯的幾條：算術高於位移，位移高於比較，比較高於 <code>&amp;</code>、<code>^</code> 和位元或，<code>&amp;&amp;</code> 高於邏輯的「或」。自己寫程式時一律加括號。</span></li><li><strong>每題都丟進編譯器看答案</strong><span>先手寫追蹤表再執行。答案不同時，找出第一個不一樣的那一列，那裡就是你沒弄懂的規則。</span></li><li><strong>繼承題憑感覺猜會叫到誰</strong><span>先畫一張「類別 × 函式」的表，標出哪些是虛擬的，再逐行查表。</span></li><li><strong>只讀 C++ 的語法，不寫程式</strong><span>每種運算子多載和三種交換函式都空手寫一遍，再編譯。填空題漏掉的多半是 <code>&amp;</code>、<code>const</code> 和 <code>return *this;</code>。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>北科第二節整卷考程式設計，占該校配分 41.7%；中正考在「軟體設計」卷內，占 15.0%。中興（1.8%）、中山（1.8%）只有零星題目，其他學校不到 1%。共 37 考次，北科、中正各 10 考次。必考 2 項占配分 19.5%，常考 8 項占 69.2%。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率 %</th><th scope="col">北科</th><th scope="col">中正</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>指標與參考</td><td>56.8</td><td>8/10</td><td>9/10</td><td>追蹤指標位移與解參考</td></tr><tr><td>必考</td><td>運算式與求值</td><td>54.1</td><td>10/10</td><td>3/10</td><td>依優先序算結果；注意遞增與短路</td></tr><tr><td>常考</td><td>分支與迴圈</td><td>48.6</td><td>9/10</td><td>5/10</td><td>追蹤巢狀迴圈的輸出</td></tr><tr><td>常考</td><td>類別、建構與解構</td><td>43.2</td><td>10/10</td><td>6/10</td><td>寫出建構與解構的呼叫順序</td></tr><tr><td>常考</td><td>繼承與多型</td><td>40.5</td><td>9/10</td><td>6/10</td><td>判斷虛擬函式實際呼叫的版本</td></tr><tr><td>常考</td><td>字元與字串操作</td><td>40.5</td><td>7/10</td><td>6/10</td><td>追蹤字串函式的結果</td></tr><tr><td>常考</td><td>陣列與內建容器</td><td>35.1</td><td>9/10</td><td>3/10</td><td>追蹤切片、串列與字典的操作</td></tr><tr><td>常考</td><td>函式與參數傳遞</td><td>35.1</td><td>6/10</td><td>4/10</td><td>追蹤預設引數與函式指標的呼叫</td></tr><tr><td>常考</td><td>型別與轉型</td><td>35.1</td><td>9/10</td><td>4/10</td><td>判斷隱含轉型的結果</td></tr><tr><td>常考</td><td>多載與樣板</td><td>29.7</td><td>8/10</td><td>3/10</td><td>判斷呼叫到哪個多載版本</td></tr></tbody></table></div>

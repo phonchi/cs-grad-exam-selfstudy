@@ -824,6 +824,8 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .step-details { margin: 0 0 .5rem; font-size: .95rem; }
 .step-details dt { font-weight: 700; color: var(--accent2); font-size: .85rem; }
 .step-details dd { margin: 0 0 .5rem; }
+.step-details ul { margin: .1rem 0 0; padding-left: 1.2rem; }
+.step-details li { margin: .15rem 0; }
 .plain-intro { background: var(--paper); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
 .plain-intro .markdown > :last-child { margin-bottom: 0; }
 .plain-label { font-weight: 700; color: var(--accent3); font-size: .85rem; margin: 0 0 .2rem; }
@@ -889,6 +891,183 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
 .who-table td, .who-table td small { white-space: nowrap; }
 .who-table th[scope="row"] { min-width: 9.5rem; }
+
+/* 全局圖 */
+.subject-map .concept-figure, .stop-card .concept-figure { max-width: none; }
+.subject-map .concept-figure { background: var(--card); }
+.subject-map .concept-figure > h5 { font-size: 1.15rem; }
+:is(.lay-app, .t-out) { --lay: #c0392b; }
+.lay-trans { --lay: #a35c00; }
+:is(.lay-net, .t-intact) { --lay: #1a6b4a; }
+:is(.lay-link, .t-secret) { --lay: #2c3e7a; }
+.lay-phys { --lay: #635e54; }
+.t-trust { --lay: #a35c00; }
+.lm-flow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+.layer-map { border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.lm-row { display: grid; grid-template-columns: 10.6rem 6.6rem minmax(17rem, 1.4fr) minmax(15rem, 1.2fr) 11rem; align-items: stretch; color: var(--ink); text-decoration: none; }
+.lm-row + .lm-row { border-top: 1px solid var(--card-border); }
+.lm-row > * { padding: .5rem .6rem; min-width: 0; }
+a.lm-row:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 9%, var(--card)); }
+.lm-headrow { align-items: end; background: var(--paper); font-weight: 700; font-size: .82rem; color: var(--muted); }
+.lm-osi { display: grid; gap: 3px; align-content: stretch; padding-right: 0; }
+.lm-osi b { display: flex; align-items: center; padding: .15rem .5rem; border: 1px solid var(--lay); border-radius: 4px; font-size: .82rem; background: color-mix(in srgb, var(--lay) 8%, var(--card)); }
+.lm-five { display: grid; align-content: center; justify-items: center; background: var(--lay); color: #fff; margin: .5rem .3rem; border-radius: 5px; }
+.lm-headrow .lm-five { background: none; }
+.lm-five strong { font-size: 1.05rem; }
+.lm-unit { display: grid; align-content: center; gap: .25rem; }
+.lm-packet { display: grid; grid-template-columns: 1.35fr .75fr .8fr 1.7fr 1fr; gap: 2px; }
+.lm-packet i { font: 700 .75rem/1 var(--sans); text-align: center; padding: .42rem 0; border-radius: 3px; white-space: nowrap; }
+.lm-packet i[class] { background: var(--lay); color: #fff; }
+.lm-bits { font: 700 .9rem/1.6 var(--mono); color: var(--lay); }
+.lm-facts { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .2rem .6rem; }
+.lm-facts small { display: none; }
+.lm-facts .lm-device { display: none; }
+.lm-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; padding-block: 0; text-align: center; }
+.lm-headrow .lm-facts { align-items: end; }
+.lm-headrow .lm-bars { padding-block: .5rem; font-size: .75rem; gap: 0; }
+.lm-bars i.on { background: color-mix(in srgb, var(--ink) 62%, var(--card)); margin-block: -1px; }
+.lm-bars i.top { border-radius: 5px 5px 0 0; margin-top: .5rem; }
+@media (max-width: 899px) {
+  .lm-headrow, .lm-bars { display: none; }
+  .lm-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .lm-mini p { display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: .5rem; margin: 0; padding: .1rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .82rem; line-height: 1.5; }
+  .lm-mini b { font-size: .95rem; }
+  .lm-row { grid-template-columns: 6.9rem minmax(0, 1fr); }
+  .lm-row > * { padding: .2rem .5rem; }
+  .lm-osi { grid-row: 1 / span 3; padding: .4rem 0 .4rem .4rem; }
+  .lm-osi b { padding: .1rem .3rem; font-size: .75rem; }
+  .lm-five { display: flex; gap: .5rem; align-items: baseline; justify-content: flex-start; margin: .4rem .5rem 0; padding: .1rem .5rem; }
+  .lm-unit { gap: .1rem; }
+  .lm-packet i { font-size: .69rem; padding: .32rem 0; letter-spacing: -.03em; }
+  .lm-facts { grid-template-columns: 1fr; gap: 0; padding-bottom: .45rem; font-size: .84rem; line-height: 1.55; }
+  .lm-facts small { display: inline; color: var(--muted); margin-right: .35rem; }
+  .lm-facts .lm-device { display: block; }
+}
+
+.ov-svg { display: block; width: min(100%, 36rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.ov-t { font: 600 12.5px var(--sans); fill: var(--ink); }
+.ov-b { font-weight: 700; font-size: 13.5px; }
+.ov-s { font-weight: 500; font-size: 12.5px; }
+.ov-x { font-size: 22px; font-weight: 900; }
+.ov-t.bad { fill: var(--accent); }
+.ov-box { fill: var(--card); stroke: var(--muted); stroke-width: 1.3; }
+.ov-box.fill { fill: var(--ink); stroke: var(--ink); }
+.ov-t.fill { fill: #fff; }
+.ov-box.cipher { fill: #e9e5da; stroke-dasharray: 4 2; }
+.ov-box.ok { stroke: var(--accent3); stroke-width: 2; }
+.ov-line { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-linejoin: round; }
+.ov-line.r { stroke: var(--accent); }
+.ov-line.g { stroke: var(--accent3); }
+.ov-line.dashed { stroke-dasharray: 5 4; }
+.ov-head.n { fill: var(--accent2); }
+.ov-head.r { fill: var(--accent); }
+.ov-head.g { fill: var(--accent3); }
+.ov-key { --key: var(--accent2); }
+.ov-key.alice { --key: var(--accent3); }
+.ov-key.both { --key: var(--ink); }
+.seq-line.dashed { stroke-dasharray: 5 4; }
+.concept-chain.two-way li + li { margin-top: 1.5rem; }
+.concept-chain.two-way li + li::before { content: '↓ 簽發　　↑ 驗證'; top: -1.65rem; left: 0; right: 0; text-align: center; font-size: .85rem; }
+@media (min-width: 900px) { .lm-mini { display: none; } }
+@media (min-width: 700px) { .tool-mini { display: none; } }
+.lm-headrow .lm-bars b { grid-column: 1 / -1; }
+.ov-key path, .ov-key circle { fill: var(--card); stroke: var(--key); stroke-width: 2; }
+.ov-key.solid path, .ov-key.solid circle { fill: var(--key); }
+.ov-key.solid .hole { fill: var(--card); }
+.ov-layer { fill: color-mix(in srgb, var(--lay) 14%, var(--card)); stroke: var(--lay); }
+.ov-actor { fill: var(--card); stroke: var(--accent2); stroke-width: 2; }
+.ov-actor.bad { stroke: var(--accent); }
+.ov-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ov-title { margin: 0; padding: .3rem .7rem; border-radius: 5px; color: #fff; font-weight: 700; background: var(--accent2); }
+.ov-title.t-alice { background: var(--accent3); }
+.ov-legend { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; margin: .5rem 0 0; font-weight: 700; }
+.ov-sub { margin: .9rem 0 .35rem; font-weight: 700; }
+.envelopes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 36rem; margin: .5rem auto; text-align: center; }
+.envelope p { margin: 0 0 .2rem; font-weight: 700; }
+.envelope small, .envelope strong { display: block; line-height: 1.45; }
+.env-link, .env-net { border: 2px solid var(--lay); border-radius: 6px; padding: .3rem; background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.env-net { margin-top: .3rem; }
+.envelope em { display: block; font-style: normal; font-size: .82rem; line-height: 1.5; margin-top: .25rem; }
+.concept-figure .ov-chain, .concept-figure .goal-row, .concept-figure .bit-row, .concept-figure .subnet-row { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.ov-chain { grid-template-columns: repeat(6, 1fr); counter-reset: hop; }
+.ov-chain li { margin: 0; position: relative; counter-increment: hop; }
+.ov-chain a { display: block; height: 100%; padding: .45rem .55rem; border: 2px solid var(--lay); border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.ov-chain a:hover { background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.ov-chain strong { display: block; color: var(--lay); }
+.ov-chain strong::before { content: counter(hop) ' '; }
+.ov-chain span { font-size: .85rem; }
+.ov-chain li + li::before { content: '▸'; position: absolute; left: -.62rem; top: 50%; transform: translateY(-50%); font-size: .8rem; }
+.concept-figure .goal-row { grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); }
+.goal-row li { margin: 0; text-align: center; line-height: 1.5; }
+.goal-row :is(strong, span, small) { display: block; }
+.goal-row small { color: var(--muted); }
+.concept-figure .bit-row { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.bit-row li { margin: 0; text-align: center; font-weight: 700; font-size: .85rem; border: 1px solid var(--accent2); border-radius: 4px; padding: .25rem 0; background: var(--card); }
+.bit-row small { display: block; font-weight: 400; }
+.bit-row .borrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+.concept-figure .subnet-row { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.subnet-row li { margin: 0; text-align: center; background: var(--card); border: 2px solid var(--accent3); border-radius: 5px; padding: .35rem .2rem; line-height: 1.5; }
+.subnet-row :is(strong, span, small) { display: block; }
+.subnet-row strong { color: var(--accent); font-family: var(--mono); }
+
+.tool-map { display: grid; gap: .7rem; }
+.tool-row { margin: 0; padding: .6rem .8rem .8rem; border: 1px solid var(--card-border); border-radius: 8px; background: color-mix(in srgb, var(--lay) 6%, var(--card)); }
+.tool-row h6 { font: 700 1rem/1.5 var(--sans); color: var(--lay); margin-bottom: .4rem; }
+.tool-row h6 small { margin-left: .6rem; color: var(--muted); font-weight: 500; }
+.tool-line { display: grid; grid-template-columns: 1fr 9.5rem 1fr 9.5rem 1fr; align-items: stretch; }
+.tool-line.plain { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.tool-node { display: grid; align-content: center; text-align: center; padding: .55rem .6rem; border: 2px solid var(--lay); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.5; }
+.tool-node:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 12%, var(--card)); }
+.tool-node strong { color: var(--lay); font-size: 1.05rem; }
+.tool-node small { color: var(--muted); }
+.tool-node.goal { background: var(--lay); }
+.tool-node.goal :is(strong, small, span) { color: #fff; }
+.tool-gap { position: relative; margin: 0; padding: 0 .9rem 1.2rem .5rem; display: grid; align-content: center; text-align: center; font-size: .85rem; line-height: 1.45; }
+.tool-gap b { display: block; color: var(--lay); }
+.tool-gap::before { content: ''; position: absolute; left: 0; right: .8rem; bottom: .7rem; border-bottom: 2px solid var(--lay); }
+.tool-gap::after { content: ''; position: absolute; right: .2rem; bottom: calc(.7rem - .4rem + 1px); border: .4rem solid transparent; border-left: .7rem solid var(--lay); border-right: 0; }
+.map-place { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: .2rem 0 .8rem; text-decoration: none; font-size: .8rem; }
+.map-place ol { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.map-place li { margin: 0; padding: .05rem .5rem; border: 1px solid var(--card-border); border-radius: 3px; color: var(--muted); line-height: 1.6; }
+.map-place li.here { background: var(--lay); border-color: var(--lay); color: #fff; font-weight: 700; }
+details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size: .85rem; font-weight: 700; }
+@media (max-width: 699px) {
+  .tool-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .tool-mini p { margin: 0; padding: .3rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .88rem; }
+  .tool-mini b { margin-right: .7rem; }
+  .concept-pair .concept-stack li { min-height: 6.4rem; }
+  .ov-chain { grid-template-columns: 1fr; gap: .9rem !important; }
+  .ov-chain a { display: flex; gap: .7rem; align-items: baseline; }
+  .ov-chain strong { min-width: 4.2rem; }
+  .ov-chain li + li::before { content: '▾'; left: 1.2rem; top: -.85rem; transform: none; line-height: 1; }
+  .concept-figure .subnet-row { grid-template-columns: 1fr 1fr; }
+  .bit-row li { font-size: .75rem; }
+  .tool-line, .tool-line.plain { grid-template-columns: 1fr; gap: 0; }
+  .tool-line.plain { gap: .5rem; }
+  .tool-row h6 small { display: block; margin: 0; }
+  .tool-gap { padding: .3rem 0 .85rem 2.2rem; text-align: left; }
+  .tool-gap b { display: inline; margin-right: .4rem; }
+  .tool-gap::before { left: 1.05rem; right: auto; top: 0; bottom: .5rem; border-bottom: 0; border-left: 2px solid var(--lay); }
+  .tool-gap::after { left: .72rem; right: auto; bottom: 0; border: .4rem solid transparent; border-top: .6rem solid var(--lay); border-bottom: 0; }
+}
+.with-map.stop-cards { grid-template-columns: minmax(0, 1fr); }
+.step-figures .concept-figure { margin: .4rem 0 1rem; }
+@media (min-width: 900px) {
+  .step-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.6rem; align-items: start; }
+  .with-map .stop-card { padding: 1.3rem 1.5rem; }
+}
+@media (max-width: 599px) {
+  .mini .ov-s { font-size: 13px; }
+  .seq-text { font-size: 14px; }
+  .seq-name { font-size: 14px; }
+  .concept-svg:not(:has(.seq-life)) text { font-size: 14px; }
+  .concept-grid:has(th:nth-child(9)) { font-size: .72rem; }
+  .concept-grid:has(th:nth-child(9)) :is(th, td) { overflow-wrap: normal; padding-inline: 0; }
+}
+@media print {
+  .subject-map .concept-figure, .stop-card .concept-figure, .tool-row { break-inside: avoid; }
+  .subject-map *, .stop-card .concept-figure * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -927,6 +1106,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
+
 
 <section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">線性代數在回答一個問題：一個矩陣會把向量變成什麼？哪些輸出到得了，哪些輸入會被壓成零，哪些方向只是伸縮？</p><p>先把消去法練熟，用它看懂解、基底和秩。接著把矩陣當成一個動作，找出它只做伸縮的方向（特徵向量）。最後加上長度與垂直，處理投影和對稱矩陣。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>分數與負數的四則運算、解兩個未知數的聯立方程式、因式分解二次式。第 8 步有一題會用到多項式的定積分。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>行和列老是弄反</strong><span>這裡照台灣教科書：列（row）是橫的，行（column）是直的。$m\times n$ 就是 $m$ 列 $n$ 行。中國的書剛好相反，查資料時先看英文。</span></li><li><strong>定義很抽象，讀了沒感覺</strong><span>每個定義都先換成一個 2 階或 3 階的數字例子。算過一次，再回頭讀定義。</span></li><li><strong>觀念都懂，答案卻錯一個負號</strong><span>每題都有便宜的驗算：解代回去、反矩陣乘回去、特徵向量乘一次 $A$、殘差和各行做內積。養成習慣比多寫十題有用。</span></li><li><strong>定理太多，不知道用哪個</strong><span>很多定理是同一件事的不同說法。方陣可逆、主元全滿、$A\mathbf x=\mathbf 0$ 只有零解、行列式不為零、0 不是特徵值，這五句互相等價。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／9 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-often" data-step="elim"><a href="#step-elim"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">消去法</span></a></li><li class="metro-stop stop-often" data-step="matrix"><a href="#step-matrix"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">矩陣運算</span></a></li><li class="metro-stop stop-often" data-step="basis"><a href="#step-basis"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">基底維度</span></a></li><li class="metro-stop stop-must" data-step="rank"><a href="#step-rank"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">四個空間</span></a></li><li class="metro-stop stop-must" data-step="map"><a href="#step-map"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">線性變換</span></a></li><li class="metro-stop stop-must" data-step="eigen"><a href="#step-eigen"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">特徵值</span></a></li><li class="metro-stop stop-often" data-step="diag"><a href="#step-diag"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">對角化</span></a></li><li class="metro-stop stop-must" data-step="ortho"><a href="#step-ortho"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">投影擬合</span></a></li><li class="metro-stop stop-often" data-step="sym"><a href="#step-sym"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">對稱矩陣</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-elim" data-step="elim"><header><span class="stop-no">第 1 步</span><h3>用消去法解方程組</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.system.elim">高斯消去、列梯形式、解的存在與唯一</a><span class="tier-chip tier-often">常考</span></li></ul><p>這是整科最常用的工具。後面求反矩陣、秩、基底、特徵向量，最後都回到同一套列運算。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>列（row）、行（column）</dt><dd>列是橫的，行是直的</dd></div><div><dt>增廣矩陣 $[A\mid\mathbf b]$</dt><dd>把方程組的係數和等號右邊的數抄成一張表</dd></div><div><dt>列運算（row operation）</dt><dd>兩列互換、一列乘非零數、一列加上另一列的倍數；解不會變</dd></div><div><dt>主元（pivot）</dt><dd>消去後，每個不全是零的列，從左邊數來第一個不是零的數</dd></div><div><dt>RREF</dt><dd>消到底的樣子：主元都是 1，同一行的其他數都是 0</dd></div><div><dt>自由變數（free variable）</dt><dd>那一行沒有主元的未知數，可以任意取值</dd></div></dl></div><dl class="step-details"><dt>讀到</dt><dd>三種列運算、怎麼消到 RREF、無解／唯一解／無窮多解怎麼判斷、通解寫成「一組特解加上齊次解」。齊次解是把等號右邊全換成 0 的解。再看懂一件事：列運算不會改變各行之間的組合關係（例如「第 4 行＝第 1 行的 $-2$ 倍加第 3 行的 3 倍」），師大那題就靠它還原矩陣。</dd><dt>先跳過</dt><dd>模 $p$ 的有限體、插值多項式。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.system.elim">概念卡 · 高斯消去、列梯形式、解的存在與唯一</a><a class="practice-link is-q" href="la.html#q-la.system.elim-1">練這題 · 政大 107</a><a class="practice-link is-q" href="la.html#q-la.system.elim-2">練這題 · 臺師大 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:elim"><span><strong>過關條件</strong>解 $x+2y+z=4$、$2x+4y+3z=9$、$3x+6y+4z=13$，得到 $(x,y,z)=(3,0,1)+t(-2,1,0)$，$t$ 是任意實數。再把第三式右邊的 13 改成 14，說明為什麼變成無解。（會消出 $0=1$ 這種列。）</span></label></article><article class="info-card stop-card" id="step-matrix" data-step="matrix"><header><span class="stop-no">第 2 步</span><h3>矩陣運算、反矩陣與 LU</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.system.matrix">矩陣運算、反矩陣、LU 分解</a><span class="tier-chip tier-often">常考</span></li></ul><p>矩陣相乘可以看成「先做一個動作，再做另一個」，所以順序不能換。反矩陣是把動作倒回來，LU 則是把消去的過程記下來。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>單位矩陣 $I$</dt><dd>對角線是 1、其他是 0 的方陣，乘了等於沒乘</dd></div><div><dt>反矩陣 $A^{-1}$</dt><dd>和 $A$ 相乘得到 $I$ 的矩陣，不是每個方陣都有</dd></div><div><dt>可逆（invertible）</dt><dd>有反矩陣；另一個說法是非奇異（nonsingular）</dd></div><div><dt>轉置 $A^T$</dt><dd>把列和行對調</dd></div><div><dt>基本矩陣（elementary matrix）</dt><dd>對 $I$ 做一次列運算得到的矩陣，左乘它等於做那次列運算</dd></div><div><dt>LU 分解</dt><dd>把 $A$ 拆成下三角 $L$ 乘上三角 $U$；三角是指對角線某一側全是 0</dd></div><div><dt>跡（trace）</dt><dd>對角線上的數加起來</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的列運算。</dd><dt>讀到</dt><dd>矩陣乘法的手算、$(AB)^{-1}=B^{-1}A^{-1}$（$A$、$B$ 是同階可逆方陣）與 $(AB)^T=B^TA^T$ 為什麼要反過來、二階反矩陣公式、把 $[A\mid I]$ 消成 $[I\mid A^{-1}]$、LU 的乘數怎麼填。判斷可逆就數主元，$n$ 階方陣要有 $n$ 個。政大那題的解答用行列式，這時只要看它消去後的主元，行列式等第 6 步再回來對。</dd><dt>先跳過</dt><dd>LDU 分解、分塊反矩陣、LU 存在條件的證明。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.system.matrix">概念卡 · 矩陣運算、反矩陣、LU 分解</a><a class="practice-link is-q" href="la.html#q-la.system.matrix-1">練這題 · 臺大 106</a><a class="practice-link is-q" href="la.html#q-la.system.matrix-2">練這題 · 政大 107</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:matrix"><span><strong>過關條件</strong>把 $A=\begin{bmatrix}2&amp;1&amp;1\\4&amp;5&amp;3\\6&amp;9&amp;8\end{bmatrix}$ 做 LU 分解，$L$ 的對角線取 1，不換列。答案是 $L=\begin{bmatrix}1&amp;0&amp;0\\2&amp;1&amp;0\\3&amp;2&amp;1\end{bmatrix}$、$U=\begin{bmatrix}2&amp;1&amp;1\\0&amp;3&amp;1\\0&amp;0&amp;3\end{bmatrix}$，乘回去要等於 $A$。再求 $\begin{bmatrix}2&amp;1\\6&amp;8\end{bmatrix}$ 的反矩陣，得到 $\frac1{10}\begin{bmatrix}8&amp;-1\\-6&amp;2\end{bmatrix}$。</span></label></article><article class="info-card stop-card" id="step-basis" data-step="basis"><header><span class="stop-no">第 3 步</span><h3>向量空間、獨立與基底</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.space.space">向量空間、子空間、基底與維度</a><span class="tier-chip tier-often">常考</span></li></ul><p>這一步名詞最多，算法卻只有一招：把向量直著排成矩陣，消去，數主元。多項式和矩陣也先抄成一直行數字再算。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>線性組合</dt><dd>各向量乘上係數再加起來，例如 $2\mathbf u-3\mathbf v$</dd></div><div><dt>生成空間（span）</dt><dd>這些向量的線性組合能到的所有地方</dd></div><div><dt>子空間（subspace）</dt><dd>含零向量，而且相加、乘倍數都不會跑出去的集合</dd></div><div><dt>線性獨立（linearly independent）</dt><dd>沒有任何一個向量能由其他向量組合出來</dd></div><div><dt>基底（basis）</dt><dd>線性獨立，又能組出整個空間的一組向量</dd></div><div><dt>維度（dimension）</dt><dd>基底裡有幾個向量</dd></div><div><dt>座標（coordinates）</dt><dd>用基底組出某個向量時所用的係數</dd></div><div><dt>$P_n$</dt><dd>次數不超過 $n$ 的多項式，維度是 $n+1$</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步，會判斷方程組有沒有解、主元在哪幾行。</dd><dt>讀到</dt><dd>怎麼檢查子空間、怎麼判斷獨立與生成、從一堆向量挑出基底、多項式怎麼換成座標。主元的個數叫做秩（rank），中興那題會用到這個詞，第 4 步再細講。</dd><dt>先跳過</dt><dd>Wronskian、兩個子空間交集的維度公式。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.space.space">概念卡 · 向量空間、子空間、基底與維度</a><a class="practice-link is-q" href="la.html#q-la.space.space-2">練這題 · 中興 113</a><a class="practice-link is-q" href="la.html#q-la.space.space-1">練這題 · 中正 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:basis"><span><strong>過關條件</strong>在 $P_2$ 裡，$1+x$、$x+x^2$、$1-x^2$ 是否線性獨立？（不是，第一個減第二個就是第三個，只能生成二維。）把第三個換成 $1+x^2$，說明它們為什麼是基底，再求 $3+x+2x^2$ 的座標。（主元有 3 個；座標依序是 1、0、2。）</span></label></article><article class="info-card stop-card" id="step-rank" data-step="rank"><header><span class="stop-no">第 4 步</span><h3>秩與四個子空間</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.space.rank">秩、零空間、四大基本子空間</a><span class="tier-chip tier-must">必考</span></li></ul><p>一次消去就能讀出矩陣的四個空間。先分清楚兩件事：這個空間裡的向量有幾個分量，和這個空間的維度是多少。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>秩（rank）</dt><dd>消去後主元的個數，也是最多能挑出幾個線性獨立的列</dd></div><div><dt>行空間（column space）</dt><dd>所有 $A\mathbf x$ 組成的集合，也就是到得了的輸出</dd></div><div><dt>列空間（row space）</dt><dd>各列的線性組合所成的集合</dd></div><div><dt>零空間（null space）</dt><dd>被 $A$ 變成零的所有輸入；放在線性變換上叫核（kernel）</dd></div><div><dt>左零空間（left null space）</dt><dd>滿足 $A^T\mathbf y=\mathbf 0$ 的所有 $\mathbf y$</dd></div><div><dt>零度（nullity）</dt><dd>零空間的維度，等於自由變數的個數</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 3 步的基底與維度。</dd><dt>讀到</dt><dd>四個空間各住在哪裡、維度是多少，基底怎麼從 RREF 讀出來；行空間的基底要回原矩陣拿；秩加零度等於行數。政大那題給的是 $T(x,y,z)$ 的式子，把 $x$、$y$、$z$ 的係數照列抄成矩陣就能做。</dd><dt>先跳過</dt><dd>由特殊解反推矩陣、各種秩不等式的證明。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.space.rank">概念卡 · 秩、零空間、四大基本子空間</a><a class="practice-link is-q" href="la.html#q-la.space.rank-2">練這題 · 政大 106</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:rank"><span><strong>過關條件</strong>$A=\begin{bmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;4\\3&amp;6&amp;1&amp;5\end{bmatrix}$ 的秩是 2。行空間、列空間、零空間、左零空間的維度依序是 2、2、2、1。零空間取自由變數輪流為 1，基底是 $(-2,1,0,0)$ 與 $(-1,0,-2,1)$；行空間的基底取原矩陣第 1、3 行；左零空間由 $(-1,-1,1)$ 生成。四個都要自己算出來，再乘回去檢查。</span></label></article><article class="info-card stop-card" id="step-map" data-step="map"><header><span class="stop-no">第 5 步</span><h3>線性變換與換基底</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.space.transform">線性變換與矩陣表示、基底變換</a><span class="tier-chip tier-must">必考</span></li></ul><p>線性變換是一個會保持加法和倍數的函數。只要知道基底各被送到哪裡，整個函數就決定了，把結果直著排好就是它的矩陣。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>線性變換（linear transformation）</dt><dd>滿足 $T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)$、$T(c\mathbf u)=cT(\mathbf u)$ 的函數</dd></div><div><dt>標準矩陣（standard matrix）</dt><dd>用平常座標寫出的矩陣，第 $j$ 行是第 $j$ 個座標軸單位向量的輸出</dd></div><div><dt>$[\mathbf x]_{\mathcal B}$</dt><dd>$\mathbf x$ 用基底 $\mathcal B$ 表示時的座標</dd></div><div><dt>轉移矩陣（change-of-basis matrix）</dt><dd>把一組基底的座標換成另一組的矩陣</dd></div><div><dt>值域（range）</dt><dd>所有真的輸出得到的向量</dd></div><div><dt>單射（one-to-one）、滿射（onto）</dt><dd>不同輸入不會撞到同一輸出；每個目標都到得了</dd></div><div><dt>相似（similar）</dt><dd>找得到可逆的 $P$ 使 $B=P^{-1}AP$，同一個動作換一組座標來寫</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的反矩陣、第 3 步的座標、第 4 步的秩與零空間。</dd><dt>讀到</dt><dd>由幾個已知輸出求標準矩陣、矩陣表示的每一行怎麼來、換座標的方向、$[T]_{\mathcal B}=B^{-1}AB$（$B$ 的各行是新基底）、用秩判斷單射與滿射。台大那題把對稱矩陣當輸入：$A^T=A$ 的二階矩陣只有三個自由的數，先寫成三個座標。</dd><dt>先跳過</dt><dd>三維的偏航、俯仰、滾轉矩陣，以及鏡射矩陣的公式。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.space.transform">概念卡 · 線性變換與矩陣表示、基底變換</a><a class="practice-link is-q" href="la.html#q-la.space.transform-1">練這題 · 中正 114</a><a class="practice-link is-q" href="la.html#q-la.space.rank-1">練這題 · 臺大 110</a><a class="practice-link is-q" href="la.html#q-la.space.transform-2">練這題 · 臺師大 114</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:map"><span><strong>過關條件</strong>$T(x,y)=(2x+y,\ x+2y)$，基底依序取 $\mathbf b_1=(1,1)$、$\mathbf b_2=(1,0)$。求出 $[T]_{\mathcal B}=\begin{bmatrix}3&amp;1\\0&amp;1\end{bmatrix}$，用「逐一算 $T(\mathbf b_j)$ 的座標」和 $B^{-1}AB$ 兩種做法都要得到它。再說明 $T$ 為什麼既單射又滿射。（標準矩陣的秩是 2，等於輸入和輸出的維度。）</span></label></article><article class="info-card stop-card" id="step-eigen" data-step="eigen"><header><span class="stop-no">第 6 步</span><h3>行列式與特徵值</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.det.det">行列式性質與計算</a><span class="tier-chip tier-often">常考</span></li><li><a href="#la.eigen.eigen">特徵值與特徵向量</a><span class="tier-chip tier-must">必考</span></li></ul><p>行列式把一個方陣變成一個數，等於零就代表不可逆。找特徵值時要讓 $A-\lambda I$ 不可逆，剛好用得上，所以兩個一起讀。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>行列式（determinant）$\det(A)$</dt><dd>方陣算出的一個數；二階是 $ad-bc$，絕對值是面積或體積的放大倍率</dd></div><div><dt>餘因子展開（cofactor expansion）</dt><dd>沿一列或一行，把大的行列式拆成小的來算</dd></div><div><dt>分塊三角矩陣</dt><dd>切成小方塊後，對角線某一側的方塊全是 0</dd></div><div><dt>特徵向量（eigenvector）</dt><dd>不是零，而且乘上 $A$ 後只變成自己倍數的向量</dd></div><div><dt>特徵值 $\lambda$（eigenvalue）</dt><dd>那個倍數</dd></div><div><dt>特徵多項式（characteristic polynomial）</dt><dd>$\det(\lambda I-A)$，它的根就是特徵值</dd></div><div><dt>代數重數、幾何重數</dt><dd>這個根重複幾次；這個特徵值最多能找到幾個線性獨立的特徵向量</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的可逆、第 4 步的零空間，還有二次式的因式分解。</dd><dt>讀到</dt><dd>列運算對行列式的影響、$\det(cA)=c^n\det(A)$（$A$ 是 $n$ 階）、分塊三角矩陣只乘對角方塊；求特徵值再解零空間、特徵值的和是跡而積是行列式（重根要重複算，複數根也要算進去）、幾何重數介於 1 和代數重數之間。政大那題還要會兩件事：$M^TM$ 的特徵值不會是負的，因為 $\mathbf v^TM^TM\mathbf v$ 是 $M\mathbf v$ 長度的平方；$A\mathbf v=\lambda\mathbf v$ 且 $A$ 可逆時，$A^{-1}\mathbf v=\frac1\lambda\mathbf v$。</dd><dt>先跳過</dt><dd>范德蒙行列式、Schur 補、三對角遞迴、Cramer 法則。師大那題解答舉的 Jordan 例子也先看過就好。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.det.det">概念卡 · 行列式性質與計算</a><a class="practice-link is-q" href="la.html#q-la.det.det-2">練這題 · 中興 113</a><a class="practice-link is-q" href="la.html#q-la.det.det-1">練這題 · 臺大 110</a><a class="practice-link" href="la.html#la.eigen.eigen">概念卡 · 特徵值與特徵向量</a><a class="practice-link is-q" href="la.html#q-la.eigen.eigen-2">練這題 · 臺師大 114</a><a class="practice-link is-q" href="la.html#q-la.eigen.eigen-1">練這題 · 政大 111</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:eigen"><span><strong>過關條件</strong>算出 $B=\begin{bmatrix}1&amp;2&amp;1\\2&amp;5&amp;3\\1&amp;4&amp;6\end{bmatrix}$ 的行列式是 3，並推得 $\det(2B)=24$、$\det(B^{-1})=\frac13$。再求 $A=\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}$ 的特徵值 5 和 2，特徵向量分別是 $(1,1)$ 和 $(1,-2)$ 的非零倍數，用跡 7 與行列式 10 檢查。最後說出 $\begin{bmatrix}2&amp;1\\0&amp;2\end{bmatrix}$ 的特徵值 2，代數重數是 2、幾何重數是 1。</span></label></article><article class="info-card stop-card" id="step-diag" data-step="diag"><header><span class="stop-no">第 7 步</span><h3>對角化與矩陣的次方</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.eigen.diag">對角化、Jordan 形式、Cayley-Hamilton</a><span class="tier-chip tier-often">常考</span></li><li><a href="#la.eigen.power">矩陣函數與冪次</a><span class="tier-chip tier-often">常考</span></li></ul><p>改用特徵向量當座標軸，矩陣就只剩對角線上的伸縮倍數。乘一百次也只是把那幾個數各自乘一百次。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>對角矩陣（diagonal matrix）</dt><dd>只有對角線可以不是 0 的方陣</dd></div><div><dt>可對角化（diagonalizable）</dt><dd>寫得成 $A=PDP^{-1}$，$P$ 的各行是特徵向量，$D$ 放對應的特徵值</dd></div><div><dt>Cayley–Hamilton 定理</dt><dd>把 $A$ 代進自己的特徵多項式，會得到零矩陣</dd></div><div><dt>極小多項式（minimal polynomial）</dt><dd>代入 $A$ 會變零矩陣的多項式裡，次數最小、最高次係數是 1 的那個</dd></div><div><dt>線性算子（linear operator）</dt><dd>輸入和輸出在同一個空間的線性變換</dd></div><div><dt>$e^A$</dt><dd>矩陣指數，定義是 $I+A+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots$</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 6 步，能自己求出特徵值和特徵向量；第 5 步的 $P^{-1}AP$。</dd><dt>讀到</dt><dd>可對角化的條件是線性獨立的特徵向量湊滿 $n$ 個，重根要逐一檢查。極小多項式和特徵多項式的根相同；$A$ 可逆時常數項不是零，移項就得到 $A^{-1}$。次方的最低限度是三件事：$A^n=PD^nP^{-1}$，$D^n$ 只要把對角線各自取 $n$ 次方；代入多項式或 $e^A$ 也一樣，只對對角線的數做；二階矩陣若有重根 $\lambda$ 又不能對角化，令 $N=A-\lambda I$，則 $N^2=0$，所以 $n\ge2$ 時 $A^n=\lambda^nI+n\lambda^{n-1}N$。</dd><dt>先跳過</dt><dd>用秩反推 Jordan 區塊大小、同時對角化。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.eigen.diag">概念卡 · 對角化、Jordan 形式、Cayley-Hamilton</a><a class="practice-link is-q" href="la.html#q-la.eigen.diag-2">練這題 · 臺師大 115</a><a class="practice-link is-q" href="la.html#q-la.eigen.diag-1">練這題 · 臺大 110</a><a class="practice-link" href="la.html#la.eigen.power">考點 · 矩陣函數與冪次</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:diag"><span><strong>過關條件</strong>令 $A=\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}$，推出 $A^n=\frac13\begin{bmatrix}2\cdot5^n+2^n&amp;5^n-2^n\\2\cdot5^n-2\cdot2^n&amp;5^n+2\cdot2^n\end{bmatrix}$，代 $n=1$ 要變回 $A$，代 $n=3$ 得 $\begin{bmatrix}86&amp;39\\78&amp;47\end{bmatrix}$。再由 $A^2-7A+10I=0$ 求出 $A^{-1}=\frac1{10}(7I-A)$。最後用 $N$ 的做法算 $\begin{bmatrix}2&amp;1\\0&amp;2\end{bmatrix}^5=\begin{bmatrix}32&amp;80\\0&amp;32\end{bmatrix}$。</span></label></article><article class="info-card stop-card" id="step-ortho" data-step="ortho"><header><span class="stop-no">第 8 步</span><h3>垂直、投影與最小平方</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.ortho.inner">內積、正交性與正交算子</a><span class="tier-chip tier-often">常考</span></li><li><a href="#la.ortho.gs">Gram-Schmidt 與 QR 分解</a><span class="tier-chip tier-often">常考</span></li><li><a href="#la.ortho.ls">投影與最小平方法</a><span class="tier-chip tier-must">必考</span></li></ul><p>方程組無解時，退一步找最接近的答案，這就是最小平方法。最接近的點在垂足上，所以先學垂直，再學投影。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>內積（inner product）</dt><dd>最常用的是兩向量對應分量相乘再加總；是 0 就叫正交，也就是垂直</dd></div><div><dt>範數 $\|\mathbf v\|$（norm）</dt><dd>向量的長度，自己和自己的內積開根號</dd></div><div><dt>單範正交（orthonormal）</dt><dd>兩兩垂直，而且長度都是 1</dd></div><div><dt>正交矩陣（orthogonal matrix）$Q$</dt><dd>各行單範正交的方陣，$Q^{-1}=Q^T$，不改變長度</dd></div><div><dt>格拉姆矩陣（Gram matrix）</dt><dd>把基底兩兩的內積排成表</dd></div><div><dt>Gram-Schmidt</dt><dd>把一組線性獨立的向量改成互相垂直的做法</dd></div><div><dt>投影（projection）</dt><dd>子空間裡離 $\mathbf b$ 最近的點</dd></div><div><dt>殘差（residual）</dt><dd>$\mathbf b-A\hat{\mathbf x}$，投影後剩下的誤差</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步到第 5 步。台大的多項式內積題要會算 $\int_{-1}^{1}x^m\,dx$。卡在特徵值的話，可以先讀這一步。</dd><dt>讀到</dt><dd>內積的三個條件；函數也能有內積，例如多項式可以用 $\int_{-1}^{1}f(x)g(x)\,dx$。Gram-Schmidt 的最低限度：第一個向量留著，後面每個都減掉它在前面各個垂直向量上的投影，也就是減 $\frac{\mathbf v\cdot\mathbf u}{\mathbf u\cdot\mathbf u}\mathbf u$，最後各除以長度。結果排成 $Q$，再算 $R=Q^TA$，就有 $A=QR$，$R$ 是上三角。最小平方解 $A^TA\hat{\mathbf x}=A^T\mathbf b$；各行線性獨立時解唯一。$A$ 列少行多且各列線性獨立時，本來就有無限多解，長度最小的是 $A^T(AA^T)^{-1}\mathbf b$。要把一個單位向量轉成另一個，就各補成單範正交基底排成 $V$、$W$，取 $Q=WV^T$。</dd><dt>先跳過</dt><dd>Householder 鏡射、各行線性相依時的最小範數解。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.ortho.inner">概念卡 · 內積、正交性與正交算子</a><a class="practice-link is-q" href="la.html#q-la.ortho.inner-1">練這題 · 臺大 114</a><a class="practice-link" href="la.html#la.ortho.gs">考點 · Gram-Schmidt 與 QR 分解</a><a class="practice-link" href="la.html#la.ortho.ls">概念卡 · 投影與最小平方法</a><a class="practice-link is-q" href="la.html#q-la.ortho.ls-2">練這題 · 臺大 106</a><a class="practice-link is-q" href="la.html#q-la.ortho.ls-1">練這題 · 政大 111</a><a class="practice-link is-q" href="la.html#q-la.ortho.inner-2">練這題 · 臺師大 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:ortho"><span><strong>過關條件</strong>把 $\mathbf a_1=(1,1,0)$、$\mathbf a_2=(1,0,1)$ 依序做 Gram-Schmidt，得到 $\frac1{\sqrt2}(1,1,0)$ 與 $\frac1{\sqrt6}(1,-1,2)$，並算出 $R=\begin{bmatrix}\sqrt2&amp;\frac{\sqrt2}2\\0&amp;\frac{\sqrt6}2\end{bmatrix}$。再用直線 $y=c+dt$ 擬合 $(0,1)$、$(1,1)$、$(2,4)$，得到 $c=\frac12$、$d=\frac32$；殘差是 $(\frac12,-1,\frac12)$，和 $A$ 的兩行內積都是 0。</span></label></article><article class="info-card stop-card" id="step-sym" data-step="sym"><header><span class="stop-no">第 9 步</span><h3>收尾：對稱矩陣</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#la.sym.spectral">對稱矩陣、譜定理、正交對角化</a><span class="tier-chip tier-often">常考</span></li></ul><p>實對稱矩陣是最好處理的一種：特徵值都是實數，特徵向量還能挑成互相垂直。前面學的在這裡合在一起用。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>對稱矩陣（symmetric matrix）</dt><dd>$A^T=A$，沿對角線對折會重合</dd></div><div><dt>正交對角化</dt><dd>寫成 $A=Q\Lambda Q^T$，$Q$ 是正交矩陣，$\Lambda$ 的對角線放特徵值</dd></div><div><dt>譜定理（spectral theorem）</dt><dd>實矩陣能正交對角化，剛好就是它對稱的時候</dd></div><div><dt>譜分解</dt><dd>把 $A$ 拆成「特徵值 × 投影矩陣」的總和</dd></div><div><dt>正定（positive definite）</dt><dd>對稱，而且特徵值全部大於 0</dd></div><div><dt>共變異數矩陣（covariance matrix）</dt><dd>記錄各變數一起變動程度的對稱矩陣</dd></div><div><dt>白化（whitening）</dt><dd>乘上 $W$，讓變換後的共變異數矩陣變成 $I$</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 7 步的對角化、第 8 步的 Gram-Schmidt。</dd><dt>讀到</dt><dd>正交對角化的完整流程、不同特徵值的特徵向量自動垂直、重根的特徵空間要自己做 Gram-Schmidt、譜分解與 $A^k=Q\Lambda^kQ^T$。白化那題只要多記一條：$\mathbf Y=W\mathbf X$ 的共變異數矩陣是 $W\Sigma W^T$，$\Sigma$ 的特徵值全部大於 0 時取 $W=\Lambda^{-1/2}Q^T$ 就行，$\Lambda^{-1/2}$ 是把每個特徵值換成平方根的倒數。</dd><dt>先跳過</dt><dd>複數的 Hermitian 與正規矩陣、核範數、奇異值分解。前面都穩了，再從歷年題補奇異值分解。</dd></dl><div class="practice-links"><a class="practice-link" href="la.html#la.sym.spectral">概念卡 · 對稱矩陣、譜定理、正交對角化</a><a class="practice-link is-q" href="la.html#q-la.sym.spectral-2">練這題 · 中正 109</a><a class="practice-link is-q" href="la.html#q-la.sym.spectral-1">練這題 · 中興 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="la:sym"><span><strong>過關條件</strong>把 $\begin{bmatrix}5&amp;2\\2&amp;2\end{bmatrix}$ 寫成 $6\mathbf q_1\mathbf q_1^T+1\mathbf q_2\mathbf q_2^T$，其中 $\mathbf q_1=\frac1{\sqrt5}(2,1)$、$\mathbf q_2=\frac1{\sqrt5}(1,-2)$，展開後要等於原矩陣。再看三階全 1 矩陣：特徵值是 3、0、0，而 $(1,-1,0)$ 和 $(1,0,-1)$ 都屬於 0，卻不互相垂直。把它們依序改成 $\frac1{\sqrt2}(1,-1,0)$ 和 $\frac1{\sqrt6}(1,1,-2)$。</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>把消去法當成國中題目，看過就算</strong><span>這科多數計算失分都在消去的正負號。每次寫出用了哪個列運算，最後代回去檢查。</span></li><li><strong>行空間的基底直接抄 RREF</strong><span>列運算會改掉行空間。RREF 只告訴你是第幾行，數字要回原矩陣拿；列空間才可以直接抄。</span></li><li><strong>看到重根就寫不能對角化</strong><span>單位矩陣全是重根，本身就是對角矩陣。重根要去算特徵向量夠不夠。</span></li><li><strong>最小平方只背公式 $(A^TA)^{-1}A^T\mathbf b$</strong><span>先畫垂足，再寫出「殘差和每一行都垂直」，公式自己會跑出來，也順便有了驗算方法。</span></li><li><strong>是非題靠印象選</strong><span>找 2 階的反例最快。先試零矩陣、單位矩陣，再試 $\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}$。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>60 考次（北科不考；中山 116 起改考離散數學與線性代數，過去沒有線代題）。必考 4 項占配分 38.4%，常考 9 項占 55.2%。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率 %</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>投影與最小平方法</td><td>60.0</td><td>求投影矩陣；列正規方程</td></tr><tr><td>必考</td><td>秩與四大基本子空間</td><td>60.0</td><td>求四個子空間的基底與維度</td></tr><tr><td>必考</td><td>線性變換、矩陣表示、基底變換</td><td>53.3</td><td>求不同基底下的表示矩陣</td></tr><tr><td>必考</td><td>特徵值與特徵向量</td><td>50.0</td><td>求特徵空間</td></tr><tr><td>常考</td><td>對稱矩陣、譜定理、正交對角化</td><td>48.3</td><td>對實對稱矩陣做正交對角化</td></tr><tr><td>常考</td><td>矩陣運算、反矩陣、LU 分解</td><td>46.7</td><td>用列運算求反矩陣與 LU（下三角乘上三角）分解</td></tr><tr><td>常考</td><td>對角化與 Jordan 形式</td><td>45.0</td><td>判斷可否對角化</td></tr><tr><td>常考</td><td>行列式性質與計算</td><td>45.0</td><td>用列運算計算</td></tr><tr><td>常考</td><td>內積與正交性</td><td>43.3</td><td>驗證內積公理</td></tr><tr><td>常考</td><td>向量空間、基底與維度</td><td>43.3</td><td>檢驗子空間；求基底</td></tr><tr><td>常考</td><td>高斯消去與解的存在唯一</td><td>41.7</td><td>判斷解的個數</td></tr><tr><td>常考</td><td>Gram-Schmidt 與 QR 分解</td><td>33.3</td><td>手算 QR（正交乘上三角）分解</td></tr><tr><td>常考</td><td>矩陣函數與冪次（$A^n$、$e^A$）</td><td>26.7</td><td>用對角化算高次冪與矩陣指數</td></tr></tbody></table></div></div></details>

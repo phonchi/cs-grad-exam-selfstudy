@@ -13,14 +13,14 @@ def sequence(name, label, actors, messages, height_step=34, notes=()):
     """時序圖：actors 由左到右；messages 為 (從, 到, 文字, 樣式)。樣式可為 ''、'bad'、'good'。"""
     width, top = 380, 44
     xs = [55 + i * (width - 110) / (len(actors) - 1) for i in range(len(actors))]
-    height = top + height_step * len(messages) + 22
+    height = top + height_step * sum(not m[3].startswith("same") for m in messages) + 22
     body = []
     for x, actor in zip(xs, actors):
         body.append(f'<line class="seq-life" x1="{x}" y1="28" x2="{x}" y2="{height - 6}"/>'
                     f'<rect class="seq-actor" x="{x - 48}" y="4" width="96" height="24" rx="5"/>'
                     f'<text class="seq-name" x="{x}" y="20" text-anchor="middle">{escape(actor)}</text>')
     for i, (start, end, text, style) in enumerate(messages):
-        y = top + 18 + i * height_step
+        y = top + 18 + (i - sum(m[3].startswith("same") for m in messages[:i + 1])) * height_step  # same＝和上一則同時
         a, b = xs[start], xs[end]
         shift = 4 if b > a else -4
         body.append(f'<line class="seq-line {style}" x1="{a + shift}" y1="{y}" x2="{b - shift}" y2="{y}" marker-end="url(#{name})"/>'
@@ -55,14 +55,14 @@ def build(figure, grid, trace):
         picture = sequence("arr-mitm", "Alice 與 Bob 做金鑰交換，中間的 Mallory 攔下雙方的公開值並換成自己的，結果兩邊各和 Mallory 共享一把金鑰。",
                            ("Alice", "Mallory", "Bob"), (
                                (0, 1, "gᵃ", ""), (1, 2, "換成 gᵐ", "bad"), (2, 1, "gᵇ", ""), (1, 0, "換成 gᵐ", "bad"),
-                               (0, 1, "用金鑰 1 加密", ""), (1, 2, "用金鑰 2 重加密", "bad")))
+                               (0, 1, "用 gᵃᵐ 加密", ""), (1, 2, "用 gᵇᵐ 重加密", "bad")))
         links = chain((("根 CA", "瀏覽器或系統事先信任它"), ("中繼 CA", "憑證由根 CA 簽發"),
                        ("伺服器憑證", "寫著網域名稱和伺服器公鑰，由中繼 CA 簽發")))
         return (figure("沒有驗證身分的金鑰交換，會被中間人拆成兩段", picture,
-                       "a、b、m 是三人各自的祕密指數。Alice 和 Bob 都算得出金鑰，但各自是和 Mallory 共享的。"
+                       "a、b、m 是三人各自的祕密指數。Alice 算出的金鑰是 gᵃᵐ，Bob 算出的是 gᵇᵐ，兩把 Mallory 都有。"
                        "所以交換的公開值要附上能驗證身分的簽章。")
-                + figure("憑證鏈：一張一張往上驗", links,
-                         "箭頭是簽發的方向，驗證時反過來走。瀏覽器用上一張憑證裡的公鑰驗下一張的簽章，一路驗到事先信任的根 CA。"
+                + figure("憑證鏈：由上往下簽發，由下往上驗證", links.replace("concept-chain", "concept-chain two-way"),
+                         "瀏覽器用上一張憑證裡的公鑰驗下一張的簽章，一路驗到事先信任的根 CA。"
                          "還要核對網域名稱和有效期限。只要有一項不合，就不該相信這把公鑰。"))
 
     def overflow():
@@ -100,6 +100,14 @@ def build(figure, grid, trace):
         near = {x: [y for y in nodes if y != x and cost[x, y] < inf] for x in nodes}
         table_now, frames = dict(cost), []
 
+        spots = {"A": (30, 60), "B": (140, 20), "C": (250, 60), "D": (350, 60)}
+        drawn = "".join(f'<line class="seq-line" x1="{spots[a][0]}" y1="{spots[a][1]}" x2="{spots[b][0]}" y2="{spots[b][1]}"/>'
+                        f'<text class="seq-text" x="{(spots[a][0] + spots[b][0]) / 2 + dx}" y="{(spots[a][1] + spots[b][1]) / 2 + dy}" text-anchor="middle">{cost}</text>'
+                        for a, b, cost, dx, dy in (("A", "B", 1, -6, -7), ("B", "C", 2, 6, -7), ("A", "C", 5, 0, 15), ("C", "D", 1, 0, -7)))
+        drawn += "".join(f'<circle class="ov-actor" cx="{x}" cy="{y}" r="14"/><text class="seq-name" x="{x}" y="{y + 4}" text-anchor="middle">{n}</text>'
+                         for n, (x, y) in spots.items())
+        topology = svg("四台路由器：A–B 成本 1、B–C 成本 2、A–C 成本 5、C–D 成本 1。", 380, 82, drawn).replace("{marker}", "arr-topo")
+
         def show(current, previous):
             def cell(x, y):
                 value = "∞" if current[x, y] == inf else str(current[x, y])
@@ -116,7 +124,7 @@ def build(figure, grid, trace):
             changed = "、".join(f"{x} 到 {y} 變成 {updated[x, y]}" for x in nodes for y in nodes if x < y and updated[x, y] != table_now[x, y])
             frames.append((f"第 {number} 輪：拿到鄰居上一輪的表後重算，{changed}（反方向相同）。", show(updated, table_now)))
             table_now = updated
-        return lpm + figure("距離向量：每輪只和鄰居交換一次", trace(frames),
+        return lpm + figure("距離向量：每輪只和鄰居交換一次", topology + trace(frames),
                             "每台路由器算「到鄰居的成本＋鄰居說它到目的地的成本」，取最小值。這裡假設大家同時交換、同時更新。")
 
     def layers():
@@ -132,7 +140,7 @@ def build(figure, grid, trace):
     def access():
         picture = sequence("arr-rts", "A 先送 RTS 給基地台，基地台回 CTS，附近的 B 也聽到 CTS 而保持安靜，接著 A 送資料，基地台回 ACK。",
                            ("A", "基地台", "B（A 聽不到）"), (
-                               (0, 1, "RTS：我要送", ""), (1, 0, "CTS：可以送", "good"), (1, 2, "同一個 CTS", "good"),
+                               (0, 1, "RTS：我要送", ""), (1, 0, "CTS：可以送", "good"), (1, 2, "B 也聽到", "same good dashed"),
                                (0, 1, "資料", ""), (1, 0, "ACK", "good")))
         table = grid(("時間順序", 1, 2, 3, 4, 5, 6, 7, 8), (
             ("A", "DIFS", "RTS", "—", "—", "SIFS", "資料", "—", "—"),

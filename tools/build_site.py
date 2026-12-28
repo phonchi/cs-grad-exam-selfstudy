@@ -15,6 +15,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / "site"))
 from site_markup import SEARCH_DOWN, SEARCH_DOWN_NOTE, front_matter, markdown, needs_search, paper_links, solution_sections, web_url
 from concept_visuals import render_visual
+from overview_figures import subject_map
 from school_pages import read_claims, read_content, school_page
 from school_guide import guide_card, pixel_boss
 from subject_guide import subject_guide
@@ -438,6 +439,9 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
     who = matrix(ROOT, subject, {t["id"]: t for t in topics}, schools, papers, public_text)
     if who and anchors:
         anchors.insert(0, ("who", "哪些學校會考"))
+    overview = subject_map(subject)
+    if overview and anchors:
+        anchors.insert(0, ("map", "整科全貌"))
     sims = SIMULATORS.get(subject, ())
     entrances = "".join(f'<a class="btn" href="#{key}">{label}</a>' for key, label in sims)
     simulator_links = f'<div class="controls-bar"><strong>模擬器</strong>{entrances}</div>' if sims else ""
@@ -450,6 +454,7 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
+{overview}
 {who}
 {guide}
 {terms}
@@ -675,7 +680,7 @@ def main():
         body, data, anchors = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
                                            direction["一"], topic_lookup)
         script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
-        if subject in {"ds", "algo", "net"}:  # 有逐步圖解的科目
+        if subject in {"ds", "algo", "net", "sec"}:  # 有逐步圖解的科目
             script += "\n" + asset("concept_visuals.js")
         script += "\n" + asset("glossary.js")
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", anchors,

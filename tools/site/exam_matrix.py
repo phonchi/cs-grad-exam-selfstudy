@@ -37,8 +37,8 @@ def matrix(root, subject, topics, schools, papers, public_text):
     none = [name for s, name in schools.items() if not total[s]]
     head = "".join(f'<th scope="col"><a href="school-{s}.html">{escape(schools[s])}</a></th>' for s in columns)
     return (f'<section id="who"><h2>哪些學校會考</h2><p>{escape(lead_text.read_text(encoding="utf-8").strip())}</p>'
-            '<div class="table-scroll" tabindex="0" role="region" aria-label="各校考過的考點"><table class="cmp-table who-table">'
+            '<details class="reading"><summary>看各校、各考點的題數</summary><div class="table-scroll" tabindex="0" role="region" aria-label="各校考過的考點"><table class="cmp-table who-table">'
             f'<thead><tr><th scope="col">考點</th>{head}</tr></thead><tbody>{"".join(rows)}'
             f'<tr class="who-points"><th scope="row">近三年這科占幾分</th>{point}</tr></tbody></table></div>'
             f'<p class="small muted">題數是 {years[0]}–{years[-1]} 學年收錄卷的小題數，一題可能同時算進兩個考點。各校收錄年數不同。'
-            + (f'收錄卷裡沒看到這科的學校：{"、".join(map(escape, none))}。' if none else "") + '</p></section>')
+            + (f'收錄卷裡沒看到這科的學校：{"、".join(map(escape, none))}。' if none else "") + '</p></details></section>')

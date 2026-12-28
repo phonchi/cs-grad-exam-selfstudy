@@ -824,6 +824,8 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .step-details { margin: 0 0 .5rem; font-size: .95rem; }
 .step-details dt { font-weight: 700; color: var(--accent2); font-size: .85rem; }
 .step-details dd { margin: 0 0 .5rem; }
+.step-details ul { margin: .1rem 0 0; padding-left: 1.2rem; }
+.step-details li { margin: .15rem 0; }
 .plain-intro { background: var(--paper); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
 .plain-intro .markdown > :last-child { margin-bottom: 0; }
 .plain-label { font-weight: 700; color: var(--accent3); font-size: .85rem; margin: 0 0 .2rem; }
@@ -889,6 +891,183 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
 .who-table td, .who-table td small { white-space: nowrap; }
 .who-table th[scope="row"] { min-width: 9.5rem; }
+
+/* 全局圖 */
+.subject-map .concept-figure, .stop-card .concept-figure { max-width: none; }
+.subject-map .concept-figure { background: var(--card); }
+.subject-map .concept-figure > h5 { font-size: 1.15rem; }
+:is(.lay-app, .t-out) { --lay: #c0392b; }
+.lay-trans { --lay: #a35c00; }
+:is(.lay-net, .t-intact) { --lay: #1a6b4a; }
+:is(.lay-link, .t-secret) { --lay: #2c3e7a; }
+.lay-phys { --lay: #635e54; }
+.t-trust { --lay: #a35c00; }
+.lm-flow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+.layer-map { border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.lm-row { display: grid; grid-template-columns: 10.6rem 6.6rem minmax(17rem, 1.4fr) minmax(15rem, 1.2fr) 11rem; align-items: stretch; color: var(--ink); text-decoration: none; }
+.lm-row + .lm-row { border-top: 1px solid var(--card-border); }
+.lm-row > * { padding: .5rem .6rem; min-width: 0; }
+a.lm-row:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 9%, var(--card)); }
+.lm-headrow { align-items: end; background: var(--paper); font-weight: 700; font-size: .82rem; color: var(--muted); }
+.lm-osi { display: grid; gap: 3px; align-content: stretch; padding-right: 0; }
+.lm-osi b { display: flex; align-items: center; padding: .15rem .5rem; border: 1px solid var(--lay); border-radius: 4px; font-size: .82rem; background: color-mix(in srgb, var(--lay) 8%, var(--card)); }
+.lm-five { display: grid; align-content: center; justify-items: center; background: var(--lay); color: #fff; margin: .5rem .3rem; border-radius: 5px; }
+.lm-headrow .lm-five { background: none; }
+.lm-five strong { font-size: 1.05rem; }
+.lm-unit { display: grid; align-content: center; gap: .25rem; }
+.lm-packet { display: grid; grid-template-columns: 1.35fr .75fr .8fr 1.7fr 1fr; gap: 2px; }
+.lm-packet i { font: 700 .75rem/1 var(--sans); text-align: center; padding: .42rem 0; border-radius: 3px; white-space: nowrap; }
+.lm-packet i[class] { background: var(--lay); color: #fff; }
+.lm-bits { font: 700 .9rem/1.6 var(--mono); color: var(--lay); }
+.lm-facts { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .2rem .6rem; }
+.lm-facts small { display: none; }
+.lm-facts .lm-device { display: none; }
+.lm-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; padding-block: 0; text-align: center; }
+.lm-headrow .lm-facts { align-items: end; }
+.lm-headrow .lm-bars { padding-block: .5rem; font-size: .75rem; gap: 0; }
+.lm-bars i.on { background: color-mix(in srgb, var(--ink) 62%, var(--card)); margin-block: -1px; }
+.lm-bars i.top { border-radius: 5px 5px 0 0; margin-top: .5rem; }
+@media (max-width: 899px) {
+  .lm-headrow, .lm-bars { display: none; }
+  .lm-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .lm-mini p { display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: .5rem; margin: 0; padding: .1rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .82rem; line-height: 1.5; }
+  .lm-mini b { font-size: .95rem; }
+  .lm-row { grid-template-columns: 6.9rem minmax(0, 1fr); }
+  .lm-row > * { padding: .2rem .5rem; }
+  .lm-osi { grid-row: 1 / span 3; padding: .4rem 0 .4rem .4rem; }
+  .lm-osi b { padding: .1rem .3rem; font-size: .75rem; }
+  .lm-five { display: flex; gap: .5rem; align-items: baseline; justify-content: flex-start; margin: .4rem .5rem 0; padding: .1rem .5rem; }
+  .lm-unit { gap: .1rem; }
+  .lm-packet i { font-size: .69rem; padding: .32rem 0; letter-spacing: -.03em; }
+  .lm-facts { grid-template-columns: 1fr; gap: 0; padding-bottom: .45rem; font-size: .84rem; line-height: 1.55; }
+  .lm-facts small { display: inline; color: var(--muted); margin-right: .35rem; }
+  .lm-facts .lm-device { display: block; }
+}
+
+.ov-svg { display: block; width: min(100%, 36rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.ov-t { font: 600 12.5px var(--sans); fill: var(--ink); }
+.ov-b { font-weight: 700; font-size: 13.5px; }
+.ov-s { font-weight: 500; font-size: 12.5px; }
+.ov-x { font-size: 22px; font-weight: 900; }
+.ov-t.bad { fill: var(--accent); }
+.ov-box { fill: var(--card); stroke: var(--muted); stroke-width: 1.3; }
+.ov-box.fill { fill: var(--ink); stroke: var(--ink); }
+.ov-t.fill { fill: #fff; }
+.ov-box.cipher { fill: #e9e5da; stroke-dasharray: 4 2; }
+.ov-box.ok { stroke: var(--accent3); stroke-width: 2; }
+.ov-line { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-linejoin: round; }
+.ov-line.r { stroke: var(--accent); }
+.ov-line.g { stroke: var(--accent3); }
+.ov-line.dashed { stroke-dasharray: 5 4; }
+.ov-head.n { fill: var(--accent2); }
+.ov-head.r { fill: var(--accent); }
+.ov-head.g { fill: var(--accent3); }
+.ov-key { --key: var(--accent2); }
+.ov-key.alice { --key: var(--accent3); }
+.ov-key.both { --key: var(--ink); }
+.seq-line.dashed { stroke-dasharray: 5 4; }
+.concept-chain.two-way li + li { margin-top: 1.5rem; }
+.concept-chain.two-way li + li::before { content: '↓ 簽發　　↑ 驗證'; top: -1.65rem; left: 0; right: 0; text-align: center; font-size: .85rem; }
+@media (min-width: 900px) { .lm-mini { display: none; } }
+@media (min-width: 700px) { .tool-mini { display: none; } }
+.lm-headrow .lm-bars b { grid-column: 1 / -1; }
+.ov-key path, .ov-key circle { fill: var(--card); stroke: var(--key); stroke-width: 2; }
+.ov-key.solid path, .ov-key.solid circle { fill: var(--key); }
+.ov-key.solid .hole { fill: var(--card); }
+.ov-layer { fill: color-mix(in srgb, var(--lay) 14%, var(--card)); stroke: var(--lay); }
+.ov-actor { fill: var(--card); stroke: var(--accent2); stroke-width: 2; }
+.ov-actor.bad { stroke: var(--accent); }
+.ov-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ov-title { margin: 0; padding: .3rem .7rem; border-radius: 5px; color: #fff; font-weight: 700; background: var(--accent2); }
+.ov-title.t-alice { background: var(--accent3); }
+.ov-legend { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; margin: .5rem 0 0; font-weight: 700; }
+.ov-sub { margin: .9rem 0 .35rem; font-weight: 700; }
+.envelopes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 36rem; margin: .5rem auto; text-align: center; }
+.envelope p { margin: 0 0 .2rem; font-weight: 700; }
+.envelope small, .envelope strong { display: block; line-height: 1.45; }
+.env-link, .env-net { border: 2px solid var(--lay); border-radius: 6px; padding: .3rem; background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.env-net { margin-top: .3rem; }
+.envelope em { display: block; font-style: normal; font-size: .82rem; line-height: 1.5; margin-top: .25rem; }
+.concept-figure .ov-chain, .concept-figure .goal-row, .concept-figure .bit-row, .concept-figure .subnet-row { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.ov-chain { grid-template-columns: repeat(6, 1fr); counter-reset: hop; }
+.ov-chain li { margin: 0; position: relative; counter-increment: hop; }
+.ov-chain a { display: block; height: 100%; padding: .45rem .55rem; border: 2px solid var(--lay); border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.ov-chain a:hover { background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.ov-chain strong { display: block; color: var(--lay); }
+.ov-chain strong::before { content: counter(hop) ' '; }
+.ov-chain span { font-size: .85rem; }
+.ov-chain li + li::before { content: '▸'; position: absolute; left: -.62rem; top: 50%; transform: translateY(-50%); font-size: .8rem; }
+.concept-figure .goal-row { grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); }
+.goal-row li { margin: 0; text-align: center; line-height: 1.5; }
+.goal-row :is(strong, span, small) { display: block; }
+.goal-row small { color: var(--muted); }
+.concept-figure .bit-row { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.bit-row li { margin: 0; text-align: center; font-weight: 700; font-size: .85rem; border: 1px solid var(--accent2); border-radius: 4px; padding: .25rem 0; background: var(--card); }
+.bit-row small { display: block; font-weight: 400; }
+.bit-row .borrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+.concept-figure .subnet-row { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.subnet-row li { margin: 0; text-align: center; background: var(--card); border: 2px solid var(--accent3); border-radius: 5px; padding: .35rem .2rem; line-height: 1.5; }
+.subnet-row :is(strong, span, small) { display: block; }
+.subnet-row strong { color: var(--accent); font-family: var(--mono); }
+
+.tool-map { display: grid; gap: .7rem; }
+.tool-row { margin: 0; padding: .6rem .8rem .8rem; border: 1px solid var(--card-border); border-radius: 8px; background: color-mix(in srgb, var(--lay) 6%, var(--card)); }
+.tool-row h6 { font: 700 1rem/1.5 var(--sans); color: var(--lay); margin-bottom: .4rem; }
+.tool-row h6 small { margin-left: .6rem; color: var(--muted); font-weight: 500; }
+.tool-line { display: grid; grid-template-columns: 1fr 9.5rem 1fr 9.5rem 1fr; align-items: stretch; }
+.tool-line.plain { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.tool-node { display: grid; align-content: center; text-align: center; padding: .55rem .6rem; border: 2px solid var(--lay); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.5; }
+.tool-node:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 12%, var(--card)); }
+.tool-node strong { color: var(--lay); font-size: 1.05rem; }
+.tool-node small { color: var(--muted); }
+.tool-node.goal { background: var(--lay); }
+.tool-node.goal :is(strong, small, span) { color: #fff; }
+.tool-gap { position: relative; margin: 0; padding: 0 .9rem 1.2rem .5rem; display: grid; align-content: center; text-align: center; font-size: .85rem; line-height: 1.45; }
+.tool-gap b { display: block; color: var(--lay); }
+.tool-gap::before { content: ''; position: absolute; left: 0; right: .8rem; bottom: .7rem; border-bottom: 2px solid var(--lay); }
+.tool-gap::after { content: ''; position: absolute; right: .2rem; bottom: calc(.7rem - .4rem + 1px); border: .4rem solid transparent; border-left: .7rem solid var(--lay); border-right: 0; }
+.map-place { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: .2rem 0 .8rem; text-decoration: none; font-size: .8rem; }
+.map-place ol { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.map-place li { margin: 0; padding: .05rem .5rem; border: 1px solid var(--card-border); border-radius: 3px; color: var(--muted); line-height: 1.6; }
+.map-place li.here { background: var(--lay); border-color: var(--lay); color: #fff; font-weight: 700; }
+details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size: .85rem; font-weight: 700; }
+@media (max-width: 699px) {
+  .tool-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .tool-mini p { margin: 0; padding: .3rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .88rem; }
+  .tool-mini b { margin-right: .7rem; }
+  .concept-pair .concept-stack li { min-height: 6.4rem; }
+  .ov-chain { grid-template-columns: 1fr; gap: .9rem !important; }
+  .ov-chain a { display: flex; gap: .7rem; align-items: baseline; }
+  .ov-chain strong { min-width: 4.2rem; }
+  .ov-chain li + li::before { content: '▾'; left: 1.2rem; top: -.85rem; transform: none; line-height: 1; }
+  .concept-figure .subnet-row { grid-template-columns: 1fr 1fr; }
+  .bit-row li { font-size: .75rem; }
+  .tool-line, .tool-line.plain { grid-template-columns: 1fr; gap: 0; }
+  .tool-line.plain { gap: .5rem; }
+  .tool-row h6 small { display: block; margin: 0; }
+  .tool-gap { padding: .3rem 0 .85rem 2.2rem; text-align: left; }
+  .tool-gap b { display: inline; margin-right: .4rem; }
+  .tool-gap::before { left: 1.05rem; right: auto; top: 0; bottom: .5rem; border-bottom: 0; border-left: 2px solid var(--lay); }
+  .tool-gap::after { left: .72rem; right: auto; bottom: 0; border: .4rem solid transparent; border-top: .6rem solid var(--lay); border-bottom: 0; }
+}
+.with-map.stop-cards { grid-template-columns: minmax(0, 1fr); }
+.step-figures .concept-figure { margin: .4rem 0 1rem; }
+@media (min-width: 900px) {
+  .step-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.6rem; align-items: start; }
+  .with-map .stop-card { padding: 1.3rem 1.5rem; }
+}
+@media (max-width: 599px) {
+  .mini .ov-s { font-size: 13px; }
+  .seq-text { font-size: 14px; }
+  .seq-name { font-size: 14px; }
+  .concept-svg:not(:has(.seq-life)) text { font-size: 14px; }
+  .concept-grid:has(th:nth-child(9)) { font-size: .72rem; }
+  .concept-grid:has(th:nth-child(9)) :is(th, td) { overflow-wrap: normal; padding-inline: 0; }
+}
+@media print {
+  .subject-map .concept-figure, .stop-card .concept-figure, .tool-row { break-inside: avoid; }
+  .subject-map *, .stop-card .concept-figure * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -927,6 +1106,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
+
 
 <section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">資料結構在回答一個問題：資料要怎麼擺，之後找得快、改得快？</p><p>先學兩種擺法，連續放（陣列）和用指標串起來（鏈結串列）。堆疊、佇列、樹、堆積、雜湊表和圖，都是用這兩種擺法加上規則做出來的。每學一種，都問它讓哪個動作變快、代價是什麼。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>看得懂 C 的函式、迴圈、陣列和指標，知道 $\log_2 8=3$。還要會讀 $O(\ )$：它只看資料變多時工作量怎麼長大。從頭掃一遍 $n$ 筆是 $O(n)$，每次砍掉一半是 $O(\log n)$，和 $n$ 無關是 $O(1)$。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>複雜度的表背了又忘</strong><span>不要整張背。每個動作都問「最倒楣要走幾步」，走幾步就是那一格的答案。</span></li><li><strong>樹旋轉完就不知道自己在哪</strong><span>每做一次旋轉就重畫一棵完整的樹，再檢查由左讀到右是不是仍由小到大。只用箭頭改原圖，很快就亂。</span></li><li><strong>同一組資料，答案卻和別人不同</strong><span>規則沒對齊。動筆前先抄下前提：索引從 0 還是 1 開始、最大還是最小堆積、刪除時拿哪個節點頂替、鄰居照什麼順序走。</span></li><li><strong>看懂虛擬碼，手一寫就漏</strong><span>用三筆資料逐行跑，把每個變數的值列成表。再試空的、只有一筆的情況，漏洞多半在那裡。</span></li><li><strong>和演算法重疊，不知道讀哪邊</strong><span>這一科練到「給一組資料，能一步一步跑出結果」。遞迴式怎麼解、演算法怎麼設計和證明、圖的最短路徑和最小生成樹，留給演算法。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／9 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-often" data-step="recur"><a href="#step-recur"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">遞迴</span></a></li><li class="metro-stop stop-often" data-step="list"><a href="#step-list"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">陣列串列</span></a></li><li class="metro-stop stop-must" data-step="stack"><a href="#step-stack"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">堆疊佇列</span></a></li><li class="metro-stop stop-often" data-step="tree"><a href="#step-tree"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">樹與搜尋樹</span></a></li><li class="metro-stop stop-must" data-step="heap"><a href="#step-heap"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">堆積</span></a></li><li class="metro-stop stop-must" data-step="sort"><a href="#step-sort"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">排序</span></a></li><li class="metro-stop stop-none" data-step="balance"><a href="#step-balance"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">平衡樹</span></a></li><li class="metro-stop stop-often" data-step="hash"><a href="#step-hash"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">雜湊表</span></a></li><li class="metro-stop stop-often" data-step="graph"><a href="#step-graph"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">圖的走訪</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-recur" data-step="recur"><header><span class="stop-no">第 1 步</span><h3>看懂函式呼叫自己</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.basic.recursion">遞迴與遞迴程式追蹤</a><span class="tier-chip tier-often">常考</span></li></ul><p>樹的走訪、合併排序、深度優先搜尋都寫成遞迴。先會追蹤一個小函式，後面就不必每次重新適應。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>遞迴（recursion）</dt><dd>函式在自己裡面又呼叫自己，每次處理小一點的問題</dd></div><div><dt>基底情況（base case）</dt><dd>小到可以直接回答、不再呼叫的情況，例如 0 的階乘直接回答 1</dd></div><div><dt>呼叫堆疊（call stack）</dt><dd>電腦記著「還有哪些函式沒做完」的地方，最晚呼叫的最先做完</dd></div><div><dt>河內塔（Tower of Hanoi）</dt><dd>把一疊圓盤搬到另一根柱子，一次搬一片，大的不能壓小的</dd></div><div><dt>阿克曼函數（Ackermann function）</dt><dd>參數裡面又有遞迴呼叫的函數，值長得極快，常拿來考追蹤</dd></div><div><dt>$\lfloor x\rfloor$</dt><dd>不超過 $x$ 的最大整數，例如 $\lfloor 2.7\rfloor=2$</dd></div></dl></div><dl class="step-details"><dt>讀到</dt><dd>怎麼找基底情況、印在呼叫前和呼叫後差在哪、河內塔為什麼是 $2^n-1$ 步。阿克曼函數不要硬展開，先求出 $A(1,n)$、$A(2,n)$ 的簡單式再往上代。</dd><dt>先跳過</dt><dd>尾遞迴最佳化、用交換產生排列、遞迴式的一般解法（留給演算法）。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.basic.recursion">概念卡 · 遞迴與遞迴程式追蹤</a><a class="practice-link is-q" href="ds.html#q-ds.basic.recursion-1">練這題 · 中興 112</a><a class="practice-link is-q" href="ds.html#q-ds.basic.recursion-2">練這題 · 中山 109</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:recur"><span><strong>過關條件</strong>函式 <code>f(n)</code> 遇到 <code>n</code> 等於 0 就直接返回，否則依序做三件事：印 <code>n</code>、呼叫 <code>f(n-1)</code>、再印一次 <code>n</code>。手追 <code>f(3)</code>，印出 3 2 1 1 2 3。再用 $T(n)=2T(n-1)+1$、$T(0)=0$ 算四片河內塔，得到 15 步。</span></label></article><article class="info-card stop-card" id="step-list" data-step="list"><header><span class="stop-no">第 2 步</span><h3>陣列與鏈結串列</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.linear.linkedlist">鏈結串列</a><span class="tier-chip tier-often">常考</span></li><li><a href="#ds.basic.array">陣列、多維陣列定址、稀疏矩陣</a></li></ul><p>這兩種是所有結構的零件。陣列找第幾個很快，插隊很慢；鏈結串列找第幾個很慢，已經站在要插的位置時，插隊很快。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>節點（node）</dt><dd>一小包資料，加上指向別的節點的指標</dd></div><div><dt><code>p-&gt;next</code></dt><dd>節點 <code>p</code> 裡記的「下一個節點在哪」；<code>NULL</code> 表示後面沒有了</dd></div><div><dt><code>head</code>、<code>tail</code></dt><dd>指向第一個和最後一個節點的指標</dd></div><div><dt>前驅、後繼</dt><dd>某個節點的前一個和後一個</dd></div><div><dt>虛擬頭節點（dummy node）</dt><dd>放在最前面的假節點，不存資料，讓「第一筆」不必特別處理</dd></div><div><dt>二分搜尋（binary search）</dt><dd>資料排好時先看正中間，每次丟掉不可能的一半</dd></div><div><dt>$\Omega(n)$</dt><dd>至少要 $n$ 這個量級的工作，和「至多」的 $O(n)$ 方向相反</dd></div><div><dt>列優先（row-major）</dt><dd>二維陣列一整列放完再放下一列，C 用這種</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>C 的結構（struct）和指標。<code>-&gt;</code> 看不懂的話，先讀程式設計的指標那張卡。</dd><dt>讀到</dt><dd>插入、刪除各要改哪幾個指標；反轉串列的三個指標；合併兩條排好的串列；為什麼排好的串列還是不能 $O(\log n)$ 搜尋。二維陣列列優先的位址＝起點＋（列號 × 每列幾個＋行號）× 每個元素的大小，列號和行號都從 0 算。</dd><dt>先跳過</dt><dd>侵入式串列、快慢指標找環、稀疏矩陣。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.linear.linkedlist">概念卡 · 鏈結串列</a><a class="practice-link" href="prog.html#prog.memory.pointers">考點 · 指標與參考</a><a class="practice-link is-q" href="ds.html#q-ds.linear.linkedlist-2">練這題 · 臺師大 114</a><a class="practice-link is-q" href="ds.html#q-ds.linear.linkedlist-1">練這題 · 政大 110</a><a class="practice-link" href="ds.html#ds.basic.array">考點 · 陣列、多維陣列定址、稀疏矩陣</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:list"><span><strong>過關條件</strong>在白紙上反轉 1→2→3，每圈都寫下 <code>prev</code> 和 <code>curr</code>。第二圈做完時 <code>prev</code> 指著 2、<code>curr</code> 指著 3，最後得到 3→2→1。再算位址：3 列 4 行的整數陣列從位址 1000 開始，每個 4 位元組，列優先時 <code>A[2][1]</code> 在 1036。</span></label></article><article class="info-card stop-card" id="step-stack" data-step="stack"><header><span class="stop-no">第 3 步</span><h3>堆疊與佇列</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.linear.stack">堆疊與運算式轉換</a><span class="tier-chip tier-must">必考</span></li><li><a href="#ds.linear.queue">佇列、環狀佇列、雙端佇列</a></li></ul><p>兩者只差在誰先出來。後面的深度優先搜尋用堆疊，層序走訪和廣度優先搜尋用佇列。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>堆疊（stack）</dt><dd>只能在同一端放和拿，最晚放的最先出來，像一疊盤子</dd></div><div><dt>佇列（queue）</dt><dd>一端放、另一端拿，先來的先出去，像排隊</dd></div><div><dt><code>push</code>、<code>pop</code></dt><dd>放進堆疊頂端、從頂端拿走</dd></div><div><dt>運算元、運算子</dt><dd>被算的數，和加減乘除這些符號</dd></div><div><dt>中序式、後序式</dt><dd>運算子寫在兩數中間，如 <code>2 + 3</code>；寫在兩數後面，如 <code>2 3 +</code></dd></div><div><dt>左結合</dt><dd>同級的運算子從左邊先算，例如 <code>9 - 2 - 3</code> 先算 <code>9 - 2</code></dd></div><div><dt>環狀佇列（circular queue）</dt><dd>陣列走到底就繞回 0 號格，前面空出來的位置能再用</dd></div><div><dt>卡塔蘭數（Catalan number）</dt><dd>1, 2, 5, 14 這串數，算 1、2、3、4 筆依序進堆疊、中途可以隨時拿出時，有幾種輸出順序</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的陣列。</dd><dt>讀到</dt><dd>中序轉後序的逐步追蹤、用堆疊算後序式、怎麼判斷某個輸出順序做不做得到。環狀佇列有多種寫法，先會這一種：<code>front</code> 是最前面那筆，<code>rear</code> 是下一個空格，兩者相等是空的；<code>rear</code> 的下一格就是 <code>front</code> 時算滿，因此永遠留一格不用。</dd><dt>先跳過</dt><dd>前序式的轉換、雙端佇列、卡塔蘭數公式的證明。先把 14 種拿來驗算就好。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.linear.stack">概念卡 · 堆疊與運算式轉換</a><a class="practice-link is-q" href="ds.html#q-ds.linear.stack-2">練這題 · 臺師大 109</a><a class="practice-link is-q" href="ds.html#q-ds.linear.stack-1">練這題 · 中山 111</a><a class="practice-link" href="ds.html#ds.linear.queue">考點 · 佇列、環狀佇列、雙端佇列</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:stack"><span><strong>過關條件</strong>把 <code>9 - 2 * 3 + 4</code> 轉成後序式 <code>9 2 3 * - 4 +</code>，再用堆疊算出 7。接著用長度 5 的環狀佇列，兩個指標都從 0 開始，照「讀到」的寫法放 4 筆、拿 2 筆、再放 1 筆：<code>front</code> 是 2，<code>rear</code> 是 0，裡面有 3 筆。</span></label></article><article class="info-card stop-card" id="step-tree" data-step="tree"><header><span class="stop-no">第 4 步</span><h3>二元樹與搜尋樹</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.tree.binary">二元樹性質、走訪、由走訪序列重建</a><span class="tier-chip tier-often">常考</span></li><li><a href="#ds.tree.bst">二元搜尋樹</a><span class="tier-chip tier-often">常考</span></li></ul><p>樹是這一科的中心。先把走訪練熟，再加上「左小右大」這條規則，就成了搜尋樹。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>根（root）、葉（leaf）</dt><dd>最上面的節點；底下沒有子節點的節點</dd></div><div><dt>二元樹（binary tree）</dt><dd>每個節點最多兩個子節點，而且分左右</dd></div><div><dt>前序、中序、後序走訪</dt><dd>差在什麼時候讀根：最先、左右之間、最後</dd></div><div><dt>層序走訪（level-order）</dt><dd>從上到下一層一層讀，每層由左到右</dd></div><div><dt>二元搜尋樹（BST）</dt><dd>左邊整棵都比我小，右邊整棵都比我大</dd></div><div><dt>中序後繼（successor）</dt><dd>由小到大排好後，緊接在某個值後面的那個值</dd></div><div><dt>鍵值（key）</dt><dd>用來比大小、找資料的那個值</dd></div><div><dt>樹高（height）</dt><dd>從根到最遠的葉有幾層；有些題目改數邊，會少 1</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的遞迴，第 3 步的佇列（層序走訪會用到）。</dd><dt>讀到</dt><dd>四種走訪；由中序加前序（或後序）重建一棵節點名稱都不同的樹；搜尋樹的插入和三種刪除情況。北科 110 那題問怎麼傳一棵樹，寫完自己檢查：只有一個子節點時，對方分得出它在左邊還是右邊嗎？</dd><dt>先跳過</dt><dd>引線二元樹、一般樹轉二元樹、查第 k 小、數有幾種樹形。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.tree.binary">概念卡 · 二元樹性質、走訪、由走訪序列重建</a><a class="practice-link is-q" href="ds.html#q-ds.tree.binary-1">練這題 · 中山 115</a><a class="practice-link is-q" href="ds.html#q-ds.tree.binary-2">練這題 · 北科 110</a><a class="practice-link" href="ds.html#ds.tree.bst">概念卡 · 二元搜尋樹</a><a class="practice-link is-q" href="ds.html#q-ds.tree.bst-1">練這題 · 政大 115</a><a class="practice-link is-q" href="ds.html#q-ds.tree.bst-2">練這題 · 中興 114</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:tree"><span><strong>過關條件</strong>前序是 <code>ABDECF</code>，中序是 <code>DBEAFC</code>，畫出樹並寫出後序 <code>DEBFCA</code>。再把 5、3、8、1、4、7、9 依序插入空的搜尋樹，刪掉 5，用中序後繼頂替，新的前序是 7 3 1 4 8 9。</span></label></article><article class="info-card stop-card" id="step-heap" data-step="heap"><header><span class="stop-no">第 5 步</span><h3>堆積</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.tree.heap">堆積與優先佇列</a><span class="tier-chip tier-must">必考</span></li></ul><p>只想一直拿最大（或最小）的那筆，不需要全部排好。堆積只保證父子之間的大小，所以維護起來便宜。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>堆積（heap）</dt><dd>每層由左到右填滿、父節點都不小於子節點的二元樹（最大堆積），最小堆積相反；和記憶體的 heap 只是同名</dd></div><div><dt>完全二元樹（complete binary tree）</dt><dd>上面各層全滿，最後一層從左邊排起、中間不留洞</dd></div><div><dt>優先佇列（priority queue）</dt><dd>每次拿走最優先的一筆，不管誰先來</dd></div><div><dt>上浮（percolate up）</dt><dd>新資料放最後面，比父節點大就往上換</dd></div><div><dt>下沉（heapify）</dt><dd>比子節點小就和較大的子節點交換，一直往下</dd></div><div><dt>$\lceil x\rceil$</dt><dd>不小於 $x$ 的最小整數，例如 $\lceil 2.25\rceil=3$</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 4 步的二元樹，第 2 步的陣列。</dd><dt>讀到</dt><dd>陣列索引怎麼對應父子、插入和刪除、由下而上建堆為什麼只要 $O(n)$。再學用兩個堆積守住一條分界線：較大的那群放最小堆積，較小的那群放最大堆積，兩個堆頂就是分界兩側。臺師大 115 那題從大的數起，所以最小堆積裝前 $\lceil n/4\rceil$ 大；卡片速查寫的是從小的數起，方向相反。</dd><dt>先跳過</dt><dd>左偏樹、二項式堆積、費氏堆積、最小最大堆積。二元堆積熟了再補。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.tree.heap">概念卡 · 堆積與優先佇列</a><a class="practice-link is-q" href="ds.html#q-ds.tree.heap-2">練這題 · 中山 111</a><a class="practice-link is-q" href="ds.html#q-ds.tree.heap-1">練這題 · 臺師大 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:heap"><span><strong>過關條件</strong>不看卡片，把 <code>[2, 6, 4, 9, 5]</code> 由下而上建成最大堆積，得到 <code>[9, 6, 4, 2, 5]</code>；刪掉堆頂後是 <code>[6, 5, 4, 2]</code>。再拿 <code>[1, 2, 3]</code> 建最大堆積：由下而上得到 <code>[3, 2, 1]</code>，逐一插入得到 <code>[3, 1, 2]</code>，說得出為什麼不同。（一個讓每個父節點往下沉，一個讓新資料從尾端往上浮。）</span></label></article><article class="info-card stop-card" id="step-sort" data-step="sort"><header><span class="stop-no">第 6 步</span><h3>排序</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.sort.compare">比較式排序</a><span class="tier-chip tier-must">必考</span></li></ul><p>這裡練到能寫出每一回合後的陣列，並說出適合用在哪裡。合併和快速排序的時間怎麼推導，留給演算法的分治與遞迴式。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>回合（pass）</dt><dd>把還沒排好的部分從頭到尾處理一遍</dd></div><div><dt>穩定（stable）</dt><dd>值相同的兩筆，排完後先後順序不變</dd></div><div><dt>原地（in-place）</dt><dd>除了原本的陣列，只多用固定幾個變數</dd></div><div><dt>逆序對（inversion）</dt><dd>左邊比右邊大的一對位置，越少代表越接近排好</dd></div><div><dt>基準值（pivot）</dt><dd>快速排序挑出來的一個數，其他數和它比，分到兩邊</dd></div><div><dt>雙指標（two pointers）</dt><dd>兩個位置記號各走一條已排好的序列，每次處理較小的那筆，並前進那一邊；相等時，合併要先放左邊那筆、兩筆都留下，求交集才兩邊一起前進</dd></div><div><dt>對稱差（symmetric difference）</dt><dd>只出現在其中一個集合的元素</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的遞迴（合併和快速排序），第 5 步的堆積（堆積排序）。</dd><dt>讀到</dt><dd>插入、選擇、泡沫、合併、快速、堆積六種排序各自怎麼動；最壞時間、額外空間、穩不穩定。用雙指標一次掃完兩條排好的序列，合併、交集和對稱差都是這一招。</dd><dt>先跳過</dt><dd>Shell 排序的間隔、比較次數下界的證明、Hoare 分割、計數與基數排序。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.sort.compare">概念卡 · 比較式排序</a><a class="practice-link is-q" href="ds.html#q-ds.sort.compare-1">練這題 · 中興 114</a><a class="practice-link is-q" href="ds.html#q-ds.sort.compare-2">練這題 · 北科 113</a><a class="practice-link" href="algo.html#algo.dc.divide">考點 · 分治法</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:sort"><span><strong>過關條件</strong>把 <code>[5, 2, 4, 1, 3]</code> 由小到大排，寫出做完兩回合的結果：插入排序（從第二個數開始插）是 <code>[2, 4, 5, 1, 3]</code>；選擇排序（每次選最小、和未排區的第一個交換）是 <code>[1, 2, 4, 5, 3]</code>；泡沫排序（由左往右）是 <code>[2, 1, 3, 4, 5]</code>。再說出合併時相等先放左邊，為什麼這樣就穩定，仍常有人改用堆積排序。（堆積排序最壞同樣是 $O(n\log n)$，但不必多開一個陣列。）</span></label></article><article class="info-card stop-card" id="step-balance" data-step="balance"><header><span class="stop-no">第 7 步</span><h3>平衡搜尋樹</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.tree.avl">AVL 樹</a></li><li><a href="#ds.tree.redblack">紅黑樹</a></li></ul><p>搜尋樹照順序插入會歪成一條線，找資料就變慢。這一步學兩種把樹扳正的規則。先把 AVL 練熟，再學紅黑樹，兩套規則不要同時開始。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>黑高（black-height）</dt><dd>往下走到空位置經過幾個黑節點，不算自己，算最底下的空位置；每條路都要相同</dd></div><div><dt>平衡因子（balance factor）</dt><dd>左子樹高度減右子樹高度</dd></div><div><dt>AVL 樹</dt><dd>每個節點的平衡因子只能是 -1、0、1 的搜尋樹</dd></div><div><dt>旋轉（rotation）</dt><dd>把子節點拉上來當父節點，左小右大的順序不變</dd></div><div><dt>LL、RR、LR、RL</dt><dd>從失衡節點往新節點走的前兩步方向，例如 LR 是先左再右</dd></div><div><dt>紅黑樹（red-black tree）</dt><dd>每個節點塗紅或黑，用顏色規則防止某一邊太長</dd></div><div><dt>叔父（uncle）</dt><dd>父節點的兄弟；沒有的話當成黑色</dd></div><div><dt>NIL</dt><dd>空的子節點位置，一律算黑色</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 4 步的搜尋樹插入和層序走訪。</dd><dt>讀到</dt><dd>AVL 找最低的失衡節點，再依四種型態旋轉；1、2、3、4 層的 AVL 樹最少有 1、2、4、7 個節點，每項是前兩項相加再加 1。紅黑樹的五條性質；新節點先塗紅，父節點也是紅的時候看叔父：叔父紅就改色往上查，叔父黑就旋轉加改色。</dd><dt>先跳過</dt><dd>兩種樹刪除後怎麼修、紅黑樹和 2-3-4 樹的對應、B 樹。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.tree.avl">概念卡 · AVL 樹</a><a class="practice-link is-q" href="ds.html#q-ds.tree.avl-2">練這題 · 中山 110</a><a class="practice-link" href="ds.html#ds.tree.redblack">概念卡 · 紅黑樹</a><a class="practice-link is-q" href="ds.html#q-ds.tree.redblack-2">練這題 · 中正 114</a><a class="practice-link is-q" href="ds.html#q-ds.tree.redblack-1">練這題 · 中央 115</a><a class="practice-link is-q" href="ds.html#q-ds.tree.avl-1">練這題 · 中正 109</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:balance"><span><strong>過關條件</strong>把 1 到 7 依序插入兩棵空樹。AVL 的層序是 4 2 6 1 3 5 7，共 3 層。紅黑樹的層序是 2 1 4 3 6 5 7，共 4 層，紅色的是 4、5、7。</span></label></article><article class="info-card stop-card" id="step-hash" data-step="hash"><header><span class="stop-no">第 8 步</span><h3>雜湊表</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.hash.open_addressing">開放定址</a><span class="tier-chip tier-often">常考</span></li><li><a href="#ds.hash.hashing">雜湊共通原理</a></li><li><a href="#ds.hash.chaining">鏈結法</a></li></ul><p>前面都靠比大小找資料，雜湊表改用算的：把鍵值算成格子編號，直接去那一格。這步和樹無關，卡在平衡樹時可以先來。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>雜湊函數（hash function）</dt><dd>把鍵值換成格子編號的算式，例如除以 7 取餘數</dd></div><div><dt>槽位（slot）</dt><dd>表裡的一格，編號通常從 0 開始</dd></div><div><dt>碰撞（collision）</dt><dd>兩個鍵值算到同一格</dd></div><div><dt>探查（probe）</dt><dd>看一格是不是空的或是不是要找的；每看一格算一次</dd></div><div><dt>負載因子（load factor）</dt><dd>鍵值個數除以格數，越大越擠</dd></div><div><dt>墓碑（tombstone）</dt><dd>刪除後留下的記號，表示「這格曾經有人，請繼續往後找」</dd></div><div><dt>$a \bmod m$</dt><dd>$a$ 除以 $m$ 的餘數，例如 $17\bmod 7=3$</dd></div><div><dt>互質</dt><dd>兩數的最大公因數是 1</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的陣列和鏈結串列，會算餘數。</dd><dt>讀到</dt><dd>碰撞有兩條路。鏈結法（chaining）在每格掛一條串列，同格的都串進去；開放定址（open addressing）改找表內別的空格。後者要會線性探查（往後一格一格找）、平方探查（找離起點 1、4、9 格的位置）、雙重雜湊（用第二個算式決定每次跳幾格）。跳的格數和表長互質，才走得遍整張表；政大 115 那題有些步長不互質，只是剛好都找得到空格。表太擠時換一張更大的，每筆都要重算位置。</dd><dt>先跳過</dt><dd>平均探查次數的公式、通用雜湊、不用墓碑的補洞搬移。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.hash.open_addressing">概念卡 · 開放定址</a><a class="practice-link is-q" href="ds.html#q-ds.hash.open_addressing-2">練這題 · 北科 114</a><a class="practice-link is-q" href="ds.html#q-ds.hash.open_addressing-1">練這題 · 政大 115</a><a class="practice-link" href="ds.html#ds.hash.hashing">考點 · 雜湊共通原理</a><a class="practice-link" href="ds.html#ds.hash.chaining">考點 · 鏈結法</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:hash"><span><strong>過關條件</strong>表長 7，位置是鍵值除以 7 的餘數，碰撞就往後一格一格找。依序插入 10、17、3、5，它們落在 3、4、5、6 號格。用墓碑刪掉 17，再找 3，要看 3 格才找到。說出刪除時直接清空會怎樣。（找到 4 號格就以為沒有 3 而停下。）</span></label></article><article class="info-card stop-card" id="step-graph" data-step="graph"><header><span class="stop-no">第 9 步</span><h3>收尾：圖的走訪</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#ds.graph.traversal">BFS、DFS、連通元件</a><span class="tier-chip tier-often">常考</span></li><li><a href="#ds.graph.repr">圖的表示</a></li></ul><p>樹往下走不會繞回來，圖會，所以要記住誰走過了。這裡學會兩種走法；拓樸排序、最短路徑、最小生成樹都建在它們上面，留給演算法。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>頂點（vertex）、邊（edge）</dt><dd>圖上的點，和連接兩點的線</dd></div><div><dt>有向、無向</dt><dd>邊有沒有規定只能單向走</dd></div><div><dt>相鄰矩陣（adjacency matrix）</dt><dd>用表格記兩點有沒有邊，有就填 1</dd></div><div><dt>相鄰串列（adjacency list）</dt><dd>每個點各記一條清單，列出它的鄰居</dd></div><div><dt>BFS</dt><dd>廣度優先搜尋，先走完近的再走遠的，用佇列</dd></div><div><dt>DFS</dt><dd>深度優先搜尋，一路往下走到底再退回來，用遞迴或堆疊</dd></div><div><dt>連通元件（connected component）</dt><dd>無向圖裡彼此走得到、而且不能再加點的一整群</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的遞迴、第 3 步的堆疊與佇列、第 4 步的樹。讀完第 4 步就能先來。</dd><dt>讀到</dt><dd>兩種表示法各佔多少空間（矩陣是頂點數的平方，串列是頂點數加邊數）；BFS 放進佇列時就記走過；用堆疊寫 DFS 時，這裡採用拿出來才記走過的寫法；怎麼數連通元件。</dd><dt>先跳過</dt><dd>有向圖 DFS 的四種邊、關節點、強連通元件。</dd></dl><div class="practice-links"><a class="practice-link" href="ds.html#ds.graph.traversal">概念卡 · BFS、DFS、連通元件</a><a class="practice-link is-q" href="ds.html#q-ds.graph.traversal-1">練這題 · 中央 106</a><a class="practice-link is-q" href="ds.html#q-ds.graph.traversal-2">練這題 · 政大 111</a><a class="practice-link" href="ds.html#ds.graph.repr">考點 · 圖的表示</a><a class="practice-link" href="algo.html#algo.graph.traversal">考點 · BFS／DFS 應用</a></div><label class="stop-check"><input type="checkbox" data-step-key="ds:graph"><span><strong>過關條件</strong>無向圖有 A 到 G 七個點，邊是 AB、AC、BD、CD、DE、FG。從 A 出發，鄰居照字母順序走：BFS 是 A B C D E，DFS 是 A B D C E，A 到 E 最少走 3 條邊。全圖有 2 個連通元件，最少補 1 條邊就能連起來。</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>照出現率先攻排序和堆積</strong><span>堆積要先懂二元樹，合併和快速排序要先會遞迴。照步驟走，到第 5、6 步會輕鬆很多。</span></li><li><strong>只讀程式碼，不畫圖</strong><span>指標和樹都要畫。每執行一行就改一次圖，斷掉的箭頭會自己跑出來。</span></li><li><strong>把 AVL 和紅黑樹的旋轉分開死背</strong><span>旋轉只有左旋和右旋兩個動作，兩種樹共用。差別在什麼時候轉、要不要改色。</span></li><li><strong>背每種結構的優缺點</strong><span>拿同一組資料放進陣列、搜尋樹、堆積和雜湊表，各做一次「找某個值」和「找最大值」，差別就看得見。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>78 考次。必考 3 項占配分 34.8%，常考 6 項占 39.8%。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率 %</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>比較式排序與穩定性</td><td>69.2</td><td>背各法的複雜度與穩定性；手算快速排序的分割</td></tr><tr><td>必考</td><td>堆積與優先佇列</td><td>59.0</td><td>手算建堆、插入、刪除</td></tr><tr><td>必考</td><td>堆疊與運算式轉換</td><td>50.0</td><td>中序、前序、後序互轉</td></tr><tr><td>常考</td><td>二元樹性質、走訪與重建</td><td>44.9</td><td>由兩種走訪序列重建</td></tr><tr><td>常考</td><td>二元搜尋樹</td><td>39.7</td><td>連續插入、刪除後畫出樹形</td></tr><tr><td>常考</td><td>鏈結串列操作</td><td>37.2</td><td>以指標寫插入、刪除、反轉</td></tr><tr><td>常考</td><td>遞迴程式追蹤</td><td>35.9</td><td>追蹤遞迴呼叫的輸出與呼叫次數</td></tr><tr><td>常考</td><td>開放定址雜湊</td><td>33.3</td><td>三種探查法填表</td></tr><tr><td>常考</td><td>圖的走訪與連通元件</td><td>29.5</td><td>寫出廣度優先、深度優先的走訪序列</td></tr></tbody></table></div></div></details>

@@ -824,6 +824,8 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .step-details { margin: 0 0 .5rem; font-size: .95rem; }
 .step-details dt { font-weight: 700; color: var(--accent2); font-size: .85rem; }
 .step-details dd { margin: 0 0 .5rem; }
+.step-details ul { margin: .1rem 0 0; padding-left: 1.2rem; }
+.step-details li { margin: .15rem 0; }
 .plain-intro { background: var(--paper); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
 .plain-intro .markdown > :last-child { margin-bottom: 0; }
 .plain-label { font-weight: 700; color: var(--accent3); font-size: .85rem; margin: 0 0 .2rem; }
@@ -889,6 +891,183 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
 .who-table td, .who-table td small { white-space: nowrap; }
 .who-table th[scope="row"] { min-width: 9.5rem; }
+
+/* 全局圖 */
+.subject-map .concept-figure, .stop-card .concept-figure { max-width: none; }
+.subject-map .concept-figure { background: var(--card); }
+.subject-map .concept-figure > h5 { font-size: 1.15rem; }
+:is(.lay-app, .t-out) { --lay: #c0392b; }
+.lay-trans { --lay: #a35c00; }
+:is(.lay-net, .t-intact) { --lay: #1a6b4a; }
+:is(.lay-link, .t-secret) { --lay: #2c3e7a; }
+.lay-phys { --lay: #635e54; }
+.t-trust { --lay: #a35c00; }
+.lm-flow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+.layer-map { border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.lm-row { display: grid; grid-template-columns: 10.6rem 6.6rem minmax(17rem, 1.4fr) minmax(15rem, 1.2fr) 11rem; align-items: stretch; color: var(--ink); text-decoration: none; }
+.lm-row + .lm-row { border-top: 1px solid var(--card-border); }
+.lm-row > * { padding: .5rem .6rem; min-width: 0; }
+a.lm-row:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 9%, var(--card)); }
+.lm-headrow { align-items: end; background: var(--paper); font-weight: 700; font-size: .82rem; color: var(--muted); }
+.lm-osi { display: grid; gap: 3px; align-content: stretch; padding-right: 0; }
+.lm-osi b { display: flex; align-items: center; padding: .15rem .5rem; border: 1px solid var(--lay); border-radius: 4px; font-size: .82rem; background: color-mix(in srgb, var(--lay) 8%, var(--card)); }
+.lm-five { display: grid; align-content: center; justify-items: center; background: var(--lay); color: #fff; margin: .5rem .3rem; border-radius: 5px; }
+.lm-headrow .lm-five { background: none; }
+.lm-five strong { font-size: 1.05rem; }
+.lm-unit { display: grid; align-content: center; gap: .25rem; }
+.lm-packet { display: grid; grid-template-columns: 1.35fr .75fr .8fr 1.7fr 1fr; gap: 2px; }
+.lm-packet i { font: 700 .75rem/1 var(--sans); text-align: center; padding: .42rem 0; border-radius: 3px; white-space: nowrap; }
+.lm-packet i[class] { background: var(--lay); color: #fff; }
+.lm-bits { font: 700 .9rem/1.6 var(--mono); color: var(--lay); }
+.lm-facts { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .2rem .6rem; }
+.lm-facts small { display: none; }
+.lm-facts .lm-device { display: none; }
+.lm-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; padding-block: 0; text-align: center; }
+.lm-headrow .lm-facts { align-items: end; }
+.lm-headrow .lm-bars { padding-block: .5rem; font-size: .75rem; gap: 0; }
+.lm-bars i.on { background: color-mix(in srgb, var(--ink) 62%, var(--card)); margin-block: -1px; }
+.lm-bars i.top { border-radius: 5px 5px 0 0; margin-top: .5rem; }
+@media (max-width: 899px) {
+  .lm-headrow, .lm-bars { display: none; }
+  .lm-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .lm-mini p { display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: .5rem; margin: 0; padding: .1rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .82rem; line-height: 1.5; }
+  .lm-mini b { font-size: .95rem; }
+  .lm-row { grid-template-columns: 6.9rem minmax(0, 1fr); }
+  .lm-row > * { padding: .2rem .5rem; }
+  .lm-osi { grid-row: 1 / span 3; padding: .4rem 0 .4rem .4rem; }
+  .lm-osi b { padding: .1rem .3rem; font-size: .75rem; }
+  .lm-five { display: flex; gap: .5rem; align-items: baseline; justify-content: flex-start; margin: .4rem .5rem 0; padding: .1rem .5rem; }
+  .lm-unit { gap: .1rem; }
+  .lm-packet i { font-size: .69rem; padding: .32rem 0; letter-spacing: -.03em; }
+  .lm-facts { grid-template-columns: 1fr; gap: 0; padding-bottom: .45rem; font-size: .84rem; line-height: 1.55; }
+  .lm-facts small { display: inline; color: var(--muted); margin-right: .35rem; }
+  .lm-facts .lm-device { display: block; }
+}
+
+.ov-svg { display: block; width: min(100%, 36rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.ov-t { font: 600 12.5px var(--sans); fill: var(--ink); }
+.ov-b { font-weight: 700; font-size: 13.5px; }
+.ov-s { font-weight: 500; font-size: 12.5px; }
+.ov-x { font-size: 22px; font-weight: 900; }
+.ov-t.bad { fill: var(--accent); }
+.ov-box { fill: var(--card); stroke: var(--muted); stroke-width: 1.3; }
+.ov-box.fill { fill: var(--ink); stroke: var(--ink); }
+.ov-t.fill { fill: #fff; }
+.ov-box.cipher { fill: #e9e5da; stroke-dasharray: 4 2; }
+.ov-box.ok { stroke: var(--accent3); stroke-width: 2; }
+.ov-line { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-linejoin: round; }
+.ov-line.r { stroke: var(--accent); }
+.ov-line.g { stroke: var(--accent3); }
+.ov-line.dashed { stroke-dasharray: 5 4; }
+.ov-head.n { fill: var(--accent2); }
+.ov-head.r { fill: var(--accent); }
+.ov-head.g { fill: var(--accent3); }
+.ov-key { --key: var(--accent2); }
+.ov-key.alice { --key: var(--accent3); }
+.ov-key.both { --key: var(--ink); }
+.seq-line.dashed { stroke-dasharray: 5 4; }
+.concept-chain.two-way li + li { margin-top: 1.5rem; }
+.concept-chain.two-way li + li::before { content: '↓ 簽發　　↑ 驗證'; top: -1.65rem; left: 0; right: 0; text-align: center; font-size: .85rem; }
+@media (min-width: 900px) { .lm-mini { display: none; } }
+@media (min-width: 700px) { .tool-mini { display: none; } }
+.lm-headrow .lm-bars b { grid-column: 1 / -1; }
+.ov-key path, .ov-key circle { fill: var(--card); stroke: var(--key); stroke-width: 2; }
+.ov-key.solid path, .ov-key.solid circle { fill: var(--key); }
+.ov-key.solid .hole { fill: var(--card); }
+.ov-layer { fill: color-mix(in srgb, var(--lay) 14%, var(--card)); stroke: var(--lay); }
+.ov-actor { fill: var(--card); stroke: var(--accent2); stroke-width: 2; }
+.ov-actor.bad { stroke: var(--accent); }
+.ov-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ov-title { margin: 0; padding: .3rem .7rem; border-radius: 5px; color: #fff; font-weight: 700; background: var(--accent2); }
+.ov-title.t-alice { background: var(--accent3); }
+.ov-legend { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; margin: .5rem 0 0; font-weight: 700; }
+.ov-sub { margin: .9rem 0 .35rem; font-weight: 700; }
+.envelopes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 36rem; margin: .5rem auto; text-align: center; }
+.envelope p { margin: 0 0 .2rem; font-weight: 700; }
+.envelope small, .envelope strong { display: block; line-height: 1.45; }
+.env-link, .env-net { border: 2px solid var(--lay); border-radius: 6px; padding: .3rem; background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.env-net { margin-top: .3rem; }
+.envelope em { display: block; font-style: normal; font-size: .82rem; line-height: 1.5; margin-top: .25rem; }
+.concept-figure .ov-chain, .concept-figure .goal-row, .concept-figure .bit-row, .concept-figure .subnet-row { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.ov-chain { grid-template-columns: repeat(6, 1fr); counter-reset: hop; }
+.ov-chain li { margin: 0; position: relative; counter-increment: hop; }
+.ov-chain a { display: block; height: 100%; padding: .45rem .55rem; border: 2px solid var(--lay); border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.ov-chain a:hover { background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.ov-chain strong { display: block; color: var(--lay); }
+.ov-chain strong::before { content: counter(hop) ' '; }
+.ov-chain span { font-size: .85rem; }
+.ov-chain li + li::before { content: '▸'; position: absolute; left: -.62rem; top: 50%; transform: translateY(-50%); font-size: .8rem; }
+.concept-figure .goal-row { grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); }
+.goal-row li { margin: 0; text-align: center; line-height: 1.5; }
+.goal-row :is(strong, span, small) { display: block; }
+.goal-row small { color: var(--muted); }
+.concept-figure .bit-row { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.bit-row li { margin: 0; text-align: center; font-weight: 700; font-size: .85rem; border: 1px solid var(--accent2); border-radius: 4px; padding: .25rem 0; background: var(--card); }
+.bit-row small { display: block; font-weight: 400; }
+.bit-row .borrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+.concept-figure .subnet-row { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.subnet-row li { margin: 0; text-align: center; background: var(--card); border: 2px solid var(--accent3); border-radius: 5px; padding: .35rem .2rem; line-height: 1.5; }
+.subnet-row :is(strong, span, small) { display: block; }
+.subnet-row strong { color: var(--accent); font-family: var(--mono); }
+
+.tool-map { display: grid; gap: .7rem; }
+.tool-row { margin: 0; padding: .6rem .8rem .8rem; border: 1px solid var(--card-border); border-radius: 8px; background: color-mix(in srgb, var(--lay) 6%, var(--card)); }
+.tool-row h6 { font: 700 1rem/1.5 var(--sans); color: var(--lay); margin-bottom: .4rem; }
+.tool-row h6 small { margin-left: .6rem; color: var(--muted); font-weight: 500; }
+.tool-line { display: grid; grid-template-columns: 1fr 9.5rem 1fr 9.5rem 1fr; align-items: stretch; }
+.tool-line.plain { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.tool-node { display: grid; align-content: center; text-align: center; padding: .55rem .6rem; border: 2px solid var(--lay); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.5; }
+.tool-node:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 12%, var(--card)); }
+.tool-node strong { color: var(--lay); font-size: 1.05rem; }
+.tool-node small { color: var(--muted); }
+.tool-node.goal { background: var(--lay); }
+.tool-node.goal :is(strong, small, span) { color: #fff; }
+.tool-gap { position: relative; margin: 0; padding: 0 .9rem 1.2rem .5rem; display: grid; align-content: center; text-align: center; font-size: .85rem; line-height: 1.45; }
+.tool-gap b { display: block; color: var(--lay); }
+.tool-gap::before { content: ''; position: absolute; left: 0; right: .8rem; bottom: .7rem; border-bottom: 2px solid var(--lay); }
+.tool-gap::after { content: ''; position: absolute; right: .2rem; bottom: calc(.7rem - .4rem + 1px); border: .4rem solid transparent; border-left: .7rem solid var(--lay); border-right: 0; }
+.map-place { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: .2rem 0 .8rem; text-decoration: none; font-size: .8rem; }
+.map-place ol { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.map-place li { margin: 0; padding: .05rem .5rem; border: 1px solid var(--card-border); border-radius: 3px; color: var(--muted); line-height: 1.6; }
+.map-place li.here { background: var(--lay); border-color: var(--lay); color: #fff; font-weight: 700; }
+details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size: .85rem; font-weight: 700; }
+@media (max-width: 699px) {
+  .tool-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .tool-mini p { margin: 0; padding: .3rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .88rem; }
+  .tool-mini b { margin-right: .7rem; }
+  .concept-pair .concept-stack li { min-height: 6.4rem; }
+  .ov-chain { grid-template-columns: 1fr; gap: .9rem !important; }
+  .ov-chain a { display: flex; gap: .7rem; align-items: baseline; }
+  .ov-chain strong { min-width: 4.2rem; }
+  .ov-chain li + li::before { content: '▾'; left: 1.2rem; top: -.85rem; transform: none; line-height: 1; }
+  .concept-figure .subnet-row { grid-template-columns: 1fr 1fr; }
+  .bit-row li { font-size: .75rem; }
+  .tool-line, .tool-line.plain { grid-template-columns: 1fr; gap: 0; }
+  .tool-line.plain { gap: .5rem; }
+  .tool-row h6 small { display: block; margin: 0; }
+  .tool-gap { padding: .3rem 0 .85rem 2.2rem; text-align: left; }
+  .tool-gap b { display: inline; margin-right: .4rem; }
+  .tool-gap::before { left: 1.05rem; right: auto; top: 0; bottom: .5rem; border-bottom: 0; border-left: 2px solid var(--lay); }
+  .tool-gap::after { left: .72rem; right: auto; bottom: 0; border: .4rem solid transparent; border-top: .6rem solid var(--lay); border-bottom: 0; }
+}
+.with-map.stop-cards { grid-template-columns: minmax(0, 1fr); }
+.step-figures .concept-figure { margin: .4rem 0 1rem; }
+@media (min-width: 900px) {
+  .step-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.6rem; align-items: start; }
+  .with-map .stop-card { padding: 1.3rem 1.5rem; }
+}
+@media (max-width: 599px) {
+  .mini .ov-s { font-size: 13px; }
+  .seq-text { font-size: 14px; }
+  .seq-name { font-size: 14px; }
+  .concept-svg:not(:has(.seq-life)) text { font-size: 14px; }
+  .concept-grid:has(th:nth-child(9)) { font-size: .72rem; }
+  .concept-grid:has(th:nth-child(9)) :is(th, td) { overflow-wrap: normal; padding-inline: 0; }
+}
+@media print {
+  .subject-map .concept-figure, .stop-card .concept-figure, .tool-row { break-inside: avoid; }
+  .subject-map *, .stop-card .concept-figure * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -927,6 +1106,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
+
 
 <section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">離散數學在回答一個問題：對可以一個一個數清楚的東西，怎麼確定你的結論一定對、數量一個不差？</p><p>前三步學說話的方式：把句子寫精確、把理由寫完整、用集合和關係描述對象。中間四步學算：餘數、計數、遞迴、生成函數。最後兩步用這些工具看圖。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>分數與多項式的四則運算、解一元二次方程式、等比級數求和。高中的排列組合忘了也沒關係，第 5 步會從頭來；矩陣相乘到第 8 步才用到。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>符號一多就看不下去</strong><span>每遇到一行符號，先用中文念一遍。例如 $\forall x\exists y$ 念成「不管你給哪個 x，我都找得到 y」。念得出來再往下算。</span></li><li><strong>證明題不知道第一句寫什麼</strong><span>第一句幾乎都是固定的：假設什麼、要推出什麼。先把這兩行寫好，再決定用直接證、反證還是歸納。</span></li><li><strong>計數題每次答案都不一樣</strong><span>先回答兩個問題：順序算不算、能不能重複。算完把數字縮小（例如 3 個人），實際列出來對一次。</span></li><li><strong>圖論名詞太多，全混在一起</strong><span>每個名詞配一張 4 到 5 個點的小圖。講不出例子的名詞，就還沒會。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／9 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-must" data-step="logic"><a href="#step-logic"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">邏輯</span></a></li><li class="metro-stop stop-none" data-step="proof"><a href="#step-proof"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">證明</span></a></li><li class="metro-stop stop-must" data-step="set"><a href="#step-set"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">集合關係</span></a></li><li class="metro-stop stop-must" data-step="mod"><a href="#step-mod"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">同餘</span></a></li><li class="metro-stop stop-must" data-step="count"><a href="#step-count"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">計數</span></a></li><li class="metro-stop stop-must" data-step="recur"><a href="#step-recur"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">遞迴</span></a></li><li class="metro-stop stop-often" data-step="gf"><a href="#step-gf"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">生成函數</span></a></li><li class="metro-stop stop-often" data-step="graph"><a href="#step-graph"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">圖的基本</span></a></li><li class="metro-stop stop-none" data-step="tour"><a href="#step-tour"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">路徑平面</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-logic" data-step="logic"><header><span class="stop-no">第 1 步</span><h3>把句子寫成邏輯</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.logic.prop">命題邏輯與述詞邏輯</a><span class="tier-chip tier-must">必考</span></li></ul><p>後面每個定義都是用「若……則……」「對所有」「存在」寫的。這裡先練到看見式子就知道何時為真、何時為假，也會寫出它的否定。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>命題</dt><dd>能判斷真假的一句話</dd></div><div><dt>$\neg$、$\land$、$\lor$</dt><dd>非、而且、或；「或」包含兩者都成立</dd></div><div><dt>$p\to q$</dt><dd>若 p 則 q，只有 p 真而 q 假時才是假</dd></div><div><dt>$p\leftrightarrow q$</dt><dd>兩邊真假相同才是真</dd></div><div><dt>真值表</dt><dd>列出每種真假組合，再算整個式子的真假</dd></div><div><dt>$\forall$、$\exists$</dt><dd>「對所有」和「至少有一個」</dd></div><div><dt>論域（domain）</dt><dd>「所有」指的是哪個範圍，例如全部整數</dd></div><div><dt>逆命題、逆否命題</dt><dd>前者把前後對調成「若 q 則 p」；後者再各加否定，成為「若非 q 則非 p」</dd></div></dl></div><dl class="step-details"><dt>讀到</dt><dd>真值表、笛摩根定律、「若則」與逆否命題等價、量詞怎麼否定、$\forall\exists$ 和 $\exists\forall$ 的差別。推論規則先會六條：由 $p$ 和 $p\to q$ 得 $q$（肯定前件）；由 $p\land q$ 拆出 $p$（化簡）；把兩個已知合成 $p\land q$（合取）；從「所有」代入某個人（UI）；從「有一個」取出一個新名字（EI）；從某個人得到「有一個」（EG）。</dd><dt>先跳過</dt><dd>消解法與合取範式、數滿足賦值的個數、全稱推廣（UG）。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.logic.prop">概念卡 · 命題邏輯與述詞邏輯</a><a class="practice-link is-q" href="dm.html#q-dm.logic.prop-1">練這題 · 中山 115</a><a class="practice-link is-q" href="dm.html#q-dm.logic.prop-2">練這題 · 中正 115</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:logic"><span><strong>過關條件</strong>依（真,真）、（真,假）、（假,真）、（假,假）的順序，寫出 $p\to q$ 的真值（真、假、真、真）、逆命題（真、真、假、真）、逆否命題（真、假、真、真），指出哪兩個等價。再把「每個學生都交了作業」否定成「有一個學生沒交作業」，用 $S(x)$ 表示學生、$H(x)$ 表示交了，寫成 $\exists x(S(x)\land\neg H(x))$。最後在整數範圍判斷：$\forall x\exists y(x+y=0)$ 為真，$\exists y\forall x(x+y=0)$ 為假，並說出原因。</span></label></article><article class="info-card stop-card" id="step-proof" data-step="proof"><header><span class="stop-no">第 2 步</span><h3>會寫一個完整的證明</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.logic.proof">證明方法與數學歸納法</a></li></ul><p>證明題散在集合、同餘、圖論各處，不只出現在這個考點。先把三種格式寫熟，後面遇到就只剩內容要想。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>直接證法</dt><dd>從條件一路推到結論</dd></div><div><dt>對位證法</dt><dd>改證逆否命題</dd></div><div><dt>反證法（contradiction）</dt><dd>先假設結論不成立，推出互相衝突的事</dd></div><div><dt>數學歸納法（induction）</dt><dd>證明起點成立，再證明第 k 項成立會推出第 k+1 項</dd></div><div><dt>歸納假設</dt><dd>歸納時暫時當成已知的「第 k 項成立」</dd></div><div><dt>良序原理（well-ordering）</dt><dd>一堆正整數只要不是空的，就有最小的一個</dd></div><div><dt>有理數</dt><dd>能寫成整數除以整數（分母不是 0）的數；寫不成的實數叫無理數</dd></div><div><dt>$a\mid b$</dt><dd>a 整除 b，例如 $3\mid12$</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的若則、逆否命題與否定。</dd><dt>讀到</dt><dd>對位證法和反證法開頭各假設什麼、歸納法的三段寫法、強歸納法何時要多驗幾個起點、良序原理。結構歸納法也看一下：物件是照規則一步步造出來的，就證明起點有這個性質，而且每條規則都保住它。證明根號時會用到一件事，這裡先當已知：質數 $p$ 若整除 $a^2$，就整除 $a$。</dd><dt>先跳過</dt><dd>必勝策略、Cauchy 前後歸納法、滿二元樹的節點上界。棋盤鋪磚看懂圖就好。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.logic.proof">概念卡 · 證明方法與數學歸納法</a><a class="practice-link is-q" href="dm.html#q-dm.logic.proof-2">練這題 · 中興 112</a><a class="practice-link is-q" href="dm.html#q-dm.logic.proof-1">練這題 · 中山 114</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:proof"><span><strong>過關條件</strong>不看卡片，用歸納法證明 $1+2+\cdots+n=\frac{n(n+1)}2$。對照三件事：驗了 $n=1$；明確寫出「假設 $n=k$ 成立」；關鍵一步是 $\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$。再用反證法證明 $\sqrt2$ 是無理數，並說出同一套寫法為什麼證不了 $\sqrt4$。（4 整除 $a^2$ 時不一定整除 $a$，例如 $a=2$。）</span></label></article><article class="info-card stop-card" id="step-set" data-step="set"><header><span class="stop-no">第 3 步</span><h3>集合、函數與關係</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.set.set">集合與函數</a><span class="tier-chip tier-often">常考</span></li><li><a href="#dm.set.relation">關係、等價關係、偏序、Hasse 圖、格</a><span class="tier-chip tier-must">必考</span></li></ul><p>這一步幾乎都在核對定義。單射、對稱、遞移各是一句「對所有……」，要反駁就舉一個反例。先讀集合與函數，再讀關係。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>$\in$、$\subseteq$、$\emptyset$</dt><dd>是集合的元素；整個集合被包在裡面；沒有任何元素的集合</dd></div><div><dt>冪集合（power set）</dt><dd>把 A 的所有子集收在一起的集合</dd></div><div><dt>單射、滿射</dt><dd>不同輸入不會撞到同一個輸出；每個允許的輸出都有人對到</dd></div><div><dt>關係（relation）</dt><dd>一組有順序的配對，記下誰對誰有關</dd></div><div><dt>自反、對稱、遞移</dt><dd>自己對自己有關；有來就有回；能接力到就直接有</dd></div><div><dt>反對稱（antisymmetric）</dt><dd>不同的兩個元素，不會兩個方向都有</dd></div><div><dt>Hasse 圖</dt><dd>把先後關係畫成上下圖，只畫中間沒有別人的連線</dd></div><div><dt>最小上界、最大下界</dt><dd>同時大於等於兩者的元素裡最小的；同時小於等於兩者的元素裡最大的</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的量詞，第 2 步的結構歸納法。數關係個數時會用到「每格 2 種選擇就連乘」和組合數，例如 $\binom63=20$；不熟就先讀第 5 步的概念卡。</dd><dt>讀到</dt><dd>元素和子集怎麼分、單射與滿射、等價關係和分組、偏序與 Hasse 圖、極大和最大的差別、最小上界與最大下界、用矩陣格子數自反和對稱關係的個數。可數性先記結論：整數、有理數可數，實數不可數。</dd><dt>先跳過</dt><dd>無限集合必含可數無限子集的證明、Cantor–Bernstein 定理、Warshall 演算法、貝爾數。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.set.set">概念卡 · 集合與函數</a><a class="practice-link" href="dm.html#dm.set.relation">概念卡 · 關係、等價關係、偏序、Hasse 圖、格</a><a class="practice-link is-q" href="dm.html#q-dm.set.set-2">練這題 · 中興 111</a><a class="practice-link is-q" href="dm.html#q-dm.set.relation-2">練這題 · 中興 111</a><a class="practice-link is-q" href="dm.html#q-dm.set.relation-1">練這題 · 中山 113</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:set"><span><strong>過關條件</strong>設 $A=\{1,2\}$，判斷三句話：$\{1\}\in\mathcal P(A)$（真）、$1\in\mathcal P(A)$（假）、$\emptyset\subseteq A$（真）。算出 $\{1,2,3\}$ 到 $\{1,2\}$ 的滿射有 6 個。在 3 個元素的集合上，自反關係有 64 個，對稱關係有 64 個，兩者都成立的有 8 個。最後畫出 12 的正因數依整除排成的 Hasse 圖：6 個點、7 條線，4 和 6 的最小上界是 12，最大下界是 2。</span></label></article><article class="info-card stop-card" id="step-mod" data-step="mod"><header><span class="stop-no">第 4 步</span><h3>整除與同餘</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.number.number">整除、同餘、GCD、模反元素、中國餘數定理</a><span class="tier-chip tier-must">必考</span></li></ul><p>題目數字很大，真正要算的都很小。這一步也是資安 RSA 的地基：RSA 加密用的次方和解密用的次方，就是一對模反元素，加解密就是算大次方的餘數。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>$a\bmod n$</dt><dd>a 除以 n 的餘數</dd></div><div><dt>$a\equiv b\pmod n$</dt><dd>a 和 b 除以 n 的餘數相同，稱為同餘</dd></div><div><dt>$\gcd$</dt><dd>最大公因數；等於 1 稱為互質</dd></div><div><dt>輾轉相除法</dt><dd>用餘數反覆相除求最大公因數</dd></div><div><dt>模反元素（modular inverse）</dt><dd>和 a 相乘後餘 1 的數，角色像倒數</dd></div><div><dt>$\phi(n)$</dt><dd>1 到 n 之間和 n 互質的整數個數</dd></div><div><dt>費馬小定理</dt><dd>p 是質數且不整除 a 時，$a^{p-1}$ 除以 p 餘 1</dd></div><div><dt>中國餘數定理（CRT）</dt><dd>除數兩兩互質時，能把幾個餘數合併成一個；答案在「除數全部相乘」的範圍內只有一個</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的整除記號。</dd><dt>讀到</dt><dd>輾轉相除並回推出模反元素、$ax+by=c$ 何時有整數解與通解怎麼寫、用費馬小定理把次方變小、兩兩互質時的中國餘數定理、$\phi(n)$ 的算法。</dd><dt>先跳過</dt><dd>模數不互質的聯立同餘、乘法階、篩法的細節。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.number.number">概念卡 · 整除、同餘、GCD、模反元素、中國餘數定理</a><a class="practice-link is-q" href="dm.html#q-dm.number.number-1">練這題 · 中興 112</a><a class="practice-link is-q" href="dm.html#q-dm.number.number-2">練這題 · 政大 107</a><a class="practice-link" href="sec.html#sec.crypto.publickey">概念卡 · 公開金鑰加密</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:mod"><span><strong>過關條件</strong>全部手算：7 在模 26 的反元素是 15；$3^{100}$ 除以 7 餘 4；除以 3 餘 2、除以 5 餘 3 的最小正整數是 8。再走一次小型 RSA：$p=3$、$q=11$，所以 $n=33$、$\phi(n)=20$。取 $e=3$，算出反元素 $d=7$。訊息 4 加密是 $4^3\bmod33=31$，解密 $31^7\bmod33$ 回到 4。（提示：31 和 $-2$ 同餘。）</span></label></article><article class="info-card stop-card" id="step-count" data-step="count"><header><span class="stop-no">第 5 步</span><h3>計數</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.count.basic">基本計數、排列組合、鴿籠原理</a><span class="tier-chip tier-must">必考</span></li><li><a href="#dm.count.ie">排容原理與錯排</a></li></ul><p>公式不多，難在判斷該用哪一個。每題先寫下「順序算不算、能不能重複、有沒有上下限」，再選算法。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>乘法原理、加法原理</dt><dd>一步接一步、每步的選法數不受前面影響，就相乘；分成不重疊的情況就相加</dd></div><div><dt>$\binom nr$</dt><dd>從 n 個不同的東西選 r 個、不管順序的方法數</dd></div><div><dt>星條法（stars and bars）</dt><dd>把相同的東西分給不同的人，用隔板切開來數</dd></div><div><dt>鴿籠原理（pigeonhole）</dt><dd>東西比格子多，就有一格至少兩個</dd></div><div><dt>排容原理（inclusion–exclusion）</dt><dd>先全部加起來，再扣掉重複算的，扣過頭再補回</dd></div><div><dt>錯排（derangement）</dt><dd>每個人都沒拿到自己那一份的排法</dd></div><div><dt>$\lfloor x\rfloor$</dt><dd>不超過 x 的最大整數，例如 $\lfloor2.5\rfloor=2$</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 3 步的集合與函數。</dd><dt>讀到</dt><dd>排列、組合、重複組合、插空法、下限先扣掉、鴿籠原理最壞情況再加 1。二項式定理：$(x+y)^n$ 裡 $x^{n-k}y^k$ 的係數是 $\binom nk$，令 $x=y=1$ 就知道這些係數加起來是 $2^n$。排容原理：兩類時 $|A\cup B|=|A|+|B|-|A\cap B|$，有上限的題目用它扣掉超標的情況。錯排數是 $n!\left(1-\frac1{1!}+\frac1{2!}-\cdots+\frac{(-1)^n}{n!}\right)$。</dd><dt>先跳過</dt><dd>拉姆齊定理、Erdős–Szekeres 定理、可走斜線的方格路徑、除以某數有固定餘數的整數解。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.count.basic">概念卡 · 基本計數、排列組合、鴿籠原理</a><a class="practice-link is-q" href="dm.html#q-dm.count.basic-1">練這題 · 中興 113</a><a class="practice-link is-q" href="dm.html#q-dm.count.basic-2">練這題 · 臺大 109</a><a class="practice-link" href="dm.html#dm.count.ie">考點 · 排容原理與錯排</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:count"><span><strong>過關條件</strong>$x+y+z=10$ 的非負整數解有 66 組；三個都至少 1 時有 36 組；一樣是非負整數、但 $x\le3$ 時有 38 組。1 到 100 中能被 2 或 3 整除的有 67 個。從 1 到 10 任取不同的數，至少取 6 個，才保證其中有兩個相加等於 11。4 封信全部裝錯信封有 9 種。每題都先說出用哪個原理，再算。</span></label></article><article class="info-card stop-card" id="step-recur" data-step="recur"><header><span class="stop-no">第 6 步</span><h3>遞迴關係</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.count.recurrence">遞迴關係求解</a><span class="tier-chip tier-must">必考</span></li></ul><p>分成兩件事練：把題目寫成遞迴式，以及把遞迴式解成公式。演算法分析會再遇到它，那邊多半只求成長的快慢，這裡要算出確切的值。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>遞迴關係（recurrence）</dt><dd>用前面幾項算出下一項的式子</dd></div><div><dt>初始條件</dt><dd>直接給定的頭幾項</dd></div><div><dt>閉式（closed form）</dt><dd>代入 n 就能直接算的公式</dd></div><div><dt>齊次、非齊次</dt><dd>（只談線性遞迴）每一項都帶著數列自己的項；另外多出不含數列的項，例如單獨的 $n$、$2^n$</dd></div><div><dt>特徵方程式</dt><dd>先拿掉多出來的項（只留齊次部分），再把 $a_n$ 換成 $r^n$ 得到的方程式，根決定答案的樣子</dd></div><div><dt>特解</dt><dd>不管初始條件，能滿足非齊次式子的任一個解</dd></div><div><dt>河內塔</dt><dd>三根柱子搬圓盤，一次搬一個，大的不能壓在小的上面</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的歸納法，用來檢查答案；第 5 步的分情況相加；解一元二次方程式。</dd><dt>讀到</dt><dd>二階齊次的相異根與重根、非齊次怎麼設特解、特解撞到特徵根時要多乘 $n$（撞到二重根要乘 $n^2$）、最後才代初始條件。建模只要會「看最後一步」分情況。</dd><dt>先跳過</dt><dd>複數根、含平方的非線性遞迴、Josephus 問題、L 形磚鋪地。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.count.recurrence">概念卡 · 遞迴關係求解</a><a class="practice-link is-q" href="dm.html#q-dm.count.recurrence-1">練這題 · 中興 111</a><a class="practice-link is-q" href="dm.html#q-dm.count.recurrence-2">練這題 · 臺大 109</a><a class="practice-link" href="algo.html#algo.analysis.recurrence">考點 · 遞迴式求解</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:recur"><span><strong>過關條件</strong>先重算概念卡的完整例題，得到 $2^{n+1}-1$。再解 $a_n=2a_{n-1}+2^n$、$a_0=1$，答案是 $(n+1)2^n$，並說出特解為什麼要設成 $Bn2^n$。接著令 $n=2^k$、$T(1)=1$，把 $T(n)=2T(n/2)+n$ 改寫成同一個式子，得到 $T(n)=n(\log_2n+1)$，代 $n=8$ 是 32。最後列式算出長度 5、沒有連續兩個 0 的二元字串有 13 個。</span></label></article><article class="info-card stop-card" id="step-gf" data-step="gf"><header><span class="stop-no">第 7 步</span><h3>生成函數</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.count.genfunc">生成函數</a><span class="tier-chip tier-often">常考</span></li></ul><p>前兩步的題目換一種記法再做一次：把限制寫成括號相乘，答案就是某一項的係數。卡住可以先做第 8 步，兩者沒有先後關係。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>係數</dt><dd>某一項前面乘的數</dd></div><div><dt>$[x^n]$</dt><dd>取出 $x^n$ 那一項的係數</dd></div><div><dt>普通生成函數（OGF）</dt><dd>把數列寫成 $a_0+a_1x+a_2x^2+\cdots$，用在不計順序的選取</dd></div><div><dt>指數生成函數（EGF）</dt><dd>第 n 項再除以 $n!$，用在計順序的排列</dd></div><div><dt>$e^x$</dt><dd>在這裡代表 $1+x+\frac{x^2}{2!}+\cdots$，也就是 $x^n$ 的係數為 $\frac1{n!}$</dd></div><div><dt>部分分式</dt><dd>把複雜的分式拆成幾個簡單分式相加</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步的組合數與二項式定理，第 6 步的遞迴式。</dd><dt>讀到</dt><dd>$\frac1{1-ax}$ 和 $\frac1{(1-x)^k}$ 的展開、有上限時怎麼寫括號、把遞迴式乘 $x^n$ 再加總、部分分式。指數生成函數先會三個：沒限制用 $e^x$，偶數次用 $\frac{e^x+e^{-x}}2$，奇數次用 $\frac{e^x-e^{-x}}2$；最後記得乘回 $n!$。</dd><dt>先跳過</dt><dd>整數分割的恆等式、廣義二項式定理、多顆骰子的點數和。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.count.genfunc">概念卡 · 生成函數</a><a class="practice-link is-q" href="dm.html#q-dm.count.genfunc-2">練這題 · 臺師大 108</a><a class="practice-link is-q" href="dm.html#q-dm.count.genfunc-1">練這題 · 中興 112</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:gf"><span><strong>過關條件</strong>求 $x+y=4$ 的整數解個數，其中 $0\le x\le2$、$0\le y\le3$。寫成 $(1+x+x^2)(1+x+x^2+x^3)$，取 $x^4$ 的係數得 2，再列出兩組解核對（括號裡的 $x$ 只是記號）。用生成函數重解 $a_n=3a_{n-1}-2a_{n-2}$、$a_0=1$、$a_1=3$，先得到 $\frac1{(1-x)(1-2x)}$，展開後和第 6 步的答案 $2^{n+1}-1$ 相同。最後用指數生成函數算：由 0、1、2 組成、長度 3、0 出現偶數次（含 0 次）的字串有 14 個。</span></label></article><article class="info-card stop-card" id="step-graph" data-step="graph"><header><span class="stop-no">第 8 步</span><h3>圖的基本性質</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.graph.basic">圖的基本性質、度數與握手定理</a><span class="tier-chip tier-often">常考</span></li><li><a href="#dm.graph.tree">樹的性質與計數</a></li><li><a href="#dm.graph.isomorphism">圖同構、補圖、自補圖</a></li></ul><p>先認識幾種常用的圖，再練度數。這一步的名詞，資料結構和演算法都會再用到。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>頂點、邊</dt><dd>圖上的點和線，個數寫成 $\vert V\vert$、$\vert E\vert$</dd></div><div><dt>簡單圖</dt><dd>沒有連到自己的邊，兩點之間最多一條邊</dd></div><div><dt>度數（degree）</dt><dd>一個點接了幾條邊；繞回自己的邊算 2</dd></div><div><dt>相鄰矩陣</dt><dd>第 i 列第 j 行記著點 i 到點 j 有幾條邊的表</dd></div><div><dt>步行（walk）</dt><dd>沿著邊走，點和邊都能重複</dd></div><div><dt>$K_n$、$C_n$</dt><dd>n 個點兩兩相連；n 個點圍成一圈</dd></div><div><dt>$W_n$、$Q_n$</dt><dd>一圈 n 點再加一個連到全部的中心；用 n 位元字串當點，差一個位元就相連</dd></div><div><dt>同構（isomorphic）</dt><dd>把點換名字之後，兩張圖完全一樣</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的歸納法與舉反例，矩陣相乘。不必等第 4 到 7 步讀完。</dd><dt>讀到</dt><dd>握手定理、度數序列的 Havel–Hakimi 判定、相鄰矩陣的 $k$ 次方數的是步行、常用圖的點數與邊數。樹（tree）是連通而且沒有環的圖，$n$ 個點恰有 $n-1$ 條邊。同構先比點數、邊數、度數序列，有一項不同就不同構；全部相同也還不能說同構，要找出點對點的對應。</dd><dt>先跳過</dt><dd>夫妻握手問題、$K_n$ 步行數的公式、關聯矩陣、連通圖重複度數的推導。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.graph.basic">概念卡 · 圖的基本性質、度數與握手定理</a><a class="practice-link is-q" href="dm.html#q-dm.graph.basic-1">練這題 · 中正 115</a><a class="practice-link is-q" href="dm.html#q-dm.graph.basic-2">練這題 · 臺師大 113</a><a class="practice-link" href="dm.html#dm.graph.tree">考點 · 樹的性質與計數</a><a class="practice-link" href="dm.html#dm.graph.isomorphism">考點 · 圖同構、補圖、自補圖</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:graph"><span><strong>過關條件</strong>判斷度數序列 $(3,3,2,2,2)$ 畫得出簡單圖，$(3,3,3,1)$ 畫不出，並畫出前者。說出 $K_5$、$W_5$、$Q_3$ 的邊數（10、10、12；$W_5$ 有 6 個點）。寫出 $C_4$ 的相鄰矩陣並平方，驗證對角的兩點之間長度 2 的步行有 2 條。最後說明 $C_6$ 和兩個分開的三角形，每點度數都是 2，為什麼仍不同構。（一個連通，一個不連通。）</span></label></article><article class="info-card stop-card" id="step-tour" data-step="tour"><header><span class="stop-no">第 9 步</span><h3>收尾：走法、平面圖與著色</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#dm.graph.path">Euler 與 Hamilton 路徑</a></li><li><a href="#dm.graph.planar">平面圖與著色</a></li><li><a href="#dm.graph.bipartite">二分圖判定與匹配性質</a></li></ul><p>三個小題目，都拿同一批圖來考。把 $K_5$、$K_{2,3}$、$K_{3,3}$、$Q_3$ 當成固定樣本，每學一個性質就回頭檢查一次。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>歐拉（Euler）迴路、路徑</dt><dd>每條邊恰走一次；回到起點的叫迴路</dd></div><div><dt>漢米爾頓（Hamilton）迴路、路徑</dt><dd>每個點恰經過一次；回到起點的叫迴路</dd></div><div><dt>割點（cut vertex）</dt><dd>拿掉它，圖就會多斷成幾塊的點</dd></div><div><dt>k-連通</dt><dd>點數多於 k，而且拿掉任何少於 k 個點都不會斷開</dd></div><div><dt>二分圖（bipartite）</dt><dd>點能分成兩群，邊都跨在兩群之間；$K_{m,n}$ 是兩群各 m、n 點，跨群全部相連</dd></div><div><dt>平面圖（planar）</dt><dd>有辦法畫成邊不交叉的圖</dd></div><div><dt>面</dt><dd>不交叉地畫好後，邊隔出的每一塊，外面也算一塊</dd></div><div><dt>著色數 $\chi(G)$</dt><dd>相鄰的點不同色，最少要幾種顏色</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 8 步的度數與常用圖，第 2 步的反證法。</dd><dt>讀到</dt><dd>歐拉迴路與路徑的度數條件、漢米爾頓的 Dirac 條件（$n\ge3$ 的簡單圖，每點度數都至少 $n/2$ 就一定有迴路）、怎麼證明沒有漢米爾頓迴路、歐拉公式 $v-e+f=2$（v、e、f 是點數、邊數、面數，圖要連通）、至少 3 個點的簡單平面圖滿足 $e\le3v-6$，沒有三角形時更嚴，$e\le2v-4$、$K_5$ 和 $K_{3,3}$ 為什麼不是平面圖、著色數的上下界。含有 $K_5$ 或 $K_{3,3}$ 的圖也不是平面圖。圖是二分圖，等同於沒有奇數長度的環；二分圖有漢米爾頓迴路時，兩群點數一定相等。</dd><dt>先跳過</dt><dd>中國郵差問題、同胚與 Wagner 定理的細節、彼得森圖的圍長論證、二分圖的最大匹配。</dd></dl><div class="practice-links"><a class="practice-link" href="dm.html#dm.graph.path">概念卡 · Euler 與 Hamilton 路徑</a><a class="practice-link" href="dm.html#dm.graph.planar">概念卡 · 平面圖與著色</a><a class="practice-link is-q" href="dm.html#q-dm.graph.path-1">練這題 · 北科 113</a><a class="practice-link is-q" href="dm.html#q-dm.graph.path-2">練這題 · 中央 115</a><a class="practice-link is-q" href="dm.html#q-dm.graph.planar-1">練這題 · 中興 106</a><a class="practice-link is-q" href="dm.html#q-dm.graph.planar-2">練這題 · 中央 113</a><a class="practice-link" href="dm.html#dm.graph.bipartite">考點 · 二分圖判定與匹配性質</a></div><label class="stop-check"><input type="checkbox" data-step-key="dm:tour"><span><strong>過關條件</strong>把四張圖填成一張表。歐拉迴路只有 $K_5$ 有；$K_{2,3}$ 恰有兩個奇度點，只有歐拉路徑；$K_{3,3}$ 和 $Q_3$ 兩者都沒有。漢米爾頓迴路只有 $K_{2,3}$ 沒有。$K_{2,3}$、$Q_3$ 是平面圖，另外兩張不是。著色數依 $K_5$、$K_{2,3}$、$K_{3,3}$、$Q_3$ 的順序是 5、2、2、2。用歐拉公式算出 $Q_3$ 有 6 個面，並用 $10&gt;9$ 和 $9&gt;8$ 說明 $K_5$ 與 $K_{3,3}$ 為什麼畫不成平面。</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>公式先背一輪再做題</strong><span>拿 3、4 個元素的小例子把東西全部列出來，再看公式算出的數字對不對。對得上，也就知道公式在數什麼。</span></li><li><strong>證明題只看詳解</strong><span>看完蓋起來，自己從「假設……」寫到「得證」。寫不下去的那一行，就是還沒懂的地方。</span></li><li><strong>遞迴解完就交</strong><span>用遞迴式和公式各算出前三項比對，花不到一分鐘，能抓到大部分的係數錯誤。</span></li><li><strong>滿足必要條件就下結論</strong><span>度數和是偶數、$e\le3v-6$ 成立，都只能說「還沒被排除」。要說成立，得真的畫出來或給出構造。</span></li><li><strong>和資安、演算法各讀各的</strong><span>第 4 步讀完接著看資安的 RSA，第 6 步讀完接著看演算法的遞迴式。同一套工具馬上再用一次，比較不會忘。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>73 考次（北科只有 3 考次）。必考 5 項占配分 58.8%，常考 3 項占 18.1%。</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">等級</th><th scope="col">考點</th><th scope="col">出現率 %</th><th scope="col">要會什麼</th></tr></thead><tbody><tr><td>必考</td><td>基本計數、排列組合、鴿籠原理</td><td>69.9</td><td>有上下界的整數解、不相鄰排列</td></tr><tr><td>必考</td><td>遞迴關係求解</td><td>64.4</td><td>解齊次與非齊次線性遞迴</td></tr><tr><td>必考</td><td>數論（同餘、模反元素、中國餘數定理）</td><td>60.3</td><td>求模反元素；用費馬小定理化簡高次冪</td></tr><tr><td>必考</td><td>命題邏輯與述詞邏輯</td><td>57.5</td><td>文字與量詞式互譯、取否定</td></tr><tr><td>必考</td><td>關係、等價關係、偏序</td><td>52.1</td><td>判斷四種性質；畫 Hasse 圖</td></tr><tr><td>常考</td><td>集合與函數</td><td>45.2</td><td>檢驗一對一與映成</td></tr><tr><td>常考</td><td>生成函數</td><td>39.7</td><td>以部分分式求係數</td></tr><tr><td>常考</td><td>圖的基本性質與握手定理</td><td>34.2</td><td>用握手定理推頂點數與邊數</td></tr></tbody></table></div></div></details>

@@ -824,6 +824,8 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .step-details { margin: 0 0 .5rem; font-size: .95rem; }
 .step-details dt { font-weight: 700; color: var(--accent2); font-size: .85rem; }
 .step-details dd { margin: 0 0 .5rem; }
+.step-details ul { margin: .1rem 0 0; padding-left: 1.2rem; }
+.step-details li { margin: .15rem 0; }
 .plain-intro { background: var(--paper); border-radius: 8px; padding: .85rem 1.1rem; margin-bottom: 1rem; }
 .plain-intro .markdown > :last-child { margin-bottom: 0; }
 .plain-label { font-weight: 700; color: var(--accent3); font-size: .85rem; margin: 0 0 .2rem; }
@@ -889,6 +891,183 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
 .who-table td, .who-table td small { white-space: nowrap; }
 .who-table th[scope="row"] { min-width: 9.5rem; }
+
+/* 全局圖 */
+.subject-map .concept-figure, .stop-card .concept-figure { max-width: none; }
+.subject-map .concept-figure { background: var(--card); }
+.subject-map .concept-figure > h5 { font-size: 1.15rem; }
+:is(.lay-app, .t-out) { --lay: #c0392b; }
+.lay-trans { --lay: #a35c00; }
+:is(.lay-net, .t-intact) { --lay: #1a6b4a; }
+:is(.lay-link, .t-secret) { --lay: #2c3e7a; }
+.lay-phys { --lay: #635e54; }
+.t-trust { --lay: #a35c00; }
+.lm-flow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.5rem; font-weight: 700; margin-bottom: .5rem; }
+.layer-map { border: 1px solid var(--card-border); border-radius: 8px; overflow: hidden; }
+.lm-row { display: grid; grid-template-columns: 10.6rem 6.6rem minmax(17rem, 1.4fr) minmax(15rem, 1.2fr) 11rem; align-items: stretch; color: var(--ink); text-decoration: none; }
+.lm-row + .lm-row { border-top: 1px solid var(--card-border); }
+.lm-row > * { padding: .5rem .6rem; min-width: 0; }
+a.lm-row:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 9%, var(--card)); }
+.lm-headrow { align-items: end; background: var(--paper); font-weight: 700; font-size: .82rem; color: var(--muted); }
+.lm-osi { display: grid; gap: 3px; align-content: stretch; padding-right: 0; }
+.lm-osi b { display: flex; align-items: center; padding: .15rem .5rem; border: 1px solid var(--lay); border-radius: 4px; font-size: .82rem; background: color-mix(in srgb, var(--lay) 8%, var(--card)); }
+.lm-five { display: grid; align-content: center; justify-items: center; background: var(--lay); color: #fff; margin: .5rem .3rem; border-radius: 5px; }
+.lm-headrow .lm-five { background: none; }
+.lm-five strong { font-size: 1.05rem; }
+.lm-unit { display: grid; align-content: center; gap: .25rem; }
+.lm-packet { display: grid; grid-template-columns: 1.35fr .75fr .8fr 1.7fr 1fr; gap: 2px; }
+.lm-packet i { font: 700 .75rem/1 var(--sans); text-align: center; padding: .42rem 0; border-radius: 3px; white-space: nowrap; }
+.lm-packet i[class] { background: var(--lay); color: #fff; }
+.lm-bits { font: 700 .9rem/1.6 var(--mono); color: var(--lay); }
+.lm-facts { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .2rem .6rem; }
+.lm-facts small { display: none; }
+.lm-facts .lm-device { display: none; }
+.lm-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; padding-block: 0; text-align: center; }
+.lm-headrow .lm-facts { align-items: end; }
+.lm-headrow .lm-bars { padding-block: .5rem; font-size: .75rem; gap: 0; }
+.lm-bars i.on { background: color-mix(in srgb, var(--ink) 62%, var(--card)); margin-block: -1px; }
+.lm-bars i.top { border-radius: 5px 5px 0 0; margin-top: .5rem; }
+@media (max-width: 899px) {
+  .lm-headrow, .lm-bars { display: none; }
+  .lm-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .lm-mini p { display: grid; grid-template-columns: 1fr 1fr 1.3fr; align-items: center; gap: .5rem; margin: 0; padding: .1rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .82rem; line-height: 1.5; }
+  .lm-mini b { font-size: .95rem; }
+  .lm-row { grid-template-columns: 6.9rem minmax(0, 1fr); }
+  .lm-row > * { padding: .2rem .5rem; }
+  .lm-osi { grid-row: 1 / span 3; padding: .4rem 0 .4rem .4rem; }
+  .lm-osi b { padding: .1rem .3rem; font-size: .75rem; }
+  .lm-five { display: flex; gap: .5rem; align-items: baseline; justify-content: flex-start; margin: .4rem .5rem 0; padding: .1rem .5rem; }
+  .lm-unit { gap: .1rem; }
+  .lm-packet i { font-size: .69rem; padding: .32rem 0; letter-spacing: -.03em; }
+  .lm-facts { grid-template-columns: 1fr; gap: 0; padding-bottom: .45rem; font-size: .84rem; line-height: 1.55; }
+  .lm-facts small { display: inline; color: var(--muted); margin-right: .35rem; }
+  .lm-facts .lm-device { display: block; }
+}
+
+.ov-svg { display: block; width: min(100%, 36rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.ov-t { font: 600 12.5px var(--sans); fill: var(--ink); }
+.ov-b { font-weight: 700; font-size: 13.5px; }
+.ov-s { font-weight: 500; font-size: 12.5px; }
+.ov-x { font-size: 22px; font-weight: 900; }
+.ov-t.bad { fill: var(--accent); }
+.ov-box { fill: var(--card); stroke: var(--muted); stroke-width: 1.3; }
+.ov-box.fill { fill: var(--ink); stroke: var(--ink); }
+.ov-t.fill { fill: #fff; }
+.ov-box.cipher { fill: #e9e5da; stroke-dasharray: 4 2; }
+.ov-box.ok { stroke: var(--accent3); stroke-width: 2; }
+.ov-line { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-linejoin: round; }
+.ov-line.r { stroke: var(--accent); }
+.ov-line.g { stroke: var(--accent3); }
+.ov-line.dashed { stroke-dasharray: 5 4; }
+.ov-head.n { fill: var(--accent2); }
+.ov-head.r { fill: var(--accent); }
+.ov-head.g { fill: var(--accent3); }
+.ov-key { --key: var(--accent2); }
+.ov-key.alice { --key: var(--accent3); }
+.ov-key.both { --key: var(--ink); }
+.seq-line.dashed { stroke-dasharray: 5 4; }
+.concept-chain.two-way li + li { margin-top: 1.5rem; }
+.concept-chain.two-way li + li::before { content: '↓ 簽發　　↑ 驗證'; top: -1.65rem; left: 0; right: 0; text-align: center; font-size: .85rem; }
+@media (min-width: 900px) { .lm-mini { display: none; } }
+@media (min-width: 700px) { .tool-mini { display: none; } }
+.lm-headrow .lm-bars b { grid-column: 1 / -1; }
+.ov-key path, .ov-key circle { fill: var(--card); stroke: var(--key); stroke-width: 2; }
+.ov-key.solid path, .ov-key.solid circle { fill: var(--key); }
+.ov-key.solid .hole { fill: var(--card); }
+.ov-layer { fill: color-mix(in srgb, var(--lay) 14%, var(--card)); stroke: var(--lay); }
+.ov-actor { fill: var(--card); stroke: var(--accent2); stroke-width: 2; }
+.ov-actor.bad { stroke: var(--accent); }
+.ov-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.ov-title { margin: 0; padding: .3rem .7rem; border-radius: 5px; color: #fff; font-weight: 700; background: var(--accent2); }
+.ov-title.t-alice { background: var(--accent3); }
+.ov-legend { display: flex; flex-wrap: wrap; gap: .1rem 1.4rem; margin: .5rem 0 0; font-weight: 700; }
+.ov-sub { margin: .9rem 0 .35rem; font-weight: 700; }
+.envelopes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 36rem; margin: .5rem auto; text-align: center; }
+.envelope p { margin: 0 0 .2rem; font-weight: 700; }
+.envelope small, .envelope strong { display: block; line-height: 1.45; }
+.env-link, .env-net { border: 2px solid var(--lay); border-radius: 6px; padding: .3rem; background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.env-net { margin-top: .3rem; }
+.envelope em { display: block; font-style: normal; font-size: .82rem; line-height: 1.5; margin-top: .25rem; }
+.concept-figure .ov-chain, .concept-figure .goal-row, .concept-figure .bit-row, .concept-figure .subnet-row { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.ov-chain { grid-template-columns: repeat(6, 1fr); counter-reset: hop; }
+.ov-chain li { margin: 0; position: relative; counter-increment: hop; }
+.ov-chain a { display: block; height: 100%; padding: .45rem .55rem; border: 2px solid var(--lay); border-radius: 6px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.ov-chain a:hover { background: color-mix(in srgb, var(--lay) 10%, var(--card)); }
+.ov-chain strong { display: block; color: var(--lay); }
+.ov-chain strong::before { content: counter(hop) ' '; }
+.ov-chain span { font-size: .85rem; }
+.ov-chain li + li::before { content: '▸'; position: absolute; left: -.62rem; top: 50%; transform: translateY(-50%); font-size: .8rem; }
+.concept-figure .goal-row { grid-template-columns: repeat(auto-fit, minmax(8.6rem, 1fr)); }
+.goal-row li { margin: 0; text-align: center; line-height: 1.5; }
+.goal-row :is(strong, span, small) { display: block; }
+.goal-row small { color: var(--muted); }
+.concept-figure .bit-row { grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.bit-row li { margin: 0; text-align: center; font-weight: 700; font-size: .85rem; border: 1px solid var(--accent2); border-radius: 4px; padding: .25rem 0; background: var(--card); }
+.bit-row small { display: block; font-weight: 400; }
+.bit-row .borrow { background: var(--accent); border-color: var(--accent); color: #fff; }
+.concept-figure .subnet-row { grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.subnet-row li { margin: 0; text-align: center; background: var(--card); border: 2px solid var(--accent3); border-radius: 5px; padding: .35rem .2rem; line-height: 1.5; }
+.subnet-row :is(strong, span, small) { display: block; }
+.subnet-row strong { color: var(--accent); font-family: var(--mono); }
+
+.tool-map { display: grid; gap: .7rem; }
+.tool-row { margin: 0; padding: .6rem .8rem .8rem; border: 1px solid var(--card-border); border-radius: 8px; background: color-mix(in srgb, var(--lay) 6%, var(--card)); }
+.tool-row h6 { font: 700 1rem/1.5 var(--sans); color: var(--lay); margin-bottom: .4rem; }
+.tool-row h6 small { margin-left: .6rem; color: var(--muted); font-weight: 500; }
+.tool-line { display: grid; grid-template-columns: 1fr 9.5rem 1fr 9.5rem 1fr; align-items: stretch; }
+.tool-line.plain { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.tool-node { display: grid; align-content: center; text-align: center; padding: .55rem .6rem; border: 2px solid var(--lay); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.5; }
+.tool-node:hover { color: var(--ink); background: color-mix(in srgb, var(--lay) 12%, var(--card)); }
+.tool-node strong { color: var(--lay); font-size: 1.05rem; }
+.tool-node small { color: var(--muted); }
+.tool-node.goal { background: var(--lay); }
+.tool-node.goal :is(strong, small, span) { color: #fff; }
+.tool-gap { position: relative; margin: 0; padding: 0 .9rem 1.2rem .5rem; display: grid; align-content: center; text-align: center; font-size: .85rem; line-height: 1.45; }
+.tool-gap b { display: block; color: var(--lay); }
+.tool-gap::before { content: ''; position: absolute; left: 0; right: .8rem; bottom: .7rem; border-bottom: 2px solid var(--lay); }
+.tool-gap::after { content: ''; position: absolute; right: .2rem; bottom: calc(.7rem - .4rem + 1px); border: .4rem solid transparent; border-left: .7rem solid var(--lay); border-right: 0; }
+.map-place { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: .2rem 0 .8rem; text-decoration: none; font-size: .8rem; }
+.map-place ol { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.map-place li { margin: 0; padding: .05rem .5rem; border: 1px solid var(--card-border); border-radius: 3px; color: var(--muted); line-height: 1.6; }
+.map-place li.here { background: var(--lay); border-color: var(--lay); color: #fff; font-weight: 700; }
+details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size: .85rem; font-weight: 700; }
+@media (max-width: 699px) {
+  .tool-mini { display: grid; gap: 3px; margin-bottom: .9rem; }
+  .tool-mini p { margin: 0; padding: .3rem .6rem; border-radius: 4px; background: var(--lay); color: #fff; font-size: .88rem; }
+  .tool-mini b { margin-right: .7rem; }
+  .concept-pair .concept-stack li { min-height: 6.4rem; }
+  .ov-chain { grid-template-columns: 1fr; gap: .9rem !important; }
+  .ov-chain a { display: flex; gap: .7rem; align-items: baseline; }
+  .ov-chain strong { min-width: 4.2rem; }
+  .ov-chain li + li::before { content: '▾'; left: 1.2rem; top: -.85rem; transform: none; line-height: 1; }
+  .concept-figure .subnet-row { grid-template-columns: 1fr 1fr; }
+  .bit-row li { font-size: .75rem; }
+  .tool-line, .tool-line.plain { grid-template-columns: 1fr; gap: 0; }
+  .tool-line.plain { gap: .5rem; }
+  .tool-row h6 small { display: block; margin: 0; }
+  .tool-gap { padding: .3rem 0 .85rem 2.2rem; text-align: left; }
+  .tool-gap b { display: inline; margin-right: .4rem; }
+  .tool-gap::before { left: 1.05rem; right: auto; top: 0; bottom: .5rem; border-bottom: 0; border-left: 2px solid var(--lay); }
+  .tool-gap::after { left: .72rem; right: auto; bottom: 0; border: .4rem solid transparent; border-top: .6rem solid var(--lay); border-bottom: 0; }
+}
+.with-map.stop-cards { grid-template-columns: minmax(0, 1fr); }
+.step-figures .concept-figure { margin: .4rem 0 1rem; }
+@media (min-width: 900px) {
+  .step-body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 1.6rem; align-items: start; }
+  .with-map .stop-card { padding: 1.3rem 1.5rem; }
+}
+@media (max-width: 599px) {
+  .mini .ov-s { font-size: 13px; }
+  .seq-text { font-size: 14px; }
+  .seq-name { font-size: 14px; }
+  .concept-svg:not(:has(.seq-life)) text { font-size: 14px; }
+  .concept-grid:has(th:nth-child(9)) { font-size: .72rem; }
+  .concept-grid:has(th:nth-child(9)) :is(th, td) { overflow-wrap: normal; padding-inline: 0; }
+}
+@media print {
+  .subject-map .concept-figure, .stop-card .concept-figure, .tool-row { break-inside: avoid; }
+  .subject-map *, .stop-card .concept-figure * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 </style>
   <script>
     window.MathJax = {
@@ -927,6 +1106,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <p id="subject-added" class="info-card" hidden></p>
 <div id="subject-body">
+
 
 <section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">機率在回答一個問題：結果還沒出來之前，能不能先算出它有多可能，平均會是多少？</p><p>先學會數可能的結果，再學「知道了一些事之後要怎麼改算」，接著算平均與離散程度。最後把前面的工具用在常見分布和一步一步變化的過程。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>分數加減乘除、從 $n$ 個東西選 $k$ 個的方法數 $\binom{n}{k}$、二元一次方程式。連續型的證明要會積分，可以放到第二輪。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>題目看完不知道從哪下手</strong><span>先用一句話寫出事件，例如「A：第一顆是偶數」。事件寫清楚，公式才放得進去。</span></li><li><strong>分不清互斥和獨立</strong><span>互斥是不能同時發生；獨立是知道一個，另一個的機率不變。兩個機率都大於 0 時，互斥就不可能獨立。</span></li><li><strong>條件機率的方向寫反</strong><span>把已知的事寫在直線右邊，它的機率放分母。寫完用中文唸一次，看是不是題目問的。</span></li><li><strong>期望值一算就是一大串加總</strong><span>先試著拆成很多個 0 或 1 的小變數，各算期望值再相加。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／5 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-none" data-step="basic"><a href="#step-basic"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">基本機率</span></a></li><li class="metro-stop stop-must" data-step="bayes"><a href="#step-bayes"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">貝氏定理</span></a></li><li class="metro-stop stop-often" data-step="mean"><a href="#step-mean"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">期望值</span></a></li><li class="metro-stop stop-none" data-step="dist"><a href="#step-dist"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">分布上界</span></a></li><li class="metro-stop stop-none" data-step="chain"><a href="#step-chain"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">馬可夫鏈</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-basic" data-step="basic"><header><span class="stop-no">第 1 步</span><h3>樣本空間與獨立</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prob.event.basic">樣本空間、事件機率、互斥與獨立</a></li></ul><p>這個考點本身較少考，但後面每一步都要用。先養成習慣：動筆前寫出全部結果有哪些。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>樣本空間 $\Omega$（sample space）</dt><dd>所有可能結果的集合，例如擲骰子是 1 到 6</dd></div><div><dt>事件（event）</dt><dd>你關心的那幾個結果，例如「擲出偶數」</dd></div><div><dt>$P(A)$</dt><dd>事件 $A$ 發生的機率</dd></div><div><dt>$A\cap B$、$A\cup B$</dt><dd>兩件事都發生；至少一件發生</dd></div><div><dt>$A^c$</dt><dd>$A$ 沒發生，機率是 $1-P(A)$</dd></div><div><dt>互斥（mutually exclusive）</dt><dd>不可能同時發生</dd></div><div><dt>獨立（independent）</dt><dd>知道一件發生，另一件的機率不變；算式是 $P(A\cap B)=P(A)P(B)$</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>分數運算與簡單計數。</dd><dt>讀到</dt><dd>每個結果一樣容易時，機率等於個數相除；$P(A\cup B)=P(A)+P(B)-P(A\cap B)$；獨立要用乘積檢查。兩個事件若各自只看不同的格子或骰子，而這些格子或骰子彼此獨立，兩個事件就獨立。題目說所有格子彼此獨立時，指定的幾格同時成立的機率，就是各格機率相乘。有觀察資料時，可以用出現次數除以總數來估計機率。</dd><dt>先跳過</dt><dd>機率公理的完整寫法、三個事件的排容、兩兩獨立與共同獨立的差別。</dd></dl><div class="practice-links"><a class="practice-link" href="prob.html#prob.event.basic">概念卡 · 樣本空間、事件機率、互斥與獨立</a><a class="practice-link is-q" href="prob.html#q-prob.event.basic-1">練這題 · 臺師大 113</a></div><label class="stop-check"><input type="checkbox" data-step-key="prob:basic"><span><strong>過關條件</strong>擲兩顆互相獨立的公平骰子，A 是第一顆為偶數，B 是點數和為 7，C 是點數和為 8。A 和 B 獨立嗎？A 和 C 呢？（$P(A)=1/2$、$P(B)=1/6$、$P(A\cap B)=1/12$，相乘剛好相等，獨立。$P(C)=5/36$、$P(A\cap C)=1/12$，不等於 $5/72$，不獨立。）再算 $P(A\cup B)$。（$7/12$。）</span></label></article><article class="info-card stop-card" id="step-bayes" data-step="bayes"><header><span class="stop-no">第 2 步</span><h3>條件機率與貝氏定理</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prob.event.conditional">條件機率、全機率公式與貝氏定理</a><span class="tier-chip tier-must">必考</span></li></ul><p>這科的主戰場。題目多半給「原因到結果」的機率，問「看到結果後，原因是哪個」。畫一棵兩層的樹就能解。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>$P(A\mid B)$（條件機率）</dt><dd>已經知道 $B$ 發生，這時 $A$ 的機率</dd></div><div><dt>乘法公式</dt><dd>$P(A\cap B)=P(A\mid B)P(B)$</dd></div><div><dt>分割（partition）</dt><dd>把所有情況分成幾類，不重疊也不遺漏，例如有感染和沒感染</dd></div><div><dt>全機率公式（total probability）</dt><dd>把通往同一結果的各條路徑機率加起來</dd></div><div><dt>貝氏定理（Bayes&#x27; theorem）</dt><dd>看到結果後，反推是哪個原因的公式</dd></div><div><dt>先驗、後驗機率（prior, posterior）</dt><dd>看到結果之前和之後，對原因的估計</dd></div><div><dt>偽陽性率（false positive rate）</dt><dd>沒感染的人卻驗出陽性的機率</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的交集與補事件。</dd><dt>讀到</dt><dd>$P(B)&gt;0$ 時，$P(A\mid B)=P(A\cap B)/P(B)$；用乘法公式求交集、用全機率公式算分母。貝氏定理就是「指定的那條路徑」除以「所有路徑的總和」。兩事件互斥時，條件機率是 0。</dd><dt>先跳過</dt><dd>很多事件連乘的鏈鎖法則、單純貝氏分類器。</dd></dl><div class="practice-links"><a class="practice-link" href="prob.html#prob.event.conditional">概念卡 · 條件機率、全機率公式與貝氏定理</a><a class="practice-link is-q" href="prob.html#q-prob.event.conditional-2">練這題 · 政大 113</a><a class="practice-link is-q" href="prob.html#q-prob.event.conditional-1">練這題 · 中興 111</a></div><label class="stop-check"><input type="checkbox" data-step-key="prob:bayes"><span><strong>過關條件</strong>某病的感染機率是 $1/10$，感染者驗出陽性的機率是 $9/10$，沒感染卻驗出陽性的機率是 $1/5$。驗出陽性的人其實沒感染的機率是多少？（兩條路徑是 $9/100$ 和 $18/100$，答案 $2/3$。）再算：$P(A)=1/2$、$P(B)=1/4$、$P(A\mid B)=2/3$，求 $P(B\mid A)$。（交集 $1/6$，答案 $1/3$。）</span></label></article><article class="info-card stop-card" id="step-mean" data-step="mean"><header><span class="stop-no">第 3 步</span><h3>期望值與變異數</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prob.random.moments">期望值與變異數</a><span class="tier-chip tier-often">常考</span></li></ul><p>先把結果換成數字，再算平均和離散程度。真正省力的一招，是把大問題拆成很多個 0 或 1。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>隨機變數 $X$（random variable）</dt><dd>把每個結果換成一個數字，例如擲出的點數</dd></div><div><dt>期望值 $E[X]$（expected value）</dt><dd>依機率加權的平均，也就是長期平均；離散型是每個值乘上機率再相加，連續型改用積分</dd></div><div><dt>變異數 $\text{Var}(X)$（variance）</dt><dd>離平均多遠的平方，再取平均</dd></div><div><dt>指示變數（indicator）</dt><dd>事件發生記 1、沒發生記 0，期望值就是該事件的機率</dd></div><div><dt>線性性質（linearity）</dt><dd>和的期望值等於期望值的和，不需要獨立</dd></div><div><dt>無向圖、自環</dt><dd>一些點和連接它們的邊，邊沒有方向；自環是點連到自己的邊</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的獨立，還有 $\binom{n}{2}=n(n-1)/2$。</dd><dt>讀到</dt><dd>變異數直接相加要獨立，或共變異數為 0（稱為不相關）；$\text{Var}(X)=E[X^2]-(E[X])^2$；$\text{Var}(aX)=a^2\,\text{Var}(X)$。數無向圖的邊時，$n$ 個點有 $n(n-1)/2$ 對不同的點，允許自環的話再加 $n$。</dd><dt>先跳過</dt><dd>用積分證明連續型的性質、共變異數的計算。</dd></dl><div class="practice-links"><a class="practice-link" href="prob.html#prob.random.moments">概念卡 · 期望值與變異數</a><a class="practice-link is-q" href="prob.html#q-prob.random.moments-1">練這題 · 臺師大 115</a><a class="practice-link" href="dm.html#dm.count.basic">概念卡 · 基本計數、排列組合、鴿籠原理</a></div><label class="stop-check"><input type="checkbox" data-step-key="prob:mean"><span><strong>過關條件</strong>擲一顆公平骰子，求點數 $X$ 的期望值和變異數。（$7/2$、$35/12$。）比較兩顆獨立骰子的點數和，與一顆骰子的點數乘 2：期望值和變異數各是多少，為什麼不同？（期望值都是 7；變異數是 $35/6$ 和 $35/3$，因為前者是兩個變異數相加，後者變成 4 倍。）再算：3 個點，每一對不同的點以 $1/2$ 的機率連邊，沒有自環，邊數的期望值是多少？（$3/2$。）</span></label></article><article class="info-card stop-card" id="step-dist" data-step="dist"><header><span class="stop-no">第 4 步</span><h3>常見分布與機率上界</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prob.random.distribution">隨機變數與機率分布</a></li><li><a href="#prob.random.bounds">機率上界</a></li></ul><p>先認得兩種重複試驗的分布，再學只知道平均和變異數時能說什麼。這兩個考點沒有概念卡，公式都在下面。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>分布（distribution）</dt><dd>隨機變數落在各個值或各段範圍的機率</dd></div><div><dt>二項分布（binomial）</dt><dd>做 $n$ 次，恰好成功幾次的分布</dd></div><div><dt>幾何分布（geometric）</dt><dd>做到第幾次才第一次成功的分布</dd></div><div><dt>連續型（continuous）</dt><dd>值可以落在一段區間裡的任何一點，用曲線下的面積代表機率，那條曲線叫密度函數</dd></div><div><dt>上界（upper bound）</dt><dd>保證不會超過的值，真正的機率可能小很多</dd></div><div><dt>馬可夫不等式（Markov）</dt><dd>只用平均值，估「大到某個程度」的機率上界</dd></div><div><dt>柴比雪夫不等式（Chebyshev）</dt><dd>用平均和變異數，估「離平均很遠」的機率上界</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的獨立，第 3 步的期望值與變異數。</dd><dt>讀到</dt><dd>設每次成功機率 $p$、各次獨立。二項分布恰好成功 $k$ 次的機率是 $\binom{n}{k}p^k(1-p)^{n-k}$，期望值 $np$，變異數 $np(1-p)$。幾何分布（$p&gt;0$）第 $k$ 次才第一次成功的機率是 $(1-p)^{k-1}p$，期望值 $1/p$。馬可夫：$X$ 不為負、$a&gt;0$ 時，$P(X\ge a)\le E[X]/a$。柴比雪夫：平均 $\mu$、$k&gt;0$ 時，$P(\lvert X-\mu\rvert\ge k)\le\text{Var}(X)/k^2$。</dd><dt>先跳過</dt><dd>卜瓦松分布、常態分布查表、動差生成函數。</dd></dl><div class="practice-links"><a class="practice-link" href="prob.html#prob.random.distribution">考點 · 隨機變數與機率分布</a><a class="practice-link" href="prob.html#prob.random.bounds">考點 · 機率上界</a></div><label class="stop-check"><input type="checkbox" data-step-key="prob:dist"><span><strong>過關條件</strong>公平骰子擲到第 3 次才第一次出現 6 點的機率是多少，平均要擲幾次才出現 6 點？（$25/216$，6 次。）公平硬幣獨立擲 4 次，恰好 2 次正面的機率是多少？（$3/8$。）某個不為負的隨機變數平均 50、變異數 25：用馬可夫估 $X\ge100$ 的機率上界，用柴比雪夫估離平均至少 10 的機率上界。（$1/2$ 和 $1/4$。）</span></label></article><article class="info-card stop-card" id="step-chain" data-step="chain"><header><span class="stop-no">第 5 步</span><h3>一步一步走的過程</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#prob.process.markov">狀態轉移與首次到達</a></li></ul><p>方法只有一招：想清楚下一步有哪些可能，列方程式。這個考點沒有概念卡，照「名詞」和「讀到」練熟過關題就夠。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>狀態（state）</dt><dd>現在的情況，例如「今天晴」或「手上有 2 元」</dd></div><div><dt>轉移機率（transition probability）</dt><dd>從這個狀態下一步變到另一個狀態的機率</dd></div><div><dt>馬可夫鏈（Markov chain）</dt><dd>下一步只看現在的狀態、不看怎麼來的過程</dd></div><div><dt>隨機漫步（random walk）</dt><dd>每一步隨機往左或往右走一格的過程</dd></div><div><dt>賭徒破產（gambler&#x27;s ruin）</dt><dd>每局輸贏 1 元，輸光或達到目標就停</dd></div><div><dt>$E_i$</dt><dd>從狀態 $i$ 出發，平均還要走幾步才停</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 2 步的全機率公式，第 3 步的期望值，解二元一次聯立方程式。</dd><dt>讀到</dt><dd>用全機率公式算兩步之後在哪個狀態。求平均還要幾步時，寫成「1 加上各個下一站的期望步數乘機率」，到終點的期望步數是 0。公平的賭徒破產（輸贏機率各 $1/2$、各局獨立），從 $i$ 元開始，到 0 元或 $N$ 元停止，先到 $N$ 的機率是 $i/N$，平均局數是 $i(N-i)$。</dd><dt>先跳過</dt><dd>長期穩定的分布、輸贏機率不同時的公式、連續時間的過程。</dd></dl><div class="practice-links"><a class="practice-link" href="prob.html#prob.process.markov">考點 · 狀態轉移與首次到達</a></div><label class="stop-check"><input type="checkbox" data-step-key="prob:chain"><span><strong>過關條件</strong>晴天隔天仍晴的機率是 $4/5$，雨天隔天轉晴的機率是 $2/5$，天氣只有這兩種，而且明天只看今天，今天晴，後天晴的機率是多少？（$4/5\times4/5+1/5\times2/5=18/25$。）再從 1 元開始公平賭局，到 0 元或 3 元停止，不套公式，自己列式求平均局數，再用 $i(N-i)$ 核對；先到 3 元的機率又是多少？（$E_1=1+E_2/2$、$E_2=1+E_1/2$，解出 $E_1=2$ 局；先到 3 元的機率是 $1/3$。）</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>先背一整排分布的公式</strong><span>先把第 1 到 3 步走穩。二項和幾何分布的公式都是獨立相乘再加上計數，自己推得出來。</span></li><li><strong>貝氏題直接套公式</strong><span>先畫樹、標出每條路徑的乘積，再決定誰當分子。題目問「沒感染」還是「感染」，圈起來再算。</span></li><li><strong>看到兩個事件就把機率相乘</strong><span>先問獨立是題目給的，還是自己猜的。沒給就用條件機率。</span></li><li><strong>算完就交</strong><span>花幾秒檢查：機率在 0 和 1 之間，交集的機率不大於任何一個事件，變異數不是負數。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>政大出在「計算機數學」卷，6 考次，占該校配分 2.2%。臺師大 113、115 學年各考 10 分，占 0.7%。中興 2 考次、中山 1 考次。共 11 考次。</p>
 <ul>

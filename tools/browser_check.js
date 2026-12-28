@@ -1276,6 +1276,7 @@ async function checkGlossaryAndPacing(page, base, width) {
   }
   for (const subject of ['net', 'sec'].filter(s => subjects.includes(s))) {
     await page.goto(`${base}/${subject}.html#who`);
+    await page.locator('#who summary').click();
     await page.locator('#who .who-table').waitFor({ state: 'visible' });
   }
   await page.goto(`${base}/school-nsysu.html`);
@@ -1284,6 +1285,41 @@ async function checkGlossaryAndPacing(page, base, width) {
     await page.goto(`${base}/school-${school}.html#pace`);
     await page.locator('#pace .pace-drill').waitFor({ state: 'visible' });
     await checkLayout(page, `${school} 作答節奏 ${width}`);
+  }
+  // 全局圖：不展開任何卡片就看得到，手機上的字不小於 11px，每一格都連得到步驟。
+  for (const [subject, figures] of [['net', 8], ['sec', 6]]) {
+    await page.goto(`${base}/${subject}.html`);
+    await page.evaluate(() => document.fonts.ready);
+    const seen = await page.evaluate(() => {
+      const figures = [...document.querySelectorAll('#map .concept-figure, .stop-card .concept-figure')];
+      const small = figures.flatMap(figure => [...figure.querySelectorAll('*')])
+        .filter(node => node.checkVisibility() && [...node.childNodes].some(child => child.nodeType === 3 && child.data.trim()))
+        .filter(node => {
+          const drawing = node.closest('svg');
+          const scale = drawing ? drawing.getBoundingClientRect().width / drawing.viewBox.baseVal.width : 1;
+          return parseFloat(getComputedStyle(node).fontSize) * scale < 11;
+        }).map(node => node.textContent.trim());
+      const spill = figures.flatMap(figure => [...figure.querySelectorAll('svg.ov-svg rect.ov-box')]).filter(rect => {
+        const outer = rect.getBoundingClientRect();
+        let text = rect.nextElementSibling;
+        for (; text?.matches('text.ov-t'); text = text.nextElementSibling) {
+          const inner = text.getBoundingClientRect();
+          const inside = inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+          if (inside && (inner.left < outer.left || inner.right > outer.right)) return true;
+        }
+        return false;
+      }).length;
+      const ids = [...document.querySelectorAll('[id]')].map(node => node.id);
+      return { visible: figures.filter(figure => figure.checkVisibility()).length, small, spill,
+        broken: [...document.querySelectorAll('#map a[href^="#"], a.map-place')].filter(link => !document.querySelector(link.getAttribute('href'))).length,
+        repeated: ids.filter((id, i) => ids.indexOf(id) !== i) };
+    });
+    assert.ok(seen.visible >= figures, `${subject} 只看得到 ${seen.visible} 張圖`);
+    assert.deepEqual(seen.small, [], `${subject} ${width} 圖中有太小的字`);
+    assert.equal(seen.spill, 0, `${subject} ${width} 圖中有字超出方框`);
+    assert.equal(seen.broken, 0);
+    assert.deepEqual(seen.repeated, []);
+    await checkLayout(page, `${subject} 全局圖 ${width}`);
   }
   // 116 新考線代的中山：線代頁不可變灰，並說明還沒有題目。
   await page.goto(`${base}/la.html`);
