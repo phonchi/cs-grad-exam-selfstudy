@@ -1,0 +1,108 @@
+## 效能
+- execution time |  | 執行時間 | 陸：運行時間 | 從開始到結束的總時間；CPU time 只算 CPU 真正在做的部分 | co.perf.metrics
+- response time |  | 回應時間 | 反應時間 | 計組裡指做完一件工作的總時間；作業系統裡指送出到第一次回應 | co.perf.metrics
+- throughput |  | 吞吐量 | 產量; 產出量 |  | co.perf.metrics
+- clock cycle | clock period; cycle time; clock cycle time | 時脈週期 | 陸：時鐘週期 |  | co.perf.metrics
+- clock rate | clock frequency | 時脈頻率 | 時脈速率; 陸：時鐘頻率 | 每秒有幾個時脈週期，是時脈週期的倒數，單位 Hz | co.perf.metrics
+- cycles per instruction | CPI | 每指令週期數 |  | 平均一道指令花幾個時脈週期；CPU 時間＝指令數×CPI×週期 | co.perf.metrics
+- million instructions per second | MIPS | 每秒百萬指令數 |  | 效能指標；別和 MIPS 處理器架構混淆 | co.perf.metrics
+- speedup | speed-up; speed up | 加速比 | 加速; 增速 |  | co.perf.metrics
+- Amdahl's law |  | Amdahl 定律 | 阿姆達爾定律 |  | co.perf.metrics
+- power consumption |  | 功耗 | 功率消耗 | 總功耗包含動態功耗（開關時）和靜態功耗（漏電） | co.perf.power
+## 指令集與組合語言
+- instruction set architecture | ISA | 指令集架構 | 陸：指令集體系結構 |  | co.isa.isa
+- RISC | reduced instruction set computer | 精簡指令集電腦 |  | 指令格式較規則、只有載入和儲存能碰記憶體；CISC 相反 | co.isa.isa
+- MIPS architecture | MIPS | MIPS 架構 |  | 課本常用的 RISC 處理器；別和效能指標 MIPS 混淆 | co.isa.isa
+- register |  | 暫存器 | 陸：寄存器 |  | co.isa.isa
+- opcode | operation code; op | 運算碼 | 操作碼 | 指令裡指出要做哪種運算的欄位 | co.isa.isa
+- immediate | immediate operand | 立即值 | 立即數 | 直接寫在指令裡的常數 | co.isa.isa
+- addressing mode |  | 定址模式 | 陸：尋址方式 |  | co.isa.isa
+- instruction format | R-type; I-type; J-type | 指令格式 |  | 指令的位元怎麼切成欄位；MIPS 有 R、I、J 三型 | co.isa.isa
+- assembly language | assembly; assembly code | 組合語言 | 陸：匯編語言 |  | co.isa.asm
+- procedure call | function call | 程序呼叫 | 副程式呼叫 | 跳去副程式並記下返回位址，做完再跳回 | co.isa.asm
+- caller |  | 呼叫者 |  | 發出呼叫的一方；caller-saved 暫存器由它保存 | co.isa.asm
+- callee |  | 被呼叫者 |  | 被呼叫的函式；用到 callee-saved 暫存器要先存再還原 | co.isa.asm
+- stack pointer | sp | 堆疊指標 | 陸：棧指針 | 指向堆疊頂端的暫存器；MIPS 堆疊往低位址長 | co.isa.asm
+## 計算機算術
+- bit |  | 位元 | 陸：比特; 陸：位 |  | co.arith.int
+- unsigned number | unsigned integer; unsigned | 無號數 | 無符號數 | 所有位元都當數值，只能表示 0 和正數 | co.arith.int
+- two's complement | 2's complement | 二補數 | 2 的補數; 陸：補碼 |  | co.arith.int
+- sign-magnitude | sign and magnitude; signed magnitude | 符號大小表示法 | 符號數值表示法; 陸：原碼 |  | co.arith.int
+- sign extension | sign-extend | 符號擴展 | 符號延伸 |  | co.arith.int
+- overflow |  | 溢位 | 陸：溢出 |  | co.arith.int
+- carry | carry-out; carry-in | 進位 |  |  | co.arith.int
+- floating point | floating-point number | 浮點數 |  |  | co.arith.float
+- single precision | float | 單精度 |  | IEEE 754 的 32 位元格式：1、8、23；雙精度是 1、11、52 | co.arith.float
+- fraction | significand; mantissa | 尾數 | 小數部分; 有效數 | 小數點後的部分；正規化時有效數 significand 是 1.fraction | co.arith.float
+- bias |  | 偏移量 | 偏差值 |  | co.arith.float
+- normalized number |  | 正規數 | 正規化數 |  | co.arith.float
+- denormalized number | subnormal; denormal | 次正規數 | 非正規數; 非正規化數 |  | co.arith.float
+- rounding | round to nearest even | 捨入 | 進位捨去 | 預設模式是捨入到最近，剛好一半時取偶數 | co.arith.float
+## 資料路徑與管線
+- datapath | data path | 資料路徑 | 陸：數據通路 |  | co.datapath.single
+- control signal |  | 控制訊號 | 陸：控制信號 |  | co.datapath.single
+- program counter | PC | 程式計數器 | 陸：程序計數器 | 存著下一道要取的指令位址的暫存器 | co.datapath.single
+- arithmetic logic unit | ALU | 算術邏輯單元 |  | 做加減與邏輯運算的電路 | co.datapath.single
+- multiplexer | MUX; mux | 多工器 | 陸：多路選擇器 |  | co.datapath.single
+- single-cycle | single cycle | 單週期 |  |  | co.datapath.single
+- critical path |  | 關鍵路徑 | 臨界路徑 |  | co.datapath.single
+- pipeline | pipelining | 管線 | 陸：流水線 |  | co.datapath.pipeline
+- pipeline stage | IF; ID; EX; MEM; WB | 管線階段 |  | MIPS 五階段：取指、解碼、執行、記憶體、寫回 | co.datapath.pipeline
+- hazard |  | 危障 | 危害; 陸：冒險 |  | co.datapath.pipeline
+- data hazard |  | 資料危障 | 資料危害 | 後面的指令要等前面的資料；常見的是寫後讀（RAW） | co.datapath.pipeline
+- control hazard | branch hazard | 控制危障 | 控制危害; 分支危障 | 分支還沒決定，不知道下一道該取哪裡的指令 | co.datapath.pipeline
+- structural hazard |  | 結構危障 | 結構危害 | 同一週期搶同一個硬體，而它來不及同時服務 | co.datapath.pipeline
+- stall | bubble; pipeline stall | 停頓 | 暫停; 氣泡 |  | co.datapath.pipeline
+- forwarding | bypassing | 前遞 | 前饋; 陸：旁路 | 把前一道指令剛算出的結果直接送給後面用；網路的是轉送封包 | co.datapath.pipeline
+- exception |  | 例外 | 陸：異常 | 計組裡指打斷正常執行的事件，如溢位、未定義指令 | co.datapath.exception
+## 分支預測與指令層級平行
+- branch | conditional branch | 分支 | 條件跳躍 |  | co.datapath.branch
+- taken |  | 跳 | 分支成立; 發生 | 分支條件成立而真的跳走；not taken 是不跳、往下執行 | co.datapath.branch
+- branch prediction |  | 分支預測 |  | 分支結果出來前先猜方向，猜錯要清掉並重取 | co.datapath.branch
+- branch predictor | 1-bit predictor; 2-bit predictor | 預測器 | 分支預測器 |  | co.datapath.branch
+- branch history table | BHT; branch prediction buffer | 分支歷史表 |  | 用分支位址查表，記錄預測狀態；常見 1 位元或 2 位元 | co.datapath.branch
+- branch target buffer | BTB | 分支目標緩衝區 |  | 記住分支跳去的目標位址，取指階段就能用 | co.datapath.branch
+- misprediction penalty | branch penalty | 誤判代價 | 預測錯誤懲罰 |  | co.datapath.branch
+- flush |  | 沖刷 | 清除; 沖掉 |  | co.datapath.branch
+- instruction-level parallelism | ILP | 指令層級平行 | 指令階層平行 |  | co.datapath.ilp
+- superscalar | multiple issue | 超純量 | 陸：超標量 | 硬體每個週期能同時發出多道指令；VLIW 則靠編譯器排好 | co.datapath.ilp
+- out-of-order execution | OoO; dynamic scheduling | 亂序執行 | 非循序執行 |  | co.datapath.ilp
+- register renaming |  | 暫存器重新命名 | 陸：寄存器重命名 |  | co.datapath.ilp
+- reservation station |  | 保留站 |  |  | co.datapath.ilp
+- reorder buffer | ROB | 重排序緩衝區 | 重排緩衝區 |  | co.datapath.ilp
+- speculation | speculative execution | 推測執行 | 猜測執行 | 還沒確定該不該做就先做，猜錯再取消 | co.datapath.ilp
+- instructions per cycle | IPC | 每週期指令數 |  | CPI 的倒數；作業系統的 IPC 是行程間通訊 | co.datapath.ilp
+## 快取
+- cache |  | 快取 | 快取記憶體; 陸：高速緩存 |  | co.memory.cache
+- memory hierarchy |  | 記憶體階層 | 陸：存儲器層次結構 | 越靠近處理器越快、越小、越貴的多層安排 | co.memory.cache
+- locality | temporal locality; spatial locality | 區域性 | 局部性 | 最近用過的、或在它附近的資料，很可能快要用到 | co.memory.cache
+- hit | cache hit | 命中 |  | 要的資料在快取裡找得到 | co.memory.cache
+- miss | cache miss | 失誤 | 未命中; 錯失 | 要的資料不在快取，得到下一層去拿 | co.memory.cache
+- miss rate | miss ratio | 失誤率 | 未命中率 | 失誤次數除以存取次數；命中率（hit rate）＝1 減它 | co.memory.cache
+- miss penalty |  | 失誤代價 | 失誤懲罰 | 失誤時到下一層把區塊搬回來多花的時間 | co.memory.cache
+- average memory access time | AMAT | 平均記憶體存取時間 |  | 命中時間＋失誤率×失誤代價 | co.memory.cache
+- block | cache block; cache line; line | 區塊 | 快取列 | 快取一次搬進來的最小單位；作業系統裡 block 指磁碟區塊 | co.memory.cache
+- tag |  | 標籤 | 標記 | 位址的高位元，用來確認這格快取是不是要找的區塊 | co.memory.cache
+- index | set index | 索引 |  | 位址的中間位元，決定去看快取的哪一格或哪一組 | co.memory.cache
+- block offset | byte offset; offset | 區塊偏移 | 區塊內位移 | 位址的低位元，指出在區塊裡的第幾個位元組 | co.memory.cache
+- direct-mapped | direct mapped | 直接映射 | 直接對映 | 每個區塊只能放在快取的固定一格 | co.memory.cache
+- set associative | n-way set associative | 集合關聯 | 組關聯; 集合關聯式 |  | co.memory.cache
+- fully associative |  | 全關聯 | 完全關聯 | 區塊可放在任何一格；要比對全部標籤 | co.memory.cache
+- least recently used | LRU | 最近最少使用 | 最久未使用 | 替換時丟掉最久沒被用到的那一個 | co.memory.cache
+- write-through | write through | 寫穿 | 直接寫入 | 寫入時快取和下一層同時更新 | co.memory.cache
+- write-back | write back | 寫回 | 延後寫入 | 只先寫快取，被換出時才更新下一層；別和 WB 階段混淆 | co.memory.cache
+- conflict miss | collision miss | 衝突失誤 | 碰撞失誤 | 快取還沒裝滿，卻因為對到同一組而被擠掉 | co.memory.cache
+## 虛擬記憶體與主記憶體
+- virtual memory |  | 虛擬記憶體 | 陸：虛擬內存 | 讓每個程式以為自己獨占一大塊記憶體的機制 | co.memory.translation
+- virtual address |  | 虛擬位址 |  |  | co.memory.translation
+- physical address |  | 實體位址 | 陸：物理地址 | 主記憶體中真正的位址；網路的 physical address 是 MAC 位址 | co.memory.translation
+- page |  | 頁 | 分頁 | 虛擬位址空間切成的固定大小的塊，常見 4 KiB | co.memory.translation
+- page table |  | 分頁表 | 頁表 |  | co.memory.translation
+- translation lookaside buffer | TLB; translation look-aside buffer | 轉譯後備緩衝區 | 轉譯旁視緩衝區 | 存最近用過的分頁表項目的小快取，省去查表 | co.memory.translation
+- page fault |  | 缺頁 | 分頁錯誤; 頁錯誤 |  | co.memory.translation
+- DRAM | dynamic RAM; dynamic random access memory | 動態隨機存取記憶體 |  | 用電容存、需定時刷新，做主記憶體；SRAM 較快，做快取 | co.memory.dram
+## 輸入輸出與平行處理
+- bus |  | 匯流排 | 陸：總線 | 多個元件共用的一組傳輸線 | co.io.io
+- direct memory access | DMA | 直接記憶體存取 |  | 裝置直接和記憶體搬資料，搬完才中斷處理器 | co.io.io
+- multiprocessor | shared-memory multiprocessor | 多處理器 |  | 多個處理器共用同一塊記憶體的系統 | co.io.multicore
+- cache coherence |  | 快取同調 |  | 各處理器對同一個位址的讀寫不會看到互相矛盾的舊值 | co.io.coherence

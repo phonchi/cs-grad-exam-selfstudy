@@ -18,6 +18,9 @@ from concept_visuals import render_visual
 from school_pages import read_claims, read_content, school_page
 from school_guide import guide_card, pixel_boss
 from subject_guide import subject_guide
+from glossary import exam_english, glossary_section
+from exam_matrix import matrix
+from pacing import all_schools_table
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -356,8 +359,11 @@ def read_concept(topic_id):
     path = ROOT / f"content/concepts/{topic_id}.md"
     if not path.is_file():
         return {}
-    _, text = front_matter(public_text(path.read_text(encoding="utf-8")))
-    return sections(text, 2)
+    fields, text = front_matter(public_text(path.read_text(encoding="utf-8")))
+    concept = sections(text, 2)
+    if fields.get("priority"):
+        concept["priority"] = fields["priority"]
+    return concept
 
 
 def topic_card(topic, schools, solutions, concept):
@@ -379,7 +385,8 @@ def topic_card(topic, schools, solutions, concept):
              + trend + '<span class="topic-schools">' + "".join(cells) + '</span>')
 
     practice = "".join(solution_card(item) for item in solutions)
-    heading = f'<span class="topic-name">{escape(public_text(topic["name"]))}</span>'
+    last = '<span class="priority-last">比重不高，最後再讀</span>' if concept.get("priority") == "last" else ""
+    heading = f'<span class="topic-name">{escape(public_text(topic["name"]))}</span>{last}'
     counts = f'<span class="selected-hits">所選學校命中 {topic["hits"]}/{topic["slots"]}</span>'
     return f'''
 <details class="topic reading" id="{tid}" data-topic-id="{tid}" data-unit="{escape(topic['unit'])}">
@@ -424,6 +431,13 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
                  f'<div class="markdown lazy-math">{ranking}</div></details>')
     if anchors and subject not in SIMULATORS:
         anchors = [item for item in anchors if item[0] != "simulators"]
+    terms = glossary_section(ROOT, subject, name, topic_lookup, public_text, markdown)
+    if terms and anchors:
+        at = next((i for i, item in enumerate(anchors) if item[0] == "topics"), len(anchors))
+        anchors.insert(at, ("glossary-list", "中英對照"))
+    who = matrix(ROOT, subject, {t["id"]: t for t in topics}, schools, papers, public_text)
+    if who and anchors:
+        anchors.insert(0, ("who", "哪些學校會考"))
     sims = SIMULATORS.get(subject, ())
     entrances = "".join(f'<a class="btn" href="#{key}">{label}</a>' for key, label in sims)
     simulator_links = f'<div class="controls-bar"><strong>模擬器</strong>{entrances}</div>' if sims else ""
@@ -435,7 +449,9 @@ def subject_page(subject, name, topics, schools, solutions, concepts, index, pap
     return f'''
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <div id="subject-body">
+{who}
 {guide}
+{terms}
   <section class="subject-tools" id="topics" aria-label="考點索引">
     <div class="controls-bar">
       <label>單元索引 <select id="unit-filter">{select_options([("", "全部單元"), *units])}</select></label>
@@ -534,6 +550,27 @@ def sources_page(papers, schools):
 </section>'''
 
 
+def tips_page(schools):
+    """考場心法：配速、倒扣算法、練習方法與題目常見英文。"""
+    text = read("content/exam_tips.md")
+    parts = sections(text, 2)
+    ids = ("budget", "rules", "guess", "habits", "practice")
+    if len(parts) != len(ids):
+        raise ValueError("考場心法的段落數與錨點不符")
+    schedule = load("data/exam_schedule.json")["schools"]
+    blocks, anchors = [], []
+    for key, (title, body) in zip(ids, parts.items()):
+        before, mark, after = body.partition("{{各校時間}}")
+        html = f'<div class="markdown">{markdown(before)}</div>'
+        if mark:
+            html += all_schools_table(schools, schedule) + f'<div class="markdown">{markdown(after)}</div>'
+        blocks.append(f'<section id="{key}"><h2>{escape(title)}</h2>{html}</section>')
+        anchors.append((key, title))
+    blocks.append('<section id="exam-english"><h2>題目常見英文</h2><p class="section-lead">專有名詞在各科頁的「名詞中英對照」，'
+                  '這裡是題目在下指令時用的字。看錯一個字，整題就白寫。</p>' + exam_english(ROOT, markdown) + '</section>')
+    return "\n".join(blocks), anchors + [("exam-english", "題目常見英文")]
+
+
 def main():
     summary = load("analysis/summary.json")
     taxonomy = load("data/taxonomy.json")
@@ -574,7 +611,7 @@ def main():
             school_slots[(topic["subject"], school)] = max(school_slots[(topic["subject"], school)], counts["slots"])
     regular = {subject: [school for school in offered[subject] if school_slots[(subject, school)] >= 3]
                for subject in subjects}  # 導覽說明只列十年內至少 3 年有考的學校
-    primary = {"index": "首頁", "schools": "各校", "quiz": "自測", "sources": "考古題"}
+    primary = {"index": "首頁", "schools": "各校", "quiz": "自測", "tips": "考場心法", "sources": "考古題"}
     short = {subject: SUBJECT_SHORT.get(subject, name) for subject, name in subjects.items()}
     page_template = Template(asset("page.html"))
     css = asset("base.css")
@@ -619,6 +656,10 @@ def main():
     body, data = home_page(direction, schools, topics, params, bosses)
     # 各校各科的總配分占比：首頁「今天先做」依此加權，讓分數少的加考科目不會因考點少而排到最前面
     data["subjectShare"] = {school: summary["schools"][school]["subject_points_share"] for school in schools}
+    for school, entry in load("data/exam_schedule.json")["schools"].items():
+        if entry.get("subjects"):  # 116 已不考的科目，不拿來加權今天的考點
+            data["subjectShare"][school] = {s: v for s, v in data["subjectShare"][school].items()
+                                            if s in entry["subjects"] or s == "algo"}
     data["questionIds"] = [question["id"] for question in solutions]  # 錯題數只算本站有的題目
     save("index", "資工所考古題衝刺站", "", [], body, data, asset("home.js"))
     topic_lookup = {t["id"]: {**t, "name": public_text(t["name"])} for t in summary["topics"]}
@@ -627,8 +668,9 @@ def main():
         body, data, anchors = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
                                            direction["一"], topic_lookup)
         script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
-        if subject in {"ds", "algo"}:
+        if subject in {"ds", "algo", "net"}:  # 有逐步圖解的科目
             script += "\n" + asset("concept_visuals.js")
+        script += "\n" + asset("glossary.js")
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", anchors,
              body, data, script)
     all_subjects = {s["id"]: s["name"] for s in taxonomy["subjects"]}
@@ -646,6 +688,8 @@ def main():
                                     topic_lookup, FORMATS, public_text)
         save(f"school-{school}", f"{name}｜考試攻略", "", anchors, body, {}, asset("guide.js"))
     save("quiz", "自測", "", [], asset("quiz.html"), {"questions": solutions}, asset("quiz.js"))
+    body, anchors = tips_page(schools)
+    save("tips", "考場心法", "考試時間不夠怎麼辦，題目英文怎麼看", anchors, body, {})
     save("sources", "考古題", "", [], sources_page(papers, schools), {}, asset("sources.js"))
     TMP.rmdir()
     print(f"建置完成：{len(primary) + len(subjects) + len(schools)} 頁、{len(solutions)} 題代表題")

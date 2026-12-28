@@ -4,6 +4,8 @@ from collections import deque
 from html import escape
 from math import atan2, degrees, hypot
 
+from net_sec_visuals import build as net_sec_figures
+
 
 WIDTH, HEIGHT = 360, 180
 
@@ -297,6 +299,7 @@ FIGURES = {
     "dm.set.relation": hasse, "la.ortho.ls": projection, "prog.memory.pointers": pointers,
     "net.basic.performance": delays, "sec.crypto.publickey": public_keys, "prob.event.conditional": bayes,
 }
+FIGURES.update(net_sec_figures(figure, grid, trace))
 
 SIMULATOR_LINKS = {
     "algo.graph.sssp": ("dijkstra", "在 Dijkstra 模擬器逐步追蹤距離"),

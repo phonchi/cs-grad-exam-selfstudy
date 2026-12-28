@@ -1,0 +1,107 @@
+## 系統結構
+- kernel |  | 核心 | 陸：內核 | 一直留在記憶體、掌控硬體的那部分；線性代數的 kernel 是核空間 | os.intro.structure
+- user mode |  | 使用者模式 | 陸：用戶態 | 一般程式執行時的身分，不能直接碰硬體 | os.intro.structure
+- kernel mode | supervisor mode; privileged mode; system mode | 核心模式 | 監督模式; 特權模式; 陸：內核態 | 作業系統執行時的身分，可以做特權指令 | os.intro.structure
+- privileged instruction |  | 特權指令 |  |  | os.intro.structure
+- system call | syscall | 系統呼叫 | 陸：系統調用 |  | os.intro.structure
+- interrupt |  | 中斷 |  |  | os.intro.structure
+- trap | exception; software interrupt | 陷阱 | 軟體中斷; 例外 | 程式自己引起、主動進入核心，例如系統呼叫；外部裝置引起的叫中斷 | os.intro.structure
+- interrupt service routine | ISR; interrupt handler | 中斷服務常式 | 中斷處理常式 | 中斷發生後核心用來處理它的程式，由中斷向量找到 | os.intro.structure
+- microkernel |  | 微核心 | 陸：微內核 | 核心只留最少功能，其餘服務移到使用者空間 | os.intro.structure
+- monolithic kernel | monolithic | 單體核心 | 單核心; 巨核心; 陸：宏內核 | 主要的系統服務都放在核心空間；別和單核心處理器搞混 | os.intro.structure
+- virtual machine | VM | 虛擬機器 | 陸：虛擬機 | 用軟體模擬出一台電腦；VM 也可能指虛擬記憶體，看上下文 | os.security.virtualization
+## 行程與執行緒
+- process |  | 行程 | 處理程序; 陸：進程 |  | os.process.process
+- process control block | PCB | 行程控制表 | 行程控制區塊 | 核心替每個行程記的資料：狀態、PC、暫存器、開啟的檔案 | os.process.process
+- ready | ready state | 就緒 | 備妥 | 萬事俱備只差 CPU 的狀態 | os.process.process
+- waiting | blocked; waiting state | 等待 | 阻塞 | 在等 I/O 之類的事件完成，給它 CPU 也不能跑 | os.process.process
+- zombie process | zombie; defunct | 殭屍行程 |  | 已結束但父行程還沒 `wait()` 收走結束狀態的行程 | os.process.process
+- interprocess communication | IPC; inter-process communication | 行程間通訊 | 行程間溝通; 陸：進程間通信 | 共用記憶體或訊息傳遞；計組的 IPC 是每週期指令數 | os.process.process
+- context switch | context switching | 上下文切換 | 內文切換; 環境切換 |  | os.process.thread
+- thread |  | 執行緒 | 陸：線程 |  | os.process.thread
+- user-level thread | user thread | 使用者執行緒 | 使用者層級執行緒 | 由使用者空間的函式庫管理；多對一時一條卡住全部卡住 | os.process.thread
+- kernel-level thread | kernel thread | 核心執行緒 | 核心層級執行緒 | 由核心管理與排程，可分到不同核心上跑 | os.process.thread
+- concurrency | concurrent | 並行 | 陸：並發 | 多件事的進行期間重疊；單核心輪流做也算 | os.process.thread
+- parallelism | parallel | 平行 | 陸：並行 | 真的同時執行；只是輪流推進的叫並行 concurrency | os.process.thread
+- stack |  | 堆疊 | 陸：棧 | 行程裡放區域變數與返回位址的區域；資料結構的 stack 是後進先出 | os.process.thread
+- heap |  | 堆積 | 陸：堆 | 程式動態配置用的記憶體區；和資料結構的堆積無關 | os.process.thread
+## CPU 排程
+- CPU scheduling | scheduling algorithm; scheduler | CPU 排程 | 排班; 陸：調度 | 決定就緒佇列裡誰先拿到 CPU | os.sched.sched
+- ready queue |  | 就緒佇列 | 陸：就緒隊列 |  | os.sched.sched
+- CPU burst | burst time | CPU 爆發 | CPU 叢發; CPU 分割 | 行程這一輪要連續用 CPU 多久 | os.sched.sched
+- preemptive | preemption; preemptive scheduling | 搶占 | 可搶先; 可奪取; 陸：搶佔式 | 可以把正在跑的行程中途換下來；nonpreemptive 則不行 | os.sched.sched
+- first-come, first-served | FCFS; FIFO | 先到先服務 | 先來先做 | 照到達順序做，不搶占 | os.sched.sched
+- shortest job first | SJF; shortest-job-first | 最短工作優先 | 最短工作先做 | 工作同時到達時，平均等待時間最小 | os.sched.sched
+- shortest remaining time first | SRTF; SRT; preemptive SJF | 最短剩餘時間優先 |  | 可搶占的 SJF：有剩餘時間更短的進來就換人 | os.sched.sched
+- round-robin | RR; round robin | 循環分時 | 依序循環; 輪轉法; 陸：時間片輪轉 | 每人輪流跑一個時間配額，用完排到隊尾 | os.sched.sched
+- time quantum | time slice | 時間配額 | 時間量; 陸：時間片 | RR 裡每次最多能連續跑的時間 | os.sched.sched
+- priority scheduling | priority | 優先權排程 | 優先等級排程 | 優先權高的先做；注意題目是數字小還是大代表高 | os.sched.sched
+- multilevel feedback queue | MLFQ; MFQ | 多層回饋佇列 | 多層反饋佇列 | 多個佇列，行程會依表現在佇列間升降 | os.sched.sched
+- turnaround time |  | 周轉時間 | 回復時間; 往返時間 | 完成時刻減到達時刻 | os.sched.sched
+- waiting time |  | 等待時間 |  | 在就緒佇列裡等的時間總和；等 I/O 的時間不算 | os.sched.sched
+- response time |  | 回應時間 | 反應時間 | 到達後到第一次拿到 CPU；計組的 response time 是做完的總時間 | os.sched.sched
+- convoy effect |  | 護航效應 | 護送現象 |  | os.sched.sched
+- starvation | indefinite blocking | 飢餓 | 餓死; 無限期阻塞 |  | os.sched.sched
+- aging |  | 老化 |  | 等越久優先權越高，用來解決飢餓 | os.sched.sched
+## 同步
+- race condition |  | 競爭條件 | 競爭情況; 競速狀況 |  | os.sync.cs
+- critical section | critical region | 臨界區 | 臨界區間; 臨界區段 |  | os.sync.cs
+- mutual exclusion |  | 互斥 |  | 同一時間最多一個在臨界區；也是死結四條件之一 | os.sync.cs
+- progress |  | 進展 | 行進 |  | os.sync.cs
+- bounded waiting |  | 有限等待 | 限制性等待 |  | os.sync.cs
+- atomic operation | atomic; atomically | 原子操作 | 不可分割運算; 單元運算 |  | os.sync.cs
+- test-and-set | test_and_set; TAS; TestAndSet | 測試並設定 |  | 硬體提供的原子指令：讀出舊值同時設成真，用來做鎖 | os.sync.cs
+- spinlock | spin lock | 自旋鎖 | 旋轉鎖 | 拿不到鎖就一直繞圈重試；多核心且鎖很短時才划算 | os.sync.cs
+- busy waiting | busy wait | 忙等 | 忙碌等待 | 等待時仍占著 CPU 空轉 | os.sync.cs
+- mutex lock | mutex; lock | 互斥鎖 | 陸：互斥量 | 進臨界區前 acquire、出來 release，只有上鎖的人能解 | os.sync.semaphore
+- semaphore | counting semaphore; binary semaphore | 號誌 | 信號標; 陸：信號量 | 一個整數加 wait（P）、signal（V）兩個原子操作 | os.sync.semaphore
+- monitor |  | 監督器 | 監視器; 陸：管程 | 把共用資料和操作包在一起，保證一次只有一個在裡面執行 | os.sync.semaphore
+- condition variable |  | 條件變數 | 陸：條件變量 | 在 monitor 或鎖裡等某條件成立；signal 沒人等就沒作用 | os.sync.semaphore
+- producer-consumer problem | bounded-buffer problem | 生產者消費者問題 | 有限緩衝區問題 | 一方放、一方拿；緩衝區滿或空時要等 | os.sync.semaphore
+- readers-writers problem | reader-writer | 讀者寫者問題 | 讀取者寫入者問題 | 多個讀者可同時讀，寫者必須獨占 | os.sync.semaphore
+## 死結
+- deadlock |  | 死結 | 陸：死鎖 |  | os.deadlock.deadlock
+- hold and wait | hold-and-wait | 持有並等待 | 占用並等待 | 死結條件：手上拿著資源，又在等別的資源 | os.deadlock.deadlock
+- no preemption |  | 不可搶占 | 不可搶先; 不可奪取 | 死結條件：資源只能由持有者自己放掉 | os.deadlock.deadlock
+- circular wait |  | 循環等待 | 環狀等待 |  | os.deadlock.deadlock
+- deadlock prevention |  | 死結預防 |  | 事先讓四個條件之一永遠不成立 | os.deadlock.deadlock
+- deadlock avoidance |  | 死結避免 | 死結迴避 | 每次分配前先檢查會不會進入不安全狀態 | os.deadlock.deadlock
+- safe state |  | 安全狀態 |  | 找得到一個順序讓所有行程都做完；不安全不等於已死結 | os.deadlock.deadlock
+- Banker's algorithm |  | 銀行家演算法 |  |  | os.deadlock.deadlock
+- resource-allocation graph | RAG; resource allocation graph | 資源配置圖 | 資源分配圖 |  | os.deadlock.deadlock
+## 記憶體管理
+- logical address | virtual address | 邏輯位址 | 虛擬位址 |  | os.memory.alloc
+- page |  | 頁 | 分頁 | 邏輯位址空間切成的固定大小的塊 | os.memory.alloc
+- frame | page frame | 頁框 | 陸：頁幀 | 實體記憶體切成的塊，和頁一樣大；網路的 frame 是訊框 | os.memory.alloc
+- page table |  | 分頁表 | 頁表; 分頁表格 | 記著每一頁放在哪個頁框的表；一筆叫 PTE | os.memory.alloc
+- translation lookaside buffer | TLB; translation look-aside buffer | 轉譯後備緩衝區 | 轉譯旁視緩衝區 | 存最近查過的分頁表項目的小快取 | os.memory.alloc
+- segmentation |  | 分段 | 陸：分段式 |  | os.memory.alloc
+- internal fragmentation |  | 內部碎裂 | 內部斷裂; 陸：內部碎片 | 分到的塊比需要的大，塊內剩下的用不到 | os.memory.alloc
+- external fragmentation |  | 外部碎裂 | 外部斷裂; 陸：外部碎片 | 空位總量夠，但不相連而放不進去 | os.memory.alloc
+- virtual memory |  | 虛擬記憶體 | 陸：虛擬內存 | 讓行程能用比實體記憶體還大的位址空間 | os.memory.demand_paging
+- demand paging |  | 需求分頁 | 陸：請求分頁 |  | os.memory.demand_paging
+- page fault | page-fault | 缺頁 | 分頁錯誤; 頁錯誤 | 要用的頁不在記憶體；載入後重做那道指令，非法位址則終止 | os.memory.demand_paging
+- dirty bit | modify bit | 髒位元 | 修改位元 |  | os.memory.demand_paging
+- effective access time | EAT; effective memory access time | 有效存取時間 |  | 各種情況的時間乘上機率再相加，例如 TLB 命中或缺頁 | os.memory.demand_paging
+- copy-on-write | COW; copy on write | 寫入時複製 | 寫時複製 |  | os.memory.demand_paging
+- working set | working-set model | 工作集 | 工作集合 |  | os.memory.demand_paging
+- thrashing |  | 輾轉現象 | 顛簸; 陸：抖動 | 頁框太少，一直忙著換頁，CPU 使用率反而掉下來 | os.memory.demand_paging
+- page replacement | page-replacement algorithm | 頁面置換 | 分頁替換 | 頁框滿了，選一頁換出去騰位置 | os.memory.replacement
+- reference string |  | 參考串 | 參考字串; 陸：引用串 |  | os.memory.replacement
+- least recently used | LRU | 最近最少使用 | 最久未使用 | 換掉最久沒被用到的那一頁 | os.memory.replacement
+- second-chance algorithm | clock algorithm; second chance | 二次機會 | 時鐘演算法 | FIFO 加參考位元：位元是 1 就清成 0 並放過一次 | os.memory.replacement
+- Belady's anomaly |  | Belady 異常 | Belady 反常 |  | os.memory.replacement
+## 儲存與檔案系統
+- file system |  | 檔案系統 | 陸：文件系統 | 管理磁碟上檔案與目錄怎麼存放的部分 | os.storage.fs
+- block | disk block | 區塊 | 磁碟區塊; 陸：塊 | 磁碟讀寫的最小單位；計組的 block 是快取區塊 | os.storage.fs
+- inode | index node | inode | 索引節點 |  | os.storage.fs
+- indirect pointer | single indirect; double indirect | 間接指標 | 間接區塊 |  | os.storage.fs
+- indexed allocation |  | 索引配置 | 索引分配 | 用一個索引區塊列出檔案所有區塊；鏈結配置則一塊指下一塊 | os.storage.fs
+- cylinder |  | 磁柱 | 陸：柱面 |  | os.storage.disk
+- seek time | seek | 尋軌時間 | 搜尋時間; 陸：尋道時間 | 讀寫頭移到目標磁軌的時間 | os.storage.disk
+- rotational latency | rotational delay | 旋轉延遲 |  |  | os.storage.disk
+- disk scheduling |  | 磁碟排程 | 陸：磁盤調度 | 決定待處理的磁柱請求先做哪個，算讀寫頭總移動量 | os.storage.disk
+- shortest seek time first | SSTF | 最短尋軌時間優先 | 最短搜尋時間優先; 陸：最短尋道時間優先 | 先做離讀寫頭最近的請求；可能飢餓 | os.storage.disk
+- SCAN | elevator algorithm | 掃描法 | 電梯演算法 | 讀寫頭一路掃到底再折返；LOOK 只走到最遠的請求 | os.storage.disk
+- RAID | redundant array of independent disks; redundant array of inexpensive disks | 磁碟陣列 | 容錯式磁碟陣列 | 多顆磁碟合用：0 條帶、1 鏡射、5 分散同位元 | os.storage.disk
+- solid-state drive | SSD | 固態硬碟 | 陸：固態盤 | 沒有機械臂，不必尋軌；要重寫舊資料得先整塊抹除 | os.storage.ssd

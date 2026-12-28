@@ -170,3 +170,43 @@
 @media (min-width: 900px) {
   .card-terms dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
 }
+
+/* 網路與資安圖解 */
+.concept-svg { display: block; width: min(100%, 34rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.seq-life { stroke: var(--card-border); stroke-dasharray: 3 3; }
+.seq-actor { fill: var(--paper); stroke: var(--accent2); }
+.seq-name { font: 700 11.5px var(--sans); fill: var(--accent2); }
+.seq-text { font: 600 11px var(--sans); fill: var(--ink); }
+.seq-line { stroke: var(--accent2); stroke-width: 1.6; }
+.seq-line.good { stroke: var(--accent3); }
+.seq-line.bad { stroke: var(--accent); }
+.wave { fill: none; stroke: var(--accent2); stroke-width: 2.2; }
+.wave-zero { stroke: var(--card-border); }
+.mark-bad { color: var(--accent); }
+.concept-stack, .concept-chain { list-style: none; margin: .3rem 0; padding: 0; display: grid; gap: .25rem; }
+.concept-stack li, .concept-chain li { border: 1px solid var(--card-border); border-radius: 5px; background: var(--card); padding: .35rem .5rem; margin: 0; }
+.concept-stack li { min-height: 3.6rem; }
+.concept-stack strong, .concept-chain strong { display: block; font-size: .92em; }
+.concept-stack span, .concept-chain span { font-size: .88em; }
+.concept-stack .fill { border-left: 5px solid var(--accent2); }
+.concept-stack .guard { border-left: 5px solid var(--accent3); }
+.concept-stack .bad { border-left: 5px solid var(--accent); color: var(--accent); }
+.concept-chain { counter-reset: link; margin-top: .7rem; }
+.concept-chain li + li { position: relative; margin-top: .75rem; }
+.concept-chain li + li::before { content: '↓'; position: absolute; top: -1.35rem; left: 50%; color: var(--accent2); font-weight: 700; }
+.encap { display: flex; align-items: stretch; gap: .25rem; border: 2px solid var(--accent2); border-radius: 6px; padding: .25rem; background: var(--card); flex: 1 1 auto; min-width: 0; }
+.encap > span { font-size: .8rem; font-weight: 700; padding: .25rem; text-align: center; align-self: center; min-width: 0; }
+.encap small { display: block; font-weight: 400; color: var(--muted); }
+.encap-net { border-color: var(--accent3); }
+.encap-trans { border-color: #a35c00; }
+.encap-app { border-color: var(--accent); justify-content: center; }
+.encap + table, .encap + .concept-grid { margin-top: .7rem; }
+.concept-work { margin: 0; padding: .7rem .8rem; border-radius: 6px; font-size: .85rem; line-height: 1.6; overflow-x: auto; }
+.priority-last { display: inline-block; border: 1px solid var(--muted); color: var(--muted); border-radius: 4px; padding: 0 .4rem; font: 600 .78rem/1.6 var(--sans); margin-left: .4rem; }
+.concept-pair:has(.concept-stack) { align-items: start; }
+.who-table td { text-align: center; }
+.who-table td small { display: block; color: var(--muted); }
+.who-points th, .who-points td { border-top: 2px solid var(--accent2); font-size: .85rem; }
+.pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
+.who-table td, .who-table td small { white-space: nowrap; }
+.who-table th[scope="row"] { min-width: 9.5rem; }

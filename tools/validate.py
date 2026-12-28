@@ -99,7 +99,7 @@ def main():
     school_pages = {f"school-{school}" for school in schools}
     private_prefixes = tuple(p["paper_id"].lower() + "#" for p in papers if private(p))
     pages = {}
-    for page in ("index", *subjects, "schools", "quiz", "sources", *sorted(school_pages)):
+    for page in ("index", *subjects, "schools", "quiz", "tips", "sources", *sorted(school_pages)):
         filename = ROOT / f"{page}.html"
         if not filename.is_file():
             check(False, f"未產生 {filename.name}")
@@ -176,6 +176,22 @@ def main():
             terms = [line for line in parts.get("名詞解釋", "").splitlines() if line.strip()]
             check("白話導讀" in parts, f"{path.name} 缺白話導讀")
             check(len(terms) >= 4 and all("＝" in line for line in terms), f"{path.name} 名詞解釋不足 4 項或格式不對")
+            if parts.get("名詞解釋") and subject in ("net", "sec"):
+                check(all(h in parts for h in ("核心觀念", "必背公式與結論", "易混淆", "考前速查")), f"{path.name} 段落不齊")
+        glossary = ROOT / f"content/glossary/{subject}.md"
+        check(glossary.is_file(), f"{subject} 缺中英對照表")
+        if glossary.is_file():
+            seen = set()
+            for line in glossary.read_text(encoding="utf-8").splitlines():
+                if not line.startswith("- "):
+                    continue
+                cells = [c.strip() for c in line[2:].split("|")]
+                check(len(cells) == 6 and re.search(r"[A-Za-z]", cells[0]) and cells[2],
+                      f"{glossary.name} 欄位不齊或缺英文、中文：{line[:50]}")
+                key = (cells[0].lower(), cells[2])
+                check(key not in seen, f"{glossary.name} 重複：{cells[0]}")
+                seen.add(key)
+                check(cells[-1] in {t["id"] for t in summary["topics"]}, f"{glossary.name} 的考點不存在：{cells[-1]}")
         record = references.get(subject)
         check(record is not None, f"{subject} 缺參考書資料")
         if record:

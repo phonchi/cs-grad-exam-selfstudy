@@ -17,7 +17,7 @@ topic: prob.event.conditional
 - 全機率公式（total probability）＝把通往同一結果的各條路徑機率加起來
 - 貝氏定理（Bayes' theorem）＝看到結果後，反推是哪個原因的公式
 - 先驗、後驗機率（prior, posterior）＝看到結果之前和之後，對原因的估計
-- 似然度（likelihood）＝假設某個原因成立時，看到這個結果的機率
+- 概似度（likelihood）＝假設某個原因成立時，看到這個結果的機率
 - 敏感度、偽陽性率＝感染者驗出陽性的機率；沒感染的人卻驗出陽性的機率
 - 互斥（mutually exclusive）＝不可能同時發生；已知其中一個發生（機率大於 0），另一個的條件機率就是 0
 
@@ -28,7 +28,7 @@ topic: prob.event.conditional
   $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
 - **乘法公式（Multiplication Rule）與鏈鎖法則（Chain Rule）**：由條件機率定義移項立得 $P(A \cap B) = P(A \mid B)P(B) = P(B \mid A)P(A)$，此等式直接連結「正向條件機率 $P(A \mid B)$」與「反向條件機率 $P(B \mid A)$」。雙向等式要求 $P(A),P(B)>0$。對多個事件，若各條件事件的機率皆為正，可推廣為 $P(A_1 \cap A_2 \cap \dots \cap A_n) = P(A_1)P(A_2 \mid A_1) \cdots P(A_n \mid A_1 \cap \dots \cap A_{n-1})$。
 - **全機率公式（Law of Total Probability）**：若事件 $B_1, B_2, \dots, B_k$ 構成樣本空間 $\Omega$ 的一組**分割（partition）**——亦即兩兩互斥（$B_i \cap B_j = \varnothing,\ i \ne j$）、聯集涵蓋全空間（$\bigcup_{i=1}^k B_i = \Omega$）且 $P(B_i) > 0$——則任意事件 $A$ 的機率可按各原因加權展開。
-- **貝氏定理（Bayes' Theorem）**：結合先驗機率（prior probability，$P(B_i)$）與觀察到證據 $A$ 的似然度（likelihood，$P(A \mid B_i)$），在觀察到 $A$ 後計算事件 $B_j$ 的**後驗機率（posterior probability，$P(B_j \mid A)$）**。在醫學篩檢、垃圾郵件過濾（單純貝氏分類器）與多箱抽球問題中為核心工具。
+- **貝氏定理（Bayes' Theorem）**：結合先驗機率（prior probability，$P(B_i)$）與觀察到證據 $A$ 的概似度（likelihood，$P(A \mid B_i)$），在觀察到 $A$ 後計算事件 $B_j$ 的**後驗機率（posterior probability，$P(B_j \mid A)$）**。在醫學篩檢、垃圾郵件過濾（單純貝氏分類器）與多箱抽球問題中為核心工具。
 - **互斥事件（Mutually Exclusive）的條件機率**：若 $A$ 與 $B$ 互斥（$A \cap B = \varnothing$）且 $P(B) > 0$，則 $P(A \cap B) = 0$，故 $P(A \mid B) = 0$（已知 $B$ 發生後，$A$ 絕不可能同時發生）。
 
 ## 必背公式與結論

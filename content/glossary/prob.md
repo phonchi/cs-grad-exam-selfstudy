@@ -1,0 +1,55 @@
+## 樣本空間與事件
+- random experiment | experiment | 隨機試驗 | 隨機實驗 | 結果事先不確定的動作，例如擲一次骰子 | prob.event.basic
+- outcome |  | 結果 | 出象 | 樣本空間裡的一個元素；事件是由結果組成的集合 | prob.event.basic
+- sample space | | 樣本空間 | | 所有可能結果的集合，例如擲骰子是 1 到 6 | prob.event.basic
+- event | | 事件 | | | prob.event.basic
+- probability | | 機率 | 或然率; 陸：概率 | 介於 0 和 1；算出來超過 1 就是哪裡加錯了 | prob.event.basic
+- complement | complementary event | 補事件 | 餘事件 | 「沒發生」；看到「至少一次」可先算它再用 1 減 | prob.event.basic
+- union | | 聯集 | 陸：並集 | $A\cup B$，至少一件發生；記得扣掉重複的部分 | prob.event.basic
+- intersection | | 交集 | | $A\cap B$，兩件都發生；獨立時才能直接相乘 | prob.event.basic
+- mutually exclusive | disjoint | 互斥 | | | prob.event.basic
+- independent | independence; independent events | 獨立 | | 相乘就是交集機率；和線性獨立是兩回事 | prob.event.basic
+- pairwise independent | pairwise independence | 兩兩獨立 | 成對獨立 | 任兩件都獨立；不保證三件一起也獨立 | prob.event.basic
+- inclusion-exclusion principle | inclusion-exclusion | 排容原理 | 陸：容斥原理 | 先全加，減兩兩交集，再加三個的交集，正負交替 | prob.event.basic
+- equally likely | | 機會均等 | 等可能 | 每個結果機率相同，才可以用「個數比」算 | prob.event.basic
+- fair | fair coin; fair die | 公正的 | 公平的 | 每一面機率相同；硬幣是 1/2，骰子是 1/6 | prob.event.basic
+- relative frequency | empirical probability | 相對頻率 | 相對次數 | | prob.event.basic
+## 條件機率與貝氏定理
+- conditional probability | | 條件機率 | 陸：條件概率 | 看到 given 就是條件；$P(A\mid B)$ 的分母是 $P(B)$ | prob.event.conditional
+- joint probability | | 聯合機率 | 陸：聯合概率 | 兩件事同時成立的機率；別和條件機率混淆 | prob.event.conditional
+- multiplication rule | product rule; chain rule | 乘法公式 | 乘法法則 | | prob.event.conditional
+- partition | | 分割 | 陸：劃分 | | prob.event.conditional
+- law of total probability | total probability theorem | 全機率公式 | 全機率定理; 總機率定理 | | prob.event.conditional
+- Bayes' theorem | Bayes theorem; Bayes' rule | 貝氏定理 | 貝葉斯定理 | | prob.event.conditional
+- prior probability | prior | 先驗機率 | 事前機率 | 看到證據之前的估計，例如信件是垃圾信的比例 | prob.event.conditional
+- posterior probability | posterior | 後驗機率 | 事後機率 | 看到證據之後的估計，貝氏定理要算的就是它 | prob.event.conditional
+- likelihood | | 概似度 | 概似; 陸：似然度 | 假設原因成立時看到這結果的機率，不是後驗機率 | prob.event.conditional
+- false positive |  | 偽陽性 | 假陽性 | 沒病卻驗出陽性；偽陽性率的分母是所有沒病的人 | prob.event.conditional
+- sensitivity | true positive rate | 敏感度 | 靈敏度 | 感染者驗出陽性的機率，也就是 $P(陽性\mid 感染)$ | prob.event.conditional
+## 隨機變數與分布
+- random variable | r.v. | 隨機變數 | 陸：隨機變量 | 把每個結果換成一個數字，例如擲出的點數 | prob.random.distribution
+- probability distribution | distribution | 機率分布 | 機率分配; 陸：概率分布 | 隨機變數落在各個值或各段範圍的機率 | prob.random.distribution
+- discrete random variable | discrete | 離散隨機變數 | 離散型 | 值可以一個一個列出來，計算時用加總 | prob.random.distribution
+- continuous random variable | continuous | 連續隨機變數 | 連續型 | 值落在一段區間，計算時用積分；單點機率是 0 | prob.random.distribution
+- probability mass function | pmf | 機率質量函數 | 陸：概率質量函數 | 離散型用；每個值對應的機率，全部加起來是 1 | prob.random.distribution
+- probability density function | pdf | 機率密度函數 | 陸：概率密度函數 | 連續型用；高度不是機率，曲線下面積才是 | prob.random.distribution
+- uniform distribution | uniform; uniformly at random | 均勻分布 | 均勻分配 | 離散時各值機會相同；連續時等長的區間機會相同 | prob.random.distribution
+- Bernoulli trial | | 伯努利試驗 | 白努利試驗 | 只有成功和失敗兩種結果的一次試驗 | prob.random.distribution
+- binomial distribution | binomial | 二項分布 | 二項分配 | 獨立做 n 次、每次成功率相同，數成功幾次 | prob.random.distribution
+- geometric distribution | geometric | 幾何分布 | 幾何分配 | 獨立重複做到第一次成功；看題目數次數還是失敗數 | prob.random.distribution
+## 期望值、變異數與上界
+- expected value | expectation; mean | 期望值 | 陸：數學期望 | 依機率加權的平均，也就是長期平均 | prob.random.moments
+- linearity of expectation | | 期望值的線性性質 | 期望值線性 | 和的期望值等於期望值的和，不需要獨立 | prob.random.moments
+- indicator random variable | indicator variable | 指示變數 | 指標隨機變數; 指示隨機變數 | | prob.random.moments
+- variance | | 變異數 | 陸：方差 | 離平均多遠的平方，再取平均；記得最後不開根號 | prob.random.moments
+- standard deviation | | 標準差 | | 變異數開根號；題目給的是哪一個要先看清楚 | prob.random.moments
+- covariance | | 共變異數 | 陸：協方差 | 兩變數是否常一起偏大或偏小；獨立時是 0，反過來不一定 | prob.random.moments
+- upper bound | | 上界 | | | prob.random.bounds
+- Markov's inequality | Markov inequality | 馬可夫不等式 | 陸：馬爾可夫不等式 | 只對非負的隨機變數；用平均值估計超過某值的機率上限 | prob.random.bounds
+- Chebyshev's inequality | Chebyshev inequality | 柴比雪夫不等式 | 謝比雪夫不等式; 陸：切比雪夫不等式 | | prob.random.bounds
+## 隨機過程
+- state | | 狀態 | | | prob.process.markov
+- transition probability |  | 轉移機率 | 陸：轉移概率 | 下一步到某個狀態的機率，也包含留在原狀態 | prob.process.markov
+- Markov chain | | 馬可夫鏈 | 陸：馬爾可夫鏈 | | prob.process.markov
+- random walk | | 隨機漫步 | 陸：隨機遊走 | | prob.process.markov
+- gambler's ruin | gambler's ruin problem | 賭徒破產 | 賭徒破產問題 | | prob.process.markov

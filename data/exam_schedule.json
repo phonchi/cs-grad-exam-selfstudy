@@ -3,36 +3,67 @@
   "schools": {
     "ntnu": {
       "date": "2027-01-26",
-      "source": "https://www.aa.ntnu.edu.tw/zh_tw/admission/116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E6%8B%9B%E7%94%9F%E7%B0%A1%E7%AB%A0%E6%9A%A8%E9%99%84%E4%BB%B6-7478625"
+      "source": "https://www.aa.ntnu.edu.tw/zh_tw/admission/116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E6%8B%9B%E7%94%9F%E7%B0%A1%E7%AB%A0%E6%9A%A8%E9%99%84%E4%BB%B6-7478625",
+      "minutes": 90,
+      "minutes_basis": "116 簡章附件 5 考試時間表，專門科目每節 90 分鐘",
+      "minutes_source": "https://www.aa.ntnu.edu.tw/uploads/bulletin_file/file/6ad5bee9843f751d488c4a71/116%E7%A2%A9%E5%A3%AB%E7%8F%AD%E6%8B%9B%E7%94%9F%E7%B0%A1%E7%AB%A0-115.11.10_%E4%BF%AE%E6%AD%A3%E5%85%89%E9%9B%BB%E5%90%8D%E9%A1%8D_.pdf#page=88"
     },
     "ccu": {
       "date": "2027-01-27",
-      "source": "https://exams.ccu.edu.tw/var/file/32/1032/img/1131/s1_anno116.pdf#page=93"
+      "source": "https://exams.ccu.edu.tw/var/file/32/1032/img/1131/s1_anno116.pdf#page=93",
+      "minutes": 90,
+      "minutes_basis": "116 簡章，專業科目每科 90 分鐘",
+      "minutes_source": "https://exams.ccu.edu.tw/var/file/32/1032/img/1131/s1_anno116.pdf#page=95"
     },
     "ncu": {
       "date": "2027-01-29",
       "source": "https://cshub-sable.vercel.app/brochures/ncu_116.pdf#page=8",
-      "source_label": "筆試時間表（校方簡章備份）"
+      "source_label": "筆試時間表（校方簡章備份）",
+      "minutes": 100,
+      "minutes_basis": "116 簡章筆試時間表",
+      "minutes_source": "https://cshub-sable.vercel.app/brochures/ncu_116.pdf#page=8"
     },
     "ntu": {
       "date": "2027-01-30",
-      "source": "https://www.aca.ntu.edu.tw/WebUPD/aca/LocalAdmissionClass/116%E7%AD%86%E8%A9%A6%E7%A7%91%E7%9B%AE%E7%AF%80%E6%AC%A1%E5%88%86%E9%85%8D%E8%A1%A8.pdf#page=4"
+      "source": "https://www.aca.ntu.edu.tw/WebUPD/aca/LocalAdmissionClass/116%E7%AD%86%E8%A9%A6%E7%A7%91%E7%9B%AE%E7%AF%80%E6%AC%A1%E5%88%86%E9%85%8D%E8%A1%A8.pdf#page=4",
+      "minutes": 100,
+      "minutes_basis": "116 筆試科目節次分配表",
+      "minutes_source": "https://www.aca.ntu.edu.tw/WebUPD/aca/LocalAdmissionClass/116%E7%AD%86%E8%A9%A6%E7%A7%91%E7%9B%AE%E7%AF%80%E6%AC%A1%E5%88%86%E9%85%8D%E8%A1%A8.pdf#page=4"
     },
     "nccu": {
       "date": "2027-02-01",
-      "source": "https://www.nccu.edu.tw/var/file/0/1000/attach/92/pta_5941_9982615_61489.pdf#page=165"
+      "source": "https://www.nccu.edu.tw/var/file/0/1000/attach/92/pta_5941_9982615_61489.pdf#page=165",
+      "minutes": 100,
+      "minutes_basis": "116 簡章，每節 100 分鐘",
+      "minutes_source": "https://www.nccu.edu.tw/var/file/0/1000/attach/92/pta_5941_9982615_61489.pdf#page=17"
     },
     "nchu": {
       "date": "2027-02-02",
-      "source": "https://recruit.nchu.edu.tw/grade-exam/master/116/116M_13.pdf#page=3"
+      "source": "https://recruit.nchu.edu.tw/grade-exam/master/116/116M_13.pdf#page=3",
+      "minutes": 100,
+      "minutes_basis": "116 簡章考試時間表",
+      "minutes_source": "https://recruit.nchu.edu.tw/grade-exam/master/116/116M_13.pdf#page=3"
     },
     "nsysu": {
       "date": "2027-02-03",
-      "source": "https://exam-acad.nsysu.edu.tw/exam_netlist/dpt_examdate.php?str=TVRrME1URXhOall3TURoaFkyRmZiV0Z6ZEdWeQ%3D%3D&tflag=1"
+      "source": "https://exam-acad.nsysu.edu.tw/exam_netlist/dpt_examdate.php?str=TVRrME1URXhOall3TURoaFkyRmZiV0Z6ZEdWeQ%3D%3D&tflag=1",
+      "minutes": 100,
+      "minutes_basis": "116 系所筆試節次一覽表",
+      "minutes_source": "https://exam-acad.nsysu.edu.tw/exam_netlist/dpt_examdate.php?str=TVRrME1URXhOall3TURoaFkyRmZiV0Z6ZEdWeQ%3D%3D&tflag=1",
+      "subjects": [
+        "os",
+        "ds",
+        "dm",
+        "la"
+      ],
+      "subjects_source": "https://exam-acad.nsysu.edu.tw/exam_netlist/pdf_file/aca_master/TXpNME1URXhObVZzWlY5aWNtbGxabDloWTJGZmJXRnpkR1Z5TWpBeU5qRXhNakE9.pdf#page=37"
     },
     "ntut": {
       "date": "2027-02-21",
-      "source": "https://graduate.ntut.edu.tw/var/file/135/1135/img/4117/801990773.pdf#page=37"
+      "source": "https://graduate.ntut.edu.tw/var/file/135/1135/img/4117/801990773.pdf#page=37",
+      "minutes": 100,
+      "minutes_basis": "116 簡章考試時間表",
+      "minutes_source": "https://graduate.ntut.edu.tw/var/file/135/1135/img/4117/801990773.pdf#page=16"
     }
   }
 }

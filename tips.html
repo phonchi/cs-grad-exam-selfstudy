@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>考場心法｜資工所考古題衝刺站</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700;900&amp;display=swap">
+  <style>:root {
+  --ink: #1a1a2e;
+  --paper: #f7f3eb;
+  --accent: #c0392b;
+  --accent2: #2c3e7a;
+  --accent3: #1a6b4a;
+  --card: #fffdf7;
+  --card-border: #e1dacc;
+  --muted: #635e54;
+  --code-bg: #2d2d3f;
+  --code-fg: #e8e6df;
+  --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.75 var(--sans);
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent2); text-underline-offset: .21em; }
+a:hover { color: var(--accent); }
+h1, h2, h3, h4, h5, h6 { margin: 0; font: 700 1rem/1.45 var(--serif); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: .6rem; }
+h3 { color: var(--accent2); font-size: 1.2rem; margin: 1.4rem 0 .65rem; }
+h4 { font-size: 1.04rem; }
+p { margin: 0 0 .8rem; text-wrap: pretty; }
+hr { border: 0; border-top: 1px solid var(--card-border); margin: 1.4rem 0; }
+small, .small { font-size: .85rem; }
+.muted, .unit { color: var(--muted); }
+.container { width: min(100% - 3rem, 72rem); margin-inline: auto; min-width: 0; }
+.skip-link { position: absolute; left: .75rem; top: .5rem; z-index: 5; background: var(--card); padding: .5rem .8rem; }
+.skip-link:not(:focus) { transform: translateY(-130%); }
+.masthead { background: var(--card); border-block: 3px solid var(--accent2); border-bottom: 1px solid var(--card-border); }
+.masthead-inner { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.site-title { color: var(--ink); font: 900 1rem/1.5 var(--serif); text-decoration: none; white-space: nowrap; }
+.site-nav, .toc { display: flex; flex-wrap: wrap; gap: .2rem .45rem; align-items: center; }
+.site-nav a, .toc a { text-decoration: none; padding: .4rem .55rem; border-radius: 5px; }
+.site-nav a { color: var(--ink); font-size: .88rem; }
+.site-nav a:hover, .toc a:hover { color: var(--accent); background: var(--paper); }
+.site-nav a[aria-current="page"] { color: #fff; background: var(--accent2); }
+.page-head { padding: clamp(1.3rem, 4vw, 3rem) 0 1.25rem; }
+.page-head h1 { font-size: clamp(1.8rem, 4vw, 3.3rem); font-weight: 900; letter-spacing: -.035em; }
+.page-head p { margin: .45rem 0 0; color: var(--muted); }
+.toc { padding: .65rem .55rem; border: 1px solid var(--card-border); border-radius: 8px; background: var(--card); margin-bottom: 2.45rem; }
+.toc a { font-size: .92rem; font-weight: 600; }
+section { padding-bottom: 2.1rem; margin-bottom: 2.1rem; border-bottom: 1px solid var(--card-border); min-width: 0; }
+section:last-child { border-bottom: 0; }
+.section-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .15rem 1.4rem; }
+.section-head label { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.footer { display: flex; justify-content: space-between; gap: .7rem; color: var(--muted); border-top: 1px solid var(--card-border); padding: 1.4rem 0 2.5rem; font-size: .87rem; }
+[id] { scroll-margin-top: 1rem; }
+
+.table-scroll {
+  max-width: 100%;
+  overflow: visible;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  margin: .75rem 0 1rem;
+  background: var(--card);
+}
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.cmp-table th, .cmp-table td { padding: .62rem .75rem; text-align: left; border-bottom: 1px solid var(--card-border); }
+.cmp-table thead th { font-size: .85rem; background: var(--accent2); color: #fff; white-space: nowrap; }
+.cmp-table thead a { color: inherit; }
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody tr:nth-child(even) { background: #f9f6ee; }
+.cmp-table td:first-of-type small { display: block; }
+.cmp-table td small { display: block; color: var(--muted); }
+.cmp-table td { font-variant-numeric: tabular-nums; }
+#top-topics td:nth-child(n+3) { white-space: nowrap; }
+.heat-table { min-width: 35rem; }
+.heat-table th:first-child { position: sticky; left: 0; z-index: 1; }
+.heat-table tbody th:first-child { background: var(--card); }
+.heat-table tbody tr:nth-child(even) th:first-child { background: #f9f6ee; }
+.heat-table td { padding: .36rem .3rem; text-align: center; }
+.heat-table thead th:not(:first-child) { text-align: center; }
+.heat {
+  display: block;
+  border-radius: 4px;
+  min-width: 2.55rem;
+  padding: .35rem .2rem;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .81rem/1.4 var(--mono);
+}
+.heat[data-level="1"] { background: color-mix(in srgb, var(--accent2) 20%, var(--paper)); }
+.heat[data-level="2"] { background: color-mix(in srgb, var(--accent2) 40%, var(--paper)); }
+.heat[data-level="3"] { background: color-mix(in srgb, var(--accent2) 60%, var(--paper)); }
+.heat[data-level="4"] { background: color-mix(in srgb, var(--accent2) 80%, var(--paper)); color: var(--card); }
+.heat[data-level="5"] { background: var(--accent2); color: #fff; }
+.heat.empty { background: transparent; color: var(--muted); }
+
+.trend.up { color: var(--accent3); }
+.trend.down { color: var(--accent); }
+
+.reading, .info-card, .quiz-box, .viz-panel {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+}
+.reading { margin-bottom: .55rem; }
+.reading > summary { padding: .75rem 1rem; }
+summary { color: var(--accent2); font-weight: 700; cursor: pointer; }
+summary:hover { color: var(--accent); }
+summary:focus-visible { outline-offset: 2px; }
+.reading[open] > summary { border-bottom: 1px solid var(--card-border); }
+.reading > .markdown, .topic-content { padding: clamp(.85rem, 2vw, 1.4rem); }
+.concept, .viz-panel { padding: clamp(.85rem, 2vw, 1.25rem); }
+.concept h4:first-child, .quiz-box h3:first-child { margin-top: 0; }
+.markdown { min-width: 0; }
+.markdown :is(h3, h4, h5, h6) { margin: 1.2rem 0 .6rem; }
+.markdown li > p { margin: 0; }
+.markdown :is(ol, ul) { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+.markdown blockquote { margin: .8rem 0; padding: .65rem 1rem; border-left: 3px solid var(--accent2); background: var(--paper); }
+.markdown blockquote > :last-child { margin-bottom: 0; }
+code, pre { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code { font-size: .92em; background: #efedf1; color: var(--accent2); padding: .08em .3em; border-radius: 4px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-fg); padding: .85rem; border-radius: 6px; font-size: .87rem; line-height: 1.55; }
+.text-diagram { white-space: pre; overflow-wrap: normal; overflow-x: auto; scrollbar-width: thin; }
+pre code { color: inherit; background: none; padding: 0; }
+mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow: visible; padding-block: .14em; }
+.markdown mjx-container[jax="CHTML"]:not([display="true"]) { overflow: visible; }
+/* 只有內容真的比容器寬時（由 shared.js 量測後加上 .is-wide）才允許水平捲動 */
+.is-wide { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+mjx-container.is-wide:not([display="true"]) { display: inline-block; max-width: 100%; vertical-align: middle; }
+.exercise { padding: .9rem 0 .75rem; border-bottom: 1px solid var(--card-border); }
+.exercise:last-child { border-bottom: 0; }
+.exercise h4 { color: var(--ink); }
+.provenance { font-size: .82rem; margin: .25rem 0 .8rem; color: var(--muted); }
+.notice { border-left: 3px solid var(--accent); background: var(--card); padding: .4rem .7rem; color: var(--ink); }
+.paper-steps { color: var(--muted); }
+.paper-down { color: var(--accent); font-weight: 700; }
+.solution { background: var(--paper); border-radius: 6px; margin-top: .8rem; }
+.solution summary { padding: .55rem .8rem; }
+.solution[open] .expand-label, .solution:not([open]) .collapse-label { display: none; }
+.solution > .markdown { padding: .25rem .8rem .8rem; }
+.solution > .markdown h4:first-child { margin-top: .4rem; }
+.quiz-box { padding: clamp(1rem, 3vw, 1.5rem); margin-top: 1rem; }
+.quiz-answer-label { display: grid; gap: .3rem; }
+.quiz-title { margin-top: 0; }
+.btn, input, select, textarea { font: inherit; color: var(--ink); }
+.btn, input:not([type="checkbox"]), select, textarea {
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  max-width: 100%;
+  min-height: 2.55rem;
+}
+input:not([type="checkbox"]), select, textarea { padding: .36rem .55rem; }
+textarea { width: 100%; line-height: 1.55; resize: vertical; }
+input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent2); flex: 0 0 auto; }
+.btn { cursor: pointer; padding: .38rem .75rem; font-weight: 700; }
+.btn:hover { border-color: var(--accent2); }
+.btn-step, .btn[aria-pressed="true"] { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+.btn-step:hover { background: #1f2e5f; }
+.btn:disabled { opacity: .55; cursor: default; }
+.controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .75rem; margin: .75rem 0; }
+.controls-bar label { display: flex; align-items: center; cursor: pointer; gap: .3rem; }
+.status-banner { background: var(--code-bg); color: #fff; padding: .55rem .8rem; border-radius: 6px; }
+.status-banner:empty { display: none; }
+.viz-panel { margin: .95rem 0 0; }
+.viz-panel .small { margin-top: .3rem; }
+.sim-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem .8rem; }
+.sim-form label { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.sim-form :is(input, select, textarea) { width: 100%; min-width: 0; }
+.sim-form label.full, .sim-form .controls-bar { grid-column: 1 / -1; }
+.sim-form textarea { font-family: var(--mono); }
+.sim-form .controls-bar { margin: .05rem 0; }
+.sim-errors { color: var(--accent); font-weight: 700; margin: .45rem 0; }
+.sim-errors:empty { display: none; }
+.sim-results { margin-top: 1rem; }
+.sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
+.gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: var(--accent3); }
+.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
+.timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
+.timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }
+.frame-list { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; }
+.frame-list li { min-width: 2.7rem; padding: .3rem .5rem; background: var(--paper); border: 1px solid var(--card-border); border-radius: 5px; text-align: center; font-family: var(--mono); }
+.frame-list li.current { background: var(--accent2); color: #fff; }
+.cache-table td { font-family: var(--mono); white-space: nowrap; }
+.cache-table thead th { white-space: pre; }
+@media (max-width: 450px) {
+  .cache-table thead th { font-size: .76rem; }
+}
+.cache-table td small { white-space: normal; }
+.cache-table td span { display: block; min-width: 2rem; }
+.cache-table td small { font-family: var(--sans); }
+.cache-table .hit { color: var(--accent3); }
+.cache-table .miss { color: var(--accent); }
+
+@media (max-width: 740px) {
+  .container { width: calc(100% - 1.65rem); }
+  .sim-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmp-table th, .cmp-table td { padding: .5rem .54rem; }
+  .heat-table td { padding: .3rem .22rem; }
+}
+@media (max-width: 540px) {
+  #overview-heatmap .heat-table { min-width: 0; }
+  #overview-heatmap th { padding-inline: .24rem; font-size: .72rem; }
+  #overview-heatmap .heat { min-width: 0; padding-inline: .12rem; }
+}
+.empty-quiz { padding: .8rem 1rem; }
+main { overflow-x: clip; }  /* MathJax 的隱藏 MathML 不得撐寬頁面 */
+
+
+.nav-strip { background: var(--card); border-bottom: 1px solid var(--card-border); }
+.site-nav { gap: .2rem .28rem; padding-block: .35rem; }
+.nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.nav-group > span { padding-inline: .6rem .2rem; border-left: 1px solid var(--card-border); color: var(--muted); font-size: .75rem; }
+.nav-group a { white-space: nowrap; }
+.nav-group small { display: block; color: inherit; font-size: .7em; }
+.site-nav .no-exam { opacity: .55; }
+.school-picker { position: relative; flex: 0 0 auto; }
+.school-picker > summary { padding: .45rem 0 .45rem .3rem; }
+#school-count { margin-left: .25rem; color: var(--muted); font-size: .77rem; }
+.school-choices {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 8;
+  width: min(19rem, calc(100vw - 1.65rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem .65rem;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: .7rem;
+}
+.school-choices label { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; }   /* 觸控目標至少 44px */
+.school-choices :is(p, button) { grid-column: 1 / -1; }
+.school-choices p { margin: 0; }
+
+.sprint-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1rem; }
+.sprint-today, .week-card { padding: clamp(.85rem, 2.5vw, 1.35rem); border-radius: 10px; }
+.sprint-today { background: var(--accent2); color: var(--card); }
+.sprint-today :is(a, h2) { color: var(--card); }
+.sprint-today a:hover { text-decoration-thickness: 2px; }
+.sprint-today :focus-visible { outline-color: var(--card); }
+.sprint-grid h2 { font-size: clamp(1.05rem, 2.3vw, 1.35rem); margin-bottom: .55rem; }
+.countdown { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+.countdown strong { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--mono); }
+.countdown span { font-size: .87rem; }
+.today-topics { display: grid; gap: .32rem; margin: .4rem 0 0; padding-left: 1.45rem; }
+.topic-subject { font-size: .78rem; margin-right: .42rem; }
+.sprint-actions { margin: .85rem 0 0; }
+.sprint-actions .btn { color: var(--accent2); background: var(--card); }
+.sprint-actions .btn + .btn { color: var(--card); background: transparent; border-color: var(--card); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.week-grid ul, .weekly-guide ul { list-style: none; margin: .45rem 0; padding: 0; }
+.week-grid li { display: flex; gap: .45rem; margin: .3rem 0; }
+.week-grid input { align-self: start; margin: .37rem 0 0; }
+.week-grid .dates { font: 400 .83rem/1.5 var(--mono); color: var(--muted); margin-bottom: .25rem; }
+.week-focus { font-weight: 700; margin-bottom: .25rem; }
+.weekly-guide { font-size: .88rem; }
+.weekly-guide li { margin-bottom: .3rem; }
+.top-table th:first-child { width: 58%; }
+.top-table thead th { white-space: normal; }
+
+.subject-unavailable { padding: .65rem 1rem; color: var(--accent2); font-weight: 700; }
+.unavailable { opacity: .77; }
+.subject-tools { padding-bottom: .75rem; margin-bottom: .75rem; }
+.subject-tools .controls-bar:last-child { margin-bottom: 0; }
+.subject-tools input { width: min(13rem, 52vw); }
+.topic-tier { margin-bottom: 1.45rem; padding-bottom: 1.1rem; }
+.topic-tier h2, .rare-tier > summary { font: 700 1.45rem/1.6 var(--serif); }
+.tier-count { font: 400 .92rem var(--mono); color: var(--muted); margin-left: .25rem; }
+.rare-tier > summary { margin-bottom: .7rem; }
+.rare-tier:not([open]) { margin-bottom: 1rem; }
+.topic > summary { position: relative; padding-left: 1.85rem; display: block; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: '›'; position: absolute; left: .76rem; top: .68rem; }
+.topic[open] > summary::before { transform: rotate(90deg); }
+.topic-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .15rem .75rem; }
+.topic-name { line-height: 1.5; }
+.topic-score, .topic-stats { color: var(--muted); font-size: .81rem; font-weight: 400; }
+.topic-score strong { color: var(--ink); font-weight: 700; }
+.topic-stats { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin-top: .42rem; }
+.topic-schools { display: flex; flex-wrap: wrap; gap: .25rem; margin-left: auto; }
+.school-cell { display: inline-flex; flex-direction: column; align-items: center; }
+.school-cell small { font-size: .7rem; }
+.school-cell .heat { padding: .14rem .16rem; min-width: 2.4rem; font-size: .67rem; }
+.topic-content { min-width: 0; }
+.topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .8rem; }
+.topic-tabs > .btn { padding: .35rem .6rem; font-size: .88rem; }
+.topic-tabs [aria-selected="true"] { background: var(--accent2); border-color: var(--accent2); color: var(--card); }
+.topic-panel > h4:first-child, .viz-panel > h3:first-child { margin-top: 0; }
+.topic-panel .exercise:first-child { padding-top: 0; }
+.history-index .history-results { list-style: none; padding: 0; }
+.history-results li { border-top: 1px solid var(--card-border); padding: .6rem 0; }
+.history-results li p, .history-results .provenance { margin: 0; }
+.history-results li p { font-weight: 600; margin-bottom: .2rem; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .65rem; }
+.controls-bar .review-actions { margin-top: 0; }
+.review-feedback { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.wrong-group > ul { margin: 0; padding: .6rem 1.2rem .6rem 2rem; }
+.wrong-group li { margin-bottom: .4rem; }
+.wrong-group li > span { margin: 0 .5rem; }
+.wrong-empty { display: inline-block; margin-right: .85rem; }
+.quiz-help { margin-bottom: .75rem; }
+.quiz-help ul { margin: .65rem 0 .35rem; padding-left: 1.25rem; }
+.quiz-help p { margin: 0; }
+#skipped-overview { margin-top: 1rem; }
+.skipped-content { padding: .55rem 1rem; }
+.skipped-questions { list-style: none; margin: 0; padding: 0; }
+.skipped-questions li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .4rem; }
+.papers-table :is(th, td):nth-child(-n+2) { white-space: nowrap; }
+.pipeline-table :is(th, td):not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .48rem; }
+.pipeline-table td { font-family: var(--mono); }
+.pipeline-table td:first-child { min-width: 9rem; }
+.sim-form > .full { grid-column: 1 / -1; }
+.subnet-table td { font-family: var(--mono); }
+
+@media (max-width: 599px) {
+  .masthead-inner { min-height: 2.75rem; gap: .3rem .5rem; }
+  .site-title { white-space: normal; font-size: .89rem; }
+  .school-picker summary { font-size: .8rem; }
+  .nav-strip { position: sticky; top: 0; z-index: 4; }
+  .site-nav { flex-wrap: nowrap; gap: .2rem; padding: .35rem .18rem; scrollbar-width: thin; white-space: nowrap; }
+  .site-nav.is-wide { scrollbar-width: none; }
+  .nav-group { flex-wrap: nowrap; }
+  .site-nav a { font-size: .79rem; padding: .48rem .38rem; }
+  .site-nav a:focus-visible { outline-offset: -3px; }
+  .page-head { padding: 1rem 0 .8rem; }
+  [id] { scroll-margin-top: 4.4rem; }
+  .sprint-grid { grid-template-columns: 1fr; gap: .7rem; }
+  .sprint-today h2 { margin: 0; }
+  .sprint-actions { margin-top: .4rem; }
+  .top-table :is(th, td), .papers-table :is(th, td) { padding-inline: .3rem; font-size: .81rem; }
+  .topic-heading { grid-template-columns: minmax(0, 1fr); }
+  .topic:not([open]) .topic-stats { display: none; }
+  .topic-schools { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  .school-cell .heat { min-width: 0; width: 100%; }
+  .topic-tabs > .btn { padding-inline: .45rem; }
+  .subnet-table :is(th, td) { padding-inline: .28rem; font-size: .78rem; }
+}
+
+/* 各校總覽與分析 */
+.school-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.school-overview-card, .school-chart, .school-hero {
+  min-width: 0;
+  padding: clamp(.9rem, 2vw, 1.4rem);
+}
+.school-overview-card h2, .school-chart h3 { margin-top: 0; }
+.school-overview-card .btn { margin-top: .5rem; }
+.school-switch { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.school-switch [aria-current="page"] { color: var(--card); background: var(--accent2); }
+.school-switch a, .school-overview-card a.btn, .school-details > summary,
+body[class*="page-school-"] .toc a, #year-filter { min-height: 44px; }
+.school-hero { margin: 0 0 2rem; }
+.school-hero > strong { font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.4 var(--serif); color: var(--accent2); }
+.school-hero > span { display: block; color: var(--muted); margin-bottom: .6rem; }
+.school-chart { margin-bottom: .8rem; }
+.school-stack { width: 100%; display: flex; overflow: hidden; height: 1.6rem; background: var(--paper); border-radius: 5px; }
+.stack-piece { flex: 0 0 auto; border-right: 1px solid var(--card); }
+.tone-0 { background: var(--accent2); }
+.tone-1 { background: var(--accent3); }
+.tone-2 { background: var(--accent); }
+.tone-3 { background: color-mix(in srgb, var(--accent2) 58%, var(--card)); }
+.tone-4 { background: color-mix(in srgb, var(--accent3) 58%, var(--card)); }
+.tone-5 { background: color-mix(in srgb, var(--accent) 58%, var(--card)); }
+.tone-6 { background: var(--muted); }
+.tone-7 { background: repeating-linear-gradient(135deg, var(--accent2) 0 3px, var(--card) 3px 6px); }
+.tone-8 { background: repeating-linear-gradient(135deg, var(--accent3) 0 3px, var(--card) 3px 6px); }
+.stack-legend { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .32rem 1rem; }
+.stack-legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: center; gap: .45rem; font-size: .86rem; }
+.stack-swatch { width: 12px; height: 12px; border-radius: 2px; }
+.stack-legend li > :last-child { color: var(--muted); text-align: right; }
+.school-bars { list-style: none; padding: 0; margin: .7rem 0 1rem; display: grid; gap: .65rem; }
+.school-bars li { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: .25rem .75rem; align-items: center; }
+.school-bars li > div:first-child { grid-row: span 2; }
+.school-bars small { display: block; color: var(--muted); }
+.school-bar-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto); align-items: center; gap: .55rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.school-bar-track { display: block; background: var(--card-border); height: .75rem; border-radius: 4px; overflow: hidden; }
+.school-bar-fill { display: block; height: 100%; background: var(--accent2); }
+.school-bar-fill.peer { background: var(--accent3); }
+.school-details-body { min-width: 0; padding: .65rem .9rem; }
+.claim-summary { display: block; color: var(--muted); font-size: .85rem; margin: .3rem 0; }
+.school-dots { min-width: 40rem; }
+.school-dots td:not(:first-child) { text-align: center; white-space: nowrap; padding-inline: .3rem; }
+.trend-dot { display: inline-block; font-size: 1.05rem; font-weight: 700; }
+.trend-dot.hit { color: var(--accent2); }
+.trend-dot.miss, .trend-dot.no_slot { color: var(--muted); }
+.trend-dot.missing { color: var(--accent); }
+.school-metrics { display: grid; grid-template-columns: 1fr auto; gap: .35rem .75rem; margin: .5rem 0 0; }
+.school-metrics dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflow-x: auto; }
+.page-schools #overview-heatmap .heat-table { min-width: 35rem; }
+@media (max-width: 599px) {
+  .school-switch { gap: .35rem; }
+  .school-bars li { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .school-bars li > div:first-child { grid-row: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+}
+.page-schools .toc a, .school-details-body a,
+.school-card-grid h3 a { min-height: 44px; display: inline-flex; align-items: center; }
+.page-schools .site-nav a, body[class*="page-school-"] .site-nav a {
+  display: flex; flex-direction: column; justify-content: center; min-height: 44px;
+}
+.school-template-content .school-chart { margin-block: .65rem; }
+
+/* ===== 攻略頁（GUIDE_BRIEF） ===== */
+.guide-switch { align-items: center; }
+.switch-more > summary { cursor: pointer; padding: .45rem .7rem; border: 1px solid var(--card-border); border-radius: 6px; background: var(--card); list-style: none; min-height: 2.75rem; display: flex; align-items: center; }
+.switch-more > summary::-webkit-details-marker { display: none; }
+.switch-more > summary::after { content: " ▾"; color: var(--muted); }
+.switch-more[open] > div { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.tier-chip { display: inline-block; font: 700 .72rem/1 var(--sans); padding: .28rem .5rem; border-radius: 999px; margin-left: .4rem; vertical-align: .12em; color: #fff; white-space: nowrap; }
+.tier-must { background: var(--accent); }
+.tier-often { background: var(--accent2); }
+.tier-sometimes { background: var(--accent3); }
+.guide-hero { position: relative; margin: 0 0 2.2rem; padding: clamp(1.2rem, 3vw, 2rem); border: 2px solid var(--accent2); box-shadow: 6px 6px 0 var(--accent2); }
+.guide-kicker { margin: 0 0 .3rem; font: 700 .85rem/1.4 var(--sans); letter-spacing: .08em; color: var(--accent); }
+.guide-persona { font: 700 clamp(1.25rem, 3.2vw, 1.75rem)/1.5 var(--serif); color: var(--ink); margin-bottom: .7rem; }
+.guide-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.1rem; }
+.guide-tags span { border: 1.5px solid var(--ink); border-radius: 4px; padding: .15rem .55rem; font-size: .85rem; font-weight: 700; background: var(--paper); }
+.guide-h { font-size: 1.05rem; margin: 0 0 .5rem; color: var(--accent2); }
+.guide-quests { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .55rem; }
+.guide-quests li { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; align-items: start; padding: .65rem .8rem; border-radius: 8px; background: var(--paper); }
+.quest-no { font: 900 .9rem/1.6 var(--serif); color: #fff; background: var(--ink); border-radius: 5px; padding: .1rem .5rem; white-space: nowrap; }
+.quest-body strong { font-size: 1.02rem; }
+.quest-move { display: block; color: var(--ink); }
+.guide-exam { display: flex; gap: .6rem; align-items: baseline; margin: 0 0 1rem; }
+.guide-exam > span { flex: none; font-weight: 900; color: var(--accent); }
+.guide-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.btn-go { background: var(--accent); color: #fff !important; border-color: var(--accent); font-weight: 700; min-height: 2.75rem; padding: .55rem 1.1rem; display: inline-flex; align-items: center; }
+.btn-go:hover { background: var(--accent2); border-color: var(--accent2); }
+.guide-progress-mini { font-weight: 700; color: var(--accent3); }
+.guide-legend { margin: .9rem 0 0; font-size: .8rem; color: var(--muted); }
+.guide-legend .tier-chip { margin: 0 .25rem 0 0; }
+.section-lead { color: var(--muted); }
+.metro-progress { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; font-weight: 700; }
+.metro-progress strong { font-size: 1.4rem; color: var(--accent3); }
+.metro-tip { font-weight: 400; color: var(--muted); font-size: .88rem; }
+.metro-scroll { overflow-x: auto; margin: .4rem 0 1.4rem; padding: .3rem 0 .6rem; }
+.metro-line { list-style: none; margin: 0; padding: 0; display: flex; min-width: max-content; width: 100%; }
+.metro-stop { position: relative; flex: 1 0 6.4rem; text-align: center; }
+.metro-stop::before { content: ""; position: absolute; top: 1.05rem; left: 0; right: 0; height: 6px; background: var(--accent2); }
+.metro-stop:first-child::before { left: 50%; }
+.metro-stop:last-child::before { right: 50%; }
+.metro-stop a { position: relative; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-decoration: none; color: var(--ink); padding: 0 .2rem; min-height: 2.75rem; }
+.metro-dot { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--card); border: 5px solid var(--muted); display: grid; place-items: center; font: 900 .9rem/1 var(--sans); transition: transform .2s ease, background .2s ease; }
+.metro-stop.stop-must .metro-dot { border-color: var(--accent); }
+.metro-stop.stop-often .metro-dot { border-color: var(--accent2); }
+.metro-stop.stop-sometimes .metro-dot { border-color: var(--accent3); }
+.metro-stop.is-done .metro-dot { background: var(--accent3); border-color: var(--accent3); color: #fff; transform: scale(1.08); }
+.metro-stop.is-done .metro-dot::after { content: "✓"; }
+.metro-stop a:hover .metro-dot { transform: scale(1.12); }
+.metro-name { font-size: .86rem; font-weight: 700; line-height: 1.35; }
+.stop-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.stop-card { position: relative; margin: 0; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
+.stop-card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+.stop-card h3 { margin: 0; color: var(--ink); }
+.stop-no { font: 900 .8rem/1.6 var(--sans); color: #fff; background: var(--accent2); border-radius: 4px; padding: 0 .45rem; }
+.stop-stamp { position: absolute; top: .8rem; right: .8rem; transform: rotate(-12deg) scale(.6); opacity: 0; border: 3px solid var(--accent3); color: var(--accent3); font: 900 1rem/1 var(--serif); padding: .3rem .5rem; border-radius: 6px; transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+.stop-card.is-done { border-color: var(--accent3); }
+.stop-card.is-done .stop-stamp { opacity: .9; transform: rotate(-12deg) scale(1); }
+.stop-topics { list-style: none; padding: 0; margin: .3rem 0 .4rem; display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .9rem; }
+.stop-topics .tier-chip { margin-left: .3rem; }
+.practice-links { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .6rem; }
+.practice-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .75rem; border: 1px solid var(--card-border); border-radius: 999px; background: var(--paper); text-decoration: none; font-size: .88rem; font-weight: 600; }
+.practice-link.is-q { border-color: var(--accent2); color: var(--accent2); }
+.practice-link:hover { background: var(--card); }
+.stop-check { margin-top: auto; display: flex; gap: .6rem; align-items: flex-start; padding: .65rem .75rem; border: 1.5px dashed var(--accent3); border-radius: 8px; cursor: pointer; }
+.stop-check input { width: 1.4rem; height: 1.4rem; margin-top: .2rem; accent-color: var(--accent3); flex: none; }
+.stop-check strong { display: block; color: var(--accent3); font-size: .85rem; }
+.basis-link { align-self: flex-end; font-size: .78rem; color: var(--muted); margin-top: .3rem; display: inline-flex; gap: .45rem; }
+.basis-link a { color: var(--muted); }
+.guide-hero .basis-link { display: flex; justify-content: flex-end; }
+.move-grid { display: grid; gap: .7rem; }
+.move-card { margin: 0; padding: 0; }
+.move-card > summary { cursor: pointer; padding: .85rem 1rem; font-weight: 700; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
+.move-card[open] > summary { border-bottom: 1px solid var(--card-border); }
+.move-badge, .mine-badge { flex: none; font: 900 .75rem/1 var(--sans); padding: .3rem .45rem; border-radius: 4px; color: #fff; background: var(--accent2); }
+.move-steps { display: grid; grid-template-columns: auto 1fr; gap: .45rem .9rem; margin: .8rem 1rem; }
+.move-steps dt { font-weight: 900; color: var(--accent2); white-space: nowrap; }
+.move-steps dd { margin: 0; }
+.move-card .practice-links, .move-card .basis-link { margin-inline: 1rem; }
+.move-card .basis-link { display: block; text-align: right; margin-bottom: .7rem; }
+.boss-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.boss-card { background: var(--ink); color: var(--paper); border-radius: 10px; padding: 1.2rem 1.3rem; box-shadow: 0 6px 0 var(--accent); }
+.boss-card h3 { color: #fff; margin: .1rem 0 .6rem; }
+.boss-card a { color: #ffd9a8; }
+.boss-label { margin: 0; font: 900 .8rem/1 var(--mono); letter-spacing: .3em; color: var(--accent); background: var(--paper); display: inline-block; padding: .25rem .5rem; border-radius: 3px; }
+.boss-steps { padding-left: 1.3rem; }
+.boss-hint { margin: .6rem 0; }
+.boss-hint > summary { cursor: pointer; font-weight: 700; color: #ffd9a8; min-height: 2.75rem; display: flex; align-items: center; }
+.boss-card .practice-link { background: transparent; border-color: #ffd9a8; color: #ffd9a8; }
+.boss-card .basis-link { display: block; text-align: right; color: #c9c4b8; }
+.mine-grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.mine-card { background: var(--card); border: 2px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.mine-card > summary { cursor: pointer; padding: .9rem 1rem; font-weight: 700; display: flex; gap: .6rem; align-items: flex-start; min-height: 2.75rem; list-style: none; }
+.mine-card > summary::-webkit-details-marker { display: none; }
+.mine-card > summary::after { content: "看解法"; margin-left: auto; flex: none; font-size: .75rem; color: var(--accent); align-self: center; }
+.mine-card[open] > summary::after { content: "收起"; }
+.mine-badge { background: var(--accent); }
+.mine-card p { margin: 0; padding: .8rem 1rem; background: #fbeeea; }
+.mine-card p strong { display: block; color: var(--accent); font-size: .85rem; }
+.mine-card .basis-link { display: block; text-align: right; padding: 0 1rem .6rem; background: #fbeeea; }
+.exam-flow { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); counter-reset: flow; }
+.exam-flow li { position: relative; padding: 1rem 1rem .8rem; border-top: 5px solid var(--accent2); background: var(--card); border-radius: 0 0 8px 8px; counter-increment: flow; display: flex; flex-direction: column; }
+.exam-flow li::before { content: counter(flow); position: absolute; top: -1.05rem; left: .9rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent2); color: #fff; display: grid; place-items: center; font: 900 .9rem/1 var(--sans); }
+.flow-name { font: 700 1.05rem/1.5 var(--serif); margin: .3rem 0 .3rem; }
+.exam-flow p { margin: 0; }
+.together { max-width: 48rem; }
+.appendix > summary { cursor: pointer; font: 700 1.1rem/1.5 var(--serif); padding: .8rem 1rem; border: 1px dashed var(--card-border); border-radius: 8px; background: var(--card); min-height: 2.75rem; }
+.appendix-body { padding-top: 1rem; }
+.evidence-list { padding-left: 1.3rem; }
+.evidence-list li { margin-bottom: .9rem; }
+.evidence-list li:target { background: #fff6d8; }
+@media (max-width: 600px) {
+  .guide-hero { box-shadow: 4px 4px 0 var(--accent2); }
+  .metro-stop { flex-basis: 5.4rem; }
+  .move-steps { grid-template-columns: 1fr; }
+  .move-steps dt { margin-top: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metro-dot, .stop-stamp { transition: none; }
+}
+.boss-card .basis-link a { color: #c9c4b8; }
+.move-card .basis-link, .mine-card .basis-link, .boss-card .basis-link { display: flex; justify-content: flex-end; gap: .45rem; }
+/* 認識學校、風格分析 */
+.paper-cards { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.paper-card { display: flex; flex-direction: column; gap: .25rem; padding: .85rem 1rem; border-radius: 8px; background: var(--paper); border-top: 4px solid var(--accent2); }
+.paper-card strong { font: 700 1.05rem/1.4 var(--serif); }
+.paper-subjects { font-size: .8rem; font-weight: 700; color: var(--accent2); }
+.guide-visuals { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.guide-figure { margin: 0; }
+.guide-figure figcaption { font: 700 .95rem/1.4 var(--serif); color: var(--accent2); margin-bottom: .45rem; }
+.weight-bars { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+.weight-bars li { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: .6rem; font-size: .85rem; }
+.weight-track { height: .75rem; background: var(--paper); border-radius: 999px; overflow: hidden; }
+.weight-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--accent2), #4f63a8); border-radius: 999px; }
+.feel-bar { display: flex; border-radius: 8px; overflow: hidden; min-height: 2.6rem; font-size: .82rem; font-weight: 700; color: #fff; }
+.feel-seg { display: flex; align-items: center; justify-content: center; padding: 0 .4rem; flex-basis: 0; text-align: center; line-height: 1.25; min-width: 3.2rem; }
+.feel-0 { background: var(--accent2); }
+.feel-1 { background: var(--accent3); }
+.feel-2 { background: var(--accent); }
+.style-points { padding-left: 1.2rem; display: grid; gap: .55rem; margin: 0 0 1.2rem; }
+.style-points li::marker { color: var(--accent); }
+.style-points .basis-link { margin-left: .5rem; }
+.love-box { padding: .9rem 1rem; border-radius: 10px; background: var(--card); border: 1px solid var(--card-border); margin-bottom: 1rem; }
+.love-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.love-chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .85rem; border-radius: 999px; background: #fbeeea; color: var(--accent); font-weight: 700; text-decoration: none; border: 1.5px solid var(--accent); }
+.love-chip:hover { background: var(--accent); color: #fff; }
+.recent-note { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.recent-note > span:first-child { font-weight: 900; color: var(--accent3); }
+.guide-plan { padding: clamp(1rem, 3vw, 1.6rem); border: 2px solid var(--accent); box-shadow: 5px 5px 0 var(--accent); }
+.guide-plan .basis-link { display: flex; justify-content: flex-end; }
+.style-head { display: block; color: var(--accent2); }
+/* 像素 Boss */
+.hero-top { display: grid; grid-template-columns: 1fr auto; gap: 1rem 1.6rem; align-items: start; margin-bottom: .4rem; }
+.boss-panel { width: 11.5rem; padding: .8rem .8rem .7rem; border-radius: 10px; background: var(--ink); color: var(--paper); text-align: center; box-shadow: 4px 4px 0 var(--accent); }
+.boss-sprite { width: 7.5rem; margin: 0 auto .3rem; animation: boss-bob 1.2s steps(2) infinite; image-rendering: pixelated; }
+.pixel-boss { display: block; width: 100%; height: auto; }
+.boss-name { margin: 0; font: 700 .95rem/1.35 var(--serif); color: #fff; }
+.boss-name span { display: block; font: 900 .65rem/1.4 var(--mono); letter-spacing: .3em; color: #ffb3a8; }
+.boss-hp { display: flex; align-items: center; gap: .35rem; margin: .4rem 0 .2rem; font: 900 .65rem/1 var(--mono); color: #ffb3a8; }
+.boss-hp i { flex: 1; height: .55rem; border: 2px solid #ffb3a8; background: repeating-linear-gradient(90deg, #e74c3c 0 .45rem, transparent .45rem .55rem); }
+.boss-line { margin: .45rem 0 0; font-size: .82rem; line-height: 1.5; color: #f3ead8; text-align: left; position: relative; padding: .45rem .55rem; background: rgba(255,255,255,.08); border-radius: 6px; }
+@keyframes boss-bob { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
+@media (max-width: 600px) {
+  .hero-top { grid-template-columns: 1fr; }
+  .boss-panel { width: 100%; display: grid; grid-template-columns: 5rem 1fr; gap: .2rem .8rem; text-align: left; align-items: center; }
+  .boss-sprite { width: 5rem; grid-row: span 3; margin: 0; }
+  .boss-line { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .boss-sprite { animation: none; } }
+/* 雷達圖與首屏排版 */
+.feel-figure { margin-top: 1rem; max-width: 34rem; }
+.hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem 1.6rem; align-items: start; margin-top: 1rem; }
+.hero-body .paper-cards { grid-template-columns: 1fr; }
+.hero-body .guide-visuals { display: block; }
+.radar { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto; overflow: visible; }
+.radar-ring { fill: none; stroke: var(--rule, #d8d0c0); stroke-width: 1; }
+.radar-ring:last-of-type { stroke-width: 1.5; }
+.radar-spoke { stroke: var(--rule, #d8d0c0); stroke-width: 1; }
+.radar-shape { fill: rgba(192, 57, 43, .22); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.radar-dot { fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
+.radar-label { font: 700 13px/1 var(--sans, sans-serif); fill: var(--ink); }
+.radar-figure .small { text-align: center; }
+@media (max-width: 760px) { .hero-body { grid-template-columns: 1fr; } }
+/* 選校導覽 */
+.pick-intro { margin-bottom: 1.4rem; }
+.pick-lead { font: 700 clamp(1.1rem, 2.4vw, 1.4rem)/1.6 var(--serif); margin: 0 0 1rem; }
+.prep-filter { border: 2px solid var(--accent2); border-radius: 12px; padding: .8rem 1rem 1rem; background: var(--card); margin: 0; }
+.prep-filter legend { padding: 0 .4rem; font-weight: 900; color: var(--accent2); }
+.prep-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .4rem; }
+.prep-chip { position: relative; }
+.prep-chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.prep-chip span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .9rem; border-radius: 999px; border: 1.5px solid var(--accent2); color: var(--accent2); font-weight: 700; background: var(--paper); }
+.prep-chip input:checked + span { background: var(--accent2); color: #fff; }
+.prep-chip input:checked + span::before { content: "✓ "; }
+.prep-chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pick-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.pick-card { display: flex; flex-direction: column; gap: .55rem; padding: 1.1rem 1.1rem 1rem; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--accent2); transition: transform .15s, box-shadow .15s; }
+.pick-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--accent); }
+.pick-head { display: flex; gap: .8rem; align-items: center; }
+.pick-sprite { width: 3.6rem; flex: none; padding: .3rem; border-radius: 8px; background: var(--ink); animation: boss-bob 1.2s steps(2) infinite; }
+.pick-head h2 { margin: 0; font-size: 1.45rem; }
+.pick-boss { margin: 0; font-weight: 700; color: var(--accent); font-size: .9rem; }
+.pick-boss span { font: 900 .62rem/1 var(--mono); letter-spacing: .25em; margin-right: .4rem; color: var(--muted, #777); }
+.pick-persona { margin: 0; line-height: 1.65; }
+.pick-subjects { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; }
+.pick-subjects span { font-size: .78rem; font-weight: 700; padding: .1rem .5rem; border-radius: 4px; background: var(--paper); color: var(--accent2); }
+.pick-quest { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin: 0; padding: .5rem .7rem; border-radius: 8px; background: var(--paper); }
+.pick-quest > span:first-child { font-size: .75rem; font-weight: 900; color: #fff; background: var(--ink); padding: .15rem .45rem; border-radius: 4px; }
+.pick-gap { margin: 0; font-weight: 700; color: var(--accent3); }
+.pick-gap.is-clear { color: var(--accent2); }
+.pick-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; padding-top: .3rem; }
+.pick-progress { font-size: .85rem; color: var(--muted, #777); font-weight: 700; }
+.pick-progress.is-lit { color: var(--accent3); }
+@media (prefers-reduced-motion: reduce) { .pick-sprite { animation: none; } .pick-card { transition: none; } }
+.pick-card .guide-tags { margin: 0; }
+.pick-subjects::before { content: "考科"; font-size: .75rem; font-weight: 900; color: var(--muted, #777); margin-right: .2rem; align-self: center; }
+#coverage { margin-top: 2rem; }
+.paper-missing { margin: .6rem 0 0; font-size: .88rem; color: var(--muted, #777); padding: .5rem .8rem; border: 1.5px dashed var(--card-border, #ccc); border-radius: 8px; }
+.pick-subjects span.minor { background: transparent; border: 1px dashed var(--card-border, #ccc); color: var(--muted, #777); font-weight: 600; }
+
+/* 名詞中英對照 */
+.term-table { width: 100%; }
+.term-table .term-group th { background: var(--paper); color: var(--accent2); font: 700 1rem/1.5 var(--serif); text-align: left; }
+.term-table tbody th[scope="row"] { text-align: left; font-family: var(--sans); font-weight: 600; width: 27%; }
+.term-table .term-zh { width: 21%; font-weight: 600; }
+.term-table small { display: block; font-weight: 400; color: var(--muted); }
+.term-link { width: 7.5rem; white-space: nowrap; }
+.term-count { font-size: .78rem; color: var(--muted); margin-right: .5rem; }
+.term-table .is-masked { cursor: pointer; background: repeating-linear-gradient(45deg, #ece5d6 0 6px, #f3eddf 6px 12px); }
+.term-table .is-masked > * { visibility: hidden; }
+.btn[data-term-hide][aria-pressed="true"] { background: var(--accent2); color: #fff; }
+@media (max-width: 640px) {
+  .term-table, .term-table tbody, .term-table tr, .term-table th, .term-table td { display: block; }
+  .term-table thead { display: none; }
+  .term-table tbody tr { border: 1px solid var(--card-border); border-radius: 8px; margin-bottom: .6rem; padding: .3rem; background: var(--card); }
+  .term-table tbody tr.term-group { border: 0; background: none; padding: 0; margin-top: 1rem; }
+  .term-table tbody th[scope="row"], .term-table .term-zh, .term-link { width: auto; }
+  .term-table th, .term-table td { border: 0; padding: .2rem .5rem; }
+}
+@media print {
+  body.print-glossary > :not(main), body.print-glossary main > :not(#subject-body), body.print-glossary #subject-body > :not(.glossary) { display: none !important; }
+  body.print-glossary .glossary .controls-bar, body.print-glossary .glossary .section-lead,
+  body.print-glossary .glossary [data-term-status], body.print-glossary .term-link, body.print-glossary .term-table thead th:last-child { display: none; }
+  body.print-glossary .term-table { font-size: 9pt; }
+  body.print-glossary .term-table tr { break-inside: avoid; }
+}
+
+/* 作答節奏 */
+.pace-lead { font: 700 1.1rem/1.6 var(--serif); }
+.pace-table td:nth-child(3), .pace-table td:nth-child(4) { white-space: nowrap; }
+.pace-tips { padding-left: 1.2rem; }
+.pace-tips li { margin-bottom: .5rem; }
+.pace-drill { border-left: 4px solid var(--accent3); background: var(--card); padding: .7rem 1rem; border-radius: 0 8px 8px 0; }
+.exam-change { border-left: 5px solid var(--accent); background: var(--card); padding: .8rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem; }
+.exam-change strong { color: var(--accent); }
+</style>
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true},
+      options: {ignoreHtmlClass: 'lazy-math'},
+      startup: {typeset: false}
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body class="page-tips">
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="index.html" class="site-title">資工所考古題衝刺站</a>
+      <details class="school-picker" id="school-picker">
+        <summary>我的學校 <span id="school-count">全部</span></summary>
+        <div class="school-choices" role="group" aria-label="選擇目標學校">
+          <label><input type="checkbox" value="ccu">中正</label><label><input type="checkbox" value="nccu">政大</label><label><input type="checkbox" value="nchu">中興</label><label><input type="checkbox" value="ncu">中央</label><label><input type="checkbox" value="nsysu">中山</label><label><input type="checkbox" value="ntnu">臺師大</label><label><input type="checkbox" value="ntu">臺大</label><label><input type="checkbox" value="ntut">北科</label>
+          <p class="small muted">未勾選時顯示全部學校</p>
+          <button type="button" class="btn" id="schools-reset">清除選擇</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <div class="nav-strip">
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="tips.html" aria-current="page">考場心法</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+  </div>
+  <main class="container" id="main">
+    <header class="page-head">
+      <h1>考場心法</h1>
+<p>考試時間不夠怎麼辦，題目英文怎麼看</p>
+    </header>
+<nav class="toc" aria-label="本頁導覽"><a href="#budget">先算自己的配速</a><a href="#rules">有卷面依據的省時法</a><a href="#guess">倒扣題要不要猜</a><a href="#habits">經驗談：考場上怎麼走</a><a href="#practice">平常怎麼練快</a><a href="#exam-english">題目常見英文</a></nav>
+<section id="budget"><h2>先算自己的配速</h2><div class="markdown"><p>拿到卷子先看滿分和時間。滿分 100 分、考 100 分鐘，留 10 分鐘檢查，1 分大約只有 0.9 分鐘；考 90 分鐘的學校只剩 0.8 分鐘。</p>
+<p>配速看<strong>配分</strong>，別看題號。同樣是一題，有的 2 分，有的 20 分。每大題前先寫下「幾點幾分前離開」，例如 9:00 開考，第一大題 30 分，就寫 9:27。</p></div><div class="table-scroll" tabindex="0" role="region" aria-label="各校每節時間"><table class="cmp-table"><thead><tr><th scope="col">學校</th><th scope="col">專業科目每節</th><th scope="col">5 分題</th><th scope="col">10 分題</th><th scope="col">依據</th></tr></thead><tbody><tr data-school="ccu"><th scope="row"><a href="school-ccu.html">中正</a></th><td>90 分鐘</td><td>4 分鐘</td><td>8 分鐘</td><td><a href="https://exams.ccu.edu.tw/var/file/32/1032/img/1131/s1_anno116.pdf#page=95" target="_blank" rel="noopener noreferrer">116 簡章，專業科目每科 90 分鐘</a></td></tr><tr data-school="nccu"><th scope="row"><a href="school-nccu.html">政大</a></th><td>100 分鐘</td><td>4.5 分鐘</td><td>9 分鐘</td><td><a href="https://www.nccu.edu.tw/var/file/0/1000/attach/92/pta_5941_9982615_61489.pdf#page=17" target="_blank" rel="noopener noreferrer">116 簡章，每節 100 分鐘</a></td></tr><tr data-school="nchu"><th scope="row"><a href="school-nchu.html">中興</a></th><td>100 分鐘</td><td>4.5 分鐘</td><td>9 分鐘</td><td><a href="https://recruit.nchu.edu.tw/grade-exam/master/116/116M_13.pdf#page=3" target="_blank" rel="noopener noreferrer">116 簡章考試時間表</a></td></tr><tr data-school="ncu"><th scope="row"><a href="school-ncu.html">中央</a></th><td>100 分鐘</td><td>4.5 分鐘</td><td>9 分鐘</td><td><a href="https://cshub-sable.vercel.app/brochures/ncu_116.pdf#page=8" target="_blank" rel="noopener noreferrer">116 簡章筆試時間表</a></td></tr><tr data-school="nsysu"><th scope="row"><a href="school-nsysu.html">中山</a></th><td>100 分鐘</td><td>4.5 分鐘</td><td>9 分鐘</td><td><a href="https://exam-acad.nsysu.edu.tw/exam_netlist/dpt_examdate.php?str=TVRrME1URXhOall3TURoaFkyRmZiV0Z6ZEdWeQ%3D%3D&amp;tflag=1" target="_blank" rel="noopener noreferrer">116 系所筆試節次一覽表</a></td></tr><tr data-school="ntnu"><th scope="row"><a href="school-ntnu.html">臺師大</a></th><td>90 分鐘</td><td>4 分鐘</td><td>8 分鐘</td><td><a href="https://www.aa.ntnu.edu.tw/uploads/bulletin_file/file/6ad5bee9843f751d488c4a71/116%E7%A2%A9%E5%A3%AB%E7%8F%AD%E6%8B%9B%E7%94%9F%E7%B0%A1%E7%AB%A0-115.11.10_%E4%BF%AE%E6%AD%A3%E5%85%89%E9%9B%BB%E5%90%8D%E9%A1%8D_.pdf#page=88" target="_blank" rel="noopener noreferrer">116 簡章附件 5 考試時間表，專門科目每節 90 分鐘</a></td></tr><tr data-school="ntu"><th scope="row"><a href="school-ntu.html">臺大</a></th><td>100 分鐘</td><td>4.5 分鐘</td><td>9 分鐘</td><td><a href="https://www.aca.ntu.edu.tw/WebUPD/aca/LocalAdmissionClass/116%E7%AD%86%E8%A9%A6%E7%A7%91%E7%9B%AE%E7%AF%80%E6%AC%A1%E5%88%86%E9%85%8D%E8%A1%A8.pdf#page=4" target="_blank" rel="noopener noreferrer">116 筆試科目節次分配表</a></td></tr><tr data-school="ntut"><th scope="row"><a href="school-ntut.html">北科</a></th><td>100 分鐘</td><td>4.5 分鐘</td><td>9 分鐘</td><td><a href="https://graduate.ntut.edu.tw/var/file/135/1135/img/4117/801990773.pdf#page=16" target="_blank" rel="noopener noreferrer">116 簡章考試時間表</a></td></tr></tbody></table></div><div class="markdown"></div></section>
+<section id="rules"><h2>有卷面依據的省時法</h2><div class="markdown"><ul>
+<li><p><strong>先讀計分規則，再決定要不要猜。</strong> 不倒扣的題，交卷前全部填滿。倒扣的題用下一節的算法。</p></li>
+<li><p><strong>看哪些題不用寫過程。</strong> 有些卷寫明某一段不必附理由，那一段只寫答案；另一些卷寫明只有答案不給分，那一段先寫式子。各校頁的「考場流程」列了收錄卷出現過的規定。</p></li>
+<li><p><strong>看字數限制。</strong> 題目限一句或兩句時，多寫只會花時間。</p></li>
+<li><p><strong>看能不能保留冪次。</strong> 有的卷允許答案留成 $2^{20}$ 這種形式，就不必乘開。</p></li>
+<li><p><strong>計算機多半禁用。</strong> 平常就用手算練，把 $2^{10}=1024$、常用分數和對數換算練熟。</p></li>
+</ul></div></section>
+<section id="guess"><h2>倒扣題要不要猜</h2><div class="markdown"><p>設這題答對得 $a$ 分、答錯倒扣 $b$ 分、空白得 0 分。你覺得答對的機會是 $p$，猜的平均得分是 $pa-(1-p)b$。大於 0 才值得猜，也就是</p>
+<p>$$p&gt;\frac{b}{a+b}$$</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">計分</th><th scope="col">幾成把握以上才猜</th><th scope="col">換成選項</th></tr></thead><tbody><tr><td>單選 5 分，答錯扣 1 分</td><td>約一成七（1/6）</td><td>五選一全猜就略有利；四選一更有利</td></tr><tr><td>單選 5 分，答錯扣 2 分</td><td>約二成九（2/7）</td><td>五選一要先刪掉兩個，四選一刪掉一個</td></tr><tr><td>單選 5 分，答錯扣 3 分</td><td>約三成八（3/8）</td><td>要刪到剩兩個選項</td></tr><tr><td>複選逐項計分，每項對錯各 1 分</td><td>五成</td><td>每個選項各自判斷，沒把握的那一項依卷面規定留空</td></tr></tbody></table></div>
+<p>這是平均值，只猜一兩題時運氣影響很大。有些卷的倒扣以該大題 0 分為限，規則每年會改，先看當天卷面。</p></div></section>
+<section id="habits"><h2>經驗談：考場上怎麼走</h2><div class="markdown"><p>這一節是常見的應考做法，沒有統計資料支持。先在模擬考試過，合用再帶進考場。</p>
+<ol start="1">
+<li><p><strong>前 3 分鐘掃完全卷。</strong> 每題旁邊做記號：○ 會、△ 要想、× 先放著。順便圈出計分規則和配分最重的題。</p></li>
+<li><p><strong>第一輪只寫 ○。</strong> 先把會的分數拿到手，心也會定下來。</p></li>
+<li><p><strong>第二輪寫 △，照配分排。</strong> 同樣沒把握時，先寫分數多、前幾小題能單獨拿分的。</p></li>
+<li><p><strong>設停損點。</strong> 花的時間到了預算的一倍半，還不知道下一步怎麼寫，就留空位、標記、走人。</p></li>
+<li><p><strong>卡住也先寫會的部分。</strong> 寫出定義、列式、畫出初始狀態或遞迴式。需要過程的題才有機會拿部分分。</p></li>
+<li><p><strong>最後 10 分鐘不開新題。</strong> 核對題號、答案卡、單位，還有「選出錯誤的」這類問法。</p></li>
+</ol></div></section>
+<section id="practice"><h2>平常怎麼練快</h2><div class="markdown"><ul>
+<li><p><strong>先分清楚是慢在哪。</strong> 每次限時寫完，在錯題旁寫一個字：「讀」是看不懂英文，「想」是不知道用哪個方法，「算」是計算太慢，「錯」是粗心重算。</p>
+<ul>
+<li><p>「讀」多：回各科頁背名詞中英對照，再看下面的題目常見英文。</p></li>
+<li><p>「想」多：回概念卡，練「看到什麼就用什麼」。</p></li>
+<li><p>「算」多：把固定流程的題限時重做，例如快取切位址、甘特圖、主定理、填距離矩陣。</p></li>
+</ul></li>
+<li><p><strong>先單題計時，再整卷計時。</strong> 前兩週一次練 3 題，每題照配分給時間。之後每週寫一整份，中途不停錶、不翻書。</p></li>
+<li><p><strong>時間到換一支不同顏色的筆寫完。</strong> 分數分兩種記：時間內拿到的，和給夠時間拿到的。兩者差很多，練速度；兩者都低，先補觀念。</p></li>
+<li><p><strong>隔幾天重寫超時的題。</strong> 目標是照原本的配分時間寫完。</p></li>
+</ul></div></section>
+<section id="exam-english"><h2>題目常見英文</h2><p class="section-lead">專有名詞在各科頁的「名詞中英對照」，這裡是題目在下指令時用的字。看錯一個字，整題就白寫。</p><table class="cmp-table term-table"><thead><tr><th scope="col">英文</th><th scope="col">中文</th><th scope="col">看到時要注意</th></tr></thead><tbody><tr class="term-group"><th colspan="3" scope="colgroup">要你做什麼</th></tr><tr><th scope="row" lang="en"><span class="term-word">justify</span></th><td class="term-zh"><span class="term-word">說明理由</span></td><td>只寫答案不夠，要寫出為什麼；常接在判斷題後面</td></tr><tr><th scope="row" lang="en"><span class="term-word">prove</span></th><td class="term-zh"><span class="term-word">證明</span></td><td>問所有情況時，舉幾個例子不算證明</td></tr><tr><th scope="row" lang="en"><span class="term-word">prove or disprove</span></th><td class="term-zh"><span class="term-word">證明或反駁</span></td><td>先判斷真假；要推翻「全部都成立」，舉一個反例就夠</td></tr><tr><th scope="row" lang="en"><span class="term-word">show that</span></th><td class="term-zh"><span class="term-word">證明…成立</span></td><td>意思同 prove，結論已經給你，要補的是過程</td></tr><tr><th scope="row" lang="en"><span class="term-word">counterexample</span></th><td class="term-zh"><span class="term-word">反例</span></td><td>找一個符合條件但結論不成立的例子，並驗算給人看</td></tr><tr><th scope="row" lang="en"><span class="term-word">derive</span></th><td class="term-zh"><span class="term-word">推導</span></td><td>從定義或已知式一步步推到結果，不能只寫公式</td></tr><tr><th scope="row" lang="en"><span class="term-word">determine whether</span></th><td class="term-zh"><span class="term-word">判斷是否</span></td><td>先明確回答是或否，再補理由</td></tr><tr><th scope="row" lang="en"><span class="term-word">trace</span></th><td class="term-zh"><span class="term-word">逐步追蹤</span></td><td>照程式一行行記下變數值；線性代數的 trace 是跡</td></tr><tr><th scope="row" lang="en"><span class="term-word">evaluate</span></th><td class="term-zh"><span class="term-word">求值</span></td><td>把式子算出結果，多半不是要你評論好壞</td></tr><tr><th scope="row" lang="en"><span class="term-word">illustrate</span></th><td class="term-zh"><span class="term-word">舉例或畫圖說明</span></td><td>要有圖或具體例子，只有文字容易漏掉要求</td></tr><tr><th scope="row" lang="en"><span class="term-word">briefly</span></th><td class="term-zh"><span class="term-word">簡短地</span></td><td>寫重點兩三句就好，把時間留給別題</td></tr><tr><th scope="row" lang="en"><span class="term-word">in terms of</span></th><td class="term-zh"><span class="term-word">用…表示</span></td><td>答案只能含它指定的變數，寫完檢查有沒有多出別的</td></tr></tbody><tbody><tr class="term-group"><th colspan="3" scope="colgroup">作答與計分規則</th></tr><tr><th scope="row" lang="en"><span class="term-word">fill in the blank</span></th><td class="term-zh"><span class="term-word">填空</span></td><td>先看空格前後的型別和分號，再決定填式子或整句</td></tr><tr><th scope="row" lang="en"><span class="term-word">select all that apply</span></th><td class="term-zh"><span class="term-word">選出所有符合的</span></td><td>複選；每個選項各自判斷，選到一個後別停</td></tr><tr><th scope="row" lang="en"><span class="term-word">one or more</span></th><td class="term-zh"><span class="term-word">一個或多個</span></td><td>可能只有一個，也可能全對，不要預設個數</td></tr><tr><th scope="row" lang="en"><span class="term-word">which of the following</span></th><td class="term-zh"><span class="term-word">下列何者</span></td><td>看後面是 is 還是 are，再看題頭寫單選或複選</td></tr><tr><th scope="row" lang="en"><span class="term-word">none of the above</span></th><td class="term-zh"><span class="term-word">以上皆非</span></td><td>先把每個選項都驗過，才能選它</td></tr><tr><th scope="row" lang="en"><span class="term-word">incorrect</span></th><td class="term-zh"><span class="term-word">不正確的</span></td><td>要選錯的那個；先圈起來，免得順手選了對的</td></tr><tr><th scope="row" lang="en"><span class="term-word">except</span></th><td class="term-zh"><span class="term-word">除了…之外</span></td><td>選擇題裡是要找不符合的那個；敘述裡是列出例外</td></tr><tr><th scope="row" lang="en"><span class="term-word">partial credit</span></th><td class="term-zh"><span class="term-word">部分給分</span></td><td>寫 no partial credit 就沒有部分分數，全對才給分</td></tr><tr><th scope="row" lang="en"><span class="term-word">penalty</span></th><td class="term-zh"><span class="term-word">倒扣；代價</span></td><td>計分說明裡是倒扣；計組的 miss penalty 是失誤代價</td></tr></tbody><tbody><tr class="term-group"><th colspan="3" scope="colgroup">數量與範圍</th></tr><tr><th scope="row" lang="en"><span class="term-word">at most</span></th><td class="term-zh"><span class="term-word">至多</span></td><td>就是 $\le$，包含等於</td></tr><tr><th scope="row" lang="en"><span class="term-word">at least</span></th><td class="term-zh"><span class="term-word">至少</span></td><td>就是 $\ge$，包含等於；算機率時可改算相反情況</td></tr><tr><th scope="row" lang="en"><span class="term-word">exactly</span></th><td class="term-zh"><span class="term-word">恰好</span></td><td>不多不少；和 at least 的算法不同</td></tr><tr><th scope="row" lang="en"><span class="term-word">no more than</span></th><td class="term-zh"><span class="term-word">不超過</span></td><td>同 at most，包含等於；別看成 more than</td></tr><tr><th scope="row" lang="en"><span class="term-word">more than</span></th><td class="term-zh"><span class="term-word">多於</span></td><td>不包含等於；more than 3 的整數從 4 開始</td></tr><tr><th scope="row" lang="en"><span class="term-word">up to</span></th><td class="term-zh"><span class="term-word">最多到</span></td><td>通常包含上限；add up to 則是「加起來等於」</td></tr><tr><th scope="row" lang="en"><span class="term-word">distinct</span></th><td class="term-zh"><span class="term-word">相異的</span></td><td>兩兩不同；沒寫時要考慮重複的情況</td></tr><tr><th scope="row" lang="en"><span class="term-word">consecutive</span></th><td class="term-zh"><span class="term-word">連續的</span></td><td>一個接一個、中間不隔開；別和 continuous 混淆</td></tr><tr><th scope="row" lang="en"><span class="term-word">nonnegative</span></th><td class="term-zh"><span class="term-word">非負的</span></td><td>包含 0；positive 才不包含 0</td></tr><tr><th scope="row" lang="en"><span class="term-word">nondecreasing</span></th><td class="term-zh"><span class="term-word">非遞減</span></td><td>由小到大，允許相等；increasing 常指嚴格遞增</td></tr><tr><th scope="row" lang="en"><span class="term-word">respectively</span></th><td class="term-zh"><span class="term-word">分別</span></td><td>前後兩串照順序一一對應，先畫線配對再算</td></tr></tbody><tbody><tr class="term-group"><th colspan="3" scope="colgroup">條件與邏輯</th></tr><tr><th scope="row" lang="en"><span class="term-word">assume</span></th><td class="term-zh"><span class="term-word">假設</span></td><td>後面是可以直接用的條件，圈起來，常是解題關鍵</td></tr><tr><th scope="row" lang="en"><span class="term-word">suppose</span></th><td class="term-zh"><span class="term-word">假設</span></td><td>用法同 assume，後面給的是題目情境</td></tr><tr><th scope="row" lang="en"><span class="term-word">unless</span></th><td class="term-zh"><span class="term-word">除非</span></td><td>「A unless B」讀成：B 不成立時，A 就成立</td></tr><tr><th scope="row" lang="en"><span class="term-word">otherwise</span></th><td class="term-zh"><span class="term-word">否則</span></td><td>前面條件不成立時才適用；先看清楚前面的條件</td></tr><tr><th scope="row" lang="en"><span class="term-word">if and only if</span></th><td class="term-zh"><span class="term-word">若且唯若</span></td><td>兩個方向都要證，少一邊就不完整</td></tr><tr><th scope="row" lang="en"><span class="term-word">only if</span></th><td class="term-zh"><span class="term-word">只有在…才</span></td><td>「P only if Q」是 P 推得 Q，方向別弄反</td></tr><tr><th scope="row" lang="en"><span class="term-word">regardless of</span></th><td class="term-zh"><span class="term-word">不論</span></td><td>後面那項怎麼變，結論都要成立</td></tr><tr><th scope="row" lang="en"><span class="term-word">not necessarily</span></th><td class="term-zh"><span class="term-word">不一定</span></td><td>不保證成立；找一個不成立的例子就夠</td></tr><tr><th scope="row" lang="en"><span class="term-word">arbitrary</span></th><td class="term-zh"><span class="term-word">任意的</span></td><td>不能自己挑特例，要對每一個都成立</td></tr><tr><th scope="row" lang="en"><span class="term-word">without loss of generality</span></th><td class="term-zh"><span class="term-word">不失一般性</span></td><td>其他情況同理，只證一種；要確定各情況真的對稱</td></tr></tbody><tbody><tr class="term-group"><th colspan="3" scope="colgroup">演算法題用語</th></tr><tr><th scope="row" lang="en"><span class="term-word">worst case</span></th><td class="term-zh"><span class="term-word">最差情況</span></td><td>輸入大小固定時，讓它花最多時間的那種輸入</td></tr><tr><th scope="row" lang="en"><span class="term-word">in-place</span></th><td class="term-zh"><span class="term-word">就地</span></td><td>只用很少的額外空間；不能另開一個同樣大的陣列</td></tr><tr><th scope="row" lang="en"><span class="term-word">tight</span></th><td class="term-zh"><span class="term-word">緊密的（界限）</span></td><td>上下界相符；演算法題用 $\Theta$，只寫寬鬆的 $O$ 不夠</td></tr></tbody></table></section>
+  </main>
+  <footer class="container footer">
+    <span>資工所考古題衝刺站</span>
+    <a href="#top">回頁首 ↑</a>
+  </footer>
+  <script id="page-data" type="application/json">{"schools":{"ccu":"中正","nccu":"政大","nchu":"中興","ncu":"中央","nsysu":"中山","ntnu":"臺師大","ntu":"臺大","ntut":"北科"},"subjects":{"ds":"資料結構","algo":"演算法","co":"計算機組織","os":"作業系統","dm":"離散數學","la":"線性代數","prog":"程式設計","net":"計算機網路","sec":"資訊安全","prob":"機率"},"short":{"ds":"資結","algo":"演算法","co":"計組","os":"作業系統","dm":"離散","la":"線代","prog":"程式","net":"網路","sec":"資安","prob":"機率"},"offered":{"ds":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"algo":["ccu","nccu","nchu","ncu","ntnu","ntu","ntut"],"co":["ccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"os":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"dm":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"la":["ccu","nccu","nchu","ncu","ntnu","ntu"],"prog":["ccu","nccu","nchu","ncu","nsysu","ntnu","ntu","ntut"],"net":["nccu","ncu","ntut"],"sec":["nccu","nchu","ncu","ntnu","ntu","ntut"],"prob":["nccu","nchu","nsysu","ntnu"]}}</script>
+  <script>'use strict';
+
+const byId = id => document.getElementById(id);
+const pageData = JSON.parse(byId('page-data').textContent);
+const HC = {
+  mathQueue: Promise.resolve(),
+  retype(root) {
+    const mathjax = window.MathJax;
+    if (!mathjax?.typesetPromise) {
+      HC.markWide(root);
+      return;
+    }
+    return HC.mathQueue = HC.mathQueue
+      .then(() => mathjax.startup.promise)
+      .then(() => root.isConnected && mathjax.typesetPromise([root]))
+      .then(() => HC.markWide(root))
+      .catch(error => console.error('MathJax 排版失敗', error));
+  },
+  // 量測公式與表格：比容器寬才處理。區塊公式先縮字級（最小 70%）塞進容器，
+  // （手機 55%）仍放不下才加 .is-wide（才會出現捲軸）；其餘一律不捲動。
+  markWide(root = document) {
+    const blockOf = el => {
+      let node = el.parentElement;
+      while (node && getComputedStyle(node).display.startsWith('inline')) node = node.parentElement;
+      return node || document.body;
+    };
+    root.querySelectorAll('mjx-container, .table-scroll, .site-nav').forEach(el => {
+      if (!el.getClientRects().length) return;
+      el.classList.remove('is-wide');
+      const display = el.getAttribute('display') === 'true';
+      const minScale = innerWidth < 600 ? 0.55 : 0.7;
+      if (el.matches('mjx-container')) el.style.fontSize = '';
+      if (el.matches('mjx-container') && !display) {
+        const room = blockOf(el).clientWidth;
+        const width = el.getBoundingClientRect().width;
+        if (width > room + 2 && room / width >= minScale) el.style.fontSize = `${Math.floor(room / width * 98)}%`;
+        el.classList.toggle('is-wide', el.getBoundingClientRect().width > room + 2);
+        return;
+      }
+      if (display && el.scrollWidth > el.clientWidth + 2) {
+        const ratio = el.clientWidth / el.scrollWidth;
+        if (ratio >= minScale) el.style.fontSize = `${Math.floor(ratio * 98)}%`;
+      }
+      el.classList.toggle('is-wide', el.scrollWidth > el.clientWidth + 2);
+    });
+  },
+  saved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return new Set(Array.isArray(value) ? value : []);
+    } catch {
+      return new Set();
+    }
+  },
+  save(key, values) {
+    try {
+      localStorage.setItem(key, JSON.stringify([...values]));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+  // 本機紀錄的儲存鍵。各站同網域、共用 localStorage，所以 progressSite 有值的站用自己的鍵；
+  // 第一次開啟時先複製一份原本共用的紀錄，之後各記各的。沒有舊紀錄就存 null，表示已經分開過。
+  storageKey(name) {
+    const shared = `cs-grad-exam:${name}`;
+    if (!pageData.progressSite) return shared;
+    const own = `cs-grad-exam-${pageData.progressSite}:${name}`;
+    let old;
+    try {
+      if (localStorage.getItem(own) !== null) return own;
+      old = localStorage.getItem(shared) ?? 'null';
+    } catch {
+      return own; // 瀏覽器禁止讀取：之後恢復時也不能寫進另一站的紀錄
+    }
+    try {
+      localStorage.setItem(own, old);
+      return own;
+    } catch {
+      return shared; // 空間不足而複製失敗：至少還讀得到舊紀錄
+    }
+  },
+};
+// 不論先開哪一頁，所有紀錄都在這時分開。
+const guideKey = HC.storageKey('guide-v1');
+const subjectKey = HC.storageKey('subject-v1');
+const preparedKey = HC.storageKey('prepared-v1');
+const schoolKey = HC.storageKey('schools');
+const reviewKey = HC.storageKey('review-v2');
+const legacyKey = HC.storageKey('wrong-v1');
+const notesKey = HC.storageKey('notes-v2');
+const lastKey = HC.storageKey('last-study');
+
+let wideTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(wideTimer);
+  wideTimer = setTimeout(() => HC.markWide(), 150);
+});
+window.addEventListener('load', () => {
+  HC.markWide();
+  const nav = document.querySelector('.site-nav.is-wide');
+  const current = nav?.querySelector('[aria-current="page"]');
+  if (current) {
+    nav.scrollLeft = Math.max(0, current.getBoundingClientRect().right - nav.getBoundingClientRect().right + 12);
+  }
+});
+
+function revealMath(details) {
+  const content = details.querySelector(':scope > .lazy-math');
+  if (content) {
+    content.classList.remove('lazy-math');
+    HC.retype(content);
+  }
+}
+
+document.addEventListener('toggle', event => {
+  if (event.target.tagName === 'DETAILS' && event.target.open) {
+    revealMath(event.target);
+    HC.markWide(event.target);
+  }
+}, true);
+
+function revealHash() {
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  const target = byId(id);
+  if (!target) return;
+  const ancestors = [];
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') ancestors.unshift(node);
+  }
+  if (ancestors.length) {
+    for (const details of ancestors) {
+      details.open = true;
+      revealMath(details);
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top
+        - parseInt(getComputedStyle(target).scrollMarginTop, 10));
+    });
+  }
+}
+
+window.addEventListener('hashchange', revealHash);
+window.addEventListener('load', () => {
+  HC.retype(byId('main'));
+  revealHash();
+}, { once: true });
+
+const allSchools = Object.keys(pageData.schools);
+const schoolInputs = [...byId('school-picker').querySelectorAll('input[type="checkbox"]')];
+let pickedSchools = new Set();
+
+HC.selectedSchools = () => pickedSchools.size ? [...pickedSchools] : allSchools;
+HC.schoolCounts = topic => HC.selectedSchools().reduce(([hits, total], school) => {
+  const [schoolHits, schoolTotal] = topic.counts[school] || [0, 0];
+  return [hits + schoolHits, total + schoolTotal];
+}, [0, 0]);
+HC.rankTopics = (topics, fallback = false) => topics.map(topic => {
+  const [hits, total] = HC.schoolCounts(topic);
+  return { ...topic, hits, total, selectedRate: total ? hits / total : fallback ? topic.rate : 0 };
+}).sort((a, b) => b.selectedRate - a.selectedRate || b.points - a.points || a.id.localeCompare(b.id));
+HC.percent = rate => `${Math.round(rate * 100)}%`;
+
+function updateSchools() {
+  const selected = HC.selectedSchools();
+  for (const input of schoolInputs) input.checked = pickedSchools.has(input.value);
+  byId('school-count').textContent = pickedSchools.size && selected.length !== allSchools.length
+    ? (selected.length === 1 ? pageData.schools[selected[0]] : `${selected.length} 校`) : '全部';
+  for (const link of document.querySelectorAll('[data-nav-subject]')) {
+    const hasExam = pageData.offered[link.dataset.navSubject].some(school => selected.includes(school));
+    link.classList.toggle('no-exam', !hasExam);
+    link.title = hasExam ? '' : '所選學校的收錄卷未見此科考次';
+  }
+  document.dispatchEvent(new Event('schoolschange'));
+}
+
+function readSchools() {
+  pickedSchools = new Set([...HC.saved(schoolKey)].filter(school => allSchools.includes(school)));
+  updateSchools();
+}
+
+for (const input of schoolInputs) {
+  input.addEventListener('change', () => {
+    if (input.checked) pickedSchools.add(input.value);
+    else pickedSchools.delete(input.value);
+    HC.save(schoolKey, pickedSchools);
+    updateSchools();
+  });
+}
+byId('schools-reset').addEventListener('click', () => {
+  pickedSchools.clear();
+  HC.save(schoolKey, pickedSchools);
+  updateSchools();
+});
+const picker = byId('school-picker');
+document.addEventListener('click', event => {
+  if (picker.open && !picker.contains(event.target)) picker.open = false;
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
+  }
+});
+readSchools();
+
+const dayMs = 86400000;
+
+function readLocal(key, fallback, onReadError = fallback) {
+  let raw;
+  try {
+    raw = localStorage.getItem(key);
+  } catch {
+    return onReadError;
+  }
+  try {
+    return JSON.parse(raw) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeLocal(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const readFailed = Symbol('localStorage read failed');
+const unsavedReview = new Map();
+const isSkipped = entry => Number.isFinite(entry?.skipped);
+
+function readReview() {
+  const saved = readLocal(reviewKey, {}, readFailed);
+  const legacy = readLocal(legacyKey, [], readFailed);
+  if (saved === readFailed || legacy === readFailed) return null;
+  const review = Object.assign(Object.create(null), saved && typeof saved === 'object' ? saved : {});
+  const now = Date.now();
+  for (const [id, entry] of Object.entries(review)) {
+    if (!isSkipped(entry) && !Number.isFinite(entry?.added)) {
+      // Older review-v2 entries recorded the scheduled time as `due`.
+      review[id] = { added: Number.isFinite(entry?.due) ? entry.due : now };
+    }
+  }
+  for (const id of Array.isArray(legacy) ? legacy : []) {
+    if (!Object.hasOwn(review, id)) review[id] = { added: now };
+  }
+  return review;
+}
+
+let storedReview = readReview() ?? Object.create(null);
+let notes = Object.assign(Object.create(null), readLocal(notesKey, {}));
+let last = readLocal(lastKey, null);
+
+function reviewEntry(id) {
+  return unsavedReview.has(id) ? unsavedReview.get(id) : storedReview[id] ?? null;
+}
+
+function reviewIds() {
+  return [...new Set([...Object.keys(storedReview), ...unsavedReview.keys()])];
+}
+
+function refreshStoredReview() {
+  const latest = readReview();
+  if (latest === null) return false;
+  storedReview = latest;
+  return true;
+}
+
+HC.review = id => {
+  const entry = reviewEntry(id);
+  return isSkipped(entry) ? null : entry;
+};
+HC.skipped = id => isSkipped(reviewEntry(id));
+// 紀錄裡可能有另一站才有的題目：資料保留，但不算進本站的錯題數
+const siteQuestions = new Set(pageData.questionIds ?? pageData.questions?.map(question => question.id));
+HC.wrongCount = () => reviewIds().filter(id => siteQuestions.has(id) && HC.review(id)).length;
+HC.note = id => notes[id] || '';
+HC.saveNote = (id, value) => {
+  notes = Object.assign(Object.create(null), readLocal(notesKey, notes), { [id]: value });
+  return writeLocal(notesKey, notes);
+};
+HC.lastStudy = () => last;
+HC.remember = (href, label) => {
+  last = { href, label };
+  writeLocal(lastKey, last);
+};
+function saveReviewEntry(id, { entry, saved = entry }, canRead) {
+  const next = Object.assign(Object.create(null), storedReview);
+  if (saved) next[id] = saved;
+  else delete next[id];
+  if (!canRead || !writeLocal(reviewKey, next)) {
+    unsavedReview.set(id, entry);
+    return false;
+  }
+  storedReview = next;
+  unsavedReview.delete(id);
+  // Undo can restore a page-only value over the restored saved value.
+  if (entry?.added !== saved?.added || entry?.skipped !== saved?.skipped) unsavedReview.set(id, entry);
+  try {
+    // 有自己鍵的站留下 null，下次開啟才不會又把舊錯題複製回來
+    if (pageData.progressSite) localStorage.setItem(`cs-grad-exam-${pageData.progressSite}:wrong-v1`, 'null');
+    else localStorage.removeItem(legacyKey);
+  } catch { /* Storage can be blocked. */ }
+  return true;
+}
+
+function updateReview(id, change) {
+  const update = () => {
+    if (id === undefined) refreshStoredReview();
+    const targets = id === undefined ? reviewIds().filter(HC.skipped) : [id];
+    const ids = [];
+    let stored = true;
+    for (const target of targets) {
+      const canRead = refreshStoredReview();
+      const next = change({
+        entry: reviewEntry(target),
+        saved: storedReview[target] ?? null,
+        pending: unsavedReview.has(target),
+      });
+      if (!next) continue;
+      if (!saveReviewEntry(target, next, canRead)) stored = false;
+      ids.push(target);
+    }
+    document.dispatchEvent(new CustomEvent('reviewchange', { detail: { ids } }));
+    return stored;
+  };
+  // Serialize cross-tab updates where the browser provides Web Locks.
+  return navigator.locks ? navigator.locks.request(reviewKey, update).catch(() => update()) : update();
+}
+
+HC.restoreSkipped = id => updateReview(id, ({ entry }) => isSkipped(entry) ? { entry: null } : null);
+
+const reviewControls = new WeakMap();
+const reviewWarning = '此瀏覽器目前無法保存';
+HC.reviewButtons = (root, id) => {
+  const wrong = el('button', '答錯', 'btn');
+  const correct = el('button', '已熟', 'btn');
+  const skip = el('button', '略過混題', 'btn');
+  const feedbackRow = el('span', undefined, 'review-feedback');
+  const status = el('span', '', 'small muted');
+  const undoButton = el('button', '復原', 'btn');
+  let undo = null;
+  let state;
+  status.setAttribute('role', 'status');
+  root.dataset.reviewId = id;
+  feedbackRow.append(status, undoButton);
+  root.replaceChildren(wrong, correct, skip, feedbackRow);
+  for (const button of [wrong, correct, skip, undoButton]) button.type = 'button';
+
+  const feedback = (label, stored) => {
+    status.textContent = stored ? label : [label, reviewWarning].filter(Boolean).join(' · ');
+  };
+  const sync = () => {
+    if (undo && reviewEntry(id)?.skipped !== undo.mark.skipped) undo = null;
+    undoButton.hidden = !undo;
+    const label = HC.skipped(id) ? '已略過混題' : HC.review(id) ? '在錯題本中' : '';
+    if (state === label) return;
+    state = label;
+    wrong.setAttribute('aria-pressed', String(Boolean(HC.review(id))));
+    skip.setAttribute('aria-pressed', String(HC.skipped(id)));
+    feedback(state, true);
+  };
+  wrong.addEventListener('click', async () => {
+    const stored = await updateReview(id, ({ entry }) => ({
+      entry: !entry || isSkipped(entry) ? { added: Date.now() } : entry,
+    }));
+    feedback(state, stored);
+  });
+  correct.addEventListener('click', async () => {
+    const stored = await updateReview(id, () => ({ entry: null }));
+    feedback(state || '已熟', stored);
+  });
+  skip.addEventListener('click', async () => {
+    let transition;
+    const stored = await updateReview(id, previous => {
+      if (isSkipped(previous.entry)) return null;
+      const mark = { skipped: Date.now() };
+      transition = { previous, mark };
+      return { entry: mark };
+    });
+    if (transition && reviewEntry(id) === transition.mark) undo = transition;
+    sync();
+    if (transition) feedback(state, stored);
+  });
+  undoButton.addEventListener('click', async () => {
+    const { previous, mark } = undo;
+    const stored = await updateReview(id, ({ entry, saved, pending }) => entry?.skipped === mark.skipped
+      ? { entry: previous.entry, saved: pending ? saved : previous.saved }
+      : null);
+    sync();
+    feedback(state || '已恢復抽題', stored);
+    skip.focus();
+  });
+  reviewControls.set(root, sync);
+  sync();
+};
+document.querySelectorAll('[data-review-id]').forEach(root => HC.reviewButtons(root, root.dataset.reviewId));
+document.addEventListener('reviewchange', () => {
+  document.querySelectorAll('[data-review-id]').forEach(root => reviewControls.get(root)?.());
+});
+window.addEventListener('storage', event => {
+  if (event.key === schoolKey || event.key === null) readSchools();
+  if (event.key === reviewKey || event.key === legacyKey || event.key === null) {
+    if (refreshStoredReview()) {
+      document.dispatchEvent(new CustomEvent('reviewchange', { detail: { remote: true } }));
+    }
+  }
+  if (event.key === lastKey) {
+    last = readLocal(lastKey, null);
+    document.dispatchEvent(new Event('laststudychange'));
+  }
+});
+
+function el(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+</script>
+</body>
+</html>

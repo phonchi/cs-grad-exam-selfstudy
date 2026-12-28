@@ -641,6 +641,42 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 .paper-missing { margin: .6rem 0 0; font-size: .88rem; color: var(--muted, #777); padding: .5rem .8rem; border: 1.5px dashed var(--card-border, #ccc); border-radius: 8px; }
 .pick-subjects span.minor { background: transparent; border: 1px dashed var(--card-border, #ccc); color: var(--muted, #777); font-weight: 600; }
 
+/* 名詞中英對照 */
+.term-table { width: 100%; }
+.term-table .term-group th { background: var(--paper); color: var(--accent2); font: 700 1rem/1.5 var(--serif); text-align: left; }
+.term-table tbody th[scope="row"] { text-align: left; font-family: var(--sans); font-weight: 600; width: 27%; }
+.term-table .term-zh { width: 21%; font-weight: 600; }
+.term-table small { display: block; font-weight: 400; color: var(--muted); }
+.term-link { width: 7.5rem; white-space: nowrap; }
+.term-count { font-size: .78rem; color: var(--muted); margin-right: .5rem; }
+.term-table .is-masked { cursor: pointer; background: repeating-linear-gradient(45deg, #ece5d6 0 6px, #f3eddf 6px 12px); }
+.term-table .is-masked > * { visibility: hidden; }
+.btn[data-term-hide][aria-pressed="true"] { background: var(--accent2); color: #fff; }
+@media (max-width: 640px) {
+  .term-table, .term-table tbody, .term-table tr, .term-table th, .term-table td { display: block; }
+  .term-table thead { display: none; }
+  .term-table tbody tr { border: 1px solid var(--card-border); border-radius: 8px; margin-bottom: .6rem; padding: .3rem; background: var(--card); }
+  .term-table tbody tr.term-group { border: 0; background: none; padding: 0; margin-top: 1rem; }
+  .term-table tbody th[scope="row"], .term-table .term-zh, .term-link { width: auto; }
+  .term-table th, .term-table td { border: 0; padding: .2rem .5rem; }
+}
+@media print {
+  body.print-glossary > :not(main), body.print-glossary main > :not(#subject-body), body.print-glossary #subject-body > :not(.glossary) { display: none !important; }
+  body.print-glossary .glossary .controls-bar, body.print-glossary .glossary .section-lead,
+  body.print-glossary .glossary [data-term-status], body.print-glossary .term-link, body.print-glossary .term-table thead th:last-child { display: none; }
+  body.print-glossary .term-table { font-size: 9pt; }
+  body.print-glossary .term-table tr { break-inside: avoid; }
+}
+
+/* 作答節奏 */
+.pace-lead { font: 700 1.1rem/1.6 var(--serif); }
+.pace-table td:nth-child(3), .pace-table td:nth-child(4) { white-space: nowrap; }
+.pace-tips { padding-left: 1.2rem; }
+.pace-tips li { margin-bottom: .5rem; }
+.pace-drill { border-left: 4px solid var(--accent3); background: var(--card); padding: .7rem 1rem; border-radius: 0 8px 8px 0; }
+.exam-change { border-left: 5px solid var(--accent); background: var(--card); padding: .8rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem; }
+.exam-change strong { color: var(--accent); }
+
 /* Keep MathJax's clipped screen-reader copy inside the formula's visible box. */
 .topic-panel mjx-assistive-mml[display="inline"] { max-width: 1px; max-height: 1px; }
 
@@ -813,6 +849,46 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 @media (min-width: 900px) {
   .card-terms dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
 }
+
+/* 網路與資安圖解 */
+.concept-svg { display: block; width: min(100%, 34rem); margin: .3rem auto; background: var(--card); border-radius: 6px; }
+.seq-life { stroke: var(--card-border); stroke-dasharray: 3 3; }
+.seq-actor { fill: var(--paper); stroke: var(--accent2); }
+.seq-name { font: 700 11.5px var(--sans); fill: var(--accent2); }
+.seq-text { font: 600 11px var(--sans); fill: var(--ink); }
+.seq-line { stroke: var(--accent2); stroke-width: 1.6; }
+.seq-line.good { stroke: var(--accent3); }
+.seq-line.bad { stroke: var(--accent); }
+.wave { fill: none; stroke: var(--accent2); stroke-width: 2.2; }
+.wave-zero { stroke: var(--card-border); }
+.mark-bad { color: var(--accent); }
+.concept-stack, .concept-chain { list-style: none; margin: .3rem 0; padding: 0; display: grid; gap: .25rem; }
+.concept-stack li, .concept-chain li { border: 1px solid var(--card-border); border-radius: 5px; background: var(--card); padding: .35rem .5rem; margin: 0; }
+.concept-stack li { min-height: 3.6rem; }
+.concept-stack strong, .concept-chain strong { display: block; font-size: .92em; }
+.concept-stack span, .concept-chain span { font-size: .88em; }
+.concept-stack .fill { border-left: 5px solid var(--accent2); }
+.concept-stack .guard { border-left: 5px solid var(--accent3); }
+.concept-stack .bad { border-left: 5px solid var(--accent); color: var(--accent); }
+.concept-chain { counter-reset: link; margin-top: .7rem; }
+.concept-chain li + li { position: relative; margin-top: .75rem; }
+.concept-chain li + li::before { content: '↓'; position: absolute; top: -1.35rem; left: 50%; color: var(--accent2); font-weight: 700; }
+.encap { display: flex; align-items: stretch; gap: .25rem; border: 2px solid var(--accent2); border-radius: 6px; padding: .25rem; background: var(--card); flex: 1 1 auto; min-width: 0; }
+.encap > span { font-size: .8rem; font-weight: 700; padding: .25rem; text-align: center; align-self: center; min-width: 0; }
+.encap small { display: block; font-weight: 400; color: var(--muted); }
+.encap-net { border-color: var(--accent3); }
+.encap-trans { border-color: #a35c00; }
+.encap-app { border-color: var(--accent); justify-content: center; }
+.encap + table, .encap + .concept-grid { margin-top: .7rem; }
+.concept-work { margin: 0; padding: .7rem .8rem; border-radius: 6px; font-size: .85rem; line-height: 1.6; overflow-x: auto; }
+.priority-last { display: inline-block; border: 1px solid var(--muted); color: var(--muted); border-radius: 4px; padding: 0 .4rem; font: 600 .78rem/1.6 var(--sans); margin-left: .4rem; }
+.concept-pair:has(.concept-stack) { align-items: start; }
+.who-table td { text-align: center; }
+.who-table td small { display: block; color: var(--muted); }
+.who-points th, .who-points td { border-top: 2px solid var(--accent2); font-size: .85rem; }
+.pick-change { font-size: .9rem; border-left: 3px solid var(--accent); padding-left: .6rem; }
+.who-table td, .who-table td small { white-space: nowrap; }
+.who-table th[scope="row"] { min-width: 9.5rem; }
 </style>
   <script>
     window.MathJax = {
@@ -839,23 +915,39 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
     </div>
   </header>
   <div class="nav-strip">
-    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" aria-current="page" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="tips.html">考場心法</a><a href="sources.html">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" aria-current="page" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
   </div>
   <main class="container" id="main">
     <header class="page-head">
       <h1>計算機網路</h1>
 <p>18 個考次 · 14 個考點</p>
     </header>
-<nav class="toc" aria-label="本頁導覽"><a href="#guide">本科攻略</a><a href="#route">攻略順序</a><a href="#habits">讀法錯誤</a><a href="#topics">考點卡</a><a href="#simulators">模擬器</a><a href="#references">參考書與課程</a></nav>
+<nav class="toc" aria-label="本頁導覽"><a href="#who">哪些學校會考</a><a href="#guide">本科攻略</a><a href="#route">攻略順序</a><a href="#habits">讀法錯誤</a><a href="#glossary-list">中英對照</a><a href="#topics">考點卡</a><a href="#simulators">模擬器</a><a href="#references">參考書與課程</a></nav>
 
 <p id="subject-unavailable" class="info-card subject-unavailable" hidden>所選學校的收錄卷未見此科考次</p>
 <div id="subject-body">
-<section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">計算機網路在回答一個問題：你在瀏覽器按下 Enter，資料怎麼找到對的機器、對的程式，再完整回來？</p><p>先認識分層，再看時間怎麼算，接著從上往下走：應用層、傳輸層、網路層、鏈結層。每到一層只問兩件事：它用什麼位址，它負責什麼。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>2 的次方、二進位和十進位互換、毫秒和秒的換算。位元（bit）和位元組（byte）差 8 倍，先記牢。沒修過網路也能開始。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>縮寫太多，背了就混</strong><span>每個協定只記一句「它把什麼變成什麼」或「它替誰做什麼」，再掛到它那一層。例如 DNS 把名稱變成 IP 位址，ARP 把 IP 位址變成 MAC 位址。</span></li><li><strong>延遲題公式對，數字卻錯</strong><span>先統一單位再代入。檔案大小多半給位元組，速率多半給每秒位元數，先乘 8 再除。</span></li><li><strong>子網路切割一換數字就不會</strong><span>只問一件事：要借幾個位元。借完之後，前綴、遮罩、每段大小都能推出來。</span></li><li><strong>分不清 IP 位址和 MAC 位址為什麼要兩套</strong><span>畫一條有路由器的路徑，每一段旁邊寫上兩種位址，差別就看得出來。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／7 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-none" data-step="layer"><a href="#step-layer"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">分層封裝</span></a></li><li class="metro-stop stop-often" data-step="delay"><a href="#step-delay"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">算延遲</span></a></li><li class="metro-stop stop-often" data-step="app"><a href="#step-app"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">應用層</span></a></li><li class="metro-stop stop-often" data-step="tcp"><a href="#step-tcp"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">傳輸層</span></a></li><li class="metro-stop stop-must" data-step="subnet"><a href="#step-subnet"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">子網路</span></a></li><li class="metro-stop stop-none" data-step="route"><a href="#step-route"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">找路</span></a></li><li class="metro-stop stop-often" data-step="ether"><a href="#step-ether"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">乙太網路</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-layer" data-step="layer"><header><span class="stop-no">第 1 步</span><h3>分層與封裝</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.basic.layers">網路分層、封裝與隧道</a></li></ul><p>後面每個協定都要先知道它在哪一層。這一步沒有概念卡，把「名詞」和「讀到」弄懂就夠往下走。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>協定（protocol）</dt><dd>通訊雙方約好的規則：訊息長什麼樣、誰先說</dd></div><div><dt>標頭（header）</dt><dd>加在資料前面的一小段說明，例如要送給誰</dd></div><div><dt>封裝（encapsulation）</dt><dd>往下一層走時加上那層的標頭，像把信裝進信封</dd></div><div><dt>連接埠（port）</dt><dd>用號碼分辨同一台主機上的不同程式</dd></div><div><dt>IP 位址</dt><dd>主機在網路上的位址，跨網路找路用</dd></div><div><dt>MAC 位址</dt><dd>網路卡的編號，只在同一段區域網路裡用</dd></div><div><dt>路由器（router）</dt><dd>連接不同網路、替封包決定下一站的設備</dd></div><div><dt>VPN（虛擬私人網路）</dt><dd>把原本的封包再包一層送過公用網路，通常會加密</dd></div></dl></div><dl class="step-details"><dt>讀到</dt><dd>五層由上到下是應用、傳輸、網路、鏈結、實體，各層的資料單位依序叫訊息、區段、封包、訊框、位元。OSI 模型有七層，在應用層下面多了表示層和會議層。傳輸層用連接埠，網路層用 IP 位址，鏈結層用 MAC 位址。鏈結層會在訊框尾端加檢查碼；它負責組成訊框、決定誰可以用線路、偵錯，有些還會重送。VPN 常見的做法有 IPsec、TLS 和 WireGuard，先認得名字就好。</dd><dt>先跳過</dt><dd>線路編碼、通道分割，還有各層標頭的完整欄位。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.basic.layers">考點 · 網路分層、封裝與隧道</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:layer"><span><strong>過關條件</strong>不看資料寫出五層的名稱、資料單位，以及傳輸、網路、鏈結三層各用什麼位址。再算一題：應用層訊息 160 位元組，加上 20 位元組的 TCP 標頭和 20 位元組的 IPv4 標頭，都不含選項，訊息占整個 IP 封包的幾分之幾？（$160/200=4/5$。）</span></label></article><article class="info-card stop-card" id="step-delay" data-step="delay"><header><span class="stop-no">第 2 步</span><h3>延遲與吞吐量</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.basic.performance">傳輸與傳播延遲、頻寬與吞吐量</a><span class="tier-chip tier-often">常考</span></li></ul><p>這是整科最先能動手算的一塊。兩種延遲名字很像，靠「推上線路」和「跑到對面」來分。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>速率 $R$（bps）</dt><dd>每秒能把幾個位元推上線路，也常叫頻寬</dd></div><div><dt>傳輸延遲（transmission delay）</dt><dd>把整個封包推上線路的時間，$L/R$，$L$ 是封包有幾個位元</dd></div><div><dt>傳播延遲（propagation delay）</dt><dd>訊號跑到對面的時間，距離除以訊號速度</dd></div><div><dt>儲存並轉送（store-and-forward）</dt><dd>路由器收完整個封包，才往下一段送</dd></div><div><dt>吞吐量（throughput）</dt><dd>每秒真正送到的資料量</dd></div><div><dt>提供負載（offered load）</dt><dd>每秒想送進網路的資料量，不保證都送得到</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的封包。位元組換位元要乘 8，1 Mbps 是每秒 $10^6$ 位元。</dd><dt>讀到</dt><dd>兩種延遲的公式；不計處理和排隊時，單段線路的總延遲是兩者相加；多段串接時，最慢的那一段決定吞吐量的上限；提供負載太大時，吞吐量跟不上。</dd><dt>先跳過</dt><dd>流量強度的排隊模型、連續送很多封包的公式、頻寬延遲乘積、無線網路的時序計算。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.basic.performance">概念卡 · 傳輸與傳播延遲、頻寬與吞吐量</a><a class="practice-link is-q" href="net.html#q-net.basic.performance-1">練這題 · 北科 106</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:delay"><span><strong>過關條件</strong>封包 1250 位元組，線路 10 Mbps、長 1000 公里，訊號每秒跑 $2\times10^8$ 公尺。只有一段線路，忽略處理與排隊，總延遲是多少？（傳輸 1 毫秒、傳播 5 毫秒，共 6 毫秒。）線路換成 100 Mbps 呢？（$0.1+5=5.1$ 毫秒。）再看三段線路 100、10、50 Mbps 串接，沒有其他流量，吞吐量最高是多少？（10 Mbps。）</span></label></article><article class="info-card stop-card" id="step-app" data-step="app"><header><span class="stop-no">第 3 步</span><h3>應用層協定</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.application.protocols">應用層服務與協定</a><span class="tier-chip tier-often">常考</span></li></ul><p>從你每天在用的服務開始認協定，比從底層往上讀好記。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>DNS</dt><dd>把網域名稱查成 IP 位址的系統，資料分散在很多台伺服器</dd></div><div><dt>HTTP、HTTPS</dt><dd>傳網頁的協定；後者多了 TLS 加密保護</dd></div><div><dt>SMTP</dt><dd>寄信和伺服器之間轉信；POP3、IMAP＝把信收回來看</dd></div><div><dt>FTP</dt><dd>傳檔案；SNMP＝查詢和設定網路設備</dd></div><div><dt>TCP、UDP</dt><dd>應用層底下的兩種送法；前者會確認並重送，後者送出去就不管</dd></div><div><dt>IETF</dt><dd>制訂網際網路協定標準的組織</dd></div><div><dt>SDN（軟體定義網路）</dt><dd>由邏輯上集中的控制器，統一決定各設備怎麼送封包</dd></div><div><dt>Web3</dt><dd>主張服務和資料不要集中在少數平台手上</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的分層與連接埠。</dd><dt>讀到</dt><dd>上面每個協定負責什麼、預設用哪個埠。DNS 是分散又分層的資料庫，查詢時依序問根、頂級網域（例如 <code>.com</code>）、權威伺服器（保管該網域資料的那台）。</dd><dt>先跳過</dt><dd>FTP 的主動與被動模式、SNMP 的 <code>GetNextRequest</code>、DNS 的各種記錄型別。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.application.protocols">概念卡 · 應用層服務與協定</a><a class="practice-link is-q" href="net.html#q-net.application.protocols-2">練這題 · 北科 107</a><a class="practice-link is-q" href="net.html#q-net.application.protocols-1">練這題 · 中央 112</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:app"><span><strong>過關條件</strong>不看表，寫出寄信、收信、網頁、檔案傳輸、網路管理、查網域名稱各用什麼協定和預設埠。（SMTP 在伺服器之間轉信用 25，使用者把信交出去多半用 587；POP3 110 或 IMAP 143；HTTP 80 或 HTTPS 443；FTP 控制連線 21；SNMP 161；DNS 53。）再假設完全沒有快取，寫出本地 DNS 伺服器查 <code>www.example.com</code> 時依序問誰。（根伺服器、<code>.com</code> 伺服器、<code>example.com</code> 的權威伺服器。）</span></label></article><article class="info-card stop-card" id="step-tcp" data-step="tcp"><header><span class="stop-no">第 4 步</span><h3>TCP 與 UDP</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.transport.tcp_udp">傳輸服務與連線</a><span class="tier-chip tier-often">常考</span></li></ul><p>網路層只管盡力送，掉了不負責。這一步看 TCP 怎麼在上面補出可靠的傳輸，UDP 又為什麼選擇不補。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>序號（seq）</dt><dd>這段資料的第一個位元組編幾號</dd></div><div><dt>確認號（ack）</dt><dd>告訴對方「我下一個想收幾號」</dd></div><div><dt>SYN、ACK</dt><dd>標頭裡的記號；前者表示要建立連線，後者表示確認號有效</dd></div><div><dt>三向交握（three-way handshake）</dt><dd>TCP 先互傳三個封包，說好雙方的起始序號</dd></div><div><dt>流量控制（flow control）</dt><dd>送慢一點，別塞爆接收端</dd></div><div><dt>壅塞控制（congestion control）</dt><dd>送慢一點，別塞爆網路</dd></div><div><dt>熟知埠（well-known port）</dt><dd>0 到 1023，留給常見的伺服器服務</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的連接埠，第 3 步對 TCP 和 UDP 的一句話介紹。</dd><dt>讀到</dt><dd>TCP 與 UDP 的服務比較；三向交握每一步的序號與確認號，以及為什麼兩步不夠；SYN 會用掉一個序號；TCP 和 UDP 都不保證頻寬和延遲。用戶端的來源埠由作業系統從較大的號碼中挑一個沒人用的。</dd><dt>先跳過</dt><dd>慢啟動與快速回復的視窗計算、Go-Back-N 與 Selective Repeat 的比較。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.transport.tcp_udp">概念卡 · 傳輸服務與連線</a><a class="practice-link is-q" href="net.html#q-net.transport.tcp_udp-2">練這題 · 北科 109</a><a class="practice-link is-q" href="net.html#q-net.transport.tcp_udp-1">練這題 · 中央 110</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:tcp"><span><strong>過關條件</strong>用戶端初始序號 100，伺服器初始序號 300，寫出三向交握的三個封包。（SYN，seq=100；SYN 加 ACK，seq=300、ack=101；ACK，seq=101、ack=301。）第三個封包沒帶資料，接著用戶端送出 50 位元組並全部收到，伺服器回的確認號是多少？（151。）最後填可靠傳輸、流量控制、壅塞控制、頻寬保證、延遲保證五格。（TCP 是有、有、有、無、無；UDP 全無。）</span></label></article><article class="info-card stop-card" id="step-subnet" data-step="subnet"><header><span class="stop-no">第 5 步</span><h3>IP 位址與子網路</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.internet.addressing">IP 位址、子網路與封包格式</a><span class="tier-chip tier-must">必考</span></li></ul><p>這科最值得練熟的計算。每題都照同一個順序：借幾位、新前綴、每段多大、逐段列出頭尾。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>前綴 <code>/24</code>（prefix）</dt><dd>前 24 個位元代表網路，剩下的代表主機</dd></div><div><dt>子網路（subnet）</dt><dd>把一大段位址切成的一小段</dd></div><div><dt>遮罩（subnet mask）</dt><dd>網路位元寫 1、主機位元寫 0，例如 <code>/24</code> 是 <code>255.255.255.0</code></dd></div><div><dt>網路位址、廣播位址</dt><dd>一段的第一個和最後一個位址；前者代表整段，後者代表送給全部主機</dd></div><div><dt>TTL</dt><dd>封包壽命的計數；路由器轉送前先減 1，減到 0 就丟掉，避免一直繞圈</dd></div><div><dt>IPv6</dt><dd>新版 IP，位址有 128 位元；IPv4 是 32 位元</dd></div><div><dt>IPsec</dt><dd>在網路層替封包加密和驗證的一套協定</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>二進位和 2 的次方。不熟的話，先看練習列最後那張整數表示法概念卡。</dd><dt>讀到</dt><dd>前綴長度與遮罩互換、可用主機數為什麼要減 2。路由器每轉送一次就把 TTL 減 1，交換器和集線器只在同一段區域網路裡傳資料，不會動它。IPv6 只要記五點：位址 128 位元、基本標頭固定 40 位元組（IPv4 至少 20）、沒有廣播、中間路由器不能把封包切小、IPsec 不強制。</dd><dt>先跳過</dt><dd>從 IPv6 位址反推 MAC 位址、<code>/31</code> 與 <code>/32</code> 的特例、各段大小不同的切法。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.internet.addressing">概念卡 · IP 位址、子網路與封包格式</a><a class="practice-link" href="net.html#subnet">子網路模擬器</a><a class="practice-link is-q" href="net.html#q-net.internet.addressing-1">練這題 · 北科 115</a><a class="practice-link is-q" href="net.html#q-net.internet.addressing-2">練這題 · 中央 109</a><a class="practice-link" href="co.html#co.arith.int">概念卡 · 整數表示與運算</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:subnet"><span><strong>過關條件</strong>把 <code>172.16.0.0/16</code> 平分成 8 個子網路，求借幾位元、新前綴、遮罩、每段可用主機數，以及從 1 數起第 3 個子網路的網路位址和廣播位址。先手算再用模擬器對答案。（借 3 位元，<code>/19</code>，<code>255.255.224.0</code>，8190 個，<code>172.16.64.0</code>，<code>172.16.95.255</code>。）</span></label></article><article class="info-card stop-card" id="step-route" data-step="route"><header><span class="stop-no">第 6 步</span><h3>路由與位址配置</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.internet.routing">路由與封包轉送</a></li><li><a href="#net.internet.config">主機位址配置與轉換</a></li></ul><p>位址看得懂之後，才能問封包下一站往哪送。這兩個考點沒有概念卡，照「名詞」和「讀到」整理成一頁筆記。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>轉送（forwarding）</dt><dd>一台路由器查表，把封包送往某個出口</dd></div><div><dt>路由（routing）</dt><dd>算出那張表的過程</dd></div><div><dt>最長前綴比對（longest prefix match）</dt><dd>表裡有好幾項都符合時，選前綴最長的</dd></div><div><dt>距離向量（distance vector）</dt><dd>聽鄰居報距離，挑總距離最小的走</dd></div><div><dt>自治系統（AS）</dt><dd>由同一個單位管理的一片網路</dd></div><div><dt>RIP、OSPF、BGP</dt><dd>交換路由資訊的協定；前兩個用在自治系統裡面，BGP 用在自治系統之間</dd></div><div><dt>DHCP</dt><dd>自動發給主機 IP 位址、遮罩、預設閘道（對外的路由器）和 DNS 伺服器位址</dd></div><div><dt>NAT</dt><dd>改寫封包 IP 位址的做法；最常見的一種連埠號一起改，讓多台內部主機共用一個對外位址</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步的前綴長度，第 1 步的連接埠（NAT 會用到）。</dd><dt>讀到</dt><dd>查表用最長前綴比對。距離向量要算「到鄰居的成本＋鄰居到目的地的距離」，取最小者。線路斷掉時，兩台路由器可能互相誤信對方還走得到，距離一路往上加，叫無限計數。路由協定負責交換路徑資訊；被路由的協定是載著資料走的那種，例如 IPv4、IPv6。鄰居報來新的距離時，每台都重算一次，直到各表不再變動。</dd><dt>先跳過</dt><dd>OSPF 的封包格式、BGP 的政策屬性。最短路徑演算法留到演算法那科。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.internet.routing">考點 · 路由與封包轉送</a><a class="practice-link" href="net.html#net.internet.config">考點 · 主機位址配置與轉換</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:route"><span><strong>過關條件</strong>路由表有四項：<code>10.0.0.0/8</code> 往 A、<code>10.1.0.0/16</code> 往 B、<code>10.1.2.0/24</code> 往 C、<code>0.0.0.0/0</code> 往 D。目的地 <code>10.1.2.9</code>、<code>10.1.9.9</code>、<code>10.9.9.9</code>、<code>8.8.8.8</code> 各往哪送？（C、B、A、D。）再算距離向量：到鄰居 X 成本 2、到鄰居 Y 成本 5，X 說它到 Z 是 7，Y 說它到 Z 是 3，選誰、距離多少？（選 Y，距離 8。）</span></label></article><article class="info-card stop-card" id="step-ether" data-step="ether"><header><span class="stop-no">第 7 步</span><h3>乙太網路與 ARP</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.link.ethernet">乙太網路、交換器與區域網路定址</a><span class="tier-chip tier-often">常考</span></li></ul><p>最後一段路。把 IP 位址和 MAC 位址放在同一張圖上，前面幾步就串起來了。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>乙太網路（Ethernet）</dt><dd>最常見的有線區域網路技術</dd></div><div><dt>訊框（frame）</dt><dd>鏈結層送的一包資料，裡面可以裝 IP 封包，也可以裝 ARP 訊息</dd></div><div><dt>ARP</dt><dd>在同一個區域網路裡，用 IP 位址問出 MAC 位址</dd></div><div><dt>廣播、單播（broadcast, unicast）</dt><dd>送給區域網路裡所有人；只送給一個人</dd></div><div><dt>交換器（switch）</dt><dd>看 MAC 位址，把訊框送到對的插孔（也叫埠，和連接埠不同）</dd></div><div><dt>ARP 欺騙（ARP spoofing）</dt><dd>發假的 ARP 訊息，讓別人把資料送錯地方</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步判斷兩台主機是不是同一個子網路，第 6 步的下一站與 BGP，第 3 步的 HTTP 與 HTTPS。</dd><dt>讀到</dt><dd>MAC 位址 48 位元；ARP 請求用廣播，回覆通常用單播；交換器看來源 MAC 學位置，看目的 MAC 決定送哪個埠，查不到就往其他埠都送；跨子網路時每一段都換 MAC。</dd><dt>先跳過</dt><dd>VLAN 標籤、CSMA 與無線網路、CRC 計算。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.link.ethernet">概念卡 · 乙太網路、交換器與區域網路定址</a><a class="practice-link is-q" href="net.html#q-net.link.ethernet-1">練這題 · 中央 111</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:ether"><span><strong>過關條件</strong>A 是 <code>192.168.1.10/24</code>，B 是 <code>192.168.2.20/24</code>，中間一台路由器，靠 A 的介面 R1 是 <code>192.168.1.1</code>，靠 B 的介面 R2 是 <code>192.168.2.1</code>，沒有 NAT，ARP 表都是空的。A 要送封包給 B，先用 ARP 問誰？（問 <code>192.168.1.1</code>。）兩段的來源與目的位址各是什麼？（第一段 MAC 是 A 到 R1，第二段是 R2 到 B，IP 兩段都是 A 到 B。）再換一個獨立的情況：A 已經知道 R1 的 MAC，但交換器剛重開機、表是空的。它收到 A 送給 R1 的訊框，會記下什麼、怎麼送？（記下 A 的 MAC 在進來的埠，往其他埠都送。）</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>從實體層的訊號與編碼開始讀</strong><span>先走應用層，再往下。訊號與編碼跟前面幾步幾乎無關，放到最後補。</span></li><li><strong>把所有連接埠抄成一大張表硬背</strong><span>先背第 3 步那幾個服務，做題遇到新的再加。</span></li><li><strong>子網路題只背遮罩對照表</strong><span>每次從借幾位開始推，對照表只拿來檢查。</span></li><li><strong>看到 TCP 就覺得什麼都有保證</strong><span>可靠指的是連線正常時，資料會完整、照順序交給應用程式，沒有承諾多快到。把「有保證」和「沒保證」各列一欄。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>只有北科每年考，出在「計算機概論」卷，占該校配分 8.4%。中央 106–112 學年每年都考，占 1.3%。共 18 考次。</p>
+<section id="who"><h2>哪些學校會考</h2><p>主要是北科在考，報北科的人先把前面幾列讀完。中央 106–112 學年每年會出，113 學年起沒再出。其他學校只有零星幾題，有空讀前幾列即可。</p><div class="table-scroll" tabindex="0" role="region" aria-label="各校考過的考點"><table class="cmp-table who-table"><thead><tr><th scope="col">考點</th><th scope="col"><a href="school-ntut.html">北科</a></th><th scope="col"><a href="school-ncu.html">中央</a></th><th scope="col"><a href="school-nccu.html">政大</a></th><th scope="col"><a href="school-nchu.html">中興</a></th><th scope="col"><a href="school-ccu.html">中正</a></th></tr></thead><tbody><tr><th scope="row"><a href="#net.internet.addressing">IP 位址、子網路與封包格式（IPv4、IPv6、CIDR）</a></th><td>10 題<small>近五年 7</small></td><td>4 題<small>近五年 0</small></td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.application.protocols">應用層服務與協定（DNS、HTTP、電子郵件、檔案傳輸、SNMP）</a></th><td>6 題<small>近五年 1</small></td><td>2 題<small>近五年 1</small></td><td>1 題<small>近五年 1</small></td><td>—</td><td>1 題<small>近五年 1</small></td></tr><tr><th scope="row"><a href="#net.basic.performance">傳輸與傳播延遲、頻寬與吞吐量</a></th><td>9 題<small>近五年 6</small></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.internet.routing">路由與封包轉送（最長前綴比對、距離向量、BGP）</a></th><td>6 題<small>近五年 5</small></td><td>2 題<small>近五年 2</small></td><td>—</td><td>1 題<small>近五年 1</small></td><td>—</td></tr><tr><th scope="row"><a href="#net.link.ethernet">乙太網路、交換器與區域網路定址（MAC 位址、ARP）</a></th><td>4 題<small>近五年 0</small></td><td>3 題<small>近五年 1</small></td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.basic.layers">網路分層、封裝與隧道（OSI、TCP/IP、VPN）</a></th><td>5 題<small>近五年 3</small></td><td>—</td><td>—</td><td>2 題<small>近五年 0</small></td><td>—</td></tr><tr><th scope="row"><a href="#net.transport.tcp_udp">傳輸服務與連線（TCP、UDP、連接埠、三向交握、壅塞控制）</a></th><td>4 題<small>近五年 0</small></td><td>1 題<small>近五年 0</small></td><td>1 題<small>近五年 1</small></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.link.access">媒體存取與無線網路（CSMA、Wi-Fi、藍牙、Zigbee）</a></th><td>6 題<small>近五年 1</small></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.internet.config">主機位址配置與轉換（DHCP、NAT）</a></th><td>3 題<small>近五年 1</small></td><td>1 題<small>近五年 0</small></td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.basic.switching">電路交換與封包交換</a></th><td>4 題<small>近五年 2</small></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.physical.signal">線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）</a></th><td>2 題<small>近五年 0</small></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.transport.reliability">可靠傳輸與滑動視窗（確認、逾時與重送）</a></th><td>1 題<small>近五年 0</small></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#net.link.error_detection">錯誤偵測與循環冗餘檢查（CRC）</a></th><td>1 題<small>近五年 0</small></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr class="who-points"><th scope="row">近三年這科占幾分</th><td>113：15 分<br>114：12 分<br>115：8 分</td><td>113：無<br>114：無<br>115：無</td><td>113：無<br>114：2.5 分<br>115：無</td><td>113：無<br>114：無<br>115：無</td><td>113：2 分<br>114：無<br>115：無</td></tr></tbody></table></div><p class="small muted">題數是 106–115 學年收錄卷的小題數，一題可能同時算進兩個考點。各校收錄年數不同。收錄卷裡沒看到這科的學校：中山、臺師大、臺大。</p></section>
+<section id="guide"><h2>本科攻略</h2><div class="info-card subject-intro"><p class="guide-persona">計算機網路在回答一個問題：你在瀏覽器按下 Enter，資料怎麼找到對的機器、對的程式，再完整回來？</p><p>先認識分層，再看時間怎麼算，接著從上往下走：應用層、傳輸層、網路層、鏈結層。每到一層只問兩件事：它用什麼位址，它負責什麼。</p><div class="guide-cta"><a class="btn btn-go" href="#route" data-guide-cta>從第 1 步開始 ↓</a></div><p class="guide-ready"><strong>開始前先會這些</strong>2 的次方、二進位和十進位互換、毫秒和秒的換算。位元（bit）和位元組（byte）差 8 倍，先記牢。沒修過網路也能開始。</p><p class="guide-h">卡住的地方，這樣拆</p><ul class="hurdles"><li><strong>縮寫太多，背了就混</strong><span>每個協定只記一句「它把什麼變成什麼」或「它替誰做什麼」，再掛到它那一層。例如 DNS 把名稱變成 IP 位址，ARP 把 IP 位址變成 MAC 位址。</span></li><li><strong>延遲題公式對，數字卻錯</strong><span>先統一單位再代入。檔案大小多半給位元組，速率多半給每秒位元數，先乘 8 再除。</span></li><li><strong>子網路切割一換數字就不會</strong><span>只問一件事：要借幾個位元。借完之後，前綴、遮罩、每段大小都能推出來。</span></li><li><strong>分不清 IP 位址和 MAC 位址為什麼要兩套</strong><span>畫一條有路由器的路徑，每一段旁邊寫上兩種位址，差別就看得出來。</span></li></ul></div></section><section id="route"><h2>建議攻略順序</h2><p class="metro-progress" aria-live="polite"><span>已完成 <strong data-guide-count>0</strong>／9 步</span><span class="metro-tip">做到過關條件再打勾，看懂不算。進度只存在這台裝置的瀏覽器。</span></p><div class="metro-scroll"><ol class="metro-line"><li class="metro-stop stop-none" data-step="layer"><a href="#step-layer"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">分層封裝</span></a></li><li class="metro-stop stop-often" data-step="delay"><a href="#step-delay"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">算延遲</span></a></li><li class="metro-stop stop-often" data-step="app"><a href="#step-app"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">應用層</span></a></li><li class="metro-stop stop-often" data-step="tcp"><a href="#step-tcp"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">傳輸層</span></a></li><li class="metro-stop stop-must" data-step="subnet"><a href="#step-subnet"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">子網路</span></a></li><li class="metro-stop stop-none" data-step="route"><a href="#step-route"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">找路</span></a></li><li class="metro-stop stop-often" data-step="ether"><a href="#step-ether"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">乙太網路</span></a></li><li class="metro-stop stop-none" data-step="wireless"><a href="#step-wireless"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">無線網路</span></a></li><li class="metro-stop stop-none" data-step="extra"><a href="#step-extra"><span class="metro-dot" aria-hidden="true"></span><span class="metro-name">最後補</span></a></li></ol></div><div class="stop-cards"><article class="info-card stop-card" id="step-layer" data-step="layer"><header><span class="stop-no">第 1 步</span><h3>分層與封裝</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.basic.layers">網路分層、封裝與隧道</a></li></ul><p>後面每個協定都要先知道它在哪一層。先弄懂這張概念卡，再往下走。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>協定（protocol）</dt><dd>通訊雙方約好的規則：訊息長什麼樣、誰先說</dd></div><div><dt>標頭（header）</dt><dd>加在資料前面的一小段說明，例如要送給誰</dd></div><div><dt>封裝（encapsulation）</dt><dd>往下一層走時加上那層的標頭，像把信裝進信封</dd></div><div><dt>連接埠（port）</dt><dd>用號碼分辨同一台主機上的不同程式</dd></div><div><dt>IP 位址</dt><dd>主機在網路上的位址，跨網路找路用</dd></div><div><dt>MAC 位址</dt><dd>網路卡的編號，只在同一段區域網路裡用</dd></div><div><dt>路由器（router）</dt><dd>連接不同網路、替封包決定下一站的設備</dd></div><div><dt>VPN（虛擬私人網路）</dt><dd>把原本的封包再包一層送過公用網路，通常會加密</dd></div></dl></div><dl class="step-details"><dt>讀到</dt><dd>五層由上到下是應用、傳輸、網路、鏈結、實體，各層的資料單位依序叫訊息、區段、封包、訊框、位元。OSI 模型有七層，在應用層下面多了表示層和會議層。傳輸層用連接埠，網路層用 IP 位址，鏈結層用 MAC 位址。鏈結層會在訊框尾端加檢查碼；它負責組成訊框、決定誰可以用線路、偵錯，有些還會重送。VPN 常見的做法有 IPsec、TLS 和 WireGuard，先認得名字就好。</dd><dt>先跳過</dt><dd>線路編碼、通道分割，還有各層標頭的完整欄位。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.basic.layers">概念卡 · 網路分層、封裝與隧道</a><a class="practice-link is-q" href="net.html#q-net.basic.layers-1">練這題 · 北科 113</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:layer"><span><strong>過關條件</strong>不看資料寫出五層的名稱、資料單位，以及傳輸、網路、鏈結三層各用什麼位址。再算一題：應用層訊息 160 位元組，加上 20 位元組的 TCP 標頭和 20 位元組的 IPv4 標頭，都不含選項，訊息占整個 IP 封包的幾分之幾？（$160/200=4/5$。）</span></label></article><article class="info-card stop-card" id="step-delay" data-step="delay"><header><span class="stop-no">第 2 步</span><h3>延遲與吞吐量</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.basic.performance">傳輸與傳播延遲、頻寬與吞吐量</a><span class="tier-chip tier-often">常考</span></li></ul><p>這是整科最先能動手算的一塊。兩種延遲名字很像，靠「推上線路」和「跑到對面」來分。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>速率 $R$（bps）</dt><dd>每秒能把幾個位元推上線路，也常叫頻寬</dd></div><div><dt>傳輸延遲（transmission delay）</dt><dd>把整個封包推上線路的時間，$L/R$，$L$ 是封包有幾個位元</dd></div><div><dt>傳播延遲（propagation delay）</dt><dd>訊號跑到對面的時間，距離除以訊號速度</dd></div><div><dt>儲存並轉送（store-and-forward）</dt><dd>路由器收完整個封包，才往下一段送</dd></div><div><dt>吞吐量（throughput）</dt><dd>每秒真正送到的資料量</dd></div><div><dt>提供負載（offered load）</dt><dd>每秒想送進網路的資料量，不保證都送得到</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的封包。位元組換位元要乘 8，1 Mbps 是每秒 $10^6$ 位元。</dd><dt>讀到</dt><dd>兩種延遲的公式；不計處理和排隊時，單段線路的總延遲是兩者相加；多段串接時，最慢的那一段決定吞吐量的上限；提供負載太大時，吞吐量跟不上。</dd><dt>先跳過</dt><dd>流量強度的排隊模型、連續送很多封包的公式、頻寬延遲乘積，無線網路的時序計算留到第 8 步。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.basic.performance">概念卡 · 傳輸與傳播延遲、頻寬與吞吐量</a><a class="practice-link is-q" href="net.html#q-net.basic.performance-1">練這題 · 北科 106</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:delay"><span><strong>過關條件</strong>封包 1250 位元組，線路 10 Mbps、長 1000 公里，訊號每秒跑 $2\times10^8$ 公尺。只有一段線路，忽略處理與排隊，總延遲是多少？（傳輸 1 毫秒、傳播 5 毫秒，共 6 毫秒。）線路換成 100 Mbps 呢？（$0.1+5=5.1$ 毫秒。）再看三段線路 100、10、50 Mbps 串接，沒有其他流量，吞吐量最高是多少？（10 Mbps。）</span></label></article><article class="info-card stop-card" id="step-app" data-step="app"><header><span class="stop-no">第 3 步</span><h3>應用層協定</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.application.protocols">應用層服務與協定</a><span class="tier-chip tier-often">常考</span></li></ul><p>從你每天在用的服務開始認協定，比從底層往上讀好記。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>DNS</dt><dd>把網域名稱查成 IP 位址的系統，資料分散在很多台伺服器</dd></div><div><dt>HTTP、HTTPS</dt><dd>傳網頁的協定；後者多了 TLS 加密保護</dd></div><div><dt>SMTP</dt><dd>寄信和伺服器之間轉信；POP3、IMAP＝把信收回來看</dd></div><div><dt>FTP</dt><dd>傳檔案；SNMP＝查詢和設定網路設備</dd></div><div><dt>TCP、UDP</dt><dd>應用層底下的兩種送法；前者會確認並重送，後者送出去就不管</dd></div><div><dt>IETF</dt><dd>制訂網際網路協定標準的組織</dd></div><div><dt>SDN（軟體定義網路）</dt><dd>由邏輯上集中的控制器，統一決定各設備怎麼送封包</dd></div><div><dt>Web3</dt><dd>主張服務和資料不要集中在少數平台手上</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的分層與連接埠。</dd><dt>讀到</dt><dd>上面每個協定負責什麼、預設用哪個埠。DNS 是分散又分層的資料庫，查詢時依序問根、頂級網域（例如 <code>.com</code>）、權威伺服器（保管該網域資料的那台）。</dd><dt>先跳過</dt><dd>FTP 的主動與被動模式、SNMP 的 <code>GetNextRequest</code>、DNS 的各種記錄型別。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.application.protocols">概念卡 · 應用層服務與協定</a><a class="practice-link is-q" href="net.html#q-net.application.protocols-2">練這題 · 北科 107</a><a class="practice-link is-q" href="net.html#q-net.application.protocols-1">練這題 · 中央 112</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:app"><span><strong>過關條件</strong>不看表，寫出寄信、收信、網頁、檔案傳輸、網路管理、查網域名稱各用什麼協定和預設埠。（SMTP 在伺服器之間轉信用 25，使用者把信交出去多半用 587；POP3 110 或 IMAP 143；HTTP 80 或 HTTPS 443；FTP 控制連線 21；SNMP 161；DNS 53。）再假設完全沒有快取，寫出本地 DNS 伺服器查 <code>www.example.com</code> 時依序問誰。（根伺服器、<code>.com</code> 伺服器、<code>example.com</code> 的權威伺服器。）</span></label></article><article class="info-card stop-card" id="step-tcp" data-step="tcp"><header><span class="stop-no">第 4 步</span><h3>TCP 與 UDP</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.transport.tcp_udp">傳輸服務與連線</a><span class="tier-chip tier-often">常考</span></li></ul><p>網路層只管盡力送，掉了不負責。這一步看 TCP 怎麼在上面補出可靠的傳輸，UDP 又為什麼選擇不補。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>序號（seq）</dt><dd>這段資料的第一個位元組編幾號</dd></div><div><dt>確認號（ack）</dt><dd>告訴對方「我下一個想收幾號」</dd></div><div><dt>SYN、ACK</dt><dd>標頭裡的記號；前者表示要建立連線，後者表示確認號有效</dd></div><div><dt>三向交握（three-way handshake）</dt><dd>TCP 先互傳三個封包，說好雙方的起始序號</dd></div><div><dt>流量控制（flow control）</dt><dd>送慢一點，別塞爆接收端</dd></div><div><dt>壅塞控制（congestion control）</dt><dd>送慢一點，別塞爆網路</dd></div><div><dt>熟知埠（well-known port）</dt><dd>0 到 1023，留給常見的伺服器服務</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 1 步的連接埠，第 3 步對 TCP 和 UDP 的一句話介紹。</dd><dt>讀到</dt><dd>TCP 與 UDP 的服務比較；三向交握每一步的序號與確認號，以及為什麼兩步不夠；SYN 會用掉一個序號；TCP 和 UDP 都不保證頻寬和延遲。用戶端的來源埠由作業系統從較大的號碼中挑一個沒人用的。</dd><dt>先跳過</dt><dd>慢啟動與快速回復的視窗計算。Go-Back-N 與 Selective Repeat 的比較留到第 9 步。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.transport.tcp_udp">概念卡 · 傳輸服務與連線</a><a class="practice-link is-q" href="net.html#q-net.transport.tcp_udp-2">練這題 · 北科 109</a><a class="practice-link is-q" href="net.html#q-net.transport.tcp_udp-1">練這題 · 中央 110</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:tcp"><span><strong>過關條件</strong>用戶端初始序號 100，伺服器初始序號 300，寫出三向交握的三個封包。（SYN，seq=100；SYN 加 ACK，seq=300、ack=101；ACK，seq=101、ack=301。）第三個封包沒帶資料，接著用戶端送出 50 位元組並全部收到，伺服器回的確認號是多少？（151。）最後填可靠傳輸、流量控制、壅塞控制、頻寬保證、延遲保證五格。（TCP 是有、有、有、無、無；UDP 全無。）</span></label></article><article class="info-card stop-card" id="step-subnet" data-step="subnet"><header><span class="stop-no">第 5 步</span><h3>IP 位址與子網路</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.internet.addressing">IP 位址、子網路與封包格式</a><span class="tier-chip tier-must">必考</span></li></ul><p>這科最值得練熟的計算。每題都照同一個順序：借幾位、新前綴、每段多大、逐段列出頭尾。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>前綴 <code>/24</code>（prefix）</dt><dd>前 24 個位元代表網路，剩下的代表主機</dd></div><div><dt>子網路（subnet）</dt><dd>把一大段位址切成的一小段</dd></div><div><dt>遮罩（subnet mask）</dt><dd>網路位元寫 1、主機位元寫 0，例如 <code>/24</code> 是 <code>255.255.255.0</code></dd></div><div><dt>網路位址、廣播位址</dt><dd>一段的第一個和最後一個位址；前者代表整段，後者代表送給全部主機</dd></div><div><dt>TTL</dt><dd>封包壽命的計數；路由器轉送前先減 1，減到 0 就丟掉，避免一直繞圈</dd></div><div><dt>IPv6</dt><dd>新版 IP，位址有 128 位元；IPv4 是 32 位元</dd></div><div><dt>IPsec</dt><dd>在網路層替封包加密和驗證的一套協定</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>二進位和 2 的次方。不熟的話，先看練習列最後那張整數表示法概念卡。</dd><dt>讀到</dt><dd>前綴長度與遮罩互換、可用主機數為什麼要減 2。路由器每轉送一次就把 TTL 減 1，交換器和集線器只在同一段區域網路裡傳資料，不會動它。IPv6 只要記五點：位址 128 位元、基本標頭固定 40 位元組（IPv4 至少 20）、沒有廣播、中間路由器不能把封包切小、IPsec 不強制。</dd><dt>先跳過</dt><dd>從 IPv6 位址反推 MAC 位址、<code>/31</code> 與 <code>/32</code> 的特例、各段大小不同的切法。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.internet.addressing">概念卡 · IP 位址、子網路與封包格式</a><a class="practice-link" href="net.html#subnet">子網路模擬器</a><a class="practice-link is-q" href="net.html#q-net.internet.addressing-1">練這題 · 北科 115</a><a class="practice-link is-q" href="net.html#q-net.internet.addressing-2">練這題 · 中央 109</a><a class="practice-link" href="co.html#co.arith.int">概念卡 · 整數表示與運算</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:subnet"><span><strong>過關條件</strong>把 <code>172.16.0.0/16</code> 平分成 8 個子網路，求借幾位元、新前綴、遮罩、每段可用主機數，以及從 1 數起第 3 個子網路的網路位址和廣播位址。先手算再用模擬器對答案。（借 3 位元，<code>/19</code>，<code>255.255.224.0</code>，8190 個，<code>172.16.64.0</code>，<code>172.16.95.255</code>。）</span></label></article><article class="info-card stop-card" id="step-route" data-step="route"><header><span class="stop-no">第 6 步</span><h3>路由與位址配置</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.internet.routing">路由與封包轉送</a></li><li><a href="#net.internet.config">主機位址配置與轉換</a></li></ul><p>位址看得懂之後，才能問封包下一站往哪送。路由那張卡先讀熟，DHCP 與 NAT 那張比重不高，最後再讀。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>轉送（forwarding）</dt><dd>一台路由器查表，把封包送往某個出口</dd></div><div><dt>路由（routing）</dt><dd>算出那張表的過程</dd></div><div><dt>最長前綴比對（longest prefix match）</dt><dd>表裡有好幾項都符合時，選前綴最長的</dd></div><div><dt>距離向量（distance vector）</dt><dd>聽鄰居報距離，挑總距離最小的走</dd></div><div><dt>自治系統（AS）</dt><dd>由同一個單位管理的一片網路</dd></div><div><dt>RIP、OSPF、BGP</dt><dd>交換路由資訊的協定；前兩個用在自治系統裡面，BGP 用在自治系統之間</dd></div><div><dt>DHCP</dt><dd>自動發給主機 IP 位址、遮罩、預設閘道（對外的路由器）和 DNS 伺服器位址</dd></div><div><dt>NAT</dt><dd>改寫封包 IP 位址的做法；最常見的一種連埠號一起改，讓多台內部主機共用一個對外位址</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步的前綴長度，第 1 步的連接埠（NAT 會用到）。</dd><dt>讀到</dt><dd>查表用最長前綴比對。距離向量要算「到鄰居的成本＋鄰居到目的地的距離」，取最小者。線路斷掉時，兩台路由器可能互相誤信對方還走得到，距離一路往上加，叫無限計數。路由協定負責交換路徑資訊；被路由的協定是載著資料走的那種，例如 IPv4、IPv6。鄰居報來新的距離時，每台都重算一次，直到各表不再變動。</dd><dt>先跳過</dt><dd>OSPF 的封包格式、BGP 的政策屬性。最短路徑演算法留到演算法那科。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.internet.routing">概念卡 · 路由與封包轉送</a><a class="practice-link is-q" href="net.html#q-net.internet.routing-1">練這題 · 北科 114</a><a class="practice-link is-q" href="net.html#q-net.internet.routing-2">練這題 · 中興 111</a><a class="practice-link" href="net.html#net.internet.config">概念卡 · 主機位址配置與轉換</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:route"><span><strong>過關條件</strong>路由表有四項：<code>10.0.0.0/8</code> 往 A、<code>10.1.0.0/16</code> 往 B、<code>10.1.2.0/24</code> 往 C、<code>0.0.0.0/0</code> 往 D。目的地 <code>10.1.2.9</code>、<code>10.1.9.9</code>、<code>10.9.9.9</code>、<code>8.8.8.8</code> 各往哪送？（C、B、A、D。）再算距離向量：到鄰居 X 成本 2、到鄰居 Y 成本 5，X 說它到 Z 是 7，Y 說它到 Z 是 3，選誰、距離多少？（選 Y，距離 8。）</span></label></article><article class="info-card stop-card" id="step-ether" data-step="ether"><header><span class="stop-no">第 7 步</span><h3>乙太網路與 ARP</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.link.ethernet">乙太網路、交換器與區域網路定址</a><span class="tier-chip tier-often">常考</span></li></ul><p>最後一段路。把 IP 位址和 MAC 位址放在同一張圖上，前面幾步就串起來了。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>乙太網路（Ethernet）</dt><dd>最常見的有線區域網路技術</dd></div><div><dt>訊框（frame）</dt><dd>鏈結層送的一包資料，裡面可以裝 IP 封包，也可以裝 ARP 訊息</dd></div><div><dt>ARP</dt><dd>在同一個區域網路裡，用 IP 位址問出 MAC 位址</dd></div><div><dt>廣播、單播（broadcast, unicast）</dt><dd>送給區域網路裡所有人；只送給一個人</dd></div><div><dt>交換器（switch）</dt><dd>看 MAC 位址，把訊框送到對的插孔（也叫埠，和連接埠不同）</dd></div><div><dt>ARP 欺騙（ARP spoofing）</dt><dd>發假的 ARP 訊息，讓別人把資料送錯地方</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 5 步判斷兩台主機是不是同一個子網路，第 6 步的下一站與 BGP，第 3 步的 HTTP 與 HTTPS。</dd><dt>讀到</dt><dd>MAC 位址 48 位元；ARP 請求用廣播，回覆通常用單播；交換器看來源 MAC 學位置，看目的 MAC 決定送哪個埠，查不到就往其他埠都送；跨子網路時每一段都換 MAC。</dd><dt>先跳過</dt><dd>VLAN 標籤。無線網路在第 8 步，CRC 計算在第 9 步。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.link.ethernet">概念卡 · 乙太網路、交換器與區域網路定址</a><a class="practice-link is-q" href="net.html#q-net.link.ethernet-1">練這題 · 中央 111</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:ether"><span><strong>過關條件</strong>A 是 <code>192.168.1.10/24</code>，B 是 <code>192.168.2.20/24</code>，中間一台路由器，靠 A 的介面 R1 是 <code>192.168.1.1</code>，靠 B 的介面 R2 是 <code>192.168.2.1</code>，沒有 NAT，ARP 表都是空的。A 要送封包給 B，先用 ARP 問誰？（問 <code>192.168.1.1</code>。）兩段的來源與目的位址各是什麼？（第一段 MAC 是 A 到 R1，第二段是 R2 到 B，IP 兩段都是 A 到 B。）再換一個獨立的情況：A 已經知道 R1 的 MAC，但交換器剛重開機、表是空的。它收到 A 送給 R1 的訊框，會記下什麼、怎麼送？（記下 A 的 MAC 在進來的埠，往其他埠都送。）</span></label></article><article class="info-card stop-card" id="step-wireless" data-step="wireless"><header><span class="stop-no">第 8 步</span><h3>共用通道與無線網路</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.link.access">媒體存取與無線網路</a></li></ul><p>收錄卷裡只有北科考過這個考點，不報北科可以先跳過。大家共用同一條線或同一段空氣，同時講話就會撞在一起，這一步看怎麼輪流。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>碰撞（collision）</dt><dd>兩邊同時送，訊號混在一起，誰都收不清楚</dd></div><div><dt>CSMA/CD</dt><dd>有線網路的做法：先聽再送，邊送邊聽，撞到就停</dd></div><div><dt>CSMA/CA</dt><dd>無線網路的做法：先聽，還要多等一段隨機時間再送，盡量不要撞</dd></div><div><dt>隱藏節點（hidden terminal）</dt><dd>兩台機器聽不到彼此，卻都送得到同一個基地台</dd></div><div><dt>RTS、CTS</dt><dd>先問「我可以送嗎」，基地台回「可以」，旁邊聽到的人就讓路</dd></div><div><dt>NAV</dt><dd>記著別人還要用多久的倒數計時器，數完之前不送</dd></div><div><dt>SIFS、DIFS</dt><dd>兩種等待時間；SIFS 較短，留給 ACK 和 CTS 先送</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>第 7 步的訊框與 MAC 位址，第 2 步的傳輸時間。</dd><dt>讀到</dt><dd>CSMA/CD 和 CSMA/CA 各用在哪裡、差在哪裡；RTS、CTS、資料、ACK 的先後順序；NAV 從哪個訊框得到數字。</dd><dt>先跳過</dt><dd>調變方式、各代 802.11 的速率表。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.link.access">概念卡 · 媒體存取與無線網路</a><a class="practice-link is-q" href="net.html#q-net.link.access-1">練這題 · 北科 112</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:wireless"><span><strong>過關條件</strong>不看圖，依序寫出一次 RTS/CTS 傳送的四個訊框，以及每兩個之間等的是 SIFS 還是 DIFS。（RTS、CTS、資料、ACK，中間都等 SIFS；送 RTS 之前等的是 DIFS，再加隨機等待。）再說明為什麼無線網路不用邊送邊聽碰撞。（自己的訊號太強，聽不到別人；也可能有隱藏節點，在自己這裡聽不到碰撞。）</span></label></article><article class="info-card stop-card" id="step-extra" data-step="extra"><header><span class="stop-no">第 9 步</span><h3>最後再讀的四張</h3><span class="stop-stamp" aria-hidden="true">通關</span></header><ul class="stop-topics"><li><a href="#net.basic.switching">電路交換與封包交換</a></li><li><a href="#net.link.error_detection">錯誤偵測與循環冗餘檢查</a></li><li><a href="#net.transport.reliability">可靠傳輸與滑動視窗</a></li><li><a href="#net.physical.signal">線路編碼與通道分割</a></li></ul><p>這四個考點比重不高，十年只出過零星幾題。前面都通關、還有時間再來讀。</p><div class="step-terms"><strong>先認得這些詞</strong><dl><div><dt>電路交換（circuit switching）</dt><dd>先保留整條路再通話</dd></div><div><dt>封包交換（packet switching）</dt><dd>切成一包一包，各自排隊往前送</dd></div><div><dt>CRC</dt><dd>用二進位長除法算出餘數，接在資料後面當檢查碼</dd></div><div><dt>Go-Back-N</dt><dd>掉了一個，就從那個開始全部重送</dd></div><div><dt>Selective Repeat</dt><dd>只補掉的那一個</dd></div><div><dt>曼徹斯特編碼（Manchester）</dt><dd>每個位元中間一定換一次電位</dd></div></dl></div><dl class="step-details"><dt>先備</dt><dd>前面各步。餘數和二進位要會。</dd><dt>讀到</dt><dd>兩種交換方式的優缺點、CRC 的手算步驟、兩種重送方式的差別、三種線路編碼的波形。</dd><dt>先跳過</dt><dd>排隊理論、錯誤更正碼的推導。</dd></dl><div class="practice-links"><a class="practice-link" href="net.html#net.link.error_detection">概念卡 · 錯誤偵測與循環冗餘檢查</a><a class="practice-link" href="net.html#net.transport.reliability">概念卡 · 可靠傳輸與滑動視窗</a><a class="practice-link" href="net.html#net.basic.switching">概念卡 · 電路交換與封包交換</a><a class="practice-link" href="net.html#net.physical.signal">概念卡 · 線路編碼與通道分割</a></div><label class="stop-check"><input type="checkbox" data-step-key="net:extra"><span><strong>過關條件</strong>資料 <code>1101</code>、除數 <code>1011</code>，算出 CRC 餘數和實際送出的位元串。（先補三個 0，餘數是 <code>001</code>，送出 <code>1101001</code>。）再答：封包 0 到 4 都送出、只有封包 1 掉了，兩種重送方式各補送哪些？（Go-Back-N 送 1、2、3、4；Selective Repeat 只送 1。）</span></label></article></div></section><section id="habits"><h2>常見的讀法錯誤</h2><ul class="hurdles habits"><li><strong>從實體層的訊號與編碼開始讀</strong><span>先走應用層，再往下。訊號與編碼跟前面幾步幾乎無關，放到最後補。</span></li><li><strong>把所有連接埠抄成一大張表硬背</strong><span>先背第 3 步那幾個服務，做題遇到新的再加。</span></li><li><strong>子網路題只背遮罩對照表</strong><span>每次從借幾位開始推，對照表只拿來檢查。</span></li><li><strong>看到 TCP 就覺得什麼都有保證</strong><span>可靠指的是連線正常時，資料會完整、照順序交給應用程式，沒有承諾多快到。把「有保證」和「沒保證」各列一欄。</span></li></ul></section><details class="reading subject-guide"><summary>出現率清單：哪些考點最常考</summary><div class="markdown lazy-math"><p>只有北科每年考，出在「計算機概論」卷，占該校配分 8.4%。中央 106–112 學年每年都考，占 1.3%。共 18 考次。</p>
 <ul>
 <li><p><strong>必考</strong>：網際網路協定（Internet Protocol，IP）位址、子網路與封包格式，出現率 50.0%，北科 7/10、中央 2/7。要會由位址與遮罩算網路位址與可用主機數。</p></li>
 <li><p><strong>常考</strong>：應用層協定（北科 5/10）、延遲與吞吐量計算（北科 5/10）、傳輸層的連線與壅塞控制（北科 4/10）、乙太網路與交換器（中央 3/7、北科 2/10）。</p></li>
 <li><p><strong>北科還考</strong>：網路分層與封裝、路由與封包轉送、媒體存取與無線網路，各 4/10。</p></li>
 </ul></div></details>
+<section id="glossary" class="glossary" data-glossary>
+  <h2>名詞中英對照</h2>
+  <p class="section-lead">考卷多半用英文出題。先遮住中文，看英文能說出意思，再反過來練。</p>
+  <details class="reading" id="glossary-list"><summary>打開計算機網路對照表（<span data-term-total>89</span> 詞）</summary>
+    <div class="controls-bar">
+      <label>搜尋 <input type="search" data-term-search placeholder="英文或中文都可以"></label>
+      <button type="button" class="btn" data-term-hide="zh" aria-pressed="false">遮中文</button>
+      <button type="button" class="btn" data-term-hide="en" aria-pressed="false">遮英文</button>
+      <button type="button" class="btn" data-term-print>列印這張表</button>
+    </div>
+    <p class="small muted" data-term-status role="status">遮住後，點格子可以看答案。「卷」是這個字出現在幾份收錄卷，同一個字在別科的用法也算在內。</p>
+    <div class="lazy-math"><table class="cmp-table term-table"><thead><tr><th scope="col">英文</th><th scope="col">中文</th><th scope="col">白話與提醒</th><th scope="col">去哪裡讀</th></tr></thead>
+    <tbody><tr class="term-group"><th colspan="4" scope="colgroup">分層與封裝</th></tr><tr><th scope="row" lang="en"><span class="term-word">protocol</span></th><td class="term-zh"><span class="term-word">協定</span><small>中國譯 協議</small></td><td>通訊雙方約好的規則：訊息格式、誰先說、怎麼回</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 17 份">17 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">segment</span></th><td class="term-zh"><span class="term-word">區段</span><small>也叫 資料段</small><small>中國譯 報文段</small></td><td>TCP 的資料單位；作業系統的 segment 是記憶體分段</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 12 份">12 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">packet</span></th><td class="term-zh"><span class="term-word">封包</span><small>中國譯 分組、數據包</small></td><td>網路一次送的一小包資料，長度記成 $L$ 個位元</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 11 份">11 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">virtual private network</span><small>VPN</small></th><td class="term-zh"><span class="term-word">虛擬私人網路</span><small>也叫 虛擬專用網路</small></td><td>在公用網路上建立受保護的通道，例如用 IPsec 或 TLS</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 3 份">3 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">application layer</span></th><td class="term-zh"><span class="term-word">應用層</span></td><td>由上往下第一層，資料單位叫訊息（message）</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">transport layer</span></th><td class="term-zh"><span class="term-word">傳輸層</span><small>中國譯 運輸層</small></td><td>程式對程式；用連接埠。TCP 的單位叫區段，UDP 叫資料包</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">network layer</span></th><td class="term-zh"><span class="term-word">網路層</span><small>中國譯 網絡層</small></td><td>主機對主機；用 IP 位址，路由器在這層工作</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">header</span></th><td class="term-zh"><span class="term-word">標頭</span><small>也叫 表頭</small><small>中國譯 首部</small></td><td>每一層加在資料前面的說明，例如要送給誰</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">OSI model</span><small>OSI reference model</small></th><td class="term-zh"><span class="term-word">OSI 參考模型</span><small>也叫 OSI 七層模型</small></td><td>七層；比五層模型多了表示層和會議層</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">data link layer</span><small>link layer</small></th><td class="term-zh"><span class="term-word">資料鏈結層</span><small>也叫 鏈結層、資料連結層</small><small>中國譯 數據鏈路層</small></td><td>相鄰兩點之間；用 MAC 位址，資料單位叫訊框</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">physical layer</span></th><td class="term-zh"><span class="term-word">實體層</span><small>中國譯 物理層</small></td><td>只管把位元變成訊號送上線路，不看位址</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">encapsulation</span></th><td class="term-zh"><span class="term-word">封裝</span></td><td>往下一層就加上該層標頭，鏈結層還加檢查碼</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.layers">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">datagram</span><small>IP datagram</small></th><td class="term-zh"><span class="term-word">資料包</span><small>也叫 資料元</small><small>中國譯 數據報</small></td><td>多指 IP 封包；算標頭占比時，分母是整個資料包</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.layers">考點</a></td></tr></tbody><tbody><tr class="term-group"><th colspan="4" scope="colgroup">交換方式與效能</th></tr><tr><th scope="row" lang="en"><span class="term-word">bandwidth</span></th><td class="term-zh"><span class="term-word">頻寬</span><small>中國譯 帶寬</small></td><td>網路題多半指每秒能送幾個位元；訊號題指頻率範圍，單位是 Hz</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 7 份">7 卷</span><a href="#net.basic.performance">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">propagation delay</span></th><td class="term-zh"><span class="term-word">傳播延遲</span><small>中國譯 傳播時延</small></td><td>訊號跑完線路的時間，距離 $d$ 除以訊號速度 $s$</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 5 份">5 卷</span><a href="#net.basic.performance">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">throughput</span></th><td class="term-zh"><span class="term-word">吞吐量</span><small>也叫 處理量、產出率</small></td><td>每秒真正送到的資料量</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 4 份">4 卷</span><a href="#net.basic.performance">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">transmission delay</span><small>transmission time</small></th><td class="term-zh"><span class="term-word">傳輸延遲</span><small>也叫 傳輸時間</small><small>中國譯 發送時延</small></td><td>把整個封包推上線路的時間，$L/R$</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 3 份">3 卷</span><a href="#net.basic.performance">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">packet switching</span></th><td class="term-zh"><span class="term-word">封包交換</span><small>中國譯 分組交換</small></td><td>不保留頻寬、大家共用線路，所以可能要排隊</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.basic.switching">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">queuing delay</span><small>queueing delay</small></th><td class="term-zh"><span class="term-word">排隊延遲</span><small>也叫 佇列延遲</small></td><td>前面還有封包沒送完，在路由器裡等的時間</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.basic.performance">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">circuit switching</span></th><td class="term-zh"><span class="term-word">電路交換</span></td><td>先建立連線並保留頻寬，傳送途中沒有排隊延遲</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.switching">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">end-to-end delay</span></th><td class="term-zh"><span class="term-word">端對端延遲</span></td><td>從開始送到對方收完；各段的傳輸與傳播延遲都要加</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.performance">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">offered load</span></th><td class="term-zh"><span class="term-word">提供負載</span><small>也叫 供給負載</small></td><td>每秒想送進網路的資料量，不保證都送得到</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.basic.performance">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">store-and-forward</span><small>store and forward</small></th><td class="term-zh"><span class="term-word">儲存並轉送</span><small>也叫 存轉</small><small>中國譯 存儲轉發</small></td><td>收完整個封包，才開始往下一段送</td><td class="term-link"><a href="#net.basic.switching">考點</a></td></tr></tbody><tbody><tr class="term-group"><th colspan="4" scope="colgroup">訊號與通道</th></tr><tr><th scope="row" lang="en"><span class="term-word">return-to-zero encoding</span><small>RZ</small></th><td class="term-zh"><span class="term-word">歸零編碼</span><small>也叫 歸零制</small></td><td>每個位元的後半回到零電位；不這樣做的叫 NRZ</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.physical.signal">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">channel partitioning</span></th><td class="term-zh"><span class="term-word">通道分割</span><small>中國譯 信道劃分</small></td><td>事先把通道分給各站，不會碰撞，但閒置時會浪費</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.physical.signal">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">frequency division multiple access</span><small>FDMA</small></th><td class="term-zh"><span class="term-word">分頻多重存取</span><small>中國譯 頻分多址</small></td><td>各站同時送，但用不同頻段</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.physical.signal">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">time division multiple access</span><small>TDMA</small></th><td class="term-zh"><span class="term-word">分時多重存取</span><small>中國譯 時分多址</small></td><td>各站用同一頻段，輪流占用不同時槽</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.physical.signal">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">code division multiple access</span><small>CDMA</small></th><td class="term-zh"><span class="term-word">分碼多重存取</span><small>中國譯 碼分多址</small></td><td>同時間、同頻段，靠不同的碼分辨各站</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.physical.signal">考點</a></td></tr></tbody><tbody><tr class="term-group"><th colspan="4" scope="colgroup">資料鏈結層</th></tr><tr><th scope="row" lang="en"><span class="term-word">frame</span></th><td class="term-zh"><span class="term-word">訊框</span><small>中國譯 幀</small></td><td>鏈結層的資料單位；作業系統的 frame 是記憶體頁框</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 12 份">12 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">MAC address</span><small>Ethernet address、physical address</small></th><td class="term-zh"><span class="term-word">MAC 位址</span><small>也叫 實體位址</small><small>中國譯 物理地址</small></td><td>網路卡的 48 位元編號；和記憶體的實體位址不同</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 10 份">10 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">switch</span></th><td class="term-zh"><span class="term-word">交換器</span><small>中國譯 交換機</small></td><td>看 MAC 位址，把訊框送到對的插孔（埠）</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 9 份">9 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">medium access control</span><small>MAC、media access control</small></th><td class="term-zh"><span class="term-word">媒體存取控制</span><small>中國譯 介質訪問控制</small></td><td>決定誰能用共用線路；資安的 MAC 是訊息鑑別碼</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 7 份">7 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">local area network</span><small>LAN</small></th><td class="term-zh"><span class="term-word">區域網路</span><small>中國譯 局域網</small></td><td>一棟樓或一個辦公室範圍的網路</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 4 份">4 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">broadcast</span></th><td class="term-zh"><span class="term-word">廣播</span></td><td>送給同一網路的所有主機；只給一台叫單播 unicast</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 4 份">4 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Address Resolution Protocol</span><small>ARP</small></th><td class="term-zh"><span class="term-word">位址解析協定</span><small>中國譯 地址解析協議</small></td><td>查同一網段的 IP 對應哪個 MAC；跨網段時問的是閘道</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 3 份">3 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Ethernet</span><small>IEEE 802.3</small></th><td class="term-zh"><span class="term-word">乙太網路</span><small>中國譯 以太網</small></td><td>最常見的有線區域網路技術</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">carrier sense multiple access</span><small>CSMA</small></th><td class="term-zh"><span class="term-word">載波感測多重存取</span><small>也叫 載波偵聽多重存取</small></td><td>先聽線路有沒有人在用；傳播延遲越長，效果越差</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">collision</span></th><td class="term-zh"><span class="term-word">碰撞</span><small>中國譯 衝突</small></td><td>兩站同時送、訊號互相干擾；和雜湊的碰撞不同</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">wireless local area network</span><small>WLAN、IEEE 802.11、Wi-Fi</small></th><td class="term-zh"><span class="term-word">無線區域網路</span><small>中國譯 無線局域網</small></td><td>看到 802.11 就想到 CSMA/CA</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">ARP spoofing</span><small>ARP poisoning</small></th><td class="term-zh"><span class="term-word">ARP 欺騙</span><small>也叫 ARP 毒化</small></td><td>發假的 ARP 訊息，讓別人把資料送錯地方</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.ethernet">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">collision detection</span><small>CSMA/CD</small></th><td class="term-zh"><span class="term-word">碰撞偵測</span><small>中國譯 衝突檢測</small></td><td>傳統共用線路的乙太網路用；邊送邊聽，撞到就停</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">collision avoidance</span><small>CSMA/CA</small></th><td class="term-zh"><span class="term-word">碰撞避免</span><small>中國譯 衝突避免</small></td><td>無線網路用；很難邊送邊聽，所以事先設法避開</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">request to send / clear to send</span><small>RTS/CTS</small></th><td class="term-zh"><span class="term-word">要求傳送／允許傳送</span></td><td>無線網路先送小訊框預約通道，減少隱藏節點碰撞</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">network allocation vector</span><small>NAV</small></th><td class="term-zh"><span class="term-word">網路配置向量</span></td><td>倒數計時器；還沒數到 0，就當作通道有人在用</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">interframe space</span><small>IFS、SIFS、DIFS</small></th><td class="term-zh"><span class="term-word">訊框間隔</span><small>中國譯 幀間間隔</small></td><td>送訊框前要等的時間；SIFS 比 DIFS 短，優先權較高</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Bluetooth</span><small>IEEE 802.15.1</small></th><td class="term-zh"><span class="term-word">藍牙</span></td><td>短距離無線技術；標準編號別和 ZigBee 弄反</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">ZigBee</span><small>IEEE 802.15.4</small></th><td class="term-zh"><span class="term-word">ZigBee</span><small>中國譯 紫蜂</small></td><td>低耗電、低速率的短距離無線技術；底層用 IEEE 802.15.4</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.access">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">cyclic redundancy check</span><small>CRC</small></th><td class="term-zh"><span class="term-word">循環冗餘檢查</span><small>中國譯 循環冗餘校驗</small></td><td>用模 2 除法求餘數，接在資料後面；減法就是 XOR</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.error_detection">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">generator polynomial</span><small>generator</small></th><td class="term-zh"><span class="term-word">生成多項式</span><small>也叫 產生多項式</small></td><td>CRC 的除數；若有 $r+1$ 位元，資料後先補 $r$ 個 0</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.error_detection">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">codeword</span><small>transmitted codeword</small></th><td class="term-zh"><span class="term-word">碼字</span><small>也叫 字碼</small></td><td>實際送出的整串位元，也就是資料加上檢查位元</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.link.error_detection">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">error detection</span></th><td class="term-zh"><span class="term-word">錯誤偵測</span><small>中國譯 差錯檢測</small></td><td>只發現有錯；能直接改正的叫錯誤更正 correction</td><td class="term-link"><a href="#net.link.error_detection">考點</a></td></tr></tbody><tbody><tr class="term-group"><th colspan="4" scope="colgroup">網路層位址與配置</th></tr><tr><th scope="row" lang="en"><span class="term-word">fragmentation</span><small>IP fragmentation</small></th><td class="term-zh"><span class="term-word">分段</span><small>也叫 切割</small><small>中國譯 分片</small></td><td>封包太大時切小；IPv4 路由器會切，IPv6 只有來源端能切</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 10 份">10 卷</span><a href="#net.internet.addressing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">IPv4</span><small>Internet Protocol version 4</small></th><td class="term-zh"><span class="term-word">IPv4</span><small>也叫 網際網路協定第 4 版</small></td><td>位址 32 位元，標頭至少 20 位元組</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 6 份">6 卷</span><a href="#net.internet.addressing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">subnet</span><small>subnetwork</small></th><td class="term-zh"><span class="term-word">子網路</span><small>也叫 子網</small></td><td>把一大段位址切成的一小段</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 3 份">3 卷</span><a href="#net.internet.addressing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">subnet mask</span></th><td class="term-zh"><span class="term-word">子網路遮罩</span><small>也叫 子網遮罩</small><small>中國譯 子網掩碼</small></td><td>網路位元寫 1、主機位元寫 0，用來切出網路位址</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 3 份">3 卷</span><a href="#net.internet.addressing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">ICMP</span><small>Internet Control Message Protocol</small></th><td class="term-zh"><span class="term-word">網際網路控制訊息協定</span></td><td>回報錯誤和測試連線，ping 就是用它</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.internet.config">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Dynamic Host Configuration Protocol</span><small>DHCP</small></th><td class="term-zh"><span class="term-word">動態主機組態協定</span><small>也叫 動態主機設定協定</small></td><td>自動發 IP 位址、遮罩、預設閘道和 DNS 位址</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.internet.config">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">IPv6</span><small>Internet Protocol version 6</small></th><td class="term-zh"><span class="term-word">IPv6</span><small>也叫 網際網路協定第 6 版</small></td><td>位址 128 位元，基本標頭固定 40 位元組，沒有廣播</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.internet.addressing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">time to live</span><small>TTL、hop limit</small></th><td class="term-zh"><span class="term-word">存活時間</span><small>也叫 存留時間</small><small>中國譯 生存時間</small></td><td>路由器轉送時減 1，到 0 就丟；交換器不會改它</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.internet.addressing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">default gateway</span></th><td class="term-zh"><span class="term-word">預設閘道</span><small>也叫 預設閘道器</small><small>中國譯 默認網關</small></td><td>要送到別的網路時，先交給這台路由器</td><td class="term-link"><a href="#net.internet.config">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">network address translation</span><small>NAT</small></th><td class="term-zh"><span class="term-word">網路位址轉換</span><small>也叫 網路位址轉譯</small></td><td>改寫 IP 位址；常連埠號一起改，讓多台共用一個公有 IP</td><td class="term-link"><a href="#net.internet.config">考點</a></td></tr></tbody><tbody><tr class="term-group"><th colspan="4" scope="colgroup">路由與轉送</th></tr><tr><th scope="row" lang="en"><span class="term-word">forwarding</span></th><td class="term-zh"><span class="term-word">轉送</span><small>中國譯 轉發</small></td><td>查表送往出口；管線的 forwarding 是資料前饋</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 10 份">10 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">routing</span></th><td class="term-zh"><span class="term-word">路由</span><small>也叫 路由選擇、繞送</small></td><td>算出路由表的過程；照表把封包送出去叫轉送</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 7 份">7 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">router</span></th><td class="term-zh"><span class="term-word">路由器</span></td><td>看目的 IP 位址決定下一站；交換器看的是 MAC 位址</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 4 份">4 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">routing protocol</span></th><td class="term-zh"><span class="term-word">路由協定</span><small>也叫 繞送協定</small></td><td>交換路徑資訊用的，例如 RIP、OSPF、BGP</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 4 份">4 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">next hop</span></th><td class="term-zh"><span class="term-word">下一站</span><small>也叫 下一跳</small></td><td>封包下一步要交給誰，通常是路由器</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">routing table</span><small>forwarding table</small></th><td class="term-zh"><span class="term-word">路由表</span><small>也叫 繞送表</small></td><td>記錄目的網段和下一站；轉送表是由它選出、實際拿來查的</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">distance vector routing</span><small>distance vector</small></th><td class="term-zh"><span class="term-word">距離向量路由</span><small>中國譯 距離矢量路由</small></td><td>只和鄰居交換距離表，再挑總距離最小的走</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">routed protocol</span></th><td class="term-zh"><span class="term-word">被路由協定</span><small>也叫 可路由協定</small></td><td>載著資料被轉送的，例如 IP；別和路由協定混淆</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Border Gateway Protocol</span><small>BGP</small></th><td class="term-zh"><span class="term-word">邊界閘道協定</span><small>中國譯 邊界網關協議</small></td><td>自治系統之間用的路由協定；內部常用 OSPF、RIP</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.internet.routing">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">longest prefix match</span><small>longest prefix matching</small></th><td class="term-zh"><span class="term-word">最長前綴比對</span><small>中國譯 最長前綴匹配</small></td><td>好幾列都符合時，選前綴最長的那一列</td><td class="term-link"><a href="#net.internet.routing">考點</a></td></tr></tbody><tbody><tr class="term-group"><th colspan="4" scope="colgroup">傳輸層</th></tr><tr><th scope="row" lang="en"><span class="term-word">Transmission Control Protocol</span><small>TCP</small></th><td class="term-zh"><span class="term-word">傳輸控制協定</span><small>中國譯 傳輸控制協議</small></td><td>有可靠傳輸、流量與壅塞控制；不保證頻寬和延遲</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 7 份">7 卷</span><a href="#net.transport.tcp_udp">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">port</span><small>port number</small></th><td class="term-zh"><span class="term-word">連接埠</span><small>也叫 埠、通訊埠</small><small>中國譯 端口</small></td><td>分辨同一台主機上的程式；交換器的 port 是插孔</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 3 份">3 卷</span><a href="#net.transport.tcp_udp">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">User Datagram Protocol</span><small>UDP</small></th><td class="term-zh"><span class="term-word">使用者資料包協定</span><small>也叫 使用者資料元協定</small></td><td>不建連線、不重送，也沒有流量控制和壅塞控制</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 3 份">3 卷</span><a href="#net.transport.tcp_udp">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">three-way handshake</span></th><td class="term-zh"><span class="term-word">三向交握</span><small>也叫 三方交握</small><small>中國譯 三次握手</small></td><td>先互傳三個封包，說好雙方的起始序號</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.transport.tcp_udp">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">congestion control</span></th><td class="term-zh"><span class="term-word">壅塞控制</span><small>中國譯 擁塞控制</small></td><td>送慢一點，別塞爆網路；看壅塞視窗 cwnd</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.transport.tcp_udp">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">acknowledgment</span><small>ACK、acknowledgement</small></th><td class="term-zh"><span class="term-word">確認</span><small>也叫 確認訊息、回覆確認</small></td><td>接收端回報收到了；TCP 的確認號是下一個想收的號碼</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.transport.reliability">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Go-Back-N</span><small>GBN</small></th><td class="term-zh"><span class="term-word">回溯 N</span><small>也叫 退回 N</small><small>中國譯 回退 N 步</small></td><td>一個遺失，從它開始全部重送；接收端不收亂序封包</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.transport.reliability">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">selective repeat</span><small>SR、Selective-Repeat</small></th><td class="term-zh"><span class="term-word">選擇性重送</span><small>也叫 選擇性重複</small><small>中國譯 選擇重傳</small></td><td>只重送遺失的那個；接收端要暫存亂序的封包</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.transport.reliability">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">timeout</span><small>time-out</small></th><td class="term-zh"><span class="term-word">逾時</span><small>中國譯 超時</small></td><td>等太久沒收到確認，就當作遺失而重送</td><td class="term-link"><a href="#net.transport.reliability">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">retransmission</span><small>retransmit</small></th><td class="term-zh"><span class="term-word">重送</span><small>也叫 重傳</small></td><td>把遺失或出錯的資料再送一次</td><td class="term-link"><a href="#net.transport.reliability">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">flow control</span></th><td class="term-zh"><span class="term-word">流量控制</span></td><td>送慢一點，別塞爆接收端；看接收視窗 rwnd</td><td class="term-link"><a href="#net.transport.tcp_udp">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">sliding window</span></th><td class="term-zh"><span class="term-word">滑動視窗</span><small>中國譯 滑動窗口</small></td><td>還沒收到確認前，最多可以先送出多少</td><td class="term-link"><a href="#net.transport.reliability">考點</a></td></tr></tbody><tbody><tr class="term-group"><th colspan="4" scope="colgroup">應用層</th></tr><tr><th scope="row" lang="en"><span class="term-word">Domain Name System</span><small>DNS</small></th><td class="term-zh"><span class="term-word">網域名稱系統</span><small>中國譯 域名系統</small></td><td>把主機名稱查成 IP 位址；ARP 查的是 MAC 位址</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 6 份">6 卷</span><a href="#net.application.protocols">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Hypertext Transfer Protocol</span><small>HTTP</small></th><td class="term-zh"><span class="term-word">超文本傳輸協定</span><small>也叫 超文件傳輸協定</small></td><td>傳網頁的協定；HTTPS 是用 TLS 保護的 HTTP</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.application.protocols">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">File Transfer Protocol</span><small>FTP</small></th><td class="term-zh"><span class="term-word">檔案傳輸協定</span><small>中國譯 文件傳輸協議</small></td><td>控制與資料走不同連線；控制連線用埠 21</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 2 份">2 卷</span><a href="#net.application.protocols">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Simple Mail Transfer Protocol</span><small>SMTP</small></th><td class="term-zh"><span class="term-word">簡易郵件傳輸協定</span></td><td>負責寄信和轉信；收信用 POP3 或 IMAP</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.application.protocols">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">Simple Network Management Protocol</span><small>SNMP</small></th><td class="term-zh"><span class="term-word">簡易網路管理協定</span><small>也叫 簡單網路管理協定</small></td><td>查詢和設定網路設備；別和寄信的 SMTP 看錯</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.application.protocols">考點</a></td></tr><tr><th scope="row" lang="en"><span class="term-word">software-defined networking</span><small>SDN、software-defined network</small></th><td class="term-zh"><span class="term-word">軟體定義網路</span></td><td>控制和轉送分開；控制器在邏輯上集中，實際可有很多台</td><td class="term-link"><span class="term-count" title="在有考本科的收錄卷中，出現在 1 份">1 卷</span><a href="#net.application.protocols">考點</a></td></tr></tbody></table></div>
+  </details>
+</section>
   <section class="subject-tools" id="topics" aria-label="考點索引">
     <div class="controls-bar">
       <label>單元索引 <select id="unit-filter"><option value="">全部單元</option><option value="net.internet">網路層</option><option value="net.application">應用層</option><option value="net.basic">網路基礎</option><option value="net.transport">傳輸層</option><option value="net.link">資料鏈結層</option><option value="net.physical">實體層</option><option value="net.misc">其他</option></select></label>
@@ -1263,6 +1355,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 </ol>
 <p>之所以需要「三向」而非兩向，是為了：(1) <strong>確認雙向通訊能力與同步雙方初始序號（Initial Sequence Number，ISN）</strong>；(2) <strong>避免把延遲抵達的舊 SYN 誤認成新連線</strong>（伺服器收到確認其初始序號的 ACK 才完成交握）。</p></li>
 </ul>
+<figure class="concept-figure"><h5>三向交握的號碼怎麼填？</h5><svg class="concept-svg" viewBox="0 0 380 168" role="img" aria-label="用戶端送 SYN，伺服器回 SYN 加 ACK，用戶端再回 ACK。"><defs><marker id="arr-tcp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs><line class="seq-life" x1="55.0" y1="28" x2="55.0" y2="162"/><rect class="seq-actor" x="7.0" y="4" width="96" height="24" rx="5"/><text class="seq-name" x="55.0" y="20" text-anchor="middle">用戶端</text><line class="seq-life" x1="325.0" y1="28" x2="325.0" y2="162"/><rect class="seq-actor" x="277.0" y="4" width="96" height="24" rx="5"/><text class="seq-name" x="325.0" y="20" text-anchor="middle">伺服器</text><line class="seq-line " x1="59.0" y1="62" x2="321.0" y2="62" marker-end="url(#arr-tcp)"/><text class="seq-text" x="190.0" y="56" text-anchor="middle">SYN，seq=100</text><line class="seq-line good" x1="321.0" y1="96" x2="59.0" y2="96" marker-end="url(#arr-tcp)"/><text class="seq-text" x="190.0" y="90" text-anchor="middle">SYN＋ACK，seq=300，ack=101</text><line class="seq-line " x1="59.0" y1="130" x2="321.0" y2="130" marker-end="url(#arr-tcp)"/><text class="seq-text" x="190.0" y="124" text-anchor="middle">ACK，seq=101，ack=301</text></svg><figcaption>用戶端起始序號 100、伺服器起始序號 300。SYN 會用掉一個序號，所以確認號是對方序號加 1，意思是「下一個我想收這一號」。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>TCP 與 UDP 核心服務特性比較表（依 Kurose &amp; Ross 第 2、3 章）：</p></li>
@@ -1384,6 +1477,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 <li><p><strong>乙太網路交換器（Ethernet Switch）</strong>：運作於資料鏈路層（Layer 2），具<strong>自學習（self-learning）</strong>功能——依據進來訊框的<strong>來源 MAC 位址</strong>自動建立與更新交換表（switch table），並依據<strong>目的 MAC 位址</strong>選擇性轉送（若查無目的 MAC 則向同一虛擬區域網路（Virtual Local Area Network，VLAN）中除進入埠外具轉送資格的埠泛洪（flooding））；交換器隔離碰撞網域（collision domain），每個 VLAN 對應一個廣播網域（broadcast domain）。</p></li>
 <li><p><strong>ARP 欺騙攻擊（ARP Spoofing / ARP Cache Poisoning）</strong>：ARP 訊息缺乏身分鑑別。若快取內的 IP 與 MAC 綁定遭竄改，後續訊框可能被導向錯誤介面，造成流量遭攔截或連線中斷。</p></li>
 </ul>
+<figure class="concept-figure"><h5>經過一台路由器，哪些位址會換？</h5><table class="concept-grid"><thead><tr><th scope="col">這一段</th><th scope="col">來源 IP</th><th scope="col">目的 IP</th><th scope="col">來源 MAC</th><th scope="col">目的 MAC</th></tr></thead><tbody><tr><th scope="row">主機 → 路由器</th><td>主機</td><td>伺服器</td><td>主機</td><td>路由器左邊</td></tr><tr><th scope="row">路由器 → 伺服器</th><td>主機</td><td>伺服器</td><td><strong class="trace-hold">路由器右邊</strong></td><td><strong class="trace-hold">伺服器</strong></td></tr></tbody></table><figcaption>沒有 NAT 時，IP 位址從頭到尾不變；MAC 位址每過一段就換成這一段的兩端。主機要先用 ARP 問的是預設閘道的 MAC 位址，不是遠方伺服器的。</figcaption></figure>
 <h4>必背公式與結論</h4>
 <ul>
 <li><p>鏈路層與網路層定址對照表：</p></li>
@@ -1463,7 +1557,73 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
     </span>
     <span class="topic-stats"><span class="topic-detail">網路基礎 · 配分占比 11%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>網路把工作分成好幾層，每一層只管一件事，並且只和上下兩層打交道。像寄包裹：你把東西裝箱，寫上收件人；貨運公司貼上轉運單；貨車司機只看這一趟要開到哪個集散站。每個人只看自己那張單子。</p>
+<p>用瀏覽器開網頁時，瀏覽器先產生一則訊息。往下交給傳輸層，前面加上寫著連接埠的標頭；再往下交給網路層，加上寫著 IP 位址的標頭；再交給鏈結層，加上寫著 MAC 位址（網路卡的編號）的標頭，尾端補上檢查碼；最後變成一個一個位元送上線路。這樣一層一層加標頭叫封裝。對方收到後反過來，一層一層拆掉。</p></div></aside><details class="card-terms" open><summary>名詞解釋（9）</summary><dl class="markdown"><div><dt>協定（protocol）</dt><dd>通訊雙方約好的規則：訊息長什麼樣、誰先說、收到後怎麼回</dd></div><div><dt>分層（layering）</dt><dd>把通訊工作切成幾層，每層用下一層的服務、替上一層做事</dd></div><div><dt>標頭（header）</dt><dd>每一層加在資料前面的說明，例如要送給誰</dd></div><div><dt>封裝、解封裝（encapsulation, decapsulation）</dt><dd>傳送端往下每過一層加一個標頭；接收端往上每過一層拆一個</dd></div><div><dt>協定資料單位（protocol data unit，PDU）</dt><dd>某一層處理的那一包資料的名稱，例如訊框</dd></div><div><dt>OSI 模型（Open Systems Interconnection model）</dt><dd>國際標準組織訂的七層參考模型</dd></div><div><dt>訊息、區段、封包、訊框（message, segment, datagram／packet, frame）</dt><dd>應用層、傳輸層、網路層、鏈結層的資料單位</dd></div><div><dt>隧道（tunneling）</dt><dd>把一整個封包當成資料，再包進另一個封包裡送</dd></div><div><dt>虛擬私人網路（virtual private network，VPN）</dt><dd>用隧道（多半再加密）在公用網路上連出一條像專線的通道</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.basic.layers-concept-tab" role="tab" aria-selected="true" aria-controls="net.basic.layers-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.basic.layers-quick-tab" role="tab" aria-selected="false" aria-controls="net.basic.layers-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.basic.layers-history-tab" role="tab" aria-selected="false" aria-controls="net.basic.layers-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.basic.layers-practice-tab" role="tab" aria-selected="false" aria-controls="net.basic.layers-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.basic.layers-concept" role="tabpanel" aria-labelledby="net.basic.layers-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<ul>
+<li><p><strong>五層模型（Kurose &amp; Ross 第 1 章）</strong>：由上到下是應用層、傳輸層、網路層、鏈結層、實體層。應用層讓程式交換訊息；傳輸層把資料送到對方主機上的那個程式；網路層跨越許多網路，把封包從來源主機送到目的主機；鏈結層只管相鄰兩個節點之間的一段；實體層把位元變成線路上的訊號。</p></li>
+<li><p><strong>OSI 七層</strong>：在應用層和傳輸層之間多了表示層（presentation，處理資料格式、壓縮、加密）和會議層（session，管理對話的建立與結束）。由上到下是應用、表示、會議、傳輸、網路、資料鏈結、實體。</p></li>
+<li><p><strong>封裝順序</strong>：資料（data）→ 區段（segment）→ 封包（packet）→ 訊框（frame）→ 位元（bit）。接收端順序相反。</p></li>
+<li><p><strong>各層的位址</strong>：應用層用網域名稱、電子郵件位址這類給人看的名稱；傳輸層用連接埠；網路層用 IP 位址；鏈結層用 MAC 位址；實體層沒有位址。</p></li>
+<li><p><strong>誰看到哪一層</strong>：主機五層都有。路由器做到網路層，拆到 IP 標頭就決定下一站，再包上新的訊框。交換器和橋接器做到鏈結層，只看 MAC 位址。集線器和中繼器只在實體層，收到訊號就照樣送出。</p></li>
+<li><p><strong>「最高負責到哪一層」的問法</strong>：把訊框送到下一個節點是鏈結層；把封包從來源送到目的是網路層；把一長串訊息完整送到對方電腦上的程式是傳輸層；遠端登入、收發信是應用層。</p></li>
+<li><p><strong>鏈結層的服務（Kurose &amp; Ross 第 6 章）</strong>：組成訊框、決定誰可以用線路（媒體存取）、偵錯與更正、相鄰節點間的可靠傳送、流量控制。對照上層：IP 也會把資料包成封包，IPv4 還檢查標頭有沒有壞，但不重送。TCP 有可靠傳送、流量控制、錯誤偵測。媒體存取只有鏈結層有。</p></li>
+<li><p><strong>隧道與 VPN</strong>：原本的封包整個被當成資料，外面再加一層新的 IP 標頭，中間的路由器只看外層。常見的做法有 IPsec、TLS 和 WireGuard；較舊的教材會寫 PPTP、L2TP。</p></li>
+<li><p><strong>常見協定放在哪一層</strong>：DNS 是應用層協定，底下多半用 UDP。ICMP 的訊息裝在 IP 封包裡，卻算網路層，因為它替 IP 回報錯誤。ARP 用 IP 位址問 MAC 位址，夾在網路層和鏈結層中間，Kurose &amp; Ross 放在鏈結層那一章講。TLS 在 TCP 上面、應用協定下面；五層模型裡算在應用層這一側，用 OSI 來分時多半說在表示層或會議層。</p></li>
+</ul>
+<figure class="concept-figure"><h5>往下一層，就多包一層標頭</h5><div class="encap encap-link"><span>訊框標頭<small>MAC 位址</small></span><div class="encap encap-net"><span>IP 標頭<small>IP 位址</small></span><div class="encap encap-trans"><span>TCP 標頭<small>連接埠</small></span><div class="encap encap-app"><span>訊息<small>應用層資料</small></span></div></div></div><span>檢查碼</span></div><table class="concept-grid"><thead><tr><th scope="col">層</th><th scope="col">資料單位</th><th scope="col">用什麼位址</th></tr></thead><tbody><tr><th scope="row">應用層</th><td>訊息 message</td><td>網域名稱等</td></tr><tr><th scope="row">傳輸層</th><td>區段 segment</td><td>連接埠 port</td></tr><tr><th scope="row">網路層</th><td>封包 datagram</td><td>IP 位址</td></tr><tr><th scope="row">鏈結層</th><td>訊框 frame</td><td>MAC 位址</td></tr><tr><th scope="row">實體層</th><td>位元 bit</td><td>—</td></tr></tbody></table><figcaption>傳送端由裡往外包，接收端由外往裡拆。路由器只拆到 IP 標頭這一層就決定下一站，再包上新的訊框標頭。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">五層模型</th><th scope="col">對應的 OSI 層</th><th scope="col">資料單位</th><th scope="col">位址</th><th scope="col">代表協定或技術</th><th scope="col">做到這層的設備</th></tr></thead><tbody><tr><td>應用層</td><td>應用、表示、會議</td><td>訊息 message</td><td>網域名稱等</td><td>HTTP、DNS、SMTP、FTP</td><td>主機</td></tr><tr><td>傳輸層</td><td>傳輸</td><td>區段 segment</td><td>連接埠</td><td>TCP、UDP</td><td>主機</td></tr><tr><td>網路層</td><td>網路</td><td>封包 datagram／packet</td><td>IP 位址</td><td>IP、ICMP、路由協定</td><td>路由器</td></tr><tr><td>鏈結層</td><td>資料鏈結</td><td>訊框 frame</td><td>MAC 位址</td><td>乙太網路、Wi-Fi（802.11）</td><td>交換器、橋接器</td></tr><tr><td>實體層</td><td>實體</td><td>位元 bit</td><td>無</td><td>雙絞線、光纖、無線電</td><td>集線器、中繼器</td></tr></tbody></table></div>
+<ul>
+<li><p>標頭長度：TCP 標頭至少 20 位元組，UDP 標頭 8 位元組，IPv4 標頭至少 20 位元組，IPv6 基本標頭 40 位元組。</p></li>
+<li><p>封裝後的占比：訊息 $M$ 位元組，加上 TCP 與 IPv4 標頭（都不含選項）後，訊息占 IP 封包的 $M/(M+40)$。例如 $M=360$ 時是 $360/400=9/10$。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.basic.layers-quick" role="tabpanel" aria-labelledby="net.basic.layers-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>排出由上到下的封裝順序</strong>　data、segment、packet、frame、bit。</p></li>
+<li><p><strong>某一層的資料單位叫什麼</strong>　鏈結層是訊框，網路層是封包，傳輸層是區段。</p></li>
+<li><p><strong>各層用什麼位址（複選）</strong>　連接埠在傳輸層、IP 位址在網路層、MAC 位址在鏈結層、電子郵件位址在應用層。把 MAC 位址說成實體層的選項是錯的。</p></li>
+<li><p><strong>某件事最高由哪一層負責</strong>　下一個節點是鏈結層，來源到目的主機是網路層，程式到程式是傳輸層，使用者看得到的服務是應用層。</p></li>
+<li><p><strong>算訊息占 IP 封包的比例</strong>　先問有沒有選項，沒有就各加 20 位元組，再相除。</p></li>
+<li><p><strong>列出鏈結層的服務並對照 IP、TCP</strong>　寫組成訊框、媒體存取、錯誤偵測、可靠傳送、流量控制五項，逐項寫 IP 或 TCP 有沒有。</p></li>
+<li><p><strong>說明 VPN 並舉三種做法</strong>　在公用網路上用隧道與加密建立私人通道；IPsec、TLS（也寫成 SSL VPN）、WireGuard，或舊教材的 PPTP、L2TP（本身不加密，常搭配 IPsec）。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>MAC 位址在鏈結層，不在實體層</strong>：實體層只有訊號，沒有位址。選項寫「MAC 位址用於實體層」要判錯，即使它也叫實體位址（physical address）。</p></li>
+<li><p><strong>封包這個詞有兩種用法</strong>：嚴格說是網路層的資料單位（datagram）；口語上任何一層的一包資料都叫封包。題目把 segment、packet、frame 並列時，要照層分開。</p></li>
+<li><p><strong>七層與五層</strong>：OSI 多出的表示層和會議層，在五層模型裡由應用層自己處理。OSI 的資料鏈結層就是五層模型的鏈結層。</p></li>
+<li><p><strong>交換器與路由器</strong>：交換器看 MAC 位址，不改 IP 標頭；路由器看 IP 位址，每一段換新的訊框標頭。沒有位址轉換時，IP 位址全程不變。</p></li>
+<li><p><strong>TLS 與 IPsec 的位置</strong>：TLS 保護的是 TCP 上面的應用資料；IPsec 在網路層做：隧道模式保護整個內層 IP 封包，傳輸模式保護 IP 標頭後面的內容（AH 另外也驗標頭裡不變的欄位）。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.basic.layers-history" role="tabpanel" aria-labelledby="net.basic.layers-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.basic.layers-practice" role="tabpanel" aria-labelledby="net.basic.layers-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.basic.layers-1" data-solution-id="net.basic.layers-1">
+  <h4>網路分層、封裝與隧道（OSI、TCP/IP、VPN）</h4>
+  <p class="provenance">北科 113 學年 · 題號 5(1) · 5 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/4077/113CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>主機 A 經過一台交換器（switch）和一台路由器（router），用瀏覽器連到另一個網路的伺服器 B。沿途沒有網路位址轉換（Network Address Translation，NAT）。關於傳輸控制協定／網際網路協定（Transmission Control Protocol／Internet Protocol，TCP/IP）各層使用的位址與設備的行為，下列敘述哪些正確？（複選，選出所有正確的選項）</p>
+<ul>
+<li><p>(a) 傳輸層靠連接埠號（port number）分辨封包該交給主機上的哪一個程式。</p></li>
+<li><p>(b) 路由器決定下一站時，依據的是訊框（frame）標頭裡的目的媒體存取控制（Media Access Control，MAC）位址。</p></li>
+<li><p>(c) MAC 位址又稱實體位址，所以它是實體層（physical layer）使用的位址。</p></li>
+<li><p>(d) 網域名稱與電子郵件位址，是應用層使用的識別名稱。</p></li>
+<li><p>(e) 封包從 A 送到 B 的途中，IP 標頭裡的來源與目的位址不變，訊框標頭裡的 MAC 位址在經過路由器後換成新的一組。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>先列出五層模型各層的位址，再逐項判斷。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">層</th><th scope="col">資料單位</th><th scope="col">位址</th><th scope="col">誰會看</th></tr></thead><tbody><tr><td>應用層</td><td>訊息</td><td>網域名稱、電子郵件位址等</td><td>兩端主機上的程式</td></tr><tr><td>傳輸層</td><td>區段</td><td>連接埠號</td><td>兩端主機</td></tr><tr><td>網路層</td><td>封包</td><td>IP 位址</td><td>主機、路由器</td></tr><tr><td>鏈結層</td><td>訊框</td><td>MAC 位址</td><td>主機、路由器、交換器</td></tr><tr><td>實體層</td><td>位元</td><td>無</td><td>所有設備</td></tr></tbody></table></div>
+<ul>
+<li><p><strong>(a) 正確</strong>：IP 位址只能指到主機。同一台主機上有許多程式在用網路，傳輸層的 TCP 與使用者資料報協定（User Datagram Protocol，UDP）標頭帶著來源與目的連接埠號，接收端依此把資料交給對的程式。</p></li>
+<li><p><strong>(b) 錯誤</strong>：路由器是網路層設備，拆掉訊框標頭後，看的是 IP 標頭裡的目的 IP 位址，用它查轉送表。依 MAC 位址決定往哪個埠送的是交換器。</p></li>
+<li><p><strong>(c) 錯誤</strong>：MAC 位址寫在訊框標頭裡，屬於鏈結層（資料鏈結層）。實體層只負責把位元變成訊號，沒有位址。「實體位址」只是它的別名，指的是燒在網路卡上的編號。</p></li>
+<li><p><strong>(d) 正確</strong>：網域名稱由應用層的網域名稱系統（Domain Name System，DNS）查成 IP 位址，電子郵件位址由郵件程式與郵件協定使用，兩者都是應用層的名稱。</p></li>
+<li><p><strong>(e) 正確</strong>：IP 位址指的是最終的來源與目的，沒有 NAT 時全程不變。MAC 位址只在同一段區域網路內有效：第一段的訊框是「A 給路由器」，路由器轉送時換上新的訊框標頭，第二段是「路由器給 B」。中間的交換器不改訊框的位址。</p></li>
+</ul><h4>答案</h4><p><strong>(a)、(d)、(e)</strong></p><h4>常見錯誤</h4><ul>
+<li><p><strong>被「實體位址」這個別名誤導</strong>：MAC 位址在鏈結層。實體層沒有任何位址。</p></li>
+<li><p><strong>把路由器和交換器看的欄位弄反</strong>：交換器看 MAC 位址、做到鏈結層；路由器看 IP 位址、做到網路層。</p></li>
+<li><p><strong>以為 IP 位址每一段都會換</strong>：會換的是 MAC 位址。IP 位址只有遇到 NAT 之類會改寫位址的設備才會變。</p></li>
+<li><p><strong>漏選 (d)</strong>：應用層沒有統一的「位址格式」，但網域名稱、電子郵件位址、網址都是應用層在用的名稱。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.basic.layers-1"></div>
+</article></div></div>
 </details>
 <details class="topic reading" id="net.internet.routing" data-topic-id="net.internet.routing" data-unit="net.internet">
   <summary>
@@ -1472,7 +1632,127 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
     </span>
     <span class="topic-stats"><span class="topic-detail">網路層 · 配分占比 10%</span> <span class="trend up" title="近五年較前五年增加 34 個百分點">↑ 34 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>路由器收到封包，只做一件事：看目的 IP 位址，查一張表，決定從哪個出口送出去。這個查表的動作叫轉送。表的內容則是路由器之間互相交換消息、算出來的，這個算表的過程叫路由。像開車：在每個路口看路牌轉彎是轉送，事先把路牌立好是路由。</p>
+<p>查表時可能好幾列都符合。例如表裡有 <code>192.168.0.0/16</code> 往 A、<code>192.168.40.0/21</code> 往 C，封包要去 <code>192.168.45.7</code>。兩列都符合，選前綴比較長、範圍比較小的 <code>/21</code>，從 C 送出。這叫最長前綴比對。</p></div></aside><details class="card-terms" open><summary>名詞解釋（10）</summary><dl class="markdown"><div><dt>轉送（forwarding）</dt><dd>一台路由器查表，把封包送往對的出口</dd></div><div><dt>路由（routing）</dt><dd>路由器之間交換資訊、算出轉送表內容的過程</dd></div><div><dt>轉送表（forwarding table）</dt><dd>每列寫著「目的前綴、出口或下一站」的表，考卷也常叫路由表（routing table）</dd></div><div><dt>最長前綴比對（longest prefix match）</dt><dd>好幾列都符合時，選前綴最長的那一列</dd></div><div><dt>預設路由（default route）</dt><dd><code>0.0.0.0/0</code>，其他列都不符合時才用</dd></div><div><dt>鏈路狀態（link state）</dt><dd>每台路由器把自己到鄰居的成本告訴全網，大家各自算最短路徑</dd></div><div><dt>距離向量（distance vector）</dt><dd>只把「我到各目的地的距離」告訴鄰居，聽完鄰居的再更新自己的</dd></div><div><dt>無限計數（count to infinity）</dt><dd>線路斷掉後，路由器互相誤信對方還走得到，距離一輪一輪往上加</dd></div><div><dt>自治系統（autonomous system，AS）</dt><dd>由同一個單位管理的一片網路</dd></div><div><dt>TTL（time to live）</dt><dd>IP 標頭裡的壽命計數，路由器每轉送一次減 1，減到 0 就丟掉</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.internet.routing-concept-tab" role="tab" aria-selected="true" aria-controls="net.internet.routing-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.internet.routing-quick-tab" role="tab" aria-selected="false" aria-controls="net.internet.routing-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.internet.routing-history-tab" role="tab" aria-selected="false" aria-controls="net.internet.routing-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.internet.routing-practice-tab" role="tab" aria-selected="false" aria-controls="net.internet.routing-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.internet.routing-concept" role="tabpanel" aria-labelledby="net.internet.routing-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<ul>
+<li><p><strong>轉送與路由（Kurose &amp; Ross 第 4 章）</strong>：轉送是單一路由器裡的動作，每個封包都要做，屬於資料平面（data plane）。路由是整個網路一起算路徑，屬於控制平面（control plane）。路由的結果寫進轉送表，轉送照表做。軟體定義網路（software-defined networking，SDN）把算表的工作交給邏輯上集中的控制器，算好再發給各路由器，路由器只照表轉送；考題說 SDN 是去中心化的架構，通常要判錯；不過控制器實際上可以有很多台一起做。</p></li>
+<li><p><strong>最長前綴比對的手算步驟</strong>：(1) 題目給遮罩就先換成前綴長度，例如 <code>255.255.240.0</code> 是 <code>/20</code>；(2) 逐列看目的位址的前幾個位元是否和該列相同；(3) 在符合的列裡選前綴最長的；(4) 全都不符合才走預設路由。</p></li>
+<li><p><strong>鏈路狀態演算法（Kurose &amp; Ross 第 5 章）</strong>：每台路由器把自己的鏈路成本廣播給所有路由器，人人手上有整張地圖，再各自用 Dijkstra 演算法算最短路徑。代表協定是開放最短路徑優先（Open Shortest Path First，OSPF）。</p></li>
+<li><p><strong>距離向量演算法</strong>：路由器 $x$ 只知道到每個鄰居 $v$ 的成本 $c(x,v)$，以及鄰居說的距離 $D_v(y)$，用 Bellman-Ford 的式子更新。代表協定是路由資訊協定（Routing Information Protocol，RIP），距離用經過幾台路由器來算。</p></li>
+<li><p><strong>逐輪更新</strong>：每一輪先收齊鄰居上一輪的表，再重算自己的每一格。要用「到鄰居的直接成本＋鄰居報的距離」重新取最小值，不是拿舊值來比。有任何一格改變，下一輪就要把新表再送給鄰居，直到沒有人改變。</p></li>
+<li><p><strong>無限計數</strong>：A、B、C 排成一直線，每段成本 1。B–C 斷了，B 卻聽到 A 說「我到 C 是 2」，其實那條路正是經過 B。B 改成 3，A 跟著改成 4，如此往上加。</p></li>
+<li><p><strong>毒性逆轉（poisoned reverse）</strong>：A 到 C 的路如果是經過 B，A 就告訴 B「我到 C 是無限大」。這擋得住兩台之間互相誤信，三台以上繞成一圈時仍可能發生。RIP 另外把 16 當成無限大，讓數字加到 16 就停。</p></li>
+<li><p><strong>自治系統內與自治系統間</strong>：OSPF、RIP 用在一個自治系統裡面（intra-AS）。邊界閘道協定（Border Gateway Protocol，BGP）用在自治系統之間（inter-AS），交換「哪些前綴走得到、沿途經過哪些自治系統」，選路時還要看各單位自己訂的政策，不只比距離。</p></li>
+<li><p><strong>路由協定與被路由協定</strong>：路由協定（routing protocol）在路由器之間交換路徑資訊，例如 RIP、OSPF、BGP。被路由協定（routed protocol）是載著使用者資料、被轉送的那種，例如 IPv4、IPv6。</p></li>
+<li><p><strong>不保證延遲與頻寬</strong>：網際網路的網路層是盡力而為（best effort）。路由協定只負責找路，不替任何連線預留線路或排隊位置，所以延遲和頻寬都沒有保證。</p></li>
+<li><p><strong>TTL</strong>：路由器轉送前把 TTL 減 1，減到 0 就丟掉封包，通常還會回一則 ICMP 錯誤訊息。這是為了不讓封包在迴圈裡永遠繞下去。交換器、橋接器、集線器不處理 IP 標頭，不會動 TTL；收下封包的目的主機也不必減。</p></li>
+</ul>
+<figure class="concept-figure"><h5>封包要去 192.168.45.7，走哪一個出口？</h5><table class="concept-grid"><thead><tr><th scope="col">前綴</th><th scope="col">出口</th><th scope="col">符合嗎</th><th scope="col">結果</th></tr></thead><tbody><tr><th scope="row">192.168.0.0/16</th><td>A</td><td>符合</td><td></td></tr><tr><th scope="row">192.168.32.0/19</th><td>B</td><td>符合</td><td></td></tr><tr><th scope="row">192.168.40.0/21</th><td>C</td><td>符合</td><td><strong class="trace-hold">選這列</strong></td></tr><tr><th scope="row">192.168.48.0/20</th><td>D</td><td>不符</td><td></td></tr><tr><th scope="row">0.0.0.0/0</th><td>E</td><td>符合</td><td></td></tr></tbody></table><figcaption>符合的有 4 列，選前綴最長的 /21，從 C 送出。/21 的第三個位元組以 8 為一段，40 到 47 都在裡面，45 也是。0.0.0.0/0 是預設路由，其他都不符合時才會用到。</figcaption></figure><figure class="concept-figure"><h5>距離向量：每輪只和鄰居交換一次</h5><div class="concept-trace"><div class="controls-bar trace-controls" hidden><button type="button" class="btn" data-trace-previous>上一步</button><button type="button" class="btn btn-step" data-trace-next>下一步</button><button type="button" class="btn" data-trace-reset>重設</button></div><p class="trace-status" role="status" hidden></p><div class="trace-step" data-trace-step="1"><p class="trace-description">起點：每台路由器只知道直接相連的成本。A–B 是 1、B–C 是 2、C–D 是 1、A–C 是 5。</p><table class="concept-grid"><thead><tr><th scope="col">從＼到</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">A</th><td>0</td><td>1</td><td>5</td><td>∞</td></tr><tr><th scope="row">B</th><td>1</td><td>0</td><td>2</td><td>∞</td></tr><tr><th scope="row">C</th><td>5</td><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">D</th><td>∞</td><td>∞</td><td>1</td><td>0</td></tr></tbody></table></div><div class="trace-step" data-trace-step="2"><p class="trace-description">第 1 輪：拿到鄰居上一輪的表後重算，A 到 C 變成 3、A 到 D 變成 6、B 到 D 變成 3（反方向相同）。</p><table class="concept-grid"><thead><tr><th scope="col">從＼到</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">A</th><td>0</td><td>1</td><td><strong class="trace-hold">3</strong></td><td><strong class="trace-hold">6</strong></td></tr><tr><th scope="row">B</th><td>1</td><td>0</td><td>2</td><td><strong class="trace-hold">3</strong></td></tr><tr><th scope="row">C</th><td><strong class="trace-hold">3</strong></td><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">D</th><td><strong class="trace-hold">6</strong></td><td><strong class="trace-hold">3</strong></td><td>1</td><td>0</td></tr></tbody></table></div><div class="trace-step" data-trace-step="3"><p class="trace-description">第 2 輪：拿到鄰居上一輪的表後重算，A 到 D 變成 4（反方向相同）。</p><table class="concept-grid"><thead><tr><th scope="col">從＼到</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">A</th><td>0</td><td>1</td><td>3</td><td><strong class="trace-hold">4</strong></td></tr><tr><th scope="row">B</th><td>1</td><td>0</td><td>2</td><td>3</td></tr><tr><th scope="row">C</th><td>3</td><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">D</th><td><strong class="trace-hold">4</strong></td><td>3</td><td>1</td><td>0</td></tr></tbody></table></div><div class="trace-step" data-trace-step="4"><p class="trace-description">第 3 輪：沒有任何數字改變，更新停止。</p><table class="concept-grid"><thead><tr><th scope="col">從＼到</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">A</th><td>0</td><td>1</td><td>3</td><td>4</td></tr><tr><th scope="row">B</th><td>1</td><td>0</td><td>2</td><td>3</td></tr><tr><th scope="row">C</th><td>3</td><td>2</td><td>0</td><td>1</td></tr><tr><th scope="row">D</th><td>4</td><td>3</td><td>1</td><td>0</td></tr></tbody></table></div></div><figcaption>每台路由器算「到鄰居的成本＋鄰居說它到目的地的成本」，取最小值。這裡假設大家同時交換、同時更新。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>距離向量更新式：$D_x(y)=\min_{v}\{c(x,v)+D_v(y)\}$，$v$ 取遍 $x$ 的所有鄰居；到自己固定是 $D_x(x)=0$。</p></li>
+<li><p>兩類演算法對照：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">項目</th><th scope="col">鏈路狀態</th><th scope="col">距離向量</th></tr></thead><tbody><tr><td>知道什麼</td><td>整個網路的拓樸與成本</td><td>只有鄰居報來的距離</td></tr><tr><td>訊息送給誰</td><td>廣播給所有路由器</td><td>只給鄰居</td></tr><tr><td>計算方法</td><td>Dijkstra</td><td>Bellman-Ford 的式子，反覆更新</td></tr><tr><td>代表協定</td><td>OSPF</td><td>RIP</td></tr><tr><td>壞消息</td><td>傳得快</td><td>可能無限計數</td></tr></tbody></table></div>
+<ul>
+<li><p>協定範圍：RIP、OSPF 在自治系統內；BGP 在自治系統間。</p></li>
+<li><p>常見遮罩與前綴：<code>255.0.0.0</code> 是 <code>/8</code>、<code>255.255.0.0</code> 是 <code>/16</code>、<code>255.255.255.0</code> 是 <code>/24</code>；一個位元組裡 <code>128</code>、<code>192</code>、<code>224</code>、<code>240</code>、<code>248</code>、<code>252</code> 依序是 1 到 6 個 1。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.internet.routing-quick" role="tabpanel" aria-labelledby="net.internet.routing-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>依路由表找下一站</strong>　遮罩換成前綴長度，列出所有符合的列，選最長的。答案寫出符合哪幾列、為什麼選這列。</p></li>
+<li><p><strong>距離向量算下一輪</strong>　把目標節點的每個鄰居各列一行「直接成本＋鄰居上一輪的向量」，逐格取最小，到自己那格固定填 0。注意鄰居的向量要用上一輪的，不是已經更新過的。</p></li>
+<li><p><strong>路由與轉送的差別</strong>　轉送：單一路由器查表、把封包移到出口。路由：全網合作算路徑、填表。</p></li>
+<li><p><strong>路由協定與被路由協定各舉兩例</strong>　前者 RIP、OSPF（或 BGP）；後者 IPv4、IPv6。</p></li>
+<li><p><strong>路由協定能否保證延遲或頻寬</strong>　不能。網路層盡力而為，不預留資源；路由只決定路徑。</p></li>
+<li><p><strong>哪些設備不會減 TTL</strong>　只有路由器這類第三層設備在轉送時會減；交換器、橋接器不會，伺服器只是收下封包，也不減。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>轉送與路由</strong>：前者查表送出，後者算出那張表。題目問差別時兩句都要寫，再補一句「路由的結果供轉送使用」。</p></li>
+<li><p><strong>最長前綴不是「數字最接近」</strong>：要逐列確認目的位址真的落在該前綴的範圍裡，再比長度。<code>172.20.120.1</code> 不在 <code>172.20.96.0/20</code>（第三個位元組只涵蓋 96 到 111）裡，雖然看起來很像。</p></li>
+<li><p><strong>Dijkstra 與 Bellman-Ford 用在哪</strong>：Dijkstra 需要整張圖，配鏈路狀態；Bellman-Ford 的式子只需要鄰居的答案，配距離向量。</p></li>
+<li><p><strong>BGP 的位置</strong>：BGP 是自治系統間的協定。看到「BGP 是 intra-AS 協定」這種敘述要判錯。</p></li>
+<li><p><strong>好消息與壞消息</strong>：成本變小，距離向量幾輪就收斂。成本變大或斷線，才會出現無限計數。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.internet.routing-history" role="tabpanel" aria-labelledby="net.internet.routing-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.internet.routing-practice" role="tabpanel" aria-labelledby="net.internet.routing-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.internet.routing-1" data-solution-id="net.internet.routing-1">
+  <h4>路由與封包轉送（最長前綴比對、距離向量、BGP）</h4>
+  <p class="provenance">北科 114 學年 · 題號 13 · 3 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/4232/114CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>某台路由器的路由表如下。「預設」那一列在其他列都不符合時才使用。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">目的網路</th><th scope="col">子網路遮罩</th><th scope="col">下一站</th></tr></thead><tbody><tr><td><code>172.20.0.0</code></td><td><code>255.255.0.0</code></td><td>路由器 R1</td></tr><tr><td><code>172.20.64.0</code></td><td><code>255.255.192.0</code></td><td>路由器 R2</td></tr><tr><td><code>172.20.96.0</code></td><td><code>255.255.240.0</code></td><td>路由器 R3</td></tr><tr><td><code>172.20.104.0</code></td><td><code>255.255.255.0</code></td><td>路由器 R4</td></tr><tr><td>預設</td><td></td><td>路由器 R5</td></tr></tbody></table></div>
+<p>路由器採用最長前綴比對（longest prefix match）。請分別寫出目的位址為下列五個網際網路協定第四版（Internet Protocol version 4，IPv4）位址的封包，下一站是哪一台路由器，並說明理由。</p>
+<ul>
+<li><p>(1) <code>172.20.104.200</code></p></li>
+<li><p>(2) <code>172.20.100.9</code></p></li>
+<li><p>(3) <code>172.20.120.1</code></p></li>
+<li><p>(4) <code>172.20.130.5</code></p></li>
+<li><p>(5) <code>172.21.96.1</code></p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 把遮罩換成前綴長度與位址範圍</h5>
+<p>遮罩裡連續的 <code>1</code> 有幾個，前綴長度就是多少。<code>192</code> 的二進位是 <code>11000000</code>（2 個 <code>1</code>），<code>240</code> 是 <code>11110000</code>（4 個 <code>1</code>）。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">列</th><th scope="col">前綴</th><th scope="col">第三個位元組的範圍</th><th scope="col">涵蓋的位址</th><th scope="col">下一站</th></tr></thead><tbody><tr><td>甲</td><td><code>172.20.0.0/16</code></td><td>0 到 255</td><td><code>172.20.0.0</code> 到 <code>172.20.255.255</code></td><td>R1</td></tr><tr><td>乙</td><td><code>172.20.64.0/18</code></td><td>64 到 127（每段 $256-192=64$）</td><td><code>172.20.64.0</code> 到 <code>172.20.127.255</code></td><td>R2</td></tr><tr><td>丙</td><td><code>172.20.96.0/20</code></td><td>96 到 111（每段 $256-240=16$）</td><td><code>172.20.96.0</code> 到 <code>172.20.111.255</code></td><td>R3</td></tr><tr><td>丁</td><td><code>172.20.104.0/24</code></td><td>只有 104</td><td><code>172.20.104.0</code> 到 <code>172.20.104.255</code></td><td>R4</td></tr><tr><td>戊</td><td><code>0.0.0.0/0</code></td><td>全部</td><td>所有位址</td><td>R5</td></tr></tbody></table></div>
+<h5>2. 逐一比對</h5>
+<p>每個目的位址先找出所有符合的列，再選前綴最長的。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">小題</th><th scope="col">目的位址</th><th scope="col">符合的列</th><th scope="col">最長的前綴</th><th scope="col">下一站</th></tr></thead><tbody><tr><td>(1)</td><td><code>172.20.104.200</code></td><td>甲、乙、丙、丁、戊</td><td><code>/24</code></td><td>R4</td></tr><tr><td>(2)</td><td><code>172.20.100.9</code></td><td>甲、乙、丙、戊</td><td><code>/20</code></td><td>R3</td></tr><tr><td>(3)</td><td><code>172.20.120.1</code></td><td>甲、乙、戊</td><td><code>/18</code></td><td>R2</td></tr><tr><td>(4)</td><td><code>172.20.130.5</code></td><td>甲、戊</td><td><code>/16</code></td><td>R1</td></tr><tr><td>(5)</td><td><code>172.21.96.1</code></td><td>戊</td><td><code>/0</code></td><td>R5</td></tr></tbody></table></div>
+<ul>
+<li><p>(1) 第三個位元組是 104，落在乙（64 到 127）、丙（96 到 111）和丁（104）裡，連同甲與預設共五列符合，丁最長。</p></li>
+<li><p>(2) 第三個位元組是 100，在乙和丙的範圍裡，但不是 104，所以丁不符合；丙的 <code>/20</code> 最長。</p></li>
+<li><p>(3) 第三個位元組是 120，超出丙的 96 到 111，只剩甲和乙；乙的 <code>/18</code> 較長。</p></li>
+<li><p>(4) 第三個位元組是 130，超出乙的 64 到 127，只符合甲。</p></li>
+<li><p>(5) 第二個位元組是 21，不是 20，前四列都不符合，走預設路由。</p></li>
+</ul><h4>答案</h4><p>(1) R4　(2) R3　(3) R2　(4) R1　(5) R5</p><h4>常見錯誤</h4><ul>
+<li><p><strong>看到第一個符合的列就停</strong>：(1) 的位址五列都符合，照表由上往下找會誤答 R1。要把符合的列全部找出來，再比前綴長度。</p></li>
+<li><p><strong>沒有確認位址真的在範圍裡</strong>：(3) 的 <code>172.20.120.1</code> 看起來和 <code>172.20.96.0</code> 很接近，但 <code>/20</code> 只涵蓋第三個位元組 96 到 111，120 不在裡面。</p></li>
+<li><p><strong>把預設路由當成最優先</strong>：預設路由的前綴長度是 0，任何位址都符合，卻是最短的，只有其他列都不符合時才會被選到。</p></li>
+<li><p><strong>只比前兩個位元組就下結論</strong>：(5) 的第三個位元組 96 和丙那一列相同，但第二個位元組已經不同，連 <code>/16</code> 都不符合。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.internet.routing-1"></div>
+</article>
+<article class="exercise" id="q-net.internet.routing-2" data-solution-id="net.internet.routing-2">
+  <h4>路由與封包轉送（最長前綴比對、距離向量、BGP）</h4>
+  <p class="provenance">中興 111 學年 · 題號 3-II · 4 分 · 未提供公開連結</p>
+  <div class="markdown exercise-question"><p>五台路由器 P、Q、R、S、T 使用距離向量（distance vector）路由。鏈路只有五條，成本雙向相同：P–Q 為 3、P–R 為 1、Q–R 為 6、Q–S 為 2、S–T 為 4。路由穩定後，各路由器的距離向量如下，五個數字依序是到 P、Q、R、S、T 的最小成本。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">路由器</th><th scope="col">到 P</th><th scope="col">到 Q</th><th scope="col">到 R</th><th scope="col">到 S</th><th scope="col">到 T</th></tr></thead><tbody><tr><td>P</td><td>0</td><td>3</td><td>1</td><td>5</td><td>9</td></tr><tr><td>Q</td><td>3</td><td>0</td><td>4</td><td>2</td><td>6</td></tr><tr><td>R</td><td>1</td><td>4</td><td>0</td><td>6</td><td>10</td></tr><tr><td>S</td><td>5</td><td>2</td><td>6</td><td>0</td><td>4</td></tr><tr><td>T</td><td>9</td><td>6</td><td>10</td><td>4</td><td>0</td></tr></tbody></table></div>
+<p>規則如下。每一輪裡，所有路由器同時把自己目前的向量送給鄰居，收齊後同時更新；更新時每一格都用「到鄰居的鏈路成本＋鄰居這一輪送來的距離」重新取最小值，到自己的那一格固定是 0。兩輪之間若某條鏈路的成本改變，只有鏈路兩端的路由器立刻修改向量裡「到對方」的那一格，其他格不動。假設不使用毒性逆轉（poisoned reverse）。</p>
+<ul>
+<li><p>(1) Q–R 的成本降為 1。再經過一輪更新後，R 的距離向量是什麼？</p></li>
+<li><p>(2) 第 (1) 小題那一輪更新完，緊接著 Q–S 斷線，Q 和 S 立刻把到對方的距離改成 $\infty$。再經過一輪更新後，Q 和 R 的向量裡「到 S」各是多少？</p></li>
+<li><p>(3) 斷線後 Q 和 R 實際上還到得了 S 嗎？第 (2) 小題的數字反映了什麼現象？</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 第 (1) 小題：Q–R 降為 1 之後的一輪</h5>
+<p>成本改變後、交換前，只有兩格被改：Q 的向量變成 $(3,0,1,2,6)$，R 的向量變成 $(1,1,0,6,10)$。</p>
+<p>R 的鄰居是 P（成本 1）和 Q（成本 1）。把兩個鄰居送來的向量各加上鏈路成本：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">經由</th><th scope="col">鄰居送來的向量</th><th scope="col">加上鏈路成本後</th></tr></thead><tbody><tr><td>P（成本 1）</td><td>$(0,3,1,5,9)$</td><td>$(1,4,2,6,10)$</td></tr><tr><td>Q（成本 1）</td><td>$(3,0,1,2,6)$</td><td>$(4,1,2,3,7)$</td></tr></tbody></table></div>
+<p>逐格取較小的，到自己固定是 0：</p>
+<p>$$D_R=(\min(1,4),\ \min(4,1),\ 0,\ \min(6,3),\ \min(10,7))=(1,1,0,3,7)$$</p>
+<p>同一輪裡其他路由器也更新了。後面會用到的是 P 的新向量：P 的鄰居是 Q（成本 3）和 R（成本 1），收到的是 Q 的 $(3,0,1,2,6)$ 和 R 的 $(1,1,0,6,10)$，所以</p>
+<p>$$D_P=(0,\ \min(3,2),\ \min(4,1),\ \min(5,7),\ \min(9,11))=(0,2,1,5,9)$$</p>
+<p>Q 的鄰居是 P（成本 3）、R（成本 1）、S（成本 2），收到 $(0,3,1,5,9)$、$(1,1,0,6,10)$、$(5,2,6,0,4)$，算出 $D_Q=(2,0,1,2,6)$。</p>
+<h5>2. 第 (2) 小題：Q–S 斷線之後的一輪</h5>
+<p>斷線後、交換前，Q 的向量是 $(2,0,1,\infty,6)$，P 是 $(0,2,1,5,9)$，R 是 $(1,1,0,3,7)$。Q 只剩 P、R 兩個鄰居。</p>
+<ul>
+<li><p>Q 到 S：經 P 是 $3+5=8$，經 R 是 $1+3=4$，取 $4$。</p></li>
+<li><p>R 到 S：經 P 是 $1+5=6$，經 Q 是 $1+\infty=\infty$，取 $6$。</p></li>
+</ul>
+<h5>3. 第 (3) 小題：實際情況</h5>
+<p>S 和 T 原本只靠 Q–S 這一條鏈路連到其他三台。斷線後 P、Q、R 都到不了 S，正確的距離應該是 $\infty$。</p>
+<p>Q 算出 4，是因為相信 R 說的「我到 S 是 3」；但 R 的 3 當初正是經過 Q 走 Q–S 算出來的。R 算出 6，是因為相信 P 說的 5，而 P 的 5 也是經過 Q。三台互相引用已經失效的舊資訊，再更新下去，數字還會越加越大，卻遲遲到不了 $\infty$。這就是無限計數（count to infinity）。毒性逆轉可以擋住兩台之間的互相誤信，這裡是三台繞成一圈，仍然可能發生；路由資訊協定（Routing Information Protocol，RIP）另外把 16 當成無限大，讓數字有個上限。</p><h4>答案</h4><ul>
+<li><p>(1) R 的向量是 $(1,1,0,3,7)$。</p></li>
+<li><p>(2) Q 到 S 是 $4$，R 到 S 是 $6$。</p></li>
+<li><p>(3) 實際上都到不了 S。兩個數字都是引用鄰居的過期資訊算出來的，是無限計數現象。</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>拿自己的舊值一起比</strong>：第 (2) 小題若把 R 舊的「到 S 是 3」也放進去取最小，會得到 3。規則是用鄰居送來的距離重算，R 的兩個鄰居給的是 6 和 $\infty$。</p></li>
+<li><p><strong>用了鄰居已經更新過的向量</strong>：同一輪裡大家同時交換、同時更新。算第 (1) 小題時，R 收到的 P 向量是 $(0,3,1,5,9)$，不是 P 這一輪算完的 $(0,2,1,5,9)$。</p></li>
+<li><p><strong>忘了先改鏈路兩端那一格</strong>：Q–R 降為 1 後，Q 送出去的向量裡「到 R」已經是 1，不是 4。</p></li>
+<li><p><strong>以為算得出數字就代表走得到</strong>：距離向量只看鄰居報的數字，不知道那條路是否繞回自己。第 (2) 小題的 4 和 6 都對應不到真正存在的路徑。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.internet.routing-2"></div>
+</article></div></div>
 </details>
 <details class="topic reading" id="net.link.access" data-topic-id="net.link.access" data-unit="net.link">
   <summary>
@@ -1481,34 +1761,315 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
     </span>
     <span class="topic-stats"><span class="topic-detail">資料鏈結層 · 配分占比 9%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="40%">40%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>很多台裝置共用同一條線路或同一個無線頻道時，兩台同時送，訊號會疊在一起，誰的都收不到，這叫碰撞。媒體存取控制要回答的問題是：現在輪到誰送？</p>
+<p>開會是一樣的事。可以排好每人輪流講幾分鐘，也可以想講就講、撞到再重來。有線的乙太網路像面對面開會：先聽有沒有人在講，沒人才開口，一發現和別人同時開口就馬上停。無線網路像各自戴著耳罩講話：自己一出聲就聽不到別人，坐太遠的人也聽不到彼此，所以改成先舉手，主席說可以才講，講完等對方說「收到」。</p></div></aside><details class="card-terms" open><summary>名詞解釋（10）</summary><dl class="markdown"><div><dt>媒體存取控制（medium access control，MAC）</dt><dd>決定共用線路或頻道上誰可以送的規則</dd></div><div><dt>碰撞（collision）</dt><dd>兩個以上的訊框同時在同一個頻道上，互相蓋掉</dd></div><div><dt>載波偵測多重存取（carrier sense multiple access，CSMA）</dt><dd>送之前先聽頻道，有人在送就等</dd></div><div><dt>碰撞偵測（collision detection，CD）</dt><dd>邊送邊聽，發現碰撞就立刻停止</dd></div><div><dt>碰撞避免（collision avoidance，CA）</dt><dd>偵測不到碰撞，改成盡量不要撞：多等一段隨機時間，並靠確認訊框知道有沒有送到</dd></div><div><dt>隱藏節點（hidden terminal）</dt><dd>兩台裝置彼此聽不到，卻都能送到同一個接收者，在接收者那裡碰撞</dd></div><div><dt>暴露節點（exposed terminal）</dt><dd>聽得到別人在送就不敢送，其實自己送給別的對象不會干擾</dd></div><div><dt>RTS、CTS（request to send, clear to send）</dt><dd>送資料前先問「我可以送嗎」，接收者回「可以」的兩種短訊框</dd></div><div><dt>網路配置向量（network allocation vector，NAV）</dt><dd>裝置心裡的倒數計時器，記著頻道還會被別人占用多久</dd></div><div><dt>SIFS、DIFS（short／distributed interframe space）</dt><dd>兩種訊框之間的等待時間，前者短、後者長</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.link.access-concept-tab" role="tab" aria-selected="true" aria-controls="net.link.access-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.link.access-quick-tab" role="tab" aria-selected="false" aria-controls="net.link.access-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.link.access-history-tab" role="tab" aria-selected="false" aria-controls="net.link.access-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.link.access-practice-tab" role="tab" aria-selected="false" aria-controls="net.link.access-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.link.access-concept" role="tabpanel" aria-labelledby="net.link.access-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<ul>
+<li><p><strong>收錄卷裡只有北科考過這個考點</strong>：都是簡答或小計算，問法集中在無線區域網路用哪種方法、為什麼、NAV 怎麼運作，以及 RTS/CTS 一次傳送要花多少時間。</p></li>
+<li><p><strong>媒體存取控制的目的</strong>：區域網路裡大家共用一個廣播頻道，需要一套規則協調誰可以送，減少碰撞，並在碰撞後恢復，讓頻道被有效而公平地使用。</p></li>
+<li><p><strong>三大類做法（Kurose &amp; Ross 第 6 章）</strong>：(1) 通道分割：分時（TDMA）每人固定輪到一段時間，分頻（FDMA）每人固定一段頻率，沒資料要送時那一份就空著。(2) 隨機存取：想送就送，撞了再重送，例如 ALOHA、CSMA。(3) 輪流：由主控者點名（polling）或傳遞權杖（token passing）。</p></li>
+<li><p><strong>ALOHA 與時槽 ALOHA</strong>：純 ALOHA 有資料就立刻送。時槽 ALOHA（slotted ALOHA）規定只能在每個時槽的開頭送，會互撞的時間範圍少一半，最高效率也就多一倍。</p></li>
+<li><p><strong>CSMA 為什麼還是會撞</strong>：訊號傳到對方需要時間。A 開始送，訊號還沒到 B，B 聽起來頻道是空的，也開始送。網路範圍越大，傳播延遲越長，這段「聽不出來」的時間越長，碰撞越多，效率越低。</p></li>
+<li><p><strong>CSMA/CD（共用線路的傳統乙太網路，IEEE 802.3）</strong>：邊送邊聽，發現碰撞立刻停，送出干擾訊號，再隨機等一段時間重試。第 $n$ 次碰撞後從 $0$ 到 $2^n-1$ 裡隨機挑一個數來等（$n$ 超過 10 就當 10 算，撞到第 16 次就放棄），叫二進位指數退避（binary exponential backoff）。</p></li>
+<li><p><strong>無線為什麼用 CSMA/CA（Kurose &amp; Ross 第 7 章）</strong>：一是自己發出的訊號比收到的強很多，邊送邊聽很難做到；二是有隱藏節點和訊號衰減，就算能聽，也聽不到所有會撞的對象。所以 IEEE 802.11 改用 CSMA/CA：頻道空閒滿 DIFS 才送；頻道忙就先挑一個隨機退避值，等頻道空閒滿 DIFS 才倒數，數到 0 再送。</p></li>
+<li><p><strong>802.11 的 ACK</strong>：送的人自己不知道有沒有撞，所以接收者收到正確的訊框後，等 SIFS 就回確認訊框（ACK）。沒收到 ACK 就當作失敗，重送。SIFS 比 DIFS 短，ACK 和 CTS 才能搶在別人的新資料之前送出。</p></li>
+<li><p><strong>RTS/CTS 與 NAV</strong>：A 先送 RTS，基地台回 CTS。聽不到 A 的 B 聽得到基地台的 CTS。RTS 和 CTS 的標頭裡都寫著這次交換還要占用頻道多久，聽到的其他裝置就把 NAV 設成那麼長，數完之前不送。這叫虛擬載波偵測（virtual carrier sensing），靠它解決隱藏節點。RTS、CTS 很短，就算撞到，損失也小。</p></li>
+<li><p><strong>其他無線技術的標準</strong>：Wi-Fi 是 IEEE 802.11，藍牙（Bluetooth）是 IEEE 802.15.1，ZigBee 是 IEEE 802.15.4。後兩者距離短、耗電低。</p></li>
+<li><p><strong>行動網路世代</strong>：收錄卷沒有考過。只要認得 2G 以語音為主、3G 上網明顯變快、4G（LTE）整個改成用 IP 封包傳送、5G 更快且延遲更低。</p></li>
+</ul>
+<figure class="concept-figure"><h5>RTS/CTS：讓聽不到彼此的人也知道要讓路</h5><svg class="concept-svg" viewBox="0 0 380 236" role="img" aria-label="A 先送 RTS 給基地台，基地台回 CTS，附近的 B 也聽到 CTS 而保持安靜，接著 A 送資料，基地台回 ACK。"><defs><marker id="arr-rts" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs><line class="seq-life" x1="55.0" y1="28" x2="55.0" y2="230"/><rect class="seq-actor" x="7.0" y="4" width="96" height="24" rx="5"/><text class="seq-name" x="55.0" y="20" text-anchor="middle">A</text><line class="seq-life" x1="190.0" y1="28" x2="190.0" y2="230"/><rect class="seq-actor" x="142.0" y="4" width="96" height="24" rx="5"/><text class="seq-name" x="190.0" y="20" text-anchor="middle">基地台</text><line class="seq-life" x1="325.0" y1="28" x2="325.0" y2="230"/><rect class="seq-actor" x="277.0" y="4" width="96" height="24" rx="5"/><text class="seq-name" x="325.0" y="20" text-anchor="middle">B（A 聽不到）</text><line class="seq-line " x1="59.0" y1="62" x2="186.0" y2="62" marker-end="url(#arr-rts)"/><text class="seq-text" x="122.5" y="56" text-anchor="middle">RTS：我要送</text><line class="seq-line good" x1="186.0" y1="96" x2="59.0" y2="96" marker-end="url(#arr-rts)"/><text class="seq-text" x="122.5" y="90" text-anchor="middle">CTS：可以送</text><line class="seq-line good" x1="194.0" y1="130" x2="321.0" y2="130" marker-end="url(#arr-rts)"/><text class="seq-text" x="257.5" y="124" text-anchor="middle">同一個 CTS</text><line class="seq-line " x1="59.0" y1="164" x2="186.0" y2="164" marker-end="url(#arr-rts)"/><text class="seq-text" x="122.5" y="158" text-anchor="middle">資料</text><line class="seq-line good" x1="186.0" y1="198" x2="59.0" y2="198" marker-end="url(#arr-rts)"/><text class="seq-text" x="122.5" y="192" text-anchor="middle">ACK</text></svg><table class="concept-grid"><thead><tr><th scope="col">時間順序</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><th scope="row">A</th><td>DIFS</td><td>RTS</td><td>—</td><td>—</td><td>SIFS</td><td>資料</td><td>—</td><td>—</td></tr><tr><th scope="row">基地台</th><td>—</td><td>—</td><td>SIFS</td><td>CTS</td><td>—</td><td>—</td><td>SIFS</td><td>ACK</td></tr><tr><th scope="row">B</th><td>—</td><td>—</td><td>—</td><td>聽到</td><td><strong class="trace-hold">NAV</strong></td><td><strong class="trace-hold">NAV</strong></td><td><strong class="trace-hold">NAV</strong></td><td><strong class="trace-hold">NAV</strong></td></tr></tbody></table><figcaption>B 聽不到 A，但聽得到基地台的 CTS。CTS 裡寫著還要占用多久，B 就把 NAV 這個倒數計時器設成那麼長，數完之前不送。表格只表示先後，格子寬度不代表時間長短。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>最高效率：時槽 ALOHA 是 $1/e\approx 0.37$；純 ALOHA 是 $1/(2e)\approx 0.18$。</p></li>
+<li><p>CSMA/CD 效率的近似式：$\dfrac{1}{1+5\,d_{\text{prop}}/d_{\text{trans}}}$，$d_{\text{prop}}$ 是最遠兩台之間的傳播延遲，$d_{\text{trans}}$ 是送一個最大訊框的時間。範圍變大，$d_{\text{prop}}$ 變大，效率下降。</p></li>
+<li><p>使用 RTS/CTS、頻道空閒、不計傳播延遲時，一次傳送的總時間：</p></li>
+</ul>
+<p>$$T=\text{DIFS}+T_{\text{RTS}}+\text{SIFS}+T_{\text{CTS}}+\text{SIFS}+T_{\text{資料}}+\text{SIFS}+T_{\text{ACK}}$$</p>
+<p>共 1 個 DIFS、3 個 SIFS；每個訊框的時間是「位元數 ÷ 速率」，位元組要先乘 8。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">項目</th><th scope="col">CSMA/CD</th><th scope="col">CSMA/CA</th></tr></thead><tbody><tr><td>用在哪</td><td>共用線路的有線乙太網路（802.3）；現在的全雙工交換式不用</td><td>無線區域網路（802.11）</td></tr><tr><td>碰撞時</td><td>邊送邊聽，發現就停</td><td>送的時候聽不到，整個訊框送完</td></tr><tr><td>怎麼知道失敗</td><td>自己偵測到碰撞</td><td>沒收到 ACK</td></tr><tr><td>鏈結層 ACK</td><td>沒有</td><td>有</td></tr><tr><td>額外機制</td><td>干擾訊號、指數退避</td><td>DIFS、隨機退避、RTS/CTS、NAV</td></tr></tbody></table></div></div><div class="markdown topic-panel lazy-math" id="net.link.access-quick" role="tabpanel" aria-labelledby="net.link.access-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>無線區域網路用哪種媒體存取方法</strong>　CSMA/CA，再補一句：有 ACK，可選用 RTS/CTS。</p></li>
+<li><p><strong>為什麼不用 CSMA/CD</strong>　寫兩點：邊送邊收難以偵測碰撞；隱藏節點與訊號衰減讓它聽不到所有碰撞。</p></li>
+<li><p><strong>說明 NAV 怎麼運作</strong>　訊框標頭有占用時間欄位；其他裝置聽到 RTS、CTS 或資料訊框，就把 NAV 設成該時間並倒數（已有更長的 NAV 就不縮短），歸零前視為頻道忙碌，不送。</p></li>
+<li><p><strong>計算 RTS/CTS 一次傳送的時間</strong>　照 DIFS、RTS、SIFS、CTS、SIFS、資料、SIFS、ACK 的順序列式；注意資料訊框要加上標頭的長度。</p></li>
+<li><p><strong>媒體存取控制的目的</strong>　協調多台裝置共用一個廣播頻道，避免並處理碰撞。</p></li>
+<li><p><strong>範圍變大為什麼 CSMA 變差</strong>　傳播延遲變長，聽到別人已經開始送的時間變晚，碰撞機率上升。</p></li>
+<li><p><strong>藍牙與 ZigBee 依據的標準</strong>　IEEE 802.15.1、IEEE 802.15.4。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>MAC 有兩個意思</strong>：這張卡的 MAC 是媒體存取控制；資安裡的 MAC 是訊息鑑別碼（message authentication code）。MAC 位址的 MAC 是前者。</p></li>
+<li><p><strong>隱藏節點與暴露節點</strong>：前者是「該等卻沒等」，造成碰撞；後者是「不必等卻等了」，浪費頻道。RTS/CTS 主要解決前者。</p></li>
+<li><p><strong>SIFS 與 DIFS</strong>：SIFS 短，用在同一次交換裡的回應（CTS、資料、ACK 之前）；DIFS 長，用在要開始一次新的傳送之前。</p></li>
+<li><p><strong>實體載波偵測與 NAV</strong>：前者是真的去聽頻道有沒有訊號；後者是照別人訊框裡寫的時間倒數。兩者都說空閒，才算空閒。</p></li>
+<li><p><strong>通道分割與隨機存取</strong>：前者不會碰撞，但人少時浪費；後者人少時很有效率，人多時碰撞變多。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.link.access-history" role="tabpanel" aria-labelledby="net.link.access-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.link.access-practice" role="tabpanel" aria-labelledby="net.link.access-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.link.access-1" data-solution-id="net.link.access-1">
+  <h4>媒體存取與無線網路（CSMA、Wi-Fi、藍牙、Zigbee）</h4>
+  <p class="provenance">北科 112 學年 · 題號 9 · 10 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3870/112CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>一台 IEEE 802.11 無線區域網路的工作站，設定成每次傳送前都先用 RTS/CTS 預約頻道。不帶資料的訊框（RTS、CTS、ACK 都是這種）長 30 位元組；帶資料的訊框長度是資料長度再加 30 位元組。傳輸速率為 6 Mbps，短訊框間隔（SIFS）為 16 微秒，分散式訊框間隔（DIFS）為 34 微秒。</p>
+<p>現在這台工作站要送 1200 位元組的資料給基地台，此時其他工作站都沒有在送，頻道已經空閒。假設傳播延遲和實體層前導碼都忽略、沒有位元錯誤，而且頻道空閒滿一個 DIFS 就直接送出，不必再隨機退避。</p>
+<ul>
+<li><p>(1) 說明 RTS、CTS、ACK、SIFS、DIFS 各是什麼。</p></li>
+<li><p>(2) 從工作站開始等待 DIFS 算起，到收完 ACK 為止，總共需要多少微秒？</p></li>
+<li><p>(3) 訊框裡的占用時間欄位，寫的是「這個訊框送完之後，頻道還要被占用多久」。旁邊一台聽得到雙方的工作站，聽到 RTS 與聽到 CTS 時，網路配置向量（network allocation vector，NAV）各應設成多少微秒？</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 名詞</h5>
+<ul>
+<li><p><strong>RTS（request to send）</strong>：傳送者送給接收者的短訊框，表示「我想送資料，請替我保留頻道」。</p></li>
+<li><p><strong>CTS（clear to send）</strong>：接收者的回覆，表示「可以送」。接收者附近的裝置都聽得到，就算它們聽不到傳送者，也知道要讓路，藉此處理隱藏節點（hidden terminal）。</p></li>
+<li><p><strong>ACK（acknowledgment）</strong>：接收者正確收到資料訊框後回的確認訊框。無線網路的傳送者無法偵測碰撞，沒收到 ACK 就重送。</p></li>
+<li><p><strong>SIFS（short interframe space）</strong>：同一次交換裡，收到一個訊框到送出回應之間的短間隔，用在 CTS、資料、ACK 之前。</p></li>
+<li><p><strong>DIFS（distributed interframe space）</strong>：要開始一次新的傳送前，頻道必須連續空閒的時間。它比 SIFS 長，所以進行到一半的交換不會被別人插隊。</p></li>
+</ul>
+<h5>2. 總時間</h5>
+<p>先算每種訊框的傳送時間（位元組乘 8 換成位元，再除以速率）：</p>
+<p>$$T_{\text{控制}}=\frac{30\times 8}{6\times10^{6}}\ \text{秒}=\frac{240}{6}\ \text{微秒}=40\ \text{微秒}$$</p>
+<p>$$T_{\text{資料}}=\frac{(1200+30)\times 8}{6\times10^{6}}\ \text{秒}=\frac{9840}{6}\ \text{微秒}=1640\ \text{微秒}$$</p>
+<p>依發生順序排列：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">順序</th><th scope="col">誰在做</th><th scope="col">事件</th><th scope="col">時間（微秒）</th><th scope="col">累計（微秒）</th></tr></thead><tbody><tr><td>1</td><td>工作站</td><td>等 DIFS</td><td>34</td><td>34</td></tr><tr><td>2</td><td>工作站</td><td>送 RTS</td><td>40</td><td>74</td></tr><tr><td>3</td><td>基地台</td><td>等 SIFS</td><td>16</td><td>90</td></tr><tr><td>4</td><td>基地台</td><td>送 CTS</td><td>40</td><td>130</td></tr><tr><td>5</td><td>工作站</td><td>等 SIFS</td><td>16</td><td>146</td></tr><tr><td>6</td><td>工作站</td><td>送資料訊框</td><td>1640</td><td>1786</td></tr><tr><td>7</td><td>基地台</td><td>等 SIFS</td><td>16</td><td>1802</td></tr><tr><td>8</td><td>基地台</td><td>送 ACK</td><td>40</td><td>1842</td></tr></tbody></table></div>
+<p>$$T=\text{DIFS}+3\times\text{SIFS}+3\times T_{\text{控制}}+T_{\text{資料}}=34+48+120+1640=1842\ \text{微秒}$$</p>
+<h5>3. NAV</h5>
+<p>NAV 要涵蓋該訊框送完之後剩下的所有事件。</p>
+<ul>
+<li><p>聽到 RTS：之後還有 SIFS、CTS、SIFS、資料、SIFS、ACK，</p></li>
+</ul>
+<p>$$3\times16+40+1640+40=1768\ \text{微秒}$$</p>
+<ul>
+<li><p>聽到 CTS：之後還有 SIFS、資料、SIFS、ACK，</p></li>
+</ul>
+<p>$$2\times16+1640+40=1712\ \text{微秒}$$</p>
+<p>驗算：RTS 在第 74 微秒送完，$74+1768=1842$；CTS 在第 130 微秒送完，$130+1712=1842$。兩者都在 ACK 結束時歸零。</p><h4>答案</h4><ul>
+<li><p>(1) RTS 是請求傳送、CTS 是允許傳送、ACK 是確認收到；SIFS 是同一次交換內回應前的短間隔，DIFS 是開始新傳送前頻道須空閒的較長間隔。</p></li>
+<li><p>(2) $34+3\times16+3\times40+1640=1842$ 微秒。</p></li>
+<li><p>(3) 聽到 RTS 設成 1768 微秒，聽到 CTS 設成 1712 微秒。</p></li>
+</ul><h4>常見錯誤</h4><ul>
+<li><p><strong>資料訊框忘了加上 30 位元組</strong>：只算 1200 位元組會得到 1600 微秒，總時間少 40 微秒。題目說的 30 位元組是不帶資料時的長度，帶資料時仍然要有這一段。</p></li>
+<li><p><strong>位元組沒有換成位元</strong>：$30/6$ 不是答案，要先乘 8。</p></li>
+<li><p><strong>SIFS 的個數算錯</strong>：CTS、資料、ACK 之前各一個，共 3 個；DIFS 只有開頭 1 個。</p></li>
+<li><p><strong>把四個訊框都當成一樣長</strong>：RTS、CTS、ACK 是短訊框，只有資料訊框要另外算。</p></li>
+<li><p><strong>NAV 把正在聽的那個訊框也算進去</strong>：占用時間是從該訊框結束後起算，聽到 CTS 時 RTS 與第一個 SIFS 已經過去，所以比聽到 RTS 時少 $16+40=56$ 微秒。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.link.access-1"></div>
+</article></div></div>
 </details>
 <details class="topic reading" id="net.internet.config" data-topic-id="net.internet.config" data-unit="net.internet">
   <summary>
-    <span class="topic-heading"><span class="topic-name">主機位址配置與轉換（DHCP、NAT）</span>
+    <span class="topic-heading"><span class="topic-name">主機位址配置與轉換（DHCP、NAT）</span><span class="priority-last">比重不高，最後再讀</span>
       <span class="topic-score">出現率 <strong data-rate="0.2222">22%</strong> · <span class="selected-hits">所選學校命中 4/18</span></span>
     </span>
     <span class="topic-stats"><span class="topic-detail">網路層 · 配分占比 5%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="1" title="14%">14%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="2" title="30%">30%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>手機連上咖啡店的無線網路，自己不必設定就能上網，背後有兩件事。第一，店裡的路由器自動發一個位址給它，例如 <code>192.168.1.10</code>，這是 DHCP。第二，這種位址只能在店內用，封包出門時路由器把來源改成店家唯一的對外位址，回來再改回去，這是 NAT。</p></div></aside><details class="card-terms" open><summary>名詞解釋（8）</summary><dl class="markdown"><div><dt>動態主機設定協定（DHCP）</dt><dd>主機連上網路時，自動取得 IP 位址等設定</dd></div><div><dt>租期（lease time）</dt><dd>位址可以用多久；到期前要續租，否則收回</dd></div><div><dt>預設閘道（default gateway）</dt><dd>通往外部網路的那台路由器</dd></div><div><dt>私有位址（private address）</dt><dd>只能在內部網路用，網際網路上不轉送</dd></div><div><dt>網路位址轉換（NAT）</dt><dd>路由器改寫封包的 IP 位址</dd></div><div><dt>網路位址與埠轉換（NAPT，也叫 PAT）</dt><dd>連埠號一起改，讓多台主機共用一個公有位址</dd></div><div><dt>轉換表（NAT translation table）</dt><dd>記錄「內部位址:埠」對應「對外位址:埠」</dd></div><div><dt>網際網路控制訊息協定（ICMP）</dt><dd>主機和路由器用來回報錯誤、測試連線的協定</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.internet.config-concept-tab" role="tab" aria-selected="true" aria-controls="net.internet.config-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.internet.config-quick-tab" role="tab" aria-selected="false" aria-controls="net.internet.config-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.internet.config-history-tab" role="tab" aria-selected="false" aria-controls="net.internet.config-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.internet.config-practice-tab" role="tab" aria-selected="false" aria-controls="net.internet.config-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.internet.config-concept" role="tabpanel" aria-labelledby="net.internet.config-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<p>出處：Kurose &amp; Ross 第 4 章（DHCP、NAT）、第 5 章（ICMP）。</p>
+<ul>
+<li><p><strong>DHCP 四步</strong>：Discover、Offer、Request、ACK。主機一開始沒有位址，也不知道伺服器在哪，所以 Discover 用廣播，來源位址填 <code>0.0.0.0</code>。Request 也用廣播，讓其他提出 Offer 的伺服器知道沒被選上。DHCP 走 UDP，伺服器埠 67、用戶端埠 68。</p></li>
+<li><p><strong>拿到的設定</strong>：IP 位址、子網路遮罩、預設閘道、DNS 伺服器位址、租期。</p></li>
+<li><p><strong>租期</strong>：通常過一半就向原伺服器續租；到期沒續成，就得停用這個位址。</p></li>
+<li><p><strong>NAPT</strong>：封包出去時，路由器把來源位址和埠換成自己的公有位址和一個沒用過的埠，並記進轉換表；回來的封包依目的埠查表，換回內部位址和埠。</p></li>
+<li><p><strong>ICMP</strong>：<code>ping</code> 送回聲請求（Echo Request），等對方送回聲回覆（Echo Reply）。<code>traceroute</code> 把封包的存活時間（TTL）從 1 逐次加 1，讓沿路每台路由器依序回報逾時（Time Exceeded）。</p></li>
+</ul>
+<figure class="concept-figure"><h5>DHCP 四步：D、O、R、A</h5><svg class="concept-svg" viewBox="0 0 380 202" role="img" aria-label="用戶端廣播 Discover，伺服器回 Offer，用戶端廣播 Request，伺服器回 ACK。"><defs><marker id="arr-dhcp" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs><line class="seq-life" x1="55.0" y1="28" x2="55.0" y2="196"/><rect class="seq-actor" x="7.0" y="4" width="96" height="24" rx="5"/><text class="seq-name" x="55.0" y="20" text-anchor="middle">新來的主機</text><line class="seq-life" x1="325.0" y1="28" x2="325.0" y2="196"/><rect class="seq-actor" x="277.0" y="4" width="96" height="24" rx="5"/><text class="seq-name" x="325.0" y="20" text-anchor="middle">DHCP 伺服器</text><line class="seq-line " x1="59.0" y1="62" x2="321.0" y2="62" marker-end="url(#arr-dhcp)"/><text class="seq-text" x="190.0" y="56" text-anchor="middle">Discover（廣播）：有人能給我位址嗎？</text><line class="seq-line good" x1="321.0" y1="96" x2="59.0" y2="96" marker-end="url(#arr-dhcp)"/><text class="seq-text" x="190.0" y="90" text-anchor="middle">Offer：這個位址給你用</text><line class="seq-line " x1="59.0" y1="130" x2="321.0" y2="130" marker-end="url(#arr-dhcp)"/><text class="seq-text" x="190.0" y="124" text-anchor="middle">Request（廣播）：我要用這一個</text><line class="seq-line good" x1="321.0" y1="164" x2="59.0" y2="164" marker-end="url(#arr-dhcp)"/><text class="seq-text" x="190.0" y="158" text-anchor="middle">ACK：確認位址和租期</text></svg><figcaption>主機一開始沒有 IP 位址，也不知道伺服器在哪，所以先用廣播問。除了 IP 位址，通常還會拿到子網路遮罩、預設閘道和 DNS 伺服器。</figcaption></figure><figure class="concept-figure"><h5>NAT：兩台電腦共用一個公有 IP</h5><table class="concept-grid"><thead><tr><th scope="col">內部位址:埠</th><th scope="col">換成對外的位址:埠</th></tr></thead><tbody><tr><th scope="row">192.168.1.10:5000</th><td>203.0.113.5:40001</td></tr><tr><th scope="row">192.168.1.11:5000</th><td>203.0.113.5:40002</td></tr></tbody></table><figcaption>兩台電腦剛好用同一個來源埠，路由器就換成不同的對外埠，回來的封包才分得清要給誰。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>私有位址三段：<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>（172.16 到 172.31）、<code>192.168.0.0/16</code>。</p></li>
+<li><p>轉換表範例，公有位址 <code>203.0.113.5</code>：</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">內部位址:埠</th><th scope="col">對外位址:埠</th></tr></thead><tbody><tr><td><code>192.168.1.10:5000</code></td><td><code>203.0.113.5:40001</code></td></tr><tr><td><code>192.168.1.11:5000</code></td><td><code>203.0.113.5:40002</code></td></tr></tbody></table></div>
+<ul>
+<li><p>埠號 16 位元，所以一個公有位址理論上可同時撐約六萬多條連線。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.internet.config-quick" role="tabpanel" aria-labelledby="net.internet.config-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>DHCP 的主要功能</strong>　自動分配 IP 位址，並給遮罩、預設閘道、DNS 伺服器；位址有租期，可回收再用。</p></li>
+<li><p><strong>只有一個公有位址，多台裝置要同時上網，路由器要有什麼</strong>　共用公有位址靠 NAT（NAPT）；要自動發私有位址，再加 DHCP。</p></li>
+<li><p><strong>填轉換表或改寫後的封包</strong>　出去改來源，回來改目的；兩台主機來源埠相同時，對外埠必須不同。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>DHCP、DNS、ARP、NAT</strong>：發位址；名稱查 IP 位址；IP 位址查 MAC 位址；改寫 IP 位址和埠。「NAT 把 IP 位址換成硬體位址」是錯的。</p></li>
+<li><p><strong>DHCP 的廣播與單播</strong>：Discover 和 Request 是廣播；續租時已有位址，直接對伺服器單播。</p></li>
+<li><p><strong>NAT 改的是哪一層</strong>：基本的 NAT 只改 IP 位址；多台共用一個公有位址的 NAPT 連傳輸層的埠號也改，所以檢查和也要重算。</p></li>
+<li><p><strong>私有位址能不能上網</strong>：不能直接上，要先經 NAT 換成公有位址。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.internet.config-history" role="tabpanel" aria-labelledby="net.internet.config-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.internet.config-practice" role="tabpanel" aria-labelledby="net.internet.config-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.internet.config-1" data-solution-id="net.internet.config-1">
+  <h4>主機位址配置與轉換（DHCP、NAT）</h4>
+  <p class="provenance">北科 110 學年 · 題號 一(5) · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3433/110CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>一間民宿在交誼廳放了一台無線路由器，讓房客免費上網。網際網路服務供應商（Internet Service Provider，ISP）只配給這台路由器一個第四版網際網路協定（IPv4）位址 <code>203.0.113.25</code>。房客的手機和筆電一連上無線網路，就要能自動拿到臨時的 IPv4 位址，而且好幾台裝置要能同時上網。請寫出這台路由器必須具備的兩項網路協定或功能，並各用一兩句話說明它做了什麼。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>題目有兩個需求，各對應一項功能（Kurose &amp; Ross《Computer Networking: A Top-Down Approach》第 4 章）。</p>
+<h5>1. 裝置自動拿到臨時位址：動態主機設定協定（Dynamic Host Configuration Protocol，DHCP）</h5>
+<p>路由器內建 DHCP 伺服器。裝置剛連上時沒有位址，經過四個訊息取得設定：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">步驟</th><th scope="col">方向</th><th scope="col">內容</th></tr></thead><tbody><tr><td>Discover</td><td>裝置 → 廣播</td><td>有沒有伺服器能給我位址？</td></tr><tr><td>Offer</td><td>伺服器 → 裝置</td><td>這個位址可以給你用</td></tr><tr><td>Request</td><td>裝置 → 廣播</td><td>我要用這一個</td></tr><tr><td>ACK</td><td>伺服器 → 裝置</td><td>確認，租期開始</td></tr></tbody></table></div>
+<p>裝置拿到的不只是 IP 位址，還有子網路遮罩、預設閘道（default gateway，就是這台路由器）和網域名稱系統（Domain Name System，DNS）伺服器的位址。位址有租期（lease time），房客離開後位址會被收回，再發給下一位，所以稱為臨時位址。</p>
+<p>因為公有位址只有一個，DHCP 發出去的是私有位址（private address），例如 <code>192.168.1.0/24</code> 這一段。私有位址在網際網路上不會被轉送，所以還需要第二項功能。</p>
+<h5>2. 多台裝置共用一個公有位址：網路位址轉換（Network Address Translation，NAT）</h5>
+<p>實際用的是連埠號一起改的做法，稱為網路位址與埠轉換（Network Address and Port Translation，NAPT）。</p>
+<ul>
+<li><p>封包往外送時，路由器把來源位址和來源埠改成 <code>203.0.113.25</code> 和一個沒用過的埠，並把對應關係記在轉換表裡。</p></li>
+<li><p>回應的封包回來時，路由器用目的埠查轉換表，把目的位址和埠改回原來那台裝置的。</p></li>
+</ul>
+<p>舉例，兩台裝置剛好都用來源埠 5000：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">內部位址:埠</th><th scope="col">對外位址:埠</th></tr></thead><tbody><tr><td><code>192.168.1.10:5000</code></td><td><code>203.0.113.25:40001</code></td></tr><tr><td><code>192.168.1.11:5000</code></td><td><code>203.0.113.25:40002</code></td></tr></tbody></table></div>
+<p>外面的伺服器只看得到 <code>203.0.113.25</code>，靠不同的對外埠，路由器才分得清回來的封包要給誰。</p><h4>答案</h4><ol start="1">
+<li><p><strong>DHCP</strong>：自動發給每台裝置一個有租期的（私有）IPv4 位址，連同子網路遮罩、預設閘道與 DNS 伺服器位址。</p></li>
+<li><p><strong>NAT（NAPT）</strong>：改寫封包的 IP 位址與埠號，讓所有裝置共用 <code>203.0.113.25</code> 這一個公有位址同時上網。</p></li>
+</ol><h4>常見錯誤</h4><ul>
+<li><p><strong>答成 DNS 或 ARP</strong>：DNS 把網域名稱查成 IP 位址，位址解析協定（Address Resolution Protocol，ARP）把 IP 位址查成媒體存取控制（Media Access Control，MAC）位址，也就是網路卡的硬體位址。兩者上網時都會用到，但都不負責「發位址」或「共用一個公有位址」。</p></li>
+<li><p><strong>只寫 NAT，沒提到埠號</strong>：如果只換位址、不換埠，一個公有位址同一時間只能對應一台內部裝置，做不到「同時上網」。寫出 NAPT 或說明「連埠號一起轉換」才完整。</p></li>
+<li><p><strong>以為 DHCP 發的是公有位址</strong>：ISP 只給一個公有位址，已經被路由器對外的介面用掉了，房客拿到的只能是私有位址。</p></li>
+<li><p><strong>把無線網路的加密或認證當成答案</strong>：那是能不能連上基地台的問題，和取得位址、共用位址無關。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.internet.config-1"></div>
+</article></div></div>
 </details>
 <details class="topic reading" id="net.basic.switching" data-topic-id="net.basic.switching" data-unit="net.basic">
   <summary>
-    <span class="topic-heading"><span class="topic-name">電路交換與封包交換</span>
+    <span class="topic-heading"><span class="topic-name">電路交換與封包交換</span><span class="priority-last">比重不高，最後再讀</span>
       <span class="topic-score">出現率 <strong data-rate="0.1111">11%</strong> · <span class="selected-hits">所選學校命中 2/18</span></span>
     </span>
     <span class="topic-stats"><span class="topic-detail">網路基礎 · 配分占比 4%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="20%">20%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>電路交換像包車：出發前先訂好整條路，路上不必等，但座位空著也算你的。封包交換像搭公車：資料切成一包一包，線路有空就送，人多就排隊。</p>
+<p>封包交換的節點要收完整包才往下送。一個 1000 位元的封包走三段每秒一百萬位元的線路，每段花 1 毫秒，共 3 毫秒到；緊跟在後的第二個封包 4 毫秒到。</p></div></aside><details class="card-terms" open><summary>名詞解釋（7）</summary><dl class="markdown"><div><dt>電路交換（circuit switching）</dt><dd>通訊前先建立連線，沿路保留專用頻寬</dd></div><div><dt>封包交換（packet switching）</dt><dd>資料切成封包各自送，線路共用、不事先保留</dd></div><div><dt>儲存轉送（store-and-forward，也叫儲存並轉送）</dt><dd>節點收完整個封包，才送往下一段</dd></div><div><dt>排隊延遲（queueing delay）</dt><dd>封包在節點等前面的封包送完的時間</dd></div><div><dt>統計多工（statistical multiplexing）</dt><dd>誰有資料誰用線路，不固定分配</dd></div><div><dt>分頻、分時多工（FDM、TDM）</dt><dd>電路交換分頻寬的方法：各占一段頻率，或輪流用固定時槽</dd></div><div><dt>虛擬電路（virtual circuit）</dt><dd>先選定路徑再送封包，仍可能排隊</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.basic.switching-concept-tab" role="tab" aria-selected="true" aria-controls="net.basic.switching-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.basic.switching-quick-tab" role="tab" aria-selected="false" aria-controls="net.basic.switching-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.basic.switching-history-tab" role="tab" aria-selected="false" aria-controls="net.basic.switching-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.basic.switching-practice-tab" role="tab" aria-selected="false" aria-controls="net.basic.switching-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.basic.switching-concept" role="tabpanel" aria-labelledby="net.basic.switching-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<p>出處：Kurose &amp; Ross 第 1 章〈The Network Core〉。</p>
+<ul>
+<li><p><strong>電路交換</strong>分三階段：建立連線、傳資料、拆除連線。頻寬有保留，速率固定，節點不排隊；沒資料時頻寬也閒著。</p></li>
+<li><p><strong>封包交換</strong>（網際網路的做法）不建立連線、不保留頻寬。每個封包各自查表，路徑可以隨路由表改變。輸出線路正忙就排隊，佇列滿了會丟封包，所以延遲和頻寬都沒有保證。</p></li>
+<li><p><strong>儲存轉送</strong>：封包每過一段就要重新花一次 $L/R$（$L$ 是封包位元數，$R$ 是線路速率）。</p></li>
+<li><p><strong>統計多工</strong>：線路 1 Mbps，每人上線時用 100 kbps，但只有一成時間在送。電路交換只能收 10 人。封包交換收 35 人時，同時超過 10 人在送的機率約萬分之四，幾乎和專線一樣好。</p></li>
+</ul>
+<figure class="concept-figure"><h5>封包交換：收完整包，才往下一段送</h5><table class="concept-grid"><thead><tr><th scope="col">毫秒</th><th scope="col">0–1</th><th scope="col">1–2</th><th scope="col">2–3</th><th scope="col">3–4</th></tr></thead><tbody><tr><th scope="row">封包 1</th><td>第 1 段</td><td>第 2 段</td><td>第 3 段</td><td>—</td></tr><tr><th scope="row">封包 2</th><td>—</td><td>第 1 段</td><td>第 2 段</td><td>第 3 段</td></tr></tbody></table><figcaption>每個封包 1000 位元，三段線路都是 1 Mbps，每段要 1 毫秒，忽略傳播和處理。第 1 個封包 3 毫秒到，第 2 個緊跟在後，4 毫秒到。電路交換則先建立連線、保留整條路的頻寬，之後不必在節點排隊，但沒資料時保留的頻寬也閒著。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>$P$ 個封包連續送過 $N$ 段線路，只計傳輸延遲：$(N+P-1)\,L/R$。導讀的例子是 $(3+2-1)\times 1=4$ 毫秒。</p></li>
+<li><p>電路交換傳檔時間＝建立連線時間＋檔案位元數÷電路速率。線路 1.536 Mbps 分成 24 個時槽，每條電路 64 kbps；傳 640,000 位元要 10 秒，再加建立時間。</p></li>
+</ul>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">比較項目</th><th scope="col">電路交換</th><th scope="col">封包交換</th></tr></thead><tbody><tr><td>建立與拆除連線</td><td>要</td><td>不用</td></tr><tr><td>保留頻寬</td><td>有</td><td>無</td></tr><tr><td>路徑可隨封包改變</td><td>否</td><td>可</td></tr><tr><td>節點可能排隊</td><td>否</td><td>是</td></tr><tr><td>資料時有時無時的線路利用率</td><td>低</td><td>高</td></tr></tbody></table></div></div><div class="markdown topic-panel lazy-math" id="net.basic.switching-quick" role="tabpanel" aria-labelledby="net.basic.switching-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>用 V／X 比較兩種交換</strong>　電路交換：建立連線 V、保留頻寬 V、動態選路 X、節點排隊 X；資料報式的封包交換四格相反。</p></li>
+<li><p><strong>網際網路能保證延遲或頻寬嗎</strong>　不能。封包交換不保留資源，壅塞時會排隊、會丟。</p></li>
+<li><p><strong>多段線路的儲存轉送時間</strong>　一個封包 $N\,L/R$，$P$ 個封包 $(N+P-1)\,L/R$；題目有給傳播延遲就每段再加。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>傳輸延遲與排隊延遲</strong>：前者是把封包推上線路的時間，每段都有；後者只在線路忙時出現。</p></li>
+<li><p><strong>FDM 與 TDM</strong>：兩者都是固定分配，沒用到就浪費；統計多工不固定分配。</p></li>
+<li><p><strong>虛擬電路與電路交換</strong>：虛擬電路只固定路徑，不一定保留頻寬，本質仍是封包交換。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.basic.switching-history" role="tabpanel" aria-labelledby="net.basic.switching-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.basic.switching-practice" role="tabpanel" aria-labelledby="net.basic.switching-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.basic.switching-1" data-solution-id="net.basic.switching-1">
+  <h4>電路交換與封包交換</h4>
+  <p class="provenance">北科 109 學年 · 題號 10(3) · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3434/109CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>網路核心有兩種搬資料的做法：電路交換（circuit switching，CS）與封包交換（packet switching，PS）。假設封包交換指網際網路採用的資料報（datagram）方式。請就下列四個面向，分別替兩種做法填上 V（有、會）或 X（沒有、不會）。</p>
+<ul>
+<li><p>(a) 傳資料之前要先建立連線，傳完要拆除連線。</p></li>
+<li><p>(b) 沿路替這次通訊保留頻寬。</p></li>
+<li><p>(c) 傳輸途中，路徑可以動態改選。</p></li>
+<li><p>(d) 資料在交換節點內可能要排隊等待。</p></li>
+</ul></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Kurose &amp; Ross《Computer Networking: A Top-Down Approach》第 1 章對網路核心的說明，兩種做法的差別來自同一件事：<strong>資源是事先保留，還是要用時才去搶</strong>。</p>
+<p><strong>電路交換</strong>（傳統電話網路的做法）</p>
+<ul>
+<li><p>(a) <strong>V</strong>。通話前先沿路一站一站建立電路，講完再拆除，共三個階段。</p></li>
+<li><p>(b) <strong>V</strong>。建立電路時，每一段線路都撥出固定的一份頻寬（分頻多工的一段頻率，或分時多工的一個時槽）給這次通訊專用，別人不能用。</p></li>
+<li><p>(c) <strong>X</strong>。路徑在建立連線時就定下來，通訊期間所有資料都走同一條路。</p></li>
+<li><p>(d) <strong>X</strong>。頻寬是專用的，資料到了節點直接往下送，不必等別人。代價是沒資料可送時，保留的頻寬也閒著。</p></li>
+</ul>
+<p><strong>封包交換</strong>（資料報方式）</p>
+<ul>
+<li><p>(a) <strong>X</strong>。不必先建立連線，有封包就直接送。</p></li>
+<li><p>(b) <strong>X</strong>。線路由所有封包共用，誰有資料誰用，這叫統計多工（statistical multiplexing）。</p></li>
+<li><p>(c) <strong>V</strong>。每個封包各自帶著目的位址，路由器逐一查表決定下一站。路由表若因線路故障或壅塞而改變，後面的封包就會走另一條路。</p></li>
+<li><p>(d) <strong>V</strong>。路由器採儲存轉送（store-and-forward），收完整個封包才往下送；輸出線路正忙時，封包先放進佇列等待，佇列滿了還會被丟棄。</p></li>
+</ul>
+<p>把結果整理成表：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">面向</th><th scope="col">電路交換</th><th scope="col">封包交換</th></tr></thead><tbody><tr><td>(a) 建立與拆除連線</td><td>V</td><td>X</td></tr><tr><td>(b) 保留頻寬</td><td>V</td><td>X</td></tr><tr><td>(c) 動態選擇路徑</td><td>X</td><td>V</td></tr><tr><td>(d) 節點內可能排隊</td><td>X</td><td>V</td></tr></tbody></table></div><h4>答案</h4><p>電路交換：(a) V、(b) V、(c) X、(d) X。</p>
+<p>封包交換：(a) X、(b) X、(c) V、(d) V。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>因為傳輸控制協定（Transmission Control Protocol，TCP）要先建立連線，就把封包交換的 (a) 填 V</strong>：TCP 的連線只存在兩端主機，中間的路由器沒有替它保留任何資源，也不記得這條連線。題目問的是網路核心的做法。</p></li>
+<li><p><strong>以為電路交換完全沒有延遲</strong>：建立連線要時間，訊號在線路上傳播也要時間；它沒有的是節點內的排隊延遲。</p></li>
+<li><p><strong>把 (c) 理解成「有沒有選路」</strong>：電路交換在建立連線時也要選路，只是選完就固定；封包交換是每個封包都重新決定，所以才叫動態。</p></li>
+<li><p><strong>忘了排隊和不保留頻寬是同一件事的兩面</strong>：正因為沒有保留，同時到達的封包超過線路能送的量時，才需要排隊。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.basic.switching-1"></div>
+</article></div></div>
 </details>
 <details class="topic reading" id="net.physical.signal" data-topic-id="net.physical.signal" data-unit="net.physical">
   <summary>
-    <span class="topic-heading"><span class="topic-name">線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）</span>
+    <span class="topic-heading"><span class="topic-name">線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）</span><span class="priority-last">比重不高，最後再讀</span>
       <span class="topic-score">出現率 <strong data-rate="0.1111">11%</strong> · <span class="selected-hits">所選學校命中 2/18</span></span>
     </span>
     <span class="topic-stats"><span class="topic-detail">實體層 · 配分占比 3%</span> <span class="trend down" title="近五年較前五年減少 18 個百分點">↓ 18 個百分點</span><span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="20%">20%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>位元要變成線路上的電位高低才送得出去，這個對應規則叫線路編碼。最直接的做法是 1 用高電位、0 用低電位，但連續很多個 1 時電位一直不變，接收端容易數錯有幾位。所以有些編碼規定每一位中間一定要變化，讓接收端跟著對時。</p>
+<p>以 <code>10110</code> 為例：不歸零編碼（NRZ）畫成高、低、高、高、低，每一位整段不變。歸零編碼（RZ）每一位只有前半是高或低，後半回到零電位。曼徹斯特編碼每一位中間都跳一次，用跳的方向表示 0 或 1。</p></div></aside><details class="card-terms" open><summary>名詞解釋（9）</summary><dl class="markdown"><div><dt>線路編碼（line coding）</dt><dd>把位元變成電位波形的規則</dd></div><div><dt>不歸零（NRZ）</dt><dd>整個位元時間維持同一電位，不回到零</dd></div><div><dt>歸零（RZ）</dt><dd>每一位的後半回到零電位</dd></div><div><dt>曼徹斯特編碼（Manchester）</dt><dd>每一位中間必有一次跳變，方向代表位元值</dd></div><div><dt>鮑率（baud rate）</dt><dd>每秒送幾個訊號單位（符號）</dd></div><div><dt>位元率（bit rate，bps）</dt><dd>每秒送幾個位元</dd></div><div><dt>頻寬（bandwidth，Hz）</dt><dd>通道能通過的頻率範圍有多寬</dd></div><div><dt>訊雜比（SNR，$S/N$）</dt><dd>訊號功率除以雜訊功率</dd></div><div><dt>多工（multiplexing）</dt><dd>多路訊號共用一條通道</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.physical.signal-concept-tab" role="tab" aria-selected="true" aria-controls="net.physical.signal-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.physical.signal-quick-tab" role="tab" aria-selected="false" aria-controls="net.physical.signal-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.physical.signal-history-tab" role="tab" aria-selected="false" aria-controls="net.physical.signal-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.physical.signal-practice-tab" role="tab" aria-selected="false" aria-controls="net.physical.signal-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.physical.signal-concept" role="tabpanel" aria-labelledby="net.physical.signal-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<p>出處：Stallings《Data and Computer Communications》的訊號編碼、通道容量與多工各章；通道分割另見 Kurose &amp; Ross 第 6 章。</p>
+<ul>
+<li><p><strong>NRZ</strong>：需要的頻寬較少，但長串相同位元沒有跳變，難以同步。</p></li>
+<li><p><strong>RZ</strong>：有正有負的畫法是 1 前半為正、0 前半為負，後半都歸零；另有 0 全程為零的單極性畫法。有正有負的畫法每位都有變化，代價是訊號變化加快、占更多頻寬。</p></li>
+<li><p><strong>曼徹斯特</strong>：IEEE 802.3（乙太網路）約定低到高是 1、高到低是 0；另一種約定（G. E. Thomas）相反。題目有給就照題目，沒給就寫明自己用哪一種。</p></li>
+<li><p><strong>多工</strong>：分頻（FDM／FDMA）各用一段頻率，同時送；分時（TDM／TDMA）輪流用整個頻帶；分碼（CDMA）同時用同一頻帶，各站用不同的碼，接收端靠碼分開；光纖上的分頻叫分波多工（WDM）。</p></li>
+</ul>
+<figure class="concept-figure"><h5>同一串 10110，三種畫法</h5><svg class="concept-svg" viewBox="0 0 374 192" role="img" aria-label="位元 10110 的 NRZ-L、RZ 與曼徹斯特編碼波形"><defs><marker id="arr-wave" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs><line class="seq-life" x1="74" y1="28" x2="74" y2="184"/><line class="seq-life" x1="132" y1="28" x2="132" y2="184"/><line class="seq-life" x1="190" y1="28" x2="190" y2="184"/><line class="seq-life" x1="248" y1="28" x2="248" y2="184"/><line class="seq-life" x1="306" y1="28" x2="306" y2="184"/><line class="seq-life" x1="364" y1="28" x2="364" y2="184"/><text class="seq-name" x="103.0" y="20" text-anchor="middle">1</text><text class="seq-name" x="161.0" y="20" text-anchor="middle">0</text><text class="seq-name" x="219.0" y="20" text-anchor="middle">1</text><text class="seq-name" x="277.0" y="20" text-anchor="middle">1</text><text class="seq-name" x="335.0" y="20" text-anchor="middle">0</text><line class="wave-zero" x1="74" y1="62" x2="364" y2="62"/><polyline class="wave" points="74,49 132,49 132,75 190,75 190,49 248,49 248,49 306,49 306,75 364,75"/><text class="seq-text" x="4" y="66">NRZ-L</text><line class="wave-zero" x1="74" y1="112" x2="364" y2="112"/><polyline class="wave" points="74,112 74,99 103,99 103,112 132,112 132,112 132,125 161,125 161,112 190,112 190,112 190,99 219,99 219,112 248,112 248,112 248,99 277,99 277,112 306,112 306,112 306,125 335,125 335,112 364,112"/><text class="seq-text" x="4" y="116">極性 RZ</text><line class="wave-zero" x1="74" y1="162" x2="364" y2="162"/><polyline class="wave" points="74,175 103,175 103,149 132,149 132,149 161,149 161,175 190,175 190,175 219,175 219,149 248,149 248,175 277,175 277,149 306,149 306,149 335,149 335,175 364,175"/><text class="seq-text" x="4" y="166">曼徹斯特</text></svg><figcaption>這裡約定 1 是高電位、0 是低電位。RZ 在每一位的後半都回到零電位；這是有正有負的極性（polar）畫法，另有 0 全程為零的單極性（unipolar）RZ。曼徹斯特在每一位中間都會跳：依 IEEE 802.3，低到高是 1，高到低是 0，有的教材相反。題目有給約定就照題目。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<ul>
+<li><p>位元率＝鮑率$\times\log_2 M$，$M$ 是訊號有幾種狀態。四種狀態時每個符號帶 2 位元。曼徹斯特不套這條，看下一條。</p></li>
+<li><p>曼徹斯特一位元要兩個訊號單位，鮑率是位元率的 2 倍；10 Mbps 乙太網路是 20 Mbaud。</p></li>
+<li><p>奈奎斯特（Nyquist，沒有雜訊）：$C=2B\log_2 M$。</p></li>
+<li><p>夏農（Shannon，有雜訊）：$C=B\log_2(1+S/N)$。$S/N$ 要用比值；題目給分貝就先換算，$\text{dB}=10\log_{10}(S/N)$，30 dB 是 1000。</p></li>
+<li><p>例：$B=3000$ Hz、30 dB，$C=3000\times\log_2 1001\approx 29.9$ kbps；同一通道沒有雜訊、$M=4$ 時是 $2\times3000\times2=12$ kbps。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.physical.signal-quick" role="tabpanel" aria-labelledby="net.physical.signal-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>畫某串位元的 RZ 或曼徹斯特波形</strong>　先寫下極性約定，每一位切成前後兩半，逐位畫。</p></li>
+<li><p><strong>比較 FDMA、TDMA、CDMA</strong>　分別切頻率、切時間、分碼；前兩者沒用到的頻段或時槽閒置。</p></li>
+<li><p><strong>給頻寬和訊雜比求最高傳輸率</strong>　分貝先換成比值，再代 Shannon；有給狀態數就另算 Nyquist，取較小的。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>baud 與 bps</strong>：一個符號帶 1 位元時兩者才相等。</p></li>
+<li><p><strong>頻寬與傳輸率</strong>：頻寬單位是 Hz，是通道的性質；傳輸率單位是 bps，是實際或最高能送多快。網路課常把 bps 也叫頻寬，看單位判斷。</p></li>
+<li><p><strong>Nyquist 與 Shannon</strong>：前者靠增加狀態數就能提高上限；後者是有雜訊時的上限，狀態再多也超不過。</p></li>
+<li><p><strong>TDMA 與 CDMA</strong>：前者同一時間只有一站送；後者大家同時送。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.physical.signal-history" role="tabpanel" aria-labelledby="net.physical.signal-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.physical.signal-practice" role="tabpanel" aria-labelledby="net.physical.signal-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.physical.signal-1" data-solution-id="net.physical.signal-1">
+  <h4>線路編碼與通道分割（RZ、FDMA、TDMA、CDMA）</h4>
+  <p class="provenance">北科 108 學年 · 題號 5(1) · 3 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3435/108CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>請畫出位元串 <code>0110010111</code> 經歸零（Return-to-Zero，RZ）編碼後的波形。假設採用有正有負的極性（polar）畫法：訊號有正電位（$+V$）、零電位（$0$）與負電位（$-V$）三種準位；位元 1 在位元時間的前半為 $+V$，位元 0 在前半為 $-V$，後半一律回到零電位。位元由左到右依序送出。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Stallings《Data and Computer Communications》對數位訊號編碼的說明，RZ 的重點在「歸零」：每個位元時間切成前後兩半，前半用電位表示位元值，後半回到零電位。因此每一位都至少有一次電位變化，接收端可以靠這些變化對時。</p>
+<h5>1. 逐位寫出前後兩半的電位</h5>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">位元</th><th scope="col">0</th><th scope="col">1</th><th scope="col">1</th><th scope="col">0</th><th scope="col">0</th><th scope="col">1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">1</th><th scope="col">1</th></tr></thead><tbody><tr><td>前半</td><td>$-V$</td><td>$+V$</td><td>$+V$</td><td>$-V$</td><td>$-V$</td><td>$+V$</td><td>$-V$</td><td>$+V$</td><td>$+V$</td><td>$+V$</td></tr><tr><td>後半</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td><td>$0$</td></tr></tbody></table></div>
+<h5>2. 畫成波形</h5>
+<p>每個位元占 4 格寬，前 2 格是前半、後 2 格是後半。上、中、下三列分別是 $+V$、$0$、$-V$，<code>##</code> 表示訊號在那個準位。</p>
+<pre><code>bit     | 0  | 1  | 1  | 0  | 0  | 1  | 0  | 1  | 1  | 1  |
+ +V     |    |##  |##  |    |    |##  |    |##  |##  |##  |
+  0     |  ##|  ##|  ##|  ##|  ##|  ##|  ##|  ##|  ##|  ##|
+ -V     |##  |    |    |##  |##  |    |##  |    |    |    |</code></pre>
+<p>實際作答時，相鄰的準位之間用垂直線連起來，成為一條連續的方波。</p>
+<h5>3. 檢查</h5>
+<ul>
+<li><p>位元串裡有 6 個 1、4 個 0，所以波形有 6 個正脈衝、4 個負脈衝，共 10 個脈衝。</p></li>
+<li><p>每個脈衝只占半個位元時間。連續的 <code>111</code>（最後三位）畫出來是三個分開的正脈衝，中間各隔半個位元的零電位，不會連成一長條。</p></li>
+<li><p>20 個半位元中，有 10 個在零電位。</p></li>
+</ul>
+<h5>補充：另一種畫法</h5>
+<p>有些教材用只有 $+V$ 與 $0$ 兩種準位的單極性 RZ：位元 1 的畫法相同，位元 0 則整個位元時間都是零電位。題目沒有指定時，先寫明自己採用哪一種再畫。</p><h4>答案</h4><p>以半個位元時間為單位，由左到右的電位依序為：</p>
+<p>$-V, 0,\ +V, 0,\ +V, 0,\ -V, 0,\ -V, 0,\ +V, 0,\ -V, 0,\ +V, 0,\ +V, 0,\ +V, 0$</p>
+<p>也就是位元 1 畫成「前半正、後半零」，位元 0 畫成「前半負、後半零」，共 6 個正脈衝與 4 個負脈衝。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>畫成不歸零（Non-Return-to-Zero，NRZ）</strong>：NRZ 整個位元時間都維持同一電位，連續的 1 會連成一長條。RZ 每一位的後半都要回到零。</p></li>
+<li><p><strong>和曼徹斯特（Manchester）編碼混淆</strong>：曼徹斯特只有高、低兩種準位，每一位中間由高跳到低或由低跳到高，後半不會停在零電位。</p></li>
+<li><p><strong>脈衝畫滿整個位元時間</strong>：脈衝寬度只有半個位元時間。畫滿就看不出歸零。</p></li>
+<li><p><strong>沒有寫明極性約定</strong>：極性（polar）與單極性（unipolar）的 RZ 對位元 0 的畫法不同。作答時先寫「1 為正、0 為負」這類約定，閱卷者才能判斷。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.physical.signal-1"></div>
+</article></div></div>
 </details>
 <details class="topic reading" id="net.misc.other" data-topic-id="net.misc.other" data-unit="net.misc">
   <summary>
@@ -1521,21 +2082,159 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 </details>
 <details class="topic reading" id="net.transport.reliability" data-topic-id="net.transport.reliability" data-unit="net.transport">
   <summary>
-    <span class="topic-heading"><span class="topic-name">可靠傳輸與滑動視窗（確認、逾時與重送）</span>
+    <span class="topic-heading"><span class="topic-name">可靠傳輸與滑動視窗（確認、逾時與重送）</span><span class="priority-last">比重不高，最後再讀</span>
       <span class="topic-score">出現率 <strong data-rate="0.0556">6%</strong> · <span class="selected-hits">所選學校命中 1/18</span></span>
     </span>
     <span class="topic-stats"><span class="topic-detail">傳輸層 · 配分占比 2%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="10%">10%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>底下的網路會掉封包，要做到「一個不少、順序不亂」，靠三樣東西：每個封包編號、收到就回確認、等太久沒回就重送。</p>
+<p>一次送一個、等確認再送下一個太慢，所以改成連續送好幾個。這時封包 0 到 4 送出去、封包 1 掉了，有兩種補法。Go-Back-N 的接收端只收下一個該來的，2、3、4 都丟掉，傳送端從 1 開始全部重送。Selective Repeat 的接收端先把 2、3、4 存起來，傳送端只補 1。</p></div></aside><details class="card-terms" open><summary>名詞解釋（8）</summary><dl class="markdown"><div><dt>序號（sequence number）</dt><dd>封包的編號，用來排順序、認出重複</dd></div><div><dt>確認（ACK）</dt><dd>接收端回報收到了哪個封包</dd></div><div><dt>逾時（timeout）</dt><dd>計時器到了還沒等到確認，就重送</dd></div><div><dt>停等式（stop-and-wait）</dt><dd>送一個，等到確認才送下一個</dd></div><div><dt>管線化（pipelining）</dt><dd>不等確認，連續送出多個封包</dd></div><div><dt>滑動視窗（sliding window）</dt><dd>允許「已送出但還沒確認」的序號範圍，確認後往前移</dd></div><div><dt>累計確認（cumulative ACK）</dt><dd>一個確認代表到這一號為止（含這一號）全部收到</dd></div><div><dt>自動重送請求（ARQ）</dt><dd>靠確認與逾時重送來補救錯誤的做法總稱</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.transport.reliability-concept-tab" role="tab" aria-selected="true" aria-controls="net.transport.reliability-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.transport.reliability-quick-tab" role="tab" aria-selected="false" aria-controls="net.transport.reliability-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.transport.reliability-history-tab" role="tab" aria-selected="false" aria-controls="net.transport.reliability-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.transport.reliability-practice-tab" role="tab" aria-selected="false" aria-controls="net.transport.reliability-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.transport.reliability-concept" role="tabpanel" aria-labelledby="net.transport.reliability-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<p>出處：Kurose &amp; Ross 第 3 章〈Principles of Reliable Data Transfer〉。</p>
+<ul>
+<li><p><strong>三個機制各擋什麼</strong>：檢查和發現位元錯；確認和逾時處理封包或確認遺失；序號讓接收端認出重送的重複封包。</p></li>
+<li><p><strong>停等式</strong>：序號只要 0、1 輪流。線路又長又快時，大部分時間都在等。</p></li>
+<li><p><strong>Go-Back-N（GBN）</strong>：累計確認；傳送端只替最早未確認的封包計時，逾時就把視窗內已送出的全部重送；接收端不緩衝，視窗大小是 1。</p></li>
+<li><p><strong>Selective Repeat（SR）</strong>：每個封包各自確認、各自計時，只重送沒確認的；接收端緩衝亂序到的封包，補齊後照順序往上交。</p></li>
+<li><p><strong>序號空間</strong>：序號用 $k$ 個位元時只有 $2^k$ 個號碼，會繞回來重用。視窗太大，接收端會分不清新封包和重送的舊封包。</p></li>
+</ul>
+<figure class="concept-figure"><h5>封包 1 掉了，兩種做法差在哪？</h5><table class="concept-grid"><thead><tr><th scope="col">封包</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><th scope="row">第一次送</th><td>到</td><td><strong class="trace-hold">掉</strong></td><td>到</td><td>到</td><td>到</td></tr><tr><th scope="row">GBN 接收端</th><td>收</td><td>—</td><td>丟掉</td><td>丟掉</td><td>丟掉</td></tr><tr><th scope="row">GBN 逾時重送</th><td>—</td><td>重送</td><td>重送</td><td>重送</td><td>重送</td></tr><tr><th scope="row">SR 接收端</th><td>收</td><td>—</td><td>先存著</td><td>先存著</td><td>先存著</td></tr><tr><th scope="row">SR 逾時重送</th><td>—</td><td>重送</td><td>—</td><td>—</td><td>—</td></tr></tbody></table><figcaption>視窗大小至少 5。Go-Back-N（GBN）的接收端只收下一個該來的封包，後面的都丟掉，所以要從掉的那個開始全部重送。Selective Repeat（SR）先存著，只補掉的那一個。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">比較項目</th><th scope="col">Go-Back-N</th><th scope="col">Selective Repeat</th></tr></thead><tbody><tr><td>確認方式</td><td>累計</td><td>逐一</td></tr><tr><td>逾時重送</td><td>從最早未確認的開始全部</td><td>只送那一個</td></tr><tr><td>接收端緩衝</td><td>不用</td><td>要</td></tr><tr><td>計時器</td><td>一個</td><td>每個封包一個</td></tr><tr><td>視窗上限（$k$ 位元序號）</td><td>$2^k-1$</td><td>$2^{k-1}$</td></tr></tbody></table></div>
+<ul>
+<li><p>停等式的線路利用率：$U=\dfrac{L/R}{\text{RTT}+L/R}=\dfrac{1}{1+2a}$。$L/R$ 是送出一個封包的時間，RTT 取來回的傳播時間，$a$ 是單趟傳播延遲除以 $L/R$。此式忽略確認封包的長度與處理時間。</p></li>
+<li><p>例：$L/R=1$ 毫秒，單趟傳播 2 毫秒，$a=2$，$U=1/5$。視窗開到 $W$ 而且沒有遺失時，利用率約為 $\min(1,\,W/(1+2a))$。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.transport.reliability-quick" role="tabpanel" aria-labelledby="net.transport.reliability-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>寫出 GBN 與 SR 的兩項主要差異</strong>　重送範圍（全部或單一）、接收端是否緩衝亂序封包；再補確認方式更完整。</p></li>
+<li><p><strong>序號 $k$ 位元，視窗最大多少</strong>　GBN $2^k-1$，SR $2^{k-1}$。</p></li>
+<li><p><strong>某個封包掉了，問總共送出幾個封包</strong>　先分清是哪一種，再畫時間線逐一數。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>GBN 與 SR 的視窗上限</strong>：3 位元序號時 GBN 最多 7，SR 最多 4；SR 要求傳送與接收視窗相加不超過 $2^k$。</p></li>
+<li><p><strong>累計確認與逐一確認</strong>：GBN 的 ACK 3 表示到 3 號為止（含 3 號）都到了；SR 的 ACK 3 只代表 3 號到了。TCP 的確認號寫法不同，填的是下一個想收的號碼。</p></li>
+<li><p><strong>TCP 是哪一種</strong>：混合型。用累計確認，但接收端通常會緩衝亂序資料，逾時只重送一段。</p></li>
+<li><p><strong>流量控制與可靠傳輸</strong>：視窗兩件事都管，但前者防接收端塞爆，後者補掉的封包。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.transport.reliability-history" role="tabpanel" aria-labelledby="net.transport.reliability-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.transport.reliability-practice" role="tabpanel" aria-labelledby="net.transport.reliability-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.transport.reliability-1" data-solution-id="net.transport.reliability-1">
+  <h4>可靠傳輸與滑動視窗（確認、逾時與重送）</h4>
+  <p class="provenance">北科 109 學年 · 題號 10(7) · 4 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3434/109CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>管線化（pipelining）的可靠傳輸有兩種常見的錯誤控制做法：回退 N（Go-Back-N，GBN）與選擇性重送（Selective Repeat，SR）。請寫出兩者的兩項主要差異。作答時可用下面的情境說明：傳送端連續送出編號 0 到 4 的五個封包，視窗大小為 5，只有封包 1 在途中遺失，其餘封包與所有確認都順利到達。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><p>依 Kurose &amp; Ross《Computer Networking: A Top-Down Approach》第 3 章，兩種做法都讓傳送端不等確認（acknowledgment，ACK）就連續送出多個封包，差別在封包遺失之後怎麼處理。</p>
+<h5>差異一：接收端怎麼處理亂序到達的封包</h5>
+<ul>
+<li><p><strong>GBN</strong>：接收端只收「下一個該來的」那一號，其他一律丟掉，不需要緩衝區。它回的是累計確認（cumulative ACK），意思是到這一號為止（含這一號）全部收到。</p></li>
+<li><p><strong>SR</strong>：接收端把落在接收視窗內、但順序還沒輪到的封包先存進緩衝區，並對每個收到的封包各自回確認。等缺的封包補到，再照順序交給上層。</p></li>
+</ul>
+<h5>差異二：傳送端重送哪些封包</h5>
+<ul>
+<li><p><strong>GBN</strong>：只替最早還沒確認的封包計時。一旦逾時（timeout），從那個封包開始，把視窗內已送出的封包全部重送。</p></li>
+<li><p><strong>SR</strong>：每個封包各有自己的計時器，哪一個逾時就只重送那一個。</p></li>
+</ul>
+<h5>套用到題目的情境</h5>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">封包</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead><tbody><tr><td>第一次送</td><td>到</td><td>遺失</td><td>到</td><td>到</td><td>到</td></tr><tr><td>GBN 接收端</td><td>收下，回 ACK 0</td><td>—</td><td>丟掉，再回 ACK 0</td><td>丟掉，再回 ACK 0</td><td>丟掉，再回 ACK 0</td></tr><tr><td>GBN 逾時後重送</td><td>—</td><td>重送</td><td>重送</td><td>重送</td><td>重送</td></tr><tr><td>SR 接收端</td><td>收下，回 ACK 0</td><td>—</td><td>存著，回 ACK 2</td><td>存著，回 ACK 3</td><td>存著，回 ACK 4</td></tr><tr><td>SR 逾時後重送</td><td>—</td><td>重送</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>GBN 總共送出 $5+4=9$ 個封包，SR 總共送出 $5+1=6$ 個封包。</p>
+<h5>其他可以補充的差異</h5>
+<ul>
+<li><p><strong>序號與視窗的限制</strong>：序號用 $k$ 個位元時，GBN 的傳送視窗最大是 $2^k-1$，SR 最大是 $2^{k-1}$。SR 的接收端也有視窗，視窗太大時，接收端會把重送的舊封包誤認成新的一輪。</p></li>
+<li><p><strong>代價</strong>：GBN 的接收端簡單，但錯誤多時會重送很多其實已經送到的封包。SR 重送得少，但兩端都要緩衝區，計時也比較複雜。</p></li>
+</ul><h4>答案</h4><ol start="1">
+<li><p><strong>接收端</strong>：GBN 不緩衝，亂序到達的封包直接丟掉，用累計確認；SR 會緩衝亂序到達的封包，並逐一確認。</p></li>
+<li><p><strong>重送範圍</strong>：GBN 逾時後從最早未確認的封包起全部重送；SR 只重送逾時的那一個封包。</p></li>
+</ol>
+<p>題目的情境中，GBN 重送封包 1、2、3、4，SR 只重送封包 1。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>把兩者的名字和做法配反</strong>：Go-Back-N 是「退回第 N 號重來」，所以是全部重送；Selective 是「挑著送」，所以只補缺的。</p></li>
+<li><p><strong>以為 GBN 的接收端會留下亂序的封包</strong>：標準的 GBN 接收視窗是 1，封包 2、3、4 就算完好到達也會被丟掉，所以傳送端才必須全部重送。</p></li>
+<li><p><strong>兩種確認的意思混用</strong>：GBN 的 ACK 0 重複出現，代表接收端還在等封包 1；SR 的 ACK 3 只表示封包 3 到了，不代表封包 1、2 也到了。</p></li>
+<li><p><strong>視窗上限記反</strong>：序號 3 位元時，GBN 最多 7，SR 最多 4。SR 比較小。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.transport.reliability-1"></div>
+</article></div></div>
 </details>
 <details class="topic reading" id="net.link.error_detection" data-topic-id="net.link.error_detection" data-unit="net.link">
   <summary>
-    <span class="topic-heading"><span class="topic-name">錯誤偵測與循環冗餘檢查（CRC）</span>
+    <span class="topic-heading"><span class="topic-name">錯誤偵測與循環冗餘檢查（CRC）</span><span class="priority-last">比重不高，最後再讀</span>
       <span class="topic-score">出現率 <strong data-rate="0.0556">6%</strong> · <span class="selected-hits">所選學校命中 1/18</span></span>
     </span>
     <span class="topic-stats"><span class="topic-detail">資料鏈結層 · 配分占比 1%</span> <span class="topic-schools"><span class="school-cell"><small>中正</small><span class="heat empty">—</span></span><span class="school-cell"><small>政大</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中興</small><span class="heat empty">—</span></span><span class="school-cell"><small>中央</small><span class="heat" data-level="0" title="0%">0%</span></span><span class="school-cell"><small>中山</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺師大</small><span class="heat empty">—</span></span><span class="school-cell"><small>臺大</small><span class="heat empty">—</span></span><span class="school-cell"><small>北科</small><span class="heat" data-level="1" title="10%">10%</span></span></span></span>
   </summary>
-  <div class="topic-content"><h4>歷年怎麼考</h4><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div>
+  <div class="topic-content"><aside class="plain-intro" aria-label="白話導讀"><p class="plain-label">白話導讀</p><div class="markdown"><p>線路上的雜訊會把 0 變 1、1 變 0。傳送端在資料後面多附幾個算出來的位元，接收端用同一套規則再算一次，對不上就知道壞了。</p>
+<p>最常考的是循環冗餘檢查（CRC）。資料 <code>110101</code>、除數 <code>1011</code>：除數四位，先在資料後補三個 0，用互斥或（XOR，兩位相同得 0、不同得 1）做長除法，得餘數 <code>111</code>，送出 <code>110101111</code>。接收端拿整串再除一次，餘數是 0 就收下。</p></div></aside><details class="card-terms" open><summary>名詞解釋（8）</summary><dl class="markdown"><div><dt>錯誤偵測（error detection）</dt><dd>只知道有錯，通常要求重送</dd></div><div><dt>錯誤更正（error correction）</dt><dd>還能找出錯在哪一位，直接改回來</dd></div><div><dt>同位位元（parity bit，也叫奇偶檢查位元）</dt><dd>多加一位，讓 1 的個數成為偶數（偶同位）或奇數（奇同位）</dd></div><div><dt>二維同位（two-dimensional parity）</dt><dd>資料排成表格，每列每行各加一個同位位元</dd></div><div><dt>檢查和（checksum，也叫校驗和）</dt><dd>把資料切成 16 位元一段相加，取結果的補數</dd></div><div><dt>循環冗餘檢查（CRC）</dt><dd>把資料當二進位數除以約定的除數，附上餘數</dd></div><div><dt>生成多項式（generator polynomial）</dt><dd>CRC 的除數；$x^3+x+1$ 寫成 <code>1011</code></dd></div><div><dt>叢發錯誤（burst error）</dt><dd>錯誤集中在一段裡；長度從第一個錯的位元算到最後一個，中間不必全錯</dd></div></dl></details><div class="topic-tabs" role="tablist" aria-label="考點內容"><button type="button" class="btn" id="net.link.error_detection-concept-tab" role="tab" aria-selected="true" aria-controls="net.link.error_detection-concept" tabindex="0">概念</button><button type="button" class="btn" id="net.link.error_detection-quick-tab" role="tab" aria-selected="false" aria-controls="net.link.error_detection-quick" tabindex="-1">速查</button><button type="button" class="btn" id="net.link.error_detection-history-tab" role="tab" aria-selected="false" aria-controls="net.link.error_detection-history" tabindex="-1">歷年怎麼考</button><button type="button" class="btn" id="net.link.error_detection-practice-tab" role="tab" aria-selected="false" aria-controls="net.link.error_detection-practice" tabindex="-1">代表題</button></div><div class="markdown topic-panel lazy-math" id="net.link.error_detection-concept" role="tabpanel" aria-labelledby="net.link.error_detection-concept-tab" tabindex="0"><h4>核心觀念</h4>
+<p>出處：Kurose &amp; Ross 第 6 章〈Error-Detection and -Correction Techniques〉。</p>
+<ul>
+<li><p><strong>單一同位（奇偶檢查）</strong>：錯奇數個位元看得出來，錯偶數個就漏掉。</p></li>
+<li><p><strong>二維同位</strong>：只錯一位時，出錯的列和行交叉處就是它，可以更正；錯兩位只能偵測。</p></li>
+<li><p><strong>網際網路檢查和</strong>（IPv4 標頭、TCP、UDP 用）：16 位元一段相加，最高位的進位繞回最低位再加，最後每位反相。接收端把所有段連同檢查和相加，結果全是 1 才算對。</p></li>
+<li><p><strong>CRC</strong>（乙太網路、Wi-Fi 用）：三種裡偵錯能力最強，用硬體算很快。</p></li>
+<li><p><strong>偵測與更正</strong>：偵測後重送，附加位元少，適合錯誤少的有線線路。更正不必重送，要附更多位元，適合重送代價高的場合。</p></li>
+</ul>
+<figure class="concept-figure"><h5>CRC：補 0、一路 XOR、把餘數接在後面</h5><pre class="concept-work">被除數  110101 000
+除數    1011
+
+第 1 位是 1：1101 XOR 1011 = 0110
+第 2 位是 1：1100 XOR 1011 = 0111
+第 3 位是 1：1111 XOR 1011 = 0100
+第 4 位是 1：1000 XOR 1011 = 0011
+第 5 位是 0：不用除，往右一位
+第 6 位是 1：1100 XOR 1011 = 0111
+
+餘數    111
+送出    110101111</pre><figcaption>生成多項式 x³ + x + 1 寫成 1011，最高次是 3，所以先補 3 個 0。接收端拿收到的整串再除一次，餘數是 0 就當作沒錯。</figcaption></figure>
+<h4>必背公式與結論</h4>
+<p>CRC 手算，除數有 $r+1$ 位：</p>
+<ol start="1">
+<li><p>資料後面補 $r$ 個 0。</p></li>
+<li><p>由左到右做長除法，減法一律用 XOR，不借位。目前最左位是 1 就 XOR 除數，是 0 就往右移一位。</p></li>
+<li><p>最後剩下的 $r$ 位是餘數，位數不足時前面補 0。</p></li>
+<li><p>送出「資料＋餘數」。接收端整串除以同一個除數，餘數全 0 才接受。</p></li>
+</ol>
+<ul>
+<li><p>XOR 規則：相同得 0，不同得 1。</p></li>
+<li><p>$r$ 位的 CRC 能偵測所有長度不超過 $r$ 的叢發錯誤。</p></li>
+<li><p>要偵測 $d$ 個位元錯，碼字間的漢明距離（Hamming distance）至少 $d+1$；要更正 $d$ 個，至少 $2d+1$。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.link.error_detection-quick" role="tabpanel" aria-labelledby="net.link.error_detection-quick-tab" tabindex="0" hidden><h4>考前速查</h4>
+<ul>
+<li><p><strong>給資料和生成多項式，求送出的位元串</strong>　照上面四步，答案是資料接餘數，不是只寫餘數。</p></li>
+<li><p><strong>接收端收到一串，問有沒有錯</strong>　整串直接除，不必再補 0；餘數非 0 就是有錯。</p></li>
+<li><p><strong>同位位元題</strong>　先看是偶同位還是奇同位，數 1 的個數；二維的找出不合的那一列和那一行。</p></li>
+</ul>
+<h4>易混淆</h4>
+<ul>
+<li><p><strong>補幾個 0</strong>：補「除數位數減 1」個，也就是多項式的最高次數。</p></li>
+<li><p><strong>CRC 的除法與一般除法</strong>：CRC 不借位、不進位，每一步只是 XOR。</p></li>
+<li><p><strong>檢查和與 CRC</strong>：檢查和用加法，軟體算得快，但較容易漏錯；CRC 用除法，偵錯能力強。</p></li>
+<li><p><strong>通過檢查不代表沒錯</strong>：錯誤樣式剛好是除數的倍數時，CRC 也看不出來。</p></li>
+</ul></div><div class="markdown topic-panel lazy-math" id="net.link.error_detection-history" role="tabpanel" aria-labelledby="net.link.error_detection-history-tab" tabindex="0" hidden><div class="history-index"><p class="muted">開啟考點後即可瀏覽歷年題目。</p></div></div><div class="markdown topic-panel lazy-math" id="net.link.error_detection-practice" role="tabpanel" aria-labelledby="net.link.error_detection-practice-tab" tabindex="0" hidden>
+<article class="exercise" id="q-net.link.error_detection-1" data-solution-id="net.link.error_detection-1">
+  <h4>錯誤偵測與循環冗餘檢查（CRC）</h4>
+  <p class="provenance">北科 108 學年 · 題號 6(2) · 3 分 · <a href="https://library.ntut.edu.tw/var/file/24/1024/img/3435/108CI01.pdf" target="_blank" rel="noopener">原卷</a></p>
+  <div class="markdown exercise-question"><p>某資料鏈結採用循環冗餘檢查（Cyclic Redundancy Check，CRC）偵測錯誤。雙方約定的生成多項式（generator polynomial）為 $x^5+x^3+1$，寫成位元串是 <code>101001</code>。傳送端要送的資料位元串是 <code>1011001110</code>。請求出實際送上線路的完整位元串（碼字，codeword）。</p></div>
+  <details class="solution">
+    <summary><span class="expand-label">展開詳解</span><span class="collapse-label">收合詳解</span></summary>
+    <div class="markdown lazy-math"><h4>解答</h4><h5>1. 補 0</h5>
+<p>生成位元串 <code>101001</code> 有 6 位，最高次數是 5，所以餘數是 5 位。先在資料後面補 5 個 0，得到被除數：</p>
+<p>$$\texttt{1011001110}\ \texttt{00000}$$</p>
+<h5>2. 用互斥或做長除法</h5>
+<p>規則：由左到右看，目前這一位是 1，就把這一位起算的 6 位和 <code>101001</code> 做互斥或（exclusive OR，XOR；相同得 0，不同得 1，不借位）；目前這一位是 0，就往右移一位。只需要做到資料的最後一位（第 10 位）。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table class="cmp-table"><thead><tr><th scope="col">對齊到第幾位</th><th scope="col">這 6 位</th><th scope="col">動作</th><th scope="col">XOR 後這 6 位</th><th scope="col">整串變成</th></tr></thead><tbody><tr><td>1</td><td><code>101100</code></td><td>XOR <code>101001</code></td><td><code>000101</code></td><td><code>000101111000000</code></td></tr><tr><td>2、3</td><td>—</td><td>開頭是 0，右移</td><td>—</td><td>不變</td></tr><tr><td>4</td><td><code>101111</code></td><td>XOR <code>101001</code></td><td><code>000110</code></td><td><code>000000110000000</code></td></tr><tr><td>5、6</td><td>—</td><td>開頭是 0，右移</td><td>—</td><td>不變</td></tr><tr><td>7</td><td><code>110000</code></td><td>XOR <code>101001</code></td><td><code>011001</code></td><td><code>000000011001000</code></td></tr><tr><td>8</td><td><code>110010</code></td><td>XOR <code>101001</code></td><td><code>011011</code></td><td><code>000000001101100</code></td></tr><tr><td>9</td><td><code>110110</code></td><td>XOR <code>101001</code></td><td><code>011111</code></td><td><code>000000000111110</code></td></tr><tr><td>10</td><td><code>111110</code></td><td>XOR <code>101001</code></td><td><code>010111</code></td><td><code>000000000010111</code></td></tr></tbody></table></div>
+<p>前 10 位都變成 0 之後，剩下的最後 5 位就是餘數：</p>
+<p>$$\text{餘數}=\texttt{10111}$$</p>
+<h5>3. 把餘數接在資料後面</h5>
+<p>$$\underbrace{\texttt{1011001110}}_{\text{資料}}\ \underbrace{\texttt{10111}}_{\text{餘數}}$$</p>
+<h5>4. 驗證</h5>
+<p>接收端拿收到的 15 位 <code>101100111010111</code> 直接除以 <code>101001</code>，不必再補 0。步驟和上表完全相同，只是最後 5 位一開始是 <code>10111</code> 而不是 <code>00000</code>；做完之後這 5 位變成 <code>10111 XOR 10111 = 00000</code>，餘數為 0，表示沒有偵測到錯誤。</p>
+<p>也可以從多項式的角度看：補 0 後的被除數等於「商 $\times$ 除數 $+$ 餘數」。在 XOR 運算裡加和減是同一件事，所以把餘數加回去，整串就能被 <code>101001</code> 整除。</p><h4>答案</h4><p>餘數為 <code>10111</code>，送出的碼字為 <strong><code>101100111010111</code></strong>（共 15 位元）。</p><h4>常見錯誤</h4><ul>
+<li><p><strong>補 0 的個數錯</strong>：補的是「生成位元串的位數減 1」，這裡是 5 個，不是 6 個。補 6 個會多算一位，餘數也跟著錯。</p></li>
+<li><p><strong>用一般的減法借位</strong>：CRC 的除法每一步都是逐位 XOR，沒有借位也沒有進位。例如 <code>101100</code> 減 <code>101001</code> 在這裡是 <code>000101</code>，不必比較誰大誰小，只看最左位是不是 1。</p></li>
+<li><p><strong>餘數少寫前面的 0，或答案只寫餘數</strong>：餘數一定是 5 位，不足要在前面補 0。題目問的是送出的完整位元串，要寫資料接餘數。</p></li>
+<li><p><strong>把餘數取代掉資料的最後幾位</strong>：餘數是放在補上的那 5 個 0 的位置，原本的 10 位資料一位都不會變。</p></li>
+</ul></div>
+  </details>
+  <div class="review-actions" data-review-id="net.link.error_detection-1"></div>
+</article></div></div>
 </details></div></details>
 <section id="simulators" aria-label="模擬器"><div class="viz-panel" id="subnet">
   <h3>子網切割</h3>
@@ -2793,6 +3492,100 @@ function el(tag, value, className) {
   });
   setup('replacement', runReplacement);
   setup('cache', runCache, fields => { fields.ways.disabled = fields.mode.value === 'direct'; });
+})();
+
+(() => {
+  for (const trace of document.querySelectorAll('.concept-trace')) {
+    const controls = trace.querySelector('.trace-controls');
+    const previous = controls.querySelector('[data-trace-previous]');
+    const next = controls.querySelector('[data-trace-next]');
+    const status = trace.querySelector('.trace-status');
+    const steps = [...trace.querySelectorAll('.trace-step')];
+    let current = 0;
+
+    function show(index) {
+      if (index < 0 || index >= steps.length) return;
+      steps[current].hidden = true;
+      current = index;
+      steps[current].hidden = false;
+      const description = steps[current].querySelector('.trace-description').textContent;
+      status.textContent = `第 ${current + 1}／${steps.length} 步。${description}`;
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.setAttribute('aria-disabled', String(current === steps.length - 1));
+    }
+
+    for (const step of steps) step.hidden = true;
+    trace.classList.add('is-stepped');
+    show(0);
+    controls.hidden = status.hidden = false;
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    controls.querySelector('[data-trace-reset]').addEventListener('click', () => show(0));
+  }
+})();
+
+(() => {
+  // 名詞中英對照：搜尋、遮欄自測、列印。
+  const root = document.querySelector('[data-glossary]');
+  if (!root) return;
+  const table = root.querySelector('.term-table');
+  const rows = [...table.querySelectorAll('tbody tr:not(.term-group)')];
+  const search = root.querySelector('[data-term-search]');
+  const status = root.querySelector('[data-term-status]');
+  const buttons = [...root.querySelectorAll('[data-term-hide]')];
+  const hint = status.textContent;
+  let hidden = '';
+
+  const cell = row => hidden === 'zh' ? row.querySelector('.term-zh') : row.querySelector('th');
+
+  function mask() {
+    table.dataset.hidden = hidden;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.termHide === hidden));
+    for (const row of rows) {
+      for (const node of row.querySelectorAll('.is-masked, .is-shown')) {
+        node.classList.remove('is-masked', 'is-shown');
+        node.removeAttribute('tabindex');
+        node.removeAttribute('aria-label');
+      }
+      if (!hidden) continue;
+      cell(row).classList.add('is-masked');
+      cell(row).tabIndex = 0;
+      cell(row).setAttribute('aria-label', '已遮住，按 Enter 看答案');
+    }
+  }
+  function reveal(target) {
+    const node = target.closest('.is-masked');
+    if (!node) return;
+    node.classList.replace('is-masked', 'is-shown');
+    node.removeAttribute('aria-label');
+  }
+  for (const button of buttons) button.addEventListener('click', () => {
+    hidden = hidden === button.dataset.termHide ? '' : button.dataset.termHide;
+    mask();
+  });
+  table.addEventListener('click', event => reveal(event.target));
+  table.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (!event.target.classList.contains('is-masked')) return;
+    event.preventDefault();
+    reveal(event.target);
+  });
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    let count = 0;
+    for (const row of rows) {
+      const words = `${row.querySelector('th').textContent} ${row.querySelector('.term-zh').textContent}`;
+      row.hidden = !words.toLocaleLowerCase().includes(query);
+      if (!row.hidden) count++;
+    }
+    for (const body of table.tBodies) body.hidden = !body.querySelector('tr:not(.term-group):not([hidden])');
+    status.textContent = query ? `找到 ${count} 個詞` : hint;
+  });
+  root.querySelector('[data-term-print]').addEventListener('click', () => {
+    document.body.classList.add('print-glossary');
+    window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-glossary'));
 })();
 </script>
 </body>

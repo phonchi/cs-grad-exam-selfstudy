@@ -14,7 +14,7 @@ const { slots } = readJSON('analysis/summary.json');
 const subjects = readJSON('data/taxonomy.json').subjects.filter(({ id }) => slots[id]).map(({ id }) => id);
 const examSchools = Object.values(readJSON('data/exam_schedule.json').schools);
 const examDates = [...new Set(examSchools.map(({ date }) => date))].sort();
-const pages = ['index', ...subjects, 'schools', 'quiz', 'sources'];
+const pages = ['index', ...subjects, 'schools', 'quiz', 'tips', 'sources'];
 const widths = [1280, 390];
 const mathPrefix = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/';
 const restrictedNetwork = process.env.CODEX_SANDBOX_NETWORK_DISABLED === '1';
@@ -35,7 +35,7 @@ async function routePages(context, base) {
         contentType: 'text/html; charset=utf-8' });
     }
     const page = pathname === '/' ? 'index' : pathname.slice(1).replace(/\.html$/, '');
-    if (!pages.includes(page)) return route.fulfill({ status: 404 });
+    if (!pages.includes(page) && !/^school-[a-z]+$/.test(page)) return route.fulfill({ status: 404 });
     return route.fulfill({
       path: path.join(root, `${page}.html`), contentType: 'text/html; charset=utf-8',
     });
@@ -102,7 +102,7 @@ async function checkLayout(page, label) {
       node.checkVisibility({ contentVisibilityAuto: true }) &&
       !node.closest('details:not([open]) > :not(summary)') &&
       !node.classList.contains('is-wide') && !node.closest('mjx-container mjx-math, mjx-assistive-mml')
-      && !node.matches('input, select, textarea')
+      && !node.matches('input, select, textarea') && !node.closest('svg')  // SVG 內文字隨圖縮放，clientWidth 不準
       && !['auto', 'scroll'].includes(getComputedStyle(node).overflowX) && !onlyInvisible(node),
     ).map(node => [node.tagName, node.id, String(node.className), node.scrollWidth, node.clientWidth]).slice(0, 20);
     return { viewport, html: document.documentElement.scrollWidth, body: document.body.scrollWidth, overflow };
@@ -1170,6 +1170,10 @@ async function checkConceptVisuals(page, base, width) {
     'algo.analysis.asymp', 'algo.analysis.recurrence', 'co.datapath.pipeline', 'co.memory.cache',
     'os.process.process', 'dm.set.relation', 'la.ortho.ls', 'prog.memory.pointers',
     'net.basic.performance', 'sec.crypto.publickey', 'prob.event.conditional',
+    'sec.crypto.integrity', 'sec.crypto.trust', 'sec.threat.implementation', 'sec.basic.identity',
+    'sec.crypto.symmetric', 'sec.threat.attacks', 'net.internet.routing', 'net.basic.layers', 'net.link.access',
+    'net.basic.switching', 'net.internet.config', 'net.link.error_detection', 'net.transport.reliability',
+    'net.physical.signal', 'net.transport.tcp_udp', 'net.link.ethernet',
   ];
   const simulatorLinks = new Map([
     ['algo.graph.sssp', 'dijkstra'], ['co.datapath.pipeline', 'pipeline'], ['co.memory.cache', 'cache'],
@@ -1184,7 +1188,7 @@ async function checkConceptVisuals(page, base, width) {
     await page.evaluate(() => HC.mathQueue);
     assert.equal(await panel.locator('mjx-merror').count(), 0, id);
     const figure = panel.locator('.concept-figure');
-    if (figures.includes(id)) await figure.waitFor({ state: 'visible' });
+    if (figures.includes(id)) await figure.first().waitFor({ state: 'visible' });
 
     const trace = figure.locator('.concept-trace');
     if (await trace.count()) {
@@ -1223,7 +1227,7 @@ async function checkConceptVisuals(page, base, width) {
     if (screenshots && figures.includes(id)) {
       const directory = process.env.SITE_SCREENSHOT_DIR || path.join(root, 'work/v2/sol/screenshots');
       await fs.mkdir(directory, { recursive: true });
-      await figure.screenshot({ path: path.join(directory, `concept-${id}-${width}.png`) });
+      await figure.first().screenshot({ path: path.join(directory, `concept-${id}-${width}.png`) });
     }
     const target = simulatorLinks.get(id);
     if (target) {
@@ -1234,7 +1238,54 @@ async function checkConceptVisuals(page, base, width) {
       await page.locator(`#${target}`).waitFor({ state: 'visible' });
     }
   }
-  console.log(`  ${width}px 概念圖解通過：十科、15 張圖、7 個模擬器入口`);
+  console.log(`  ${width}px 概念圖解通過：${figures.length} 個考點有圖、7 個模擬器入口`);
+}
+
+async function checkGlossaryAndPacing(page, base, width) {
+  for (const subject of subjects) {
+    await page.goto(`${base}/${subject}.html#glossary-list`);
+    const box = page.locator('[data-glossary]');
+    await box.locator('.term-table').waitFor({ state: 'visible' });
+    await page.evaluate(() => HC.mathQueue);
+    assert.equal(await box.locator('mjx-merror').count(), 0, `${subject} 對照表公式`);
+    await checkLayout(page, `${subject} 對照表 ${width}`);
+    const rows = box.locator('tbody tr:not(.term-group)');
+    const total = await rows.count();
+    assert.equal(Number(await box.locator('[data-term-total]').textContent()), total);
+    assert.ok(total >= 40, `${subject} 對照表只有 ${total} 詞`);
+
+    const english = (await rows.nth(3).locator('th .term-word').textContent()).trim();
+    await box.locator('[data-term-search]').fill(english.toUpperCase());
+    assert.equal(await rows.nth(3).isVisible(), true);
+    assert.match(await box.locator('[data-term-status]').textContent(), /^找到 \d+ 個詞/);
+    await box.locator('[data-term-search]').fill('查無此詞');
+    assert.equal(await box.locator('tbody:visible').count(), 0);
+    await box.locator('[data-term-search]').fill('');
+    assert.equal(await box.locator('tbody tr:not(.term-group):visible').count(), total);
+
+    await box.getByRole('button', { name: '遮中文' }).click();
+    assert.equal(await box.locator('.term-zh.is-masked').count(), total);
+    await rows.first().locator('.term-zh').click();
+    await rows.nth(1).locator('.term-zh').press('Enter');
+    assert.equal(await box.locator('.term-zh.is-masked').count(), total - 2);
+    await box.getByRole('button', { name: '遮英文' }).click();
+    assert.equal(await box.locator('.term-zh.is-masked').count(), 0);
+    assert.equal(await box.locator('th.is-masked').count(), total);
+    await box.getByRole('button', { name: '遮英文' }).click();
+    assert.equal(await box.locator('.is-masked').count(), 0);
+  }
+  for (const subject of ['net', 'sec'].filter(s => subjects.includes(s))) {
+    await page.goto(`${base}/${subject}.html#who`);
+    await page.locator('#who .who-table').waitFor({ state: 'visible' });
+  }
+  await page.goto(`${base}/school-nsysu.html`);
+  assert.match(await page.locator('#exam-change').textContent(), /線性代數/);
+  for (const school of Object.keys(readJSON('data/exam_schedule.json').schools).filter(s => s !== 'nycu')) {
+    await page.goto(`${base}/school-${school}.html#pace`);
+    await page.locator('#pace .pace-drill').waitFor({ state: 'visible' });
+    await checkLayout(page, `${school} 作答節奏 ${width}`);
+  }
+  console.log(`  ${width}px 對照表、學校考點表、作答節奏通過`);
 }
 
 async function checkViewport(browser, base, width) {
@@ -1273,6 +1324,7 @@ async function checkViewport(browser, base, width) {
     await checkCache(page, base, width);
     await checkNewSimulators(page, base, width);
     await checkConceptVisuals(page, base, width);
+    await checkGlossaryAndPacing(page, base, width);
     assert.deepEqual(errors, [], `${width}px 操作時出現 console errors`);
     console.log(`  ${width}px 互動通過：衝刺、個人化、歷年索引、鍵盤分頁、自測歷史、概念連結、錯題本跨分頁與重填、略過混題與復原、MathJax、七個模擬器`);
   } finally {
@@ -1288,7 +1340,7 @@ async function main() {
   const base = 'https://p6.test';
   const browser = await chromium.launch();
   try {
-    for (const width of widths) await checkViewport(browser, base, width);
+    await Promise.all(widths.map(width => checkViewport(browser, base, width)));  // 各用獨立的 context
     const offline = await browser.newContext({ viewport: { width: 390, height: 844 } });
     try {
       await routePages(offline, base);

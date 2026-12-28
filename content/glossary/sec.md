@@ -1,0 +1,88 @@
+## 安全目標
+- confidentiality | | 機密性 | 保密性 | | sec.basic.goals
+- integrity | data integrity | 完整性 | | | sec.basic.goals
+- availability | | 可用性 | | 該用的人要用時用得到；阻斷服務攻擊破壞的就是它 | sec.basic.goals
+- CIA triad | CIA | CIA 三要素 | 資安三要素 | 機密性、完整性、可用性；A 不是鑑別 authentication | sec.basic.goals
+- authenticity | | 鑑別性 | 真實性 | | sec.basic.goals
+- non-repudiation | nonrepudiation | 不可否認性 | 陸：抗抵賴性 | | sec.basic.goals
+## 身分與存取
+- authentication |  | 鑑別 | 身分驗證; 認證 |  | sec.basic.identity
+- authorization | | 授權 | | 確認身分之後，決定你能做什麼 | sec.basic.identity
+- access control | | 存取控制 | 陸：訪問控制 | 限制誰能對哪些資源做哪些動作 | sec.basic.identity
+- multi-factor authentication | MFA; two-factor authentication | 多因子驗證 | 多因素驗證; 多重要素驗證 | 用兩種以上不同類的證明；剛好兩種叫 2FA | sec.basic.identity
+- biometrics | biometric | 生物特徵 | 生物辨識 | 指紋、虹膜這類「你身上的特徵」，是驗證的一種依據 | sec.basic.identity
+- salt | | 鹽值 | 鹽 | | sec.basic.identity
+- dictionary attack | | 字典攻擊 | | 拿常見密碼逐一試；鹽值讓事先算好的表失效 | sec.basic.identity
+- zero trust | zero trust architecture; ZTA | 零信任 | | | sec.basic.identity
+- least privilege | principle of least privilege | 最小權限 | 最低權限 | 只給完成工作需要的權限，零信任也採用這個原則 | sec.basic.identity
+## 對稱式加密
+- encryption | encrypt | 加密 | | 明文變密文；反過來是解密 decryption | sec.crypto.symmetric
+- decryption | decrypt | 解密 | | 用金鑰把密文還原成明文；沒有金鑰應該算不出來 | sec.crypto.symmetric
+- plaintext | | 明文 | | 加密前的原始內容；加密後的叫密文 ciphertext | sec.crypto.symmetric
+- ciphertext | | 密文 | | 加密後看不懂的內容；別和加密法 cipher 看錯 | sec.crypto.symmetric
+- key |  | 金鑰 | 陸：密鑰 | 演算法用的參數；私鑰和對稱金鑰要保密，公鑰可以公開 | sec.crypto.symmetric
+- symmetric encryption | symmetric-key encryption; secret-key cryptography | 對稱式加密 | 對稱金鑰加密 | | sec.crypto.symmetric
+- Caesar cipher | shift cipher | 凱撒密碼 | 凱薩密碼 | | sec.crypto.symmetric
+- substitution cipher | | 替換密碼 | 代換密碼; 取代密碼 | | sec.crypto.symmetric
+- transposition cipher | permutation cipher | 置換密碼 | 換位密碼 | | sec.crypto.symmetric
+- block cipher | | 區塊密碼 | 區塊加密法; 陸：分組密碼 | 一次加密固定長度的一塊；AES 每塊 128 位元 | sec.crypto.symmetric
+- stream cipher | | 串流密碼 | 資料流加密法; 陸：流密碼 | 產生一串亂數，和資料逐一混合 | sec.crypto.symmetric
+- Advanced Encryption Standard | AES | 進階加密標準 | 陸：高級加密標準 | 對稱式；金鑰可為 128、192、256 位元 | sec.crypto.symmetric
+- Data Encryption Standard | DES | 資料加密標準 | 陸：數據加密標準 | 對稱式舊標準，金鑰只有 56 位元，已不安全 | sec.crypto.symmetric
+- brute-force attack | brute force | 暴力攻擊 | 窮舉攻擊; 暴力破解 | 每把金鑰都試；金鑰每多 1 位元，要試的數量加倍 | sec.crypto.symmetric
+## 公開金鑰加密
+- public-key cryptography | public-key encryption; asymmetric encryption | 公開金鑰加密 | 非對稱式加密; 公鑰加密 | 用一對金鑰；不代表一定比對稱式安全，而且較慢 | sec.crypto.publickey
+- public key | | 公鑰 | 公開金鑰 | 可以公開；加密或驗證簽章時用，但要確認是誰的 | sec.crypto.publickey
+- private key | | 私鑰 | 私密金鑰 | 只有自己知道；解密或簽章時用 | sec.crypto.publickey
+- RSA | Rivest-Shamir-Adleman | RSA | | | sec.crypto.publickey
+- integer factorization | factoring | 質因數分解 | 因數分解; 整數分解 | 把大數拆成質數相乘；大數很難拆是 RSA 的依靠 | sec.crypto.publickey
+- modular inverse | multiplicative inverse | 模反元素 | 模逆元; 乘法反元素 | | sec.crypto.publickey
+- computationally infeasible | infeasible | 計算上不可行 | | 理論上算得出來，但花的時間多到做不到 | sec.crypto.publickey
+- Kerckhoffs's principle | | 柯克霍夫原則 | 克氏原則 | 安全只該靠金鑰保密，演算法公開也沒關係 | sec.crypto.publickey
+- hybrid encryption | hybrid cryptosystem | 混合式加密 | | | sec.crypto.publickey
+## 雜湊與簽章
+- cryptographic hash function | cryptographic hash | 密碼雜湊函數 | 陸：密碼哈希函數 | 難以反推，也難找到碰撞；例如 SHA-256 | sec.crypto.integrity
+- message digest | digest; hash value | 訊息摘要 | 摘要; 雜湊值 | 雜湊算出的固定長度結果；內容改了幾乎都會變 | sec.crypto.integrity
+- collision resistance | collision-resistant | 抗碰撞性 | 防碰撞性 | 很難找到兩份摘要相同的資料；SHA-1 已被攻破 | sec.crypto.integrity
+- message authentication code | MAC | 訊息鑑別碼 | 訊息驗證碼; 陸：消息認證碼 | 用共用金鑰算的檢查碼；HMAC 是其中一種。和 MAC 位址無關 | sec.crypto.integrity
+- digital signature | | 數位簽章 | 數位簽名; 陸：數字簽名 | | sec.crypto.integrity
+- sign | signing | 簽章 | 簽署 | 用私鑰產生簽章；signed 用在整數時是「有號」 | sec.crypto.integrity
+## 金鑰交換與憑證
+- key exchange | key agreement; key establishment | 金鑰交換 | 金鑰協議 | 通訊前先取得共同的金鑰；沒驗身分會遇到中間人 | sec.crypto.trust
+- Diffie-Hellman key exchange | Diffie-Hellman; DH | Diffie-Hellman 金鑰交換 | 迪菲－赫爾曼金鑰交換 | 只交換算過的值就得到共同金鑰，本身不驗身分 | sec.crypto.trust
+- shared secret key | shared key; secret key | 共享金鑰 | 共用金鑰; 祕密金鑰 | 雙方都有的同一把；別和私鑰 private key 混淆 | sec.crypto.trust
+- session key | | 工作階段金鑰 | 會談金鑰; 陸：會話密鑰 | | sec.crypto.trust
+- key distribution center | KDC | 金鑰分配中心 | 金鑰分發中心 | 和每個人各共享一把金鑰，替兩人發新的工作階段金鑰 | sec.crypto.trust
+- trusted third party | TTP | 可信第三方 | 受信任的第三方 | 雙方都信任的單位，例如 KDC 或憑證機構 | sec.crypto.trust
+- digital certificate | certificate; public-key certificate | 數位憑證 | 憑證; 陸：數字證書 | 說明某把公鑰屬於誰，通常由 CA 簽名 | sec.crypto.trust
+- certificate authority | CA | 憑證機構 | 憑證授權中心; 陸：證書頒發機構 | 用自己的私鑰簽發憑證，讓別人能相信公鑰 | sec.crypto.trust
+- public key infrastructure | PKI | 公開金鑰基礎建設 | 公鑰基礎架構; 陸：公鑰基礎設施 | 管理憑證的整套制度，解決「這把公鑰是誰的」 | sec.crypto.trust
+- Transport Layer Security | TLS | 傳輸層安全協定 | 陸：傳輸層安全協議 | 保護連線的協定，HTTPS 靠它；SSL 是已淘汰的前身 | sec.crypto.trust
+- IPsec | IPSec; Internet Protocol Security | IPsec | IP 安全協定 | 在網路層保護 IP 封包，常用來建 VPN | sec.crypto.trust
+## 攻擊與惡意程式
+- passive attack | | 被動攻擊 | | 只偷聽或觀察、不改資料，所以很難察覺 | sec.threat.attacks
+- active attack | | 主動攻擊 | | 會竄改、假冒、重送或癱瘓服務 | sec.threat.attacks
+- man-in-the-middle attack | MitM; MITM | 中間人攻擊 | | | sec.threat.attacks
+- replay attack | replay | 重送攻擊 | 重放攻擊 | | sec.threat.attacks
+- nonce | number used once | 一次性號碼 | 一次性隨機數 | 只用一次的值；收到重複的就知道是重送 | sec.threat.attacks
+- denial of service | DoS | 阻斷服務 | 陸：拒絕服務 | 讓合法使用者用不到服務，破壞的是可用性 | sec.threat.attacks
+- distributed denial of service | DDoS | 分散式阻斷服務 | 陸：分佈式拒絕服務 | 很多台受控制的機器一起塞爆目標 | sec.threat.attacks
+- social engineering | | 社交工程 | 陸：社會工程 | 騙的是人不是機器；釣魚是其中一種 | sec.threat.attacks
+- phishing | | 網路釣魚 | 釣魚; 釣魚攻擊 | 用假信件或假網站騙帳號密碼 | sec.threat.attacks
+- malware | malicious software | 惡意程式 | 惡意軟體 | 病毒、蠕蟲、木馬、勒索軟體的總稱 | sec.threat.attacks
+- virus | | 病毒 | | 依附在別的程式或檔案上，跟著它執行而擴散 | sec.threat.attacks
+- worm | | 蠕蟲 | | 不必依附檔案，自己經網路擴散；和病毒的差別在此 | sec.threat.attacks
+- Trojan horse | Trojan | 特洛伊木馬 | 木馬 | 假裝成正常程式，本身不會自我複製 | sec.threat.attacks
+- ransomware | | 勒索軟體 | | 把檔案加密後要錢；WannaCry 還會像蠕蟲一樣擴散 | sec.threat.attacks
+- logic bomb | | 邏輯炸彈 | | 平常潛伏，等特定條件成立才發作 | sec.threat.attacks
+- stealth virus | | 隱形病毒 | 隱匿型病毒 | 竄改系統的偵測結果，讓防毒軟體看不到它 | sec.threat.attacks
+## 實作弱點與防護
+- vulnerability | | 弱點 | 漏洞 | 可以被利用的缺陷；利用它的手法叫 exploit | sec.threat.implementation
+- buffer overflow | stack smashing | 緩衝區溢位 | 陸：緩衝區溢出 | 寫進去的比留的空間多，蓋到旁邊；和遞迴太深的堆疊溢出不同 | sec.threat.implementation
+- return address | | 返回位址 | 陸：返回地址 | | sec.threat.implementation
+- bounds checking | bound checking | 邊界檢查 | 範圍檢查 | 寫入前先確認長度；gets 和 strcpy 都不做 | sec.threat.implementation
+- address space layout randomization | ASLR | 位址空間配置隨機化 | 陸：地址空間布局隨機化 | 把記憶體各區的位置隨機化，讓攻擊者難猜位址 | sec.threat.implementation
+- stack canary | canary | 堆疊金絲雀 | 堆疊保護值 | 返回位址前的檢查值；返回前發現被改就停止程式 | sec.threat.implementation
+- non-executable stack | NX bit; NX; DEP | 不可執行堆疊 | 資料執行防止 | 堆疊上的內容不准當程式執行；靠處理器的 NX 位元 | sec.threat.implementation
+- side-channel attack | side channel | 旁通道攻擊 | 側通道攻擊; 陸：側信道攻擊 | | sec.threat.implementation
+- Meltdown | | Meltdown | 熔毀 | 利用亂序執行留在快取的痕跡，偷讀核心記憶體 | sec.threat.implementation

@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 
+from pacing import change_notice, pace_section
 from school_claims import REFERENCE
 
 TIERS = (("must", "必考"), ("often", "常考"), ("sometimes", "偶爾"))
@@ -387,9 +388,12 @@ def guide_page(root, school, all_profile, content, claims, topics, schools, publ
     analysis = g.analysis(content.get("風格分析", ""))
     plan = g.plan(content.get("攻略卡", ""))
     route, count = g.route(content.get("捷運圖", ""))
+    entry = json.loads((root / "data/exam_schedule.json").read_text(encoding="utf-8"))["schools"][school]
+    pace = pace_section(g, root, content.get("作答節奏", ""), profile, entry)
     blocks = [
         ("analysis", "出題風格分析", analysis),
         ("flow", "考場流程", g.flow(content.get("考場流程", ""))),
+        ("pace", "作答節奏", pace),
         ("plan", "攻略重點", plan),
         ("route", "建議攻略順序", route),
         ("moves", "推薦技能", g.moves(content.get("招式", ""))),
@@ -401,7 +405,7 @@ def guide_page(root, school, all_profile, content, claims, topics, schools, publ
     appendix = (f'<section id="appendix"><details class="appendix"><summary>附錄：資料與佐證（給想查證的人）</summary>'
                 f'<div class="appendix-body"><p class="small muted">{LEGEND}</p>'
                 f'<h3>攻略依據</h3>{g.evidence_list(evidence)}{stats}</div></details></section>')
-    body = hero + "".join(f'<section id="{key}"><h2>{title}</h2>{html}</section>' for key, title, html in blocks if html)
+    body = change_notice(g, content.get("考科異動", "")) + hero + "".join(f'<section id="{key}"><h2>{title}</h2>{html}</section>' for key, title, html in blocks if html)
     toc = [(key, title) for key, title, html in blocks if html] + [("appendix", "資料與佐證")]
     return body + appendix, toc, count
 
@@ -420,6 +424,11 @@ def guide_card(root, school, name, all_profile, content, claims, topics, schools
     ranked = sorted(profile["subject_points_share"].items(), key=lambda kv: -kv[1])
     share = [k for k, v in ranked if v >= 0.05]          # 主力科目
     minor = [k for k, v in ranked if 0.01 <= v < 0.05]   # 只占少量配分的科目
+    entry = json.loads((root / "data/exam_schedule.json").read_text(encoding="utf-8"))["schools"][school]
+    changed = ""
+    if entry.get("subjects"):   # 116 考科與收錄卷不同：以簡章為準
+        share, minor = entry["subjects"], [k for k in minor if k not in entry["subjects"]]
+        changed = f'<p class="pick-change"><strong>116 考科有改</strong>：{"、".join(escape(subjects[s]) for s in share)}</p>'
     quest_html = ""
     if quest:
         topic = quest[1].strip()
@@ -433,7 +442,7 @@ def guide_card(root, school, name, all_profile, content, claims, topics, schools
             f'<div class="guide-tags">{"".join(f"<span>{escape(t)}</span>" for t in tags)}</div>'
             f'<p class="pick-subjects">{"".join(f"<span>{escape(subjects[s])}</span>" for s in share)}'
             f'{"".join(f"<span class=minor>{escape(subjects[s])}</span>" for s in minor)}</p>'
-            f'{quest_html}'
+            f'{changed}{quest_html}'
             f'<p class="pick-gap" data-pick-gap hidden></p>'
             f'<div class="pick-foot"><span class="pick-progress" data-pick-progress>還沒出發 · {stops} 步</span>'
             f'<a class="btn btn-go" href="school-{school}.html">看攻略 →</a></div></article>')

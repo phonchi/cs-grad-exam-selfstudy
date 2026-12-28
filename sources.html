@@ -640,6 +640,42 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
 #coverage { margin-top: 2rem; }
 .paper-missing { margin: .6rem 0 0; font-size: .88rem; color: var(--muted, #777); padding: .5rem .8rem; border: 1.5px dashed var(--card-border, #ccc); border-radius: 8px; }
 .pick-subjects span.minor { background: transparent; border: 1px dashed var(--card-border, #ccc); color: var(--muted, #777); font-weight: 600; }
+
+/* 名詞中英對照 */
+.term-table { width: 100%; }
+.term-table .term-group th { background: var(--paper); color: var(--accent2); font: 700 1rem/1.5 var(--serif); text-align: left; }
+.term-table tbody th[scope="row"] { text-align: left; font-family: var(--sans); font-weight: 600; width: 27%; }
+.term-table .term-zh { width: 21%; font-weight: 600; }
+.term-table small { display: block; font-weight: 400; color: var(--muted); }
+.term-link { width: 7.5rem; white-space: nowrap; }
+.term-count { font-size: .78rem; color: var(--muted); margin-right: .5rem; }
+.term-table .is-masked { cursor: pointer; background: repeating-linear-gradient(45deg, #ece5d6 0 6px, #f3eddf 6px 12px); }
+.term-table .is-masked > * { visibility: hidden; }
+.btn[data-term-hide][aria-pressed="true"] { background: var(--accent2); color: #fff; }
+@media (max-width: 640px) {
+  .term-table, .term-table tbody, .term-table tr, .term-table th, .term-table td { display: block; }
+  .term-table thead { display: none; }
+  .term-table tbody tr { border: 1px solid var(--card-border); border-radius: 8px; margin-bottom: .6rem; padding: .3rem; background: var(--card); }
+  .term-table tbody tr.term-group { border: 0; background: none; padding: 0; margin-top: 1rem; }
+  .term-table tbody th[scope="row"], .term-table .term-zh, .term-link { width: auto; }
+  .term-table th, .term-table td { border: 0; padding: .2rem .5rem; }
+}
+@media print {
+  body.print-glossary > :not(main), body.print-glossary main > :not(#subject-body), body.print-glossary #subject-body > :not(.glossary) { display: none !important; }
+  body.print-glossary .glossary .controls-bar, body.print-glossary .glossary .section-lead,
+  body.print-glossary .glossary [data-term-status], body.print-glossary .term-link, body.print-glossary .term-table thead th:last-child { display: none; }
+  body.print-glossary .term-table { font-size: 9pt; }
+  body.print-glossary .term-table tr { break-inside: avoid; }
+}
+
+/* 作答節奏 */
+.pace-lead { font: 700 1.1rem/1.6 var(--serif); }
+.pace-table td:nth-child(3), .pace-table td:nth-child(4) { white-space: nowrap; }
+.pace-tips { padding-left: 1.2rem; }
+.pace-tips li { margin-bottom: .5rem; }
+.pace-drill { border-left: 4px solid var(--accent3); background: var(--card); padding: .7rem 1rem; border-radius: 0 8px 8px 0; }
+.exam-change { border-left: 5px solid var(--accent); background: var(--card); padding: .8rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem; }
+.exam-change strong { color: var(--accent); }
 </style>
   <script>
     window.MathJax = {
@@ -666,7 +702,7 @@ body[class*="page-school-"] .table-scroll, .page-schools .table-scroll { overflo
     </div>
   </header>
   <div class="nav-strip">
-    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="sources.html" aria-current="page">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
+    <nav class="container site-nav" aria-label="網站導覽" tabindex="0"><a href="index.html">首頁</a><a href="schools.html">各校</a><a href="quiz.html">自測</a><a href="tips.html">考場心法</a><a href="sources.html" aria-current="page">考古題</a><div class="nav-group" role="group" aria-label="核心六科"><span>核心六科</span><a href="ds.html" data-nav-subject="ds">資結</a><a href="algo.html" data-nav-subject="algo">演算法</a><a href="co.html" data-nav-subject="co">計組</a><a href="os.html" data-nav-subject="os">作業系統</a><a href="dm.html" data-nav-subject="dm">離散</a><a href="la.html" data-nav-subject="la">線代</a></div><div class="nav-group" role="group" aria-label="加考"><span>加考</span><a href="prog.html" data-nav-subject="prog">程式<small>中正、中興、中山、北科</small></a><a href="net.html" data-nav-subject="net">網路<small>中央、北科</small></a><a href="sec.html" data-nav-subject="sec">資安<small>政大、中央、北科</small></a><a href="prob.html" data-nav-subject="prob">機率<small>政大</small></a></div></nav>
   </div>
   <main class="container" id="main">
     <header class="page-head">
