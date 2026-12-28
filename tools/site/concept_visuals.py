@@ -315,14 +315,15 @@ SIMULATOR_LINKS = {
 FLOW_LINKS = {
     "net.basic.layers": ("map", "看分層總圖與封包旅程"), "net.link.ethernet": ("map", "看封包旅程：哪些位址會換"),
     "net.internet.addressing": ("step-subnet", "看借位元切子網的圖"), "sec.basic.goals": ("step-goal", "看五種壞事的圖"),
-    "sec.crypto.symmetric": ("step-sym", "看對稱式加密的流程圖"), "sec.crypto.publickey": ("step-pub", "看公鑰與私鑰兩個方向的圖"),
+    "sec.crypto.symmetric": ("map", "看這些工具怎麼接起來"), "sec.crypto.publickey": ("map", "看這些工具怎麼接起來"),
     "sec.crypto.integrity": ("map", "看這些工具怎麼接起來"), "sec.crypto.trust": ("map", "看這些工具怎麼接起來"),
 }
 
 
 def render_visual(topic_id):
     render = FIGURES.get(topic_id)
-    visual = render() if render else ""
+    from overview_figures import card_figure  # 延後匯入：overview_figures 也用到本檔
+    visual = card_figure(topic_id) + (render() if render else "")
     for link, name in ((FLOW_LINKS.get(topic_id), "concept-flow-link"), (SIMULATOR_LINKS.get(topic_id), "concept-simulator")):
         if not link:
             continue

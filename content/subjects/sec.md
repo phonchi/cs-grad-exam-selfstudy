@@ -66,6 +66,7 @@
 ### 常見攻擊與身分驗證
 代號：attack
 位置：加密以外
+圖：attack_places
 站名：攻擊防護
 考點：sec.threat.attacks, sec.basic.identity
 先備：第 1 步的安全目標，第 4 步的憑證與 Diffie-Hellman。

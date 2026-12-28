@@ -59,7 +59,7 @@ def build(figure, grid, trace):
         links = chain((("根 CA", "瀏覽器或系統事先信任它"), ("中繼 CA", "憑證由根 CA 簽發"),
                        ("伺服器憑證", "寫著網域名稱和伺服器公鑰，由中繼 CA 簽發")))
         return (figure("沒有驗證身分的金鑰交換，會被中間人拆成兩段", picture,
-                       "a、b、m 是三人各自的祕密指數。Alice 算出的金鑰是 gᵃᵐ，Bob 算出的是 gᵇᵐ，兩把 Mallory 都有。"
+                       "g 是公開的底數，a、b、m 是三人各自的祕密指數，圖上省略 mod p。Alice 算出的金鑰是 gᵃᵐ，Bob 算出的是 gᵇᵐ，兩把 Mallory 都有（實際加密用的金鑰由它們再推導出來）。"
                        "所以交換的公開值要附上能驗證身分的簽章。")
                 + figure("憑證鏈：由上往下簽發，由下往上驗證", links.replace("concept-chain", "concept-chain two-way"),
                          "瀏覽器用上一張憑證裡的公鑰驗下一張的簽章，一路驗到事先信任的根 CA。"
@@ -139,7 +139,7 @@ def build(figure, grid, trace):
 
     def access():
         picture = sequence("arr-rts", "A 先送 RTS 給基地台，基地台回 CTS，附近的 B 也聽到 CTS 而保持安靜，接著 A 送資料，基地台回 ACK。",
-                           ("A", "基地台", "B（A 聽不到）"), (
+                           ("A", "基地台", "B（聽不到 A）"), (
                                (0, 1, "RTS：我要送", ""), (1, 0, "CTS：可以送", "good"), (1, 2, "B 也聽到", "same good dashed"),
                                (0, 1, "資料", ""), (1, 0, "ACK", "good")))
         table = grid(("時間順序", 1, 2, 3, 4, 5, 6, 7, 8), (
@@ -148,7 +148,7 @@ def build(figure, grid, trace):
             ("B", "—", "—", "—", "聽到", *['<strong class="trace-hold">NAV</strong>'] * 4)))
         return figure("RTS/CTS：讓聽不到彼此的人也知道要讓路", picture + table,
                       "B 聽不到 A，但聽得到基地台的 CTS。CTS 裡寫著還要占用多久，B 就把 NAV 這個倒數計時器設成那麼長，數完之前不送。"
-                      "表格只表示先後，格子寬度不代表時間長短。")
+                      "這裡假設頻道一直空閒，不必隨機退避。表格只表示先後，格子寬度不代表時間長短。")
 
     def switching():
         size, rate, hops = 1000, 1_000_000, 3

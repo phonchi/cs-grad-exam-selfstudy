@@ -2,7 +2,7 @@
 - protocol | | 協定 | 陸：協議 | | net.basic.layers
 - OSI model | OSI reference model | OSI 參考模型 | OSI 七層模型 | 七層；比五層模型多了表示層和會議層 | net.basic.layers
 - application layer | | 應用層 | | 由上往下第一層，資料單位叫訊息（message） | net.basic.layers
-- transport layer |  | 傳輸層 | 陸：運輸層 | 程式對程式；用連接埠。TCP 的單位叫區段，UDP 叫資料包 | net.basic.layers
+- transport layer |  | 傳輸層 | 陸：運輸層 | 程式對程式；用連接埠。TCP 的單位叫區段；UDP 的，有的書叫區段，有的叫資料包 | net.basic.layers
 - network layer | | 網路層 | 陸：網絡層 | 主機對主機；用 IP 位址，路由器在這層工作 | net.basic.layers
 - data link layer | link layer | 資料鏈結層 | 鏈結層; 資料連結層; 陸：數據鏈路層 | 相鄰兩點之間；用 MAC 位址，資料單位叫訊框 | net.basic.layers
 - physical layer | | 實體層 | 陸：物理層 | 只管把位元變成訊號送上線路，不看位址 | net.basic.layers

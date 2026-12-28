@@ -36,6 +36,7 @@
 ### 應用層協定
 代號：app
 位置：應用
+圖：dns_mail
 站名：應用層
 考點：net.application.protocols
 先備：第 1 步的分層與連接埠。

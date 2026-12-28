@@ -29,10 +29,10 @@ def box(x, y, w, h, lines, cls=""):
             + "".join(text(x + w / 2, top + i * 15, line, ("ov-b " if i == 0 else "ov-s ") + cls) for i, line in enumerate(lines)))
 
 
-def line(name, points, color="n", dashed=False, arrow=True):
+def line(name, points, color="n", dashed=False, arrow=True, both=False):
     path = " ".join(f"{x},{y}" for x, y in points)
     return (f'<polyline class="ov-line {color}{" dashed" if dashed else ""}" points="{path}"'
-            + (f' marker-end="url(#{name}-{color})"' if arrow else "") + '/>')
+            + (f' marker-end="url(#{name}-{color})"' if arrow else "") + (f' marker-start="url(#{name}-{color})"' if both else "") + '/>')
 
 
 def key(x, y, owner, solid):
@@ -85,7 +85,7 @@ def layer_map():
     return figure("圖 1　網路分層總圖：七層、五層和封包", body,
                   "點任何一層，會跳到那一步。OSI 上面三層，在五層模型裡都算應用層；也有教材把鏈結層和實體層合成一層，叫四層。"
                   "ARP 夾在網路層和鏈結層中間，這裡跟著教科書放在鏈結層。TLS 在 TCP 上面，五層模型算應用層這一側。"
-                  "用 UDP 時，傳輸層的單位叫資料包 datagram，不叫區段。BGP 管的是網路層的路由，訊息卻走 TCP。")
+                  "UDP 的單位，有的書也叫區段，有的叫 datagram；IP 封包也叫 datagram，看題目講的是哪一層。BGP 管的是網路層的路由，訊息卻走 TCP。")
 
 
 def journey():
@@ -147,15 +147,15 @@ def tool_map():
 
     rows = (
         ("t-secret", "不讓人偷看", "機密性 confidentiality", (
-            node("sym", "對稱式加密", "symmetric", "同一把金鑰，很快"), gap("鑰匙怎麼先安全交給對方？（也可以用金鑰交換 Diffie-Hellman）"),
+            node("sym", "對稱式加密", "symmetric", "同一把金鑰，很快"), gap("鑰匙怎麼先安全交給對方？"),
             node("pub", "公開金鑰加密", "public-key", "公鑰給大家，私鑰自己留"), gap("太慢，不適合大檔案"),
-            node("pub", "混合式加密", "hybrid", "公鑰保護對稱金鑰，對稱金鑰加密資料"))),
+            node("pub", "混合式加密", "hybrid", "用公鑰保護（或用 Diffie-Hellman 談好）對稱金鑰，再用它加密資料"))),
         ("t-intact", "不讓人偷改、冒充", "完整性 integrity、鑑別性 authenticity；簽章再加不可否認性 non-repudiation", (
             node("cert", "雜湊", "hash", "算出摘要，內容改了幾乎一定不同"), gap("改了內容，再重算一份就騙過去"),
             node("cert", "訊息鑑別碼 MAC", "message authentication code", "加入雙方共用的金鑰"), gap("兩個人都算得出來，無法舉證"),
             node("cert", "數位簽章", "digital signature", "只有本人的私鑰簽得出來，事後不能否認"))),
         ("t-trust", "確認公鑰是誰的", "信任 trust", (
-            node("pub", "拿到一把公鑰", "public key", "加密和驗簽章都要用它"), gap("這把公鑰真的是他的嗎？"),
+            node("pub", "拿到一把公鑰", "public key", "用來加密，或用來驗簽章"), gap("這把公鑰真的是他的嗎？"),
             node("cert", "憑證與憑證機構 CA", "certificate authority", "CA 用自己的私鑰簽名擔保"), gap("上面的工具搭配使用", "合起來"),
             node("cert", "TLS（HTTPS）", "transport layer security", "交握時確認身分、建立金鑰，之後用對稱式加密傳資料", "goal"))),
     )
@@ -219,8 +219,8 @@ def public_key():
                   f'<div class="ov-two"><div><p class="ov-title t-bob">① 要保密：用<b>收件人</b>的鑰匙</p>{secret}</div>'
                   f'<div><p class="ov-title t-alice">② 要簽章：用<b>簽署人自己</b>的鑰匙</p>{sign}</div></div>'
                   '<p class="ov-legend"><span>空心鑰匙＝公鑰，公開</span><span>實心鑰匙＝私鑰，要保密</span><span>藍色＝Bob 的，綠色＝Alice 的</span></p>',
-                  "①誰都能用 Bob 的公鑰寄信，所以不能證明是誰寄的。②誰都能驗章，所以不保密。兩樣都要，就兩個一起做。"
-                  "驗章要先確定公鑰真的是 Alice 的，下一步的憑證就在管這件事。考題常把簽章寫成「用私鑰加密摘要」，要認得。")
+                  "①誰都能用 Bob 的公鑰寄信，所以不能證明是誰寄的。②文件本身沒有加密，所以不保密；誰都能驗章。兩樣都要，就兩個一起做。"
+                  "驗章要先確定公鑰真的是 Alice 的，下一步的憑證就在管這件事。考題常把簽章寫成「用私鑰加密摘要」，那是 RSA 的簡化說法，要認得。")
 
 
 def goals():
@@ -247,8 +247,39 @@ def goals():
                   "A、B 是通訊的兩個人，E 是攻擊者。前三個目標合稱 CIA。")
 
 
+def dns_mail():
+    n = "dns"
+    servers = ((26, "① 根伺服器", "root"), (84, "② .com", "TLD 伺服器"), (142, "③ 權威伺服器", "authoritative"))
+    body = box(2, 66, 62, 56, ("你的", "電腦")) + box(102, 66, 72, 56, ("本地", "DNS", "伺服器"))
+    body += line(n, ((64, 86), (100, 86))) + line(n, ((102, 104), (66, 104)), "g") + text(83, 60, "問", "ov-s") + text(83, 138, "④ 回答", "ov-s")
+    for y, name, english in servers:
+        body += box(236, y - 20, 102, 40, (name, english)) + line(n, ((176, 94), (234, y)), both=True)
+    first = figure("DNS：查 www.example.com 的 IP，沒有快取時要問三層", svg(n, "你的電腦問本地 DNS 伺服器，它依序問根伺服器、.com 伺服器和權威伺服器，再把 IP 位址回給你。", 168, body),
+                   "本地 DNS 伺服器替你跑腿：先問根，根說 .com 找誰；再問 .com，它說 example.com 找誰；最後問權威伺服器，拿到 IP 位址。查過的會先留在快取。")
+    m = "mail"
+    mail = (box(2, 30, 62, 44, ("寄件人",)) + box(98, 30, 62, 44, ("寄件", "伺服器")) + box(188, 30, 62, 44, ("收件", "伺服器")) + box(276, 30, 62, 44, ("收件人",))
+            + line(m, ((64, 52), (96, 52))) + line(m, ((160, 52), (186, 52))) + line(m, ((274, 52), (252, 52)), "g", both=True)
+            + text(80, 22, "SMTP", "ov-b") + text(173, 22, "SMTP", "ov-b") + text(263, 22, "POP3、IMAP", "ov-b")
+            + text(126, 94, "送信：推出去", "ov-s") + text(263, 94, "收信：自己去拿", "ov-s"))
+    return first + figure("電子郵件：送信和收信用不同協定", svg(m, "寄件人用 SMTP 送到寄件伺服器，再用 SMTP 送到收件伺服器，收件人用 POP3 或 IMAP 取信。", 102, mail),
+                          "SMTP 只管往前送。收件人的電腦不會一直開著，所以信先放在伺服器，要看時再用 POP3 或 IMAP 去拿。")
+
+
+def attack_places():
+    places = (
+        ("人和帳號", "user", (("釣魚 phishing", "教育訓練、多因子驗證"), ("猜密碼、密碼外洩", "多因子驗證、加鹽雜湊"))),
+        ("網路線路", "network", (("竊聽 eavesdropping", "加密"), ("中間人 man-in-the-middle", "驗證憑證"), ("重送 replay", "一次性號碼 nonce、時間戳記"))),
+        ("主機和程式", "host", (("DDoS", "限速、流量清洗"), ("蠕蟲 worm、勒索軟體", "修補、離線備份"), ("緩衝區溢位", "檢查長度"))),
+    )
+    lanes = "".join(f'<li><h6>{name}<small>{english}</small></h6>' + "".join(
+        f'<div class="attack-pair"><b>{a}</b><span>{d}</span></div>' for a, d in pairs) + "</li>" for name, english, pairs in places)
+    return figure("攻擊打在哪裡，就在哪裡擋", f'<ol class="attack-lanes">{lanes}</ol>',
+                  "紅色是攻擊，綠色是對應的防護。一次連線會依序經過這三個地方，先問攻擊打在哪一段。")
+
+
 MAPS = {"net": lambda: layer_map() + journey(), "sec": tool_map}
-STEP_FIGURES = {"subnet": subnet, "symmetric": symmetric, "public_key": public_key, "goals": goals}
+STEP_FIGURES = {"subnet": subnet, "symmetric": symmetric, "public_key": public_key, "goals": goals, "dns_mail": dns_mail,
+                "attack_places": attack_places}
 PLACES = {
     "net": (("app", "應用"), ("trans", "傳輸"), ("net", "網路"), ("link", "鏈結"), ("phys", "實體")),
     "sec": (("t-secret", "不讓人偷看"), ("t-intact", "不讓人偷改"), ("t-trust", "確認公鑰"), ("t-out", "加密以外")),
@@ -259,6 +290,16 @@ def subject_map(subject):
     if subject not in MAPS:
         return ""
     return f'<section id="map" class="subject-map"><h2>先看整科的全貌</h2>{MAPS[subject]()}</section>'
+
+
+CARD_FIGURES = {"sec.crypto.symmetric": symmetric, "sec.crypto.publickey": public_key}
+
+
+def card_figure(topic):
+    """概念卡裡再放一次流程圖；換掉箭頭的 id。"""
+    if topic not in CARD_FIGURES:
+        return ""
+    return CARD_FIGURES[topic]().replace(' id="', ' id="card-').replace("url(#", "url(#card-")
 
 
 def step_figure(name):

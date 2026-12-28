@@ -1287,7 +1287,7 @@ async function checkGlossaryAndPacing(page, base, width) {
     await checkLayout(page, `${school} 作答節奏 ${width}`);
   }
   // 全局圖：不展開任何卡片就看得到，手機上的字不小於 11px，每一格都連得到步驟。
-  for (const [subject, figures] of [['net', 8], ['sec', 6]]) {
+  for (const [subject, figures] of [['net', 10], ['sec', 8]]) {
     await page.goto(`${base}/${subject}.html`);
     await page.evaluate(() => document.fonts.ready);
     const seen = await page.evaluate(() => {
