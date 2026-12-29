@@ -23,4 +23,13 @@ assert cpi6 == Fraction(447, 100)
 assert speedup == Fraction(959, 894), f"Unexpected: {speedup}"
 assert speedup > 1
 assert abs(float(speedup) - 1.0727069351230425) < 1e-12
+
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+beats = {r.split("|")[0].strip(): len(r.split("|")[2].split()) for r in rows}
+assert beats == {"load 舊": 5, "load 新": 6, "store 舊": 4, "store 新": 5, "R 型": 4, "分支": 3}
+
 print("OK co.datapath.single-2")

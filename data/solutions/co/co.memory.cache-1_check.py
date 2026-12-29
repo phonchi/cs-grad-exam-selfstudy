@@ -14,4 +14,16 @@ assert index_bits == 8
 assert tag_bits == 20
 assert tag_array_bits == 5120
 assert tag_array_bits // 8 == 640
+
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+text = " ".join(rows)
+node = {r.split()[1]: r.split("|") for r in rows if r.startswith("n ")}
+value = lambda k: float(node[k][2].split("/")[-1].split()[0].replace(",", ""))
+assert [value(k) for k in "tio"] == [tag_bits, index_bits, offset_bits]
+assert f"第 {num_lines - 1} 條" in text and f"標籤 {tag_bits} 位元" in text and f"資料 {line_bytes} bytes" in text
+
 print("OK co.memory.cache-1")

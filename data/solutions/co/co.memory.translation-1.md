@@ -21,6 +21,22 @@ source: 中山大學 114 學年度 碩士班招生考試 計算機結構 第 2.1
 
 ## 解答
 
+```fig-graph
+title: 位移照抄，只有 VPN 要翻譯
+caption: 上面兩排是同一個虛擬位址：TLB 把 22 位元的 VPN 再切成標籤和索引。
+height: 192
+t 8,14 | 虛擬位址 32 位元 | b start
+n a | 8,22,150,38 | TLB 標籤 / 20 位元 | own
+n b | 158,22,72,38 | 索引 / 2 位元 | shared
+n c | 230,22,102,38 | 頁偏移 / 10 位元 | soft
+n v | 8,62,222,26 | VPN 22 位元 | own
+n p | 60,130,170,38 | PPN / 18 位元 | own
+n q | 230,130,102,38 | 頁偏移 / 10 位元 | soft
+e v > p | 查 TLB 或分頁表
+e c > q | 照抄 | m
+t 60,186 | 實體位址 28 位元 | b start
+```
+
 先將系統容量皆轉換為以 $2$ 為底的次方（單位為位元組）：
 - 虛擬位址空間 $= 4\text{ GiB} = 2^2 \times 2^{30}\text{ B} = 2^{32}\text{ B} \implies$ 虛擬位址寬度為 $32$ 位元。
 - 實體位址空間 $= 256\text{ MiB} = 2^8 \times 2^{20}\text{ B} = 2^{28}\text{ B} \implies$ 實體位址寬度為 $28$ 位元。
@@ -46,15 +62,6 @@ source: 中山大學 114 學年度 碩士班招生考試 計算機結構 第 2.1
 5. **TLB 標籤（TLB Tag）**：
    TLB 用來查詢虛擬頁號 VPN，故將 VPN 切分為 TLB Tag 與 TLB Index 兩部分：
    $$\text{TLB Tag} = \text{VPN} - \text{TLB Index} = 22 - 2 = 20\text{ bits}$$
-
-位址切分結構總覽如下：
-
-```text
-虛擬位址 (32 bits): [ TLB Tag (20) | TLB Index (2) | Page Offset (10) ]
-                    |<-------- VPN (22) ---------->|
-
-實體位址 (28 bits): [         PPN (18)             | Page Offset (10) ]
-```
 
 ## 答案
 

@@ -40,4 +40,15 @@ assert total_processes == 6
 assert newly_created_processes == 5
 assert created_threads == 2
 assert total_threads == 8
+
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+born = [r for r in rows if ">" in r]
+notes = [r for r in rows if "=" in r]
+assert len(born) == newly_created_processes and len(notes) == total_processes
+assert sum("＋T" in r for r in notes) == created_threads
+
 print("OK os.process.process-1")

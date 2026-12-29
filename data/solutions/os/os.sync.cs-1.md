@@ -41,6 +41,29 @@ void writer_unlock(int* lock) { atomic_add(lock, MAXVAL); }
 
 ## 解答
 
+```fig-swim
+title: (a) 寫者在裡面，讀者看到的舊值不大於 0
+caption: 圖中的 M 是 MAXVAL。藍底是進了臨界區，黃底是沒搶到。
+cols: 寫者, 讀者
+shared: *lock
+寫者 | 減 M，舊值 M | 0 | cs
+讀者 | 減 1，舊值 0 | −1 | wait
+讀者 | 加回 1，再試 | 0 | wait
+寫者 | 解鎖，加 M | M
+讀者 | 減 1，舊值 M | M−1 | cs
+```
+
+```fig-swim
+title: (b) 讀者一個接一個都進得去，寫者被擋
+caption: 讀者只要舊值大於 0 就能進，寫者一定要剛好等於 M。只要還有讀者在，舊值就到不了 M。
+cols: 讀者 1, 讀者 2, 寫者
+shared: *lock
+讀者 1 | 舊值 M | M−1 | cs
+讀者 2 | 舊值 M−1 | M−2 | cs
+寫者 | 舊值 M−2 | −2 | wait
+寫者 | 加回 M | M−2 | wait
+```
+
 ### 建立系統不變量（System Invariant）
 
 因所有對 `*lock` 的存取皆為原子操作，可依實際執行順序將所有 `atomic_sub` 與 `atomic_add` 線性化（linearize）為一嚴格全序。在任一原子操作之間的時刻，定義四個非負整數狀態計數器：
@@ -82,7 +105,7 @@ $$*lock = \text{MAXVAL} - (W_{\text{cs}} + W_{\text{try}})\cdot \text{MAXVAL} - 
 3. 由於 $i \le k \le \text{MAXVAL}$，必有：
    $$\text{oldVal}_i \ge \text{MAXVAL} - \text{MAXVAL} + 1 = 1 > 0$$
 4. 因此對每一位 $R_i$（$i = 1, 2, \dots, k$），判斷式 `if (oldVal > 0)` 皆成立，每位讀者皆立即從 `reader_lock` 返回並進入臨界區，無須等待先前進入的讀者呼叫 `reader_unlock`。
-5. （補充）即使某位寫者在途中短暫嘗試 `atomic_sub(lock, MAXVAL)` 使 $W_{\text{try}} = 1$，該寫者必然失敗，接著執行 `atomic_add(lock, MAXVAL)` 回滾使 $W_{\text{try}}$ 歸零；之後 `*lock` 回復為 $\text{MAXVAL} - R_{\text{cs}} > 0$（當 $R_{\text{cs}} < \text{MAXVAL}$），回滾完成、又沒有其他人正在嘗試時，後續自旋中的讀者就能測得 `oldVal > 0`，與既有讀者同時進入臨界區。這裡只說明做得到，不保證等多久。
+5. （補充）即使某位寫者在途中短暫嘗試 `atomic_sub(lock, MAXVAL)` 使 $W_{\text{try}} = 1$，該寫者必然失敗，接著執行 `atomic_add(lock, MAXVAL)` 回滾使 $W_{\text{try}}$ 歸零；若沒有其他未回滾的嘗試，`*lock` 回復為 $\text{MAXVAL} - R_{\text{cs}} > 0$（當 $R_{\text{cs}} < \text{MAXVAL}$），回滾完成、又沒有其他人正在嘗試時，後續自旋中的讀者就能測得 `oldVal > 0`，與既有讀者同時進入臨界區。這裡只說明做得到，不保證等多久。
 
 因此，至多可有 $\text{MAXVAL} = 2^{30}$ 位讀者同時進入臨界區，得證多讀者並行性。
 

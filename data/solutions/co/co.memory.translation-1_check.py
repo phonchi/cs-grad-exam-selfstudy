@@ -13,4 +13,16 @@ assert vpn == 22
 assert ppn == 18
 assert tlb_index == 2
 assert tlb_tag == 20
+
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+text = " ".join(rows)
+node = {r.split()[1]: r.split("|") for r in rows if r.startswith("n ")}
+value = lambda k: float(node[k][2].split("/")[-1].split()[0].replace(",", ""))
+assert [value(k) for k in "abcpq"] == [tlb_tag, tlb_index, page_offset, ppn, page_offset]
+assert f"VPN {vpn} 位元" in text and f"虛擬位址 {va_bits} 位元" in text and f"實體位址 {pa_bits} 位元" in text
+
 print("OK co.memory.translation-1")

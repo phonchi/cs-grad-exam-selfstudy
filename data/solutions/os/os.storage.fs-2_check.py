@@ -30,4 +30,15 @@ free(file_a)
 ans_b = fmt(bitmap)
 assert ans_b == "1000 0001 1111 0000"
 
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+cells = lambda row: [c.strip() for c in row.split("|")[1].split(",")]
+shown = [fmt([c.rstrip("*!") for c in cells(r)]) for r in rows]
+assert shown == ["1111 1110 0000 0000", ans_a, ans_b]
+assert [i for i, c in enumerate(cells(rows[1])) if c.endswith("*")] == file_b
+assert [i for i, c in enumerate(cells(rows[2])) if c.endswith("!")] == file_a
+
 print("OK os.storage.fs-2")

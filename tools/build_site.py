@@ -648,7 +648,7 @@ def main():
                          "".join(nav_link(key, short[key], page) for key in entries) + '</div>')
         toc = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in anchors)
         toc = f'<nav class="toc" aria-label="本頁導覽">{toc}</nav>' if toc else ""
-        hw_css = FIG_CSS if page in {"os", "co"} else ""
+        hw_css = FIG_CSS if page in {"os", "co", "quiz"} else ""   # 自測頁的詳解也有同一套圖
         page_css = "home.css" if page == "index" else "concept_visuals.css" if page in subjects else None
         html = page_template.substitute(
             title=escape(title), doc_title=escape(title if page == "index" else f"{title}｜資工所考古題衝刺站"),

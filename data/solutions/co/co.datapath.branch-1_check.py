@@ -17,4 +17,14 @@ assert total.subs(C, 0) == 2 * N
 assert total.subs({C: 1, M: 0}) == N
 # C = 1, M = 1 - A (always branch predictor with accuracy A): (2 - A) * N
 assert sp.simplify(total.subs({C: 1, M: 1 - A}) - (2 - A) * N) == 0
+
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+wrong = [r.split("|") for r in rows if r.startswith("錯")]
+assert len(wrong) == penalty
+assert all(int(s) + stages.split().index("x") == 7 for _, s, stages in wrong)  # 第 6 拍末解析，第 7 拍一起沖掉
+
 print("OK co.datapath.branch-1")

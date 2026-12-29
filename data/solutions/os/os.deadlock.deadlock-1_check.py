@@ -51,4 +51,18 @@ assert tuple(work) == (5, 11, 4, 2)
 assert not all(need[0][r] <= work[r] for r in range(4))
 assert not all(need[4][r] <= work[r] for r in range(4))
 
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+cells = lambda row: [c.strip() for c in row.split("|")[1].split(",")]
+vec = [tuple(int(v.rstrip("!")) for v in cells(r)) for r in rows]
+w = avail
+assert vec[0] == w
+for k, p in enumerate((2, 1, 3), 1):
+    w = tuple(a + b for a, b in zip(w, alloc[p]))
+    assert rows[k].startswith(f"P{p} ") and vec[k] == w
+assert vec[4] == need[0] and vec[5] == need[4]
+
 print("OK os.deadlock.deadlock-1")

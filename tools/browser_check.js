@@ -368,6 +368,14 @@ async function checkReview(page, base, width) {
     }));
     localStorage.setItem('cs-grad-exam:wrong-v1', JSON.stringify([legacy]));
   }, { migrated, legacy, newest, time: +fixedTime });
+  // 自測頁的詳解圖：要載到樣式（沒有時方塊會全黑），也不可超出畫面
+  await page.goto(`${base}/quiz.html?q=os.process.process-1`);
+  await page.locator('#quiz-reveal, .quiz-box button[aria-controls="quiz-explanation"]').first().click();
+  const figure = await page.locator('#quiz-explanation svg.hw').first().evaluate((svg) => {
+    const fills = [...svg.querySelectorAll('rect')].map((node) => getComputedStyle(node).fill);
+    return { boxes: fills.length, black: fills.filter((fill) => fill === 'rgb(0, 0, 0)').length, wide: svg.getBoundingClientRect().right > innerWidth };
+  });
+  assert.ok(figure.boxes > 0 && figure.black === 0 && !figure.wide, `自測頁詳解圖不正常：${JSON.stringify(figure)}`);
   await page.goto(`${base}/ds.html#q-${quizId}`);
   const article = page.locator(`[id="q-${quizId}"]`);
   const details = article.locator('details.solution');

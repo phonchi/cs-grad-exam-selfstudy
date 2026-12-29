@@ -247,7 +247,7 @@ def single_vs_pipe():
     body += t(x(piped), y + 16, f"{piped} 做完", "green") + t(hw.W - 1, y + 16, f"{single} 做完", "red", "end")
     body += t(2, y + 36, f"再多一道：單週期加 {clock} ps，管線只加 {beat} ps", "b", "start")
     return figure(f"三道互不相依的指令：單週期 {single} ps，管線 {piped} ps", draw_svg("單週期與管線在同一條時間軸上的比較", y + 43, body),
-                  f"兩邊共用同一條時間軸（單位 ps）。管線每一級都要遷就最慢的 {beat} ps，所以單獨一道 lw 反而變成 5×{beat}＝{5 * beat} ps。"
+                  f"兩邊共用同一條時間軸（單位 ps）。管線裡 add、sub 不碰記憶體，也要空過 MEM 一拍。管線每一級都要遷就最慢的 {beat} ps，所以單獨一道 lw 反而變成 5×{beat}＝{5 * beat} ps。"
                   "變快的是整批指令，不是單一道。沒寫字的窄格是 ID 和 WB。")
 
 
@@ -279,7 +279,7 @@ def datapath_four():
         y += high
         if op == "beq":
             body += ln(((x(2) + wide / 2, y), (x(2) + wide / 2, y + 14), (x(0) + wide / 2, y + 14), (x(0) + wide / 2, y + 1)), "g")
-            body += t(x(2) + wide / 2 + 10, y + 19, "相等就把 PC 改成目標", "green", "start")
+            body += t(x(2) + wide / 2 + 10, y + 19, "相等就改下一拍的 PC", "green", "start")
             y += 24
         y += 12
     body += t(4, y + 12, f"單週期的一拍要等最慢的 lw，所以是 {clock} ps", "b", "start")
@@ -458,7 +458,7 @@ def cache_place():
             "區塊 5 也要去同一組。直接映射只有一格，只好擠掉區塊 1；2 路還有空格。", "再讀 0x04。直接映射剛把區塊 1 擠掉了，2 路還留著。")
     return figure(f"同四筆位址：直接映射命中 {rate(one)}，2 路命中 {rate(two)}",
                   place_panel(1) + place_panel(2) + trace([(says[k], place_frame(k)) for k in range(4)]),
-                  "把快取想成置物櫃：索引選幾號櫃，標籤認出是哪一盒，偏移是盒子裡第幾個位元組。盒子對了才算命中。"
+                  "位址 8 位元，每塊 4 個位元組，快取共 4 格。把快取想成置物櫃：索引選幾號櫃，標籤認出是哪一盒，偏移是盒子裡第幾個位元組。盒子對了才算命中。"
                   "改成 2 路後組數減半，索引少 1 位、標籤多 1 位，別沿用原來的切法。")
 
 
@@ -740,7 +740,7 @@ def dma_time():
     y += 74
     return figure("CPU 哪些時間被占住？輪詢全占，DMA 只占頭尾", draw_svg("輪詢、中斷、DMA 三種方式下 CPU 與裝置的時間軸", y, body),
                   "上面三張是搬 3 個字組的示意，看 CPU 那一列：虛線框才是空出來的時間。中斷省下的是等待，資料還是 CPU 自己搬，進出中斷也要時間，"
-                  "所以不一定比輪詢早做完。DMA 才是換人搬。最下面假設自己搬每個字組 10 拍，DMA 設定和確認各 500 拍。")
+                  "所以不一定比輪詢早做完。DMA 才是換人搬。每個字組準備 4 格、搬 1 格。最下面假設自己搬每個字組 10 拍，DMA 設定和確認各 500 拍。")
 
 
 # ---- 整科全貌圖 ----

@@ -14,6 +14,17 @@ source: 中山大學 106 學年度 碩士班招生考試 計算機結構 第 3.1
 
 ## 解答
 
+```fig-pipe
+title: 拆開 MEM 之後，只有 load 和 store 多一拍
+caption: M1、M2 是拆開的兩段。每一拍變短了，但要看這兩類指令多出來的拍數會不會吃掉好處。
+load 舊 | 1 | IF ID EX MEM WB
+load 新 | 1 | IF ID EX M1 M2 WB
+store 舊 | 1 | IF ID EX MEM
+store 新 | 1 | IF ID EX M1 M2
+R 型 | 1 | IF ID EX WB
+分支 | 1 | IF ID EX
+```
+
 依據效能公式，執行相同指令數 $\text{IC}$ 的程式時，中央處理器執行時間為：
 
 $$\text{CPU Time} = \frac{\text{IC} \times \text{CPI}}{\text{Clock Rate}}$$

@@ -15,6 +15,15 @@ source: 中正大學 110 學年度 碩士班招生考試 計算機系統 第 8 �
 
 ## 解答
 
+```fig-pipe
+title: 處理器 B：load 佔著記憶體，第 4 條只好晚一拍取指令
+caption: 單埠記憶體在第 4 拍只能服務一條指令。處理器 A 是雙埠，第 4 條在第 4 拍就能開始，不會有黃色這格。
+load | 1 | IF ID EX MEM WB
+第 2 條 | 2 | IF ID EX MEM WB
+第 3 條 | 3 | IF ID EX MEM WB
+第 4 條 | 4 | - IF ID EX MEM WB
+```
+
 依據中央處理器效能公式：
 
 $$\text{CPU Time} = \frac{\text{Instruction Count} \times \text{CPI}}{\text{Clock Rate}}$$

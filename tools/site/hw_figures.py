@@ -188,6 +188,9 @@ def gantt(rows, arrivals=None, label="甘特圖", palette=None, end=None, unit="
     start = min([s for row in rows for _, s, _ in row[1]] + [0])
     end = end or max(e for row in rows for _, _, e in row[1])
     left = 8 + max(13 * sum(1 if ord(c) > 127 else .62 for c in row[0]) for row in rows)
+    if arrivals:
+        first = '、'.join(n for n, a in arrivals if a == min(v for _, v in arrivals))
+        left = max(left, 32 + 6.5 * sum(1 if ord(c) > 127 else .62 for c in first))   # 「到達」不要和第一個到達的名字疊在一起
     note = max([7.4 * sum(1.7 if ord(c) > 127 else 1 for c in s) for row in rows for s in (row[2] if len(row) > 2 else ())] + [0])
     span = W - left - note - 12
     x = lambda v: left + (v - start) * span / (end - start)
@@ -201,7 +204,7 @@ def gantt(rows, arrivals=None, label="甘特圖", palette=None, end=None, unit="
             body += t(x(a), 15, "、".join(names), "b") + ln(((x(a), 19), (x(a), 31)), "m")
         y = 34
     for row in rows:
-        segs, last = row[1], -99
+        segs, last, dropped = row[1], -99, False
         body += t(2, y + 18, row[0], "b", "start")
         for name, s, e in segs:
             wide = x(e) - x(s)
@@ -214,12 +217,13 @@ def gantt(rows, arrivals=None, label="甘特圖", palette=None, end=None, unit="
             low = x(v) - last < 7.5 * len(text)   # 太擠就往下放一行
             body += f'<path class="grid" d="M{x(v):g} {y + 26}v{16 if low else 4}"/>' + t(x(v), y + (53 if low else 41), text, "mute")
             last = -99 if low else x(v)
+            dropped |= low
         for i, s in enumerate(row[2] if len(row) > 2 else ()):
             body += t(W - 2, y + 11 + i * 15, s, "b" if i == 0 else "", "end")
-        y += 56 if any(a[2] - a[1] < (end - start) / 34 for a in segs) else 48
+        y += 58 if dropped else 48
     if unit:
-        body += t(W - 2, y + 6, f"時間單位：{unit}", "mute", "end")
-        y += 12
+        body += t(W - 2, y + 9, f"時間單位：{unit}", "mute", "end")
+        y += 15
     return svg(label, y, body)
 
 
@@ -240,7 +244,8 @@ def state_lanes(jobs, segs, io=(), label="每個行程在每個時刻的狀態",
     result = stats(jobs, segs, io)
     end = max([e for _, _, e in segs] + [e for _, _, e in io])
     left = 12 + max(13 * sum(1 if ord(c) > 127 else .62 for c in n) for n, _, _ in jobs)
-    right = 78
+    texts = [f"等 {result[n]['waiting']:g}" + '＋00' * max(0, sum(1 for m, _, _ in list(segs) + list(io) if m == n) - 1) for n, _, _ in jobs]
+    right = max(78, min(W * .32, max(8.2 * sum(1.6 if ord(c) > 127 else 1 for c in s) for s in texts)))
     x = lambda v: left + v * (W - left - right) / end
     body, y = "", 6
     for name, arrive, _ in jobs:
@@ -313,7 +318,7 @@ def interleave(names, steps, shared, label="", shown=None, extra=()):
     col = (W - right - 8) / k
     body = ""
     for i, name in enumerate(names):
-        body += node(4 + i * col, 4, col - 6, 24, name, "own") + f'<path class="grid" d="M{4 + i * col + (col - 6) / 2:g} 28V{40 + 32 * len(steps)}"/>'
+        body += node(4 + i * col, 4, col - 6, 24, name, "own") + f'<path class="grid" d="M{4 + i * col + (col - 6) / 2:g} 28V{34 + 32 * len(steps)}"/>'
     body += t(W - right / 2, 21, shared, "green")
     y = 38
     for i, (who, text, value, style) in enumerate(steps):

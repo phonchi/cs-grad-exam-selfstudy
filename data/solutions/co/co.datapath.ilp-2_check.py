@@ -99,4 +99,17 @@ assert p2_direct2 == 5
 
 total_min_cycles = phase1_cycles + min(p2_horner, p2_direct1, p2_direct2)
 assert total_min_cycles == 21, f"Unexpected: {total_min_cycles}"
+
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+cells = lambda row: [c.strip() for c in row.split("|")[1].split(",")]
+cols = [c.strip() for c in figs[0][1]["cols"].split(",")]
+mul, add = (dict(zip(cols, cells(r))) for r in rows)
+assert add[str(phase1_cycles)] == "z*" and add[str(total_min_cycles)] == "Y*" and cols[-1] == str(total_min_cycles)
+assert mul["16"] == "p16" and add["16"] == "s15"
+assert [mul["18"], add["19"], mul["20"]] == ["t1", "t2", "t3"]
+
 print("OK co.datapath.ilp-2")

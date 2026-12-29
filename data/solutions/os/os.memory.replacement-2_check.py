@@ -48,4 +48,17 @@ expected_history = [
 assert len(refs) == 23
 assert history == expected_history
 assert faults == 15
+
+# 圖上的數字要和答案一致
+import sys; sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools/site"))
+from figure_blocks import blocks
+figs = blocks(__file__.replace("_check.py", ".md"), "解答")
+rows = figs[0][2]
+cells = lambda row: [c.strip() for c in row.split("|")[1].split(",")]
+top = [c for f in figs for c in cells(f[2][0])]
+kept = [[c for f in figs for c in cells(f[2][i])] for i in range(3)]
+assert [int(c[:-1]) for c in top] == refs and sum(c.endswith("!") for c in top) == faults
+for i, want in enumerate(history):
+    assert {int(k[i].rstrip("!*")) for k in kept if k[i] != "_"} == {v for v in want if v is not None}
+
 print("OK os.memory.replacement-2")
