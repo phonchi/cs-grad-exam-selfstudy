@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "site"))
 from site_markup import SEARCH_DOWN, SEARCH_DOWN_NOTE, front_matter, markdown, needs_search, paper_links, solution_sections, web_url
 from concept_visuals import render_visual
 from overview_figures import subject_map
+from hw_figures import HW_CSS
 from school_pages import read_claims, read_content, school_page
 from school_guide import guide_card, pixel_boss
 from subject_guide import subject_guide
@@ -644,13 +645,14 @@ def main():
                          "".join(nav_link(key, short[key], page) for key in entries) + '</div>')
         toc = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in anchors)
         toc = f'<nav class="toc" aria-label="本頁導覽">{toc}</nav>' if toc else ""
+        hw_css = HW_CSS if page in {"os", "co"} else ""
         page_css = "home.css" if page == "index" else "concept_visuals.css" if page in subjects else None
         html = page_template.substitute(
             title=escape(title), doc_title=escape(title if page == "index" else f"{title}｜資工所考古題衝刺站"),
             subtitle=f'<p>{escape(subtitle)}</p>' if subtitle else "", page=page, nav=tabs, toc=toc,
             school_choices="".join(f'<label><input type="checkbox" value="{key}">{escape(name)}</label>'
                                    for key, name in schools.items()),
-            css=css + ("\n" + asset(page_css) if page_css else ""), body=body, data=embedded({
+            css=css + ("\n" + asset(page_css) if page_css else "") + hw_css, body=body, data=embedded({
                 "schools": schools, "subjects": subjects, "short": short, "offered": offered, "added": added, **data,
             }), script=common + "\n" + script,
         )
@@ -680,7 +682,7 @@ def main():
         body, data, anchors = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
                                            direction["一"], topic_lookup)
         script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
-        if subject in {"ds", "algo", "net", "sec"}:  # 有逐步圖解的科目
+        if subject in {"ds", "algo", "net", "sec", "os", "co"}:  # 有逐步圖解的科目
             script += "\n" + asset("concept_visuals.js")
         script += "\n" + asset("glossary.js")
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", anchors,

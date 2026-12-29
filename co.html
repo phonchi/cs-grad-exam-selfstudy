@@ -1078,6 +1078,66 @@ details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size
 .attack-pair span { display: block; background: color-mix(in srgb, var(--accent3) 12%, var(--card)); padding: .15rem .3rem; }
 .concept-figure.concept-figure { max-width: 46rem; }
 .subject-map .concept-figure.concept-figure, .stop-card .concept-figure.concept-figure { max-width: none; }
+
+/* 硬體兩科：全貌圖依寬度切換橫式與直式；線條樣式在 hw_figures.HW_CSS */
+.b-user { --lay: #1a6b4a; }
+.b-kernel { --lay: #b03024; }
+.b-hw { --lay: #2c3e7a; }
+.map-wide { display: none; }
+.map-wide .hw { width: 100%; }
+@media (min-width: 900px) { .map-wide { display: block; } .map-tall { display: none; } }
+.ink-red { color: #b03024; }
+.ink-blue { color: #2c3e7a; }
+.concept-figure .ov-sub code { white-space: normal; }
+@media (min-width: 900px) {
+  /* 兩張以上的圖：圖並排兩欄放上面，文字在下面也分兩欄，不留半邊空白 */
+  .step-body.many { display: block; }
+  .step-body.many .step-figures, .step-body.many .step-text { columns: 2; column-gap: 1.6rem; }
+  .step-body.many .step-figures .concept-figure { break-inside: avoid; margin-top: 0; }
+  .step-body.many .step-text > * { break-inside: avoid; }
+  .step-body.many .step-text .step-details { break-inside: auto; }
+  .step-body.many .step-text .step-details dt { break-after: avoid; }
+}
+@media (min-width: 900px) {
+  .step-body.many .step-text { margin-top: 1rem; }
+  .step-body.many .step-details dd { break-inside: avoid; }
+}
+
+.hw { display: block; width: min(100%, 36rem); height: auto; margin: .3rem auto; background: #fffdf7; border-radius: 6px; break-inside: avoid; }
+.hw text { font: 500 12.5px 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; fill: #1a1a2e; }
+.hw .b { font-weight: 700; }
+.hw .big { font-size: 15px; font-weight: 700; }
+.hw .mute { fill: #635e54; }
+.hw .red { fill: #b03024; font-weight: 700; }
+.hw .green { fill: #1a6b4a; font-weight: 700; }
+.hw .blue { fill: #2c3e7a; font-weight: 700; }
+.hw .on { fill: #fff; font-weight: 700; }
+.hw .halo { paint-order: stroke; stroke: #fffdf7; stroke-width: 4px; stroke-linejoin: round; }
+.hw .code { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', 'Noto Sans TC', 'Noto Sans CJK TC', monospace; font-size: 12.5px; }
+.hw .box { fill: #fffdf7; stroke: #635e54; stroke-width: 1.3; }
+.hw .soft { fill: #f1ece0; stroke: #cfc6b3; }
+.hw .frame { fill: none; stroke: #2c3e7a; stroke-width: 2; }
+.hw .shared { fill: #e3efe8; stroke: #1a6b4a; stroke-width: 1.5; }
+.hw .own { fill: #e6e9f4; stroke: #2c3e7a; stroke-width: 1.3; }
+.hw .warn { fill: #fbe6e2; stroke: #b03024; stroke-width: 1.6; }
+.hw .run { fill: #2c3e7a; stroke: #fffdf7; }
+.hw .run2 { fill: #1a6b4a; stroke: #fffdf7; }
+.hw .run3 { fill: #935300; stroke: #fffdf7; }
+.hw .run4 { fill: #6b3f86; stroke: #fffdf7; }
+.hw .run5 { fill: #4a4a55; stroke: #fffdf7; }
+.hw .idle { fill: #fffdf7; stroke: #a49b8a; stroke-dasharray: 3 2; }
+.hw .ready { fill: #f6d58a; stroke: #b98a1d; }
+.hw .io { fill: #dcd6c8; stroke: #8d8677; }
+.hw .none { fill: none; stroke: #e1dacc; }
+.hw .grid { stroke: #cfc6b3; stroke-width: 1; }
+.hw .ln { fill: none; stroke: #2c3e7a; stroke-width: 1.9; stroke-linejoin: round; }
+.hw .ln.r { stroke: #b03024; }
+.hw .ln.g { stroke: #1a6b4a; }
+.hw .ln.m { stroke: #8d8677; }
+.hw .ln.dash { stroke-dasharray: 5 4; }
+.hw a:hover rect { stroke-width: 3; }
+.hw .hn { fill: #2c3e7a; } .hw .hr { fill: #b03024; } .hw .hg { fill: #1a6b4a; } .hw .hm { fill: #8d8677; }
+@media print { .hw, .hw * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 </style>
   <script>
     window.MathJax = {
@@ -1422,7 +1482,7 @@ details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size
 </ul>
 <h4>易混淆</h4>
 <ul>
-<li><p>Amdahl 定律中的比例 $f$ 指的是「<strong>原始執行時間占比</strong>」和「<strong>指令數占比</strong>」的差別在：若不同指令類型的 CPI 不同，某類指令佔總指令數 $20\%$ 並不代表佔總執行時間 $20\%$！代入 Amdahl 定律的 $f$ 必須是該類指令消耗的<strong>週期數（或執行時間）佔原總週期數的比例</strong>，直接代指令數比例必算錯。</p></li>
+<li><p>Amdahl 定律中的比例 $f$ 指的是「<strong>原始執行時間占比</strong>」和「<strong>指令數占比</strong>」的差別在：若不同指令類型的 CPI 不同，某類指令佔總指令數 $20\%$ 並不代表佔總執行時間 $20\%$！代入 Amdahl 定律的 $f$ 必須是該類指令消耗的<strong>週期數（或執行時間）佔原總週期數的比例</strong>，不能直接拿指令數比例代入。</p></li>
 <li><p>「MIPS 較高」和「執行時間較短」的差別在：MIPS 只看每秒跑幾百萬道指令，忽略了不同機器或編譯器完成同一個工作所需的總指令數 $IC$；若編譯器插入大量簡單的快速指令，雖可讓平均 CPI 下降、MIPS 飆高，卻因 $IC$ 暴增導致實際 CPU 執行時間變長。</p></li>
 <li><p>「每週期指令數（IPC）」和「每指令週期數（CPI）」的差別在：兩者互為倒數（$\text{IPC} = 1/\text{CPI}$）；若時脈頻率與總指令數相同，較小的 CPI 意味著較短的執行時間。另外管線停頓與快取失誤會使 CPI 增加、IPC 下降。</p></li>
 <li><p>Amdahl 定律和 Gustafson 定律的差別在：Amdahl 定律假設<strong>問題總規模固定</strong>，循序時間不變，加速比隨核心數在 $f&lt;1$ 時有上界 $\frac{1}{1-f}$；Gustafson 定律則假設<strong>平行執行時間固定，隨核心數增加可平行部分的工作量</strong>，此時放大後的可平行部分隨核心數線性成長，給出擴展加速比 $S(p)=1-\beta+\beta p$，其中 $\beta$ 是擴大規模後在 $p$ 核上量到的平行部分時間比例。</p></li>
@@ -3931,6 +3991,36 @@ function el(tag, value, className) {
   });
   setup('replacement', runReplacement);
   setup('cache', runCache, fields => { fields.ways.disabled = fields.mode.value === 'direct'; });
+})();
+
+(() => {
+  for (const trace of document.querySelectorAll('.concept-trace')) {
+    const controls = trace.querySelector('.trace-controls');
+    const previous = controls.querySelector('[data-trace-previous]');
+    const next = controls.querySelector('[data-trace-next]');
+    const status = trace.querySelector('.trace-status');
+    const steps = [...trace.querySelectorAll('.trace-step')];
+    let current = 0;
+
+    function show(index) {
+      if (index < 0 || index >= steps.length) return;
+      steps[current].hidden = true;
+      current = index;
+      steps[current].hidden = false;
+      const description = steps[current].querySelector('.trace-description').textContent;
+      status.textContent = `第 ${current + 1}／${steps.length} 步。${description}`;
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.setAttribute('aria-disabled', String(current === steps.length - 1));
+    }
+
+    for (const step of steps) step.hidden = true;
+    trace.classList.add('is-stepped');
+    show(0);
+    controls.hidden = status.hidden = false;
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    controls.querySelector('[data-trace-reset]').addEventListener('click', () => show(0));
+  }
 })();
 
 (() => {

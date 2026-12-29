@@ -204,19 +204,6 @@ def cache():
                   "緊接著讀 0x2C 會命中同一區塊的另一個位元組。")
 
 
-def process():
-    flow = diagram("分派 CPU 時由就緒進入執行，時間片用完則返回就緒。執行中若因 I/O 阻塞，"
-                   "則進入等待，等 I/O 完成再回就緒。",
-                   [((74, 58), "就緒", "node"), ((278, 58), "執行", "node"), ((278, 146), "等待", "node"),
-                    ((178, 30), "分派 CPU", "axis-label"), ((178, 83), "時間片用完", "axis-label"),
-                    ((305, 102), "阻塞", "axis-label"), ((148, 124), "I/O 完成", "axis-label")],
-                   [((100, 51), (250, 51), "arrow"), ((252, 65), (102, 65), "arrow"),
-                    ((278, 76), (278, 124), "arrow"), ((252, 142), (97, 77), "arrow")])
-    return figure("就緒、執行與等待之間的轉移", flow,
-                  "在單核心範例中，就緒行程可執行但正在等 CPU；等待行程須等事件完成，才能回就緒佇列等候分派。"
-                  "I/O 是輸入／輸出。")
-
-
 def hasse():
     graph = network("1 連到 2 和 3；2 和 3 分別連到 6。由下往上讀取整除關係。",
                     {"1": (180, 150), "2": (105, 90), "3": (255, 90), "6": (180, 30)},
@@ -295,7 +282,7 @@ def bayes():
 FIGURES = {
     "ds.sort.compare": sorting, "ds.tree.avl": avl, "ds.graph.traversal": bfs, "algo.graph.traversal": bfs,
     "algo.analysis.asymp": growth, "algo.analysis.recurrence": recurrence,
-    "co.datapath.pipeline": pipeline, "co.memory.cache": cache, "os.process.process": process,
+    "co.datapath.pipeline": pipeline, "co.memory.cache": cache,
     "dm.set.relation": hasse, "la.ortho.ls": projection, "prog.memory.pointers": pointers,
     "net.basic.performance": delays, "sec.crypto.publickey": public_keys, "prob.event.conditional": bayes,
 }

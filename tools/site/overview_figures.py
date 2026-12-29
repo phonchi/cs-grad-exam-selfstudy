@@ -1,4 +1,4 @@
-"""網路與資安的全局圖，以及攻略步驟裡直接看得到的圖。
+"""各科的全局圖，以及攻略步驟裡直接看得到的圖。硬體兩科的圖在 hw_*.py，這裡只登記。
 
 MAPS：科目頁最上方的整科地圖。STEP_FIGURES：步驟「圖：」欄位可用的圖名。
 手機上的字不能跟著大圖縮小，所以分層圖與工具地圖用 HTML 排版；SVG 一律以 340 寬繪製。
@@ -7,6 +7,8 @@ from html import escape
 from ipaddress import ip_network
 
 from concept_visuals import FIGURES, figure
+import hw_os
+import hw_os_more
 
 W = 340
 
@@ -277,12 +279,13 @@ def attack_places():
                   "紅色是攻擊，綠色是對應的防護。一次連線會依序經過這三個地方，先問攻擊打在哪一段。")
 
 
-MAPS = {"net": lambda: layer_map() + journey(), "sec": tool_map}
+MAPS = {"net": lambda: layer_map() + journey(), "sec": tool_map, "os": hw_os.os_map}
 STEP_FIGURES = {"subnet": subnet, "symmetric": symmetric, "public_key": public_key, "goals": goals, "dns_mail": dns_mail,
-                "attack_places": attack_places}
+                "attack_places": attack_places, **hw_os.STEP, **hw_os_more.STEP}
 PLACES = {
-    "net": (("app", "應用"), ("trans", "傳輸"), ("net", "網路"), ("link", "鏈結"), ("phys", "實體")),
+    "net": (("lay-app", "應用"), ("lay-trans", "傳輸"), ("lay-net", "網路"), ("lay-link", "鏈結"), ("lay-phys", "實體")),
     "sec": (("t-secret", "不讓人偷看"), ("t-intact", "不讓人偷改"), ("t-trust", "確認公鑰"), ("t-out", "加密以外")),
+    "os": (("b-user", "你的程式"), ("b-kernel", "核心"), ("b-hw", "硬體")),
 }
 
 
@@ -292,14 +295,15 @@ def subject_map(subject):
     return f'<section id="map" class="subject-map"><h2>先看整科的全貌</h2>{MAPS[subject]()}</section>'
 
 
-CARD_FIGURES = {"sec.crypto.symmetric": symmetric, "sec.crypto.publickey": public_key}
+CARD_FIGURES = {"sec.crypto.symmetric": (symmetric,), "sec.crypto.publickey": (public_key,), **hw_os.CARD,
+                **{topic: (draw,) for topic, draw in hw_os_more.CARD.items()}}
 
 
 def card_figure(topic):
     """概念卡裡再放一次流程圖；換掉箭頭的 id。"""
     if topic not in CARD_FIGURES:
         return ""
-    return CARD_FIGURES[topic]().replace(' id="', ' id="card-').replace("url(#", "url(#card-")
+    return "".join(draw() for draw in CARD_FIGURES[topic]).replace(' id="', ' id="card-').replace("url(#", "url(#card-")
 
 
 def step_figure(name):
@@ -317,6 +321,6 @@ def place(subject, spec):
     known = PLACES[subject]
     if not here <= {name for _, name in known} | {"整張圖"}:
         raise ValueError(f"{subject}: 不認得圖上的位置 {spec}")
-    chips = "".join(f'<li class="{"lay-" + code if subject == "net" else code}{" here" if name in here or "整張圖" in here else ""}">{name}</li>'
+    chips = "".join(f'<li class="{code}{" here" if name in here or "整張圖" in here else ""}">{name}</li>'
                     for code, name in known)
     return f'<a class="map-place" href="#map" aria-label="在全貌圖上的位置：{escape(spec)}。回全貌圖"><ol>{chips}</ol><span>回全貌圖 ↑</span></a>'

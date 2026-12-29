@@ -1168,7 +1168,7 @@ async function checkConceptVisuals(page, base, width) {
   const figures = [
     'ds.sort.compare', 'ds.tree.avl', 'ds.graph.traversal', 'algo.graph.traversal',
     'algo.analysis.asymp', 'algo.analysis.recurrence', 'co.datapath.pipeline', 'co.memory.cache',
-    'os.process.process', 'dm.set.relation', 'la.ortho.ls', 'prog.memory.pointers',
+    'os.process.process', 'os.sched.sched', 'os.sync.cs', 'os.process.thread', 'dm.set.relation', 'la.ortho.ls', 'prog.memory.pointers',
     'net.basic.performance', 'sec.crypto.publickey', 'prob.event.conditional',
     'sec.crypto.integrity', 'sec.crypto.trust', 'sec.threat.implementation', 'sec.basic.identity',
     'sec.crypto.symmetric', 'sec.threat.attacks', 'net.internet.routing', 'net.basic.layers', 'net.link.access',
@@ -1287,7 +1287,7 @@ async function checkGlossaryAndPacing(page, base, width) {
     await checkLayout(page, `${school} 作答節奏 ${width}`);
   }
   // 全局圖：不展開任何卡片就看得到，手機上的字不小於 11px，每一格都連得到步驟。
-  for (const [subject, figures] of [['net', 10], ['sec', 8]]) {
+  for (const [subject, figures] of [['net', 10], ['sec', 8], ['os', 14]]) {
     await page.goto(`${base}/${subject}.html`);
     await page.evaluate(() => document.fonts.ready);
     const seen = await page.evaluate(() => {
@@ -1299,24 +1299,36 @@ async function checkGlossaryAndPacing(page, base, width) {
           const scale = drawing ? drawing.getBoundingClientRect().width / drawing.viewBox.baseVal.width : 1;
           return parseFloat(getComputedStyle(node).fontSize) * scale < 11;
         }).map(node => node.textContent.trim());
-      const spill = figures.flatMap(figure => [...figure.querySelectorAll('svg.ov-svg rect.ov-box')]).filter(rect => {
+      const spill = figures.flatMap(figure => [...figure.querySelectorAll('svg.ov-svg rect.ov-box, svg.hw rect.box, svg.hw rect.own, svg.hw rect.shared, svg.hw rect.warn, svg.hw rect.ready, svg.hw rect.io, svg.hw rect.idle')]).filter(rect => {
         const outer = rect.getBoundingClientRect();
         let text = rect.nextElementSibling;
-        for (; text?.matches('text.ov-t'); text = text.nextElementSibling) {
+        for (; text?.matches('text'); text = text.nextElementSibling) {
           const inner = text.getBoundingClientRect();
           const inside = inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
-          if (inside && (inner.left < outer.left || inner.right > outer.right)) return true;
+          if (inside && inner.left < outer.right && inner.right > outer.left && (inner.left < outer.left || inner.right > outer.right)) return true;
         }
         return false;
       }).length;
+      const overlap = figures.flatMap(figure => [...figure.querySelectorAll('svg.hw')]).filter(drawing => drawing.checkVisibility()).flatMap(drawing => {
+        const words = [...drawing.querySelectorAll('text')].map(node => [node.textContent, node.getBoundingClientRect()]);
+        return words.flatMap(([word, a], i) => words.slice(i + 1).filter(([, b]) =>
+          Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2
+          && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > a.height * .35).map(([other]) => `${word}×${other}`));
+      });
       const ids = [...document.querySelectorAll('[id]')].map(node => node.id);
-      return { visible: figures.filter(figure => figure.checkVisibility()).length, small, spill,
+      return { overlap, visible: figures.filter(figure => figure.checkVisibility()).length, small, spill,
         broken: [...document.querySelectorAll('#map a[href^="#"], a.map-place')].filter(link => !document.querySelector(link.getAttribute('href'))).length,
         repeated: ids.filter((id, i) => ids.indexOf(id) !== i) };
     });
     assert.ok(seen.visible >= figures, `${subject} 只看得到 ${seen.visible} 張圖`);
     assert.deepEqual(seen.small, [], `${subject} ${width} 圖中有太小的字`);
+    // 逐步播放：預設第 1 步，可以往下走
+    for (const trace of await page.locator('.stop-card .concept-trace').all()) {
+      await trace.getByRole('button', { name: '下一步' }).click();
+      assert.match(await trace.getByRole('status').textContent(), /^第 2／/);
+    }
     assert.equal(seen.spill, 0, `${subject} ${width} 圖中有字超出方框`);
+    assert.deepEqual(seen.overlap, [], `${subject} ${width} 圖中有字疊在一起`);
     assert.equal(seen.broken, 0);
     assert.deepEqual(seen.repeated, []);
     await checkLayout(page, `${subject} 全局圖 ${width}`);

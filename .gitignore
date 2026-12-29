@@ -5,4 +5,5 @@ node_modules/
 work/
 solutions_full/build/
 solutions_full/drive/
-solutions_full/drive_hold/
+solutions_full/drive_hold*/
+solutions_full/drive_old/

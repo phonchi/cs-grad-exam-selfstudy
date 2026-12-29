@@ -90,7 +90,7 @@ class SubjectGuide(Guide):
                 f'<header><span class="stop-no">第 {i} 步</span><h3>{escape(title.strip())}</h3>'
                 f'<span class="stop-stamp" aria-hidden="true">通關</span></header>'
                 f'<ul class="stop-topics">{names}</ul>{place(self.subject, f.get("位置"))}'
-                + (f'<div class="step-body"><div class="step-figures">{figures}</div><div class="step-text">' if figures else "")
+                + (f'<div class="step-body{" many" if f["圖"].count("、") else ""}"><div class="step-figures">{figures}</div><div class="step-text">' if figures else "")
                 + f'<p>{self.inline(f.get("說明", ""))}</p>'
                 f'{self.terms(f.get("名詞"))}<dl class="step-details">{rows}</dl>{self.practice(f.get("練習"))}'
                 f'<label class="stop-check"><input type="checkbox" data-step-key="{self.subject}:{code}">'

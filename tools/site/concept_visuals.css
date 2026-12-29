@@ -399,3 +399,27 @@ details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size
 .attack-pair span { display: block; background: color-mix(in srgb, var(--accent3) 12%, var(--card)); padding: .15rem .3rem; }
 .concept-figure.concept-figure { max-width: 46rem; }
 .subject-map .concept-figure.concept-figure, .stop-card .concept-figure.concept-figure { max-width: none; }
+
+/* 硬體兩科：全貌圖依寬度切換橫式與直式；線條樣式在 hw_figures.HW_CSS */
+.b-user { --lay: #1a6b4a; }
+.b-kernel { --lay: #b03024; }
+.b-hw { --lay: #2c3e7a; }
+.map-wide { display: none; }
+.map-wide .hw { width: 100%; }
+@media (min-width: 900px) { .map-wide { display: block; } .map-tall { display: none; } }
+.ink-red { color: #b03024; }
+.ink-blue { color: #2c3e7a; }
+.concept-figure .ov-sub code { white-space: normal; }
+@media (min-width: 900px) {
+  /* 兩張以上的圖：圖並排兩欄放上面，文字在下面也分兩欄，不留半邊空白 */
+  .step-body.many { display: block; }
+  .step-body.many .step-figures, .step-body.many .step-text { columns: 2; column-gap: 1.6rem; }
+  .step-body.many .step-figures .concept-figure { break-inside: avoid; margin-top: 0; }
+  .step-body.many .step-text > * { break-inside: avoid; }
+  .step-body.many .step-text .step-details { break-inside: auto; }
+  .step-body.many .step-text .step-details dt { break-after: avoid; }
+}
+@media (min-width: 900px) {
+  .step-body.many .step-text { margin-top: 1rem; }
+  .step-body.many .step-details dd { break-inside: avoid; }
+}
