@@ -7,6 +7,7 @@ from html import escape
 from ipaddress import ip_network
 
 from concept_visuals import FIGURES, figure
+import hw_co
 import hw_os
 import hw_os_more
 
@@ -279,13 +280,14 @@ def attack_places():
                   "紅色是攻擊，綠色是對應的防護。一次連線會依序經過這三個地方，先問攻擊打在哪一段。")
 
 
-MAPS = {"net": lambda: layer_map() + journey(), "sec": tool_map, "os": hw_os.os_map}
+MAPS = {"net": lambda: layer_map() + journey(), "sec": tool_map, "os": hw_os.os_map, "co": hw_co.co_map}
 STEP_FIGURES = {"subnet": subnet, "symmetric": symmetric, "public_key": public_key, "goals": goals, "dns_mail": dns_mail,
-                "attack_places": attack_places, **hw_os.STEP, **hw_os_more.STEP}
+                "attack_places": attack_places, **hw_os.STEP, **hw_os_more.STEP, **hw_co.STEP}
 PLACES = {
     "net": (("lay-app", "應用"), ("lay-trans", "傳輸"), ("lay-net", "網路"), ("lay-link", "鏈結"), ("lay-phys", "實體")),
     "sec": (("t-secret", "不讓人偷看"), ("t-intact", "不讓人偷改"), ("t-trust", "確認公鑰"), ("t-out", "加密以外")),
     "os": (("b-user", "你的程式"), ("b-kernel", "核心"), ("b-hw", "硬體")),
+    "co": (("c-time", "時間公式"), ("c-path", "指令怎麼走"), ("c-data", "資料怎麼拿")),
 }
 
 
@@ -296,7 +298,7 @@ def subject_map(subject):
 
 
 CARD_FIGURES = {"sec.crypto.symmetric": (symmetric,), "sec.crypto.publickey": (public_key,), **hw_os.CARD,
-                **{topic: (draw,) for topic, draw in hw_os_more.CARD.items()}}
+                **{topic: (draw,) for topic, draw in {**hw_os_more.CARD, **hw_co.CARD, "co.memory.translation": hw_os_more.translate}.items()}}
 
 
 def card_figure(topic):

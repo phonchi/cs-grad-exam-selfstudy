@@ -134,7 +134,7 @@ def translated():
     return page, offset, FRAMES[page], FRAMES[page] * PAGE + offset
 
 
-CONTIGUOUS, LINKED, INDEX_BLOCK, WANT = (3, 4, 5, 6, 7), (9, 2, 7, 4, 6), 0, 4
+CONTIGUOUS, LINKED, INDEX_BLOCK, WANT = (3, 4, 5, 6, 7), (9, 2, 7, 3, 6), 0, 4
 
 
 def reads(kind, k):
@@ -164,16 +164,16 @@ def syscall_return():
     body += r(286, 98, 50, 154, "io") + t(311, 164, "磁碟", "b") + t(311, 181, "讀取中")
     body += node(286, 324, 50, 28, "計時器", "io")
     body += ln(((62, 90), (147, 90)), "r") + t(104, 82, "① 陷阱", "red") + t(104, 106, "read()", "code")
-    body += ln(((234, 110), (285, 110)), "m") + t(260, 103, "去讀")
-    body += ln(((148, 150), (131, 150)), "m")
-    body += ln(((286, 244), (235, 244)), "n", True) + t(260, 236, "④ 中斷", "blue")
-    body += ln(((148, 287), (131, 287)), "m")
-    body += ln(((286, 338), (235, 338)), "n", True) + t(260, 330, "⑥ 中斷", "blue")
-    body += ln(((148, 362), (63, 362)), "m") + t(104, 380, "回使用者模式")
+    body += ln(((234, 110), (285, 110)), "n") + t(260, 103, "去讀")
+    body += ln(((148, 150), (131, 150)), "n")
+    body += ln(((286, 244), (235, 244)), "r", True) + t(260, 236, "④ 中斷", "red")
+    body += ln(((148, 287), (131, 287)), "n")
+    body += ln(((286, 338), (235, 338)), "r", True) + t(260, 330, "⑥ 中斷", "red")
+    body += ln(((148, 362), (63, 362)), "n") + t(104, 380, "回使用者模式")
     y = 408
     body += ln(((6, y - 4), (36, y - 4)), "r") + t(42, y, "陷阱：A 自己的指令引起", "", "start")
-    body += ln(((6, y + 15), (36, y + 15)), "n", True) + t(42, y + 19, "中斷：裝置發出，打斷正在跑的程式", "", "start")
-    body += ln(((6, y + 34), (36, y + 34)), "m") + t(42, y + 38, "核心交代工作，或把 CPU 交給程式", "", "start")
+    body += ln(((6, y + 15), (36, y + 15)), "r", True) + t(42, y + 19, "中斷：裝置發出，打斷正在跑的程式", "", "start")
+    body += ln(((6, y + 34), (36, y + 34)), "n") + t(42, y + 38, "核心交代工作，或把 CPU 交給程式", "", "start")
     return figure("呼叫 read() 之後，CPU 先去跑別人", svg("程式 A 呼叫 read 後，核心、程式 B 與裝置的時序", y + 48, body),
                   "由上往下是時間，藍色方塊代表 CPU 正在跑那個程式。磁碟讀完，A 只是回到就緒，還要再等一次才輪到它。"
                   "這裡假設核心處理完磁碟中斷，先讓 B 用完時間片。")
@@ -204,8 +204,8 @@ def _rag(x0, two):
 
 def resource_graph():
     body = _rag(2, False) + '<path class="grid" d="M170 8V322"/>' + _rag(178, True)
-    body += ln(((6, 342), (36, 342)), "r", True) + t(42, 346, "行程 → 資源：在等", "", "start")
-    body += ln(((180, 342), (210, 342)), "g") + t(216, 346, "資源 → 行程：已拿", "", "start")
+    body += ln(((6, 342), (36, 342)), "r", True) + t(42, 346, "行程 → 資源：請求", "", "start")
+    body += ln(((180, 342), (210, 342)), "g") + t(216, 346, "資源 → 行程：已分配", "", "start")
     return figure("兩張圖都有環，只有左邊一定死結", svg("單一實例與多實例的資源配置圖", 356, body),
                   "圓圈是行程，方塊是資源，方塊裡一個點就是一個實例。順著箭頭 P1、R2、P2、R1 會繞回 P1，這就是環。"
                   "右邊能解開，是因為環外的 P3 不等人；P3 若也在等 P1 或 P2 手上的東西，照樣死結。")
@@ -246,7 +246,7 @@ def bank_rounds():
         body += r(x, y - 11, 14, 13, cls, 2) + t(x + 19, y, text, "", "start")
     body += '<path d="M242 246h16" stroke="#b98a1d" stroke-width="3"/>' + t(263, y, "這輪要的量", "", "start")
     return figure("可用資源一直變多，最後還是卡在 D", svg("銀行家演算法四輪的可用資源水位", y + 12, body),
-                  "每根柱子是一種資源的可用量，下方數字就是 Work。水位四種都蓋過要的量，那個行程才過關，做完把手上的全部還回來（綠色）。"
+                  "每根柱子是一種資源的可用量，下方數字就是可用量（Available）。水位四種都蓋過要的量，那個行程才過關，做完把手上的全部還回來（綠色）。"
                   "A、B、C 再多也沒用，P0 和 P4 都要 3 個 D，只剩 2 個，所以不安全。")
 
 
@@ -290,7 +290,7 @@ def translate():
     body += r(4, 322, 14, 13, "run", 2) + t(23, 333, "＝讀一次記憶體。查 TLB 不算。", "", "start")
     body += t(4, 352, "假設：單層分頁、不計快取；重做的次數另外算。", "", "start")
     return figure("同一個位址有三條路，差在讀幾次記憶體", svg("邏輯位址 2500 換成實體位址 7620", 138, top) + svg("TLB 命中、TLB 失誤與缺頁三條路", 360, body),
-                  "先切位址：頁號換成頁框號，偏移不變。數深藍方塊就知道讀幾次記憶體。TLB 失誤只是手邊沒抄到，頁還在記憶體；缺頁才要請核心處理。")
+                  "先切位址：頁號換成頁框號，偏移不變。TLB 失誤後查分頁表，才知道頁在不在記憶體；不在才是缺頁，要請核心處理。")
 
 
 # ---- 5 缺頁處理 ----
@@ -505,7 +505,7 @@ def alloc_ways():
         above, used = i % 2 == 0, i + 1 < WANT
         edge, level = (y, y - (28 if i == 0 else 14)) if above else (y + 38, y + 38 + (26 if i == 1 else 13))
         two += ln(((x(a), edge), (x(a), level), (x(b), level), (x(b), edge + (-1 if above else 1))), "n" if used else "m", not used)
-    two += t(4, 140, f"先讀 {reads('鏈結', WANT) - 1} 塊，照著 {' → '.join(map(str, LINKED[:WANT]))} 走", "", "start")
+    two += t(4, 140, f"先讀 {reads('鏈結', WANT) - 1} 塊，再讀第 4 塊：{' → '.join(map(str, LINKED[:WANT]))}", "", "start")
     three = head("索引", "一張清單記下所有位置", reads("索引", WANT)) + _disk(28, LINKED, (WANT,), INDEX_BLOCK)
     three += ln(((x(INDEX_BLOCK), 66), (x(INDEX_BLOCK), 112), (75, 112)), "n") + t(28, 130, "打開", "", "start")
     for i, b in enumerate(LINKED):

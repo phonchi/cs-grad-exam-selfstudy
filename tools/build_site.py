@@ -17,6 +17,7 @@ from site_markup import SEARCH_DOWN, SEARCH_DOWN_NOTE, front_matter, markdown, n
 from concept_visuals import render_visual
 from overview_figures import subject_map
 from hw_figures import HW_CSS
+from figure_blocks import FIG_CSS, with_figures
 from school_pages import read_claims, read_content, school_page
 from school_guide import guide_card, pixel_boss
 from subject_guide import subject_guide
@@ -46,6 +47,8 @@ SIMULATORS = {
 }
 
 PUBLIC_TERMS = {
+    "未命中": "失誤",
+    "直接對映": "直接映射",
     "以主標出現": "出題",
     "標註": "標出",
     "監聽式一致性協定": "監聽式快取同調協定",
@@ -142,7 +145,7 @@ def build_solutions(selection, papers):
             "school": entry["school"], "source": paper_links(paper),
             "question": markdown(public_text(sections["題目"]), heading_shift=2),
             "solution": "".join(
-                f"<h4>{name}</h4>{markdown(public_text(sections[name]), heading_shift=2)}" for name in ("解答", "答案", "常見錯誤")
+                f"<h4>{name}</h4>" + with_figures(public_text(sections[name]), lambda text: markdown(text, heading_shift=2)) for name in ("解答", "答案", "常見錯誤")
             ),
         })
     return solutions
@@ -645,7 +648,7 @@ def main():
                          "".join(nav_link(key, short[key], page) for key in entries) + '</div>')
         toc = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in anchors)
         toc = f'<nav class="toc" aria-label="本頁導覽">{toc}</nav>' if toc else ""
-        hw_css = HW_CSS if page in {"os", "co"} else ""
+        hw_css = FIG_CSS if page in {"os", "co"} else ""
         page_css = "home.css" if page == "index" else "concept_visuals.css" if page in subjects else None
         html = page_template.substitute(
             title=escape(title), doc_title=escape(title if page == "index" else f"{title}｜資工所考古題衝刺站"),

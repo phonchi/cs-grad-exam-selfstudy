@@ -67,7 +67,7 @@
 代號：sync
 站名：同步
 考點：os.sync.cs, os.sync.semaphore
-圖：race、bounded_waiting、peterson、bounded_buffer
+圖：race、peterson、bounded_waiting、bounded_buffer
 位置：你的程式
 先備：第 3 步，知道執行緒共用全域變數；第 4 步，知道執行到一半可能被換下來。
 說明：兩條執行緒同時改一個變數，結果可能少算一次。先看怎麼出錯，再看鎖和號誌怎麼擋。

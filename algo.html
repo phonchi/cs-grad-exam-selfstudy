@@ -1083,6 +1083,9 @@ details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size
 .b-user { --lay: #1a6b4a; }
 .b-kernel { --lay: #b03024; }
 .b-hw { --lay: #2c3e7a; }
+.c-time { --lay: #b03024; }
+.c-path { --lay: #2c3e7a; }
+.c-data { --lay: #1a6b4a; }
 .map-wide { display: none; }
 .map-wide .hw { width: 100%; }
 @media (min-width: 900px) { .map-wide { display: block; } .map-tall { display: none; } }
@@ -1102,6 +1105,7 @@ details.step-terms > summary { cursor: pointer; color: var(--accent3); font-size
   .step-body.many .step-text { margin-top: 1rem; }
   .step-body.many .step-details dd { break-inside: avoid; }
 }
+@media print { .map-tall .hw { max-height: 215mm; } .concept-figure { break-inside: avoid; } .step-body.many { display: block; } }
 </style>
   <script>
     window.MathJax = {

@@ -17,8 +17,8 @@ STORY = (
     ("kernel", "換人", "時間片用完", "sched", "計時中斷", "r"),
     ("user", "搶 count", "執行緒要上鎖", "sync", "又輪到它", "n"),
     ("hw", "查分頁表", "虛擬換成實體", "page", "讀寫變數", "m"),
-    ("kernel", "缺頁", "去磁碟拿頁", "fault", "缺頁例外", "r"),
-    ("user", "read()", "接著要讀檔", "file", "重做第 5 格", "n"),
+    ("kernel", "缺頁", "去磁碟拿頁", "fault", "缺頁陷阱", "r"),
+    ("user", "read()", "接著要讀檔", "file", "補頁重做", "n"),
     ("kernel", "去等待", "先讓別人跑", "boot", "系統呼叫", "r"),
     ("hw", "磁碟讀檔", "要好幾毫秒", "file", "交代磁碟", "n"),
     ("kernel", "回就緒", "再排一次隊", "boot", "磁碟中斷", "r"),
@@ -71,8 +71,8 @@ def story_tall():
 def os_map():
     return figure("作業系統全貌：跟著一支程式走一遍",
                   f'<div class="map-wide">{story_wide()}</div><div class="map-tall">{story_tall()}</div>',
-                  "照編號讀。<b class=\"ink-red\">紅箭頭</b>是進入核心的路，只有三種：程式主動請求（系統呼叫）、指令出狀況（例外）、裝置來通知（中斷）。"
-                  "<b class=\"ink-blue\">藍箭頭</b>是核心把事情交出去。每一格都能點，會跳到那一步。第 5 格的鎖如果拿錯順序，就會變成死結。")
+                  "作業系統替很多程式分配 CPU、記憶體和磁碟，這裡跟著其中一支走。<b class=\"ink-red\">紅箭頭</b>是進核心：程式主動請求（系統呼叫）、指令出狀況（陷阱）、裝置來通知（中斷）。"
+                  "<b class=\"ink-blue\">藍箭頭</b>是核心把事情交出去，灰箭頭是程式自己讀寫記憶體。每一格都能點，會跳到那一步。")
 
 
 # ---- 排程 ----
@@ -89,7 +89,7 @@ def sched_compare():
     return figure("同樣三個行程，換一種排法，等待就不同", gantt(compare_rows(), ARRIVE, "四種排程法的甘特圖"),
                   "P1、P2、P3 在時刻 0、1、2 到達，需要 5、3、1 個單位的 CPU，右邊是平均等待和平均回應時間。"
                   "FCFS 讓短的 P3 等最久，這叫護航效應。RR 每次最多做 2 單位；它的平均等待沒有比 FCFS 少，但大家很快就輪到第一次。"
-                  "RR 同一時刻的規則：新到的先排，被換下的排後面。")
+                  "")
 
 
 def queue_frames(policy):
@@ -155,8 +155,8 @@ def waiting_time():
 # ---- 有限等待 ----
 BOUNDED = (
     ("tas", "只用 test_and_set 搶鎖", (("P0", "-WWWWWWWWW"), ("P1", "CC-1-2-3-4")), "互斥 ✓　進展 ✓　有限等待 ✗：沒有上限", "red"),
-    ("peterson", "Peterson 演算法", (("P0", "-WWWCC----"), ("P1", "--W1WWCC--")), "互斥 ✓　進展 ✓　有限等待 ✓：最多 1 次", "green"),
-    ("waiting", "waiting[] 排隊交棒（3 個行程）", (("P0", "-WWWWWCC--"), ("P1", "CCC-WWWWCC"), ("P2", "--W11-----")), "互斥 ✓　進展 ✓　有限等待 ✓：最多 n−1 次", "green"),
+    ("peterson", "Peterson 演算法", (("P0", "-WWCC-----"), ("P1", "-W1WWCC---")), "互斥 ✓　進展 ✓　有限等待 ✓：最多 1 次", "green"),
+    ("waiting", "waiting[] 依編號輪流交棒：P1 → P2 → P0", (("P0", "-WWWWCC---"), ("P1", "CCC-WWWCC-"), ("P2", "--W11-----")), "互斥 ✓　進展 ✓　有限等待 ✓：最多 n−1 次", "green"),
     ("strict", "嚴格交替（輪流用 turn）", (("P0", "CC-WWWWWWW"), ("P1", "----------")), "互斥 ✓　進展 ✗：P1 不來，P0 就進不去", "red"),
 )
 
@@ -169,9 +169,9 @@ def bounded_waiting():
     body = "".join(lane_block(title, rows, verdict, tone) for _, title, rows, verdict, tone in BOUNDED)
     key = svg("圖例", 20, legend((("想進，在等", "ready"), ("在臨界區", "run"), ("插隊進去", "warn")), 3))
     return figure("有限等待：P0 舉手之後，別人還能插隊幾次？", key + body,
-                  "由左到右是時間。從 P0 變黃色開始數，①②③ 是別人又進去的次數。有上限，才叫有限等待（bounded waiting）。第一種做法鎖一放開大家就搶，P0 每次都沒搶到。"
-                  "它數的是<strong>次數</strong>，和排程的等待時間（waiting time）是兩回事。"
-                  "最後一種沒人插隊，所以次數有上限，壞在另一個條件：進展（progress）。有的考卷要求「請求終究會獲准」才算有限等待，作答先寫清楚你用哪個定義。")
+                  "由左到右是時間。從 P0 登記完開始數（變黃色），圈號是別人又進去的次數。有上限，才叫有限等待（bounded waiting）。第一種做法鎖一放開大家就搶，P0 每次都沒搶到。"
+                  "它數的是<strong>次數</strong>，不是時間。"
+                  "最後一種沒人插隊，壞在另一個條件：進展（progress）。")
 
 
 PETERSON = (
@@ -220,11 +220,11 @@ def bounded_buffer():
     body += ln(((302, 110), (302, 155), (244, 155)), "g") + t(296, 134, "拿完", "", "end") + t(308, 134, "＋1", "green", "start")
     body += t(170, 128, "mutex：一次一人動緩衝區", "mute")
     wrong = interleave(("生產者", "消費者"), ((0, "wait(mutex) 拿到", "生產者", ""), (0, "wait(empty) 沒空格", "生產者", "wait"),
-                                       (1, "wait(mutex) 被占住", "生產者", "wait")), "mutex 在", "順序寫反造成死結",
+                                       (1, "wait(mutex) 被占住", "生產者", "wait")), "誰拿 mutex", "順序寫反造成死結",
                        extra=(("生產者等空格，消費者等 mutex，誰都動不了。", "red"),))
     return figure("生產者與消費者：三個號誌各管一件事",
                   svg("生產者放入、消費者取出，empty 與 full 的流向", 172, body) + '<p class="ov-sub">緩衝區滿的時候，生產者先拿 mutex 就會死結</p>' + wrong,
-                  "<code>empty</code> 和 <code>full</code> 管數量，<code>mutex</code> 管一次一人。順序一定是先等數量，再拿 <code>mutex</code>；離開時先還 <code>mutex</code>，再通知對方。")
+                  "<code>empty</code> 和 <code>full</code> 管數量，<code>mutex</code> 管一次一人。一開始 <code>empty</code>＝N、<code>full</code>＝0、<code>mutex</code>＝1。進去時一定先等數量，再拿 <code>mutex</code>；出來時兩個 <code>signal</code> 對調不會死結，習慣先還 <code>mutex</code>。")
 
 
 # ---- 執行緒 ----
@@ -282,15 +282,15 @@ def concurrency():
                 body += r(62 + i * 34, y, 34, 25, "run" if who == "A" else "run2", 2) + t(79 + i * 34, y + 17, who, "on")
             y += 30
         return svg(label, y + 2, body)
-    return figure("並行和平行差在「同一刻」", '<p class="ov-sub">並行 concurrency：例如一顆核心輪流做，兩件事都有進展</p>' + lanes((("核心 1", "ABABABAB"),), "單核心輪流執行 A、B")
-                  + '<p class="ov-sub">平行 parallelism：兩顆核心，同一刻真的一起跑</p>' + lanes((("核心 1", "AAAA"), ("核心 2", "BBBB")), "雙核心同時執行 A、B"),
+    return figure("並行和平行差在「同一刻」", '<p class="ov-sub">並行 concurrency：例如一顆核心輪流做，兩件事都有進展</p>' + lanes((("CPU 1", "ABABABAB"),), "單核心輪流執行 A、B")
+                  + '<p class="ov-sub">平行 parallelism：兩顆核心，同一刻真的一起跑</p>' + lanes((("CPU 1", "AAAA"), ("CPU 2", "BBBB")), "雙核心同時執行 A、B"),
                   "由左到右是時間。做同樣多的事，上面要 8 格，下面 4 格就做完。")
 
 
 # ---- 行程 ----
 def fork_tree():
-    both = fork_lanes(("第1個", "第2個", "區塊內"), (("P0", "P1", 0), ("P0", "P2", 1), ("P0", "P3", 2)), {"P0": "都不是 0", "P1": "0，跳過", "P2": "0，跳過"}, "&& 版本產生 4 個行程")
-    either = fork_lanes(("第1個", "第2個", "區塊內"), (("P0", "P2", 2), ("P0", "P1", 0), ("P1", "P4", 2), ("P1", "P3", 1)), {"P3": "兩個都 0", "P0": "第1個就真"}, "|| 版本產生 5 個行程")
+    both = fork_lanes(("第1個", "第2個", "區塊內"), (("P0", "P1", 0), ("P0", "P2", 1), ("P0", "P3", 2)), {"P0": "都不是 0", "P1": "0，不再 fork", "P2": "0，不再 fork"}, "&& 版本產生 4 個行程")
+    either = fork_lanes(("第1個", "第2個", "區塊內"), (("P0", "P2", 2), ("P0", "P1", 0), ("P1", "P4", 2), ("P1", "P3", 1)), {"P3": "兩個都 0", "P0": "第1個就真", "P1": "第2個才真"}, "|| 版本產生 5 個行程")
     return figure("fork 題：一個行程一條線，碰到 fork 就分岔",
                   '<p class="ov-sub"><code>if (fork() &amp;&amp; fork()) { fork(); }</code>　共 4 個行程</p>' + both
                   + '<p class="ov-sub"><code>if (fork() || fork()) { fork(); }</code>　共 5 個行程</p>' + either,
@@ -299,7 +299,7 @@ def fork_tree():
 
 
 def five_states():
-    body = node(2, 14, 56, 40, ("新建", "new")) + node(282, 14, 56, 40, ("終止", "end"))
+    body = node(2, 14, 56, 40, ("新建", "new")) + node(282, 14, 56, 40, ("終止", "exit"))
     body += node(60, 100, 72, 44, ("就緒", "ready"), "ready") + node(208, 100, 72, 44, ("執行", "running"), "run", "on") + node(134, 208, 72, 44, ("等待", "waiting"), "io")
     body += ln(((30, 56), (30, 122), (58, 122)), "n") + t(36, 78, "載入", "", "start")
     body += ln(((282, 122), (310, 122), (310, 56)), "n") + t(304, 78, "結束", "", "end")

@@ -297,8 +297,11 @@ def cells(rows, notes=(), label="", kinds=None, left=30):
                 body += t(x + wide / 2, y + 16.5, "①②③④⑤"[int(s) - 1], "red")
             i = j + 1
         y += 29
-    for text, cls in notes:
-        body += t(2, y + 13, text, cls, "start")
+    for text, cls in notes:   # 有 ✓ ✗ 的結論逐項上色，整行一起紅會看成全錯
+        line = t(2, y + 13, text, "b" if "✗" in text or "✓" in text else cls, "start")
+        for part in text.split("　") if "✗" in text or "✓" in text else ():
+            line = line.replace(part, f'<tspan class="{"red" if "✗" in part else "green"}">{part}</tspan>', 1)
+        body += line
         y += 17
     return svg(label, y + 4, body)
 
