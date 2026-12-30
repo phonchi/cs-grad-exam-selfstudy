@@ -55,7 +55,7 @@
 - shortest remaining time first | SRTF; SRT; preemptive SJF | 最短剩餘時間優先 |  | 可搶占的 SJF：有剩餘時間更短的進來就換人 | os.sched.sched
 - dispatch | dispatcher | 分派 | 分派器 | 把 CPU 交給排程器選中的行程，過程包含上下文切換 | os.sched.sched
 - round-robin | RR; round robin | 循環分時 | 依序循環; 輪轉法; 陸：時間片輪轉 | 每人輪流跑一個時間片，用完排到隊尾；AVL 樹的 RR 是右右失衡 | os.sched.sched
-- time quantum | time slice | 時間片 | 時間配額; 時間量 | 輪流分時（RR）每次最多讓一個行程連續跑多久 | os.sched.sched
+- time quantum | time slice | 時間片 | 時間配額; 時間量 | 循環分時（RR）每次最多讓一個行程連續跑多久 | os.sched.sched
 - priority scheduling | priority | 優先權排程 | 優先等級排程 | 優先權高的先做；注意題目是數字小還是大代表高 | os.sched.sched
 - multilevel feedback queue | MLFQ; MFQ | 多層回饋佇列 | 多層反饋佇列 | 多個佇列，行程會依表現在佇列間升降 | os.sched.sched
 - turnaround time |  | 周轉時間 | 回復時間; 往返時間 | 完成時刻減到達時刻 | os.sched.sched
