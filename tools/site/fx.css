@@ -1,0 +1,127 @@
+/* 暖色卡片。圖的外框、名詞列、SVG 筆畫；網站與詳解 PDF 共用。SVG 的筆畫類別只在 svg.fxs 內生效。 */
+.fx { --ivory: #faf9f5; --card: #fff; --ink: #1f1e1b; --mid: #55524b; --soft: #6f6b62; --line: #d9d5ca; --band: #f3f0e8; --dark: #3d3b36;
+  --clay: #d97757; --clay-d: #a8482a; --clay-s: #fbe9df; --olive: #5d7044; --olive-d: #465633; --olive-s: #edf0e4;
+  /* 舊圖沿用的變數，在卡片內改成同一組顏色 */
+  --paper: #faf9f5; --card-border: #d9d5ca; --muted: #55524b; --accent: #a8482a; --accent2: #4a4841; --accent3: #5d7044;
+  --serif: 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', serif; --mono: 'JetBrains Mono', 'DejaVu Sans Mono', 'Noto Sans TC', 'Noto Sans CJK TC', monospace;
+  margin: 1.1rem 0 1.6rem; padding: clamp(.9rem, 2.6vw, 1.9rem); background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; color: var(--ink);
+  font: 400 1rem/1.7 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; container-type: inline-size; }
+.fx *, .fx *::before { box-sizing: border-box; }
+.fx .eyebrow { display: flex; align-items: center; gap: .6rem; margin: 0 0 .3rem; color: var(--clay-d); font-size: .84rem; font-weight: 600; }
+.fx .eyebrow::before { content: ""; width: 1.6rem; height: 2px; background: var(--clay); }
+.fx > h5 { margin: 0 0 1rem; color: var(--ink); font: 700 clamp(1.2rem, 3.2cqi, 1.75rem)/1.4 var(--serif); text-wrap: balance; }
+.fx > h5 b { color: var(--clay-d); }
+.fx .given { margin: 0 0 .6rem; font-size: .9rem; color: var(--mid); }
+.fx .grid { display: grid; gap: 1rem; }
+.fx .three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.fx .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fx .pane { margin: 0; padding: .8rem .85rem .9rem; background: var(--ivory); border: 1.5px solid var(--line); border-radius: 10px; min-width: 0; }
+.fx .three .pane { padding-inline: .6rem; }
+.fx .pair { grid-template-columns: 1fr 1fr; gap: .7rem; }
+.fx .col > p { margin: 0 0 .3rem; font-weight: 700; line-height: 1.4; }
+.fx .col > p small { display: block; margin-top: .2rem; font-weight: 400; color: var(--mid); }
+.fx .stack > .pane + .pane { margin-top: .9rem; }
+.fx .pane > p { margin: 0 0 .55rem; font-weight: 700; line-height: 1.45; }
+.fx .pane > p small, .fx .head small { display: block; color: var(--mid); font-size: .86rem; font-weight: 400; }
+.fx .no { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: .45rem; border-radius: 6px; background: var(--ink); color: #fff; font-size: .86rem; }
+.fx .head { display: flex; justify-content: space-between; gap: .8rem; align-items: flex-start; margin-bottom: .6rem; }
+.fx .head p { margin: 0; font-weight: 700; line-height: 1.45; }
+.fx :is(p, span).big, .fx .head p.big { flex: none; text-align: right; white-space: nowrap; font: 700 1.55rem/1 var(--serif); }
+.fx .big small { margin-top: .3rem; font: 400 .78rem/1.2 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif; }
+.fx :is(p, span).big.ok { color: var(--olive); }
+.fx p.verdict { margin: .55rem 0 0; font-size: .93rem; font-weight: 700; line-height: 1.55; }
+.fx ul.cond { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .88rem; font-weight: 700; }
+.fx ul.cond li { margin: 0; padding: .1rem .55rem; border-radius: 6px; }
+.fx ul.cond .y { background: var(--olive-s); color: var(--olive-d); }
+.fx ul.cond .x { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.fx ul.key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0 0 .9rem; padding: 0; list-style: none; font-size: .88rem; color: var(--mid); }
+.fx ul.key li { display: flex; align-items: center; gap: .45rem; margin: 0; }
+.fx ul.key svg { width: 2.1rem; flex: none; }
+.fx ul.key.after { margin: 1rem 0 0; }
+.fx .links { margin: .5rem 0 0 !important; font-size: .86rem; font-weight: 400 !important; color: var(--mid); }
+.fx a { color: var(--clay-d); }
+.fx .detail { margin: .8rem 0 0; color: var(--mid); font-size: .92rem; min-height: 1.7em; }
+.fx > figcaption, .fx .tip { margin: 1.05rem 0 0; padding: .7rem .95rem; background: var(--clay-s); border-radius: 8px; color: var(--ink); font-size: .96rem; line-height: 1.7; }
+.fx > figcaption :is(b, strong) { color: var(--clay-d); }
+.fx .terms { margin: 1.2rem 0 0; padding-top: .95rem; border-top: 1.5px solid var(--line); }
+.fx .terms > p { margin: 0 0 .55rem; font-weight: 700; font-size: .94rem; }
+.fx .terms dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .55rem 1.6rem; margin: 0; }
+.fx .terms dl > div { display: grid; grid-template-columns: 6.6rem 1fr; gap: .6rem; line-height: 1.55; }
+.fx .terms dt { font: 700 .92rem/1.65 var(--mono); color: var(--clay-d); overflow-wrap: anywhere; }
+.fx .terms dd { margin: 0; font-size: .92rem; min-width: 0; }
+.fx .terms dd b { margin-right: .35rem; }
+.fx .terms dd i { color: var(--soft); font-style: normal; font-size: .86rem; }
+.fx .terms dd > i:first-child { color: var(--ink); }
+.fx .terms dd span { display: block; color: var(--mid); }
+.fx ul.code { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .7rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.fx ul.code li { margin: 0; padding: .5rem .75rem; background: #2b2a27; border-radius: 8px; color: #f3f0e8; font: 600 .95rem/1.5 var(--mono); white-space: nowrap; }
+.fx ul.code small { display: block; font: 400 .82rem/1.5 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif; color: #cfcabd; }
+.fx ul.code em { color: #f0a489; font-style: normal; border-bottom: 2px solid #f0a489; }
+.fx ul.code u { color: #d9d38f; text-decoration: underline dashed 2px; text-underline-offset: 4px; }
+.fx .narrow, .fx .mid { display: none; }
+@container (max-width: 58rem) { .fx .wide { display: none; } .fx .mid { display: block; } }
+@container (max-width: 40rem) {
+  .fx .mid { display: none; } .fx .narrow { display: block; }
+  .fx .two { grid-template-columns: minmax(0, 1fr); }
+  .fx ul.code { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .fx ul.code li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .8rem; }
+}
+
+/* SVG 筆畫 */
+svg.fxs { display: block; width: 100%; height: auto; overflow: visible; }
+.fxs text { font: 500 14px 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; fill: var(--ink); }
+.fxs .m { fill: var(--mid); } .fxs .s { fill: var(--soft); } .fxs .b { font-weight: 700; } .fxs .w { fill: #fff; font-weight: 700; }
+.fxs .c { fill: var(--clay-d); font-weight: 700; } .fxs .o { fill: var(--olive); font-weight: 700; }
+.fxs .t13 { font-size: 13px; } .fxs .t16 { font-size: 16px; } .fxs .t20 { font-size: 20px; } .fxs .m2 { fill: var(--mid); font-size: 13px; font-weight: 500; }
+.fxs .mono { font-family: var(--mono); }
+.fxs .halo { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.fxs .box { fill: #fff; stroke: #8a867b; stroke-width: 1.4; } .fxs .dark { fill: var(--dark); stroke: var(--dark); }
+.fxs .hot { fill: var(--clay-s); stroke: var(--clay); stroke-width: 2.8; } .fxs .good { fill: var(--olive-s); stroke: var(--olive); stroke-width: 1.8; }
+.fxs .band { fill: var(--band); } .fxs .ghost { fill: none; stroke: #e6e2d8; stroke-width: 1.2; }
+.fxs .p1 { fill: #4a4841; } .fxs .p2 { fill: #dcd7ca; stroke: #8a867b; stroke-width: 1.2; } .fxs .p3 { fill: var(--clay); }
+.fxs .e { fill: none; stroke: #8a867b; stroke-width: 1.8; } .fxs .e.hotln { stroke: var(--clay-d); stroke-width: 3.2; } .fxs .e.dash { stroke-dasharray: 5 4; }
+.fxs .ah { fill: #8a867b; } .fxs .ah.hot2 { fill: var(--clay-d); }
+.fxs .tick { fill: none; stroke: #cfcabd; stroke-width: 1.2; } .fxs .tick.hot2 { stroke: var(--clay-d); stroke-width: 2; stroke-dasharray: 5 4; }
+
+/* 點一格：聚焦相關的格子 */
+.fx [data-pick] { cursor: pointer; outline: none; }
+.fx [data-pick]:hover .box, .fx [data-pick]:focus-visible :is(.box, rect) { stroke: var(--clay-d); stroke-width: 2.8; }
+.fx.focus [data-k] { opacity: .2; transition: opacity .15s; } .fx.focus [data-k].on { opacity: 1; }
+
+/* 逐步圖 */
+.fx .trace-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .7rem; }
+.fx .trace-controls .btn { border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+.fx .trace-controls .btn-step { background: var(--clay-d); border-color: var(--clay-d); color: #fff; }
+.fx .trace-controls [aria-disabled="true"] { background: var(--band); border-color: var(--line); color: var(--soft); }
+.fx .trace-dots { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.fx .trace-dots li { margin: 0; width: 1.5rem; height: .42rem; border-radius: 3px; background: var(--line); }
+.fx .trace-dots li.done { background: #a49f92; } .fx .trace-dots li.now { background: var(--clay); }
+.fx .trace-status, .fx .trace-description { min-height: 3.4em; margin: 0 0 .6rem; padding: .5rem .8rem; border-left: 3px solid var(--clay); background: var(--ivory); font-weight: 600; }
+.fx .trace-description { min-height: 0; }
+
+/* PDF：固定用中等寬度的版面 */
+.fx.pdf, .sol-fig.fx { container-type: normal; padding: 10pt 12pt; border-radius: 8px; break-inside: avoid; font-size: 9.5pt; }
+.fx.pdf .wide, .fx.pdf .narrow { display: none; } .fx.pdf .mid { display: block; }
+
+@media print { .fx, .fx * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } .fx .detail { display: none; } .fx { break-inside: avoid; } }
+
+/* 步驟卡：圖佔滿整個寬度、由上往下讀，說明文字放圖的下面 */
+.concept-figure.fx, .concept-figure.concept-figure.fx { max-width: none; background: var(--card); font-size: 1rem; }
+@media (min-width: 900px) {
+  .step-body, .step-body.many { display: block; }
+  .step-body .step-figures, .step-body.many .step-figures { columns: auto; }
+  .step-body .step-text { columns: 2; column-gap: 1.8rem; margin-top: 1rem; }
+  .step-body .step-text > * { break-inside: avoid; }
+  .step-body .step-text .step-details { break-inside: auto; }
+}
+@media (max-width: 599px) {
+  .fx, .concept-figure.fx { padding: .9rem .6rem; }
+  .sol-fig.fx { padding: .7rem .1rem; border-inline: 0; border-radius: 0; }
+  .topic-content { padding-inline: .3rem; }
+  .topic-content > :not(.topic-panel), .topic-panel > :not(.fx) { margin-inline: .5rem; }
+  .topic-panel .exercise { margin-inline: 0; padding-inline: .3rem; }
+  .stop-card { padding-inline: .35rem; }
+  .stop-card > :not(.step-body), .step-body > .step-text { padding-inline: .75rem; }
+  .fx .terms dl > div { grid-template-columns: 5.4rem 1fr; }
+  .fx .terms dt { font-size: .84rem; letter-spacing: -.02em; }
+}

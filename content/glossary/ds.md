@@ -21,6 +21,7 @@
 - dequeue |  | 取出 | 出列 | 從佇列前端拿走一筆；別和 deque 看混 | ds.linear.queue
 - deque | double-ended queue | 雙端佇列 |  | 兩端都能放、都能拿的佇列 | ds.linear.queue
 - circular queue | circular buffer | 環狀佇列 | 循環佇列 |  | ds.linear.queue
+- LIFO | last-in first-out; last in first out | 後進先出 |  | 最晚放的最先拿，堆疊的規則 | ds.linear.stack
 
 ## 樹的基本名詞
 - binary tree |  | 二元樹 | 陸：二叉樹 |  | ds.tree.binary
@@ -46,7 +47,7 @@
 ## 搜尋樹與平衡樹
 - binary search tree | BST | 二元搜尋樹 | 陸：二叉查找樹 |  | ds.tree.bst
 - inorder successor |  | 中序後繼 | 後繼者 |  | ds.tree.bst
-- AVL tree |  | AVL 樹 | 高度平衡樹 |  | ds.tree.avl
+- AVL tree | AVL | AVL 樹 | 高度平衡樹 |  | ds.tree.avl
 - balance factor | BF | 平衡因子 |  |  | ds.tree.avl
 - rotation | single rotation; double rotation; left rotation; right rotation | 旋轉 |  |  | ds.tree.avl
 - red-black tree | RB tree; red black tree | 紅黑樹 |  |  | ds.tree.redblack
@@ -62,6 +63,8 @@
 - disjoint set | union-find; disjoint-set forest | 不相交集合 | 互斥集合; 陸：並查集 | 支援 find 查代表、union 合併兩群的結構 | ds.tree.unionfind
 - union by rank |  | 依秩合併 | 按秩合併 | 並查集合併時，把 rank 小的樹根接到 rank 大的底下 | ds.tree.unionfind
 - path compression | | 路徑壓縮 | | 並查集查根時，順手把經過的節點直接接到根 | ds.tree.unionfind
+- AVL imbalance cases | LL; RR; LR; RL | AVL 失衡的四種型態 |  | 插入時，從失衡節點往新節點走的前兩步方向，L 是左、R 是右；作業系統的 RR 是循環分時排程 | ds.tree.avl
+- NIL | NIL node; null leaf | 空節點 | 空葉; 外部節點 | 該放子節點卻沒有節點的空位置，紅黑樹把它當成黑色的葉 | ds.tree.redblack
 
 ## 堆積
 - heap | binary heap | 堆積 | 陸：堆 | 二元堆積：父節點不比子節點差的完全二元樹；不是記憶體的堆積區 | ds.tree.heap
@@ -98,7 +101,7 @@
 - quadratic probing |  | 平方探查 | 二次探測 | 第 $i$ 次探查跳 $i$ 的二次式，再對表長取餘數 | ds.hash.open_addressing
 - double hashing |  | 雙重雜湊 |  |  | ds.hash.open_addressing
 - clustering | primary clustering; secondary clustering | 聚集 | 群聚 |  | ds.hash.open_addressing
-- tombstone | deleted marker | 墓碑 | 刪除記號 | 刪除時留下的記號，讓後面的搜尋不會提早停 | ds.hash.open_addressing
+- tombstone | deleted marker; DELETED | 墓碑 | 刪除記號 | 刪除時留下的記號，讓後面的搜尋不會提早停 | ds.hash.open_addressing
 
 ## 排序與搜尋
 - comparison sort | comparison-based sort | 比較式排序 |  |  | ds.sort.compare

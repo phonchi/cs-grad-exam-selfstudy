@@ -5,11 +5,23 @@
 - privileged instruction |  | 特權指令 |  |  | os.intro.structure
 - system call | syscall | 系統呼叫 | 陸：系統調用 |  | os.intro.structure
 - interrupt |  | 中斷 |  |  | os.intro.structure
-- trap | exception; software interrupt | 陷阱 | 軟體中斷; 例外 | 程式自己引起、主動進入核心，例如系統呼叫；外部裝置引起的叫中斷 | os.intro.structure
+- exception | processor exception | 例外 | 陸：異常 | 正在跑的指令出狀況，硬體轉進核心處理；例如缺頁、除以零 | os.intro.structure
+- trap | software interrupt | 陷阱 |  | 程式用指令主動進入核心，例如系統呼叫；有的課本把例外也叫 trap | os.intro.structure
 - interrupt service routine | ISR; interrupt handler | 中斷服務常式 | 中斷處理常式 | 中斷發生後核心用來處理它的程式，由中斷向量找到 | os.intro.structure
 - microkernel |  | 微核心 | 陸：微內核 | 核心只留最少功能，其餘服務移到使用者空間 | os.intro.structure
 - monolithic kernel | monolithic | 單體核心 | 單核心; 巨核心; 陸：宏內核 | 主要的系統服務都放在核心空間；別和單核心處理器搞混 | os.intro.structure
 - virtual machine | VM | 虛擬機器 | 陸：虛擬機 | 用軟體模擬出一台電腦；VM 也可能指虛擬記憶體，看上下文 | os.security.virtualization
+- operating system | OS | 作業系統 | 陸：操作系統 | 管理硬體、讓各個程式共用電腦的系統軟體 | os.intro.structure
+- central processing unit | CPU | 中央處理器 | 處理器 | 電腦裡負責執行指令的硬體；一顆 CPU 可以有多個核心 | os.intro.structure
+- graphics processing unit | GPU | 圖形處理器 | 繪圖處理器 | 擅長同時做大量相同計算的處理器，繪圖和 AI 都用它 | os.intro.structure
+- artificial intelligence | AI | 人工智慧 | 陸：人工智能 | 讓電腦做辨識、預測、對話這類工作的技術 | os.intro.structure
+- application programming interface | API | 應用程式介面 | 應用程式設計介面; 陸：應用程序接口 | 給程式設計師呼叫的一組函式與規則；背後不一定會用到系統呼叫 | os.intro.structure
+- POSIX | Portable Operating System Interface | 可攜式作業系統介面 | 陸：可移植操作系統接口 | 讓程式能在不同類 UNIX 系統間搬移的介面標準；只規定介面，不規定怎麼實作 | os.intro.structure
+- UNIX | Unix | UNIX 作業系統 |  | 貝爾實驗室開發的多人多工作業系統，Linux 沿用它的介面；名字是拿 Multics 開的玩笑，不是縮寫 | os.intro.structure
+- Berkeley Software Distribution | BSD | 柏克萊軟體套件 | BSD UNIX | 加州大學柏克萊分校改版的 UNIX；macOS 核心有一部分來自它 | os.intro.structure
+- loadable kernel module | LKM; kernel module | 可載入核心模組 | 陸：可加載內核模塊 | 系統執行中就能裝上或拆下的核心程式，例如驅動程式 | os.intro.structure
+- identifier | ID | 識別碼 | 陸：標識符 | 用來分辨是哪一個行程或執行緒的編號；計組的 ID 是管線的指令解碼階段 | os.process.process
+- random-access memory | RAM; random access memory | 隨機存取記憶體 | 主記憶體; 陸：隨機存取存儲器 | 可以直接讀寫任何位址的記憶體，一般斷電後內容就消失 | os.memory.alloc
 ## 行程與執行緒
 - process |  | 行程 | 處理程序; 陸：進程 |  | os.process.process
 - process control block | PCB | 行程控制表 | 行程控制區塊 | 核心替每個行程記的資料：狀態、PC、暫存器、開啟的檔案 | os.process.process
@@ -25,16 +37,25 @@
 - parallelism | parallel | 平行 | 陸：並行 | 真的同時執行；只是輪流推進的叫並行 concurrency | os.process.thread
 - stack |  | 堆疊 | 陸：棧 | 行程裡放區域變數與返回位址的區域；資料結構的 stack 是後進先出 | os.process.thread
 - heap |  | 堆積 | 陸：堆 | 程式動態配置用的記憶體區；和資料結構的堆積無關 | os.process.thread
+- process identifier | PID; process ID | 行程識別碼 | 陸：進程標識符 | 核心給每個行程的編號，同一時間不會重複 | os.process.process
+- parent process identifier | PPID; parent process ID | 父行程識別碼 |  | 建立這個行程的那個行程的編號 | os.process.process
+- thread identifier | TID; thread ID | 執行緒識別碼 |  | 用來分辨是哪一條執行緒的編號 | os.process.thread
+- program counter | PC; instruction pointer | 程式計數器 | 陸：程序計數器 | 記著下一道要執行的指令在哪裡，每條執行緒各有一份；平常說的 PC 是個人電腦 | os.process.thread
+- BSS segment | BSS; block started by symbol | BSS 區段 | 未初始化資料區段 | 放沒給初值或初值為 0 的全域與靜態變數的區段 | os.process.process
+- thread-local storage | TLS; thread local storage | 執行緒區域儲存 | 陸：線程局部存儲 | 每條執行緒各有一份的資料，同一條執行緒的函式都能用；資安的 TLS 是傳輸層安全協定 | os.process.thread
+- lightweight process | LWP; light-weight process | 輕量級行程 | 輕量行程 | 介於使用者執行緒和核心執行緒之間的虛擬處理器 | os.process.thread
+- Grand Central Dispatch | GCD | GCD 工作派送 |  | Apple 系統的執行緒管理技術，把工作放進佇列，由系統分配執行緒去做；離散數學的 GCD 是最大公因數 | os.process.thread
 ## CPU 排程
 - CPU scheduling | scheduling algorithm; scheduler | CPU 排程 | 排班; 陸：調度 | 決定就緒佇列裡誰先拿到 CPU | os.sched.sched
 - ready queue |  | 就緒佇列 | 陸：就緒隊列 |  | os.sched.sched
 - CPU burst | burst time | CPU 爆發 | CPU 叢發; CPU 分割 | 行程這一輪要連續用 CPU 多久 | os.sched.sched
 - preemptive | preemption; preemptive scheduling | 搶占 | 可搶先; 可奪取; 陸：搶佔式 | 可以把正在跑的行程中途換下來；nonpreemptive 則不行 | os.sched.sched
-- first-come, first-served | FCFS; FIFO | 先到先服務 | 先來先做 | 照到達順序做，不搶占 | os.sched.sched
+- first-come, first-served | FCFS | 先到先服務 | 先來先做 | 照到達順序做，不搶占 | os.sched.sched
 - shortest job first | SJF; shortest-job-first | 最短工作優先 | 最短工作先做 | 工作同時到達時，平均等待時間最小 | os.sched.sched
 - shortest remaining time first | SRTF; SRT; preemptive SJF | 最短剩餘時間優先 |  | 可搶占的 SJF：有剩餘時間更短的進來就換人 | os.sched.sched
-- round-robin | RR; round robin | 循環分時 | 依序循環; 輪轉法; 陸：時間片輪轉 | 每人輪流跑一個時間配額，用完排到隊尾 | os.sched.sched
-- time quantum | time slice | 時間配額 | 時間量; 陸：時間片 | RR 裡每次最多能連續跑的時間 | os.sched.sched
+- dispatch | dispatcher | 分派 | 分派器 | 把 CPU 交給排程器選中的行程，過程包含上下文切換 | os.sched.sched
+- round-robin | RR; round robin | 循環分時 | 依序循環; 輪轉法; 陸：時間片輪轉 | 每人輪流跑一個時間片，用完排到隊尾；AVL 樹的 RR 是右右失衡 | os.sched.sched
+- time quantum | time slice | 時間片 | 時間配額; 時間量 | 輪流分時（RR）每次最多讓一個行程連續跑多久 | os.sched.sched
 - priority scheduling | priority | 優先權排程 | 優先等級排程 | 優先權高的先做；注意題目是數字小還是大代表高 | os.sched.sched
 - multilevel feedback queue | MLFQ; MFQ | 多層回饋佇列 | 多層反饋佇列 | 多個佇列，行程會依表現在佇列間升降 | os.sched.sched
 - turnaround time |  | 周轉時間 | 回復時間; 往返時間 | 完成時刻減到達時刻 | os.sched.sched
@@ -43,11 +64,19 @@
 - convoy effect |  | 護航效應 | 護送現象 |  | os.sched.sched
 - starvation | indefinite blocking | 飢餓 | 餓死; 無限期阻塞 |  | os.sched.sched
 - aging |  | 老化 |  | 等越久優先權越高，用來解決飢餓 | os.sched.sched
+- process-contention scope | PCS; process contention scope | 行程競爭範圍 |  | 使用者執行緒只和同一行程裡的執行緒搶 LWP | os.process.thread
+- system-contention scope | SCS; system contention scope | 系統競爭範圍 |  | 核心執行緒和全系統的執行緒一起搶 CPU；一對一模型都用這種 | os.process.thread
+- symmetric multiprocessing | SMP; symmetric multiprocessor | 對稱多處理 | 對稱式多處理器 | 多顆處理器地位相同、共用記憶體，各自排程自己的工作 | os.sched.multicore
+- non-uniform memory access | NUMA; nonuniform memory access | 非一致記憶體存取 | 非均勻記憶體存取 | 處理器讀自己旁邊的記憶體較快，讀別顆旁邊的較慢 | os.sched.multicore
+- rate-monotonic scheduling | RM; RMS; rate monotonic | 速率單調排程 | 單調速率排程 | 週期越短的工作優先權越高，而且固定不變的即時排程 | os.sched.rt
+- earliest deadline first | EDF; earliest-deadline-first | 最早截止時間優先 | 最早期限優先 | 誰的截止時間最近就先做誰，優先權會隨時間改變 | os.sched.rt
+- worst-case execution time | WCET; worst case execution time | 最壞情況執行時間 | 最差執行時間 | 一段程式在最不利的情況下要跑多久；即時系統用它判斷來不來得及 | os.sched.rt
+- Completely Fair Scheduler | CFS | 完全公平排程器 | 陸：完全公平調度器 | Linux 的排程器，先讓加權後 CPU 用得最少的工作跑；6.6 版起逐步換成別的方法 | os.sched.sched
 ## 同步
 - race condition |  | 競爭條件 | 競爭情況; 競速狀況 |  | os.sync.cs
-- critical section | critical region | 臨界區 | 臨界區間; 臨界區段 |  | os.sync.cs
+- critical section | critical region; CS | 臨界區 | 臨界區間; 臨界區段 | 存取共用資料、同時只能一個人進去的程式段；計算機網路的 CS 是電路交換 | os.sync.cs
 - mutual exclusion |  | 互斥 |  | 同一時間最多一個在臨界區；也是死結四條件之一 | os.sync.cs
-- progress |  | 進展 | 行進 |  | os.sync.cs
+- progress |  | 進展 | 行進 | 裡面沒人時，只由想進的人決定誰進，而且不能一直拖著不決定 | os.sync.cs
 - bounded waiting |  | 有限等待 | 限制性等待 |  | os.sync.cs
 - atomic operation | atomic; atomically | 原子操作 | 不可分割運算; 單元運算 |  | os.sync.cs
 - test-and-set | test_and_set; TAS; TestAndSet | 測試並設定 |  | 硬體提供的原子指令：讀出舊值同時設成真，用來做鎖 | os.sync.cs
@@ -57,8 +86,9 @@
 - semaphore | counting semaphore; binary semaphore | 號誌 | 信號標; 陸：信號量 | 一個整數加 wait（P）、signal（V）兩個原子操作 | os.sync.semaphore
 - monitor |  | 監督器 | 監視器; 陸：管程 | 把共用資料和操作包在一起，保證一次只有一個在裡面執行 | os.sync.semaphore
 - condition variable |  | 條件變數 | 陸：條件變量 | 在 monitor 或鎖裡等某條件成立；signal 沒人等就沒作用 | os.sync.semaphore
-- producer-consumer problem | bounded-buffer problem | 生產者消費者問題 | 有限緩衝區問題 | 一方放、一方拿；緩衝區滿或空時要等 | os.sync.semaphore
+- producer-consumer problem | bounded-buffer problem | 生產者消費者問題 | 有限緩衝區問題 | 一方放、一方拿，滿了或空了就要等 | os.sync.semaphore
 - readers-writers problem | reader-writer | 讀者寫者問題 | 讀取者寫入者問題 | 多個讀者可同時讀，寫者必須獨占 | os.sync.semaphore
+- compare-and-swap | CAS; compare and swap; compare_and_swap | 比較並交換 |  | 硬體提供的原子指令：值和預期相同才換成新值，並回報舊值 | os.sync.cs
 ## 死結
 - deadlock |  | 死結 | 陸：死鎖 |  | os.deadlock.deadlock
 - hold and wait | hold-and-wait | 持有並等待 | 占用並等待 | 死結條件：手上拿著資源，又在等別的資源 | os.deadlock.deadlock
@@ -80,17 +110,31 @@
 - external fragmentation |  | 外部碎裂 | 外部斷裂; 陸：外部碎片 | 空位總量夠，但不相連而放不進去 | os.memory.alloc
 - virtual memory |  | 虛擬記憶體 | 陸：虛擬內存 | 讓行程能用比實體記憶體還大的位址空間 | os.memory.demand_paging
 - demand paging |  | 需求分頁 | 陸：請求分頁 |  | os.memory.demand_paging
-- page fault | page-fault | 缺頁 | 分頁錯誤; 頁錯誤 | 要用的頁不在記憶體；載入後重做那道指令，非法位址則終止 | os.memory.demand_paging
+- page fault | page-fault; PF | 缺頁 | 分頁錯誤; 頁錯誤 | 要用的頁不在記憶體；載入後重做那道指令，非法位址則終止 | os.memory.demand_paging
 - dirty bit | modify bit | 髒位元 | 修改位元 |  | os.memory.demand_paging
 - effective access time | EAT; effective memory access time | 有效存取時間 |  | 各種情況的時間乘上機率再相加，例如 TLB 命中或缺頁 | os.memory.demand_paging
-- copy-on-write | COW; copy on write | 寫入時複製 | 寫時複製 |  | os.memory.demand_paging
+- copy-on-write | COW; copy on write; CoW | 寫入時複製 | 寫時複製 | 先共用同一頁，有人要寫入時才複製一份 | os.memory.demand_paging
 - working set | working-set model | 工作集 | 工作集合 |  | os.memory.demand_paging
 - thrashing |  | 輾轉現象 | 顛簸; 陸：抖動 | 頁框太少，一直忙著換頁，CPU 使用率反而掉下來 | os.memory.demand_paging
 - page replacement | page-replacement algorithm | 頁面置換 | 分頁替換 | 頁框滿了，選一頁換出去騰位置 | os.memory.replacement
 - reference string |  | 參考串 | 參考字串; 陸：引用串 |  | os.memory.replacement
 - least recently used | LRU | 最近最少使用 | 最久未使用 | 換掉最久沒被用到的那一頁 | os.memory.replacement
+- first-in, first-out | FIFO | 先進先出 | | 頁面置換時換掉最早載入的那一頁；排程裡指照到達順序做，也叫 FCFS | os.memory.replacement
 - second-chance algorithm | clock algorithm; second chance | 二次機會 | 時鐘演算法 | FIFO 加參考位元：位元是 1 就清成 0 並放過一次 | os.memory.replacement
 - Belady's anomaly |  | Belady 異常 | Belady 反常 |  | os.memory.replacement
+- memory management unit | MMU; memory-management unit | 記憶體管理單元 | 陸：內存管理單元 | 執行時把邏輯位址換成實體位址的硬體 | os.memory.alloc
+- virtual page number | VPN | 虛擬頁號 | 虛擬分頁編號 | 虛擬位址去掉頁內偏移後剩下的部分，用來查分頁表；計算機網路的 VPN 是虛擬私人網路 | os.memory.alloc
+- page table entry | PTE; page-table entry | 分頁表項目 | 分頁表條目; 陸：頁表項 | 分頁表裡的一筆，記著一頁放在哪個頁框，以及有效位元等資訊 | os.memory.alloc
+- page-table base register | PTBR; page table base register | 分頁表基底暫存器 | 分頁表基址暫存器 | 記著目前行程的分頁表從哪個位址開始的暫存器 | os.memory.alloc
+- page-table length register | PTLR; page table length register | 分頁表長度暫存器 |  | 記著分頁表有多長的暫存器，用來檢查頁號有沒有超出範圍 | os.memory.alloc
+- kilobyte | KB | 千位元組 | 陸：千字節 | 標準上是 1000 個位元組；考題算記憶體時多半當 1024，看題目規定 | os.memory.alloc
+- gigabyte | GB | 十億位元組 | 陸：吉字節 | 標準上是十億個位元組；考題算記憶體時多半當 2 的 30 次方，看題目規定 | os.memory.alloc
+- kibibyte | KiB | 二進位千位元組 |  | 固定是 1024 個位元組，不會和 1000 搞混 | os.memory.alloc
+- mebibyte | MiB | 二進位百萬位元組 |  | 固定是 2 的 20 次方個位元組，也就是 1024 KiB | os.memory.alloc
+- gibibyte | GiB | 二進位十億位元組 |  | 固定是 2 的 30 次方個位元組，也就是 1024 MiB | os.memory.alloc
+- working-set size | WSS; working set size | 工作集大小 |  | 最近一段存取裡用到幾個不同的頁；全部行程加起來超過頁框數就會一直缺頁（thrashing） | os.memory.demand_paging
+- page-fault frequency | PFF; page fault frequency | 缺頁頻率 | 分頁錯誤頻率 | 看缺頁率增減頁框的方法：太高就多給，太低就收回 | os.memory.demand_paging
+- optimal page replacement | OPT; optimal algorithm; optimal page-replacement algorithm | 最佳置換 | 最佳頁面置換 | 換掉最久以後才會再用的那一頁，缺頁最少；要預知未來，只能拿來比較 | os.memory.replacement
 ## 儲存與檔案系統
 - file system |  | 檔案系統 | 陸：文件系統 | 管理磁碟上檔案與目錄怎麼存放的部分 | os.storage.fs
 - block | disk block | 區塊 | 磁碟區塊; 陸：塊 | 磁碟讀寫的最小單位；計組的 block 是快取區塊 | os.storage.fs
@@ -105,3 +149,22 @@
 - SCAN | elevator algorithm | 掃描法 | 電梯演算法 | 讀寫頭一路掃到底再折返；LOOK 只走到最遠的請求 | os.storage.disk
 - RAID | redundant array of independent disks; redundant array of inexpensive disks | 磁碟陣列 | 容錯式磁碟陣列 | 多顆磁碟合用：0 條帶、1 鏡射、5 分散同位元 | os.storage.disk
 - solid-state drive | SSD | 固態硬碟 | 陸：固態盤 | 沒有機械臂，不必尋軌；要重寫舊資料得先整塊抹除 | os.storage.ssd
+- file allocation table | FAT; FAT32; file-allocation table | 檔案配置表 | 檔案分配表; 陸：文件分配表 | 把每個區塊的下一塊在哪集中記成一張表；FAT32 是每筆 32 位元的版本 | os.storage.fs
+- file control block | FCB; file-control block | 檔案控制區塊 |  | 記一個檔案的擁有者、權限、大小和區塊位置的資料；在 UNIX 就是 inode | os.storage.fs
+- UNIX file system | UFS; Unix file system | UNIX 檔案系統 |  | UNIX 傳統的檔案系統，用 inode 和多層索引找區塊 | os.storage.fs
+- NTFS | New Technology File System | NTFS 檔案系統 | 新技術檔案系統 | Windows 主要的檔案系統，會先記日誌再改中繼資料 | os.storage.fs
+- Andrew File System | AFS | Andrew 檔案系統 |  | 卡內基美隆大學開發的分散式檔案系統；檔案關閉後，別人重新開檔才看得到更動 | os.storage.fs
+- log-structured file system | LFS; log-structured | 日誌結構檔案系統 | 陸：日誌結構文件系統 | 所有更動都依序接在日誌尾端寫入的檔案系統，把隨機寫入變成循序寫入 | os.storage.fs
+- write-ahead logging | WAL; write-ahead log | 預寫式日誌 | 先寫日誌 | 先把要做的更動寫進日誌並存妥，才去改真正的資料；當機後照日誌補做 | os.storage.fs
+- key-value store | KV; key-value | 鍵值儲存 | 陸：鍵值存儲 | 用鍵找到對應值的儲存方式，像一本存在磁碟或記憶體的字典 | os.misc.other
+- hard disk drive | HDD; hard disk | 硬碟 | 傳統硬碟; 陸：機械硬盤 | 用旋轉的磁碟片存資料，讀寫頭要移到定位才能讀 | os.storage.disk
+- cylinder-head-sector | CHS; cylinder head sector | 磁柱－磁頭－磁區定址 |  | 用磁柱、磁頭、磁區三個編號指出磁碟上的位置 | os.storage.disk
+- LOOK | LOOK scheduling | LOOK 法 |  | 讀寫頭走到這方向最後一個請求就折返；SCAN 則會走到磁碟盡頭 | os.storage.disk
+- exclusive or | XOR; exclusive OR | 互斥或 | 陸：異或 | 兩個位元不同得 1、相同得 0；RAID 用它算同位元，壞一顆可以算回來 | os.storage.disk
+- error-correcting code | ECC; error correcting code; error-correction code | 錯誤更正碼 | 陸：糾錯碼 | 跟資料一起存的額外位元，用來找出並修正少量錯誤；資安的 ECC 是橢圓曲線密碼學 | os.storage.disk
+- mean time to failure | MTTF | 平均故障前時間 | 平均失效時間 | 一個元件平均能用多久才壞 | os.storage.disk
+- mean time to repair | MTTR | 平均修復時間 |  | 壞掉之後平均要花多久修好 | os.storage.disk
+- mean time to data loss | MTTDL | 平均資料遺失時間 |  | 磁碟陣列平均撐多久才會真的丟失資料 | os.storage.disk
+- nonvolatile memory | NVM; non-volatile memory | 非揮發性記憶體 | 陸：非易失性存儲器 | 斷電後資料還在的記憶體，例如快閃記憶體 | os.storage.ssd
+- flash translation layer | FTL | 快閃記憶體轉譯層 | 陸：閃存轉換層 | SSD 裡把邏輯區塊對到實際快閃頁面的那一層，搬移資料時負責改對照表 | os.storage.ssd
+- TRIM | TRIM command | TRIM 指令 |  | 作業系統告訴 SSD 哪些區塊的資料已經不用了；大寫是慣例，不是縮寫 | os.storage.ssd

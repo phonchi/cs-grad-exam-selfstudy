@@ -1,6 +1,6 @@
 ## 分層與封裝
 - protocol | | 協定 | 陸：協議 | | net.basic.layers
-- OSI model | OSI reference model | OSI 參考模型 | OSI 七層模型 | 七層；比五層模型多了表示層和會議層 | net.basic.layers
+- OSI model | OSI reference model; OSI; Open Systems Interconnection | OSI 參考模型 | OSI 七層模型 | 把網路通訊分成七層；比五層模型多了表示層和會議層 | net.basic.layers
 - application layer | | 應用層 | | 由上往下第一層，資料單位叫訊息（message） | net.basic.layers
 - transport layer |  | 傳輸層 | 陸：運輸層 | 程式對程式；用連接埠。TCP 的單位叫區段；UDP 的，有的書叫區段，有的叫資料包 | net.basic.layers
 - network layer | | 網路層 | 陸：網絡層 | 主機對主機；用 IP 位址，路由器在這層工作 | net.basic.layers
@@ -12,10 +12,17 @@
 - packet | | 封包 | 陸：分組; 陸：數據包 | | net.basic.layers
 - datagram | IP datagram | 資料包 | 資料元; 陸：數據報 | 多指 IP 封包；算標頭占比時，分母是整個資料包 | net.basic.layers
 - virtual private network | VPN | 虛擬私人網路 | 虛擬專用網路 | 在公用網路上建立受保護的通道，例如用 IPsec 或 TLS | net.basic.layers
+- protocol data unit | PDU | 協定資料單位 | | 每一層收送資料的基本單位，例如鏈結層的訊框 | net.basic.layers
+- Internet Engineering Task Force | IETF | 網際網路工程任務小組 | | 負責研訂網際網路通訊協定標準的組織 | net.basic.layers
+- Request for Comments | RFC | 徵求意見書 | | 記錄網際網路技術的系列文件，只有部分是標準 | net.basic.layers
+- MUST |  | 強制要求 | | 規格中表示實作一定要符合的要求 | net.basic.layers
+- SHOULD |  | 建議要求 | | 規格中表示原則上要遵守，有充分理由才可例外 | net.basic.layers
+- Point-to-Point Tunneling Protocol | PPTP | 點對點通道協定 | | 把點對點連線的訊框裝進 IP 封包的舊協定 | net.basic.layers
+- Layer Two Tunneling Protocol | L2TP | 第二層通道協定 | | 透過通道傳送鏈結層訊框，本身不提供加密 | net.basic.layers
 ## 交換方式與效能
 - bandwidth | | 頻寬 | 陸：帶寬 | 網路題多半指每秒能送幾個位元；訊號題指頻率範圍，單位是 Hz | net.basic.performance
-- circuit switching | | 電路交換 | | 先建立連線並保留頻寬，傳送途中沒有排隊延遲 | net.basic.switching
-- packet switching | | 封包交換 | 陸：分組交換 | 不保留頻寬、大家共用線路，所以可能要排隊 | net.basic.switching
+- circuit switching | CS | 電路交換 | | 先建立連線並保留頻寬，傳送途中沒有排隊延遲；作業系統的 CS 指臨界區，課名中的 CS 可指資訊科學 | net.basic.switching
+- packet switching | PS | 封包交換 | 陸：分組交換 | 通常不預留頻寬，大家共用線路，所以可能要排隊 | net.basic.switching
 - store-and-forward | store and forward | 儲存並轉送 | 存轉; 陸：存儲轉發 | | net.basic.switching
 - transmission delay | transmission time | 傳輸延遲 | 傳輸時間; 陸：發送時延 | | net.basic.performance
 - propagation delay | | 傳播延遲 | 陸：傳播時延 | | net.basic.performance
@@ -23,12 +30,22 @@
 - end-to-end delay | | 端對端延遲 | | 從開始送到對方收完；各段的傳輸與傳播延遲都要加 | net.basic.performance
 - throughput | | 吞吐量 | 處理量; 產出率 | | net.basic.performance
 - offered load | | 提供負載 | 供給負載 | | net.basic.performance
+- International System of Units | SI; Système international d’unités | 國際單位制 | | 用十進位前綴表示倍數，例如大寫 G 代表十億 | net.basic.performance
+- gigabyte | GB | 十億位元組 | | 一 GB 等於十億個位元組，也就是八十億個位元 | net.basic.performance
+- bandwidth-delay product | BDP | 頻寬延遲乘積 | | 傳輸速率乘上延遲，可估算途中有多少位元 | net.basic.performance
+- round-trip time | RTT | 往返時間 | | 從送出訊息到收到對方回覆所花的時間 | net.basic.performance
 ## 訊號與通道
 - return-to-zero encoding | RZ | 歸零編碼 | 歸零制 | 每個位元的後半回到零電位；不這樣做的叫 NRZ | net.physical.signal
 - channel partitioning | | 通道分割 | 陸：信道劃分 | 事先把通道分給各站，不會碰撞，但閒置時會浪費 | net.physical.signal
 - frequency division multiple access | FDMA | 分頻多重存取 | 陸：頻分多址 | 各站同時送，但用不同頻段 | net.physical.signal
 - time division multiple access | TDMA | 分時多重存取 | 陸：時分多址 | 各站用同一頻段，輪流占用不同時槽 | net.physical.signal
 - code division multiple access | CDMA | 分碼多重存取 | 陸：碼分多址 | 同時間、同頻段，靠不同的碼分辨各站 | net.physical.signal
+- non-return-to-zero encoding | NRZ | 不歸零編碼 | | 每個位元送完時，訊號不必先回到零電位 | net.physical.signal
+- signal-to-noise ratio | SNR | 訊雜比 | | 訊號功率除以雜訊功率，越大表示訊號越清楚 | net.physical.signal
+- bit error rate | BER | 位元錯誤率 | | 傳送的位元中，接收端判讀錯誤的比例 | net.physical.signal
+- frequency-division multiplexing | FDM | 分頻多工 | | 把頻帶切成數段，讓不同訊號同時傳送 | net.physical.signal
+- time-division multiplexing | TDM | 分時多工 | | 把時間切成時槽，讓不同訊號輪流使用線路 | net.physical.signal
+- wavelength-division multiplexing | WDM | 分波多工 | | 用不同波長的光在同一條光纖上同時傳送資料 | net.physical.signal
 ## 資料鏈結層
 - local area network | LAN | 區域網路 | 陸：局域網 | 一棟樓或一個辦公室範圍的網路 | net.link.ethernet
 - Ethernet | IEEE 802.3 | 乙太網路 | 陸：以太網 | | net.link.ethernet
@@ -38,21 +55,28 @@
 - ARP spoofing | ARP poisoning | ARP 欺騙 | ARP 毒化 | | net.link.ethernet
 - switch | | 交換器 | 陸：交換機 | | net.link.ethernet
 - broadcast | | 廣播 | | 送給同一網路的所有主機；只給一台叫單播 unicast | net.link.ethernet
+- Institute of Electrical and Electronics Engineers | IEEE | 電機電子工程師學會 | | 制定乙太網路和無線區域網路等標準的學會 | net.link.ethernet
+- virtual local area network | VLAN | 虛擬區域網路 | | 把同一套交換設備上的裝置分成不同的廣播網域 | net.link.ethernet
 - medium access control | MAC; media access control | 媒體存取控制 | 陸：介質訪問控制 | 決定誰能用共用線路；資安的 MAC 是訊息鑑別碼 | net.link.access
 - carrier sense multiple access | CSMA | 載波感測多重存取 | 載波偵聽多重存取 | 先聽線路有沒有人在用；傳播延遲越長，效果越差 | net.link.access
-- CSMA with collision detection | CSMA/CD; collision detection | 載波感測多重存取／碰撞偵測 | 陸：衝突檢測 | 傳統共用線路的乙太網路用；邊送邊聽，撞到就停 | net.link.access
-- CSMA with collision avoidance | CSMA/CA; collision avoidance | 載波感測多重存取／碰撞避免 | 陸：衝突避免 | 無線網路用；很難邊送邊聽，所以事先設法避開 | net.link.access
+- carrier sense multiple access with collision detection | CSMA/CD; CSMA with collision detection; collision detection; CD | 載波感測多重存取／碰撞偵測 | 陸：衝突檢測 | 共用線路的乙太網路邊送邊聽，碰撞就通知大家，隨機等一下再送 | net.link.access
+- carrier sense multiple access with collision avoidance | CSMA/CA; CSMA with collision avoidance; collision avoidance; CA | 載波感測多重存取／碰撞避免 | 陸：衝突避免 | 無線網路先聽，忙就等空了再隨機多等一下，降低碰撞機會；資安的 CA 指憑證機構 | net.link.access
 - collision | | 碰撞 | 陸：衝突 | 兩站同時送、訊號互相干擾；和雜湊的碰撞不同 | net.link.access
-- request to send / clear to send | RTS/CTS | 要求傳送／允許傳送 | | 無線網路先送小訊框預約通道，減少隱藏節點碰撞 | net.link.access
+- request to send / clear to send | RTS/CTS; RTS; CTS | 要求傳送／允許傳送 | | 傳送端用 RTS 預約通道，接收端用 CTS 回覆許可 | net.link.access
 - network allocation vector | NAV | 網路配置向量 | | 倒數計時器；還沒數到 0，就當作通道有人在用 | net.link.access
 - interframe space | IFS; SIFS; DIFS | 訊框間隔 | 陸：幀間間隔 | 送訊框前要等的時間；SIFS 比 DIFS 短，優先權較高 | net.link.access
 - wireless local area network | WLAN; IEEE 802.11; Wi-Fi | 無線區域網路 | 陸：無線局域網 | 看到 802.11 就想到 CSMA/CA | net.link.access
 - Bluetooth | IEEE 802.15.1 | 藍牙 | | 短距離無線技術；標準編號別和 ZigBee 弄反 | net.link.access
 - ZigBee | IEEE 802.15.4 | ZigBee | 陸：紫蜂 | 低耗電、低速率的短距離無線技術；底層用 IEEE 802.15.4 | net.link.access
+- ALOHA |  | 阿羅哈協定 | | 各站自行決定何時傳送，碰撞後隨機等一段時間再試 | net.link.access
+- Long Term Evolution | LTE | 長期演進技術 | | 用封包傳送語音與資料的行動通訊技術 | net.link.access
 - error detection | | 錯誤偵測 | 陸：差錯檢測 | 只發現有錯；能直接改正的叫錯誤更正 correction | net.link.error_detection
 - cyclic redundancy check | CRC | 循環冗餘檢查 | 陸：循環冗餘校驗 | 用模 2 除法求餘數，接在資料後面；減法就是 XOR | net.link.error_detection
+- frame check sequence | FCS | 訊框檢查序列 | 檢查碼 | 接在訊框尾端，用 CRC 算；和 TCP、IP 標頭的 checksum 不同 | net.link.error_detection
 - generator polynomial | generator | 生成多項式 | 產生多項式 | CRC 的除數；若有 $r+1$ 位元，資料後先補 $r$ 個 0 | net.link.error_detection
 - codeword | transmitted codeword | 碼字 | 字碼 | 實際送出的整串位元，也就是資料加上檢查位元 | net.link.error_detection
+- exclusive OR | XOR | 互斥或 | | 兩個輸入位元不同時輸出一，相同時輸出零 | net.link.error_detection
+- logical OR | OR | 或運算 | | 只要有一個輸入位元是一，結果就是一；互斥或還要求兩者不同 | net.link.error_detection
 ## 網路層位址與配置
 - IPv4 | Internet Protocol version 4 | IPv4 | 網際網路協定第 4 版 | 位址 32 位元，標頭至少 20 位元組 | net.internet.addressing
 - IPv6 | Internet Protocol version 6 | IPv6 | 網際網路協定第 6 版 | 位址 128 位元，基本標頭固定 40 位元組，沒有廣播 | net.internet.addressing
@@ -61,9 +85,17 @@
 - subnet mask | | 子網路遮罩 | 子網遮罩; 陸：子網掩碼 | 網路位元寫 1、主機位元寫 0，用來切出網路位址 | net.internet.addressing
 - time to live | TTL; hop limit | 存活時間 | 存留時間; 陸：生存時間 | 路由器轉送時減 1，到 0 就丟；交換器不會改它 | net.internet.addressing
 - fragmentation | IP fragmentation | 分段 | 切割; 陸：分片 | 封包太大時切小；IPv4 路由器會切，IPv6 只有來源端能切 | net.internet.addressing
+- Internet Protocol | IP | 網際網路協定 | | 用位址把封包從來源主機送往目的主機 | net.internet.addressing
+- identifier | ID | 識別碼 | | 用來區分個體的代號，例如子網路內的主機編號（host ID）；計組的 ID 指指令解碼 | net.internet.addressing
+- Classless Inter-Domain Routing | CIDR | 無類別域間路由 | | 用斜線後的數字表示網路前綴占幾個位元 | net.internet.addressing
+- Extended Unique Identifier | EUI; EUI-64 | 延伸唯一識別碼 | | 用來辨認網路介面等裝置的編號，常見長度有 48 和 64 位元 | net.internet.addressing
+- link-local address | LLA | 鏈結本地位址 | | 只能在同一條鏈結上使用，路由器不會轉送 | net.internet.addressing
+- maximum transmission unit | MTU | 最大傳輸單位 | | 一條鏈結一次能承載的最大 IP 封包長度 | net.internet.addressing
 - Dynamic Host Configuration Protocol | DHCP | 動態主機組態協定 | 動態主機設定協定 | 自動發 IP 位址、遮罩、預設閘道和 DNS 位址 | net.internet.config
 - default gateway | | 預設閘道 | 預設閘道器; 陸：默認網關 | 要送到別的網路時，先交給這台路由器 | net.internet.config
 - network address translation | NAT | 網路位址轉換 | 網路位址轉譯 | 改寫 IP 位址；常連埠號一起改，讓多台共用一個公有 IP | net.internet.config
+- Network Address Port Translation | NAPT; PAT; Port Address Translation | 網路位址與連接埠轉換 | | 同時轉換位址和埠號，讓多台主機共用一個公有位址 | net.internet.config
+- Internet service provider | ISP | 網際網路服務提供者 | | 提供用戶連上網際網路的業者 | net.internet.config
 ## 路由與轉送
 - router | | 路由器 | | 看目的 IP 位址決定下一站；交換器看的是 MAC 位址 | net.internet.routing
 - next hop |  | 下一站 | 下一跳 | 封包下一步要交給誰，通常是路由器 | net.internet.routing
@@ -75,6 +107,9 @@
 - routing protocol | | 路由協定 | 繞送協定 | 交換路徑資訊用的，例如 RIP、OSPF、BGP | net.internet.routing
 - routed protocol | | 被路由協定 | 可路由協定 | 載著資料被轉送的，例如 IP；別和路由協定混淆 | net.internet.routing
 - Border Gateway Protocol | BGP | 邊界閘道協定 | 陸：邊界網關協議 | 自治系統之間用的路由協定；內部常用 OSPF、RIP | net.internet.routing
+- autonomous system | AS | 自治系統 | | 由同一管理單位對外採用一致路由政策的一群網路；作業系統的 AS 可指位址空間 | net.internet.routing
+- Routing Information Protocol | RIP | 路由資訊協定 | | 路由器向鄰居交換距離，以跳數選路 | net.internet.routing
+- Open Shortest Path First | OSPF | 開放最短路徑優先協定 | | 路由器交換鏈結狀態，各自算出成本最低的路徑 | net.internet.routing
 ## 傳輸層
 - timeout | time-out | 逾時 | 陸：超時 | 等太久沒收到確認，就當作遺失而重送 | net.transport.reliability
 - retransmission | retransmit | 重送 | 重傳 | 把遺失或出錯的資料再送一次 | net.transport.reliability
@@ -84,10 +119,18 @@
 - three-way handshake | | 三向交握 | 三方交握; 陸：三次握手 | | net.transport.tcp_udp
 - flow control |  | 流量控制 |  | 送慢一點，別塞爆接收端；看接收視窗 rwnd | net.transport.tcp_udp
 - congestion control |  | 壅塞控制 | 陸：擁塞控制 | 送慢一點，別塞爆網路；看壅塞視窗 cwnd | net.transport.tcp_udp
+- Internet Assigned Numbers Authority | IANA | 網際網路號碼分配局 | | 管理連接埠號等網際網路共用編號的登記 | net.transport.tcp_udp
+- synchronize sequence numbers | SYN | 同步序號旗標 | | 建立 TCP 連線時，用來告知對方自己的初始序號 | net.transport.tcp_udp
+- initial sequence number | ISN | 初始序號 | | TCP 連線中一方選定的起始序號，放在 SYN 區段裡 | net.transport.tcp_udp
+- finish | FIN | 結束旗標 | | 表示這一端的 TCP 資料已送完，仍可接收對方資料 | net.transport.tcp_udp
+- maximum segment size | MSS | 最大區段大小 | | 一個 TCP 區段最多能帶的資料量，不含標頭 | net.transport.tcp_udp
+- additive increase, multiplicative decrease | AIMD | 加法遞增、乘法遞減 | | 順暢時固定增加壅塞視窗，遇到壅塞就按比例縮小 | net.transport.tcp_udp
+- QUIC |  | QUIC 傳輸協定 | | 在 UDP 上提供加密與多條可靠串流，供 HTTP/3 使用 | net.transport.tcp_udp
 - sliding window |  | 滑動視窗 | 陸：滑動窗口 | 還沒收到確認前，最多可以先送出多少 | net.transport.reliability
 - acknowledgment | ACK; acknowledgement | 確認 | 確認訊息; 回覆確認 | 接收端回報收到了；TCP 的確認號是下一個想收的號碼 | net.transport.reliability
 - Go-Back-N | GBN | 回溯 N | 退回 N; 陸：回退 N 步 | 一個遺失，從它開始全部重送；接收端不收亂序封包 | net.transport.reliability
 - selective repeat | SR; Selective-Repeat | 選擇性重送 | 選擇性重複; 陸：選擇重傳 | 只重送遺失的那個；接收端要暫存亂序的封包 | net.transport.reliability
+- automatic repeat request | ARQ | 自動重送請求 | | 利用確認訊息和逾時機制，讓傳送端重送出錯或遺失的資料 | net.transport.reliability
 ## 應用層
 - Domain Name System | DNS | 網域名稱系統 | 陸：域名系統 | 把主機名稱查成 IP 位址；ARP 查的是 MAC 位址 | net.application.protocols
 - Hypertext Transfer Protocol | HTTP | 超文本傳輸協定 | 超文件傳輸協定 | 傳網頁的協定；HTTPS 是用 TLS 保護的 HTTP | net.application.protocols
@@ -95,3 +138,21 @@
 - File Transfer Protocol | FTP | 檔案傳輸協定 | 陸：文件傳輸協議 | 控制與資料走不同連線；控制連線用埠 21 | net.application.protocols
 - Simple Network Management Protocol | SNMP | 簡易網路管理協定 | 簡單網路管理協定 | 查詢和設定網路設備；別和寄信的 SMTP 看錯 | net.application.protocols
 - software-defined networking | SDN; software-defined network | 軟體定義網路 |  | 控制和轉送分開；控制器在邏輯上集中，實際可有很多台 | net.application.protocols
+- top-level domain | TLD | 頂級網域 | | 網域名稱最右邊的一層，例如 .tw 或 .com | net.application.protocols
+- canonical name | CNAME | 正式名稱紀錄 | | 讓一個網域別名指向它所代表的正式名稱 | net.application.protocols
+- mail exchange | MX | 郵件交換紀錄 | | 指定哪些伺服器負責接收寄到這個網域的郵件 | net.application.protocols
+- Hypertext Transfer Protocol Secure | HTTPS; HTTP over TLS | 安全超文本傳輸協定 | | 用 TLS 保護瀏覽器和網站之間的 HTTP 通訊 | net.application.protocols
+- Hypertext Markup Language | HTML | 超文本標記語言 | | 用標籤標出網頁中的標題、段落和連結等結構 | net.application.protocols
+- Cascading Style Sheets | CSS | 階層式樣式表 | | 用規則指定網頁元素的顏色、字型和排列方式 | net.application.protocols
+- World Wide Web Consortium | W3C | 全球資訊網協會 | | 制定樣式表等網頁技術標準的組織 | net.application.protocols
+- Web Hypertext Application Technology Working Group | WHATWG | 網頁超文本應用技術工作小組 | | 持續維護 HTML 等網頁技術規格的團體 | net.application.protocols
+- Post Office Protocol version 3 | POP3 | 郵局協定第 3 版 | | 讓收件人從郵件伺服器下載信件 | net.application.protocols
+- Internet Message Access Protocol | IMAP | 網際網路訊息存取協定 | | 讓使用者直接在伺服器上讀信和整理信件 | net.application.protocols
+- Secure Shell | SSH | 安全殼層協定 | | 讓使用者透過加密連線登入遠端主機 | net.application.protocols
+- Trivial File Transfer Protocol | TFTP | 簡易檔案傳輸協定 | | 用 UDP 傳送檔案，常用來下載開機所需的檔案 | net.application.protocols
+- SSH File Transfer Protocol | SFTP | SSH 檔案傳輸協定 | | 透過 SSH 連線傳送檔案和管理遠端目錄 | net.application.protocols
+- File Transfer Protocol over TLS | FTPS | 加密檔案傳輸協定 | | 用 TLS 保護 FTP 連線，和走 SSH 的 SFTP 不同 | net.application.protocols
+- Management Information Base | MIB | 管理資訊庫 | | 列出網管系統能向設備查詢或設定的項目 | net.application.protocols
+- object identifier | OID | 物件識別碼 | | 用一串分層編號指出管理資訊庫中的物件 | net.application.protocols
+- Network Configuration Protocol | NETCONF | 網路組態協定 | | 讓管理程式讀取和修改網路設備的設定 | net.application.protocols
+- Transport Layer Security | TLS | 傳輸層安全協定 | | 在 TCP 上加密通訊並驗證伺服器身分的協定；作業系統的 TLS 指執行緒區域儲存 | net.application.protocols

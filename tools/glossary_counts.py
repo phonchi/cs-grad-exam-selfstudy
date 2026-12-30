@@ -43,7 +43,7 @@ def main():
     if missing:
         print("缺轉檔，未列入：", "、".join(missing))
     result = {}
-    for path in sorted((ROOT / "content/glossary").glob("*.md")):
+    for path in sorted((ROOT / "content/glossary").glob("[!_]*.md")):
         subject = path.stem
         if subject == "exam_english":
             continue

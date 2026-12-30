@@ -24,8 +24,9 @@ SW   R7, 32(R10)    ; MEM[R10 + 32] <- R7
 ## 解答
 
 ```fig-grid
-title: 每條都要取一次指令，只有 LW、SW 再碰資料記憶體
-caption: 上面那列加起來是 8，就是答案。下面綠色那列是 5 次，算的是另一塊記憶體。
+title: 8 條指令都要取指，所以**指令記憶體用 8 次**；只有 LW、SW 再碰資料記憶體
+caption: 上面那列加起來是 8，就是答案。下面綠框那列是 5 次，算的是另一塊記憶體。
+terms: co/instruction fetch, co/LW, co/SW, !指令記憶體|instruction memory=存放指令的那塊記憶體，取指時讀它, !資料記憶體|data memory=存放資料的那塊記憶體，只有載入和儲存會用到
 cols: LW, LW, LW, LW, ADD, SUB, ADD, SW
 指令記憶體 | 1, 1, 1, 1, 1, 1, 1, 1
 資料記憶體 | 1*, 1*, 1*, 1*, _, _, _, 1*

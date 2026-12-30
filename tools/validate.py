@@ -15,6 +15,7 @@ sys.dont_write_bytecode = True
 from school_claims import REFERENCE, claim_directory, content_directory, private
 
 ROOT = Path(__file__).resolve().parents[1]
+from abbr_check import missing  # noqa: E402
 FORBIDDEN = ("本題考", "根據統計", "本報告", "κ", "一致性", "標註", "資料限制", "統計方法", "主標", "副標")
 
 
@@ -178,6 +179,8 @@ def main():
             check(len(terms) >= 4 and all("＝" in line for line in terms), f"{path.name} 名詞解釋不足 4 項或格式不對")
             if parts.get("名詞解釋") and subject in ("net", "sec"):
                 check(all(h in parts for h in ("核心觀念", "必背公式與結論", "易混淆", "考前速查")), f"{path.name} 段落不齊")
+        for word, _, samples in sum(missing(subject), []):
+            check(False, f"{subject}.html 的縮寫 {word} 沒有定義：{samples[0]}")
         glossary = ROOT / f"content/glossary/{subject}.md"
         check(glossary.is_file(), f"{subject} 缺中英對照表")
         if glossary.is_file():

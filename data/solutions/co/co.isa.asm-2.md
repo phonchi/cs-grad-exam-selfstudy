@@ -29,8 +29,9 @@ exit:
 ## 解答
 
 ```fig-graph
-title: $t1 已經指到 data[i]，位移就是 0
+title: $t1 已經指到 data[i]，所以 **lw 的位移填 0**
 caption: 迴圈每轉一次，索引減 1，下一輪重算出來的位址就往前 4 個位元組。
+terms: co/register=CPU 裡的小格子，運算的數都先放這裡, co/lw, !位移|offset=lw 括號前的常數，加上暫存器的值就是要讀的位址, !起始位址|base address=陣列第 0 個元素的位址，題目放在暫存器 s6
 height: 146
 n s | 8,4,76,24 | $s6 | own
 n t | 236,4,92,24 | $t1 | own

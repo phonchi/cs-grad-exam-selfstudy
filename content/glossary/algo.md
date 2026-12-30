@@ -12,6 +12,8 @@
 - potential method |  | 位能法 | 勢能法 | 用一個位能函數記「存了多少」，攤銷成本＝實際成本＋位能變化 | algo.analysis.amortized
 - lower bound |  | 下界 |  | 至少要花多少；比較排序最壞至少 $\Omega(n\log n)$ 次比較 | algo.analysis.lowerbound
 - decision tree |  | 決策樹 | 判定樹 | 把每次比較畫成分岔，樹高就是最壞比較次數 | algo.analysis.lowerbound
+- Introduction to Algorithms | CLRS | 《演算法導論》 | 陸：算法導論 | 最常被指定的演算法教科書；CLRS 是四位作者姓氏的第一個字母 | algo.analysis.asymp
+- convolutional neural network | CNN | 卷積神經網路 | 陸：卷積神經網絡 | 用小視窗滑過資料、重複做加權相加的神經網路；考題多半只要數迴圈次數 | algo.analysis.asymp
 
 ## 分治與遞迴式
 - divide and conquer | divide-and-conquer | 分治法 | 各個擊破法; 陸：分治算法 |  | algo.dc.divide
@@ -22,6 +24,7 @@
 - inversion |  | 逆序對 | 反序對 | 前面的數比後面大的一對；可用合併排序順便數 | algo.dc.divide
 - selection problem | order statistic; k-th smallest | 選擇問題 | 順序統計量 | 找第 $k$ 小的元素，不必整個排序 | algo.dc.select
 - median of medians |  | 中位數的中位數 |  | 五個一組取中位數，再取這些中位數的中位數當基準 | algo.dc.select
+- fast Fourier transform | FFT | 快速傅立葉轉換 | 快速傅立葉變換; 陸：快速傅里葉變換 | 用分治在 $O(n\log n)$ 算出多項式在一組特殊點上的值，可加速多項式相乘 | algo.dc.divide
 
 ## 動態規劃
 - dynamic programming | DP | 動態規劃 | 動態規畫 |  | algo.dp.design
@@ -46,6 +49,7 @@
 - Huffman coding | Huffman code | 霍夫曼編碼 | 赫夫曼編碼; 陸：哈夫曼編碼 |  | algo.greedy.greedy
 - prefix code | prefix-free code | 前綴碼 | 字首碼 |  | algo.greedy.greedy
 - fractional knapsack |  | 分數背包 | 部分背包 | 物品可以切，按單位重量價值由高到低拿就最佳 | algo.greedy.greedy
+- weighted path length | WPL; weighted external path length | 加權路徑長 | 陸：帶權路徑長度 | 每個葉的權重乘上它到根的距離，再全部相加；霍夫曼樹讓它最小 | algo.greedy.greedy
 
 ## 圖的走訪與生成樹
 - topological sort | topological ordering; topological order | 拓樸排序 | 拓撲排序 |  | algo.graph.traversal
@@ -64,6 +68,10 @@
 - cut |  | 切割 | 割 | 把頂點分成兩邊；網路流裡還要求源點、匯點各在一邊 | algo.graph.mst
 - cut property |  | 切割性質 |  |  | algo.graph.mst
 - union-find | disjoint set | 不相交集合 | 互斥集合; 陸：並查集 |  | algo.graph.mst
+- biconnected component | BCC | 雙連通元件 | 陸：雙連通分量 | 拿掉任何一個頂點都還連在一起的最大一塊；慣例上單獨一條橋也算一塊 | algo.graph.traversal
+- activity-on-vertex network | AOV; activity on vertex | 頂點活動網路 | AOV 網路; 陸：頂點表示活動的網 | 頂點是工作、邊是先後順序的有向圖，用拓樸排序排出做法 | algo.graph.traversal
+- activity-on-edge network | AOE; activity on edge | 邊活動網路 | AOE 網路; 陸：邊表示活動的網 | 邊是工作、邊權是工期、頂點是事件的有向圖，用來找關鍵路徑 | algo.graph.traversal
+- lowest common ancestor | LCA; least common ancestor | 最低共同祖先 | 陸：最近公共祖先 | 樹上兩個節點共同的祖先裡，離它們最近的那一個 | algo.graph.traversal
 
 ## 最短路徑與網路流
 - shortest path |  | 最短路徑 |  | 兩點之間邊權總和最小的路徑 | algo.graph.sssp
@@ -96,9 +104,9 @@
 - reduction | polynomial-time reduction; polynomial-time reducible; reducible | 歸約 | 化約; 陸：約化 | 把 A 轉成 B 來解；$A\le_P B$ 表示 B 至少和 A 一樣難 | algo.np.npc
 - certificate | witness | 憑證 | 證書 | 交給驗證程式檢查的一份答案，例如選出的那幾個頂點 | algo.np.npc
 - satisfiability | SAT | 可滿足性問題 | 滿足性問題 | 問有沒有一組真假值讓式子成立；3-SAT 每個子句三個文字 | algo.np.npc
-- vertex cover |  | 頂點覆蓋 | 點覆蓋 |  | algo.np.npc
+- vertex cover | VC | 頂點覆蓋 | 點覆蓋 | 一群頂點，讓每條邊至少有一端被選到；計算機網路的 VC 是虛擬電路 | algo.np.npc
 - independent set |  | 獨立集 | 獨立集合 |  | algo.np.npc
-- clique |  | 團 | 分團; 完全子圖 | 一組兩兩之間都有邊的頂點 | algo.np.npc
+- clique | CLIQUE | 團 | 分團; 完全子圖 | 一組兩兩之間都有邊的頂點 | algo.np.npc
 - traveling salesman problem | TSP; travelling salesman problem; traveling salesperson | 旅行推銷員問題 | 旅行業務員問題 | 每個城市剛好走一次再回起點，求最短總路程 | algo.np.npc
 - approximation algorithm |  | 近似演算法 |  | 多項式時間內給出和最佳解差距有保證的解 | algo.np.approx
 - backtracking |  | 回溯 | 回溯法 | 一步步試，發現走不通就退回上一步改試別的 | algo.other_tech.backtrack
@@ -108,3 +116,4 @@
 - KMP algorithm | KMP; Knuth-Morris-Pratt | KMP 演算法 |  | 比對失敗時靠失敗函數跳位置，文字不回頭 | algo.other_tech.string
 - failure function | prefix function | 失敗函數 | 前綴函數 | 比對失敗時該跳回哪；看最長的相同真前綴和真後綴 | algo.other_tech.string
 - linear programming | LP | 線性規劃 |  | 在線性不等式限制下，求線性目標函數的最大或最小 | algo.other_tech.lp
+- subset sum | subset-sum problem; SUBSET-SUM | 子集和問題 | 部分和問題 | 問能不能從一堆整數裡挑幾個，加起來剛好等於目標值 | algo.np.npc

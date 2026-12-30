@@ -19,10 +19,11 @@
 - singular |  | 奇異 | 不可逆 |  | la.system.matrix
 - transpose |  | 轉置 |  | 列和行對調，$(AB)^T=B^TA^T$ 順序要反過來 | la.system.matrix
 - elementary matrix |  | 基本矩陣 | 基本列矩陣 |  | la.system.matrix
-- LU decomposition | LU factorization | LU 分解 |  |  | la.system.matrix
+- LU decomposition | LU factorization; LU | LU 分解 |  |  | la.system.matrix
 - triangular matrix | upper triangular; lower triangular | 三角矩陣 |  |  | la.system.matrix
 - diagonal matrix |  | 對角矩陣 |  |  | la.system.matrix
 - trace |  | 跡 | 對角和 |  | la.system.matrix
+- LDU decomposition | LDU; LDU factorization | LDU 分解 |  | 把 LU 分解裡的主元抽成對角矩陣 $D$，$L$ 和 $U$ 的對角線都是 1 | la.system.matrix
 
 ## 向量空間與秩
 - vector space |  | 向量空間 | 陸：線性空間 | 能相加、能乘純量，而且符合那八條規則的集合 | la.space.space
@@ -67,8 +68,8 @@
 - eigenvector |  | 特徵向量 | 固有向量 |  | la.eigen.eigen
 - eigenspace |  | 特徵空間 | 固有空間 | 同一個特徵值的全部特徵向量，再加上零向量 | la.eigen.eigen
 - characteristic polynomial |  | 特徵多項式 |  | $\det(\lambda I-A)$；令它等於 0 才是特徵方程式 | la.eigen.eigen
-- algebraic multiplicity |  | 代數重數 | 代數重根數 |  | la.eigen.eigen
-- geometric multiplicity |  | 幾何重數 | 幾何重根數 |  | la.eigen.eigen
+- algebraic multiplicity | AM | 代數重數 | 代數重根數 |  | la.eigen.eigen
+- geometric multiplicity | GM | 幾何重數 | 幾何重根數 |  | la.eigen.eigen
 - diagonalizable | diagonalization; diagonalize | 可對角化 |  |  | la.eigen.diag
 - minimal polynomial |  | 極小多項式 | 最小多項式 |  | la.eigen.diag
 - Cayley-Hamilton theorem | Cayley–Hamilton | Cayley–Hamilton 定理 |  |  | la.eigen.diag
@@ -85,7 +86,7 @@
 - orthogonal matrix |  | 正交矩陣 |  | $Q^TQ=I$ 的方陣；各行要單範正交，只有正交不夠 | la.ortho.inner
 - orthogonal complement |  | 正交補空間 | 正交補集 |  | la.ortho.inner
 - Gram-Schmidt process | Gram-Schmidt; Gram–Schmidt orthogonalization | Gram-Schmidt 正交化 | 格拉姆－施密特正交化 | 逐一減掉在前面向量上的投影，做出正交基底 | la.ortho.gs
-- QR decomposition | QR factorization | QR 分解 |  | $A=QR$：$Q$ 的行單範正交，$R$ 是上三角 | la.ortho.gs
+- QR decomposition | QR factorization; QR | QR 分解 |  | $A=QR$：$Q$ 的行單範正交，$R$ 是上三角 | la.ortho.gs
 - orthogonal projection |  | 正交投影 | 投影 | 子空間裡離 $\mathbf b$ 最近的那個向量 | la.ortho.ls
 - projection matrix |  | 投影矩陣 |  | $P^2=P$；正交投影時是 $A(A^TA)^{-1}A^T$，$A$ 的行要獨立 | la.ortho.ls
 - least squares | least-squares solution; least squares problem | 最小平方法 | 陸：最小二乘法 | $A\mathbf x=\mathbf b$ 無解時，找誤差平方和最小的解 | la.ortho.ls
@@ -108,3 +109,5 @@
 - singular value |  | 奇異值 |  | $A^TA$ 特徵值的平方根，一定不是負的 | la.sym.svd
 - singular value decomposition | SVD | 奇異值分解 |  | 實矩陣都能寫成 $U\Sigma V^T$ | la.sym.svd
 - pseudoinverse | Moore-Penrose inverse; generalized inverse | 擬反矩陣 | 虛反矩陣; 廣義反矩陣 | 給出最小平方解中長度最短的那個 | la.sym.svd
+- principal component analysis | PCA | 主成分分析 | 主成份分析 | 找出資料變化最大的幾個互相垂直的方向；做法是分解共變異數矩陣 | la.sym.spectral
+- zero-phase component analysis | ZCA; ZCA whitening | 零相位成分分析 | 對稱白化 | 用對稱矩陣把資料變成互不相關、變異數都是 1，結果最接近原資料 | la.sym.spectral

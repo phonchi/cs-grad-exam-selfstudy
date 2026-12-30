@@ -13,8 +13,9 @@ source: 國立中山大學 111 學年度 碩士班暨碩士在職專班招生考
 ## 解答
 
 ```fig-graph
-title: 叢集只省到尋軌，等旋轉的 10 ms 一點都沒少
-caption: 方塊寬度照時間畫。每塊的傳輸只要 0.02 ms，窄到畫不出來。
+title: 叢集只省到尋軌，**等旋轉的 10 ms 一點都沒少**
+caption: 方塊寬度照時間畫，粗橘框是尋軌，斜線是等旋轉。每塊的傳輸只要 0.02 ms，窄到畫不出來。
+terms: os/seek time, os/rotational latency, os/block, !叢集|叢集配置 clustering=把同一個檔案的區塊放在相近的磁柱, !ms|毫秒=千分之一秒
 height: 136
 t 8,16 | 分散：100 塊每塊都這樣 | b start
 n a | 8,24,85,28 | 尋軌 5 | warn

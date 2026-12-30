@@ -1323,7 +1323,7 @@
   "qno": "5(a)",
   "points": 4,
   "format": "calc",
-  "summary": "查閱 Solaris 排程分派表求指定優先權執行緒的時間配額",
+  "summary": "查閱 Solaris 排程分派表求指定優先權執行緒的時間片",
   "source_url": "https://cs.ccu.edu.tw/var/file/94/1094/img/176/782466283.zip",
   "source_page": "https://cs.ccu.edu.tw/p/404-1094-6488.php?Lang=zh-tw",
   "local_path": "raw/ccu/108/computer_systems.pdf",

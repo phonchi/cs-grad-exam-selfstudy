@@ -38,7 +38,7 @@ topic: os.process.thread
 | 資料區段（全域變數、靜態變數） | 程式計數器（PC，指示下一道指令位址） |
 | 堆積（heap，動態配置記憶體） | 暫存器集合（registers） |
 | 開啟的檔案描述子與輸入輸出（Input/Output，I/O）資源 | 執行緒專屬堆疊（stack，區域變數與返回位址） |
-| 虛擬位址空間（分頁表） | 執行緒局部儲存（Thread-Local Storage，TLS）與訊號遮罩 |
+| 虛擬位址空間（分頁表） | 執行緒區域儲存（Thread-Local Storage，TLS）與訊號遮罩 |
 
 - 三種多執行緒模型特性比較表：
 

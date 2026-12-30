@@ -1,0 +1,8 @@
+- net | IPTCP | 封裝圖中相鄰的 IP 與 TCP 標頭文字被連讀，兩者各有定義
+- net | BTTL | 信封圖上「主機 B」與下一行「TTL」相連，兩者各有意義
+- net | II | 中興 111 學年考題 3-II 的小題編號
+- net | EECS302002 | 電資院課綱的完整課號
+- sec | HELLO | 加解密示意圖中的明文範例
+- sec | KHOOR | 加解密示意圖中 HELLO 對應的密文範例
+- sec | HELP WAIT | ECB 與 CBC 比較圖中重複出現的明文區塊
+- sec | B7D8 E16A | CBC 圖中示意用的十六進位密文區塊

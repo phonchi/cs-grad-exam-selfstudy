@@ -11,8 +11,9 @@ source: 國立政治大學 111 學年度 碩士暨碩士在職專班招生考試
 ## 解答
 
 ```fig-graph
-title: 23 位元的分頁編號有幾種，表就有幾筆
-caption: 假設從第 0 頁連續配置，綠色是用到的 14,848 筆。虛線部分也要配置。
+title: 分頁編號 23 位元，表就要有 8,388,608 筆，**沒用到的也算**
+caption: 假設從第 0 頁連續配置，綠底是用到的 14,848 筆。虛線框是沒用到的，也要配置。
+terms: os/logical address, os/page, os/page table, os/virtual page number=邏輯位址的前半段，用來查分頁表, !頁內位移|頁內位移 page offset=要的資料在這一頁裡的第幾個位元組
 height: 232
 t 20,14 | 邏輯位址 36 位元 | b start
 n v | 20,22,190,38 | 虛擬分頁編號 / 23 位元 | own

@@ -15,6 +15,15 @@
 - integer promotion |  | 整數提升 | 整數晉升 | 運算前把 char、short 這類小型別先轉成 int | prog.basic.expression
 - overflow | integer overflow | 溢位 | 陸：溢出 | 結果超出型別能表示的範圍；C 的有號溢位是未定義行為 | prog.basic.expression
 - undefined behavior | UB | 未定義行為 | 未定義的行為 |  | prog.basic.expression
+- AND | logical AND; bitwise AND | 且運算 |  | 兩個輸入都為真才得到真；位元運算時一位一位各自算 | prog.basic.expression
+- OR | logical OR; bitwise OR | 或運算 |  | 至少一個輸入為真就得到真；位元運算時一位一位各自算 | prog.basic.expression
+- exclusive OR | XOR; exclusive or | 互斥或 |  | 兩個輸入不同才得到真；位元運算時一位一位各自算 | prog.basic.expression
+- NOT | logical NOT; bitwise NOT | 反相 |  | 把真變假、假變真；位元反相逐位交換零和一 | prog.basic.expression
+- GNU Compiler Collection | GCC | GNU 編譯器集合 |  | 這套工具能把多種語言的程式編譯成機器碼 | prog.basic.expression
+- Portable Operating System Interface | POSIX | 可攜式作業系統介面 |  | 這套標準讓程式能在不同系統上使用相同介面 | prog.basic.expression
+- computer science | CS | 資訊科學 |  | 研究如何用電腦表示資料和解決問題；作業系統的 CS 指臨界區 | prog.basic.expression
+- Massachusetts Institute of Technology | MIT | 麻省理工學院 |  | 這所美國大學公開了許多課程教材 | prog.basic.expression
+
 ## 流程控制與輸入輸出
 - loop |  | 迴圈 | 陸：循環 | 重複執行一段程式；do-while 至少做一次 | prog.basic.control
 - fall-through | fall through | 貫穿 | 穿透; 落下 | case 沒寫 break，就繼續執行下一個 case | prog.basic.control
@@ -24,6 +33,7 @@
 - compile error | compilation error; compiler error | 編譯錯誤 | 陸：編譯報錯 | 程式根本編不過；和能跑但出錯的 runtime error 不同 | prog.basic.io
 - exception |  | 例外 | 陸：異常 | 執行中出錯時丟出的物件；計組的 exception 是處理器事件 | prog.basic.exception
 - exception handling |  | 例外處理 | 陸：異常處理 | `try` 包住可能出錯的程式，`catch` 或 `except` 接住 | prog.basic.exception
+
 ## 陣列、字串與容器
 - array |  | 陣列 | 陸：數組 |  | prog.data.containers
 - list | Python list | 串列 | 陸：列表 | Python 的可變序列 `[1, 2]`；別和鏈結串列混淆 | prog.data.containers
@@ -35,6 +45,8 @@
 - null terminator | null character; NUL; terminating null | 空字元 | 結束字元; 結尾字元 | `'\0'`，標示 C 字串結束；要多占 1 個位元組 | prog.data.strings
 - string literal | string constant | 字串常值 | 字串常數; 陸：字符串字面量 |  | prog.data.strings
 - structure | struct; record | 結構 | 結構體 | 把不同型別的欄位包成一個型別；用 `.` 或 `->` 取成員 | prog.data.records
+- American Standard Code for Information Interchange | ASCII | 美國資訊交換標準碼 |  | 用七個位元表示英文字母、數字和控制字元 | prog.data.strings
+
 ## 函式
 - function |  | 函式 | 函數; 副程式 | 可以重複呼叫的一段程式 | prog.functions.call
 - parameter | formal parameter | 參數 | 形式參數; 陸：形參 | 函式定義裡用來接值的變數 | prog.functions.call
@@ -47,6 +59,7 @@
 - operator overloading |  | 運算子多載 | 陸：運算符重載 |  | prog.functions.generic
 - template |  | 樣板 | 範本; 陸：模板 |  | prog.functions.generic
 - instantiation | instantiate | 具現化 | 實體化; 陸：實例化 |  | prog.functions.generic
+
 ## 指標與記憶體
 - pointer |  | 指標 | 陸：指針 |  | prog.memory.pointers
 - address-of operator | ampersand | 取址運算子 | 取位址 | `&x` 取得 x 的位址；宣告裡的 `&` 則是參考 | prog.memory.pointers
@@ -59,6 +72,7 @@
 - heap | free store | 堆積 | 陸：堆 | `malloc`、`new` 取得記憶體的區域；資料結構的 heap 是另一回事 | prog.memory.lifetime
 - memory leak |  | 記憶體洩漏 | 記憶體漏失; 陸：內存泄漏 | 不再需要的動態記憶體沒有釋放 | prog.memory.lifetime
 - dangling pointer |  | 懸置指標 | 懸空指標; 迷途指標 | 指向已釋放或已消失的記憶體的指標 | prog.memory.lifetime
+
 ## 物件導向
 - class |  | 類別 | 陸：類 | 物件的藍圖，定義有哪些資料和函式 | prog.oop.class
 - object | instance | 物件 | 實例; 陸：對象 | 依類別建立出來的一份實體 | prog.oop.class
@@ -84,3 +98,5 @@
 - object slicing | slicing | 物件切割 |  |  | prog.oop.polymorphism
 - class diagram | UML class diagram | 類別圖 | 陸：類圖 | 畫出類別的成員與彼此關係的 UML 圖 | prog.oop.uml
 - aggregation |  | 聚合 |  | 「有一個」關係，空心菱形；組合是實心菱形，整體沒了部分也沒了 | prog.oop.uml
+- Unified Modeling Language | UML | 統一塑模語言 |  | 用一套圖形符號描述程式的結構和行為 | prog.oop.polymorphism
+- last in, first out | LIFO | 後進先出 |  | 最後放進去的項目最先取出 | prog.oop.class

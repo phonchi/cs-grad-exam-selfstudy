@@ -26,13 +26,14 @@
 - likelihood | | 概似度 | 概似; 陸：似然度 | 假設原因成立時看到這結果的機率，不是後驗機率 | prob.event.conditional
 - false positive |  | 偽陽性 | 假陽性 | 沒病卻驗出陽性；偽陽性率的分母是所有沒病的人 | prob.event.conditional
 - sensitivity | true positive rate | 敏感度 | 靈敏度 | 感染者驗出陽性的機率，也就是 $P(陽性\mid 感染)$ | prob.event.conditional
+- coronavirus disease 2019 | COVID-19; COVID | 新冠肺炎 |  | 這是感染新型冠狀病毒引起的疾病 | prob.event.basic
 ## 隨機變數與分布
 - random variable | r.v. | 隨機變數 | 陸：隨機變量 | 把每個結果換成一個數字，例如擲出的點數 | prob.random.distribution
 - probability distribution | distribution | 機率分布 | 機率分配; 陸：概率分布 | 隨機變數落在各個值或各段範圍的機率 | prob.random.distribution
 - discrete random variable | discrete | 離散隨機變數 | 離散型 | 值可以一個一個列出來，計算時用加總 | prob.random.distribution
 - continuous random variable | continuous | 連續隨機變數 | 連續型 | 值落在一段區間，計算時用積分；單點機率是 0 | prob.random.distribution
 - probability mass function | pmf | 機率質量函數 | 陸：概率質量函數 | 離散型用；每個值對應的機率，全部加起來是 1 | prob.random.distribution
-- probability density function | pdf | 機率密度函數 | 陸：概率密度函數 | 連續型用；高度不是機率，曲線下面積才是 | prob.random.distribution
+- probability density function | pdf; PDF | 機率密度函數 | 陸：概率密度函數 | 密度曲線下的面積代表落在該區間的機率；文件格式的 PDF 指可攜式文件格式 | prob.random.distribution
 - uniform distribution | uniform; uniformly at random | 均勻分布 | 均勻分配 | 離散時各值機會相同；連續時等長的區間機會相同 | prob.random.distribution
 - Bernoulli trial | | 伯努利試驗 | 白努利試驗 | 只有成功和失敗兩種結果的一次試驗 | prob.random.distribution
 - binomial distribution | binomial | 二項分布 | 二項分配 | 獨立做 n 次、每次成功率相同，數成功幾次 | prob.random.distribution

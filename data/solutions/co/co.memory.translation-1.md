@@ -22,8 +22,9 @@ source: 中山大學 114 學年度 碩士班招生考試 計算機結構 第 2.1
 ## 解答
 
 ```fig-graph
-title: 位移照抄，只有 VPN 要翻譯
+title: 位址轉譯**只換 VPN**，頁偏移照抄
 caption: 上面兩排是同一個虛擬位址：TLB 把 22 位元的 VPN 再切成標籤和索引。
+terms: co/VPN=虛擬位址去掉頁偏移後剩下的部分，用來查分頁表, co/PPN, co/TLB, co/page table, !頁偏移|page offset=在頁裡面的第幾個位元組
 height: 192
 t 8,14 | 虛擬位址 32 位元 | b start
 n a | 8,22,150,38 | TLB 標籤 / 20 位元 | own

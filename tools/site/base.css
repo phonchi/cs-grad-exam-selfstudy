@@ -180,9 +180,9 @@ input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--acce
 .sim-results { margin-top: 1rem; }
 .sim-results h5 { font-size: .98rem; color: var(--accent2); margin-bottom: .4rem; }
 .gantt { display: flex; width: 100%; margin: .5rem 0; border: 1px solid var(--card-border); border-radius: 6px; overflow: hidden; }
-.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: var(--accent2); font: 600 .82rem/1.6 var(--mono); }
-.gantt-segment:nth-child(even) { background: var(--accent3); }
-.gantt-segment.idle { background: var(--card-border); color: var(--ink); }
+.gantt-segment { min-width: 0; text-align: center; padding: .4rem 0; overflow: hidden; white-space: nowrap; color: #fff; background: #3d3b36; font: 600 .82rem/1.6 var(--mono); }
+.gantt-segment:nth-child(even) { background: #dcd7ca; color: var(--ink); }
+.gantt-segment.idle { background: var(--card); color: var(--muted); }
 .gantt-segment + .gantt-segment { box-shadow: inset 1px 0 var(--card); }
 .timeline-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; padding: 0; margin: 0 0 .7rem; font: 400 .8rem/1.5 var(--mono); }
 .timeline-list li { background: var(--paper); border: 1px solid var(--card-border); border-radius: .25rem; padding: .15rem .35rem; }

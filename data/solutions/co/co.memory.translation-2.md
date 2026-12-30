@@ -11,8 +11,9 @@ source: 臺灣師範大學 113 學年度 碩士班招生考試 計算機系統 �
 ## 解答
 
 ```fig-graph
-title: 沒命中就多跑一趟記憶體查分頁表
-caption: 寬度照時間畫，單位是 ns。兩條的差別只有紅色那 90。
+title: TLB 失誤要**多讀一次記憶體查分頁表**，從 120 變成 210 ns
+caption: 寬度照時間畫，單位是 ns。兩條只差粗橘框那段 90。
+terms: co/TLB, co/page table, co/hit=要查的那一頁在 TLB 裡找得到, co/miss=要查的那一頁不在 TLB，得去記憶體查分頁表
 height: 128
 t 4,22 | 命中 | b start
 t 4,38 | 70% | start

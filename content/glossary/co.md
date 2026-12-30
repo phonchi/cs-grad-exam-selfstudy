@@ -9,6 +9,13 @@
 - speedup | speed-up; speed up | 加速比 | 加速; 增速 |  | co.perf.metrics
 - Amdahl's law |  | Amdahl 定律 | 阿姆達爾定律 |  | co.perf.metrics
 - power consumption |  | 功耗 | 功率消耗 | 總功耗包含動態功耗（開關時）和靜態功耗（漏電） | co.perf.power
+- instruction count | IC | 指令數 |  | 程式執行時實際跑過的指令總數；電子學的 IC 指積體電路 | co.perf.metrics
+- central processing unit | CPU | 中央處理器 |  | 負責讀取並執行程式指令的硬體 | co.perf.metrics
+- floating-point unit | FPU | 浮點運算單元 |  | 專門處理浮點數加減乘除的硬體 | co.perf.metrics
+- dynamic voltage and frequency scaling | DVFS | 動態電壓與頻率調整 |  | 依工作量調整電壓和時脈頻率來節省電力 | co.perf.power
+- mean time to failure | MTTF | 平均故障前時間 |  | 設備從開始運作到故障的平均時間 | co.perf.power
+- mean time to repair | MTTR | 平均修復時間 |  | 設備故障後恢復運作所需的平均時間 | co.perf.power
+
 ## 指令集與組合語言
 - instruction set architecture | ISA | 指令集架構 | 陸：指令集體系結構 |  | co.isa.isa
 - RISC | reduced instruction set computer | 精簡指令集電腦 |  | 指令格式較規則、只有載入和儲存能碰記憶體；CISC 相反 | co.isa.isa
@@ -23,6 +30,15 @@
 - caller |  | 呼叫者 |  | 發出呼叫的一方；caller-saved 暫存器由它保存 | co.isa.asm
 - callee |  | 被呼叫者 |  | 被呼叫的函式；用到 callee-saved 暫存器要先存再還原 | co.isa.asm
 - stack pointer | sp | 堆疊指標 | 陸：棧指針 | 指向堆疊頂端的暫存器；MIPS 堆疊往低位址長 | co.isa.asm
+- complex instruction set computer | CISC | 複雜指令集電腦 |  | 一條指令可以完成多個操作的電腦架構 | co.isa.isa
+- RISC-V 32-bit base integer instruction set | RV32I | RISC-V 32 位元基礎整數指令集 |  | 規定處理器基本的整數運算和資料搬移指令 | co.isa.isa
+- Arm architecture | ARM; Arm | Arm 架構 |  | 這套處理器架構常用於手機和嵌入式系統；早期名稱為 Acorn RISC Machine | co.isa.isa
+- no operation | NOP; nop | 空操作 |  | 讓處理器前進到下一道指令而不改動資料 | co.isa.asm
+- load word | LW; lw | 載入字組 |  | 從記憶體讀取一個字組到暫存器 | co.isa.asm
+- store word | SW; sw | 儲存字組 |  | 把暫存器中的一個字組寫入記憶體 | co.isa.asm
+- add | ADD | 加法指令 |  | 把兩個運算元相加並存入目的暫存器 | co.isa.asm
+- subtract | SUB; sub | 減法指令 |  | 第一個來源減第二個來源，結果存進目的暫存器 | co.isa.asm
+
 ## 計算機算術
 - bit |  | 位元 | 陸：比特; 陸：位 |  | co.arith.int
 - unsigned number | unsigned integer; unsigned | 無號數 | 無符號數 | 所有位元都當數值，只能表示 0 和正數 | co.arith.int
@@ -32,29 +48,49 @@
 - overflow |  | 溢位 | 陸：溢出 |  | co.arith.int
 - carry | carry-out; carry-in | 進位 |  |  | co.arith.int
 - floating point | floating-point number | 浮點數 |  |  | co.arith.float
-- single precision | float | 單精度 |  | IEEE 754 的 32 位元格式：1、8、23；雙精度是 1、11、52 | co.arith.float
+- single precision | float; FP32; binary32 | 單精度 |  | 用三十二個位元表示浮點數，其中八位存指數；符號、指數、小數欄分別占 1、8、23 位 | co.arith.float
 - fraction | significand; mantissa | 尾數 | 小數部分; 有效數 | 小數點後的部分；正規化時有效數 significand 是 1.fraction | co.arith.float
 - bias |  | 偏移量 | 偏差值 |  | co.arith.float
 - normalized number |  | 正規數 | 正規化數 |  | co.arith.float
 - denormalized number | subnormal; denormal | 次正規數 | 非正規數; 非正規化數 |  | co.arith.float
 - rounding | round to nearest even | 捨入 | 進位捨去 | 預設模式是捨入到最近，剛好一半時取偶數 | co.arith.float
+- most significant bit | MSB | 最高有效位元 |  | 二進位數中位置權重最高的那一位 | co.arith.int
+- OR | bitwise OR | 或運算 |  | 至少一個輸入位元為一時就輸出一 | co.arith.int
+- exclusive OR | XOR | 互斥或 |  | 兩個輸入位元不同時才輸出一 | co.arith.int
+- Institute of Electrical and Electronics Engineers | IEEE | 電機電子工程師學會 |  | 這個學會制定了浮點數標準 IEEE 754 | co.arith.float
+- half precision | FP16; binary16 | 半精度浮點數 |  | 用十六個位元表示浮點數，其中五位存指數 | co.arith.float
+- bfloat16 | BF16; Brain Floating Point 16 | BF16 浮點數 |  | 用十六個位元表示浮點數，其中八位存指數 | co.arith.float
+- not a number | NaN | 非數 |  | 浮點運算用這個特殊值表示無效結果 | co.arith.float
+- unit in the last place | ULP | 末位單位 |  | 浮點數最低有效位變動一格所代表的數值 | co.arith.float
+
 ## 資料路徑與管線
 - datapath | data path | 資料路徑 | 陸：數據通路 |  | co.datapath.single
 - control signal |  | 控制訊號 | 陸：控制信號 |  | co.datapath.single
-- program counter | PC | 程式計數器 | 陸：程序計數器 | 存著下一道要取的指令位址的暫存器 | co.datapath.single
+- program counter | PC | 程式計數器 | 陸：程序計數器 | 存著下一道要取的指令位址的暫存器；談電腦種類時 PC 指個人電腦 | co.datapath.single
 - arithmetic logic unit | ALU | 算術邏輯單元 |  | 做加減與邏輯運算的電路 | co.datapath.single
 - multiplexer | MUX; mux | 多工器 | 陸：多路選擇器 |  | co.datapath.single
 - single-cycle | single cycle | 單週期 |  |  | co.datapath.single
 - critical path |  | 關鍵路徑 | 臨界路徑 |  | co.datapath.single
 - pipeline | pipelining | 管線 | 陸：流水線 |  | co.datapath.pipeline
-- pipeline stage | IF; ID; EX; MEM; WB | 管線階段 |  | MIPS 五階段：取指、解碼、執行、記憶體、寫回 | co.datapath.pipeline
+- pipeline stage |  | 管線階段 |  | 一道指令拆成的步驟，每一拍往前走一級；MIPS 常分五級 | co.datapath.pipeline
+- instruction fetch | IF | 指令擷取 | 取指令; 取指 | 從記憶體拿出指令 | co.datapath.pipeline
+- instruction decode | ID | 指令解碼 | 解碼 | 看懂指令，並讀暫存器；網路與資安的 ID 指識別碼 | co.datapath.pipeline
+- execute | EX | 執行 |  | 做運算，或算出記憶體位址 | co.datapath.pipeline
+- memory access | MEM | 存取記憶體 |  | lw 在這一級結束才拿到資料 | co.datapath.pipeline
+- write back | WB | 寫回 |  | 把結果寫進暫存器 | co.datapath.pipeline
 - hazard |  | 危障 | 危害; 陸：冒險 |  | co.datapath.pipeline
 - data hazard |  | 資料危障 | 資料危害 | 後面的指令要等前面的資料；常見的是寫後讀（RAW） | co.datapath.pipeline
 - control hazard | branch hazard | 控制危障 | 控制危害; 分支危障 | 分支還沒決定，不知道下一道該取哪裡的指令 | co.datapath.pipeline
 - structural hazard |  | 結構危障 | 結構危害 | 同一週期搶同一個硬體，而它來不及同時服務 | co.datapath.pipeline
-- stall | bubble; pipeline stall | 停頓 | 暫停; 氣泡 |  | co.datapath.pipeline
+- stall | pipeline stall | 停頓 |  | 資料沒好、硬體被占用或快取失誤時，指令留在原級多等一拍以上 | co.datapath.pipeline
+- bubble | pipeline bubble | 氣泡 |  | 停頓時送進後面各級的空操作，不做事 | co.datapath.pipeline
 - forwarding | bypassing | 前遞 | 前饋; 陸：旁路 | 把前一道指令剛算出的結果直接送給後面用；網路的是轉送封包 | co.datapath.pipeline
 - exception |  | 例外 | 陸：異常 | 計組裡指打斷正常執行的事件，如溢位、未定義指令 | co.datapath.exception
+- finite state machine | FSM | 有限狀態機 |  | 依目前狀態和輸入決定下一個狀態 | co.datapath.single
+- instruction register | IR | 指令暫存器 |  | 暫存處理器剛從記憶體取出的指令；編譯器的 IR 指中間表示法 | co.datapath.single
+- memory data register | MDR | 記憶體資料暫存器 |  | 暫存處理器與記憶體之間傳送的資料 | co.datapath.single
+- exception program counter | EPC | 例外程式計數器 |  | 記下出例外的那道指令在哪；系統呼叫返回時要再加 4，才不會重做同一道 | co.datapath.exception
+
 ## 分支預測與指令層級平行
 - branch | conditional branch | 分支 | 條件跳躍 |  | co.datapath.branch
 - taken |  | 跳 | 分支成立; 發生 | 分支條件成立而真的跳走；not taken 是不跳、往下執行 | co.datapath.branch
@@ -72,6 +108,15 @@
 - reorder buffer | ROB | 重排序緩衝區 | 重排緩衝區 |  | co.datapath.ilp
 - speculation | speculative execution | 推測執行 | 猜測執行 | 還沒確定該不該做就先做，猜錯再取消 | co.datapath.ilp
 - instructions per cycle | IPC | 每週期指令數 |  | CPI 的倒數；作業系統的 IPC 是行程間通訊 | co.datapath.ilp
+- pattern history table | PHT | 模式歷史表 |  | 用分支歷史查表取得預測方向的計數器 | co.datapath.branch
+- global history register | GHR | 全域歷史暫存器 |  | 記錄最近幾次分支是否跳轉 | co.datapath.branch
+- read after write | RAW | 寫後讀 |  | 後一道指令要讀前一道指令寫出的值 | co.datapath.ilp
+- write after read | WAR | 讀後寫 |  | 後一道指令得等前一道讀完才能覆寫 | co.datapath.ilp
+- write after write | WAW | 寫後寫 |  | 兩道指令寫同一位置時必須維持寫入順序 | co.datapath.ilp
+- very long instruction word | VLIW | 超長指令字組 |  | 編譯器把能同時執行的操作打包成一道指令 | co.datapath.ilp
+- common data bus | CDB | 共同資料匯流排 |  | 把運算結果和標籤送給等待資料的單元 | co.datapath.ilp
+- simultaneous multithreading | SMT | 同步多執行緒 |  | 同一核心能在一拍內發出不同執行緒的指令 | co.datapath.ilp
+
 ## 快取
 - cache |  | 快取 | 快取記憶體; 陸：高速緩存 |  | co.memory.cache
 - memory hierarchy |  | 記憶體階層 | 陸：存儲器層次結構 | 越靠近處理器越快、越小、越貴的多層安排 | co.memory.cache
@@ -92,6 +137,12 @@
 - write-through | write through | 寫穿 | 直接寫入 | 寫入時快取和下一層同時更新 | co.memory.cache
 - write-back | write back | 寫回 | 延後寫入 | 只先寫快取，被換出時才更新下一層；別和 WB 階段混淆 | co.memory.cache
 - conflict miss | collision miss | 衝突失誤 | 碰撞失誤 | 快取還沒裝滿，卻因為對到同一組而被擠掉 | co.memory.cache
+- first in, first out | FIFO | 先進先出 |  | 要換掉一塊時，選目標組裡最早放進來的 | co.memory.cache
+- non-uniform cache architecture | NUCA | 非均勻快取架構 |  | 處理器存取不同快取區塊所需的時間不同 | co.memory.cache
+- virtually indexed, physically tagged | VIPT | 虛擬索引實體標籤 |  | 用虛擬位址選快取組，再用實體位址比對標籤 | co.memory.cache
+- physically indexed, physically tagged | PIPT | 實體索引實體標籤 |  | 用實體位址選快取組並比對標籤 | co.memory.cache
+- virtually indexed, virtually tagged | VIVT | 虛擬索引虛擬標籤 |  | 用虛擬位址選快取組並比對標籤 | co.memory.cache
+
 ## 虛擬記憶體與主記憶體
 - virtual memory |  | 虛擬記憶體 | 陸：虛擬內存 | 讓每個程式以為自己獨占一大塊記憶體的機制 | co.memory.translation
 - virtual address |  | 虛擬位址 |  |  | co.memory.translation
@@ -101,8 +152,36 @@
 - translation lookaside buffer | TLB; translation look-aside buffer | 轉譯後備緩衝區 | 轉譯旁視緩衝區 | 存最近用過的分頁表項目的小快取，省去查表 | co.memory.translation
 - page fault |  | 缺頁 | 分頁錯誤; 頁錯誤 |  | co.memory.translation
 - DRAM | dynamic RAM; dynamic random access memory | 動態隨機存取記憶體 |  | 用電容存、需定時刷新，做主記憶體；SRAM 較快，做快取 | co.memory.dram
+- physical page number | PPN | 實體頁框號 |  | 指出資料所在的實體記憶體頁框 | co.memory.translation
+- page table entry | PTE | 分頁表項目 |  | 記錄一頁對應的頁框和存取權限 | co.memory.translation
+- address space identifier | ASID | 位址空間識別碼 |  | 讓處理器分辨同一虛擬位址屬於哪個位址空間 | co.memory.translation
+- memory management unit | MMU | 記憶體管理單元 |  | 把虛擬位址轉成實體位址並檢查權限 | co.memory.translation
+- effective memory access time | EMAT | 有效記憶體存取時間 |  | 按各種存取情況的機率加權算出平均耗時 | co.memory.translation
+- guest virtual address | GVA | 客體虛擬位址 |  | 虛擬機器內的程式用它來存取記憶體 | co.memory.translation
+- guest physical address | GPA | 客體實體位址 |  | 客體作業系統認為是實體記憶體的位址 | co.memory.translation
+- host physical address | HPA | 主機實體位址 |  | 資料在主機實體記憶體中的真正位址 | co.memory.translation
+- virtual page number | VPN | 虛擬頁號 | 虛擬分頁編號 | 虛擬位址去掉頁內偏移後剩下的部分，用來查分頁表；網路的 VPN 指虛擬私人網路 | co.memory.translation
+- static random-access memory | SRAM | 靜態隨機存取記憶體 |  | 通電時能保留資料而不需要定期刷新 | co.memory.dram
+- read-only memory | ROM | 唯讀記憶體 |  | 通常只供讀取，斷電後仍能保留資料 | co.memory.dram
+- error-correcting code | ECC | 錯誤更正碼 |  | 用額外位元找出並修正部分資料錯誤；密碼學的 ECC 指橢圓曲線密碼學 | co.memory.dram
+- megabyte | MB | 百萬位元組 |  | 一個單位等於一百萬個位元組 | co.memory.dram
+- mebibyte | MiB | 二進位百萬位元組 |  | 一個單位等於二的二十次方個位元組 | co.memory.dram
+- kibibyte | KiB | 二進位千位元組 |  | 一個單位等於一千零二十四個位元組 | co.memory.dram
+
 ## 輸入輸出與平行處理
 - bus |  | 匯流排 | 陸：總線 | 多個元件共用的一組傳輸線 | co.io.io
 - direct memory access | DMA | 直接記憶體存取 |  | 裝置直接和記憶體搬資料，搬完才中斷處理器 | co.io.io
 - multiprocessor | shared-memory multiprocessor | 多處理器 |  | 多個處理器共用同一塊記憶體的系統 | co.io.multicore
 - cache coherence |  | 快取同調 |  | 各處理器對同一個位址的讀寫不會看到互相矛盾的舊值 | co.io.coherence
+- memory-mapped input/output | MMIO | 記憶體映射輸入輸出 |  | 用一般記憶體讀寫指令操作裝置暫存器 | co.io.io
+- interrupt request | IRQ | 中斷請求 |  | 裝置發出訊號請處理器暫停手邊工作 | co.io.io
+- non-maskable interrupt | NMI | 不可遮罩中斷 |  | 處理器無法用一般中斷遮罩擋住的中斷 | co.io.io
+- hard disk drive | HDD | 硬碟 |  | 用旋轉的磁碟片和讀寫頭儲存資料 | co.io.io
+- graphics processing unit | GPU | 圖形處理器 |  | 用大量運算單元同時處理許多筆資料 | co.io.multicore
+- single instruction, multiple data | SIMD | 單指令多資料 |  | 用同一道指令同時處理多筆資料 | co.io.multicore
+- single instruction, multiple threads | SIMT | 單指令多執行緒 |  | 一組執行緒一起執行同一道指令 | co.io.multicore
+- symmetric multiprocessor | SMP | 對稱多處理器 |  | 多個地位相同的處理器共用主記憶體 | co.io.multicore
+- modified, shared, invalid | MSI | MSI 快取同調協定 |  | 用修改、共享和無效三種狀態管理快取副本 | co.io.coherence
+- modified, exclusive, shared, invalid | MESI | MESI 快取同調協定 |  | 在 MSI 的三種狀態之外加入獨占狀態 | co.io.coherence
+- University of California, Berkeley | UC Berkeley; UC | 加州大學柏克萊分校 |  | 這所大學提供計算機組織課程 CS61C；UC 指加州大學系統 | co.io.multicore
+- Eidgenössische Technische Hochschule Zürich | ETH Zürich; ETH | 蘇黎世聯邦理工學院 |  | 這所瑞士大學提供電腦架構課程；網路教材的 ETH 可指乙太網路 | co.io.multicore

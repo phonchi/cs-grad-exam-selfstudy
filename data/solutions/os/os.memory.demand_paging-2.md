@@ -11,8 +11,9 @@ source: 國立中正大學 113 學年度 碩士班招生考試 計算機系統 �
 ## 解答
 
 ```fig-graph
-title: 缺頁有兩種代價，先合成一個平均值
+title: 缺頁一次平均要 **16.4 ms**，因為七成要先寫回髒頁
 caption: 先算右下兩條的平均：0.3 × 8 ＋ 0.7 × 20 ＝ 16.4 ms，再跟左邊的 100 ns 用 p 加權。
+terms: os/page fault, os/dirty bit=記這頁有沒有被改過；改過的叫髒頁，換掉前要先寫回磁碟, os/page replacement, !p|缺頁率=一次存取碰到缺頁的機率, !ms、ns|毫秒、奈秒=1 ms 是一百萬 ns
 height: 206
 n s | 110,4,100,26 | 一次存取 | own
 n h | 8,78,110,38 | 在記憶體 / 100 ns | shared

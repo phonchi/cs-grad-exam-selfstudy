@@ -11,8 +11,9 @@ source: 中山大學 115 學年度 碩士班招生考試 計算機結構 第 Q2.
 ## 解答
 
 ```fig-graph
-title: 浮點快 5 倍，整體只從 100 縮到 76
+title: 浮點快 5 倍，整體只從 100 縮到 76，因為**其他 70 沒變**
 caption: 寬度照執行時間畫。左邊 70 一點都沒變，所以就算浮點變成 0，也還剩 70。
+terms: co/Amdahl's law, co/speedup, co/floating point=帶小數的數；這題只加快它的運算, co/execution time
 height: 144
 t 8,16 | 改良前 | b start
 n a | 8,24,189,38 | 其他 / 70 | soft

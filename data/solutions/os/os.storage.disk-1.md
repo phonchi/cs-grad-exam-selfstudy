@@ -21,8 +21,9 @@ source: 國立政治大學 106 學年度 碩士班招生考試 作業系統 第 
 ## 解答
 
 ```fig-graph
-title: 搬一個檔案要讀一次、寫一次，共 16 ms
-caption: 讀、寫各傳輸 1 ms，其他時間都在等磁頭和碟片。
+title: 搬一個檔案要讀一次、寫一次，共 16 ms，**真正傳資料只有 2 ms**
+caption: 讀、寫各傳輸 1 ms，其他時間都在等磁頭和碟片。斜線是等碟片轉過來。
+terms: os/seek time, os/rotational latency, !傳|傳輸時間 transfer time=資料真的在讀出或寫入的時間, !ms|毫秒=千分之一秒
 height: 140
 t 4,28 | 讀出 | b start
 n a | 44,6,180,38 | 尋軌 / 5 ms | own

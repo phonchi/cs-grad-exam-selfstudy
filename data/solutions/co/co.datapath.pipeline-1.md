@@ -16,8 +16,9 @@ source: 中正大學 110 學年度 碩士班招生考試 計算機系統 第 8 �
 ## 解答
 
 ```fig-pipe
-title: 處理器 B：load 佔著記憶體，第 4 條只好晚一拍取指令
-caption: 單埠記憶體在第 4 拍只能服務一條指令。處理器 A 是雙埠，第 4 條在第 4 拍就能開始，不會有黃色這格。
+title: 單埠記憶體被 load 佔住，**第 4 條只好晚一拍取指令**
+caption: 單埠記憶體在第 4 拍只能服務一條指令，斜線那格就是停頓。這是處理器 B；處理器 A 是雙埠，第 4 條在第 4 拍就能開始。
+terms: co/structural hazard, co/stall, co/IF, co/MEM, !單埠|single-port=記憶體同一拍只能服務一次存取；雙埠可以兩次
 load | 1 | IF ID EX MEM WB
 第 2 條 | 2 | IF ID EX MEM WB
 第 3 條 | 3 | IF ID EX MEM WB

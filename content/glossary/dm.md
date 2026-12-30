@@ -15,9 +15,15 @@
 - direct proof |  | 直接證法 | 直接證明 |  | dm.logic.proof
 - proof by contraposition | contrapositive proof | 對位證法 | 逆否證法 |  | dm.logic.proof
 - proof by contradiction | by contradiction | 反證法 | 歸謬法 |  | dm.logic.proof
-- mathematical induction | induction | 數學歸納法 |  |  | dm.logic.proof
+- mathematical induction | induction; PMI; principle of mathematical induction | 數學歸納法 |  |  | dm.logic.proof
 - strong induction | complete induction | 強歸納法 | 完全歸納法 |  | dm.logic.proof
 - counterexample |  | 反例 |  | 讓一句「對所有」的敘述不成立的一個例子，一個就夠 | dm.logic.proof
+- universal instantiation | UI | 全稱例化 |  | 從「所有都成立」推出任何一個指定的對象也成立；和使用者介面的 UI 無關 | dm.logic.prop
+- universal generalization | UG | 全稱推廣 |  | 對任意選的一個都證成立，就推出全部成立；這個元素不能有特別的條件 | dm.logic.prop
+- existential instantiation | EI | 存在例化 |  | 從「有一個成立」取出那一個並取新名字，不能沿用已出現過的名字 | dm.logic.prop
+- existential generalization | EG | 存在推廣 |  | 找到某一個成立，就推出「有一個成立」 | dm.logic.prop
+- conjunctive normal form | CNF | 合取範式 |  | 用「且」把許多括號接起來，括號裡用「或」接變數或它的否定；形式語言的 CNF 是 Chomsky 範式 | dm.logic.prop
+- well-ordering principle | WOP; well-ordering property | 良序原理 |  | 任何一個不是空的正整數集合，一定有最小的元素；和數學歸納法等價 | dm.logic.proof
 
 ## 集合與函數
 - subset |  | 子集 | 子集合 | $A$ 的每個元素都在 $B$ 裡，寫 $A\subseteq B$ | dm.set.set
@@ -72,6 +78,7 @@
 - particular solution |  | 特解 |  |  | dm.count.recurrence
 - generating function | ordinary generating function; OGF | 生成函數 | 母函數 | 把數列當成冪級數的係數，$\sum a_nx^n$ | dm.count.genfunc
 - partial fraction | partial fraction decomposition | 部分分式 |  |  | dm.count.genfunc
+- exponential generating function | EGF | 指數生成函數 |  | 第 $n$ 項先除以 $n!$ 再當係數的生成函數，用在計順序的排列 | dm.count.genfunc
 
 ## 數論
 - divides | divisible; divisor | 整除 |  | $a\mid b$ 是「$a$ 整除 $b$」，方向別看反 | dm.number.number

@@ -11,8 +11,9 @@ source: 臺灣大學 110 學年度 碩士班招生考試 計算機結構與作�
 ## 解答
 
 ```fig-graph
-title: 每條快取線都存一份 20 位元標籤，共 256 份
+title: 256 條快取線**各存一份 20 位元標籤**，標籤陣列就是這一整欄
 caption: 位址裡的標籤只有一份，標籤陣列是左邊那整欄。索引和位移不用存進去。
+terms: co/tag, co/index, co/offset, co/block=快取一次搬進來的一整段資料，也叫快取線, co/direct-mapped
 height: 226
 t 8,14 | 實體位址 32 位元 | b start
 n t | 8,22,150,38 | 標籤 / 20 位元 | own

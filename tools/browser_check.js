@@ -1211,18 +1211,18 @@ async function checkConceptVisuals(page, base, width) {
         if (i > 1) await next.press('Space');
         assert.equal(await frame.count(), 1);
         assert.match(await status.textContent(), new RegExp(`第 ${i}／${length} 步`));
-        if (id === 'ds.tree.avl') assert.match(await frame.textContent(), /10 → 20 → 30/);
+        if (id === 'ds.tree.avl') assert.match(await frame.textContent(), /中序走訪\s*10\s*20\s*30/);
         if (id.endsWith('graph.traversal')) {
           const expected = ['A', 'B → C', 'C → D', 'D', '空'][i - 1];
-          assert.match(await frame.textContent(), new RegExp(`佇列\\s+${expected}\\s+已展開`));
-          if (i >= 3) assert.equal(await frame.locator('.concept-values dd').last().textContent(), '2／B');
+          assert.match(await frame.textContent(), new RegExp(`佇列（深色為下一個）\\s*${expected.replace(' → ', '\\s*')}\\s*✓ 已展開`));
+          if (i >= 3) assert.match(await frame.textContent(), /D\s*2／B/);
         }
       }
       assert.equal(await next.getAttribute('aria-disabled'), 'true');
       if (id === 'ds.sort.compare') {
-        const sequences = frame.locator('.concept-tiles');
-        assert.deepEqual(await sequences.first().locator('li').allTextContents(), ['1', '2a', '2b']);
-        assert.deepEqual(await sequences.last().locator('li').allTextContents(), ['1', '2b', '2a']);
+        const panes = frame.locator('.pane:visible');
+        assert.match(await panes.first().textContent(), /1\s*2a\s*2b\s*✓ 2a 仍在 2b 前/);
+        assert.match(await panes.last().textContent(), /1\s*2b\s*2a\s*✗ 2a 跑到 2b 後/);
       }
       if (id === 'ds.tree.avl') await frame.getByRole('img', { name: /20 成為根/ }).waitFor();
       await previous.press('Space');
@@ -1247,6 +1247,33 @@ async function checkConceptVisuals(page, base, width) {
     }
   }
   console.log(`  ${width}px 概念圖解通過：${figures.length} 個考點有圖、7 個模擬器入口`);
+}
+
+// 內文縮寫：滑鼠、鍵盤都能打開，Esc 與點外面會關，說明不超出畫面。
+async function checkTermPopup(page, url, label) {
+  await page.goto(url);
+  const handles = await page.locator('button.term').elementHandles();
+  assert.ok(handles.length, `${label} 沒有可點的縮寫`);
+  const undefinedTerms = await page.evaluate(() => [...document.querySelectorAll('button.term')]
+    .map(b => b.dataset.term).filter(name => !(pageData.terms[name] || []).every(Boolean) || !pageData.terms[name]));
+  assert.deepEqual(undefinedTerms, [], `${label} 縮寫沒有說明`);
+  const seen = [];
+  for (const handle of handles) if (await handle.isVisible()) seen.push(handle);
+  if (!seen.length) return;
+  const popup = page.locator('#term-pop');
+  await seen[0].click();
+  assert.equal(await popup.isVisible(), true, `${label} 點縮寫沒有反應`);
+  assert.equal(await seen[0].getAttribute('aria-expanded'), 'true');
+  const edge = await popup.evaluate(node => { const r = node.getBoundingClientRect(); return [r.left, innerWidth - r.right]; });
+  assert.ok(edge.every(gap => gap >= 0), `${label} 縮寫說明超出畫面`);
+  await page.keyboard.press('Escape');
+  assert.equal(await popup.isHidden(), true, `${label} Esc 沒有關閉`);
+  const last = seen[seen.length - 1];
+  await last.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await popup.isVisible(), true, `${label} 鍵盤打不開縮寫`);
+  await page.locator('h1').first().click();
+  assert.equal(await popup.isHidden(), true, `${label} 點外面沒有關閉`);
 }
 
 async function checkGlossaryAndPacing(page, base, width) {
@@ -1281,6 +1308,7 @@ async function checkGlossaryAndPacing(page, base, width) {
     assert.equal(await box.locator('th.is-masked').count(), total);
     await box.getByRole('button', { name: '遮英文' }).click();
     assert.equal(await box.locator('.is-masked').count(), 0);
+    await checkTermPopup(page, `${base}/${subject}.html`, `${subject} ${width}`);
   }
   for (const subject of ['net', 'sec'].filter(s => subjects.includes(s))) {
     await page.goto(`${base}/${subject}.html#who`);
@@ -1295,7 +1323,7 @@ async function checkGlossaryAndPacing(page, base, width) {
     await checkLayout(page, `${school} 作答節奏 ${width}`);
   }
   // 全局圖：不展開任何卡片就看得到，手機上的字不小於 11px，每一格都連得到步驟。
-  for (const [subject, figures] of [['net', 10], ['sec', 8], ['os', 26], ['co', 11]]) {
+  for (const [subject, figures] of [['net', 10], ['sec', 7], ['os', 26], ['co', 11]]) {
     await page.goto(`${base}/${subject}.html`);
     await page.evaluate(() => document.fonts.ready);
     const seen = await page.evaluate(() => {
@@ -1307,7 +1335,7 @@ async function checkGlossaryAndPacing(page, base, width) {
           const scale = drawing ? drawing.getBoundingClientRect().width / drawing.viewBox.baseVal.width : 1;
           return parseFloat(getComputedStyle(node).fontSize) * scale < 11;
         }).map(node => node.textContent.trim());
-      const spill = figures.flatMap(figure => [...figure.querySelectorAll('svg.ov-svg rect.ov-box, svg.hw rect.box, svg.hw rect.own, svg.hw rect.shared, svg.hw rect.warn, svg.hw rect.ready, svg.hw rect.io, svg.hw rect.idle')]).filter(rect => {
+      const spill = figures.flatMap(figure => [...figure.querySelectorAll('svg.ov-svg rect.ov-box, svg.hw rect.box, svg.hw rect.own, svg.hw rect.shared, svg.hw rect.warn, svg.hw rect.ready, svg.hw rect.io, svg.hw rect.idle, svg.fxs rect')]).filter(rect => {
         const outer = rect.getBoundingClientRect();
         let text = rect.nextElementSibling;
         for (; text?.matches('text'); text = text.nextElementSibling) {
@@ -1317,7 +1345,7 @@ async function checkGlossaryAndPacing(page, base, width) {
         }
         return false;
       }).length;
-      const overlap = figures.flatMap(figure => [...figure.querySelectorAll('svg.hw')]).filter(drawing => drawing.checkVisibility()).flatMap(drawing => {
+      const overlap = figures.flatMap(figure => [...figure.querySelectorAll('svg.hw, svg.fxs')]).filter(drawing => drawing.checkVisibility()).flatMap(drawing => {
         const words = [...drawing.querySelectorAll('text')].map(node => [node.textContent, node.getBoundingClientRect()]);
         return words.flatMap(([word, a], i) => words.slice(i + 1).filter(([, b]) =>
           Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2

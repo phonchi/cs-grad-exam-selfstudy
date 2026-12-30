@@ -26,8 +26,9 @@ fork();
 ## 解答
 
 ```fig-fork
-title: P0 沒進 if，所以是 6 個行程，不是 8 個
+title: P0 沒進 if，所以是 **6 個行程**，不是 8 個
 caption: 右邊是每個行程裡有哪些執行緒。P1、P2 建了 T1、T2 之後才做最後一次 fork，但 P4、P5 只複製到主執行緒。
+terms: os/process, os/thread, !fork()|複製行程=複製出一個子行程；子行程只帶著呼叫 fork 的那條執行緒, !主|主執行緒=行程一開始就有的那條執行緒, !T1、T2|新執行緒=thread_create() 建出來的執行緒
 cols: 第1次, if 內, 最後
 P0 > P3 | 3
 P0 > P1 | 1

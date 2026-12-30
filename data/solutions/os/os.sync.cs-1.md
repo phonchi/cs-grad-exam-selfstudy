@@ -42,8 +42,9 @@ void writer_unlock(int* lock) { atomic_add(lock, MAXVAL); }
 ## 解答
 
 ```fig-swim
-title: (a) 寫者在裡面，讀者看到的舊值不大於 0
-caption: 圖中的 M 是 MAXVAL。藍底是進了臨界區，黃底是沒搶到。
+title: (a) 寫者在裡面時，讀者看到的**舊值不大於 0**，所以進不去
+caption: 圖中的 M 是 MAXVAL。深色是進了臨界區，斜線是沒搶到。
+terms: os/critical section, os/mutual exclusion, os/atomic operation, !*lock|鎖的計數=大家共用的一個整數，沒人用的時候是 M, !M|MAXVAL=寫者一次減掉的大數, !舊值|舊值 oldVal=原子減法回傳的、減之前的值
 cols: 寫者, 讀者
 shared: *lock
 寫者 | 減 M，舊值 M | 0 | cs
@@ -54,8 +55,9 @@ shared: *lock
 ```
 
 ```fig-swim
-title: (b) 讀者一個接一個都進得去，寫者被擋
+title: (b) 讀者一個接一個都進得去，**寫者被擋**
 caption: 讀者只要舊值大於 0 就能進，寫者一定要剛好等於 M。只要還有讀者在，舊值就到不了 M。
+terms: os/readers-writers problem, os/atomic operation, !*lock|鎖的計數=大家共用的一個整數，沒人用的時候是 M, !舊值|舊值 oldVal=原子減法回傳的、減之前的值
 cols: 讀者 1, 讀者 2, 寫者
 shared: *lock
 讀者 1 | 舊值 M | M−1 | cs

@@ -21,6 +21,7 @@ from figure_blocks import FIG_CSS, with_figures
 from school_pages import read_claims, read_content, school_page
 from school_guide import guide_card, pixel_boss
 from subject_guide import subject_guide
+from abbr import link_terms
 from glossary import exam_english, glossary_section
 from exam_matrix import matrix
 from pacing import all_schools_table
@@ -648,7 +649,7 @@ def main():
                          "".join(nav_link(key, short[key], page) for key in entries) + '</div>')
         toc = "".join(f'<a href="#{key}">{escape(label)}</a>' for key, label in anchors)
         toc = f'<nav class="toc" aria-label="本頁導覽">{toc}</nav>' if toc else ""
-        hw_css = FIG_CSS if page in {"os", "co", "quiz"} else ""   # 自測頁的詳解也有同一套圖
+        hw_css = FIG_CSS if page in subjects or page == "quiz" else ""   # 自測頁的詳解也有同一套圖
         page_css = "home.css" if page == "index" else "concept_visuals.css" if page in subjects else None
         html = page_template.substitute(
             title=escape(title), doc_title=escape(title if page == "index" else f"{title}｜資工所考古題衝刺站"),
@@ -685,9 +686,9 @@ def main():
         body, data, anchors = subject_page(subject, name, subject_topics, schools, by_topic, concepts, history, papers,
                                            direction["一"], topic_lookup)
         script = asset("subject.js") + ("\n" + asset("simulators.js") if subject in SIMULATORS else "")
-        if subject in {"ds", "algo", "net", "sec", "os", "co"}:  # 有逐步圖解的科目
-            script += "\n" + asset("concept_visuals.js")
-        script += "\n" + asset("glossary.js")
+        script += "\n" + asset("concept_visuals.js")
+        script += "\n" + asset("glossary.js") + "\n" + asset("terms.js")
+        body, data["terms"] = link_terms(body, subject)  # 每張卡第一次出現的縮寫可以點
         save(subject, name, f"{summary['slots'][subject]} 個考次 · {len(subject_topics)} 個考點", anchors,
              body, data, script)
     all_subjects = {s["id"]: s["name"] for s in taxonomy["subjects"]}

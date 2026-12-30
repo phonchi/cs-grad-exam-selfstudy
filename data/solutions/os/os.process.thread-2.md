@@ -17,8 +17,9 @@ source: 國立臺灣大學 115 學年度 碩士班招生考試 計算機結構�
 ## 解答
 
 ```fig-graph
-title: 選項 (E) 說的是下面那種，不是同步
-caption: 橫向是時間。同步時父執行緒停在黃色那段，等子執行緒結束才往下走。
+title: 同步時父執行緒要**停下來等**，選項 (E) 說的是非同步
+caption: 橫向是時間。同步時父執行緒停在斜線那段，等子執行緒結束才往下走。
+terms: os/thread, !同步|同步執行緒 synchronous threading=父執行緒等子執行緒全部做完才繼續, !非同步|非同步執行緒 asynchronous threading=父執行緒建立完就繼續，各做各的
 height: 230
 t 4,14 | 同步（先分叉再匯合） | b start
 t 4,39 | 父 | start

@@ -1,19 +1,23 @@
 """詳解原稿裡的圖塊：```fig-gantt 之類的 fenced 區塊，內容是參數，由 hw_figures 畫成 SVG。
 
 build_pdf.py（整卷詳解）與 build_site.py（代表題）共用。不認得的圖型或參數一律中止，不把參數印給學生。
-共同欄位：title（必填，圖名）、caption（可省，圖說）。其餘每種圖型各自的寫法見 KINDS 內各函式的說明。
+共同欄位：title（必填，一句話結論，重點可用 **…** 標成橘色）、caption（可省，圖說）、terms（可省，這張圖的名詞，如 os/PCB, os/TLB）。其餘每種圖型各自的寫法見 KINDS 內各函式的說明。
 """
 import re
 from html import escape
 
+import fx
 import hw_figures as hw
 
 FENCE = re.compile(r"^```fig-([a-z]+)[ \t]*\n(.*?)^```[ \t]*$", re.S | re.M)
-FIG_CSS = hw.HW_CSS + """
-.sol-fig { margin: 8pt 0; padding: 6pt 8pt; border: 1px solid #cfc6b3; border-radius: 6px; background: #fffdf7; break-inside: avoid; }
-.sol-fig .fig-title { margin: 0 0 3pt; font-weight: 700; color: #2c3e7a; }
+FIG_CSS = hw.HW_CSS + fx.FX_CSS + """
+.sol-fig.fx { margin: .9rem 0; padding: .8rem 1rem .9rem; border-radius: 10px; font-size: .95rem; }
+.sol-fig.fx > h5 { margin-bottom: .5rem; font-size: 1.12rem; }
 .sol-fig .hw { width: auto; max-width: 100%; }
-.sol-fig figcaption { font-size: .9em; line-height: 1.6; color: #4d493f; }
+.sol-fig.fx > figcaption { margin-top: .6rem; padding: .4rem .7rem; font-size: .92em; line-height: 1.6; }
+.sol-fig .terms { margin-top: .7rem; padding-top: .5rem; }
+.sol-fig .terms dl { gap: .2rem 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.sol-fig .terms dl > div { grid-template-columns: 4.6rem 1fr; gap: .4rem; }
 """
 
 
@@ -48,7 +52,7 @@ def gantt(fields, rows):
 
 
 def lanes(fields, rows):
-    """每個行程一條，黃色斜線是排隊。arrive 必填；列：cpu | P1 0-2, …　io | P1 3-5, …（io 可省）
+    """每個行程一條，斜線是排隊。arrive 必填；列：cpu | P1 0-2, …　io | P1 3-5, …（io 可省）
     等待時間由區段算出：到最後一段結束為止，扣掉執行與等 I/O。"""
     data = {k.strip(): segments(v) for k, v in (row.split("|", 1) for row in rows)}
     if set(data) - {"cpu", "io"}:
@@ -155,7 +159,7 @@ def pipe(fields, rows):
             body += hw.r(x(start + k), y(i), size - 2, 24, cls, 3)
             shown = {"-": "停", "x": "✗"}.get(stage, stage)
             tight = f'<text textLength="{size - 5:g}" lengthAdjust="spacingAndGlyphs"' if width_of(shown) > size - 5 else "<text"
-            body += hw.t(x(start + k) + size / 2 - 1, y(i) + 16.5, shown, "red" if stage == "x" else "").replace("<text", tight)
+            body += hw.t(x(start + k) + size / 2 - 1, y(i) + 16.5, shown, "red" if stage == "x" else "b halo" if stage == "-" else "").replace("<text", tight)
             where[i, stage] = start + k
     for (i, a), (j, b) in forwards:
         if where[j, b] <= where[i, a]:
@@ -189,7 +193,7 @@ def bits(fields, rows):
 
 
 def grid(fields, rows):
-    """逐步表。cols: 欄名, …（可省）；列：列名 | 值, 值*, 值!, …（* 綠底：命中／可以，! 紅底：失誤／出錯，_ 空格）"""
+    """逐步表。cols: 欄名, …（可省）；列：列名 | 值, 值*, 值!, …（* 綠底：命中／可以，! 橘底粗框：失誤／出錯，_ 空格）"""
     heads = [c.strip() for c in fields["cols"].split(",")] if "cols" in fields else []
     data = [(row.split("|")[0].strip(), [c.strip() for c in row.split("|")[1].split(",")]) for row in rows]
     n = max(len(c) for _, c in data)
@@ -211,7 +215,7 @@ def grid(fields, rows):
 
 def seq(fields, rows):
     """時序，由上往下。cols: 父行程, 核心, 子行程；列：父行程 > 核心 | fork() | 樣式　或　核心 | 這段在做什麼 | 樣式
-    箭頭樣式：n 藍、r 紅、g 綠、m 灰，加 dash 是虛線。方塊樣式：box、own、shared、warn、ready、io。"""
+    箭頭樣式：n 一般、r 重點、g 好結果、m 背景，加 dash 是虛線。方塊樣式：box、own、shared、warn、ready、io。"""
     names = [c.strip() for c in fields["cols"].split(",")]
     col = hw.W / len(names)
     x = lambda n: (names.index(n) + .5) * col
@@ -315,7 +319,7 @@ def split(kind, text):
     fields, rows = {}, []
     for line in filter(str.strip, text.splitlines()):
         key, sep, value = line.partition(":")
-        if sep and key.strip() in KINDS[kind][1] | {"title", "caption"}:
+        if sep and key.strip() in KINDS[kind][1] | {"title", "caption", "terms"}:
             fields[key.strip()] = value.strip()
         else:
             rows.append(line.strip())
@@ -334,9 +338,10 @@ def blocks(path, qno):
 
 def render(kind, text):
     fields, rows = split(kind, text)
+    title = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escape(fields["title"]))
+    fields["title"] = fields["title"].replace("**", "")
     body = KINDS[kind][0](fields, rows)
-    caption = f'<figcaption>{escape(fields["caption"])}</figcaption>' if fields.get("caption") else ""
-    return f'<figure class="sol-fig"><p class="fig-title">{escape(fields["title"])}</p>{body}{caption}</figure>'
+    return fx.card(title, body, escape(fields.get("caption", "")), fields.get("terms", ""), cls="sol-fig")
 
 
 def with_figures(text, convert, width=340):

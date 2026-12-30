@@ -1,0 +1,25 @@
+# 不是名詞的大寫字（os、ds、algo、dm、la）
+
+- os | PUT | 鍵值儲存那題自訂的操作名稱，題目和詳解已說明用途
+- os | MAXVAL | 號誌那題程式裡的常數名
+- os | OR | 英文全名 Exclusive OR 的後半，對照表已有 exclusive or（XOR）
+- sec | OR | 英文全名 exclusive OR 的後半，對照表已有 exclusive or（XOR）
+- os | III | 考卷題號的羅馬數字
+- ds | EMPTY | 雜湊表槽位狀態的常數值，頁面旁邊寫著「空」
+- ds | AB AC BD CD DE FG | 圖的邊，用兩端節點名寫成
+- ds | ABC BAC BCA | 三個節點的走訪順序範例
+- ds | ABCD | BFS 圖上四個節點名 A、B、C、D 連在一起
+- ds | II | 考卷題號的羅馬數字
+- ds | MIT | 開課學校的校名（MIT OpenCourseWare）
+- ds | EECS204000 | 清大課號
+- algo | AB AC BC BD CD | 圖的邊，用兩端節點名寫成
+- algo | SUBSET SUM | 問題名稱 SUBSET-SUM 拆開的兩半，對照表已有 subset sum
+- algo | INDEPENDENT SET | 問題名稱 INDEPENDENT SET 拆開的兩半，對照表已有 independent set
+- algo | ABCD | BFS 圖上四個節點名 A、B、C、D 連在一起
+- algo | III VI | 考卷題號的羅馬數字
+- algo | MIT | 開課學校的校名（MIT OpenCourseWare）
+- algo | EECS402000 | 清大課號
+- dm | MIT | 開課學校的校名（MIT OpenCourseWare）
+- dm | EECS206000 | 清大課號
+- la | II III | 考卷題號的羅馬數字
+- la | MIT | 開課學校的校名（MIT OpenCourseWare）

@@ -17,8 +17,9 @@ source: 中山大學 114 學年度 碩士班招生考試 計算機結構 第 3.4
 ## 解答
 
 ```fig-pipe
-title: 高信心單路徑猜錯，第 6 階丟掉後面 5 條指令
+title: 分支到第 6 階才知道方向，猜錯就**白抓 5 條指令**
 caption: S1 到 S7 是七個階段，橫向是時間。分支在第 6 拍末算出方向，這時錯誤路徑已經抓了 5 條。
+terms: co/pipeline stage, co/branch, co/branch prediction, co/flush
 分支 | 1 | S1 S2 S3 S4 S5 S6 S7
 錯 1 | 2 | S1 S2 S3 S4 S5 x
 錯 2 | 3 | S1 S2 S3 S4 x
